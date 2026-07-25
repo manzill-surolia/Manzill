@@ -20,6 +20,7 @@ the day leads, whatever the subject. The page is **bot-committed** by a GitHub A
 |------|-----------|
 | `build_breaking_news.py` | The generator (fetch → cluster → lead → enrich → archive → Groq → render). Owns the HTML template, the Groq prompt, and the pipeline. |
 | `snapshot.py` | Copies the live `index.html` into a dated archive folder (`breaking/2026/07/20/`) for the daily 12:00 IST snapshot. |
+| `post_to_x.py` | Mirrors a genuinely new lead (or new development) to **x.com/manzill** — runs after the generator in the same workflow. See [X auto-post](#x-auto-post). |
 | `check_tpm.py` | Groq TPM budget checker — run before shipping any prompt change. |
 | `breaking-news.md` | Full spec + operator guide. |
 | `breaking-benchmark.md` | The golden "good-to-follow" worked example (a single lead story's chronology) + the standards the output must match. |
@@ -28,6 +29,25 @@ the day leads, whatever the subject. The page is **bot-committed** by a GitHub A
 | `<YYYY>/<MM>/<DD>/index.html` | Daily archive snapshots (e.g. `2026/07/20/`) — static copies of the live page, published at 12:00 IST. |
 | `rss.xml`, `sitemap.xml`, `favicon.svg` | Hindi RSS feed, news sitemap, Hawa Mahal favicon. |
 | `data/state.json`, `data/archive.json`, `data/override.json` | Last-render state (+ `render_version` gate), rolling 30-day story archive, optional manual pin. |
+| `data/x_state.json` | Dedup marker for `post_to_x.py` (last-posted lead id, thread-root tweet id, development count). Bot-committed; do not hand-edit. |
+
+## X auto-post
+
+`post_to_x.py` mirrors the feed to **x.com/manzill**. It runs as a step in
+`../.github/workflows/breaking-news.yml` right after the generator, reading the freshly-written
+`data/state.json`. It posts **only on genuinely new content** — never on a bare timestamp
+re-stamp (X rejects duplicate posts): a **new lead** (`state["lead"]["id"]` changed) becomes a
+top-level tweet, and **new developments** on the current lead become threaded replies under it.
+`data/x_state.json` records what was already posted so the next cron cycle dedups.
+
+Auth is X API v2 create-tweet over OAuth 1.0a, read from four GitHub Actions **secrets** (never in
+the repo): `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`. The X app must
+have **Read and Write** permission for @manzill (regenerate the access token *after* enabling
+write). If the secrets are absent — or the X API errors — the step logs and exits 0 without
+touching the marker, so it retries next cycle and never breaks the news build.
+
+Dry-run locally without credentials: `python breaking/post_to_x.py --dry-run` prints the exact
+tweet(s) it would send for the current lead.
 
 ## How it builds & deploys
 

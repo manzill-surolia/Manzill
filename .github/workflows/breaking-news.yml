@@ -55,6 +55,16 @@ jobs:
           FORCE_HEADLINE: ${{ github.event.inputs.force_headline }}
         run: python breaking/build_breaking_news.py
 
+      - name: Post new breaking updates to X
+        # Mirrors a genuinely new lead (or new development) to x.com/manzill. No-ops safely
+        # when the X_* secrets are unset, so this workflow is unaffected until they are added.
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: python breaking/post_to_x.py
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"

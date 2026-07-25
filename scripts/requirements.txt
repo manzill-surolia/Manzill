@@ -1,3 +1,6 @@
 # The generator uses only the Python standard library.
 # tzdata is listed so zoneinfo("Asia/Kolkata") resolves on minimal runners.
 tzdata>=2024.1
+
+# tweepy powers breaking/post_to_x.py, which mirrors new /breaking stories to x.com/manzill.
+tweepy>=4.14

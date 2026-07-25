@@ -66,7 +66,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "26"
+RENDER_VERSION = "27"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -1099,6 +1099,7 @@ def enrich_lead(cluster: dict, items: list[dict]) -> dict:
     # A Jaipur anchor keeps the related search local; the windows widen the arc from a fresh sighting
     # to the weeks of prior coverage, so the timeline gains earlier, sourced points on the same story.
     queries = [
+        f"Jaipur {core} when:2d",   # NEW: today's developments so the timeline advances
         f"Jaipur {core} when:7d",
         f"{core} when:30d",
         f"Jaipur {subject} when:30d",
@@ -1140,20 +1141,39 @@ def _force_lead(clusters: list[dict], items: list[dict], ov: dict) -> list[dict]
     """Return clusters reordered so the pinned story leads. `query` promotes the best-matching
     cluster (pulling an extra targeted feed so it still gets real multi-source coverage);
     `url`+`headline` injects a synthetic one-item cluster."""
+
     query = (ov.get("query") or "").strip()
     if query:
-        merged = _merge_items(items, fetch_feed(query))
+        # Pull FRESH targeted coverage of the pinned subject. Was windowless, which surfaced old
+        # canonical articles for the phrase and froze/regressed the pin; when:2d matches the
+        # FEED_QUERIES cadence so the pin's cluster pool is today's coverage.
+        merged = _merge_items(items, fetch_feed(f"{query} when:2d"))
         clusters = cluster_items(merged)
         qkw = keywords(query)
         qnorm = normalize(query)
-        best_i, best_sim = 0, -1.0
-        for i, cl in enumerate(clusters):
+
+        def _match(cl: dict) -> float:
             sim = jaccard(qkw, cl["keywords"])
             if qnorm and qnorm in normalize(cl["headline"]):
                 sim += 0.5  # nudge an exact phrase match ahead of a loose keyword overlap
+            return sim
+
+        # Prefer the best-matching FRESH cluster so the pin tracks today's coverage, not an old
+        # canonical match; fall back to the best match overall only if the subject is quiet today
+        # (a hard pin still shows its story, timeline filled by enrich_lead's history windows).
+        best_i, best_sim = -1, 0.0
+        for i, cl in enumerate(clusters):
+            if not cl.get("fresh", True):
+                continue
+            sim = _match(cl)
             if sim > best_sim:
                 best_i, best_sim = i, sim
-        if clusters and best_sim > 0:
+        if best_i < 0:  # no fresh cluster matched — fall back to the best match overall
+            for i, cl in enumerate(clusters):
+                sim = _match(cl)
+                if sim > best_sim:
+                    best_i, best_sim = i, sim
+        if clusters and best_i >= 0 and best_sim > 0:
             clusters.insert(0, clusters.pop(best_i))
         print(f"  override: pinned lead by query {query!r} (match={best_sim:.2f})")
         return clusters

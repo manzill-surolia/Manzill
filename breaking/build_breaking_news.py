@@ -66,7 +66,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "27"
+RENDER_VERSION = "28"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -1158,24 +1158,19 @@ def _force_lead(clusters: list[dict], items: list[dict], ov: dict) -> list[dict]
                 sim += 0.5  # nudge an exact phrase match ahead of a loose keyword overlap
             return sim
 
-        # Prefer the best-matching FRESH cluster so the pin tracks today's coverage, not an old
-        # canonical match; fall back to the best match overall only if the subject is quiet today
-        # (a hard pin still shows its story, timeline filled by enrich_lead's history windows).
-        best_i, best_sim = -1, 0.0
-        for i, cl in enumerate(clusters):
-            if not cl.get("fresh", True):
-                continue
-            sim = _match(cl)
-            if sim > best_sim:
-                best_i, best_sim = i, sim
-        if best_i < 0:  # no fresh cluster matched — fall back to the best match overall
-            for i, cl in enumerate(clusters):
-                sim = _match(cl)
-                if sim > best_sim:
-                    best_i, best_sim = i, sim
-        if clusters and best_i >= 0 and best_sim > 0:
-            clusters.insert(0, clusters.pop(best_i))
-        print(f"  override: pinned lead by query {query!r} (match={best_sim:.2f})")
+        # Lead with the strongest SUBSTANTIAL cluster about the subject. Rank on-subject clusters by
+        # the newsworthiness score (severity + sources + recency), NOT raw keyword overlap — jaccard
+        # favours thin single-article clusters that Groq can't write up (empty page). Prefer fresh;
+        # fall back to the best on-subject cluster overall if none are fresh (hard pin still shows it).
+        on_subject = [cl for cl in clusters if _match(cl) > 0]
+        pool = [cl for cl in on_subject if cl.get("fresh", True)] or on_subject
+        if pool:
+            top = max(pool, key=lambda cl: cl["score"])
+            clusters = [top] + [cl for cl in clusters if cl is not top]
+            print(f"  override: pinned lead by query {query!r} "
+                  f"(match={_match(top):.2f}, score={top['score']:.1f}, sources={len(top['items'])})")
+        else:
+            print(f"  override: no cluster matched query {query!r}; using auto rank")
         return clusters
 
     url = (ov.get("url") or "").strip()
@@ -1344,7 +1339,16 @@ def build() -> None:
     # Safety net: a single-source story can still come back with one development — expand it into a
     # relative-labelled arc from the already-sourced key_facts/what_next so the timeline is never a
     # lone entry (no fabricated times or facts).
+    
     ensure_timeline_depth(lead)
+
+    # Never overwrite a good page with a blank one: if the AI came back with no body and no timeline
+    # (e.g. a thin cluster it couldn't write up), keep the last rendered page instead of publishing
+    # an empty "developing" shell. A brand-new day (no prior lead) still falls through to render.
+    if (not (lead.get("analysis") or "").strip() and not lead.get("developments")
+            and OUT_HTML.exists() and state.get("lead")):
+        print("AI lead came back empty; keeping last good page (no commit).")
+        return
 
     state.update(
         {

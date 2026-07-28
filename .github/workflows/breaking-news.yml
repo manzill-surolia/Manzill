@@ -4,10 +4,17 @@ name: Breaking News Update
 # Scheduled workflows only run from the default branch, so the cron begins
 # once this file is merged to main. Use "Run workflow" (workflow_dispatch)
 # to test on demand before then.
+#
+# Minutes are deliberately OFF the hour boundary. GitHub queues scheduled runs
+# globally and drops them under load, and :00/:20/:40 are the most contended
+# slots — at "*/20" only ~18% of requested runs actually landed (25 of ~141 over
+# 47h), with gaps up to 3h. Odd minutes are less contended. GitHub still makes no
+# delivery guarantee, so the generator treats a run as best-effort: it refreshes
+# the page's "अंतिम जाँच" stamp on every run that does land.
 
 on:
   schedule:
-    - cron: "*/20 * * * *"
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
     inputs:
       force_query:

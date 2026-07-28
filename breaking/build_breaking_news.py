@@ -67,7 +67,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "32"
+RENDER_VERSION = "33"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -134,6 +134,27 @@ ORG_HI = {
     "ips": "आईपीएस", "ias": "आईएएस", "ras": "आरएएस", "sho": "एसएचओ", "dsp": "डीएसपी",
     "sdm": "एसडीएम", "sp": "एसपी", "dm": "डीएम", "cm": "मुख्यमंत्री", "pm": "प्रधानमंत्री",
     "mla": "विधायक", "acp": "एसीपी", "ssp": "एसएसपी", "adg": "एडीजी", "dgp": "डीजीपी",
+}
+
+# Literal-translation traps: Hindi the model produces by translating an English phrase word-by-word,
+# which is already Devanagari (so to_hindi's Latin strip never sees it) but means something else
+# entirely. "groundbreaking ceremony" came back as "भूस्खलन समारोह" — भूस्खलन is a LANDSLIDE — on a
+# live Jaipur Metro headline. Matched longest-first, and only in two shapes that cannot be a real
+# landslide:
+#   (a) the explicit compound — "भूस्खलन समारोह/कार्यक्रम";
+#   (b) भूस्खलन governed by करना ("भूस्खलन किया/करने/करेंगे") — a landslide is a thing that HAPPENS
+#       (भूस्खलन हुआ), never something an agent PERFORMS, so the verb form is always the mistranslation.
+# Bare भूस्खलन is deliberately absent: a genuine landslide story must still be able to say it.
+TERM_HI = {
+    "भूस्खलन समारोह": "शिलान्यास समारोह",
+    "भूस्खलन कार्यक्रम": "शिलान्यास कार्यक्रम",
+    "भूस्खलन का समारोह": "शिलान्यास समारोह",
+    "भूस्खलन किया": "शिलान्यास किया",
+    "भूस्खलन करने": "शिलान्यास करने",
+    "भूस्खलन करेंगे": "शिलान्यास करेंगे",
+    "भूस्खलन कर ": "शिलान्यास कर ",
+    "भूमि तोड़ समारोह": "शिलान्यास समारोह",
+    "जमीन तोड़ समारोह": "शिलान्यास समारोह",
 }
 
 # --------------------------------------------------------------------------- #
@@ -700,7 +721,8 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "मर्यादा: केवल स्रोतों में मौजूद तथ्य; किसी नामित व्यक्ति/पार्टी पर मनगढ़ंत आरोप, राशि "
         "या तथ्य कभी न गढ़ें। भाषा (कठोर): हर दृश्य फ़ील्ड पूर्णतः देवनागरी — कोई रोमन/अंग्रेज़ी अक्षर या "
         "संक्षिप्ति नहीं (जैसे JDA→जयपुर विकास प्राधिकरण, BJP→भाजपा, ED→ईडी); किसी इनपुट फ़ील्ड का नाम/टैग "
-        "कोष्ठक में कभी नहीं ('(analysis)', '(lead_story)' वर्जित)। केवल event_type अंग्रेज़ी "
+        "कोष्ठक में कभी नहीं ('(analysis)', '(lead_story)' वर्जित)। शब्दशः अनुवाद नहीं "
+        "(groundbreaking = शिलान्यास, भूस्खलन नहीं)। केवल event_type अंग्रेज़ी "
         "enum में। सिर्फ़ मान्य JSON लौटाएँ।"
     )
     user = {
@@ -716,11 +738,12 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
                              "सनसनी-रहित; तरफ़दारी/निंदा या मनगढ़ंत आलोचना नहीं",
             "event_type": "one of: politics, election, government, civic, protest, court, party, "
                           "administration, development, other",
-            "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं), 3-4 पैराग्राफ: पहला पैराग्राफ जवाबदेही/"
-                        "विफलता के पहलू से शुरू हो (यदि स्रोतों में हो, हवाले से) वरना सबसे नई/बड़ी ठोस घटना से "
-                        "(उल्टा पिरामिड); फिर पृष्ठभूमि, कौन/कहाँ, क्या हुआ, शुरुआत से अब तक का घटनाक्रम, "
+            "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं), 3-4 पैराग्राफ। शुरुआत जवाबदेही/"
+                        "विफलता के पहलू से हो (यदि स्रोतों में हो, हवाले से) वरना सबसे नई/बड़ी ठोस घटना से "
+                        "(उल्टा पिरामिड); आगे पृष्ठभूमि, कौन/कहाँ, क्या हुआ, शुरुआत से अब तक का घटनाक्रम, "
                         "मौजूदा स्थिति, और असर; कोई भी दावा/माँग/प्रतिक्रिया हवाले से "
-                        "('पुलिस/विपक्ष/नागरिकों के अनुसार'), अपनी राय कभी नहीं; पैराग्राफ \\n\\n से अलग",
+                        "('पुलिस/विपक्ष/नागरिकों के अनुसार'), अपनी राय कभी नहीं; पैराग्राफ \\n\\n से अलग, "
+                        "हर पैराग्राफ सीधे खबर के वाक्य से शुरू (क्रमांक/लेबल कभी नहीं)",
             "key_facts": "6-8 हिंदी बिंदुओं की array — हर बिंदु एक स्वाभाविक पूरा वाक्य (कौन · कहाँ · "
                          "क्या हुआ · क्या नतीजा/कार्रवाई); डैश या कॉमा से जोड़ी फ़ील्ड-सूची नहीं, और मनगढ़ंत "
                          "तथ्य/धारा नहीं",
@@ -868,6 +891,19 @@ def _hours_since(iso: str | None, now: datetime) -> float:
     if not iso:
         return 1e9
     return _days_ago(iso, now) * 24.0
+
+
+def _iso_or(iso: str | None, fallback: datetime) -> datetime:
+    """Parse a stored ISO timestamp, falling back to `fallback` when it is missing or malformed —
+    e.g. a state file written before `last_checked` existed. Used for the page's two time stamps
+    (see render), where a bad value must degrade to "now" rather than crash the render."""
+    if not iso:
+        return fallback
+    try:
+        dt = datetime.fromisoformat(iso)
+    except ValueError:
+        return fallback
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
 
 
 # Cross-run "same story" matching. A slightly looser threshold and larger keyword memory than the
@@ -1300,20 +1336,28 @@ def build() -> None:
         "|".join(sorted({normalize(i["title"]) for i in top["items"] if i["title"]})).encode()
     ).hexdigest()[:16]
 
-    # Skip when the top-story feed is unchanged AND already rendered by this output
-    # version (no Groq call, no commit). A RENDER_VERSION bump forces a one-time re-render.
+    # Skip the REWRITE when the top-story feed is unchanged AND already rendered by this output
+    # version (no Groq call). A RENDER_VERSION bump forces a one-time re-render.
     # An active override always re-renders so the pinned story takes effect immediately.
     # Exception: never sit frozen past MAX_STALE_HOURS — a single-source lead's title set never
-    # changes, so without this the page and its "अंतिम अपडेट" stamp would stall for the whole
-    # FRESH_LEAD_HOURS window. Once stale we proceed anyway to re-rank, re-enrich and re-stamp.
+    # changes, so without this the page would stall on a stale lead for the whole
+    # FRESH_LEAD_HOURS window. Once stale we proceed anyway to re-rank, re-enrich and re-write.
     feed_changed = feed_hash != state.get("last_feed_hash")
     up_to_date = state.get("render_version") == RENDER_VERSION
     stale_h = _hours_since(state.get("last_updated"), now)
     too_stale = stale_h >= MAX_STALE_HOURS
     if (OUT_HTML.exists() and state.get("lead") and not feed_changed
             and up_to_date and not override and not too_stale):
+        # Nothing new to SAY, but the run did happen — record it as a heartbeat and re-render so
+        # the page can show "अंतिम जाँच" (last checked) next to "अंतिम अपडेट" (last content change).
+        # Without this the page looks dead to a reader whenever coverage is quiet: runs land hours
+        # apart (GitHub throttles the cron heavily), so a skipped run left the stamp frozen for
+        # 4h+ with everything green. Cheap — render() is local; no Groq call, no invented content.
         print(f"No change in top-story feed and page is fresh ({stale_h:.1f}h old); "
-              "skipping update (no commit).")
+              "keeping the story, refreshing the अंतिम जाँच stamp only.")
+        state["last_checked"] = now.isoformat()
+        render(state, now)
+        save_state(state)
         return
 
     # Accumulate EVERY local story's multi-day history — not just the lead — so ongoing stories keep
@@ -1380,6 +1424,7 @@ def build() -> None:
         {
             "ist_day": ist_day,
             "last_updated": now.isoformat(),
+            "last_checked": now.isoformat(),
             "last_feed_hash": feed_hash,
             "render_version": RENDER_VERSION,
             "lead": lead,
@@ -1534,6 +1579,22 @@ _PROVENANCE_TAGS = {
 }
 _LATIN_RE = re.compile(r"[A-Za-z]")
 _PAREN_RE = re.compile(r"[（(]\s*([^()（）]*?)\s*[)）]")
+# The model sometimes copies the schema's own structural labels into the prose, so a paragraph opens
+# "पहला पैराग्राफ — राज्य सरकार पर…" instead of the sentence itself. _PROVENANCE_TAGS only catches the
+# Latin, parenthesised form of that mistake; this catches the Devanagari ordinal form. MULTILINE so it
+# fires at the head of EVERY paragraph, not just the start of the field.
+_PARA_LABEL_RE = re.compile(
+    # Horizontal whitespace only ([^\S\n], not \s) — \s would swallow the blank line BETWEEN
+    # paragraphs and collapse the \n\n breaks that render() splits the body on.
+    r"^[^\S\n]*"
+    r"(?:पहला|पहली|पहले|दूसरा|दूसरी|दूसरे|तीसरा|तीसरी|तीसरे|चौथा|चौथी|चौथे"
+    r"|पाँचवाँ|पाँचवीं|पांचवां|पांचवीं|अंतिम)\s*"
+    r"(?:पैराग्राफ|पैरा|अनुच्छेद|खंड)\s*"
+    r"[—–\-:.)]+\s*",
+    re.MULTILINE,
+)
+# Longest-first so "भूस्खलन समारोह" wins over any shorter key that overlaps it.
+_TERM_RE = re.compile("|".join(re.escape(k) for k in sorted(TERM_HI, key=len, reverse=True)))
 # Whole-token match of a known acronym/org (Latin boundaries so digits/dates are untouched).
 _ORG_RE = re.compile(
     r"(?<![A-Za-z])(" + "|".join(re.escape(k) for k in sorted(ORG_HI, key=len, reverse=True)) + r")(?![A-Za-z])",
@@ -1545,13 +1606,18 @@ def to_hindi(text: str) -> str:
     """Force a visible AI text field to Devanagari-only.
 
     The /breaking page must never show English. The model sometimes (a) appends its input field
-    name as a fake citation — '(analysis)', '(lead_story)', '(other_stories)' — and (b) leaves
-    English acronyms (JDA, BJP, ED, ACB, FIR…) in the prose. This deterministic pass, applied to
-    every visible field in _lead_from_ai, guarantees a clean page regardless of the model:
-      1. drop provenance/Latin parenthetical tags — '(analysis)', '(JDA)', '(लीड स्रोत)';
-      2. rewrite known acronyms to their conventional Hindi form (ORG_HI);
-      3. strip any residual Latin run (unknown English) — 'not allowed at all';
-      4. tidy whitespace, empty brackets and stray space before Hindi punctuation.
+    name as a fake citation — '(analysis)', '(lead_story)', '(other_stories)', (b) copies the
+    schema's structural labels into the prose — 'पहला पैराग्राफ — …', (c) leaves English acronyms
+    (JDA, BJP, ED, ACB, FIR…) in the prose, and (d) translates an English phrase word-by-word into
+    Devanagari that means something else ('groundbreaking ceremony' → 'भूस्खलन समारोह', i.e. a
+    LANDSLIDE). This deterministic pass, applied to every visible field in _lead_from_ai,
+    guarantees a clean page regardless of the model:
+      1. drop echoed paragraph labels at the head of any paragraph — 'दूसरा पैराग्राफ —';
+      2. drop provenance/Latin parenthetical tags — '(analysis)', '(JDA)', '(लीड स्रोत)';
+      3. correct known literal-translation traps (TERM_HI);
+      4. rewrite known acronyms to their conventional Hindi form (ORG_HI);
+      5. strip any residual Latin run (unknown English) — 'not allowed at all';
+      6. tidy whitespace, empty brackets and stray space before Hindi punctuation.
     Numbers and dates (10-12, 9:32) are preserved; newlines (paragraph breaks) are kept."""
     if not text:
         return text
@@ -1566,7 +1632,9 @@ def to_hindi(text: str) -> str:
             return ""
         return m.group(0)
 
+    text = _PARA_LABEL_RE.sub("", text)
     text = _PAREN_RE.sub(_drop_paren, text)
+    text = _TERM_RE.sub(lambda m: TERM_HI[m.group(0)], text)
     text = _ORG_RE.sub(lambda m: ORG_HI[m.group(1).lower()], text)
     text = _LATIN_RE.sub("", text)               # strip any leftover English letters
     text = re.sub(r"[（(]\s*[)）]", "", text)      # drop now-empty brackets
@@ -1737,7 +1805,16 @@ BRAND_SUFFIX = "ब्रेकिंग जयपुर न्यूज़"
 def render(state: dict, now: datetime) -> None:
     lead = state.get("lead") or {}
     other_stories = state.get("other_stories") or []
-    updated_ist = _hindi_datetime(now)
+    # Two distinct stamps, so a quiet news hour can't be mistaken for a dead pipeline:
+    #   अंतिम अपडेट = when the STORY last changed (state["last_updated"]);
+    #   अंतिम जाँच  = when the bot last checked the feeds (state["last_checked"], every run).
+    # Falls back to `now` for a first render / pre-heartbeat state file. The check stamp is hidden
+    # when it isn't meaningfully newer than the update stamp — no point showing both on a run that
+    # just rewrote the page.
+    updated_ist = _hindi_datetime(_iso_or(state.get("last_updated"), now))
+    checked_dt = _iso_or(state.get("last_checked"), now)
+    checked_ist = _hindi_datetime(checked_dt)
+    show_checked = checked_ist != updated_ist
 
     headline = lead.get("headline") or "जयपुर: ताज़ा खबरें अपडेट हो रही हैं"
     headline_html = esc(headline)
@@ -1891,6 +1968,8 @@ def render(state: dict, now: datetime) -> None:
         "{{TIMELINE_NOTE}}": esc(tl_note),
         "{{OTHER_STORIES}}": other_section,
         "{{UPDATED_IST}}": esc(updated_ist),
+        "{{CHECKED_IST}}": (f'<span class="checked">अंतिम जाँच {esc(checked_ist)}</span>'
+                            if show_checked else ""),
         "{{UPDATE_COUNT}}": esc(update_count),
         "{{LDJSON}}": ld_json,
     }
@@ -2433,6 +2512,10 @@ section.feed { margin-bottom: 36px; }
 .livebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 8px; }
 .livebar .brand-link { margin-left: auto; color: var(--brand); font-weight: 800; font-size: .9rem; }
 .updated { font-size: .82rem; color: var(--muted); }
+/* "अंतिम जाँच" — shown only when the bot checked more recently than the story last changed, so a
+   quiet news hour reads as "checked, nothing new" instead of a frozen page. Secondary to अंतिम अपडेट. */
+.checked { font-size: .74rem; color: var(--muted); opacity: .75; }
+.checked::before { content: "·"; margin-right: 6px; opacity: .6; }
 .editorial-card.fade-in { margin-bottom: 26px; }
 ul.timeline { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .tl-item {
@@ -2531,6 +2614,7 @@ ul.facts li { margin: 0 0 8px; line-height: 1.6; }
     <main>
       <div class="livebar">
         <span class="updated">अंतिम अपडेट {{UPDATED_IST}}</span>
+        {{CHECKED_IST}}
         <button class="refresh-btn" type="button" onclick="location.reload()" aria-label="रिफ्रेश">&#8635; रिफ्रेश</button>
         <a class="brand-link" href="https://news.manzill.com">जयपुर न्यूज़</a>
       </div>

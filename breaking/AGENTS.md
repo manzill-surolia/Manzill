@@ -34,7 +34,9 @@ hand-edit `index.html` (it is overwritten each run). Full spec + operator guide:
 
 ## How it builds & deploys
 
-`build_breaking_news.py` → `../.github/workflows/breaking-news.yml` (cron `*/20` + manual dispatch).
+`build_breaking_news.py` → `../.github/workflows/breaking-news.yml` (cron `7,27,47` + manual
+dispatch — odd minutes because GitHub drops most scheduled runs queued at the contended `:00/:20/:40`
+slots; expect runs **hours** apart in practice, not every 20 minutes).
 The page is a **single-story political-news desk for Jaipur**: it covers ONE story at a time — the
 top fresh Jaipur **political** story of the day. Flow: fetch Google News RSS (Jaipur
 breaking + political queries + wider-window backfill) → **drop digest/roundup items** (`is_roundup`,
@@ -54,7 +56,11 @@ steps, not one-liners; a single-source scoop is padded from its own `key_facts`/
 fabricated times/facts → render `index.html` (+ RSS + news sitemap), commit only on change. A story
 stays eligible to lead for `FRESH_LEAD_HOURS` (20) so a day-old one-off ages out, and the "feed
 unchanged → skip" gate is overridden once the page is older than `MAX_STALE_HOURS` (3) so it never
-freezes on a stale lead. On a day with no fresh Jaipur **political** story the **last page is kept**
+freezes on a stale lead. A skipped run is **not** a no-op: it still re-renders and commits a
+refreshed `last_checked`, so the page carries **two** stamps — **अंतिम अपडेट** (when the story last
+changed) and **अंतिम जाँच** (when the bot last looked, shown only when it is newer). Without that a
+quiet news hour plus a dropped cron made a healthy page look dead for 4h+. On a day with no fresh
+Jaipur **political** story the **last page is kept**
 rather than headlining a stale or non-political item. Only genuinely-sourced stories are ranked up;
 the AI never fabricates (`POLITICAL_KEYWORDS`, `CEREMONIAL_KEYWORDS`, `ROUNDUP_MARKERS` are
 top-of-file config; there is **no** hardcoded "negative" keyword list — the AI judges the angle).
@@ -97,7 +103,12 @@ The AI's `key_facts`/`developments` arrays are defensively coerced (`_ai_str`/`_
 malformed (nested) response never dumps raw structures onto the page. **Devanagari-only is enforced
 in code**, not just prompted: `to_hindi()` (with the `ORG_HI` acronym map) strips every English
 word/acronym and the model's `(analysis)`/`(lead_story)` field-name tags from all visible fields in
-`_lead_from_ai`. Needs the repo secret **`GROQ_API_KEY`** (without it, a Hindi holding page shows).
+`_lead_from_ai`. It also strips **echoed structural labels** (`पहला पैराग्राफ —`, which the model
+copies out of the `analysis` schema text) and corrects **literal-translation traps** via `TERM_HI`
+(`भूस्खलन समारोह` → `शिलान्यास समारोह`; भूस्खलन is a *landslide*, not a groundbreaking). Both are
+Devanagari, so the Latin-based guards never saw them — add new traps to `TERM_HI`, in the compound
+form only, so a genuine landslide story can still use the word. Needs the repo secret
+**`GROQ_API_KEY`** (without it, a Hindi holding page shows).
 
 ## Daily archive snapshots
 

@@ -67,7 +67,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "33"
+RENDER_VERSION = "34"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -756,7 +756,9 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
                                         "पर आधारित सवाल; संस्था-स्तर, नामित व्यक्ति पर मनगढ़ंत आरोप नहीं",
             "what_next": "1-2 हिंदी वाक्य — आगे की अपेक्षित प्रक्रिया या घटनाक्रम (जाँच/सुनवाई/अगला कदम), "
                          "तथ्यात्मक व हवाले से; अपनी राय/उपदेश नहीं",
-            "sources_hi": "हिंदी एक-पंक्ति शीर्षकों की array — lead_sources_en के समान क्रम व संख्या",
+            "sources_hi": "{title, summary} की array हिंदी में — lead_sources_en के समान क्रम व "
+                          "संख्या; title एक-पंक्ति शीर्षक, summary उसी रिपोर्ट ने क्या बताया इसकी एक "
+                          "तथ्यात्मक पंक्ति (developments की नकल नहीं)",
             "other_stories": "{headline, summary} की array हिंदी में — other_stories_en के समान क्रम व "
                              "संख्या; हर summary एक तथ्यात्मक हार्ड-न्यूज़ पंक्ति",
         },
@@ -1490,14 +1492,24 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
     sources_hi = ai.get("sources_hi") or []
     sources = []
     for i, s in enumerate(src_objs):
-        hi = None
-        if i < len(sources_hi) and isinstance(sources_hi[i], str) and sources_hi[i].strip():
-            hi = to_hindi(sources_hi[i].strip()) or None
+        # sources_hi is {title, summary} (so the स्रोत card can carry a description like the
+        # यह भी ब्रेकिंग cards do), but a bare title string is still accepted: a model that answers in
+        # the older shape then renders title-only cards instead of losing every source. Same
+        # dict-or-str tolerance as add_dev above.
+        raw = sources_hi[i] if i < len(sources_hi) else None
+        if isinstance(raw, dict):
+            hi = _ai_str(raw.get("title") or raw.get("headline") or "") or None
+            summary_hi = _ai_str(raw.get("summary") or "")
+        elif isinstance(raw, str):
+            hi, summary_hi = _ai_str(raw), ""
+        else:
+            hi, summary_hi = None, ""
         # Drop sources the AI didn't give a real Hindi title — a blank/pale card is worse than one
-        # fewer source (benchmark: varied NAMED outlets, each with a real Hindi title).
+        # fewer source (benchmark: varied NAMED outlets, each with a real Hindi title). A missing
+        # SUMMARY is not a reason to drop: the card just renders title-only, as other_stories does.
         if not hi:
             continue
-        sources.append({"title_hi": hi, "url": s["url"],
+        sources.append({"title_hi": hi, "summary_hi": summary_hi, "url": s["url"],
                         "source": s["source"], "published": s["published"]})
 
     lead = {
@@ -1868,14 +1880,18 @@ def render(state: dict, now: datetime) -> None:
         '      </section>'
     ) if what_next else ""
 
-    # Sources — Hindi titles; links open in the SAME tab.
+    # Sources — Hindi title, then what that report said, then "publisher · time". Same card shape as
+    # the यह भी ब्रेकिंग grid below (.card-text .desc is already styled, 3-line clamp); the description
+    # is omitted when the AI gave none, so a summary-less source never renders an empty <p>.
+    # Links open in the SAME tab.
     sources = lead.get("sources", [])
     if sources:
         source_items = "\n".join(
             f'<div class="card-text fade-in">'
             f'<a href="{esc(s["url"])}" rel="nofollow">'
             f'<h3>{esc(s.get("title_hi") or hindi_source(s.get("source", "")) or "ताज़ा रिपोर्ट")}</h3>'
-            f'<div class="info">{_src_meta(hindi_source(s.get("source", "")), _src_time(s))}</div>'
+            + (f'<p class="desc">{esc(s["summary_hi"])}</p>' if s.get("summary_hi") else "")
+            + f'<div class="info">{_src_meta(hindi_source(s.get("source", "")), _src_time(s))}</div>'
             f'</a></div>'
             for s in sources
         )

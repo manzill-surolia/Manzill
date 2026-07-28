@@ -41,14 +41,14 @@ an operator guide.
   (crime, accident, weather) is dropped from the lead race by `filter_political` / `is_political`.
   The lead is the fresh, non-ceremonial political cluster **the most media outlets are covering**
   (`apply_lead`). Ceremonial/feel-good items are kept out of the lead slot.
-- **Ranking — accountability-first, then coverage:** the desk is a watchdog. Among the fresh
-  political clusters it leads with a **widely-covered accountability/critical** story — media flagging
-  the Jaipur/Rajasthan government's delay, scam, probe, failure or opposition/citizen criticism
-  (`is_negative`), when it clears `NEGATIVE_MIN_SOURCES` (2) distinct outlets. Otherwise the
-  **most-covered** political story leads (and still gets the AI critique below). Within each set,
-  distinct source count = the "mode" governs; recency (0..1) only breaks ties. Coverage score
-  `cluster_items`: `score = sources × SOURCE_WEIGHT + recency` (the old severity tier that made crime
-  outrank politics was removed in PR #55).
+- **Ranking — coverage selects the story, the AI supplies the negativity:** the **most-covered**
+  fresh political story leads (`apply_lead`; distinct source count = the "mode" governs, recency
+  breaks ties). There is **no hardcoded "negative" keyword list** — the desk is still a watchdog, but
+  the AI reads the chosen story's sources and **leads its headline/analysis with the accountability
+  angle** (delay/cost/criticism/failure) when one is present, and fills the "जवाबदेही के सवाल"
+  critique. Coverage score `cluster_items`: `score = sources × SOURCE_WEIGHT + recency` (the severity
+  tier that made crime outrank politics was removed in PR #55; the keyword `is_negative` selector from
+  PR #56 was removed in favour of AI framing).
 - **Voice — hard news, balanced:** the lead is written as factual, sensation-free breaking-news
   reportage. Any claim, allegation or demand is **attributed** to the relevant side ("पुलिस के
   अनुसार", "विपक्ष ने कहा", "नागरिकों ने माँग की"); the page never adds its own opinion or takes a
@@ -125,18 +125,20 @@ it; the story body follows directly. Section order below the header:
    **institution-level**, never a fabricated fact/figure or a crime accusation against a named private
    individual. Carries a "उपलब्ध तथ्यों पर आधारित विश्लेषणात्मक सवाल" disclaimer so it reads as analysis.
 6. **आगे क्या** — short outlook.
-7. **स्रोत** — source cards (Hindi titles, same-tab links). These come from the timeline arc's own
-   events (`arc_sources` over the घटनाक्रम points), so the source links always match the timeline
-   shown; they fall back to the lead cluster's own sources only if the arc yields none.
+7. **स्रोत** — **publisher-led** source cards (the outlet name is the card title, e.g. टाइम्स ऑफ
+   इंडिया, with the date; same-tab links). Deduped by URL **and** normalized title (`arc_sources`) so a
+   story isn't listed twice (fixes tracking-suffix duplicate URLs), and only **named** outlets show
+   (blank / "Google News" dropped). They come from the timeline arc's own events over the घटनाक्रम
+   points, falling back to the lead cluster's own sources if the arc yields none.
 8. **यह भी ब्रेकिंग** ("is also breaking") — the day's other **fresh Jaipur** stories, in score
    order (`order_secondary`). Only fresh, non-ceremonial clusters show; a festival never fills the
    breaking slot. Archive-only backfill items never show here; an empty pool renders no section.
-   **Lead selection (`apply_lead`):** the political gate (`filter_political`) runs first; then among
-   the fresh, non-ceremonial political clusters the desk leads with a **widely-covered accountability/
-   critical** story (`is_negative` + `NEGATIVE_MIN_SOURCES`) when one exists, else the **most-covered**
-   political cluster. Every kept story already names Jaipur (`is_jaipur`). On a day with no fresh
-   political story the list is empty and the last page is kept. Coverage score:
-   `sources × SOURCE_WEIGHT + recency` (distinct media outlets govern within each set, recency breaks ties).
+   **Lead selection (`apply_lead`):** the political gate (`filter_political`) runs first; then the
+   **most-covered** fresh, non-ceremonial political cluster leads. Every kept story already names
+   Jaipur (`is_jaipur`). On a day with no fresh political story the list is empty and the last page is
+   kept. Coverage score: `sources × SOURCE_WEIGHT + recency` (distinct media outlets govern, recency
+   breaks ties). Negativity is **not** a keyword gate — the AI leads the chosen story's headline/
+   analysis with its accountability angle (see the जवाबदेही-के-सवाल critique and the Groq prompt).
 
 ### Multi-day tracking
 - A rolling **30-day archive** (`breaking/data/archive.json`) accumulates each ongoing

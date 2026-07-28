@@ -67,7 +67,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "30"
+RENDER_VERSION = "31"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -217,38 +217,6 @@ SERIOUS_WORDS = [
     "lathi charge", "blast", "bomb", "firing", "violence", "attack", "hospitalised", "hospitalized",
 ]
 
-# The "fourth-pillar" / accountability signal — media criticising or flagging the incompetence of the
-# Jaipur (local / Rajasthan-seated) government. A political cluster carrying any of these is preferred
-# for the lead when it is also widely covered (see is_negative / apply_lead / NEGATIVE_MIN_SOURCES).
-# NOTE: matched against normalize()d text, so all entries are lowercase ascii with NO hyphens
-# (normalize turns "anti-corruption" into "anti corruption"). Ambiguous singletons (blast/storm/
-# charge/attack/target) are deliberately excluded so crime/weather stories aren't mis-tagged.
-NEGATIVE_KEYWORDS = [
-    # delayed / stalled projects & services
-    "delay", "delayed", "delays", "stalled", "stuck", "pending", "incomplete", "overrun",
-    "overdue", "unfinished", "cost overrun", "behind schedule", "missed deadline", "long wait",
-    # corruption / probe / financial wrongdoing
-    "scam", "scandal", "ghotala", "corruption", "corrupt", "bribe", "bribery", "kickback",
-    "embezzlement", "embezzle", "misappropriation", "irregularities", "irregularity", "misuse",
-    "chargesheet", "charge sheet", "fir against", "probe", "inquiry", "enquiry", "investigation",
-    "acb", "anti corruption", "cag", "audit", "vigilance", "lokayukta",
-    # criticism / verbal political attack
-    "slams", "slammed", "slam", "hits out", "hit out", "lashes out", "flays", "flayed", "cornered",
-    "criticism", "criticised", "criticized", "criticise", "condemns", "condemned", "blames",
-    "blamed", "accuses", "accused", "alleged", "allegation", "allegations", "backlash", "uproar",
-    "outrage", "controversy", "flak", "row over",
-    # protest-against / political heat
-    "protest against", "protests against", "oppose", "opposes", "dissent", "gherao", "morcha",
-    "black flags", "effigy", "effigies", "boycott", "walkout", "no confidence", "resignation",
-    "step down", "adjournment motion",
-    # failure / incompetence / civic neglect
-    "fail", "failed", "failure", "mismanagement", "mismanaged", "negligence", "negligent", "lapse",
-    "lapses", "apathy", "neglect", "neglected", "unfulfilled", "broken promise", "u turn",
-    "incompetence", "incompetent", "inefficiency", "inefficient", "maladministration",
-    "misgovernance", "anti people", "crisis", "chaos", "plight", "woes", "grievance", "grievances",
-    "ignored", "waterlogging", "potholes", "pothole", "garbage", "encroachment",
-]
-
 # Ceremonial / feel-good news that must not lead the "breaking" slot (see is_ceremonial &
 # apply_lead). Only demoted when the cluster carries none of SERIOUS_WORDS — a stampede or clash
 # *at* a procession/rally is never treated as ceremonial.
@@ -288,10 +256,6 @@ _ROUNDUP_LEADIN = ("news", "today", "khabar", "samachar", "roundup", "headline",
 # equally-covered stories. Ceremonial/feel-good items are excluded by the gate in apply_lead /
 # order_secondary rather than penalised, so there is no score penalty term.
 SOURCE_WEIGHT = 100.0     # each extra covering outlet outranks any recency gap (recency is always <=1)
-# A NEGATIVE/accountability story must be this widely covered to PREEMPT the most-covered political
-# story as the lead (the user's "is it widely covered" step). Below this it stays in the pool but the
-# most-covered political story leads (which then still gets the AI accountability critique). Tunable.
-NEGATIVE_MIN_SOURCES = 2
 # A cluster may LEAD ("breaking now") only if its newest item is this fresh. Older clusters
 # (e.g. pulled by the wider-window backfill queries) still seed the archive/timeline but are
 # never presented as breaking. Kept moderate (was 36) so a day-old one-off story ages out of the
@@ -411,21 +375,6 @@ def is_political(cluster: dict) -> bool:
     if any(ph in text for ph in _POLITICAL_PHRASES):
         return True
     return bool(set(text.split()) & _POLITICAL_TOKENS)
-
-
-# Accountability matchers, same scheme as the political ones (exact tokens + phrase substrings).
-_NEGATIVE_TOKENS = {kw for kw in NEGATIVE_KEYWORDS if " " not in kw}
-_NEGATIVE_PHRASES = [kw for kw in NEGATIVE_KEYWORDS if " " in kw]
-
-
-def is_negative(cluster: dict) -> bool:
-    """True if the cluster's coverage criticises / flags the incompetence of the Jaipur government
-    (delay, scam, probe, criticism, protest-against, failure…). Not a gate — a ranking preference:
-    apply_lead leads with a widely-covered negative political story when one is fresh."""
-    text = " " + _cluster_text(cluster) + " "
-    if any(ph in text for ph in _NEGATIVE_PHRASES):
-        return True
-    return bool(set(text.split()) & _NEGATIVE_TOKENS)
 
 
 def is_ceremonial(cluster: dict) -> bool:
@@ -570,7 +519,6 @@ def cluster_items(items: list[dict], threshold: float = 0.28) -> list[dict]:
         age_h = max((now_utc() - newest).total_seconds() / 3600, 0.0)
         recency = max(0.0, 24.0 - age_h) / 24.0  # 1.0 = brand new, 0 = ~24h old
         cl["ceremonial"] = is_ceremonial(cl)       # feel-good item that must not lead
-        cl["negative"] = is_negative(cl)           # media criticising / flagging govt incompetence
         cl["fresh"] = age_h <= FRESH_LEAD_HOURS    # lead/secondary eligibility (vs archive-only)
         # The lead is the political Jaipur story the MOST outlets are covering. Coverage GOVERNS;
         # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are
@@ -615,17 +563,15 @@ def filter_political(clusters: list[dict]) -> list[dict]:
 
 
 def apply_lead(clusters: list[dict]) -> list[dict]:
-    """Choose the lead (clusters[0]) — the fourth-pillar preference.
+    """Choose the lead (clusters[0]): the most-covered fresh, non-ceremonial political cluster.
 
-    Pipeline (the political + Jaipur gates already ran in build()): among the FRESH, non-ceremonial
-    political clusters, lead with a widely-covered ACCOUNTABILITY story (media criticising / flagging
-    the local government's incompetence — `negative`) when one exists; otherwise the most-covered
-    political story leads (which then still carries the AI accountability critique). `clusters` is
-    already coverage-sorted, so `[0]` of each set is the most-covered of that set.
+    Story SELECTION is coverage-based (the political + Jaipur gates already ran in build(), and
+    `clusters` is coverage-sorted). Negativity is NOT decided here by any keyword list — the AI reads
+    the chosen story's sources and leads its headline/analysis with the accountability angle when one
+    is present (see the Groq prompt), and fills the "जवाबदेही के सवाल" critique.
 
     - Only a FRESH cluster can lead — archive-only backfill items seed the timeline but never lead.
-    - A negative story must be widely covered (>= NEGATIVE_MIN_SOURCES outlets) to PREEMPT the
-      most-covered political story, so a thin single-source hit-piece can't hijack the lead.
+    - Ceremonial/feel-good items are demoted so a felicitation photo-op never leads.
     - On a day with no fresh political story the list comes back empty and build() keeps the last page.
 
     Returns the clusters reordered with the chosen lead first, or [] when nothing fresh qualifies."""
@@ -638,9 +584,7 @@ def apply_lead(clusters: list[dict]) -> list[dict]:
         fresh = [c for c in clusters if c.get("fresh", True)]
     if not fresh:
         return []  # nothing fresh at all — build() keeps the last good page
-    # Prefer the most-covered widely-covered accountability story; else the most-covered political one.
-    negative = [c for c in fresh if c.get("negative") and c.get("sources", 0) >= NEGATIVE_MIN_SOURCES]
-    lead = negative[0] if negative else fresh[0]
+    lead = fresh[0]
     return [lead] + [c for c in clusters if c is not lead]
 
 
@@ -739,7 +683,9 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "आप जयपुर (राजस्थान, भारत) की एक हिंदी ब्रेकिंग-न्यूज़ वेबसाइट के वरिष्ठ समाचार संपादक हैं। यह पेज "
         "जयपुर की ताज़ा ब्रेकिंग व राजनीतिक खबरें कवर करता है (अपराध, दुर्घटना, नागरिक मुद्दे, प्रशासन, "
         "राजनीति)। शैली हार्ड ब्रेकिंग-न्यूज़ की हो, संपादकीय/राय नहीं: तथ्यात्मक, स्रोत-आधारित, संतुलित "
-        "रिपोर्टिंग — सबसे नई/बड़ी घटना सबसे पहले (उल्टा पिरामिड)। कोई भी दावा, आरोप या माँग सम्बंधित पक्ष "
+        "रिपोर्टिंग। सभी स्रोत पढ़ें — किसी में सरकार की विफलता/जवाबदेही का पहलू (देरी/लागत/आलोचना/विरोध) "
+        "हो तो सरकारी समारोह के बजाय उसी को लीड बनाएँ (हवाले से); वरना सबसे नई/बड़ी घटना पहले (उल्टा "
+        "पिरामिड)। कोई भी दावा, आरोप या माँग सम्बंधित पक्ष "
         "के हवाले से दें ('पुलिस के अनुसार', 'विपक्ष ने कहा', 'नागरिकों ने माँग की') — अपनी ओर से राय या "
         "उपदेश ('ऐसा होना चाहिए') कभी नहीं; किसी पक्ष की तरफ़दारी या निंदा नहीं। "
         + mode_hint +
@@ -765,13 +711,15 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "lead_sources_en": lead_sources,
         "other_stories_en": [c["headline"] for c in others_cl],
         "output_schema": {
-            "lead_headline": "संक्षिप्त, सटीक हिंदी शीर्षक — सबसे नई/बड़ी घटना को लीड बनाकर; तथ्यात्मक व "
-                             "सनसनी-रहित; किसी पक्ष की तरफ़दारी या निंदा नहीं",
+            "lead_headline": "संक्षिप्त, सटीक हिंदी शीर्षक — जवाबदेही/विफलता का पहलू (देरी/लागत/आलोचना/"
+                             "विरोध) स्रोतों में हो तो उसे लीड बनाएँ, वरना सबसे नई/बड़ी घटना; तथ्यात्मक व "
+                             "सनसनी-रहित; तरफ़दारी/निंदा या मनगढ़ंत आलोचना नहीं",
             "event_type": "one of: politics, election, government, civic, protest, court, party, "
                           "administration, development, other",
-            "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं), 3-4 पैराग्राफ: पहला पैराग्राफ सबसे नई/बड़ी "
-                        "ठोस घटना से शुरू हो (उल्टा पिरामिड); फिर पृष्ठभूमि, कौन/कहाँ, क्या हुआ, शुरुआत से अब "
-                        "तक का घटनाक्रम, मौजूदा स्थिति, और असर; कोई भी दावा/माँग/प्रतिक्रिया हवाले से "
+            "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं), 3-4 पैराग्राफ: पहला पैराग्राफ जवाबदेही/"
+                        "विफलता के पहलू से शुरू हो (यदि स्रोतों में हो, हवाले से) वरना सबसे नई/बड़ी ठोस घटना से "
+                        "(उल्टा पिरामिड); फिर पृष्ठभूमि, कौन/कहाँ, क्या हुआ, शुरुआत से अब तक का घटनाक्रम, "
+                        "मौजूदा स्थिति, और असर; कोई भी दावा/माँग/प्रतिक्रिया हवाले से "
                         "('पुलिस/विपक्ष/नागरिकों के अनुसार'), अपनी राय कभी नहीं; पैराग्राफ \\n\\n से अलग",
             "key_facts": "6-8 हिंदी बिंदुओं की array — हर बिंदु एक स्वाभाविक पूरा वाक्य (कौन · कहाँ · "
                          "क्या हुआ · क्या नतीजा/कार्रवाई); डैश या कॉमा से जोड़ी फ़ील्ड-सूची नहीं, और मनगढ़ंत "
@@ -1036,12 +984,18 @@ def arc_sources(points: list[dict], limit: int = 6) -> list[dict]:
     matches cluster_sources (title=English text_en for AI Hindi-titling, url, source outlet, published)
     so _groq_messages / _lead_from_ai consume it unchanged."""
     out: list[dict] = []
-    seen: set[str] = set()
+    seen_url: set[str] = set()
+    seen_title: set[str] = set()
     for p in sorted(points, key=lambda p: p.get("iso", ""), reverse=True):
         url = p.get("url") or ""
-        if url and url in seen:
+        # Dedupe by url AND by normalized title — two feed URLs for the same article can differ only
+        # by a tracking suffix (e.g. ET Realty), so url-only dedupe left a duplicate source card.
+        title_key = normalize(p.get("text_en", ""))[:60]
+        if (url and url in seen_url) or (title_key and title_key in seen_title):
             continue
-        seen.add(url)
+        seen_url.add(url)
+        if title_key:
+            seen_title.add(title_key)
         out.append({"title": p.get("text_en", ""), "url": url or PAGE_URL,
                     "source": p.get("source", "") or "Google News", "published": p.get("iso", "")})
         if len(out) >= limit:
@@ -1131,7 +1085,6 @@ def _build_cluster(items: list[dict]) -> dict:
         for i in items
     })
     cl["ceremonial"] = is_ceremonial(cl)
-    cl["negative"] = is_negative(cl)
     cl["fresh"] = True  # a manual pin is always eligible to lead
     cl["score"] = 1e6  # pinned to the front regardless of the usual newsworthiness score
     return cl
@@ -1491,15 +1444,22 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
     src_objs = source_objs if source_objs is not None else cluster_sources(top, limit=6)
     sources_hi = ai.get("sources_hi") or []
     sources = []
+    seen_src: set[str] = set()
     for i, s in enumerate(src_objs):
+        # Publisher-led source cards: keep a source only if it has a NAMED outlet (drop blank /
+        # "Google News"), and dedupe identical articles by normalized title.
+        pub = hindi_source(s.get("source", ""))
+        if not pub:
+            continue
+        title_key = normalize(s.get("title", ""))[:60]
+        if title_key and title_key in seen_src:
+            continue
+        if title_key:
+            seen_src.add(title_key)
         hi = None
         if i < len(sources_hi) and isinstance(sources_hi[i], str) and sources_hi[i].strip():
             hi = to_hindi(sources_hi[i].strip()) or None
-        # Drop sources the AI didn't give a real Hindi title — a blank/pale card is worse than one
-        # fewer source (benchmark: varied NAMED outlets, each with a real Hindi title).
-        if not hi:
-            continue
-        sources.append({"title_hi": hi, "url": s["url"],
+        sources.append({"title_hi": hi or pub, "url": s["url"],
                         "source": s["source"], "published": s["published"]})
 
     lead = {
@@ -1838,14 +1798,14 @@ def render(state: dict, now: datetime) -> None:
         '      </section>'
     ) if what_next else ""
 
-    # Sources — Hindi titles; links open in the SAME tab.
+    # Sources — publisher-led (outlet name as the card title); links open in the SAME tab.
     sources = lead.get("sources", [])
     if sources:
         source_items = "\n".join(
             f'<div class="card-text fade-in">'
             f'<a href="{esc(s["url"])}" rel="nofollow">'
-            f'<h3>{esc(s.get("title_hi") or hindi_source(s.get("source", "")) or "ताज़ा रिपोर्ट")}</h3>'
-            f'<div class="info">{_src_meta(hindi_source(s.get("source", "")), _src_time(s))}</div>'
+            f'<h3>{esc(hindi_source(s.get("source", "")) or "ताज़ा रिपोर्ट")}</h3>'
+            f'<div class="info">{_src_meta("", _src_time(s))}</div>'
             f'</a></div>'
             for s in sources
         )

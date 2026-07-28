@@ -40,11 +40,12 @@ top fresh Jaipur **political** story of the day. Flow: fetch Google News RSS (Ja
 breaking + political queries + wider-window backfill) → **drop digest/roundup items** (`is_roundup`,
 so unrelated stories never merge into one headline) → cluster → keep **Jaipur** stories (`is_local`,
 exactly `is_jaipur`) → keep only **political** stories (`filter_political`/`is_political` — the
-governing gate) → pick a single fresh **lead** (`apply_lead`: the **fourth-pillar preference** — among
-the fresh, non-ceremonial political clusters, lead with a **widely-covered accountability/critical**
-one (`is_negative` + `NEGATIVE_MIN_SOURCES` — media flagging the government's delay/scam/failure/
-criticism) when present, else the most-covered political cluster; distinct source count governs
-within each set, recency breaks ties) → **web-enrich**: search related coverage of that one story and fold it
+governing gate) → pick a single fresh **lead** (`apply_lead`: the **most-covered** fresh,
+non-ceremonial political cluster — distinct source count governs, recency breaks ties). **Negativity
+is NOT decided by a keyword list** (the old `is_negative`/`NEGATIVE_KEYWORDS` selector was removed):
+the AI reads the chosen story's sources and **leads its headline/analysis with the accountability
+angle** (delay/cost/criticism/failure) when one is present (see the Groq prompt), and fills the
+"जवाबदेही के सवाल" critique → **web-enrich**: search related coverage of that one story and fold it
 in (`enrich_lead`) → archive **every** story's multi-day arc (rolling 30 days) → call **Groq** for a
 Hindi write-up with a rich, **multi-step, sourced** timeline — a generic story arc (पृष्ठभूमि →
 घटना → कार्रवाई → आधिकारिक प्रतिक्रिया → प्रतिक्रियाएँ → आगे) as 2–3 sentence dated/relative-labelled
@@ -55,8 +56,8 @@ stays eligible to lead for `FRESH_LEAD_HOURS` (20) so a day-old one-off ages out
 unchanged → skip" gate is overridden once the page is older than `MAX_STALE_HOURS` (3) so it never
 freezes on a stale lead. On a day with no fresh Jaipur **political** story the **last page is kept**
 rather than headlining a stale or non-political item. Only genuinely-sourced stories are ranked up;
-the AI never fabricates (`POLITICAL_KEYWORDS`, `NEGATIVE_KEYWORDS`, `CEREMONIAL_KEYWORDS`,
-`ROUNDUP_MARKERS` are top-of-file config).
+the AI never fabricates (`POLITICAL_KEYWORDS`, `CEREMONIAL_KEYWORDS`, `ROUNDUP_MARKERS` are
+top-of-file config; there is **no** hardcoded "negative" keyword list — the AI judges the angle).
 
 **Voice = hard breaking-news, balanced:** the lead article opens with the newest development
 (inverted pyramid) and reports facts through **attributed** claims/demands ("पुलिस के अनुसार", "विपक्ष
@@ -74,7 +75,10 @@ police-only card). When the coverage already criticises the government the AI su
 heritage are ignored*. Hard rules baked into the prompt: **questions/analysis only, grounded in the
 reported facts, institution-level, never a fabricated fact/figure or an accusation of a crime against
 a named private individual.** The card shows a "उपलब्ध तथ्यों पर आधारित विश्लेषणात्मक सवाल" disclaimer
-so it reads as analysis, not reportage; the hard-news body stays factual and attributed.
+so it reads as analysis, not reportage; the hard-news body stays factual and attributed. Beyond the
+card, the **`lead_headline` and opening paragraph themselves lead with the accountability angle** when
+the story's sources carry one (delay/cost/criticism/failure) instead of the govt's ceremony framing —
+AI-judged from the sources, **no keyword list**.
 
 **Timeline = the lead story's own chronology ("घटनाक्रम").** There is ONE mode: the timeline is
 always the developing lead story's own arc, built from the **enriched lead cluster's own articles**

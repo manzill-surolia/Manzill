@@ -6,12 +6,15 @@ needs lives in **this folder**. For the rest of the site, see the repo-root
 
 ## What this is
 
-An **AI-generated, fully-Hindi live single-story breaking-news page** for **Jaipur**: the city's top
-**breaking and political news**, one story at a time. Coverage is **Jaipur-only** — city incidents,
-crime, accidents, civic issues, administration and politics (parties, the civic body, and the
-Jaipur-seated state government). There is **no topic filter**: the strongest fresh Jaipur story of
-the day leads, whatever the subject. The page is **bot-committed** by a GitHub Actions cron; do
-**not** hand-edit `index.html` (it is overwritten each run). Full spec + operator guide:
+An **AI-generated, fully-Hindi live single-story breaking-news page** for **Jaipur POLITICS**: the
+city's top political story, one at a time. Coverage is **Jaipur-only** *and* **political-only** —
+parties and leaders, elections, the Jaipur-seated state government / assembly, the civic body (nagar
+nigam / JDA), and political action (protests, agitations). **A hard political gate governs the lead**
+(`is_political` + `filter_political`): a non-political Jaipur story (crime, accident, weather) never
+leads. Among the political stories the lead is **the one the most media outlets are covering** —
+distinct source count governs the rank, recency only breaks ties. On a day with no fresh political
+story the last page is kept. The page is **bot-committed** by a GitHub Actions cron; do **not**
+hand-edit `index.html` (it is overwritten each run). Full spec + operator guide:
 [`breaking-news.md`](breaking-news.md).
 
 ## Files in this folder
@@ -32,13 +35,14 @@ the day leads, whatever the subject. The page is **bot-committed** by a GitHub A
 ## How it builds & deploys
 
 `build_breaking_news.py` → `../.github/workflows/breaking-news.yml` (cron `*/20` + manual dispatch).
-The page is a **single-story breaking-news desk for Jaipur**: it covers ONE story at a time — the
-strongest fresh Jaipur story of the day, breaking or political. Flow: fetch Google News RSS (Jaipur
+The page is a **single-story political-news desk for Jaipur**: it covers ONE story at a time — the
+top fresh Jaipur **political** story of the day. Flow: fetch Google News RSS (Jaipur
 breaking + political queries + wider-window backfill) → **drop digest/roundup items** (`is_roundup`,
 so unrelated stories never merge into one headline) → cluster → keep **Jaipur** stories (`is_local`,
-which is now exactly `is_jaipur`) → pick a single fresh **lead** (`apply_lead`: the top-scored fresh,
-non-ceremonial cluster — severity, public-interest strength, sources and recency decide the rank,
-with a Jaipur boost baked in) → **web-enrich**: search related coverage of that one story and fold it
+exactly `is_jaipur`) → keep only **political** stories (`filter_political`/`is_political` — the
+governing gate) → pick a single fresh **lead** (`apply_lead`: the fresh, non-ceremonial political
+cluster **the most media outlets cover** — distinct source count governs the rank, recency breaks
+ties) → **web-enrich**: search related coverage of that one story and fold it
 in (`enrich_lead`) → archive **every** story's multi-day arc (rolling 30 days) → call **Groq** for a
 Hindi write-up with a rich, **multi-step, sourced** timeline — a generic story arc (पृष्ठभूमि →
 घटना → कार्रवाई → आधिकारिक प्रतिक्रिया → प्रतिक्रियाएँ → आगे) as 2–3 sentence dated/relative-labelled
@@ -47,17 +51,18 @@ steps, not one-liners; a single-source scoop is padded from its own `key_facts`/
 fabricated times/facts → render `index.html` (+ RSS + news sitemap), commit only on change. A story
 stays eligible to lead for `FRESH_LEAD_HOURS` (20) so a day-old one-off ages out, and the "feed
 unchanged → skip" gate is overridden once the page is older than `MAX_STALE_HOURS` (3) so it never
-freezes on a stale lead. On a day with no fresh Jaipur story the **last page is kept** rather than
-headlining a stale item. Only genuinely-sourced stories are ranked up; the AI never fabricates (theme
-lists are top-of-file config).
+freezes on a stale lead. On a day with no fresh Jaipur **political** story the **last page is kept**
+rather than headlining a stale or non-political item. Only genuinely-sourced stories are ranked up;
+the AI never fabricates (`POLITICAL_KEYWORDS`, `CEREMONIAL_KEYWORDS`, `ROUNDUP_MARKERS` are
+top-of-file config).
 
 **Voice = hard breaking-news, balanced:** the lead article opens with the newest development
 (inverted pyramid) and reports facts through **attributed** claims/demands ("पुलिस के अनुसार", "विपक्ष
 ने कहा") — factual and sensation-free, never the outlet's own opinion, and no taking-sides for or
 against any party/authority. Ceremonial/feel-good items (`is_ceremonial`) are kept out of the lead
-slot so a festival photo-op never leads over real breaking news. `has_failure_angle` /
-`questions_authority` survive only as ranking hints that front-load accountability stories inside the
-"यह भी ब्रेकिंग" secondary pool — they no longer gate what may lead.
+slot so a felicitation photo-op never leads over a real political story — unless the item carries a
+`SERIOUS_WORDS` incident (a stampede/clash *at* a rally is not treated as feel-good). The secondary
+"यह भी ब्रेकिंग" pool is the day's other fresh political stories, most-covered first.
 
 **Timeline = the lead story's own chronology ("घटनाक्रम").** There is ONE mode: the timeline is
 always the developing lead story's own arc, built from the **enriched lead cluster's own articles**

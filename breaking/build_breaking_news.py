@@ -67,7 +67,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "31"
+RENDER_VERSION = "32"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -1444,22 +1444,15 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
     src_objs = source_objs if source_objs is not None else cluster_sources(top, limit=6)
     sources_hi = ai.get("sources_hi") or []
     sources = []
-    seen_src: set[str] = set()
     for i, s in enumerate(src_objs):
-        # Publisher-led source cards: keep a source only if it has a NAMED outlet (drop blank /
-        # "Google News"), and dedupe identical articles by normalized title.
-        pub = hindi_source(s.get("source", ""))
-        if not pub:
-            continue
-        title_key = normalize(s.get("title", ""))[:60]
-        if title_key and title_key in seen_src:
-            continue
-        if title_key:
-            seen_src.add(title_key)
         hi = None
         if i < len(sources_hi) and isinstance(sources_hi[i], str) and sources_hi[i].strip():
             hi = to_hindi(sources_hi[i].strip()) or None
-        sources.append({"title_hi": hi or pub, "url": s["url"],
+        # Drop sources the AI didn't give a real Hindi title — a blank/pale card is worse than one
+        # fewer source (benchmark: varied NAMED outlets, each with a real Hindi title).
+        if not hi:
+            continue
+        sources.append({"title_hi": hi, "url": s["url"],
                         "source": s["source"], "published": s["published"]})
 
     lead = {
@@ -1798,14 +1791,14 @@ def render(state: dict, now: datetime) -> None:
         '      </section>'
     ) if what_next else ""
 
-    # Sources — publisher-led (outlet name as the card title); links open in the SAME tab.
+    # Sources — Hindi titles; links open in the SAME tab.
     sources = lead.get("sources", [])
     if sources:
         source_items = "\n".join(
             f'<div class="card-text fade-in">'
             f'<a href="{esc(s["url"])}" rel="nofollow">'
-            f'<h3>{esc(hindi_source(s.get("source", "")) or "ताज़ा रिपोर्ट")}</h3>'
-            f'<div class="info">{_src_meta("", _src_time(s))}</div>'
+            f'<h3>{esc(s.get("title_hi") or hindi_source(s.get("source", "")) or "ताज़ा रिपोर्ट")}</h3>'
+            f'<div class="info">{_src_meta(hindi_source(s.get("source", "")), _src_time(s))}</div>'
             f'</a></div>'
             for s in sources
         )

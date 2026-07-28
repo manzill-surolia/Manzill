@@ -125,11 +125,10 @@ it; the story body follows directly. Section order below the header:
    **institution-level**, never a fabricated fact/figure or a crime accusation against a named private
    individual. Carries a "उपलब्ध तथ्यों पर आधारित विश्लेषणात्मक सवाल" disclaimer so it reads as analysis.
 6. **आगे क्या** — short outlook.
-7. **स्रोत** — **publisher-led** source cards (the outlet name is the card title, e.g. टाइम्स ऑफ
-   इंडिया, with the date; same-tab links). Deduped by URL **and** normalized title (`arc_sources`) so a
-   story isn't listed twice (fixes tracking-suffix duplicate URLs), and only **named** outlets show
-   (blank / "Google News" dropped). They come from the timeline arc's own events over the घटनाक्रम
-   points, falling back to the lead cluster's own sources if the arc yields none.
+7. **स्रोत** — source cards with the article Hindi title as the heading and "publisher · time" below
+   (same-tab links). Deduped by URL **and** normalized title (`arc_sources`) so a story isn't listed
+   twice (fixes the tracking-suffix duplicate URL). They come from the timeline arc's own events over
+   the घटनाक्रम points, falling back to the lead cluster's own sources if the arc yields none.
 8. **यह भी ब्रेकिंग** ("is also breaking") — the day's other **fresh Jaipur** stories, in score
    order (`order_secondary`). Only fresh, non-ceremonial clusters show; a festival never fills the
    breaking slot. Archive-only backfill items never show here; an empty pool renders no section.

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate www.manzill.com/breaking — a live, AI-authored, single-story breaking-news page
-for JAIPUR: the city's top breaking and political news, one story at a time.
+for JAIPUR POLITICS: the city's top political story, one at a time.
 
 Pipeline: fetch Google News RSS (Jaipur breaking + political queries) -> drop digest/roundup items
--> cluster and keep Jaipur stories -> pick a single fresh lead (the strongest fresh Jaipur story) ->
+-> cluster, keep Jaipur stories, then keep only POLITICAL ones (is_political gate) -> pick a single
+fresh lead = the political story the MOST media outlets are covering (source count governs) ->
 search the web for RELATED coverage of that one story and fold it in (enrich_lead) -> archive every
 story's multi-day arc (rolling 30 days) -> ask Groq (OpenAI-compatible) for a Hindi write-up with a
 rich, timestamped, sourced timeline -> render breaking/index.html (+ RSS + news sitemap) and persist
@@ -66,7 +67,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "28"
+RENDER_VERSION = "29"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -139,10 +140,11 @@ ORG_HI = {
 # Feeds & scoring
 # --------------------------------------------------------------------------- #
 GNEWS = "https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
-# The beat is JAIPUR: the city's top BREAKING and POLITICAL news. Queries are anchored to Jaipur so
-# the feed stays local; the Jaipur locality gate (is_local) is the real safeguard. There is no
-# topic filter — any genuine Jaipur story (crime, accident, civic, politics, government) is in scope;
-# ranking (severity, issue strength, sources, recency) decides which one leads.
+# The beat is JAIPUR POLITICS. Queries are anchored to Jaipur so the feed stays local; two gates then
+# apply — the Jaipur locality gate (is_local) AND the political gate (is_political). Only political
+# Jaipur stories may lead; among those the lead is the one the MOST media outlets cover (source count
+# governs, recency breaks ties — see cluster_items/apply_lead). The broad/crime queries are kept only
+# so a big political story surfaced by them is not missed; is_political drops the non-political rest.
 FEED_QUERIES = [
     # Broad Jaipur catch — the day's top developing stories across the city.
     "Jaipur (breaking OR news OR incident OR update OR alert) when:1d",
@@ -184,30 +186,40 @@ ARCHIVAL_QUERIES = [
 # only stripped for clustering, via STOPWORDS).
 JAIPUR_TERMS = {"jaipur", "jaipurite", "jaipurites"}
 
-# Words that mark a high-impact, fast-moving event. Order = descending severity.
-SEVERITY_KEYWORDS = {
-    "critical": [
-        "terror", "terrorist", "blast", "bomb", "explosion", "firing", "shooting",
-        "hostage", "earthquake", "quake", "tremor", "stampede", "riot", "flood",
-    ],
-    "high": [
-        "fire", "accident", "crash", "collapse", "murder", "killed", "death",
-        "dead", "encounter", "clash", "protest", "rape", "kidnap", "assault",
-        "arrest", "raid", "flash flood", "cloudburst",
-    ],
-    "medium": [
-        "police", "probe", "investigation", "court", "fir", "case", "traffic",
-        "power cut", "water", "civic", "strike", "alert", "warning",
-        # political / civic newsworthiness so Jaipur political stories stay competitive for the lead
-        # (they are rarely high-severity events) — topic-neutral, no accountability slant.
-        "election", "assembly", "vidhan sabha", "cabinet", "minister", "mla", "government",
-        "party", "mayor", "council", "councillor", "bill", "session", "policy", "budget",
-    ],
-}
+# The POLITICAL gate — the governing filter. A Jaipur story is eligible to lead only if it is
+# political: parties & leaders, elections, the Jaipur-seated state government / assembly, the civic
+# body (municipal corporation / JDA), or political action (protests, agitations). See is_political().
+# Single-word entries are matched as EXACT tokens (so "ward" never matches "toward"); multi-word
+# entries are matched as substrings. Deliberately excludes ambiguous words (bill/session/policy/
+# budget) that would let non-political stories through the gate.
+POLITICAL_KEYWORDS = [
+    # parties & leaders / offices
+    "bjp", "congress", "aap", "rlp", "bsp", "party", "mla", "mlas", "mp", "mps", "minister",
+    "mantri", "cm", "sarkar", "sarpanch", "pradhan", "vidhayak", "sansad",
+    # elections
+    "election", "elections", "poll", "polls", "vote", "votes", "voting", "campaign", "candidate",
+    "byelection", "by-election", "chunav", "matdan", "politics", "political",
+    # state government / assembly (seated in Jaipur)
+    "government", "govt", "assembly", "vidhan sabha", "vidhansabha", "cabinet", "secretariat",
+    "governor", "ordinance", "legislature", "legislative",
+    # civic body / municipal governance
+    "nagar nigam", "municipal", "corporation", "mayor", "councillor", "council", "jda", "uit",
+    "ward", "parshad", "mahapaur",
+    # political action
+    "protest", "protests", "dharna", "gherao", "rally", "morcha", "agitation", "agitations",
+    "march", "demonstration", "hunger strike", "bandh", "andolan", "pradarshan", "strike",
+]
+
+# Words that mark a serious incident. Used ONLY by is_ceremonial() so a tragedy *at* a ceremony
+# (a stampede/clash during a rally or yatra) is never demoted as feel-good.
+SERIOUS_WORDS = [
+    "death", "died", "killed", "dead", "injured", "injury", "stampede", "clash", "lathicharge",
+    "lathi charge", "blast", "bomb", "firing", "violence", "attack", "hospitalised", "hospitalized",
+]
 
 # Ceremonial / feel-good news that must not lead the "breaking" slot (see is_ceremonial &
-# apply_lead). Only demoted when the cluster carries no serious severity and no issue
-# signal — a stampede or death *at* a procession is never treated as ceremonial.
+# apply_lead). Only demoted when the cluster carries none of SERIOUS_WORDS — a stampede or clash
+# *at* a procession/rally is never treated as ceremonial.
 CEREMONIAL_KEYWORDS = [
     "yatra", "rath", "procession", "shobha", "festival", "mela", "fair ", "celebration",
     "celebrat", "tradition", "heritage", "inaugurat", "foundation stone", "felicitat",
@@ -239,13 +251,11 @@ ROUNDUP_MARKERS = [
 # a multi-story digest even if its exact phrasing isn't in ROUNDUP_MARKERS. See is_roundup().
 _ROUNDUP_LEADIN = ("news", "today", "khabar", "samachar", "roundup", "headline", "bulletin", "wrap")
 
-# Scoring weights (tunable). Ranking is topic-neutral — event importance (severity) plus breadth of
-# coverage (sources) plus freshness; ceremonial/feel-good items are penalised. See cluster_items().
-W_RECENCY = 3.0           # freshness tiebreaker so a fresher story overtakes a day-old one
-W_SOURCES = 2.0           # weight per distinct source (capped at 6) — a multi-outlet story outranks
-                         # a thin single-source scoop (which also freezes the page: its unchanged
-                         # title set never trips the feed-hash re-render)
-CEREMONIAL_PENALTY = 4.0  # subtracted from a ceremonial cluster's score
+# Ranking (see cluster_items): the lead is the political Jaipur story the MOST media outlets are
+# covering ("mode"/breadth of coverage). Coverage GOVERNS; recency (0..1) only breaks ties between
+# equally-covered stories. Ceremonial/feel-good items are excluded by the gate in apply_lead /
+# order_secondary rather than penalised, so there is no score penalty term.
+SOURCE_WEIGHT = 100.0     # each extra covering outlet outranks any recency gap (recency is always <=1)
 # A cluster may LEAD ("breaking now") only if its newest item is this fresh. Older clusters
 # (e.g. pulled by the wider-window backfill queries) still seed the archive/timeline but are
 # never presented as breaking. Kept moderate (was 36) so a day-old one-off story ages out of the
@@ -270,9 +280,6 @@ MIN_TIMELINE_STEPS = 4
 # of a one-liner while the single Groq pass stays within the 8000 TPM budget. This only limits how
 # many points are narrated in one render; the archive keeps up to ARCHIVE_MAX_POINTS per story.
 TIMELINE_MAX = 14
-
-# Severity -> minimum minutes between *forced* (feed-changed) timeline updates.
-CADENCE_MINUTES = {"critical": 20, "high": 30, "medium": 60, "low": 120}
 
 STOPWORDS = set(
     "the a an of to in on for and or with at by from as is are was were be been "
@@ -348,33 +355,36 @@ def jaccard(a: set[str], b: set[str]) -> float:
     return len(a & b) / len(a | b)
 
 
-def severity_of(text: str) -> str:
-    low = " " + normalize(text) + " "
-    for level in ("critical", "high", "medium"):
-        for kw in SEVERITY_KEYWORDS[level]:
-            if " " + kw + " " in low or kw in low:
-                return level
-    return "low"
-
-
-def severity_rank(level: str) -> int:
-    return {"critical": 3, "high": 2, "medium": 1, "low": 0}.get(level, 0)
-
-
 def _cluster_text(cluster: dict) -> str:
     return " ".join(
         normalize(i["title"] + " " + i.get("summary", "")) for i in cluster["items"]
     )
 
 
+# Political-gate matchers: single-word keywords are matched as EXACT tokens (so "ward" never matches
+# "toward"); multi-word keywords are matched as substrings. Built once from POLITICAL_KEYWORDS.
+_POLITICAL_TOKENS = {kw for kw in POLITICAL_KEYWORDS if " " not in kw}
+_POLITICAL_PHRASES = [kw for kw in POLITICAL_KEYWORDS if " " in kw]
+
+
+def is_political(cluster: dict) -> bool:
+    """True if the cluster is a POLITICAL story — the governing gate (parties/leaders, elections, the
+    Jaipur-seated state government/assembly, the civic body, or political action). Only political
+    Jaipur stories are eligible to lead; every non-political story is dropped from the lead race."""
+    text = " " + _cluster_text(cluster) + " "
+    if any(ph in text for ph in _POLITICAL_PHRASES):
+        return True
+    return bool(set(text.split()) & _POLITICAL_TOKENS)
+
+
 def is_ceremonial(cluster: dict) -> bool:
-    """True for feel-good / ceremonial news (yatra, festival, inauguration…) that must not lead the
-    breaking slot — but ONLY when the story carries no serious severity, so a stampede or death *at* a
-    procession is never demoted. Expects `severity` already set on the cluster (see cluster_items)."""
+    """True for feel-good / ceremonial news (yatra, festival, inauguration, felicitation…) that must
+    not lead the breaking slot — but NOT when the story carries a serious incident (SERIOUS_WORDS),
+    so a stampede or clash *at* a procession/rally is never demoted as feel-good."""
     text = " " + _cluster_text(cluster) + " "
     if not any(c in text for c in CEREMONIAL_KEYWORDS):
         return False
-    return cluster.get("severity", "low") not in ("high", "critical")
+    return not any(w in text for w in SERIOUS_WORDS)
 
 
 # --------------------------------------------------------------------------- #
@@ -498,25 +508,23 @@ def cluster_items(items: list[dict], threshold: float = 0.28) -> list[dict]:
     for cl in clusters:
         head = cl["items"][0]
         cl["headline"] = head["title"]
-        cl["severity"] = max(
-            (severity_of(i["title"] + " " + i["summary"]) for i in cl["items"]),
-            key=severity_rank,
-        )
+        # How many distinct media outlets are covering this story ("mode"/breadth of coverage).
+        # Dedupe by outlet name; an item with no named source falls back to its own link so genuine
+        # multi-outlet coverage is never undercounted.
+        cl["sources"] = len({
+            ((i.get("source") or "").strip().lower() or i.get("link", ""))
+            for i in cl["items"]
+        })
         newest = max(i["published"] for i in cl["items"])
         age_h = max((now_utc() - newest).total_seconds() / 3600, 0.0)
         recency = max(0.0, 24.0 - age_h) / 24.0  # 1.0 = brand new, 0 = ~24h old
         cl["ceremonial"] = is_ceremonial(cl)       # feel-good item that must not lead
         cl["fresh"] = age_h <= FRESH_LEAD_HOURS    # lead/secondary eligibility (vs archive-only)
-        # Topic-neutral newsworthiness score for a Jaipur breaking + political news page: event
-        # importance (severity) + breadth of coverage (sources) + freshness; ceremonial/feel-good
-        # stories are penalised so a festival photo never leads over real news. apply_lead picks the
-        # top fresh, non-ceremonial cluster; order_secondary fills "यह भी ब्रेकिंग".
-        cl["score"] = (
-            severity_rank(cl["severity"]) * 3.0
-            + min(len(cl["items"]), 6) * W_SOURCES
-            + recency * W_RECENCY
-            - (CEREMONIAL_PENALTY if cl["ceremonial"] else 0.0)
-        )
+        # The lead is the political Jaipur story the MOST outlets are covering. Coverage GOVERNS;
+        # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are
+        # excluded by the gate in apply_lead/order_secondary (not scored); the political gate is
+        # applied in build() before apply_lead.
+        cl["score"] = cl["sources"] * SOURCE_WEIGHT + recency
     clusters.sort(key=lambda c: c["score"], reverse=True)
     return clusters
 
@@ -548,17 +556,23 @@ def filter_local(clusters: list[dict]) -> list[dict]:
     return [c for c in clusters if is_local(c)]
 
 
+def filter_political(clusters: list[dict]) -> list[dict]:
+    """Drop every non-political cluster (keeps order). The governing gate: only political Jaipur
+    stories are eligible to lead or fill the secondary pool (see is_political)."""
+    return [c for c in clusters if is_political(c)]
+
+
 def apply_lead(clusters: list[dict]) -> list[dict]:
-    """Choose the lead (clusters[0]): the strongest FRESH, non-ceremonial Jaipur story of the day.
+    """Choose the lead (clusters[0]): the MOST-COVERED fresh, non-ceremonial cluster.
 
     - Only a FRESH cluster can lead — archive-only backfill items seed the timeline but are never
       presented as "breaking now".
-    - `clusters` is already score-sorted (severity, issue strength, sources, recency, with a Jaipur
-      boost baked in), so the top fresh, non-ceremonial cluster leads. Ceremonial / feel-good items
-      are demoted so a festival photo-op never leads over real breaking news.
-    - There is no topic filter: crime, an accident, a civic breakdown, or a political story can all
-      lead — whichever is the biggest, freshest Jaipur story. On a day with no fresh story the list
-      comes back empty and build() keeps the last page.
+    - `clusters` is already score-sorted by breadth of coverage (how many media outlets cover the
+      story), recency breaking ties, so the top fresh, non-ceremonial cluster leads. Ceremonial /
+      feel-good items are demoted so a felicitation photo-op never leads over a real political story.
+    - The POLITICAL gate is applied by build() (filter_political) BEFORE this, so the clusters here
+      are already political Jaipur stories. On a day with no fresh political story the list comes
+      back empty and build() keeps the last page.
 
     Returns the clusters reordered with the chosen lead first, or [] when nothing fresh qualifies."""
     if not clusters:
@@ -682,7 +696,7 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "मर्यादा: केवल स्रोतों में मौजूद तथ्य; किसी नामित व्यक्ति/पार्टी पर मनगढ़ंत आरोप, राशि "
         "या तथ्य कभी न गढ़ें। भाषा (कठोर): हर दृश्य फ़ील्ड पूर्णतः देवनागरी — कोई रोमन/अंग्रेज़ी अक्षर या "
         "संक्षिप्ति नहीं (जैसे JDA→जयपुर विकास प्राधिकरण, BJP→भाजपा, ED→ईडी); किसी इनपुट फ़ील्ड का नाम/टैग "
-        "कोष्ठक में कभी नहीं ('(analysis)', '(lead_story)' वर्जित)। केवल event_type व severity अंग्रेज़ी "
+        "कोष्ठक में कभी नहीं ('(analysis)', '(lead_story)' वर्जित)। केवल event_type अंग्रेज़ी "
         "enum में। सिर्फ़ मान्य JSON लौटाएँ।"
     )
     user = {
@@ -695,9 +709,8 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "output_schema": {
             "lead_headline": "संक्षिप्त, सटीक हिंदी शीर्षक — सबसे नई/बड़ी घटना को लीड बनाकर; तथ्यात्मक व "
                              "सनसनी-रहित; किसी पक्ष की तरफ़दारी या निंदा नहीं",
-            "event_type": "one of: politics, crime, accident, civic, protest, court, government, "
-                          "development, weather, other",
-            "severity": "one of: critical, high, medium, low",
+            "event_type": "one of: politics, election, government, civic, protest, court, party, "
+                          "administration, development, other",
             "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं), 3-4 पैराग्राफ: पहला पैराग्राफ सबसे नई/बड़ी "
                         "ठोस घटना से शुरू हो (उल्टा पिरामिड); फिर पृष्ठभूमि, कौन/कहाँ, क्या हुआ, शुरुआत से अब "
                         "तक का घटनाक्रम, मौजूदा स्थिति, और असर; कोई भी दावा/माँग/प्रतिक्रिया हवाले से "
@@ -1055,10 +1068,10 @@ def _build_cluster(items: list[dict]) -> dict:
     for it in items:
         kw |= keywords(it["title"] + " " + it.get("summary", ""))
     cl = {"items": items, "keywords": kw, "headline": items[0]["title"]}
-    cl["severity"] = max(
-        (severity_of(i["title"] + " " + i.get("summary", "")) for i in items),
-        key=severity_rank,
-    )
+    cl["sources"] = len({
+        ((i.get("source") or "").strip().lower() or i.get("link", ""))
+        for i in items
+    })
     cl["ceremonial"] = is_ceremonial(cl)
     cl["fresh"] = True  # a manual pin is always eligible to lead
     cl["score"] = 1e6  # pinned to the front regardless of the usual newsworthiness score
@@ -1159,8 +1172,9 @@ def _force_lead(clusters: list[dict], items: list[dict], ov: dict) -> list[dict]
             return sim
 
         # Lead with the strongest SUBSTANTIAL cluster about the subject. Rank on-subject clusters by
-        # the newsworthiness score (severity + sources + recency), NOT raw keyword overlap — jaccard
-        # favours thin single-article clusters that Groq can't write up (empty page). Prefer fresh;
+        # the coverage score (how many outlets cover it, recency breaking ties), NOT raw keyword
+        # overlap — jaccard favours thin single-article clusters that Groq can't write up (empty
+        # page). A manual pin bypasses the political gate (operator escape hatch). Prefer fresh;
         # fall back to the best on-subject cluster overall if none are fresh (hard pin still shows it).
         on_subject = [cl for cl in clusters if _match(cl) > 0]
         pool = [cl for cl in on_subject if cl.get("fresh", True)] or on_subject
@@ -1241,12 +1255,12 @@ def build() -> None:
         if clusters:
             clusters = [clusters[0]] + filter_local(clusters[1:])
     else:
-        # Lead with the strongest fresh, non-ceremonial Jaipur story of the day (breaking or
-        # political). On a day with nothing fresh, the list comes back empty and we keep the last
-        # good page rather than headline a stale item.
-        clusters = apply_lead(clusters)
+        # POLITICAL beat: keep only political Jaipur clusters, then lead with the most-covered fresh,
+        # non-ceremonial one. On a day with no fresh POLITICAL story the list comes back empty and we
+        # keep the last good page rather than headline a stale or non-political item.
+        clusters = apply_lead(filter_political(clusters))
     if not clusters:
-        print("No fresh Jaipur lead; keeping last page (no commit).")
+        print("No fresh Jaipur political lead; keeping last page (no commit).")
         return
 
     top = clusters[0]
@@ -1365,7 +1379,8 @@ def build() -> None:
     render(state, now)
     save_state(state)
     save_archive(archive)
-    print(f"Done. Lead: {lead.get('headline','')!r} [{lead.get('severity','')}] "
+    print(f"Done. Lead: {lead.get('headline','')!r} "
+          f"({top.get('sources', 0)} outlet(s)) "
           f"— {len(lead.get('developments', []))} development(s), "
           f"{len(other_stories)} other stor(y/ies).")
 
@@ -1376,15 +1391,12 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
     (the lead story's arc sources) render as the स्रोत cards when given, else the lead cluster's sources."""
     top = clusters[0]
     # to_hindi() strips English/acronyms/field-name tags from every VISIBLE field (not the
-    # event_type/severity enums, which drive CSS/cadence) so the page stays Devanagari-only.
+    # event_type enum, which is a non-visible tag) so the page stays Devanagari-only.
     headline = to_hindi((ai.get("lead_headline") or "").strip())
     if not headline:
         headline = to_hindi(top.get("headline", ""))   # de-Latinised cluster headline as fallback
     if not headline:
         return None, []
-    severity = (ai.get("severity") or top["severity"]).strip().lower()
-    if severity not in CADENCE_MINUTES:
-        severity = top["severity"]
     event_type = (ai.get("event_type") or "other").strip().lower()
     analysis = to_hindi((ai.get("analysis") or "").strip())
 
@@ -1435,7 +1447,6 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
         "id": cluster_id(top),
         "headline": headline,
         "event_type": event_type,
-        "severity": severity,
         "analysis": analysis,
         "key_facts": key_facts,
         "police_accountability": police,
@@ -1469,7 +1480,6 @@ def _holding_lead() -> dict:
         "id": "holding",
         "headline": "जयपुर: ताज़ा खबरें अपडेट हो रही हैं",
         "event_type": "other",
-        "severity": "low",
         "analysis": "विस्तृत हिंदी कवरेज तैयार हो रहा है। कृपया कुछ ही देर में दोबारा देखें — "
                     "यह पेज दिनभर अपने-आप अपडेट होता रहता है।",
         "developments": [],
@@ -1717,7 +1727,6 @@ def render(state: dict, now: datetime) -> None:
     other_stories = state.get("other_stories") or []
     updated_ist = _hindi_datetime(now)
 
-    sev = lead.get("severity", "low")
     headline = lead.get("headline") or "जयपुर: ताज़ा खबरें अपडेट हो रही हैं"
     headline_html = esc(headline)
     title = (f"{headline} | {BRAND_SUFFIX}" if lead.get("headline")
@@ -1786,7 +1795,7 @@ def render(state: dict, now: datetime) -> None:
         # Newest first (descending) — the live/developing dot pulses on the FIRST (top) item. --i gives
         # each item a tiny stagger for the scroll-triggered reveal (see the observer <script> + CSS).
         timeline_html = "\n".join(
-            f'<li class="tl-item sev-{esc(sev)}" style="--i:{i}">'
+            f'<li class="tl-item" style="--i:{i}">'
             + (f'<time>{esc(d.get("label"))}</time>' if d.get("label") else "")
             + f'<p>{esc(d.get("text"))}</p>'
             + (f'<span class="tl-src">{esc(d.get("source_hi"))}</span>' if d.get("source_hi") else "")
@@ -2423,8 +2432,6 @@ ul.timeline { list-style: none; margin: 0; padding: 0; max-width: 760px; }
   width: 12px; height: 12px; border-radius: 50%;
   background: var(--accent); border: 2px solid var(--surface);
 }
-.tl-item.sev-critical::before { background: var(--brand); }
-.tl-item.sev-high::before { background: #e65100; }
 /* newest development (TOP of the chain, since the list is newest-first) = the "live/developing"
    step — glowing pulse */
 .tl-item:first-child::before {

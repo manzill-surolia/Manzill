@@ -67,7 +67,7 @@ NEWS_SITE = "https://news.manzill.com"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "34"
+RENDER_VERSION = "35"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -738,12 +738,12 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
                              "सनसनी-रहित; तरफ़दारी/निंदा या मनगढ़ंत आलोचना नहीं",
             "event_type": "one of: politics, election, government, civic, protest, court, party, "
                           "administration, development, other",
-            "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं), 3-4 पैराग्राफ। शुरुआत जवाबदेही/"
-                        "विफलता के पहलू से हो (यदि स्रोतों में हो, हवाले से) वरना सबसे नई/बड़ी ठोस घटना से "
-                        "(उल्टा पिरामिड); आगे पृष्ठभूमि, कौन/कहाँ, क्या हुआ, शुरुआत से अब तक का घटनाक्रम, "
-                        "मौजूदा स्थिति, और असर; कोई भी दावा/माँग/प्रतिक्रिया हवाले से "
-                        "('पुलिस/विपक्ष/नागरिकों के अनुसार'), अपनी राय कभी नहीं; पैराग्राफ \\n\\n से अलग, "
-                        "हर पैराग्राफ सीधे खबर के वाक्य से शुरू (क्रमांक/लेबल कभी नहीं)",
+            "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं) — पूरी खबर एक ही सतत पैराग्राफ में, "
+                        "4-6 वाक्य; कोई नई-पंक्ति, लाइन-ब्रेक, सेपरेटर, क्रमांक या लेबल नहीं। शुरुआत "
+                        "जवाबदेही/विफलता के पहलू से हो (यदि स्रोतों में हो, हवाले से) वरना सबसे नई/बड़ी "
+                        "ठोस घटना से (उल्टा पिरामिड); फिर पृष्ठभूमि, कौन/कहाँ, क्या हुआ, अब तक का "
+                        "घटनाक्रम, मौजूदा स्थिति और असर; कोई भी दावा/माँग/प्रतिक्रिया हवाले से "
+                        "('पुलिस/विपक्ष/नागरिकों के अनुसार'), अपनी राय कभी नहीं",
             "key_facts": "6-8 हिंदी बिंदुओं की array — हर बिंदु एक स्वाभाविक पूरा वाक्य (कौन · कहाँ · "
                          "क्या हुआ · क्या नतीजा/कार्रवाई); डैश या कॉमा से जोड़ी फ़ील्ड-सूची नहीं, और मनगढ़ंत "
                          "तथ्य/धारा नहीं",
@@ -1633,6 +1633,10 @@ def to_hindi(text: str) -> str:
     Numbers and dates (10-12, 9:32) are preserved; newlines (paragraph breaks) are kept."""
     if not text:
         return text
+    # A literal escape token the model sometimes emits ('\\n') must become a REAL newline BEFORE the
+    # Latin strip below — otherwise the strip deletes the 'n' and leaves a bare '\' on the page (the
+    # old '\\' paragraph-separator artifact). render() later collapses newlines into one paragraph.
+    text = text.replace("\\n", "\n")
 
     def _drop_paren(m: "re.Match") -> str:
         inner = m.group(1).strip()
@@ -1814,6 +1818,19 @@ def ensure_timeline_depth(lead: dict) -> None:
 BRAND_SUFFIX = "ब्रेकिंग जयपुर न्यूज़"
 
 
+def _assert_valid_body(analysis_html: str) -> None:
+    """Post-output guard for the पूरी खबर body: exactly ONE non-empty <p>, and no stray backslash or
+    leaked line-break token. Raise ValueError so render() aborts before a malformed page is written
+    (hence before it is committed or snapshotted). check_page.py re-checks the final HTML in CI."""
+    if "\\" in analysis_html:
+        raise ValueError("पूरी खबर body has a stray backslash (paragraph-separator artifact)")
+    if "<br" in analysis_html.lower():
+        raise ValueError("पूरी खबर body has a leaked <br> break")
+    paras = [p for p in re.findall(r"<p>(.*?)</p>", analysis_html, re.S) if p.strip()]
+    if len(paras) != 1:
+        raise ValueError(f"पूरी खबर body must be exactly one paragraph, found {len(paras)}")
+
+
 def render(state: dict, now: datetime) -> None:
     lead = state.get("lead") or {}
     other_stories = state.get("other_stories") or []
@@ -1833,10 +1850,11 @@ def render(state: dict, now: datetime) -> None:
     title = (f"{headline} | {BRAND_SUFFIX}" if lead.get("headline")
              else f"{BRAND_SUFFIX} — लाइव अपडेट | जयपुर न्यूज़")
 
-    paras = [p.strip() for p in (lead.get("analysis") or "").split("\n\n") if p.strip()]
-    analysis_html = "\n        ".join(
-        f"<p>{esc(p)}</p>" for p in paras
-    ) or "<p>खबर विकसित हो रही है।</p>"
+    # पूरी खबर is ONE flowing paragraph. Strip any legacy separator/backslash artifact and collapse
+    # every break so the body renders as a single <p> (no scatter, and no separator token survives).
+    body = (lead.get("analysis") or "").replace("\\n", " ").replace("\\", " ")
+    body = re.sub(r"\s+", " ", body).strip()
+    analysis_html = f"<p>{esc(body)}</p>" if body else "<p>खबर विकसित हो रही है।</p>"
 
     # मुख्य तथ्य (key facts)
     key_facts = lead.get("key_facts", [])
@@ -1994,6 +2012,7 @@ def render(state: dict, now: datetime) -> None:
         page = page.replace(token, value)
 
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
+    _assert_valid_body(analysis_html)
     OUT_HTML.write_text(page)
     render_rss(state, now)
     render_news_sitemap(now)
@@ -2021,7 +2040,7 @@ def render_rss(state: dict, now: datetime) -> None:
     lead_id = lead.get("id", "bn")
     items = []
     if lead.get("headline"):
-        analysis = (lead.get("analysis") or "").replace("\n\n", " ")
+        analysis = re.sub(r"\s+", " ", (lead.get("analysis") or "").replace("\\", " ")).strip()
         items.append(_rss_item(lead["headline"], analysis or lead["headline"],
                                f"{lead_id}-lead", now))
         for i, d in enumerate(lead.get("developments", [])):

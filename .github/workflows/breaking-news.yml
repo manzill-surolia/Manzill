@@ -62,6 +62,12 @@ jobs:
           FORCE_HEADLINE: ${{ github.event.inputs.force_headline }}
         run: python breaking/build_breaking_news.py
 
+      # Post-output gate: refuse to publish a malformed body (stray "\\" separator artifact, a leaked
+      # <br>, or a scattered multi-paragraph body). A non-zero exit fails the job BEFORE the commit
+      # below, so a bad page is never pushed — and, never being live, is never archived by snapshot.py.
+      - name: Validate rendered page
+        run: python breaking/check_page.py breaking/index.html
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"

@@ -283,6 +283,23 @@ SOURCE_WEIGHT = 100.0     # each extra covering outlet outranks any recency gap 
 # lead by the next day and a fresher story takes over. See cluster_items()/apply_lead().
 FRESH_LEAD_HOURS = 20.0
 
+# Lead ROTATION. Coverage breadth alone is self-perpetuating: the most-covered story keeps attracting
+# new articles, each of which renews its freshness, so it re-wins the lead on every run and the page
+# shows one headline for a day or more (only its wording drifting as the AI re-translates it). These
+# bound how long any ONE story may hold the top slot, and how long it must wait before retaking it.
+# Tenure is measured in WALL-CLOCK hours (not runs), so the heavily-throttled cron can't stretch it.
+# Identity comes from the ARCHIVE match (see match_story) — cluster_id() is not stable run-to-run.
+LEAD_MAX_HOURS = 6.0       # max continuous hours one story may lead
+LEAD_COOLDOWN_HOURS = 6.0  # after being demoted, how long before it may lead again
+
+# Headline stability. When the lead story is unchanged the AI still re-translates its headline every
+# run ("ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू" — one event, four wordings),
+# which reads as churn and misdates "अंतिम अपडेट". Comparing the two HEADLINES cannot tell a reword
+# from a real update: on the observed run of Metro headlines, consecutive rewords score 0.10-0.71
+# keyword overlap while a genuinely different story scores 0.17 — the ranges overlap, so no threshold
+# separates them. The sound signal is factual instead: keep the published headline while the story is
+# the same archived story AND no strictly newer development has been reported (see build()).
+
 # The feed-hash skip (see build()) avoids a Groq call + commit when the lead's coverage is
 # unchanged. But a single-source lead's title set never changes, so without an upper bound the page
 # — and its "अंतिम अपडेट" stamp — can sit frozen for the whole FRESH_LEAD_HOURS window. This caps
@@ -610,7 +627,9 @@ def apply_lead(clusters: list[dict]) -> list[dict]:
 
 
 def cluster_id(cluster: dict) -> str:
-    sig = " ".join(sorted(list(cluster["keywords"]))[:12])
+    # Hash the FULL keyword set (was the top 12 sorted), which collided: two unrelated stories sharing
+    # their first twelve alphabetical keywords produced one id and were double-counted in the archive.
+    sig = " ".join(sorted(cluster["keywords"])[:ARCHIVE_KW_CAP])
     return hashlib.sha1(sig.encode()).hexdigest()[:12]
 
 
@@ -953,6 +972,78 @@ def _cluster_points(cluster: dict) -> list[dict]:
     return pts
 
 
+def match_story(archive: dict, cluster: dict) -> dict | None:
+    """The archived story this cluster belongs to, or None if it is new. READ-ONLY — safe to call
+    before the lead is chosen (see rotate_lead), unlike ingest_cluster which mutates the archive.
+
+    This is the project's cross-run notion of "the same story": keyword Jaccard against the archive's
+    accumulated keyword memory, which tolerates the day-to-day drift in a story's wording. cluster_id()
+    is NOT a substitute for it — that is a hash, so it changes the moment the keyword set does, and the
+    same story yields a different id run to run."""
+    kw = set(cluster["keywords"])
+    best, best_sim = None, 0.0
+    for story in archive.get("stories", []):
+        sim = jaccard(kw, set(story.get("keywords", [])))
+        if sim > best_sim:
+            best, best_sim = story, sim
+    return best if best_sim >= ARCHIVE_MATCH_MIN else None
+
+
+def lead_block_reason(story: dict | None, now: datetime) -> str:
+    """Why this story may not lead right now — "" when it may.
+
+    A story carries two lead stamps (set by mark_lead): `led_since`, the start of its CURRENT
+    unbroken run at the top, present only while it is the lead; and `last_led`, the last time it led
+    at all. So a story is blocked either because it has held the slot too long, or because it was
+    demoted too recently."""
+    if not story:
+        return ""  # brand-new story — never blocked
+    led_since = story.get("led_since")
+    if led_since:
+        held = _hours_since(led_since, now)
+        if held >= LEAD_MAX_HOURS:
+            return f"has led for {held:.1f}h (cap {LEAD_MAX_HOURS:.0f}h)"
+        return ""
+    last_led = story.get("last_led")
+    if last_led:
+        rest = _hours_since(last_led, now)
+        if rest < LEAD_COOLDOWN_HOURS:
+            return f"led {rest:.1f}h ago (cooldown {LEAD_COOLDOWN_HOURS:.0f}h)"
+    return ""
+
+
+def rotate_lead(clusters: list[dict], archive: dict, now: datetime) -> list[dict]:
+    """Move the highest-ranked cluster that is not serving out a tenure cap or cooldown to the front.
+
+    `clusters` arrives already ranked and lead-gated by apply_lead(); this only enforces rotation, so
+    the promoted cluster is still the most-covered fresh non-ceremonial political story among those
+    eligible. If EVERY candidate is blocked the order is left untouched — a repeated headline beats an
+    empty front page, and the caller still refreshes the "अंतिम जाँच" stamp."""
+    if len(clusters) < 2:
+        return clusters
+    for i, cl in enumerate(clusters):
+        reason = lead_block_reason(match_story(archive, cl), now)
+        if not reason:
+            if i:
+                print(f"  lead rotation: promoting rank #{i} to lead")
+            return [cl] + [c for c in clusters if c is not cl]
+        if i == 0:
+            print(f"  lead rotation: top story {reason} — looking for another")
+    print("  lead rotation: every candidate is capped or cooling down — keeping the current lead")
+    return clusters
+
+
+def mark_lead(archive: dict, story: dict, now: datetime) -> None:
+    """Record that `story` is leading this run: start its tenure clock if this is a new run at the top,
+    and end every other story's. Called once the lead is final (after enrichment), so the stamps track
+    what was actually published."""
+    for s in archive.get("stories", []):
+        if s is not story:
+            s.pop("led_since", None)
+    story.setdefault("led_since", now.isoformat())
+    story["last_led"] = now.isoformat()
+
+
 def ingest_cluster(archive: dict, cluster: dict, now: datetime) -> dict:
     """Match one cluster to an existing archived story (or start a new one) and append its items as
     new dated development points. Called for EVERY Jaipur-local cluster each run — not just the lead
@@ -960,12 +1051,8 @@ def ingest_cluster(archive: dict, cluster: dict, now: datetime) -> dict:
     wider-window backfill items seed the weeks that preceded it. Returns the matched story. Does not
     prune — call prune_archive() once after all clusters are ingested."""
     kw = set(cluster["keywords"])
-    best, best_sim = None, 0.0
-    for story in archive["stories"]:
-        sim = jaccard(kw, set(story.get("keywords", [])))
-        if sim > best_sim:
-            best, best_sim = story, sim
-    if best is None or best_sim < ARCHIVE_MATCH_MIN:
+    best = match_story(archive, cluster)
+    if best is None:
         best = {
             "id": cluster_id(cluster),
             "first_seen": now.isoformat(),
@@ -990,6 +1077,32 @@ def ingest_cluster(archive: dict, cluster: dict, now: datetime) -> dict:
     # Chronological history, oldest first.
     best["points"].sort(key=lambda p: p.get("iso", ""))
     return best
+
+
+def dedupe_stories(archive: dict) -> None:
+    """Merge archived stories that share an id, keeping the union of their points and keywords.
+
+    The old cluster_id() hashed only the top-12 sorted keywords, so unrelated stories could collide
+    and sit in the archive as two entries under one id (which then double-counted in the story cap).
+    cluster_id() now hashes the full keyword set, but existing archives still carry the collisions.
+
+    Call this ONCE, before ingest — merging drops the losing dict, so calling it after the lead has
+    been stamped could discard the record holding that story's tenure stamps."""
+    merged: dict[str, dict] = {}
+    for s in archive.get("stories", []):
+        first = merged.get(s.get("id", ""))
+        if first is None:
+            merged[s.get("id", "")] = s
+            continue
+        seen = {p.get("url") for p in first["points"]}
+        first["points"].extend(p for p in s.get("points", []) if p.get("url") not in seen)
+        first["points"].sort(key=lambda p: p.get("iso", ""))
+        first["keywords"] = sorted(
+            set(first.get("keywords", [])) | set(s.get("keywords", []))
+        )[:ARCHIVE_KW_CAP]
+        first["first_seen"] = min(first.get("first_seen", ""), s.get("first_seen", "")) or ""
+        first["last_seen"] = max(first.get("last_seen", ""), s.get("last_seen", "")) or ""
+    archive["stories"] = list(merged.values())
 
 
 def prune_archive(archive: dict, now: datetime) -> None:
@@ -1297,6 +1410,14 @@ def build() -> None:
     clusters = filter_local(clusters)  # Jaipur only — drop out-of-area stories
     print(f"  {len(clusters)} Jaipur cluster(s) after locality gate")
 
+    # Loaded before the lead is chosen: the archive is what remembers which story has been leading and
+    # for how long (state is wiped at IST midnight, so tenure can't live there). Ingested further down.
+    archive = load_archive()
+    # Merge any id-collided entries ONCE, up front. This must happen before ingest_cluster/mark_lead
+    # run: merging discards the losing story dict, so doing it later could throw away the very record
+    # the lead's tenure stamps and headline were just written to.
+    dedupe_stories(archive)
+
     # A manual pin (override.json / FORCE_* inputs) can force a chosen story to lead.
     override = load_override()
     if override:
@@ -1309,6 +1430,9 @@ def build() -> None:
         # non-ceremonial one. On a day with no fresh POLITICAL story the list comes back empty and we
         # keep the last good page rather than headline a stale or non-political item.
         clusters = apply_lead(filter_political(clusters))
+        # ...then rotate: the most-covered story keeps renewing its own freshness, so without a tenure
+        # cap it holds the top slot indefinitely and the page looks dead. A manual pin is exempt.
+        clusters = rotate_lead(clusters, archive, now)
     if not clusters:
         print("No fresh Jaipur political lead; keeping last page (no commit).")
         return
@@ -1365,10 +1489,12 @@ def build() -> None:
     # Accumulate EVERY local story's multi-day history — not just the lead — so ongoing stories keep
     # building their arc even on days they aren't the headline, and the wider-window backfill seeds
     # the weeks that preceded today. Then narrate the lead's full arc.
-    archive = load_archive()
     story = ingest_cluster(archive, top, now)   # the lead — capture its arc for the AI
     for cl in clusters[1:]:
         ingest_cluster(archive, cl, now)
+    # The lead is final now (post-enrichment), so start/extend its tenure clock and stop every other
+    # story's. rotate_lead() reads these stamps on the next run.
+    mark_lead(archive, story, now)
     prune_archive(archive, now)
     # The timeline ("घटनाक्रम") is ALWAYS the ONE lead story's own chronology, built from the ENRICHED
     # LEAD CLUSTER's own articles (top["items"]) — the exact coverage the AI titles from — so the
@@ -1401,6 +1527,7 @@ def build() -> None:
         if ai:
             lead, other_stories = _lead_from_ai(ai, clusters, source_objs=src_objs)
 
+    ai_headline = lead is not None   # a holding-page headline must never be remembered as the story's
     if lead is None:
         # No AI / Groq failed: a clean Hindi holding page — never English feed text.
         print("Groq unavailable — rendering Hindi holding page.")
@@ -1421,6 +1548,23 @@ def build() -> None:
             and OUT_HTML.exists() and state.get("lead")):
         print("AI lead came back empty; keeping last good page (no commit).")
         return
+
+    # Hold the headline steady while the FACTS are unchanged (see the HEADLINE_KEEP note above). The
+    # test is factual, not textual: same archived story, and no development newer than the one that
+    # produced the current headline. A real new development lifts newest_iso and the AI's fresh
+    # headline is adopted. Both stamps live on the ARCHIVE story, so they survive the IST-midnight
+    # state reset — `story` is the archive record rotate_lead/mark_lead track.
+    # A holding page is skipped entirely: its generic wording is not this story's headline.
+    newest_iso = story["points"][-1].get("iso", "") if story.get("points") else ""
+    prev_headline = (story.get("headline") or "").strip()
+    if ai_headline:
+        if prev_headline and newest_iso and newest_iso <= (story.get("headline_iso") or ""):
+            if (lead.get("headline") or "").strip() != prev_headline:
+                print("  no development newer than the current headline — keeping the published wording")
+            lead["headline"] = prev_headline
+        else:
+            story["headline_iso"] = newest_iso
+        story["headline"] = (lead.get("headline") or "").strip() or prev_headline
 
     state.update(
         {

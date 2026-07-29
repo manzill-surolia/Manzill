@@ -34,6 +34,13 @@ jobs:
         with:
           python-version: "3.11"
 
+      # Pre-snapshot gate, mirroring the one in breaking-news.yml. snapshot.py copies the live
+      # breaking/index.html verbatim, so a malformed body (stray "\\" separator, leaked <br>,
+      # scattered paragraphs) would be frozen into a permanent dated URL. Fail here instead: the
+      # generator's own gate keeps index.html good, and this catches anything that slipped through.
+      - name: Validate page before archiving
+        run: python breaking/check_page.py breaking/index.html
+
       - name: Publish dated snapshot of /breaking
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then

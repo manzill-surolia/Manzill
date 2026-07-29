@@ -43,7 +43,8 @@ breaking + political queries + wider-window backfill) → **drop digest/roundup 
 so unrelated stories never merge into one headline) → cluster → keep **Jaipur** stories (`is_local`,
 exactly `is_jaipur`) → keep only **political** stories (`filter_political`/`is_political` — the
 governing gate) → pick a single fresh **lead** (`apply_lead`: the **most-covered** fresh,
-non-ceremonial political cluster — distinct source count governs, recency breaks ties). **Negativity
+non-ceremonial political cluster — distinct source count governs, recency breaks ties) → **rotate the
+lead** (`rotate_lead`) so no one story monopolises the top slot. **Negativity
 is NOT decided by a keyword list** (the old `is_negative`/`NEGATIVE_KEYWORDS` selector was removed):
 the AI reads the chosen story's sources and **leads its headline/analysis with the accountability
 angle** (delay/cost/criticism/failure) when one is present (see the Groq prompt), and fills the
@@ -56,7 +57,26 @@ steps, not one-liners; a single-source scoop is padded from its own `key_facts`/
 fabricated times/facts → render `index.html` (+ RSS + news sitemap), commit only on change. A story
 stays eligible to lead for `FRESH_LEAD_HOURS` (20) so a day-old one-off ages out, and the "feed
 unchanged → skip" gate is overridden once the page is older than `MAX_STALE_HOURS` (3) so it never
-freezes on a stale lead. A skipped run is **not** a no-op: it still re-renders and commits a
+freezes on a stale lead.
+
+**Lead rotation (`rotate_lead`) — no story may camp on the front page.** Coverage breadth alone is
+self-perpetuating: the most-covered story keeps attracting new articles, each renewing its freshness,
+so it re-wins the lead every run. Left unbounded the Metro Phase-2 story led for **29 hours straight**
+with only its wording changing. So a story may hold the top slot for at most `LEAD_MAX_HOURS` (6) of
+**wall-clock** time (not runs — the cron is throttled hard), after which the next eligible cluster is
+promoted; a demoted story then waits `LEAD_COOLDOWN_HOURS` (6) before it may lead again. If *every*
+candidate is capped or cooling down the current lead is kept — a repeated headline beats a blank page.
+Story identity for these stamps (`led_since`, `last_led`, set by `mark_lead`) comes from the
+**archive match** (`match_story`), never `cluster_id()`: state is wiped at IST midnight, and
+`cluster_id` is neither stable for one story nor unique across stories. A manual pin is exempt.
+
+**Headline stability.** While the lead is unchanged the AI re-translates its headline every run (one
+groundbreaking became "ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू"), which reads
+as churn and misdates **अंतिम अपडेट**. The published wording is therefore held until a **strictly newer
+development** is reported (`headline`/`headline_iso` on the archive story). Note the test is factual,
+not textual: comparing the two headlines cannot work — across the observed Metro headlines consecutive
+rewords scored 0.10–0.71 keyword overlap while a genuinely *different* story scored 0.17, so the ranges
+overlap and no similarity threshold separates them. A skipped run is **not** a no-op: it still re-renders and commits a
 refreshed `last_checked`, so the page carries **two** stamps — **अंतिम अपडेट** (when the story last
 changed) and **अंतिम जाँच** (when the bot last looked, shown only when it is newer). Without that a
 quiet news hour plus a dropped cron made a healthy page look dead for 4h+. On a day with no fresh

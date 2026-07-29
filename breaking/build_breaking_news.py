@@ -289,8 +289,24 @@ FRESH_LEAD_HOURS = 20.0
 # bound how long any ONE story may hold the top slot, and how long it must wait before retaking it.
 # Tenure is measured in WALL-CLOCK hours (not runs), so the heavily-throttled cron can't stretch it.
 # Identity comes from the ARCHIVE match (see match_story) — cluster_id() is not stable run-to-run.
-LEAD_MAX_HOURS = 6.0       # max continuous hours one story may lead
+LEAD_MAX_HOURS = 6.0       # max continuous hours one story may lead when a rival is comparable
 LEAD_COOLDOWN_HOURS = 6.0  # after being demoted, how long before it may lead again
+
+# ...but a genuinely big story shouldn't be bounced off the front page for a minor one every 6h. It
+# gets a shorter COOLDOWN rather than a longer tenure, so it returns to the top quickly instead of
+# camping there: ~75% of the front page instead of ~50%, while the page still visibly changes at
+# least every 6h. "Big" = DOMINANCE, out-covering the best rival by this ratio of distinct outlets.
+#
+# Extending TENURE for a dominant story was tried and rejected — it re-admits the very bug above. The
+# Metro story carried 12 distinct outlets against a next-best of 5, so it would have qualified as
+# dominant and camped for two more days. Its 13 articles all describe ONE event (the 22 Jul
+# groundbreaking), the last two being slow outlets re-reporting it on 28 Jul. A staleness guard keyed
+# on `headline_iso` does not catch that either: that stamp tracks article PUBLICATION time, not
+# whether new facts emerged, so a trailing re-report of a week-old ceremony is indistinguishable from
+# a real development. Telling those apart needs event dates the feeds don't carry. Hence the weaker,
+# bounded lever: a misjudged "dominant" costs a shorter cooldown, never a multi-day camp.
+LEAD_DOMINANT_RATIO = 1.5
+LEAD_DOMINANT_COOLDOWN_HOURS = 2.0
 
 # Headline stability. When the lead story is unchanged the AI still re-translates its headline every
 # run ("ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू" — one event, four wordings),
@@ -989,13 +1005,16 @@ def match_story(archive: dict, cluster: dict) -> dict | None:
     return best if best_sim >= ARCHIVE_MATCH_MIN else None
 
 
-def lead_block_reason(story: dict | None, now: datetime) -> str:
+def lead_block_reason(story: dict | None, now: datetime,
+                      cooldown: float = LEAD_COOLDOWN_HOURS) -> str:
     """Why this story may not lead right now — "" when it may.
 
     A story carries two lead stamps (set by mark_lead): `led_since`, the start of its CURRENT
     unbroken run at the top, present only while it is the lead; and `last_led`, the last time it led
     at all. So a story is blocked either because it has held the slot too long, or because it was
-    demoted too recently."""
+    demoted too recently. `cooldown` is the rest period to apply — callers pass the shorter
+    LEAD_DOMINANT_COOLDOWN_HOURS for a story out-covering its rivals (see rotate_lead). The tenure
+    cap is deliberately NOT relaxed for those: see the LEAD_DOMINANT_RATIO note."""
     if not story:
         return ""  # brand-new story — never blocked
     led_since = story.get("led_since")
@@ -1007,9 +1026,22 @@ def lead_block_reason(story: dict | None, now: datetime) -> str:
     last_led = story.get("last_led")
     if last_led:
         rest = _hours_since(last_led, now)
-        if rest < LEAD_COOLDOWN_HOURS:
-            return f"led {rest:.1f}h ago (cooldown {LEAD_COOLDOWN_HOURS:.0f}h)"
+        if rest < cooldown:
+            return f"led {rest:.1f}h ago (cooldown {cooldown:.0f}h)"
     return ""
+
+
+def lead_dominates(clusters: list[dict], i: int) -> bool:
+    """True when clusters[i] out-covers every OTHER cluster by LEAD_DOMINANT_RATIO distinct outlets.
+
+    Used ONLY to shorten a story's cooldown, never to extend its tenure. The distinction matters:
+    measured against the real archive this test is not a reliable "is it genuinely big?" signal — the
+    Metro story scored 12 outlets to the next-best 5 and would pass, despite all 12 covering a single
+    ceremony. Coverage breadth tracks how re-reportable an event is, not how much is still happening.
+    So it is only trusted with the bounded decision (how fast may this return?), where a wrong answer
+    costs a few hours of front-page share rather than days of a frozen page."""
+    rival = max((c.get("sources", 0) for j, c in enumerate(clusters) if j != i), default=0)
+    return clusters[i].get("sources", 0) >= LEAD_DOMINANT_RATIO * max(rival, 1)
 
 
 def rotate_lead(clusters: list[dict], archive: dict, now: datetime) -> list[dict]:
@@ -1017,12 +1049,16 @@ def rotate_lead(clusters: list[dict], archive: dict, now: datetime) -> list[dict
 
     `clusters` arrives already ranked and lead-gated by apply_lead(); this only enforces rotation, so
     the promoted cluster is still the most-covered fresh non-ceremonial political story among those
-    eligible. If EVERY candidate is blocked the order is left untouched — a repeated headline beats an
-    empty front page, and the caller still refreshes the "अंतिम जाँच" stamp."""
+    eligible. A story that DOMINATES its rivals serves a shorter cooldown (see LEAD_DOMINANT_RATIO),
+    so a genuine multi-day event reclaims the top slot quickly instead of alternating evenly with a
+    minor one — while still yielding often enough that the page visibly changes. If EVERY candidate
+    is blocked the order is left untouched — a repeated headline beats an empty front page, and the
+    caller still refreshes the "अंतिम जाँच" stamp."""
     if len(clusters) < 2:
         return clusters
     for i, cl in enumerate(clusters):
-        reason = lead_block_reason(match_story(archive, cl), now)
+        rest = LEAD_DOMINANT_COOLDOWN_HOURS if lead_dominates(clusters, i) else LEAD_COOLDOWN_HOURS
+        reason = lead_block_reason(match_story(archive, cl), now, rest)
         if not reason:
             if i:
                 print(f"  lead rotation: promoting rank #{i} to lead")

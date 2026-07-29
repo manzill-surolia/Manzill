@@ -66,6 +66,20 @@ with only its wording changing. So a story may hold the top slot for at most `LE
 **wall-clock** time (not runs — the cron is throttled hard), after which the next eligible cluster is
 promoted; a demoted story then waits `LEAD_COOLDOWN_HOURS` (6) before it may lead again. If *every*
 candidate is capped or cooling down the current lead is kept — a repeated headline beats a blank page.
+
+**Multi-day stories get a shorter cooldown, never a longer tenure.** A story out-covering its best
+rival by `LEAD_DOMINANT_RATIO` (1.5x distinct outlets) rests only `LEAD_DOMINANT_COOLDOWN_HOURS` (2)
+instead of 6, so a genuine multi-day event reclaims the top slot quickly — roughly 75% of the front
+page rather than 50% — while the page still visibly changes at least every 6h. **Extending tenure for
+a dominant story was tried and rejected:** it re-admits the original bug. Metro carried 12 distinct
+outlets against a next-best of 5, so it would have qualified and camped for two more days. Its 13
+articles all cover ONE event (the 22 Jul groundbreaking), the last two being slow outlets re-reporting
+it on 28 Jul. A staleness guard keyed on `headline_iso` does not catch that either — that stamp is
+article *publication* time, not evidence new facts emerged, so a trailing re-report is
+indistinguishable from a real development. Coverage breadth measures how re-reportable an event is,
+not how much is still happening; separating the two would need event dates the feeds don't carry. So
+dominance is trusted only with the bounded decision (how fast may this return?), where a wrong answer
+costs hours of share instead of days of a frozen page.
 Story identity for these stamps (`led_since`, `last_led`, set by `mark_lead`) comes from the
 **archive match** (`match_story`), never `cluster_id()`: state is wiped at IST midnight, and
 `cluster_id` is neither stable for one story nor unique across stories. A manual pin is exempt.

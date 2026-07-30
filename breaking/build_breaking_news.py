@@ -64,6 +64,10 @@ SITE = "https://www.manzill.com"
 PAGE_URL = SITE + "/breaking"
 NEWS_SITE = "https://news.manzill.com"
 
+# Google-News sitemap field (see render_news_sitemap). Must match the publication name registered in
+# Google Publisher Center, or the news markup is not honoured.
+NEWS_PUBLICATION_NAME = "Manzill"
+
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
@@ -308,6 +312,13 @@ LEAD_COOLDOWN_HOURS = 6.0  # after being demoted, how long before it may lead ag
 LEAD_DOMINANT_RATIO = 1.5
 LEAD_DOMINANT_COOLDOWN_HOURS = 2.0
 
+# Minimum candidates the lead race needs for rotation to mean anything. With one candidate rotate_lead
+# has nothing to promote and the tenure cap silently stops working (observed: 106 Jaipur clusters were
+# cut to ONE by the political gate, and the capped story simply led again). Below this, non-political
+# Jaipur stories are added to the race — politics still leads whenever a political story is eligible.
+# See widen_pool().
+LEAD_MIN_POOL = 2
+
 # Headline stability. When the lead story is unchanged the AI still re-translates its headline every
 # run ("ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू" — one event, four wordings),
 # which reads as churn and misdates "अंतिम अपडेट". Comparing the two HEADLINES cannot tell a reword
@@ -423,8 +434,11 @@ _POLITICAL_PHRASES = [kw for kw in POLITICAL_KEYWORDS if " " in kw]
 
 def is_political(cluster: dict) -> bool:
     """True if the cluster is a POLITICAL story — the governing gate (parties/leaders, elections, the
-    Jaipur-seated state government/assembly, the civic body, or political action). Only political
-    Jaipur stories are eligible to lead; every non-political story is dropped from the lead race."""
+    Jaipur-seated state government/assembly, the civic body, or political action).
+
+    Political stories get first claim on the lead. They are not the only candidates: this gate is very
+    narrow in practice (an observed run cut 106 Jaipur clusters to ONE), and a one-story race cannot
+    rotate, so widen_pool() tops the race up with ordinary Jaipur stories when politics runs thin."""
     text = " " + _cluster_text(cluster) + " "
     if any(ph in text for ph in _POLITICAL_PHRASES):
         return True
@@ -616,17 +630,48 @@ def filter_political(clusters: list[dict]) -> list[dict]:
     return [c for c in clusters if is_political(c)]
 
 
-def apply_lead(clusters: list[dict]) -> list[dict]:
-    """Choose the lead (clusters[0]): the most-covered fresh, non-ceremonial political cluster.
+def widen_pool(political: list[dict], all_local: list[dict]) -> list[dict]:
+    """Top the lead race up with non-political Jaipur stories when politics alone is too thin.
 
-    Story SELECTION is coverage-based (the political + Jaipur gates already ran in build(), and
-    `clusters` is coverage-sorted). Negativity is NOT decided here by any keyword list — the AI reads
-    the chosen story's sources and leads its headline/analysis with the accountability angle when one
-    is present (see the Groq prompt), and fills the "जवाबदेही के सवाल" critique.
+    The political gate is very narrow in practice: an observed run reduced 106 Jaipur clusters to ONE.
+    With a single candidate, rotate_lead has nothing to promote and returns early, so the tenure cap
+    silently stops working and the same story leads run after run — the frozen-page bug, by another
+    route. Below LEAD_MIN_POOL candidates, the remaining Jaipur clusters (crime, civic, courts,
+    development) are appended so there is always something to rotate to.
+
+    Political stories keep priority: they stay at the FRONT of the list, and both apply_lead and
+    rotate_lead take the earliest eligible cluster. A non-political story therefore leads only when
+    every political one is capped, cooling down, stale or ceremonial. Coverage order within each group
+    is preserved (`all_local` arrives coverage-sorted from cluster_items).
+
+    This DOES widen the beat on a day with no political story at all: previously the empty list made
+    build() keep the last good page, which on such a day meant the page sat unchanged for 24h. A fresh
+    Jaipur story now leads instead — chosen deliberately, since a frozen front page is the very bug
+    the rotation work exists to fix."""
+    if len(political) >= LEAD_MIN_POOL:
+        return political
+    chosen = {id(c) for c in political}          # dicts are unhashable; identity is what we need
+    extra = [c for c in all_local if id(c) not in chosen]
+    if extra:
+        print(f"  pool: only {len(political)} political cluster(s) — adding {len(extra)} other "
+              f"Jaipur stor(y/ies) so the lead can rotate")
+    return political + extra
+
+
+def apply_lead(clusters: list[dict]) -> list[dict]:
+    """Choose the lead (clusters[0]): the first fresh, non-ceremonial cluster in the ranked race.
+
+    Story SELECTION is coverage-based (the Jaipur + political gates already ran in build(), and
+    `clusters` is coverage-sorted with political stories first). Negativity is NOT decided here by any
+    keyword list — the AI reads the chosen story's sources and leads its headline/analysis with the
+    accountability angle when one is present (see the Groq prompt), and fills the "जवाबदेही के सवाल"
+    critique.
 
     - Only a FRESH cluster can lead — archive-only backfill items seed the timeline but never lead.
     - Ceremonial/feel-good items are demoted so a felicitation photo-op never leads.
-    - On a day with no fresh political story the list comes back empty and build() keeps the last page.
+    - Taking the FIRST qualifying cluster is what makes widen_pool()'s ordering an editorial priority:
+      an ordinary Jaipur story leads only once every political one is unfresh or ceremonial.
+    - With nothing fresh at all the list comes back empty and build() keeps the last good page.
 
     Returns the clusters reordered with the chosen lead first, or [] when nothing fresh qualifies."""
     if not clusters:
@@ -1462,10 +1507,12 @@ def build() -> None:
         if clusters:
             clusters = [clusters[0]] + filter_local(clusters[1:])
     else:
-        # POLITICAL beat: keep only political Jaipur clusters, then lead with the most-covered fresh,
-        # non-ceremonial one. On a day with no fresh POLITICAL story the list comes back empty and we
-        # keep the last good page rather than headline a stale or non-political item.
-        clusters = apply_lead(filter_political(clusters))
+        # POLITICAL beat: political Jaipur clusters rank first, then lead with the most-covered fresh,
+        # non-ceremonial one. The gate is narrow enough to leave a one-story race (which cannot
+        # rotate), so widen_pool tops it up with ordinary Jaipur stories; politics still leads whenever
+        # a political story is eligible. With nothing fresh at all we keep the last good page.
+        clusters = widen_pool(filter_political(clusters), clusters)
+        clusters = apply_lead(clusters)
         # ...then rotate: the most-covered story keeps renewing its own freshness, so without a tenure
         # cap it holds the top slot indefinitely and the page looks dead. A manual pin is exempt.
         clusters = rotate_lead(clusters, archive, now)
@@ -2195,7 +2242,7 @@ def render(state: dict, now: datetime) -> None:
     _assert_valid_body(analysis_html)
     OUT_HTML.write_text(page)
     render_rss(state, now)
-    render_news_sitemap(now)
+    render_news_sitemap(state, now)
 
 
 def _xml_esc(text: str) -> str:
@@ -2264,14 +2311,53 @@ def _url_block(loc: str, lastmod: str, changefreq: str, priority: str) -> str:
     )
 
 
-def render_news_sitemap(now: datetime) -> None:
+def _news_block(loc: str, lastmod: str, changefreq: str, priority: str,
+                title: str, published: str) -> str:
+    """A <url> block carrying Google-News markup as well as the ordinary sitemap fields.
+
+    Google News reads <news:news> only for URLs published in the last couple of days, so this is used
+    for the live page alone — see render_news_sitemap() for why the dated archives stay plain."""
+    return (
+        "  <url>\n"
+        f"    <loc>{loc}</loc>\n"
+        f"    <lastmod>{lastmod}</lastmod>\n"
+        f"    <changefreq>{changefreq}</changefreq>\n"
+        f"    <priority>{priority}</priority>\n"
+        "    <news:news>\n"
+        "      <news:publication>\n"
+        f"        <news:name>{_xml_esc(NEWS_PUBLICATION_NAME)}</news:name>\n"
+        "        <news:language>hi</news:language>\n"
+        "      </news:publication>\n"
+        f"      <news:publication_date>{published}</news:publication_date>\n"
+        f"      <news:title>{_xml_esc(title)}</news:title>\n"
+        "    </news:news>\n"
+        "  </url>\n"
+    )
+
+
+def render_news_sitemap(state: dict, now: datetime) -> None:
     """Emit breaking/sitemap.xml: the live page plus every dated archive snapshot.
 
     The live ``/breaking`` page leads with a fresh lastmod; each ``breaking/YYYY/MM/DD/index.html``
     archive is listed after it (newest first) as a static, self-canonical page so search engines can
-    index each day on its own. The date glob never matches ``breaking/index.html`` or ``data/``."""
+    index each day on its own. The date glob never matches ``breaking/index.html`` or ``data/``.
+
+    The live entry carries <news:news> (headline + publication date), which is what makes this a
+    Google NEWS sitemap rather than a plain one — without it Google News has no title or publication
+    date to read for a page whose whole purpose is breaking news.
+
+    Only the live page gets news markup. The dated snapshots deliberately do not, for two reasons:
+    snapshot.py copies breaking/index.html verbatim, so TODAY's snapshot is a byte-for-byte duplicate
+    of /breaking and marking both would file two news entries for one story; and a snapshot's own
+    headline is not stored anywhere, so its <news:title> could only be a generic "brand — dd/mm/yyyy",
+    which is worse than no news entry. Archives are yearly/0.5 — indexable pages, not news."""
     lastmod = to_ist(now).strftime("%Y-%m-%dT%H:%M:%S+05:30")
-    blocks = [_url_block(PAGE_URL, lastmod, "hourly", "0.9")]
+    # Guarded exactly as render_rss does: an idle/holding page has no lead, and the brand line is a
+    # truthful title for it. publication_date is when the STORY last changed, not when this ran.
+    headline = ((state.get("lead") or {}).get("headline") or "").strip() or BRAND_SUFFIX
+    published = _iso_or(state.get("last_updated"), now).astimezone(IST).strftime(
+        "%Y-%m-%dT%H:%M:%S+05:30")
+    blocks = [_news_block(PAGE_URL, lastmod, "hourly", "0.9", headline, published)]
 
     dated = NEWS_SITEMAP_PATH.parent.glob(
         "[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/index.html")
@@ -2282,7 +2368,8 @@ def render_news_sitemap(now: datetime) -> None:
 
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
         + "".join(blocks)
         + "</urlset>\n"
     )

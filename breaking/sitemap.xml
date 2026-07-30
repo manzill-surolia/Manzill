@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://www.manzill.com/breaking</loc>
-    <lastmod>2026-07-30T15:28:47+05:30</lastmod>
+    <lastmod>2026-07-30T16:17:39+05:30</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
+    <news:news>
+      <news:publication>
+        <news:name>Manzill</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-07-30T15:28:47+05:30</news:publication_date>
+      <news:title>विलंबित छात्र संघ चुनावों की बहाली के लिये जयपुर में एनएसयूआई ने जल टैंक पर विरोध प्रदर्शन किया</news:title>
+    </news:news>
   </url>
   <url>
     <loc>https://www.manzill.com/breaking/2026/07/30</loc>

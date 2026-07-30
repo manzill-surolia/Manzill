@@ -29,9 +29,16 @@ on:
         description: "Headline for the forced URL (required if force_url is set)."
         required: false
         default: ""
+      contract_mode:
+        description: "Page-contract severity. 'warn' publishes despite contract failures — use only to unblock a run while an over-strict rule is being fixed."
+        required: false
+        default: "strict"
+        type: choice
+        options: ["strict", "warn"]
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: breaking-news
@@ -60,12 +67,19 @@ jobs:
           FORCE_QUERY: ${{ github.event.inputs.force_query }}
           FORCE_URL: ${{ github.event.inputs.force_url }}
           FORCE_HEADLINE: ${{ github.event.inputs.force_headline }}
+          # 'warn' downgrades page-contract failures for this one run. render() reads it too, so the
+          # pre-write gate and the post-build gate below always agree on severity.
+          BREAKING_CONTRACT_MODE: ${{ github.event.inputs.contract_mode || 'strict' }}
         run: python breaking/build_breaking_news.py
 
-      # Post-output gate: refuse to publish a malformed body (stray "\\" separator artifact, a leaked
-      # <br>, or a scattered multi-paragraph body). A non-zero exit fails the job BEFORE the commit
-      # below, so a bad page is never pushed — and, never being live, is never archived by snapshot.py.
+      # Post-output gate: re-check the written file against the whole page contract — a malformed body,
+      # a card headed by punctuation instead of a title, English on a Devanagari-only page, a missing
+      # section, an unreplaced {{SLOT}}, an empty timeline. render() already ran the identical rules
+      # before writing; this catches any drift between the two. A non-zero exit fails the job BEFORE
+      # the commit below, so a bad page is never pushed — and, never being live, is never archived.
       - name: Validate rendered page
+        env:
+          BREAKING_CONTRACT_MODE: ${{ github.event.inputs.contract_mode || 'strict' }}
         run: python breaking/check_page.py breaking/index.html
 
       - name: Commit and push if changed
@@ -78,4 +92,27 @@ jobs:
           else
             git commit -m "Update Jaipur breaking news"
             git push
+          fi
+
+      # A failed run does not break the site — it leaves the LAST GOOD page live, which is the whole
+      # point of gating before the commit. The hazard is that this is invisible: /breaking keeps
+      # serving a stale story behind a red X on a cron nobody watches. So make the freeze loud, and
+      # keep it to ONE issue that gets re-commented rather than one per 20-minute run.
+      - name: Report a frozen page
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="/breaking is frozen — the update workflow is failing"
+          BODY="The breaking-news run failed, so no new page was committed and \`/breaking\` is still serving the previous story.
+
+          Run: $RUN_URL
+
+          If the page contract rejected an otherwise-good page, the rule is wrong, not the page — see the FAIL rule id in the \"Validate rendered page\" step. To unblock publishing while fixing it: **Actions → Breaking News Update → Run workflow → contract_mode: warn**."
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
           fi

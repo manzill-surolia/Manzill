@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import importlib.util
 import json
 import os
 import re
@@ -71,7 +72,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "35"
+RENDER_VERSION = "36"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -122,7 +123,41 @@ HINDI_SOURCE = {
     "tribuneindia": "द ट्रिब्यून", "sambad english": "सम्बाद", "daily pioneer": "द पायनियर",
     "the pioneer": "द पायनियर", "catch news": "कैच न्यूज़", "the logical indian": "द लॉजिकल इंडियन",
     "jaipur stuff": "जयपुर स्टफ", "first india news": "फर्स्ट इंडिया", "first india": "फर्स्ट इंडिया",
+    # Outlets observed carrying live Jaipur political stories but still unmapped, so their cards
+    # rendered with no publisher at all. Genuine newsrooms only — syndication farms and aggregators
+    # are deliberately left out, so they keep resolving to "" (time-only card) rather than getting a
+    # Devanagari byline they haven't earned.
+    "asianet newsable": "एशियानेट न्यूज़ेबल", "deccan chronicle": "डेक्कन क्रॉनिकल",
+    "bhaskar english": "भास्कर", "ani news": "एएनआई", "patrika news": "पत्रिका",
+    "the assam tribune": "द असम ट्रिब्यून", "the hans india": "द हंस इंडिया",
+    "times now": "टाइम्स नाउ", "news on air": "न्यूज़ ऑन एयर", "orissa post": "ओडिशा पोस्ट",
+    "the hawk": "द हॉक", "jaipur times": "जयपुर टाइम्स", "construction world": "कंस्ट्रक्शन वर्ल्ड",
+    "et realty": "ईटी रियल्टी", "et infra": "ईटी इंफ्रा", "et hr world": "ईटी एचआर वर्ल्ड",
+    # Edition-qualified spellings of outlets already mapped above. Squashing alone cannot reach these
+    # ("abplive" != "abpliveenglish"), and stripping a trailing "english"/"india"/"hindi" generically
+    # would collapse genuinely distinct desks — HINDI_SOURCE already keys "news18 hindi" separately
+    # from "news18". So they are listed explicitly.
+    "abp live english": "एबीपी लाइव", "construction world india": "कंस्ट्रक्शन वर्ल्ड",
+    "big news network": "बिग न्यूज़ नेटवर्क",
 }
+
+# Feeds spell one outlet three ways — brand ("The News Mill"), bare domain ("thenewsmill.com") and
+# sub-domain ("timesofindia.indiatimes.com") — while HINDI_SOURCE is keyed by whichever form happened
+# to be seen first. Squashing both sides to letters+digits makes those forms converge, so
+# "lokmattimes.com" finds the existing "lokmat times" entry with no new key, and the map keeps
+# self-normalising as it grows. Built once at import; both sides go through _squash_outlet so keys
+# that already carry a TLD ("udaipurtimes.com", "india's news.net") keep matching too.
+_OUTLET_TLD_RE = re.compile(r"\.(?:com|in|net|org|news|co\.[a-z]{2}|[a-z]{2})$")
+
+
+def _squash_outlet(name: str) -> str:
+    n = (name or "").strip().lower()
+    n = re.sub(r"^(?:www\.|m\.)", "", n)
+    n = _OUTLET_TLD_RE.sub("", n)
+    return re.sub(r"[^a-z0-9]", "", n)
+
+
+_HINDI_SOURCE_SQUASHED = {_squash_outlet(k): v for k, v in HINDI_SOURCE.items()}
 
 # English acronyms / org names → their conventional Hindi form. The page is Devanagari-only, so the
 # to_hindi() sanitizer rewrites any of these that slip through the AI's output. Well-known orgs get
@@ -132,6 +167,10 @@ HINDI_SOURCE = {
 ORG_HI = {
     "jda": "जयपुर विकास प्राधिकरण", "jmc": "जयपुर नगर निगम", "jdc": "जयपुर विकास प्राधिकरण",
     "bjp": "भाजपा", "congress": "कांग्रेस", "inc": "कांग्रेस", "aap": "आम आदमी पार्टी",
+    # Student wings and smaller parties that carry Jaipur campus/agitation stories. Without these the
+    # Latin strip deletes the acronym outright and the headline loses its actor ("NSUI कार्यकर्ताओं ने"
+    # became "कार्यकर्ताओं ने" — who?), or, in an all-Latin title, leaves only punctuation.
+    "nsui": "एनएसयूआई", "abvp": "एबीवीपी", "bsp": "बसपा", "rlp": "आरएलपी", "ugc": "यूजीसी",
     "ed": "ईडी", "acb": "एसीबी", "cbi": "सीबीआई", "eow": "आर्थिक अपराध शाखा",
     "rghs": "आरजीएचएस", "rpsc": "आरपीएससी", "reet": "रीट", "neet": "नीट", "gst": "जीएसटी",
     "fir": "एफआईआर", "rti": "आरटीआई", "pil": "जनहित याचिका", "ncr": "एनसीआर",
@@ -1731,13 +1770,26 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
             hi, summary_hi = _ai_str(raw), ""
         else:
             hi, summary_hi = None, ""
-        # Drop sources the AI didn't give a real Hindi title — a blank/pale card is worse than one
-        # fewer source (benchmark: varied NAMED outlets, each with a real Hindi title). A missing
-        # SUMMARY is not a reason to drop: the card just renders title-only, as other_stories does.
-        if not hi:
+        # Drop a source only when the card would carry NOTHING that identifies it — no Hindi title,
+        # no summary, and no resolvable outlet. Dropping on a missing title alone throws away good
+        # content: when the model echoes the English titles it still writes the summaries in Hindi
+        # (commit 9bff1fb — 4 junk titles, 4 perfect summaries), so a title-only test would have
+        # emptied the whole स्रोत section on a run where every description was fine. With a title
+        # missing, the render's fallback chain (title_hi or hindi_source or "ताज़ा रिपोर्ट") supplies
+        # the heading and the card keeps its description, publisher and timestamp — the shape commit
+        # 9207fe5 already shipped, where four cards were headed by their outlet name and read fine.
+        if not hi and not summary_hi and not hindi_source(s["source"]):
             continue
-        sources.append({"title_hi": hi, "summary_hi": summary_hi, "url": s["url"],
+        sources.append({"title_hi": hi or "", "summary_hi": summary_hi, "url": s["url"],
                         "source": s["source"], "published": s["published"]})
+
+    # Outlets the feed named but HINDI_SOURCE cannot render in Devanagari lose their byline on the
+    # page. Nothing downstream can report which alias is missing — by design the English name never
+    # reaches the HTML — so name them in the Actions log, where the next whitelist edit is a
+    # copy-paste. Log-only: an unknown outlet is not an error.
+    unmapped = sorted({s["source"] for s in src_objs if s.get("source") and not hindi_source(s["source"])})
+    if unmapped:
+        print(f"  note: no HINDI_SOURCE entry for {', '.join(unmapped)} — cards render without a byline")
 
     lead = {
         "id": cluster_id(top),
@@ -1758,12 +1810,17 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
         if i >= len(os_ai) or not isinstance(os_ai[i], dict):
             continue
         hl = to_hindi((os_ai[i].get("headline") or "").strip())
-        if not hl:
-            continue
+        summary = to_hindi((os_ai[i].get("summary") or "").strip())
         src = cluster_sources(c, limit=1)
+        src_hi = hindi_source(src[0]["source"]) if src else ""
+        # Same degrade as the स्रोत cards above: an echoed English headline blanks, but the Hindi
+        # summary usually survives, so keep the card whenever it still has a summary or a nameable
+        # outlet and let the render fall back for the heading. Drop only the truly contentless ones.
+        if not hl and not summary and not src_hi:
+            continue
         other_stories.append({
             "headline": hl,
-            "summary": to_hindi((os_ai[i].get("summary") or "").strip()),
+            "summary": summary,
             "url": src[0]["url"] if src else PAGE_URL,
             "source": src[0]["source"] if src else "",
         })
@@ -1805,8 +1862,28 @@ def _hindi_datetime(dt: datetime) -> str:
 
 def hindi_source(name: str) -> str:
     """Devanagari outlet name for the common outlets; empty for unknown ones so no
-    English brand text leaks onto the page."""
-    return HINDI_SOURCE.get((name or "").strip().lower(), "")
+    English brand text leaks onto the page.
+
+    Tries, in order: the exact key, the squashed key (so "lokmattimes.com" reaches the "lokmat times"
+    entry), and then each label of a sub-domain, longest first — "timesofindia.indiatimes.com" is
+    resolved by its "timesofindia" label, "realty.economictimes.indiatimes.com" by "economictimes".
+    An outlet that matches nothing still returns "" and renders as a time-only card: an unrecognised
+    brand must never leak onto the page as Latin text."""
+    raw = (name or "").strip()
+    if not raw:
+        return ""
+    hit = HINDI_SOURCE.get(raw.lower())
+    if hit:
+        return hit
+    hit = _HINDI_SOURCE_SQUASHED.get(_squash_outlet(raw))
+    if hit:
+        return hit
+    if "." in raw:
+        for label in sorted(raw.lower().split("."), key=len, reverse=True):
+            hit = _HINDI_SOURCE_SQUASHED.get(_squash_outlet(label))
+            if hit:
+                return hit
+    return ""
 
 
 # Internal JSON field names the model sometimes echoes as a bogus "(source)" tag — always stripped.
@@ -1817,6 +1894,14 @@ _PROVENANCE_TAGS = {
     "लीड स्रोत", "लीड-स्रोत", "स्रोत", "मुख्य स्रोत",
 }
 _LATIN_RE = re.compile(r"[A-Za-z]")
+_DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")
+# Punctuation left orphaned at a field's edges once the English around it has been stripped. The two
+# ends need different sets: a field may not START with sentence punctuation (the leading ".." on the
+# live page is a stripped outlet name), but it may legitimately END with a full stop, so "." and ","
+# are trimmed from the head only. The danda (।) and the double quote are never trimmed — they close
+# and wrap real Hindi sentences.
+_EDGE_JUNK_LEAD = " \t'‘’`#&*/\\|+=_~^:;,.-–—"
+_EDGE_JUNK_TAIL = " \t'‘’`#&*/\\|+=_~^:;-–—"
 _PAREN_RE = re.compile(r"[（(]\s*([^()（）]*?)\s*[)）]")
 # The model sometimes copies the schema's own structural labels into the prose, so a paragraph opens
 # "पहला पैराग्राफ — राज्य सरकार पर…" instead of the sentence itself. _PROVENANCE_TAGS only catches the
@@ -1856,7 +1941,8 @@ def to_hindi(text: str) -> str:
       3. correct known literal-translation traps (TERM_HI);
       4. rewrite known acronyms to their conventional Hindi form (ORG_HI);
       5. strip any residual Latin run (unknown English) — 'not allowed at all';
-      6. tidy whitespace, empty brackets and stray space before Hindi punctuation.
+      6. tidy whitespace, empty brackets and stray space before Hindi punctuation;
+      7. ANNIHILATION GUARD — if step 5 ate the whole field, return '' instead of the residue.
     Numbers and dates (10-12, 9:32) are preserved; newlines (paragraph breaks) are kept."""
     if not text:
         return text
@@ -1879,6 +1965,7 @@ def to_hindi(text: str) -> str:
     text = _PAREN_RE.sub(_drop_paren, text)
     text = _TERM_RE.sub(lambda m: TERM_HI[m.group(0)], text)
     text = _ORG_RE.sub(lambda m: ORG_HI[m.group(1).lower()], text)
+    dropped_latin = len(_LATIN_RE.findall(text))  # measured for the annihilation guard below
     text = _LATIN_RE.sub("", text)               # strip any leftover English letters
     text = re.sub(r"[（(]\s*[)）]", "", text)      # drop now-empty brackets
     text = re.sub(r"[（(]\s+", "(", text)
@@ -1886,7 +1973,35 @@ def to_hindi(text: str) -> str:
     text = re.sub(r"[^\S\n]+", " ", text)         # collapse spaces/tabs, keep newlines
     text = re.sub(r" *\n *", "\n", text)
     text = re.sub(r"\s+([।,;:.!?])", r"\1", text)  # no space before punctuation
-    return text.strip()
+    # Orphaned Latin typography left at the edges once its English words are gone — the apostrophe in
+    # "Rajasthan CM's remark" survives the strip as a trailing "मुख्यमंत्री'". Only characters that can
+    # never legitimately open or close a Hindi field are trimmed; the Devanagari danda (।) and double
+    # quotes are deliberately left alone.
+    text = text.lstrip(_EDGE_JUNK_LEAD).rstrip(_EDGE_JUNK_TAIL).strip()
+
+    # Annihilation guard. The Latin strip at step 5 deletes letters CHARACTER BY CHARACTER and keeps
+    # digits/punctuation, so a field the model answered in English collapses to its residue rather
+    # than to nothing: 'Social News XYZ: Jaipur protest' -> ':', 'Jaipur Metro Phase 2 begins' -> '2',
+    # 'NSUI leaders protest: #StudentUnion' -> ': #'. Those are non-empty strings, so every caller's
+    # `if not hi: continue` drop sailed past them and the residue shipped as a source-card headline
+    # (commits 9bff1fb / 13776d9).
+    #
+    # The test is PROPORTIONAL, not "did any Devanagari survive": step 4 rewrites known acronyms, so
+    # an English headline carrying one of them leaves a Devanagari stub rather than nothing
+    # ('NSUI leaders protest in Jaipur' -> 'एनएसयूआई'), which is just as unusable as ':' and would
+    # sail past a presence check. Comparing what was deleted against what was kept catches both, and
+    # needs no magic threshold: if English outweighed Hindi, the model answered in English — report
+    # empty so the caller drops the field or falls back.
+    #
+    # Safe by construction, in the other direction: `dropped_latin` is counted AFTER the ORG_HI/TERM_HI
+    # rewrites, so a field that is Latin-only on input but fully mapped ('BJP' -> 'भाजपा',
+    # 'JDA ने कहा') deletes nothing and can never be blanked. A field with no Latin at all
+    # ('2026-07-13', '10-12') is likewise untouched, and a long Hindi paragraph carrying a few stray
+    # English words keeps far more Devanagari than it loses. Verified against 40 committed revisions
+    # of data/state.json (2,556 visible strings): the only fields it blanks are the known bad ones.
+    if text and dropped_latin > len(_DEVANAGARI_RE.findall(text)):
+        return ""
+    return text
 
 
 def _ai_str(x) -> str:
@@ -2044,18 +2159,35 @@ def ensure_timeline_depth(lead: dict) -> None:
 
 BRAND_SUFFIX = "ब्रेकिंग जयपुर न्यूज़"
 
+_CONTRACT = None
+
+
+def _contract():
+    """Load the sibling page_contract module by path, once.
+
+    By path rather than `import page_contract` because this file is itself loaded by path — both
+    check_page.py and the tests use spec_from_file_location from whatever cwd CI happens to run in,
+    and then `breaking/` is not on sys.path. The dependency runs one way only (generator →
+    page_contract), so there is no import cycle."""
+    global _CONTRACT
+    if _CONTRACT is None:
+        spec = importlib.util.spec_from_file_location(
+            "breaking_page_contract", Path(__file__).resolve().with_name("page_contract.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _CONTRACT = mod
+    return _CONTRACT
+
 
 def _assert_valid_body(analysis_html: str) -> None:
     """Post-output guard for the पूरी खबर body: exactly ONE non-empty <p>, and no stray backslash or
     leaked line-break token. Raise ValueError so render() aborts before a malformed page is written
-    (hence before it is committed or snapshotted). check_page.py re-checks the final HTML in CI."""
-    if "\\" in analysis_html:
-        raise ValueError("पूरी खबर body has a stray backslash (paragraph-separator artifact)")
-    if "<br" in analysis_html.lower():
-        raise ValueError("पूरी खबर body has a leaked <br> break")
-    paras = [p for p in re.findall(r"<p>(.*?)</p>", analysis_html, re.S) if p.strip()]
-    if len(paras) != 1:
-        raise ValueError(f"पूरी खबर body must be exactly one paragraph, found {len(paras)}")
+    (hence before it is committed or snapshotted).
+
+    The rules themselves now live in page_contract.assert_valid_body, alongside the rest of the page
+    contract; this stays as the name check_page.py and render() already call. PageContractError
+    subclasses ValueError, so every existing `except ValueError` keeps working."""
+    _contract().assert_valid_body(analysis_html)
 
 
 def render(state: dict, now: datetime) -> None:
@@ -2170,7 +2302,7 @@ def render(state: dict, now: datetime) -> None:
         cards = "\n".join(
             f'<div class="card-text fade-in">'
             f'<a href="{esc(o["url"])}" rel="nofollow">'
-            f'<h3>{esc(o["headline"])}</h3>'
+            f'<h3>{esc(o.get("headline") or hindi_source(o.get("source", "")) or "ताज़ा रिपोर्ट")}</h3>'
             + (f'<p class="desc">{esc(o["summary"])}</p>' if o.get("summary") else "")
             + f'<div class="info">{_src_meta(hindi_source(o.get("source", "")), "")}</div>'
             f'</a></div>'
@@ -2239,7 +2371,17 @@ def render(state: dict, now: datetime) -> None:
         page = page.replace(token, value)
 
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
+    # Kept alongside the page-level contract below: this one sees the body fragment directly, while
+    # the contract's BODY_SHAPE rule has to re-extract it from the assembled HTML. If the two ever
+    # disagree, the extraction is what is broken.
     _assert_valid_body(analysis_html)
+    # Pre-write gate: check the WHOLE assembled page, not just the body, and check it before anything
+    # touches the disk — so a page that violates the contract is never written, and therefore never
+    # committed by the workflow nor frozen into a dated snapshot. WARNs are printed for the Actions
+    # log; a FAIL raises and the last good page stays live. check_page.py re-runs the identical rules
+    # on the file afterwards, which is what catches a drift between this call site and CI.
+    for finding in _contract().assert_page_contract(page):
+        print(f"  ⚠ [{finding.rule}] {finding.message}")
     OUT_HTML.write_text(page)
     render_rss(state, now)
     render_news_sitemap(state, now)

@@ -22,9 +22,9 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
-| `breaking/` | `/breaking` | **AI-generated, fully-Hindi live single-story news page** for **Jaipur**: the city's top **breaking & political news**, one story at a time (Jaipur-only, no topic filter). Bot-committed and **self-contained** — its generator, snapshot tool, TPM checker, spec, golden benchmark, and its own agent guide all live in the folder. **See [`breaking/AGENTS.md`](breaking/AGENTS.md).** |
+| `breaking/` | `/breaking` | **AI-generated, fully-Hindi live single-story news page** for **Jaipur**: the city's top **breaking & political news**, one story at a time (Jaipur-only, no topic filter). Bot-committed and **self-contained** — its generator, snapshot tool, TPM checker, **page contract + tests**, spec, golden benchmark, and its own agent guide all live in the folder. **See [`breaking/AGENTS.md`](breaking/AGENTS.md).** |
 | `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), and `requirements.txt` (stdlib only; just `tzdata`). The breaking-news tooling (`build_breaking_news.py`, `snapshot.py`, `check_tpm.py`) lives in `breaking/`. |
-| `.github/workflows/` | — | `breaking-news.yml`, `breaking-archive.yml`, and `sitemap.yml`. |
+| `.github/workflows/` | — | `breaking-news.yml`, `breaking-archive.yml`, `breaking-checks.yml` (PR gate for `breaking/**`: unit tests, Groq TPM budget, page contract), and `sitemap.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
 ## How it builds & deploys
@@ -76,8 +76,11 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   stays out of the sitemap. GitHub Pages can't server-redirect, so the stub is what preserves
   already-shared links.
 - **Edit the breaking page:** it is bot-generated — change `breaking/build_breaking_news.py` (**not**
-  `breaking/index.html`) and **bump `RENDER_VERSION`**. See **[`breaking/AGENTS.md`](breaking/AGENTS.md)**
-  for the full workflow and the mandatory Groq-TPM check.
+  `breaking/index.html`) and **bump `RENDER_VERSION`**. The rendered page must satisfy
+  `breaking/page_contract.py` (enforced pre-write and in CI), so run
+  `python -m unittest discover -s breaking -p 'test_*.py'` before pushing. See
+  **[`breaking/AGENTS.md`](breaking/AGENTS.md)** for the full workflow, the page contract's FAIL/WARN
+  tiers, and the mandatory Groq-TPM check.
 
 ## Conventions & other gotchas
 

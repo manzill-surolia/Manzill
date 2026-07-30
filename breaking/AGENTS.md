@@ -23,6 +23,9 @@ hand-edit `index.html` (it is overwritten each run). Full spec + operator guide:
 |------|-----------|
 | `build_breaking_news.py` | The generator (fetch → cluster → lead → enrich → archive → Groq → render). Owns the HTML template, the Groq prompt, and the pipeline. |
 | `snapshot.py` | Copies the live `index.html` into a dated archive folder (`breaking/2026/07/20/`) for the daily 12:00 IST snapshot. |
+| `page_contract.py` | The **page contract** — what a renderable page must look like, section by section. Run by `render()` before writing and by `check_page.py` in CI. See "The page contract" below. |
+| `check_page.py` | CI gate: re-checks the written `index.html` against `page_contract`. |
+| `test_page_contract.py` | Unit tests for the contract and the Hindi sanitiser (`python -m unittest discover -s breaking -p 'test_*.py'`). |
 | `check_tpm.py` | Groq TPM budget checker — run before shipping any prompt change. |
 | `breaking-news.md` | Full spec + operator guide. |
 | `breaking-benchmark.md` | The golden "good-to-follow" worked example (a single lead story's chronology) + the standards the output must match. |
@@ -156,6 +159,44 @@ consolidates to the live `/breaking` page (the snapshot is an archive, not a dup
 own). Run on demand: **Actions → Breaking News Daily Snapshot → Run workflow** (optional `date` input
 to backfill a slug), or `python breaking/snapshot.py --date 2026/07/20`.
 
+## The page contract (`page_contract.py`)
+
+Devanagari-only is enforced in code, but for a long time **nothing checked the page it produced**
+beyond the पूरी खबर paragraph. That is how commits `9bff1fb`/`13776d9` published स्रोत cards headed by
+a bare `:`, `: #` and `2`: `to_hindi()` strips Latin **character by character**, so a title the model
+answered in English collapsed to its punctuation residue, and `if not hi: continue` never fired
+because `":"` is a non-empty string. `page_contract.py` states what a renderable page looks like and
+is enforced **twice from one implementation** — `render()` calls `assert_page_contract(page)` before
+`OUT_HTML.write_text`, and `check_page.py` re-checks the file in CI — so the two cannot drift.
+
+**Two severities, and the split is the design.**
+
+- **FAIL** — structure the *renderer* controls, plus signatures of confirmed past incidents. Aborts
+  before the page is written, so the last good page stays live. Rules: `TEMPLATE_TOKEN`, `HEADLINE`,
+  `SECTIONS_PRESENT`, `SECTION_ORDER`, `BODY_SHAPE`, `NO_BACKSLASH`, `NO_LATIN`, `H3_DEVANAGARI`,
+  `CARD_HREF`, `NO_EMPTY_ELEMENTS`, `TIMELINE_NONEMPTY`.
+- **WARN** — anything that depends on how much the *model* returned, or on feed quality. Printed,
+  never fatal: `SOURCE_COUNT`, `TIMELINE_DEPTH`, `PUBLISHER_COVERAGE`, `OPTIONAL_SECTION_MISSING`,
+  `DUPLICATE_H3`, `SHORT_BODY`.
+
+**A FAIL that fires on a legitimate page is worse than the bug it guards.** The workflow simply skips
+its commit step, so `/breaking` quietly serves a stale story behind a red X on a cron nobody watches.
+Hence: every FAIL rule was replayed against 42 committed renders + the 10 dated snapshots before being
+added, and fires on none of them; volume-dependent rules are WARN *on purpose* (`SOURCE_COUNT` would
+have frozen the page on commits `3bf6c4a` (1 source card) and `74f6363` (3), both good pages, and
+`TIMELINE_DEPTH` would make the Groq-down holding page permanently unpublishable). `TestAntiFreeze`
+locks both properties in. `H3_DEVANAGARI`'s threshold of 4 is calibrated, not guessed: across those
+renders the shortest legitimate card heading is 7 Devanagari chars and the junk ones have 0.
+
+If a rule ever does block a good page: **Actions → Breaking News Update → Run workflow →
+`contract_mode: warn`** publishes that one run while you fix the rule (`BREAKING_CONTRACT_MODE=warn`
+locally). Don't change the default — a warn-by-default contract is decorative. A failing run also
+opens/comments a single tracking issue, so the freeze is never silent.
+
+**Adding a rule:** put it in `check_contract`, decide its tier by the FAIL/WARN test above, add a
+mutation test asserting it fires, then run the unit tests — `TestAntiFreeze` will tell you
+immediately if it rejects a page that was already published.
+
 ## Editing the page
 
 - Change `build_breaking_news.py` (it owns the HTML template, the Groq prompt, and the pipeline) and
@@ -202,3 +243,8 @@ expensively, so a prompt edit can silently drift over the cap → `HTTP 413` →
   feeds/holding only — no `GROQ_API_KEY` needed).
 - Snapshot the current page: `python breaking/snapshot.py` (or `--date 2026/07/20`).
 - Check the Groq prompt's TPM budget: `python breaking/check_tpm.py`.
+- Run the tests: `python -m unittest discover -s breaking -p 'test_*.py' -v`.
+- Check a page against the contract: `python breaking/check_page.py breaking/index.html`
+  (or `python breaking/page_contract.py <path…>` for several at once; `--warn-only` to report
+  without failing). PRs touching `breaking/**` run all of this via `breaking-checks.yml`, which is
+  also where `check_tpm.py` is now gated.

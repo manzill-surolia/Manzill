@@ -64,6 +64,10 @@ SITE = "https://www.manzill.com"
 PAGE_URL = SITE + "/breaking"
 NEWS_SITE = "https://news.manzill.com"
 
+# Google-News sitemap field (see render_news_sitemap). Must match the publication name registered in
+# Google Publisher Center, or the news markup is not honoured.
+NEWS_PUBLICATION_NAME = "Manzill"
+
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
@@ -2238,7 +2242,7 @@ def render(state: dict, now: datetime) -> None:
     _assert_valid_body(analysis_html)
     OUT_HTML.write_text(page)
     render_rss(state, now)
-    render_news_sitemap(now)
+    render_news_sitemap(state, now)
 
 
 def _xml_esc(text: str) -> str:
@@ -2307,14 +2311,53 @@ def _url_block(loc: str, lastmod: str, changefreq: str, priority: str) -> str:
     )
 
 
-def render_news_sitemap(now: datetime) -> None:
+def _news_block(loc: str, lastmod: str, changefreq: str, priority: str,
+                title: str, published: str) -> str:
+    """A <url> block carrying Google-News markup as well as the ordinary sitemap fields.
+
+    Google News reads <news:news> only for URLs published in the last couple of days, so this is used
+    for the live page alone — see render_news_sitemap() for why the dated archives stay plain."""
+    return (
+        "  <url>\n"
+        f"    <loc>{loc}</loc>\n"
+        f"    <lastmod>{lastmod}</lastmod>\n"
+        f"    <changefreq>{changefreq}</changefreq>\n"
+        f"    <priority>{priority}</priority>\n"
+        "    <news:news>\n"
+        "      <news:publication>\n"
+        f"        <news:name>{_xml_esc(NEWS_PUBLICATION_NAME)}</news:name>\n"
+        "        <news:language>hi</news:language>\n"
+        "      </news:publication>\n"
+        f"      <news:publication_date>{published}</news:publication_date>\n"
+        f"      <news:title>{_xml_esc(title)}</news:title>\n"
+        "    </news:news>\n"
+        "  </url>\n"
+    )
+
+
+def render_news_sitemap(state: dict, now: datetime) -> None:
     """Emit breaking/sitemap.xml: the live page plus every dated archive snapshot.
 
     The live ``/breaking`` page leads with a fresh lastmod; each ``breaking/YYYY/MM/DD/index.html``
     archive is listed after it (newest first) as a static, self-canonical page so search engines can
-    index each day on its own. The date glob never matches ``breaking/index.html`` or ``data/``."""
+    index each day on its own. The date glob never matches ``breaking/index.html`` or ``data/``.
+
+    The live entry carries <news:news> (headline + publication date), which is what makes this a
+    Google NEWS sitemap rather than a plain one — without it Google News has no title or publication
+    date to read for a page whose whole purpose is breaking news.
+
+    Only the live page gets news markup. The dated snapshots deliberately do not, for two reasons:
+    snapshot.py copies breaking/index.html verbatim, so TODAY's snapshot is a byte-for-byte duplicate
+    of /breaking and marking both would file two news entries for one story; and a snapshot's own
+    headline is not stored anywhere, so its <news:title> could only be a generic "brand — dd/mm/yyyy",
+    which is worse than no news entry. Archives are yearly/0.5 — indexable pages, not news."""
     lastmod = to_ist(now).strftime("%Y-%m-%dT%H:%M:%S+05:30")
-    blocks = [_url_block(PAGE_URL, lastmod, "hourly", "0.9")]
+    # Guarded exactly as render_rss does: an idle/holding page has no lead, and the brand line is a
+    # truthful title for it. publication_date is when the STORY last changed, not when this ran.
+    headline = ((state.get("lead") or {}).get("headline") or "").strip() or BRAND_SUFFIX
+    published = _iso_or(state.get("last_updated"), now).astimezone(IST).strftime(
+        "%Y-%m-%dT%H:%M:%S+05:30")
+    blocks = [_news_block(PAGE_URL, lastmod, "hourly", "0.9", headline, published)]
 
     dated = NEWS_SITEMAP_PATH.parent.glob(
         "[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/index.html")
@@ -2325,7 +2368,8 @@ def render_news_sitemap(now: datetime) -> None:
 
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
         + "".join(blocks)
         + "</urlset>\n"
     )

@@ -6,16 +6,26 @@ needs lives in **this folder**. For the rest of the site, see the repo-root
 
 ## What this is
 
-An **AI-generated, fully-Hindi live single-story breaking-news page** for **Jaipur POLITICS**: the
-city's top political story, one at a time. Coverage is **Jaipur-only** *and* **political-only** —
-parties and leaders, elections, the Jaipur-seated state government / assembly, the civic body (nagar
-nigam / JDA), and political action (protests, agitations). **A hard political gate governs the lead**
-(`is_political` + `filter_political`): a non-political Jaipur story (crime, accident, weather) never
-leads. Among the political stories the lead is **the one the most media outlets are covering** —
-distinct source count governs the rank, recency only breaks ties. On a day with no fresh political
-story the last page is kept. The page is **bot-committed** by a GitHub Actions cron; do **not**
-hand-edit `index.html` (it is overwritten each run). Full spec + operator guide:
-[`breaking-news.md`](breaking-news.md).
+An **AI-generated, fully-Hindi live single-story breaking-news page** for **Jaipur**: the city's top
+story right now, one at a time. Coverage is **Jaipur-only** and there is **no topic gate** — crime,
+civic, courts, administration and politics all compete on the same three tests:
+
+1. **local** — the story names Jaipur (`is_local`);
+2. **currently happening** — its newest article is within `FRESH_LEAD_HOURS` (20);
+3. **reported by the most media players** — distinct outlet count governs the rank, recency only
+   breaks ties.
+
+Then, inside the winning story, the AI reads its sources: **if one challenges the government or the
+system** (delay, cost, failure, criticism, protest), that source's **angle and tone** lead the
+headline and the opening paragraph and its card goes first under स्रोत; **otherwise the story is
+written as most outlets reported it.** Coverage breadth is counted **per event**, not per cluster
+(see `merge_events`). On a day with no fresh Jaipur story the last page is kept. The page is
+**bot-committed** by a GitHub Actions cron; do **not** hand-edit `index.html` (it is overwritten each
+run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
+
+> A hard **political gate** used to govern the lead (`is_political`/`filter_political`,
+> `POLITICAL_KEYWORDS`). It was removed: it cut ~106 Jaipur clusters to ONE on an ordinary day, and a
+> one-story race cannot rotate, so the page camped on a single headline for a day and a half.
 
 ## Files in this folder
 
@@ -26,6 +36,7 @@ hand-edit `index.html` (it is overwritten each run). Full spec + operator guide:
 | `page_contract.py` | The **page contract** — what a renderable page must look like, section by section. Run by `render()` before writing and by `check_page.py` in CI. See "The page contract" below. |
 | `check_page.py` | CI gate: re-checks the written `index.html` against `page_contract`. |
 | `test_page_contract.py` | Unit tests for the contract and the Hindi sanitiser (`python -m unittest discover -s breaking -p 'test_*.py'`). |
+| `test_selection.py` | Unit tests for the beat, same-event merging and lead rotation (same runner). |
 | `check_tpm.py` | Groq TPM budget checker — run before shipping any prompt change. |
 | `breaking-news.md` | Full spec + operator guide. |
 | `breaking-benchmark.md` | The golden "good-to-follow" worked example (a single lead story's chronology) + the standards the output must match. |
@@ -40,18 +51,20 @@ hand-edit `index.html` (it is overwritten each run). Full spec + operator guide:
 `build_breaking_news.py` → `../.github/workflows/breaking-news.yml` (cron `7,27,47` + manual
 dispatch — odd minutes because GitHub drops most scheduled runs queued at the contended `:00/:20/:40`
 slots; expect runs **hours** apart in practice, not every 20 minutes).
-The page is a **single-story political-news desk for Jaipur**: it covers ONE story at a time — the
-top fresh Jaipur **political** story of the day. Flow: fetch Google News RSS (Jaipur
-breaking + political queries + wider-window backfill) → **drop digest/roundup items** (`is_roundup`,
+The page is a **single-story news desk for Jaipur**: it covers ONE story at a time — the top fresh
+Jaipur story of the day, on any subject. Flow: fetch Google News RSS (Jaipur queries + wider-window
+backfill) → **drop digest/roundup items** (`is_roundup`,
 so unrelated stories never merge into one headline) → cluster → keep **Jaipur** stories (`is_local`,
-exactly `is_jaipur`) → keep only **political** stories (`filter_political`/`is_political` — the
-governing gate) → pick a single fresh **lead** (`apply_lead`: the **most-covered** fresh,
-non-ceremonial political cluster — distinct source count governs, recency breaks ties) → **rotate the
+exactly `is_jaipur`) → **merge the clusters that are one event** (`merge_events`, so coverage breadth
+is counted per event) → pick a single fresh **lead** (`apply_lead`: the **most-covered** fresh,
+non-ceremonial cluster — distinct source count governs, recency breaks ties) → **rotate the
 lead** (`rotate_lead`) so no one story monopolises the top slot. **Negativity
 is NOT decided by a keyword list** (the old `is_negative`/`NEGATIVE_KEYWORDS` selector was removed):
-the AI reads the chosen story's sources and **leads its headline/analysis with the accountability
-angle** (delay/cost/criticism/failure) when one is present (see the Groq prompt), and fills the
-"जवाबदेही के सवाल" critique → **web-enrich**: search related coverage of that one story and fold it
+the AI reads the chosen story's sources and, **when one of them challenges the government/system**
+(delay/cost/criticism/failure/protest), **adopts that source's angle and tone** for the headline and
+the opening paragraph, returns its `lead_source_index` so its स्रोत card leads, and fills the
+"जवाबदेही के सवाल" critique. When no source does, the story is written **as most outlets reported
+it** → **web-enrich**: search related coverage of that one story and fold it
 in (`enrich_lead`) → archive **every** story's multi-day arc (rolling 30 days) → call **Groq** for a
 Hindi write-up with a rich, **multi-step, sourced** timeline — a generic story arc (पृष्ठभूमि →
 घटना → कार्रवाई → आधिकारिक प्रतिक्रिया → प्रतिक्रियाएँ → आगे) as 2–3 sentence dated/relative-labelled
@@ -84,8 +97,25 @@ not how much is still happening; separating the two would need event dates the f
 dominance is trusted only with the bounded decision (how fast may this return?), where a wrong answer
 costs hours of share instead of days of a frozen page.
 Story identity for these stamps (`led_since`, `last_led`, set by `mark_lead`) comes from the
-**archive match** (`match_story`), never `cluster_id()`: state is wiped at IST midnight, and
+**archive match**, never `cluster_id()`: state is wiped at IST midnight, and
 `cluster_id` is neither stable for one story nor unique across stories. A manual pin is exempt.
+
+**The cap is judged per EVENT, not per archive row — this is what makes it work at all.** The 30 Jul
+NSUI water-tank protest occupied **five** archive rows (pairwise keyword overlap 0.11–0.33, all under
+`ARCHIVE_MATCH_MIN` 0.40). Only the row holding `led_since` was ever blocked; the other four had never
+led, so `lead_block_reason` answered "brand-new story — never blocked" and the same news retook the
+front page under a different identity. It led for **9 hours** with a 6-hour cap in force. So
+`rotate_lead` blocks on `event_block_reason(matching_stories(...))` — the strictest verdict across
+**every** row of the event — and `mark_lead` stamps them all, so an event cools down as a whole.
+Two more parts of the same fix:
+
+- **A demoted story's rest starts at the demotion.** `last_led` is the last run that re-published it,
+  and runs land hours apart, so a story live on the page until this very run already read as rested
+  (demoted at 16:40 having last led at 13:28, its 2h dominant cooldown was "already served") and came
+  straight back on the next run. `mark_lead` now stamps `last_led = now` on whatever it demotes.
+- **Rotation only considers clusters that could actually lead** (`lead_candidates`, the same gate
+  `apply_lead` uses). It used to scan the whole ranked list; promoting a stale cluster then made
+  `build()` abort before publishing anything — no new page *and* no अंतिम जाँच heartbeat.
 
 **Headline stability.** While the lead is unchanged the AI re-translates its headline every run (one
 groundbreaking became "ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू"), which reads
@@ -97,20 +127,22 @@ overlap and no similarity threshold separates them. A skipped run is **not** a n
 refreshed `last_checked`, so the page carries **two** stamps — **अंतिम अपडेट** (when the story last
 changed) and **अंतिम जाँच** (when the bot last looked, shown only when it is newer). Without that a
 quiet news hour plus a dropped cron made a healthy page look dead for 4h+. On a day with no fresh
-Jaipur **political** story the **last page is kept**
-rather than headlining a stale or non-political item. Only genuinely-sourced stories are ranked up;
-the AI never fabricates (`POLITICAL_KEYWORDS`, `CEREMONIAL_KEYWORDS`, `ROUNDUP_MARKERS` are
-top-of-file config; there is **no** hardcoded "negative" keyword list — the AI judges the angle).
+Jaipur story at all the **last page is kept** rather than headlining a stale item. Only
+genuinely-sourced stories are ranked up; the AI never fabricates (`CEREMONIAL_KEYWORDS` and
+`ROUNDUP_MARKERS` are top-of-file config; there is **no** topic keyword list and **no** hardcoded
+"negative" list — the AI judges the angle).
 
 **Voice = hard breaking-news, balanced:** the lead article opens with the newest development
 (inverted pyramid) and reports facts through **attributed** claims/demands ("पुलिस के अनुसार", "विपक्ष
 ने कहा") — factual and sensation-free, never the outlet's own opinion, and no taking-sides for or
 against any party/authority. Ceremonial/feel-good items (`is_ceremonial`) are kept out of the lead
-slot so a felicitation photo-op never leads over a real political story — unless the item carries a
+slot so a felicitation photo-op never leads over a real breaking story — unless the item carries a
 `SERIOUS_WORDS` incident (a stampede/clash *at* a rally is not treated as feel-good). The secondary
-"यह भी ब्रेकिंग" pool is the day's other fresh political stories, most-covered first.
+"यह भी ब्रेकिंग" pool is the day's other fresh stories, most-covered first, with **same-event repeats
+of the lead dropped** (`order_secondary`) — 8 of the 10 cards on the 30 Jul page were the lead's own
+protest, because clustering had split it and nothing checked the pool against the headline.
 
-**Fourth-pillar critique ("जवाबदेही के सवाल").** Every political lead carries an accent-styled
+**Fourth-pillar critique ("जवाबदेही के सवाल").** Every lead carries an accent-styled
 accountability section (the AI `accountability_questions` array; render → `{{POLICE}}`, formerly the
 police-only card). When the coverage already criticises the government the AI summarises it
 **attributed**; when it doesn't, the AI raises the accountability questions the facts invite —

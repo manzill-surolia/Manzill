@@ -22,7 +22,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
-| `breaking/` | `/breaking` | **AI-generated, fully-Hindi live single-story news page** for **Jaipur**: the city's top **breaking & political news**, one story at a time (Jaipur-only, no topic filter). Bot-committed and **self-contained** — its generator, snapshot tool, TPM checker, **page contract + tests**, spec, golden benchmark, and its own agent guide all live in the folder. **See [`breaking/AGENTS.md`](breaking/AGENTS.md).** |
+| `breaking/` | `/breaking` | **AI-generated, fully-Hindi live single-story news page** for **Jaipur**: the city's top story right now, one at a time — **local, currently happening, most widely reported** (Jaipur-only, no topic filter). Bot-committed and **self-contained** — its generator, snapshot tool, TPM checker, **page contract + tests**, spec, golden benchmark, and its own agent guide all live in the folder. **See [`breaking/AGENTS.md`](breaking/AGENTS.md).** |
 | `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), and `requirements.txt` (stdlib only; just `tzdata`). The breaking-news tooling (`build_breaking_news.py`, `snapshot.py`, `check_tpm.py`) lives in `breaking/`. |
 | `.github/workflows/` | — | `breaking-news.yml`, `breaking-archive.yml`, `breaking-checks.yml` (PR gate for `breaking/**`: unit tests, Groq TPM budget, page contract), and `sitemap.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
@@ -33,10 +33,12 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   branch (`main`) at `www.manzill.com`. Editing an `.html` file and merging to `main` publishes it.
 - **Generators run in CI and commit their output:**
   - **Breaking-news page** — `breaking/build_breaking_news.py` → `.github/workflows/breaking-news.yml`
-    (cron `*/20` + manual dispatch). A single-story, fully-Hindi **Jaipur breaking + political news**
-    desk (Jaipur-only, no topic filter): it fetches Google News RSS, picks the strongest fresh Jaipur
-    story, web-enriches it, archives every story's multi-day arc, and calls **Groq** for a rich Hindi
-    write-up, then commits `breaking/index.html` (+ RSS + news sitemap) only on change. Needs the repo
+    (cron `*/20` + manual dispatch). A single-story, fully-Hindi **Jaipur breaking news**
+    desk (Jaipur-only, no topic filter): it fetches Google News RSS, folds the clusters that describe
+    one event, picks the fresh Jaipur story the most outlets are covering, web-enriches it, archives
+    every story's multi-day arc, and calls **Groq** for a rich Hindi write-up — led by whichever
+    source challenges the government/system, if one does —
+    then commits `breaking/index.html` (+ RSS + news sitemap) only on change. Needs the repo
     secret **`GROQ_API_KEY`**. **Full pipeline, editorial rules, and the Groq-TPM gotcha are in
     [`breaking/AGENTS.md`](breaking/AGENTS.md).**
   - **Daily `/breaking` snapshot** — `breaking/snapshot.py` → `.github/workflows/breaking-archive.yml`

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Generate www.manzill.com/breaking — a live, AI-authored, single-story breaking-news page
-for JAIPUR POLITICS: the city's top political story, one at a time.
+for JAIPUR: the city's top story right now, one at a time. NO topic gate — crime, civic, courts,
+administration and politics all compete on the same three tests: local, happening now, most covered.
 
-Pipeline: fetch Google News RSS (Jaipur breaking + political queries) -> drop digest/roundup items
--> cluster, keep Jaipur stories, then keep only POLITICAL ones (is_political gate) -> pick a single
-fresh lead = the political story the MOST media outlets are covering (source count governs) ->
-search the web for RELATED coverage of that one story and fold it in (enrich_lead) -> archive every
-story's multi-day arc (rolling 30 days) -> ask Groq (OpenAI-compatible) for a Hindi write-up with a
-rich, timestamped, sourced timeline -> render breaking/index.html (+ RSS + news sitemap) and persist
+Pipeline: fetch Google News RSS (Jaipur queries) -> drop digest/roundup items -> cluster, merge the
+clusters that describe the SAME event (merge_events), keep Jaipur stories -> pick a single fresh
+lead = the story the MOST media outlets are covering (source count governs) -> search the web for
+RELATED coverage of that one story and fold it in (enrich_lead) -> archive every story's multi-day
+arc (rolling 30 days) -> ask Groq (OpenAI-compatible) for a Hindi write-up with a rich, timestamped,
+sourced timeline, led by whichever source challenges the government/system if one does -> render
+breaking/index.html (+ RSS + news sitemap) and persist
 breaking/data/{state,archive}.json. On a day with no fresh story the last page is kept.
 
 Runs from GitHub Actions on a ~20 min cron. No server, no secrets in the page:
@@ -31,6 +33,7 @@ import shutil
 import sys
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
@@ -72,7 +75,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "36"
+RENDER_VERSION = "37"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -204,11 +207,12 @@ TERM_HI = {
 # Feeds & scoring
 # --------------------------------------------------------------------------- #
 GNEWS = "https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
-# The beat is JAIPUR POLITICS. Queries are anchored to Jaipur so the feed stays local; two gates then
-# apply — the Jaipur locality gate (is_local) AND the political gate (is_political). Only political
-# Jaipur stories may lead; among those the lead is the one the MOST media outlets cover (source count
-# governs, recency breaks ties — see cluster_items/apply_lead). The broad/crime queries are kept only
-# so a big political story surfaced by them is not missed; is_political drops the non-political rest.
+# The beat is JAIPUR, whatever is happening. Queries are anchored to Jaipur so the feed stays local,
+# and exactly ONE gate applies to the lead race — the locality gate (is_local). There is no topic
+# filter: crime, civic, courts, administration and politics are all eligible, and the lead is simply
+# the fresh Jaipur story the MOST media outlets cover (source count governs, recency breaks ties —
+# see cluster_items/apply_lead). The queries below are broad on purpose, so whatever the city is
+# actually talking about reaches the race.
 FEED_QUERIES = [
     # Broad Jaipur catch — the day's top developing stories across the city.
     "Jaipur (breaking OR news OR incident OR update OR alert) when:1d",
@@ -250,29 +254,12 @@ ARCHIVAL_QUERIES = [
 # only stripped for clustering, via STOPWORDS).
 JAIPUR_TERMS = {"jaipur", "jaipurite", "jaipurites"}
 
-# The POLITICAL gate — the governing filter. A Jaipur story is eligible to lead only if it is
-# political: parties & leaders, elections, the Jaipur-seated state government / assembly, the civic
-# body (municipal corporation / JDA), or political action (protests, agitations). See is_political().
-# Single-word entries are matched as EXACT tokens (so "ward" never matches "toward"); multi-word
-# entries are matched as substrings. Deliberately excludes ambiguous words (bill/session/policy/
-# budget) that would let non-political stories through the gate.
-POLITICAL_KEYWORDS = [
-    # parties & leaders / offices
-    "bjp", "congress", "aap", "rlp", "bsp", "party", "mla", "mlas", "mp", "mps", "minister",
-    "mantri", "cm", "sarkar", "sarpanch", "pradhan", "vidhayak", "sansad",
-    # elections
-    "election", "elections", "poll", "polls", "vote", "votes", "voting", "campaign", "candidate",
-    "byelection", "by-election", "chunav", "matdan", "politics", "political",
-    # state government / assembly (seated in Jaipur)
-    "government", "govt", "assembly", "vidhan sabha", "vidhansabha", "cabinet", "secretariat",
-    "governor", "ordinance", "legislature", "legislative",
-    # civic body / municipal governance
-    "nagar nigam", "municipal", "corporation", "mayor", "councillor", "council", "jda", "uit",
-    "ward", "parshad", "mahapaur",
-    # political action
-    "protest", "protests", "dharna", "gherao", "rally", "morcha", "agitation", "agitations",
-    "march", "demonstration", "hunger strike", "bandh", "andolan", "pradarshan", "strike",
-]
+# NOTE: there is no topic gate. A POLITICAL_KEYWORDS list used to decide which Jaipur stories were
+# allowed to lead (politics only, everything else dropped), which is why a quiet political day left
+# the page camped on one story: the gate cut ~106 Jaipur clusters to one, and a one-story race cannot
+# rotate. The beat is now "whatever Jaipur is talking about" — locality, freshness and coverage
+# breadth decide the lead, and the accountability angle is chosen by the AI inside the winning story
+# (see _groq_messages), not by a keyword list here.
 
 # Words that mark a serious incident. Used ONLY by is_ceremonial() so a tragedy *at* a ceremony
 # (a stampede/clash during a rally or yatra) is never demoted as feel-good.
@@ -315,10 +302,13 @@ ROUNDUP_MARKERS = [
 # a multi-story digest even if its exact phrasing isn't in ROUNDUP_MARKERS. See is_roundup().
 _ROUNDUP_LEADIN = ("news", "today", "khabar", "samachar", "roundup", "headline", "bulletin", "wrap")
 
-# Ranking (see cluster_items): the lead is the political Jaipur story the MOST media outlets are
-# covering ("mode"/breadth of coverage). Coverage GOVERNS; recency (0..1) only breaks ties between
-# equally-covered stories. Ceremonial/feel-good items are excluded by the gate in apply_lead /
-# order_secondary rather than penalised, so there is no score penalty term.
+# Ranking (see cluster_items): the lead is the Jaipur story the MOST media outlets are covering
+# ("mode"/breadth of coverage) — no topic gate, so the city's biggest story of any kind leads.
+# Coverage GOVERNS; recency (0..1) only breaks ties between equally-covered stories. Ceremonial/
+# feel-good items are excluded by the gate in apply_lead / order_secondary rather than penalised, so
+# there is no score penalty term. Coverage is counted per EVENT (see merge_events), not per cluster:
+# one protest reported by twelve outlets used to split into five clusters of two or three, so the
+# most-covered story was systematically undercounted.
 SOURCE_WEIGHT = 100.0     # each extra covering outlet outranks any recency gap (recency is always <=1)
 # A cluster may LEAD ("breaking now") only if its newest item is this fresh. Older clusters
 # (e.g. pulled by the wider-window backfill queries) still seed the archive/timeline but are
@@ -351,12 +341,28 @@ LEAD_COOLDOWN_HOURS = 6.0  # after being demoted, how long before it may lead ag
 LEAD_DOMINANT_RATIO = 1.5
 LEAD_DOMINANT_COOLDOWN_HOURS = 2.0
 
-# Minimum candidates the lead race needs for rotation to mean anything. With one candidate rotate_lead
-# has nothing to promote and the tenure cap silently stops working (observed: 106 Jaipur clusters were
-# cut to ONE by the political gate, and the capped story simply led again). Below this, non-political
-# Jaipur stories are added to the race — politics still leads whenever a political story is eligible.
-# See widen_pool().
-LEAD_MIN_POOL = 2
+# Same-EVENT identity (see same_event/merge_events). Same-run clustering at jaccard 0.28 splits one
+# real event into several clusters as the wording drifts between outlets — the 30 Jul NSUI water-tank
+# protest became FIVE (archive entries cecbeef4ead6 / ac1d894705a8 / c1be718053d7 / 5a39ee95759e /
+# 0aa69800b162, pairwise overlap 0.11-0.33). That broke three things at once: coverage breadth was
+# split across the fragments, "यह भी ब्रेकिंग" re-listed the lead's own story, and the tenure cap
+# below leaked (a capped story simply retook the lead as one of its own fragments, which carried no
+# lead stamps and so read as brand-new).
+#
+# The test is HEADLINE LINKAGE: two clusters are one event when some headline in each shares at least
+# this many keywords with the other's. Whole-cluster jaccard cannot do this job — a growing event's
+# keyword set dilutes the ratio, so the very clusters that most need merging score lowest — and the
+# "distinctive terms" heuristic _lead_query_terms uses for web search drops the subject words
+# ("nsui", "water", "tank") in favour of the longest ones.
+#
+# TWO thresholds, because the two callers fail in opposite directions. Replayed over the 106 archived
+# headlines: at 4 the merges are clean; at 3 the recall is better (Metro's groundbreaking and its
+# construction start become one event) but two unrelated protests merge into one — and a merged
+# headline+timeline covering two stories is exactly the failure is_roundup exists to prevent. So
+# PUBLISHING is conservative (4) and the lead-rotation block, where a wrong answer only delays a
+# story's turn at the top by a few hours, is looser (3).
+EVENT_MIN_SHARED = 4        # merge_events: what gets published as ONE story
+EVENT_BLOCK_MIN_SHARED = 3  # matching_stories/order_secondary: what counts as a repeat
 
 # Headline stability. When the lead story is unchanged the AI still re-translates its headline every
 # run ("ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू" — one event, four wordings),
@@ -463,25 +469,6 @@ def _cluster_text(cluster: dict) -> str:
     return " ".join(
         normalize(i["title"] + " " + i.get("summary", "")) for i in cluster["items"]
     )
-
-
-# Political-gate matchers: single-word keywords are matched as EXACT tokens (so "ward" never matches
-# "toward"); multi-word keywords are matched as substrings. Built once from POLITICAL_KEYWORDS.
-_POLITICAL_TOKENS = {kw for kw in POLITICAL_KEYWORDS if " " not in kw}
-_POLITICAL_PHRASES = [kw for kw in POLITICAL_KEYWORDS if " " in kw]
-
-
-def is_political(cluster: dict) -> bool:
-    """True if the cluster is a POLITICAL story — the governing gate (parties/leaders, elections, the
-    Jaipur-seated state government/assembly, the civic body, or political action).
-
-    Political stories get first claim on the lead. They are not the only candidates: this gate is very
-    narrow in practice (an observed run cut 106 Jaipur clusters to ONE), and a one-story race cannot
-    rotate, so widen_pool() tops the race up with ordinary Jaipur stories when politics runs thin."""
-    text = " " + _cluster_text(cluster) + " "
-    if any(ph in text for ph in _POLITICAL_PHRASES):
-        return True
-    return bool(set(text.split()) & _POLITICAL_TOKENS)
 
 
 def is_ceremonial(cluster: dict) -> bool:
@@ -613,34 +600,131 @@ def cluster_items(items: list[dict], threshold: float = 0.28) -> list[dict]:
             clusters.append({"items": [it], "keywords": set(kw)})
 
     for cl in clusters:
-        head = cl["items"][0]
-        cl["headline"] = head["title"]
-        # How many distinct media outlets are covering this story ("mode"/breadth of coverage).
-        # Dedupe by outlet name; an item with no named source falls back to its own link so genuine
-        # multi-outlet coverage is never undercounted.
-        cl["sources"] = len({
-            ((i.get("source") or "").strip().lower() or i.get("link", ""))
-            for i in cl["items"]
-        })
-        newest = max(i["published"] for i in cl["items"])
-        age_h = max((now_utc() - newest).total_seconds() / 3600, 0.0)
-        recency = max(0.0, 24.0 - age_h) / 24.0  # 1.0 = brand new, 0 = ~24h old
-        cl["ceremonial"] = is_ceremonial(cl)       # feel-good item that must not lead
-        cl["fresh"] = age_h <= FRESH_LEAD_HOURS    # lead/secondary eligibility (vs archive-only)
-        # The lead is the political Jaipur story the MOST outlets are covering. Coverage GOVERNS;
-        # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are
-        # excluded by the gate in apply_lead/order_secondary (not scored); the political gate is
-        # applied in build() before apply_lead.
-        cl["score"] = cl["sources"] * SOURCE_WEIGHT + recency
+        _finalize_cluster(cl)
     clusters.sort(key=lambda c: c["score"], reverse=True)
     return clusters
+
+
+def _finalize_cluster(cluster: dict) -> dict:
+    """(Re)compute a cluster's derived fields — headline, coverage breadth, freshness, ceremonial flag
+    and score. Called for every cluster cluster_items() builds AND for every cluster merge_events()
+    folds together, so a merged event is ranked by exactly the same rules as a native cluster."""
+    cluster["headline"] = cluster["items"][0]["title"]
+    # How many distinct media outlets are covering this story ("mode"/breadth of coverage).
+    # Dedupe by outlet name; an item with no named source falls back to its own link so genuine
+    # multi-outlet coverage is never undercounted.
+    cluster["sources"] = len({
+        ((i.get("source") or "").strip().lower() or i.get("link", ""))
+        for i in cluster["items"]
+    })
+    newest = max(i["published"] for i in cluster["items"])
+    age_h = max((now_utc() - newest).total_seconds() / 3600, 0.0)
+    recency = max(0.0, 24.0 - age_h) / 24.0    # 1.0 = brand new, 0 = ~24h old
+    cluster["ceremonial"] = is_ceremonial(cluster)   # feel-good item that must not lead
+    cluster["fresh"] = age_h <= FRESH_LEAD_HOURS     # lead/secondary eligibility (vs archive-only)
+    # The lead is the Jaipur story the MOST outlets are covering — no topic gate. Coverage GOVERNS;
+    # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are excluded
+    # by the gate in apply_lead/order_secondary rather than scored down.
+    cluster["score"] = cluster["sources"] * SOURCE_WEIGHT + recency
+    return cluster
+
+
+_TITLE_KW: dict[str, set[str]] = {}
+
+
+def title_keywords(text: str) -> set[str]:
+    """keywords() memoised on the headline string. Same-event testing compares every headline against
+    every other, so the same few hundred titles are tokenised over and over. Keyed by the text itself,
+    never cached onto the item/point dicts — archive points are serialised to archive.json, and a
+    cache key stashed on one would be committed with it."""
+    kw = _TITLE_KW.get(text)
+    if kw is None:
+        kw = _TITLE_KW[text] = keywords(text)
+    return kw
+
+
+def _headline_sets(texts) -> list[set[str]]:
+    return [kw for kw in (title_keywords(t) for t in texts if t) if kw]
+
+
+def _headlines_link(a: list[set[str]], b: list[set[str]], min_shared: int) -> bool:
+    """True when SOME headline on each side shares min_shared keywords with one on the other."""
+    return any(len(x & y) >= min_shared for x in a for y in b)
+
+
+def same_event(a: dict, b: dict, min_shared: int = EVENT_MIN_SHARED) -> bool:
+    """True when two clusters describe the SAME real-world event — see EVENT_MIN_SHARED for why the
+    test is headline linkage and why the threshold differs by caller."""
+    return _headlines_link(
+        _headline_sets(i["title"] for i in a["items"]),
+        _headline_sets(i["title"] for i in b["items"]),
+        min_shared,
+    )
+
+
+def merge_events(clusters: list[dict]) -> list[dict]:
+    """Fold clusters that describe the same event into one, highest-ranked first (score order in,
+    score order out).
+
+    Same-run clustering keys on whole-title keyword overlap, so one event fragments as outlets word it
+    differently — five clusters for one protest, each carrying two or three outlets. Everything
+    downstream then reads those fragments as different stories: coverage breadth is split (so the
+    most-covered story loses the lead race it should win), the secondary pool re-lists the lead's own
+    story, and lead rotation's tenure cap leaks because a demoted story's fragment carries no lead
+    stamps. Merging here fixes all three from one place.
+
+    Grouping is single-linkage over ALL pairs (union-find), not "fold each cluster into the first host
+    that matches". Two wordings of one event often link only through a third — of the five NSUI
+    clusters, three linked to the fifth and to no other — so a one-pass greedy fold leaves an event
+    split by nothing but the order it happened to see them in."""
+    n = len(clusters)
+    heads = [_headline_sets(i["title"] for i in cl["items"]) for cl in clusters]
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            if find(i) != find(j) and _headlines_link(heads[i], heads[j], EVENT_MIN_SHARED):
+                parent[find(j)] = find(i)
+
+    merged: list[dict] = []
+    hosts: dict[int, dict] = {}
+    folded = 0
+    for i, cl in enumerate(clusters):
+        host = hosts.get(find(i))
+        if host is None:
+            hosts[find(i)] = cl        # the component's highest-ranked cluster hosts it
+            merged.append(cl)
+            continue
+        seen = {it.get("link") for it in host["items"]}
+        host["items"].extend(it for it in cl["items"] if it.get("link") not in seen)
+        host["items"].sort(key=lambda it: it["published"], reverse=True)  # newest first, as clustered
+        host["keywords"] |= cl["keywords"]
+        _finalize_cluster(host)
+        folded += 1
+    if folded:
+        print(f"  events: merged {folded} fragment(s) into {len(merged)} event(s)")
+    merged.sort(key=lambda c: c["score"], reverse=True)
+    return merged
 
 
 def order_secondary(clusters: list[dict]) -> list[dict]:
     """The 'यह भी ब्रेकिंग' pool (max 5), excluding the lead — the day's other fresh, non-ceremonial
     Jaipur stories, in score order (a festival never fills the breaking slot). `clusters` is already
-    score-sorted."""
-    return [c for c in clusters[1:] if c.get("fresh", True) and not c.get("ceremonial")][:5]
+    score-sorted.
+
+    Same-event repeats of the lead are dropped: merge_events() already folds the fragments it can see,
+    but the lead cluster grows again in enrich_lead() (web-enrichment runs after the merge), so a
+    secondary cluster can turn out to be the lead's own story only once the lead is final."""
+    lead = clusters[0] if clusters else None
+    return [c for c in clusters[1:]
+            if c.get("fresh", True) and not c.get("ceremonial")
+            and not (lead is not None and same_event(lead, c, EVENT_BLOCK_MIN_SHARED))][:5]
 
 
 def is_jaipur(cluster: dict) -> bool:
@@ -663,63 +747,33 @@ def filter_local(clusters: list[dict]) -> list[dict]:
     return [c for c in clusters if is_local(c)]
 
 
-def filter_political(clusters: list[dict]) -> list[dict]:
-    """Drop every non-political cluster (keeps order). The governing gate: only political Jaipur
-    stories are eligible to lead or fill the secondary pool (see is_political)."""
-    return [c for c in clusters if is_political(c)]
-
-
-def widen_pool(political: list[dict], all_local: list[dict]) -> list[dict]:
-    """Top the lead race up with non-political Jaipur stories when politics alone is too thin.
-
-    The political gate is very narrow in practice: an observed run reduced 106 Jaipur clusters to ONE.
-    With a single candidate, rotate_lead has nothing to promote and returns early, so the tenure cap
-    silently stops working and the same story leads run after run — the frozen-page bug, by another
-    route. Below LEAD_MIN_POOL candidates, the remaining Jaipur clusters (crime, civic, courts,
-    development) are appended so there is always something to rotate to.
-
-    Political stories keep priority: they stay at the FRONT of the list, and both apply_lead and
-    rotate_lead take the earliest eligible cluster. A non-political story therefore leads only when
-    every political one is capped, cooling down, stale or ceremonial. Coverage order within each group
-    is preserved (`all_local` arrives coverage-sorted from cluster_items).
-
-    This DOES widen the beat on a day with no political story at all: previously the empty list made
-    build() keep the last good page, which on such a day meant the page sat unchanged for 24h. A fresh
-    Jaipur story now leads instead — chosen deliberately, since a frozen front page is the very bug
-    the rotation work exists to fix."""
-    if len(political) >= LEAD_MIN_POOL:
-        return political
-    chosen = {id(c) for c in political}          # dicts are unhashable; identity is what we need
-    extra = [c for c in all_local if id(c) not in chosen]
-    if extra:
-        print(f"  pool: only {len(political)} political cluster(s) — adding {len(extra)} other "
-              f"Jaipur stor(y/ies) so the lead can rotate")
-    return political + extra
+def lead_candidates(clusters: list[dict]) -> list[dict]:
+    """The clusters eligible to lead, in rank order: fresh and non-ceremonial, falling back to any
+    fresh cluster when every fresh one is ceremonial (a slow day still gets a page). Used by both
+    apply_lead and rotate_lead, so rotation can never promote a cluster apply_lead would have
+    refused — promoting a stale one made build() abort the whole run, publishing nothing at all and
+    not even refreshing the अंतिम जाँच heartbeat."""
+    fresh = [c for c in clusters if c.get("fresh", True) and not c.get("ceremonial")]
+    return fresh or [c for c in clusters if c.get("fresh", True)]
 
 
 def apply_lead(clusters: list[dict]) -> list[dict]:
     """Choose the lead (clusters[0]): the first fresh, non-ceremonial cluster in the ranked race.
 
-    Story SELECTION is coverage-based (the Jaipur + political gates already ran in build(), and
-    `clusters` is coverage-sorted with political stories first). Negativity is NOT decided here by any
-    keyword list — the AI reads the chosen story's sources and leads its headline/analysis with the
-    accountability angle when one is present (see the Groq prompt), and fills the "जवाबदेही के सवाल"
-    critique.
+    Story SELECTION is purely coverage-based — the locality gate has already run in build() and
+    `clusters` is coverage-sorted, so the lead is the Jaipur event the most outlets are covering,
+    whatever its topic. Negativity is NOT decided here by any keyword list — the AI reads the chosen
+    story's sources and leads its headline/analysis with whichever source challenges the government/
+    system when one does (see the Groq prompt), and fills the "जवाबदेही के सवाल" critique.
 
     - Only a FRESH cluster can lead — archive-only backfill items seed the timeline but never lead.
     - Ceremonial/feel-good items are demoted so a felicitation photo-op never leads.
-    - Taking the FIRST qualifying cluster is what makes widen_pool()'s ordering an editorial priority:
-      an ordinary Jaipur story leads only once every political one is unfresh or ceremonial.
     - With nothing fresh at all the list comes back empty and build() keeps the last good page.
 
     Returns the clusters reordered with the chosen lead first, or [] when nothing fresh qualifies."""
     if not clusters:
         return []
-    fresh = [c for c in clusters if c.get("fresh", True) and not c.get("ceremonial")]
-    if not fresh:
-        # Everything fresh is ceremonial (or nothing is fresh) — fall back to the best fresh cluster
-        # of any kind so the page still leads with the day's top story rather than emptying.
-        fresh = [c for c in clusters if c.get("fresh", True)]
+    fresh = lead_candidates(clusters)
     if not fresh:
         return []  # nothing fresh at all — build() keeps the last good page
     lead = fresh[0]
@@ -727,9 +781,10 @@ def apply_lead(clusters: list[dict]) -> list[dict]:
 
 
 def cluster_id(cluster: dict) -> str:
-    # Hash the FULL keyword set (was the top 12 sorted), which collided: two unrelated stories sharing
-    # their first twelve alphabetical keywords produced one id and were double-counted in the archive.
-    sig = " ".join(sorted(cluster["keywords"])[:ARCHIVE_KW_CAP])
+    # Hash the FULL keyword set (was the top 12 sorted, then the top ARCHIVE_KW_CAP), which collided:
+    # two unrelated stories sharing their first N alphabetical keywords produced one id and were
+    # double-counted in the archive. Now genuinely the whole set, as this comment always claimed.
+    sig = " ".join(sorted(cluster["keywords"]))
     return hashlib.sha1(sig.encode()).hexdigest()[:12]
 
 
@@ -821,11 +876,11 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
 
     system = (
         "आप जयपुर (राजस्थान, भारत) की एक हिंदी ब्रेकिंग-न्यूज़ वेबसाइट के वरिष्ठ समाचार संपादक हैं। यह पेज "
-        "जयपुर की ताज़ा ब्रेकिंग व राजनीतिक खबरें कवर करता है (अपराध, दुर्घटना, नागरिक मुद्दे, प्रशासन, "
-        "राजनीति)। शैली हार्ड ब्रेकिंग-न्यूज़ की हो, संपादकीय/राय नहीं: तथ्यात्मक, स्रोत-आधारित, संतुलित "
-        "रिपोर्टिंग। सभी स्रोत पढ़ें — किसी में सरकार की विफलता/जवाबदेही का पहलू (देरी/लागत/आलोचना/विरोध) "
-        "हो तो सरकारी समारोह के बजाय उसी को लीड बनाएँ (हवाले से); वरना सबसे नई/बड़ी घटना पहले (उल्टा "
-        "पिरामिड)। कोई भी दावा, आरोप या माँग सम्बंधित पक्ष "
+        "जयपुर की हर ताज़ा खबर कवर करता है — कोई विषय-सीमा नहीं (अपराध, दुर्घटना, नागरिक मुद्दे, अदालत, "
+        "प्रशासन, राजनीति)। शैली हार्ड ब्रेकिंग-न्यूज़ की हो, संपादकीय/राय नहीं: तथ्यात्मक, "
+        "स्रोत-आधारित, संतुलित रिपोर्टिंग। सभी स्रोत पढ़ें — कोई स्रोत सरकार/व्यवस्था पर सवाल उठाता हो "
+        "(देरी/लागत/विफलता/आलोचना/विरोध) तो उसी का कोण व लहजा (हवाले से) अपनाएँ; वरना जैसा अधिकांश "
+        "आउटलेट ने बताया वही तटस्थ रूप, सबसे नई/बड़ी घटना पहले (उल्टा पिरामिड)। कोई भी दावा, आरोप या माँग सम्बंधित पक्ष "
         "के हवाले से दें ('पुलिस के अनुसार', 'विपक्ष ने कहा', 'नागरिकों ने माँग की') — अपनी ओर से राय या "
         "उपदेश ('ऐसा होना चाहिए') कभी नहीं; किसी पक्ष की तरफ़दारी या निंदा नहीं। "
         + mode_hint +
@@ -845,7 +900,7 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "enum में। सिर्फ़ मान्य JSON लौटाएँ।"
     )
     user = {
-        "task": "जयपुर की ताज़ा ब्रेकिंग व राजनीतिक खबरों की एक समेकित, बहु-दिवसीय, तथ्यात्मक हार्ड-न्यूज़ "
+        "task": "जयपुर की ताज़ा खबर की एक समेकित, बहु-दिवसीय, तथ्यात्मक हार्ड-न्यूज़ "
                 "कवरेज — सबसे नई/बड़ी घटना को लीड बनाकर।",
         "lead_story": {"headline": lead["headline"], "snippets": lead_snippets},
         "story_history": history,
@@ -853,14 +908,15 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "other_stories_en": [c["headline"] for c in others_cl],
         "output_schema": {
             "lead_headline": "संक्षिप्त, सटीक हिंदी शीर्षक — जवाबदेही/विफलता का पहलू (देरी/लागत/आलोचना/"
-                             "विरोध) स्रोतों में हो तो उसे लीड बनाएँ, वरना सबसे नई/बड़ी घटना; तथ्यात्मक व "
-                             "सनसनी-रहित; तरफ़दारी/निंदा या मनगढ़ंत आलोचना नहीं",
+                             "विरोध) स्रोतों में हो तो उसी स्रोत के कोण से, वरना सबसे नई/बड़ी घटना; तथ्यात्मक "
+                             "व सनसनी-रहित; तरफ़दारी/निंदा या मनगढ़ंत आलोचना नहीं",
+            "lead_source_index": "जिस स्रोत का कोण अपनाया उसका lead_sources_en में क्रमांक (0 से), "
+                                 "कोई न हो तो -1",
             "event_type": "one of: politics, election, government, civic, protest, court, party, "
                           "administration, development, other",
             "analysis": "हार्ड न्यूज़ रिपोर्ट (संपादकीय/राय नहीं) — पूरी खबर एक ही सतत पैराग्राफ में, "
                         "4-6 वाक्य; कोई नई-पंक्ति, लाइन-ब्रेक, सेपरेटर, क्रमांक या लेबल नहीं। शुरुआत "
-                        "जवाबदेही/विफलता के पहलू से हो (यदि स्रोतों में हो, हवाले से) वरना सबसे नई/बड़ी "
-                        "ठोस घटना से (उल्टा पिरामिड); फिर पृष्ठभूमि, कौन/कहाँ, क्या हुआ, अब तक का "
+                        "उसी अपनाए कोण से (उल्टा पिरामिड); फिर पृष्ठभूमि, कौन/कहाँ, क्या हुआ, अब तक का "
                         "घटनाक्रम, मौजूदा स्थिति और असर; कोई भी दावा/माँग/प्रतिक्रिया हवाले से "
                         "('पुलिस/विपक्ष/नागरिकों के अनुसार'), अपनी राय कभी नहीं",
             "key_facts": "6-8 हिंदी बिंदुओं की array — हर बिंदु एक स्वाभाविक पूरा वाक्य (कौन · कहाँ · "
@@ -1089,6 +1145,29 @@ def match_story(archive: dict, cluster: dict) -> dict | None:
     return best if best_sim >= ARCHIVE_MATCH_MIN else None
 
 
+def matching_stories(archive: dict, cluster: dict) -> list[dict]:
+    """EVERY archived story that is the same event as this cluster — match_story's set-valued sibling.
+
+    match_story answers "which one row is this?", which is what ingest and headline stability need.
+    Lead rotation needs the other question, "has this EVENT been on the front page?", and those differ:
+    an event drifts into several rows as its wording moves (the 30 Jul protest held five), and a row
+    with no lead stamps is indistinguishable from a story that has never led. So a row matches on the
+    archive jaccard OR on headline linkage against the headlines it has archived — at the looser
+    EVENT_BLOCK_MIN_SHARED, since holding a story back one rotation costs hours while missing a
+    fragment costs another frozen day."""
+    kw = set(cluster["keywords"])
+    heads = _headline_sets(i["title"] for i in cluster["items"])
+    out = []
+    for story in archive.get("stories", []):
+        if jaccard(kw, set(story.get("keywords", []))) >= ARCHIVE_MATCH_MIN:
+            out.append(story)
+            continue
+        archived = _headline_sets(p.get("text_en", "") for p in story.get("points", []))
+        if _headlines_link(heads, archived, EVENT_BLOCK_MIN_SHARED):
+            out.append(story)
+    return out
+
+
 def lead_block_reason(story: dict | None, now: datetime,
                       cooldown: float = LEAD_COOLDOWN_HOURS) -> str:
     """Why this story may not lead right now — "" when it may.
@@ -1115,6 +1194,23 @@ def lead_block_reason(story: dict | None, now: datetime,
     return ""
 
 
+def event_block_reason(stories: list[dict], now: datetime,
+                       cooldown: float = LEAD_COOLDOWN_HOURS) -> str:
+    """The strictest lead_block_reason across every archived row of ONE event — "" only when all of
+    them may lead.
+
+    The archive holds a story per cluster, and one event can occupy several rows (see merge_events):
+    on 30 Jul the NSUI protest held five, of which only the one carrying `led_since` was blocked when
+    its 6h tenure expired. The other four had never led, so they answered "brand-new story — never
+    blocked" and the same news retook the front page with a fresh clock — the tenure cap did nothing
+    for nine hours. Judging the EVENT, not the row, is what closes that."""
+    for story in stories:
+        reason = lead_block_reason(story, now, cooldown)
+        if reason:
+            return reason
+    return ""
+
+
 def lead_dominates(clusters: list[dict], i: int) -> bool:
     """True when clusters[i] out-covers every OTHER cluster by LEAD_DOMINANT_RATIO distinct outlets.
 
@@ -1132,17 +1228,21 @@ def rotate_lead(clusters: list[dict], archive: dict, now: datetime) -> list[dict
     """Move the highest-ranked cluster that is not serving out a tenure cap or cooldown to the front.
 
     `clusters` arrives already ranked and lead-gated by apply_lead(); this only enforces rotation, so
-    the promoted cluster is still the most-covered fresh non-ceremonial political story among those
-    eligible. A story that DOMINATES its rivals serves a shorter cooldown (see LEAD_DOMINANT_RATIO),
-    so a genuine multi-day event reclaims the top slot quickly instead of alternating evenly with a
-    minor one — while still yielding often enough that the page visibly changes. If EVERY candidate
-    is blocked the order is left untouched — a repeated headline beats an empty front page, and the
-    caller still refreshes the "अंतिम जाँच" stamp."""
+    the promoted cluster is still the most-covered fresh non-ceremonial story among those eligible —
+    and only clusters that could lead are considered (lead_candidates), because promoting a stale one
+    makes build() abort without publishing anything. A story that DOMINATES its rivals serves a
+    shorter cooldown (see LEAD_DOMINANT_RATIO), so a genuine multi-day event reclaims the top slot
+    quickly instead of alternating evenly with a minor one — while still yielding often enough that
+    the page visibly changes. Tenure and cooldown are judged per EVENT (event_block_reason), so a
+    capped story cannot come straight back as one of its own fragments. If EVERY candidate is blocked
+    the order is left untouched — a repeated headline beats an empty front page, and the caller still
+    refreshes the "अंतिम जाँच" stamp."""
     if len(clusters) < 2:
         return clusters
-    for i, cl in enumerate(clusters):
-        rest = LEAD_DOMINANT_COOLDOWN_HOURS if lead_dominates(clusters, i) else LEAD_COOLDOWN_HOURS
-        reason = lead_block_reason(match_story(archive, cl), now, rest)
+    eligible = lead_candidates(clusters)
+    for i, cl in enumerate(eligible):
+        rest = LEAD_DOMINANT_COOLDOWN_HOURS if lead_dominates(eligible, i) else LEAD_COOLDOWN_HOURS
+        reason = event_block_reason(matching_stories(archive, cl), now, rest)
         if not reason:
             if i:
                 print(f"  lead rotation: promoting rank #{i} to lead")
@@ -1153,15 +1253,46 @@ def rotate_lead(clusters: list[dict], archive: dict, now: datetime) -> list[dict
     return clusters
 
 
-def mark_lead(archive: dict, story: dict, now: datetime) -> None:
-    """Record that `story` is leading this run: start its tenure clock if this is a new run at the top,
-    and end every other story's. Called once the lead is final (after enrichment), so the stamps track
-    what was actually published."""
+def mark_lead(archive: dict, stories: list[dict], now: datetime) -> None:
+    """Record that this EVENT is leading this run: start the tenure clock on every archived row of it
+    that isn't already running, and end it everywhere else. Called once the lead is final (after
+    enrichment), so the stamps track what was actually published. Stamping the whole event — not just
+    the row ingest matched — is what makes the tenure cap survive an event that occupies several rows;
+    they then cool down together instead of relaying the same story back to the front page."""
+    leading = {id(s) for s in stories}
     for s in archive.get("stories", []):
-        if s is not story:
-            s.pop("led_since", None)
-    story.setdefault("led_since", now.isoformat())
-    story["last_led"] = now.isoformat()
+        if id(s) in leading:
+            continue
+        if s.pop("led_since", None):
+            # This story is being DEMOTED right now. Its rest has to start here, not at `last_led`:
+            # that stamp is the last run in which it was re-published, and the runs are hours apart,
+            # so a story that was live on the page until this very moment would already read as
+            # rested. Observed: demoted at 16:40 having last led at 13:28, the 2h dominant cooldown
+            # was "already served" and it retook the front page on the next run.
+            s["last_led"] = now.isoformat()
+    for s in stories:
+        s.setdefault("led_since", now.isoformat())
+        s["last_led"] = now.isoformat()
+
+
+def _rank_keywords(terms: set[str], points: list[dict] = (), boost: set[str] = ()) -> list[str]:
+    """Cap a story's keyword memory at ARCHIVE_KW_CAP, keeping the terms that actually identify it.
+
+    This used to be `sorted(terms)[:ARCHIVE_KW_CAP]` — an ALPHABETICAL cut. As a story accumulated
+    coverage its memory drifted toward its a-to-c vocabulary and its real subject fell off the end,
+    so match_story stopped recognising the story's own newest sighting (measured on the committed
+    archive: the lead's keywords against its newest point scored 0.20, well under the 0.40 floor) and
+    the story forked into a fresh archive row. Rank by how often a term recurs across the story's own
+    points instead — the words that keep coming back ARE the story — with a credit for the terms this
+    run just contributed so a new development's vocabulary isn't crowded out by the oldest one's. The
+    kept set is stored alphabetically: archive.json is committed on every run, so a stable order keeps
+    the diffs (and the git history) small."""
+    counts = Counter()
+    for p in points:
+        counts.update(t for t in keywords(p.get("text_en", "")) if t in terms)
+    boosted = set(boost)
+    ranked = sorted(terms, key=lambda t: (-(counts[t] + (1 if t in boosted else 0)), t))
+    return sorted(ranked[:ARCHIVE_KW_CAP])
 
 
 def ingest_cluster(archive: dict, cluster: dict, now: datetime) -> dict:
@@ -1176,13 +1307,13 @@ def ingest_cluster(archive: dict, cluster: dict, now: datetime) -> dict:
         best = {
             "id": cluster_id(cluster),
             "first_seen": now.isoformat(),
-            "keywords": sorted(kw)[:ARCHIVE_KW_CAP],
+            "keywords": _rank_keywords(kw),
             "points": [],
         }
         archive["stories"].append(best)
     else:
         # keep the keyword set fresh as the story evolves
-        best["keywords"] = sorted(set(best.get("keywords", [])) | kw)[:ARCHIVE_KW_CAP]
+        best["keywords"] = _rank_keywords(set(best.get("keywords", [])) | kw, best["points"], kw)
 
     best["last_seen"] = now.isoformat()
     seen_urls = {p.get("url") for p in best["points"]}
@@ -1529,6 +1660,9 @@ def build() -> None:
     clusters = cluster_items(items)
     clusters = filter_local(clusters)  # Jaipur only — drop out-of-area stories
     print(f"  {len(clusters)} Jaipur cluster(s) after locality gate")
+    # ...then fold the clusters that are really ONE event, so coverage breadth is counted per event
+    # (the lead race's whole basis) and one story cannot occupy several slots in it.
+    clusters = merge_events(clusters)
 
     # Loaded before the lead is chosen: the archive is what remembers which story has been leading and
     # for how long (state is wiped at IST midnight, so tenure can't live there). Ingested further down.
@@ -1546,17 +1680,15 @@ def build() -> None:
         if clusters:
             clusters = [clusters[0]] + filter_local(clusters[1:])
     else:
-        # POLITICAL beat: political Jaipur clusters rank first, then lead with the most-covered fresh,
-        # non-ceremonial one. The gate is narrow enough to leave a one-story race (which cannot
-        # rotate), so widen_pool tops it up with ordinary Jaipur stories; politics still leads whenever
-        # a political story is eligible. With nothing fresh at all we keep the last good page.
-        clusters = widen_pool(filter_political(clusters), clusters)
+        # The beat is JAIPUR, no topic gate: lead with the most-covered fresh, non-ceremonial event,
+        # whether that is a protest, a crime, a court order or a civic failure. With nothing fresh at
+        # all we keep the last good page.
         clusters = apply_lead(clusters)
         # ...then rotate: the most-covered story keeps renewing its own freshness, so without a tenure
         # cap it holds the top slot indefinitely and the page looks dead. A manual pin is exempt.
         clusters = rotate_lead(clusters, archive, now)
     if not clusters:
-        print("No fresh Jaipur political lead; keeping last page (no commit).")
+        print("No fresh Jaipur lead; keeping last page (no commit).")
         return
 
     top = clusters[0]
@@ -1614,9 +1746,13 @@ def build() -> None:
     story = ingest_cluster(archive, top, now)   # the lead — capture its arc for the AI
     for cl in clusters[1:]:
         ingest_cluster(archive, cl, now)
-    # The lead is final now (post-enrichment), so start/extend its tenure clock and stop every other
-    # story's. rotate_lead() reads these stamps on the next run.
-    mark_lead(archive, story, now)
+    # The lead is final now (post-enrichment), so start/extend the tenure clock on every archived row
+    # of this EVENT and stop every other story's. rotate_lead() reads these stamps on the next run.
+    # Ingest runs first, so a row created for the lead this run is already in the matched set.
+    lead_rows = matching_stories(archive, top)
+    if not any(s is story for s in lead_rows):   # identity, not ==: these are big dicts
+        lead_rows.append(story)
+    mark_lead(archive, lead_rows, now)
     prune_archive(archive, now)
     # The timeline ("घटनाक्रम") is ALWAYS the ONE lead story's own chronology, built from the ENRICHED
     # LEAD CLUSTER's own articles (top["items"]) — the exact coverage the AI titles from — so the
@@ -1782,6 +1918,21 @@ def _lead_from_ai(ai: dict, clusters: list[dict],
             continue
         sources.append({"title_hi": hi or "", "summary_hi": summary_hi, "url": s["url"],
                         "source": s["source"], "published": s["published"]})
+
+    # The source whose angle and tone the write-up adopted leads the स्रोत cards, so a reader can see
+    # WHO reported the story that way. Reordering happens AFTER the positional sources_hi mapping
+    # above — the Hindi title for card i belongs to src_objs[i], so moving anything before that pairs
+    # each card with another outlet's headline. -1 (or a malformed index) means no source challenged
+    # the government/system, and the cards keep their coverage order.
+    lead_src = ai.get("lead_source_index")
+    if isinstance(lead_src, str) and lead_src.strip().lstrip("-").isdigit():
+        lead_src = int(lead_src.strip())
+    if isinstance(lead_src, int) and 0 <= lead_src < len(src_objs):
+        url = src_objs[lead_src].get("url")
+        pick = next((i for i, s in enumerate(sources) if s["url"] == url), None)
+        if pick:  # 0 is already first; None means the card was dropped as unidentifiable
+            sources.insert(0, sources.pop(pick))
+            print(f"  angle: leading with source #{lead_src} ({src_objs[lead_src].get('source') or '?'})")
 
     # Outlets the feed named but HINDI_SOURCE cannot render in Devanagari lose their byline on the
     # page. Nothing downstream can report which alias is missing — by design the English name never

@@ -5,8 +5,9 @@ requirements for **title, description, timeline, key facts, and sources** don't 
 The generator (`build_breaking_news.py`) should reproduce these shapes every run; reviewers
 should diff the live page against them.
 
-`/breaking` is a **living single-story breaking-news tracker for Jaipur** (Jaipur-only): the city's top
-breaking and political news, one title on the *current* story, a hard-news attributed voice, and varied
+`/breaking` is a **living single-story breaking-news tracker for Jaipur** (Jaipur-only, no topic
+filter): the city's most widely reported story happening right now, one title on the *current* story,
+a hard-news attributed voice, and varied
 named sources. It runs continuously — developments accumulate over the month.
 
 There is **one timeline mode**: the **lead story's own chronology** (`घटनाक्रम`). This file's worked

@@ -78,7 +78,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "40"
+RENDER_VERSION = "41"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -1230,11 +1230,20 @@ def _groq_detail_messages(lead: dict, core: dict, *, sources: int = 5, others: i
     lead_sources = [s["title"] for s in _src[:max(sources, 6)]]
     others_cl = order_secondary(clusters or [lead])[:max(others, 0)]
 
+    # The scope rule is stated PER FIELD, not as one blanket ban. A blanket "रिपोर्ट से बाहर की बात न
+    # जोड़ें" ("add nothing outside this report") is right for the critique and wrong for
+    # other_stories, which is by definition about OTHER stories — and the model obeyed the stronger
+    # instruction and returned an empty array, so the 31 Jul page shipped with no यह भी ब्रेकिंग at
+    # all. accountability_questions/what_next stay inside the report; sources_hi describes the listed
+    # sources; other_stories summarises the supplied headlines.
     system = (
-        "आप जयपुर (राजस्थान, भारत) की एक हिंदी ब्रेकिंग-न्यूज़ वेबसाइट के वरिष्ठ समाचार संपादक हैं। नीचे उसी "
-        "खबर की प्रकाशित रिपोर्ट दी है। उसी तथ्यों के आधार पर चार फ़ील्ड भरें — कोई नया तथ्य, आँकड़ा या "
-        "आरोप न गढ़ें, और रिपोर्ट से बाहर की बात न जोड़ें। हर दावा हवाले से ('पुलिस के अनुसार', 'विपक्ष ने "
-        "कहा')। भाषा (कठोर): हर फ़ील्ड पूर्णतः देवनागरी — कोई रोमन/अंग्रेज़ी अक्षर या संक्षिप्ति नहीं "
+        "आप जयपुर (राजस्थान, भारत) की एक हिंदी ब्रेकिंग-न्यूज़ वेबसाइट के वरिष्ठ समाचार संपादक हैं। नीचे मुख्य "
+        "खबर की प्रकाशित रिपोर्ट है, और उसके बाद दिन की दूसरी खबरों के शीर्षक। चारों फ़ील्ड भरें, हर एक अपने "
+        "दायरे में: accountability_questions और what_next केवल इसी रिपोर्ट के तथ्यों से; sources_hi "
+        "lead_sources_en की रिपोर्टों का ब्योरा; other_stories other_stories_en के शीर्षकों का — ये "
+        "जान-बूझकर अलग खबरें हैं, इन्हें छोड़ें नहीं। कहीं भी नया तथ्य, आँकड़ा या आरोप न गढ़ें — जो शीर्षक/"
+        "रिपोर्ट में है बस उसी को हिंदी में कहें। हर दावा हवाले से ('पुलिस के अनुसार', 'विपक्ष ने कहा')। "
+        "भाषा (कठोर): हर फ़ील्ड पूर्णतः देवनागरी — कोई रोमन/अंग्रेज़ी अक्षर या संक्षिप्ति नहीं "
         "(जैसे जेडीए→जयपुर विकास प्राधिकरण)। सिर्फ़ मान्य JSON लौटाएँ।"
     )
     user = {
@@ -1253,8 +1262,10 @@ def _groq_detail_messages(lead: dict, core: dict, *, sources: int = 5, others: i
             "sources_hi": "{title, summary} की array हिंदी में — lead_sources_en के समान क्रम व "
                           "संख्या; title एक-पंक्ति शीर्षक, summary उसी रिपोर्ट ने क्या बताया इसकी एक "
                           "तथ्यात्मक पंक्ति (analysis की नकल नहीं)",
-            "other_stories": "{headline, summary} की array हिंदी में — other_stories_en के समान क्रम व "
-                             "संख्या; हर summary एक तथ्यात्मक हार्ड-न्यूज़ पंक्ति",
+            "other_stories": "{headline, summary} की array हिंदी में — other_stories_en के हर शीर्षक के "
+                             "लिए एक प्रविष्टि, उसी क्रम व संख्या में (खाली array न लौटाएँ)। ये मुख्य खबर "
+                             "से अलग खबरें हैं: headline उसी शीर्षक का हिंदी रूप, summary उसी शीर्षक में जो "
+                             "बताया गया है उसकी एक तथ्यात्मक पंक्ति — उससे आगे कुछ न जोड़ें",
         },
     }
     return [{"role": "system", "content": system},
@@ -1367,22 +1378,31 @@ def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
     # reasoning_effort=low because this is a one-line judgement and the model is a reasoner: left to
     # itself it thinks until the token ceiling and returns nothing (HTTP 400 json_validate_failed).
     # Groq ignores unknown fields on models that don't support it, so this is safe on any model.
-    data, _ = _groq_call(api_key, classify_model(api_key), messages, CLASSIFY_MAX_TOKENS,
-                         extra={"reasoning_effort": "low"})
+    data, code = _groq_call(api_key, classify_model(api_key), messages, CLASSIFY_MAX_TOKENS,
+                            extra={"reasoning_effort": "low"})
+    # EVERY exit says what happened. The first live run logged the request and then nothing at all,
+    # because the parse-failure branch below returned -1 silently — so the run could not say whether
+    # the call failed, the answer was unreadable, or the pool genuinely held no accountability story.
+    # The page was fine either way (the keyword list decides on -1), but a signal that fails
+    # invisibly cannot be tuned, and this one is meant to be tuned by reading the log.
     if not isinstance(data, dict):
-        print("  ! watchdog classifier unavailable — falling back to WATCHDOG_KEYWORDS",
-              file=sys.stderr)
+        print(f"  watchdog classifier: no verdict (HTTP {code}) — WATCHDOG_KEYWORDS decides")
         return -1
     raw = data.get("index")
     try:
         idx = int(raw)
     except (TypeError, ValueError):
+        print(f"  watchdog classifier: unreadable index {raw!r} in {str(data)[:120]!r} — "
+              "WATCHDOG_KEYWORDS decides")
         return -1
     if not 0 <= idx < len(heads):
-        print("  watchdog classifier: no accountability story in the pool")
+        print(f"  watchdog classifier: no accountability story in the pool (index {idx})")
         return -1
-    print(f"  watchdog classifier: #{idx} — {_ai_str(data.get('why') or '')[:40]!r} "
-          f"{heads[idx][:64]!r}")
+    # NOT _ai_str: that runs to_hindi(), which strips Latin for the Devanagari-only page — and the
+    # classifier answers in English, so the reason logged as '' even on a successful pick. This never
+    # reaches the page; it exists to be read in the Actions log.
+    why = str(data.get("why") or "").strip()[:48]
+    print(f"  watchdog classifier: #{idx} — {why!r} {heads[idx][:64]!r}")
     return idx
 
 

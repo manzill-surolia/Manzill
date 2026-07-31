@@ -37,12 +37,25 @@ an operator guide.
   clustering** (`is_roundup` in `gather_items`) so they can't merge multiple stories into one
   headline, and the Groq prompt is constrained to a single incident.
 - **Beat — Jaipur, no topic gate:** any Jaipur story may lead — crime, civic, courts, administration,
-  business or politics — on three tests only: **local** (`is_local`), **currently happening**
+  business or politics — on three tests: **local** (`is_local`), **currently happening**
   (`fresh`, within `FRESH_LEAD_HOURS`) and **reported by the most media players** (`apply_lead`).
-  Ceremonial/feel-good items are kept out of the lead slot.
+  Ceremonial/feel-good items and corporate PR (`is_press_release`) are kept out of the lead slot.
+- **Watchdog news leads (`is_watchdog` / `prefer_watchdog`):** among those candidates, a story that
+  holds power to account — corruption, state excess, official failure, oversight acting on the state
+  — leads over better-covered ordinary news, unless an ordinary story out-covers it by
+  `WATCHDOG_OVERRIDE_RATIO` (3x distinct outlets). Coverage breadth measures what is *talked about*
+  most, not what *matters* most: a ₹1 lakh ACB bribery trap on an ADM's PA carried two outlets
+  against a domestic murder's three and never left the secondary pool. This IS a keyword list, unlike
+  the AI-judged framing — selection runs before the single Groq pass, so it must be decidable in code.
   A hard **political gate** (`filter_political`/`is_political`, `POLITICAL_KEYWORDS`) governed this
   until it was removed: it cut ~106 Jaipur clusters to ONE on an ordinary day, and a one-story race
   cannot rotate, so the page camped on one headline for a day and a half.
+- **Only DISTINCTIVE terms identify a story (`GENERIC_TERMS` / `distinctive`):** words any Jaipur
+  story could carry — police, arrested, protest, crore, lathi, charge, bare numbers — are struck out
+  before two headlines are compared. Counting them welded a hospital infanticide to a hotel killing
+  on 30 Jul (they share `{strangled, arrested}`) and published both under one headline and timeline.
+  All three same-story tests — `merge_events`, `enrich_lead`'s acceptance filter and the timeline's
+  archive fold — now share one implementation (`_headlines_link`) and one threshold.
 - **Same event = one story (`merge_events`):** clusters that describe the same event are folded
   together before ranking, so coverage breadth is counted **per event**. Without it one protest
   reported by seven outlets split into five clusters of one or two and lost the lead race to a

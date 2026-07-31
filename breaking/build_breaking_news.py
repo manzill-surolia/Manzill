@@ -2,6 +2,8 @@
 """Generate www.manzill.com/breaking — a live, AI-authored, single-story breaking-news page
 for JAIPUR: the city's top story right now, one at a time. NO topic gate — crime, civic, courts,
 administration and politics all compete on the same three tests: local, happening now, most covered.
+Among those, WATCHDOG news leads (corruption, state excess, official failure, oversight acting on the
+state), because coverage breadth answers "what is talked about most", not "what matters most".
 
 Pipeline: fetch Google News RSS (Jaipur queries) -> drop digest/roundup items -> cluster, merge the
 clusters that describe the SAME event (merge_events), keep Jaipur stories -> pick a single fresh
@@ -75,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "37"
+RENDER_VERSION = "38"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -254,12 +256,55 @@ ARCHIVAL_QUERIES = [
 # only stripped for clustering, via STOPWORDS).
 JAIPUR_TERMS = {"jaipur", "jaipurite", "jaipurites"}
 
-# NOTE: there is no topic gate. A POLITICAL_KEYWORDS list used to decide which Jaipur stories were
+# NOTE: there is no topic GATE. A POLITICAL_KEYWORDS list used to decide which Jaipur stories were
 # allowed to lead (politics only, everything else dropped), which is why a quiet political day left
 # the page camped on one story: the gate cut ~106 Jaipur clusters to one, and a one-story race cannot
-# rotate. The beat is now "whatever Jaipur is talking about" — locality, freshness and coverage
-# breadth decide the lead, and the accountability angle is chosen by the AI inside the winning story
-# (see _groq_messages), not by a keyword list here.
+# rotate. Every Jaipur story is eligible. What follows is a PRIORITY, not a gate — nothing is dropped.
+
+# The WATCHDOG beat — news that holds power to account. These stories lead over better-covered
+# ordinary news (see is_watchdog/apply_lead), because coverage breadth alone answers "what is being
+# talked about most", not "what matters most": a ₹1 lakh ACB bribery trap on an ADM's PA carried two
+# outlets against a domestic murder's five, and sat in the secondary pool while the murder led.
+#
+# This IS a keyword list, and the page deliberately has none for judging an angle — but that rule is
+# about FRAMING a story the AI has already read. Selection happens before the single Groq pass (the
+# 8000 TPM cap allows exactly one), so it has to be decidable in code. The AI still chooses which
+# source's angle and tone to lead with, inside whichever story wins.
+#
+# Single-word entries match as EXACT tokens (so "trap" never matches "entrapment"); multi-word
+# entries match as substrings. Kept tight on purpose: broaden it and the tier stops meaning anything,
+# because every day has some story with "delay" in it.
+WATCHDOG_KEYWORDS = [
+    # corruption
+    "bribe", "bribery", "graft", "corruption", "corrupt", "acb", "kickback", "kickbacks",
+    "embezzlement", "embezzled", "misappropriation", "scam", "ghotala", "rishwat", "trap",
+    "disproportionate assets", "money laundering", "tender scam", "fake degree", "forgery",
+    # state excess — power used against citizens
+    "custodial", "custody death", "lathicharge", "lathi charge", "water cannon", "water cannons",
+    "tear gas", "police firing", "illegal detention", "manhandled", "encounter killing",
+    "human rights", "harassment",
+    # NOT "detained" on its own: police detaining a murder suspect is ordinary policing, and it
+    # marked "Jaipur man beaten to death; three held, minor detained" as accountability news.
+    # official failure / negligence
+    "negligence", "negligent", "dereliction", "apathy", "denied treatment", "denied admission",
+    "unpaid dues", "pending dues", "delayed project", "stalled project", "sewage", "waterlogging",
+    "collapsed", "collapse", "potholes", "encroachment", "illegal construction", "demolition drive",
+    # oversight acting on the state
+    "strictures", "contempt", "notice to government", "notice to state", "summons", "chargesheet",
+    "suspended", "suspension", "inquiry ordered", "probe ordered", "audit", "cag", "lokayukta",
+    "vigilance", "ed raid", "cbi", "enforcement directorate", "pil",
+]
+
+# Corporate PR dressed as news — appointments, launches, awards, tie-ups. With the topic gate gone
+# these entered the pool (30 Jul: "Hyatt Place Jaipur Malviya Nagar appoints Director of Sales and
+# Chief Engineer" reached यह भी ब्रेकिंग). Demoted exactly like ceremonial items: never the lead, never
+# a secondary card. A press release about a REAL incident still carries SERIOUS_WORDS and is kept.
+PR_KEYWORDS = [
+    "appoints", "appointed", "appointment", "elevates", "elevated", "names new", "joins as",
+    "unveils", "launches new", "signs mou", "mou with", "partnership with", "ties up",
+    "tie-up", "bags award", "wins award", "awarded to", "felicitated with", "announces expansion",
+    "opens new outlet", "opens its", "record sales", "clocks", "q1 results", "q2 results",
+]
 
 # Words that mark a serious incident. Used ONLY by is_ceremonial() so a tragedy *at* a ceremony
 # (a stampede/clash during a rally or yatra) is never demoted as feel-good.
@@ -341,6 +386,14 @@ LEAD_COOLDOWN_HOURS = 6.0  # after being demoted, how long before it may lead ag
 LEAD_DOMINANT_RATIO = 1.5
 LEAD_DOMINANT_COOLDOWN_HOURS = 2.0
 
+# How far an ordinary story must out-cover the best WATCHDOG story to lead ahead of it anyway (see
+# prefer_watchdog). Deliberately NOT LEAD_DOMINANT_RATIO: that 1.5x answers "may this story come back
+# to the top sooner?", where being wrong costs a few hours, and at 1.5x the 3-outlet murder edged out
+# the 2-outlet bribery arrest — the exact outcome this change exists to prevent. Overriding the beat
+# needs a much wider margin: a 2-outlet corruption story yields only to a 6-outlet one, i.e. to the
+# story the city is genuinely living through, not merely to one more outlet having picked it up.
+WATCHDOG_OVERRIDE_RATIO = 3.0
+
 # Same-EVENT identity (see same_event/merge_events). Same-run clustering at jaccard 0.28 splits one
 # real event into several clusters as the wording drifts between outlets — the 30 Jul NSUI water-tank
 # protest became FIVE (archive entries cecbeef4ead6 / ac1d894705a8 / c1be718053d7 / 5a39ee95759e /
@@ -355,14 +408,64 @@ LEAD_DOMINANT_COOLDOWN_HOURS = 2.0
 # "distinctive terms" heuristic _lead_query_terms uses for web search drops the subject words
 # ("nsui", "water", "tank") in favour of the longest ones.
 #
-# TWO thresholds, because the two callers fail in opposite directions. Replayed over the 106 archived
-# headlines: at 4 the merges are clean; at 3 the recall is better (Metro's groundbreaking and its
-# construction start become one event) but two unrelated protests merge into one — and a merged
-# headline+timeline covering two stories is exactly the failure is_roundup exists to prevent. So
-# PUBLISHING is conservative (4) and the lead-rotation block, where a wrong answer only delays a
-# story's turn at the top by a few hours, is looser (3).
-EVENT_MIN_SHARED = 4        # merge_events: what gets published as ONE story
-EVENT_BLOCK_MIN_SHARED = 3  # matching_stories/order_secondary: what counts as a repeat
+# Only DISTINCTIVE terms count toward these thresholds (see generic_terms). Counting every shared
+# word is what put two unrelated murders on one page: the NICU newborn lead and a hotel liquor-bill
+# killing shared {strangled, arrested}, which was enough for enrich_lead to fold the hotel story into
+# the lead, and the AI then wrote them up as one narrative. Words like "police" and "arrested" say
+# nothing about WHICH story this is; "nicu", "liquor" and "nsui" do.
+#
+# ONE threshold, and the data says where it goes. Replayed over the real headlines behind the 30 Jul
+# page, same-story pairs share 2-5 distinctive terms and different-story pairs share 0-1 — the gap is
+# between 1 and 2, with no overlap:
+#
+#   NICU newborn ↔ same story, another outlet      3-4  {allegedly, father, hospital, newborn}
+#   hotel killing ↔ same story, another outlet     4    {bill, hotel, liquor, strangled}
+#   ACB bribery trap ↔ same story, another outlet  4    {accepting, adm, bribe, lakh}
+#   NSUI protest ↔ same story, another outlet      4-5  {climb, nsui, tank, union, water}
+#   Metro phase 2 ↔ same story, another outlet     2    {metro, phase}
+#   NICU newborn ↔ hotel killing                   1    {strangled}     ← the 30 Jul blend
+#   BJP/Congress protest ↔ nomadic-community one   1    {use}
+#   CM metro groundbreaking ↔ CM bus flag-off      0    {}
+#
+# Counting raw keywords needed a looser bar for rotation than for publishing, because the generic
+# words drowned the signal; with them struck out one honest threshold serves both.
+EVENT_MIN_SHARED = 2
+
+# The GENERIC vocabulary — words that appear in any Jaipur story and so cannot say WHICH story this
+# is. Struck out before the shared terms are counted (see distinctive/_headlines_link).
+#
+# This is a fixed list, and deriving it from the archive instead was tried and rejected. Counting how
+# many archived STORIES a term appears in looks self-tuning, and on one snapshot it produced exactly
+# the right split — but it is circular: the NSUI protest occupied five archive rows, so "nsui",
+# "tank" and "water" each appeared in five "different" stories and were themselves marked generic,
+# breaking the very merge the filter exists to make possible. Fragmentation is the disease; a measure
+# that fragmentation corrupts cannot be the cure. A fixed list is stable, inspectable, and cheap to
+# extend when a new filler word shows up in the logs.
+#
+# The test is: would this word be equally at home in a story about something else entirely? "police",
+# "arrested" and "protest" would. "nsui", "nicu", "liquor" and "metro" would not — those stay out of
+# this list, because they are exactly what identifies a story.
+GENERIC_TERMS = frozenset("""
+police arrested arrest arrests held detained detention custody case cases probe investigation
+investigate accused alleged allegedly suspect suspects charged booked fir complaint
+death deaths died dies dead killed kill murder murdered body victim injured
+official officials officer officers administration department government govt authorities
+minister cm chief bjp congress party leader leaders workers activists
+protest protests protesting demonstration dharna strike agitation rally march
+report reports reported reporting says said told statement claims claimed
+big major latest breaking action taken order orders ordered issued
+incident several people residents public city area local state district
+launch launched launches begins began start started continues continued
+demand demands demanded seeks sought row dispute clash use used using
+crore crores lakh lakhs rs inr rupees cr project projects scheme schemes work works plan plans
+lathi charge lathicharge tear gas cannon baton force
+""".split())
+# The last two lines are the ones a reader will doubt, so: they were added because the replay merged
+# the Metro Phase-2 groundbreaking with a Manglam Group property launch on {crore, project}, and the
+# NSUI water-tank protest with both a Congress detention and a nomadic-communities reservation
+# protest on {lathi, charge}. Money, scale and crowd-control words describe HOW a story looks, never
+# which story it is. "water" and "phase" are deliberately NOT here — "water tank" and "Metro Phase 2"
+# are what those two stories are called.
 
 # Headline stability. When the lead story is unchanged the AI still re-translates its headline every
 # run ("ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू" — one event, four wordings),
@@ -477,6 +580,31 @@ def is_ceremonial(cluster: dict) -> bool:
     so a stampede or clash *at* a procession/rally is never demoted as feel-good."""
     text = " " + _cluster_text(cluster) + " "
     if not any(c in text for c in CEREMONIAL_KEYWORDS):
+        return False
+    return not any(w in text for w in SERIOUS_WORDS)
+
+
+# Built once from WATCHDOG_KEYWORDS: single words are matched as exact tokens, phrases as substrings
+# (the same split is_political used, for the same reason — "trap" must not fire on "entrapment").
+_WATCHDOG_TOKENS = {kw for kw in WATCHDOG_KEYWORDS if " " not in kw}
+_WATCHDOG_PHRASES = [kw for kw in WATCHDOG_KEYWORDS if " " in kw]
+
+
+def is_watchdog(cluster: dict) -> bool:
+    """True when the story holds power to account — corruption, state excess, official failure, or
+    oversight acting on the state. These lead over better-covered ordinary news (see apply_lead)."""
+    text = " " + _cluster_text(cluster) + " "
+    if any(ph in text for ph in _WATCHDOG_PHRASES):
+        return True
+    return bool(set(text.split()) & _WATCHDOG_TOKENS)
+
+
+def is_press_release(cluster: dict) -> bool:
+    """True for corporate PR — appointments, launches, awards, tie-ups — which is not breaking news
+    and must neither lead nor fill a secondary card. A press release reporting a real incident
+    (SERIOUS_WORDS) is kept, on the same reasoning that spares a stampede at a festival."""
+    text = " " + _cluster_text(cluster) + " "
+    if not any(p in text for p in PR_KEYWORDS):
         return False
     return not any(w in text for w in SERIOUS_WORDS)
 
@@ -620,7 +748,9 @@ def _finalize_cluster(cluster: dict) -> dict:
     newest = max(i["published"] for i in cluster["items"])
     age_h = max((now_utc() - newest).total_seconds() / 3600, 0.0)
     recency = max(0.0, 24.0 - age_h) / 24.0    # 1.0 = brand new, 0 = ~24h old
-    cluster["ceremonial"] = is_ceremonial(cluster)   # feel-good item that must not lead
+    cluster["ceremonial"] = is_ceremonial(cluster)      # feel-good item that must not lead
+    cluster["press_release"] = is_press_release(cluster)  # corporate PR, not breaking news
+    cluster["watchdog"] = is_watchdog(cluster)           # holds power to account — leads (see apply_lead)
     cluster["fresh"] = age_h <= FRESH_LEAD_HOURS     # lead/secondary eligibility (vs archive-only)
     # The lead is the Jaipur story the MOST outlets are covering — no topic gate. Coverage GOVERNS;
     # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are excluded
@@ -630,6 +760,17 @@ def _finalize_cluster(cluster: dict) -> dict:
 
 
 _TITLE_KW: dict[str, set[str]] = {}
+
+
+def distinctive(terms: set[str]) -> set[str]:
+    """The terms in `terms` that actually identify a story — the generic newsroom vocabulary removed.
+    Every "is this the same story?" test reads this, so they cannot disagree about what counts as
+    evidence. See GENERIC_TERMS.
+
+    Bare numbers go too: "Rs 300 crore, 4,000 homes: Jaipur's housing project for poor turns into
+    crime hub" and "Manglam Group launches ₹1,000 crore project, clocks ₹300 crore in sales" share
+    {300, 000} and nothing else. A figure is a detail of a story, never its identity."""
+    return {t for t in terms - GENERIC_TERMS if not t.isdigit()}
 
 
 def title_keywords(text: str) -> set[str]:
@@ -648,8 +789,11 @@ def _headline_sets(texts) -> list[set[str]]:
 
 
 def _headlines_link(a: list[set[str]], b: list[set[str]], min_shared: int) -> bool:
-    """True when SOME headline on each side shares min_shared keywords with one on the other."""
-    return any(len(x & y) >= min_shared for x in a for y in b)
+    """True when SOME headline on each side shares min_shared DISTINCTIVE keywords with one on the
+    other. Generic words are struck out first: two Jaipur crime headlines will always share
+    "police"/"arrested", and counting those is what welded a hospital infanticide to a hotel killing
+    on the 30 Jul page."""
+    return any(len(distinctive(x & y)) >= min_shared for x in a for y in b)
 
 
 def same_event(a: dict, b: dict, min_shared: int = EVENT_MIN_SHARED) -> bool:
@@ -723,8 +867,8 @@ def order_secondary(clusters: list[dict]) -> list[dict]:
     secondary cluster can turn out to be the lead's own story only once the lead is final."""
     lead = clusters[0] if clusters else None
     return [c for c in clusters[1:]
-            if c.get("fresh", True) and not c.get("ceremonial")
-            and not (lead is not None and same_event(lead, c, EVENT_BLOCK_MIN_SHARED))][:5]
+            if c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")
+            and not (lead is not None and same_event(lead, c))][:5]
 
 
 def is_jaipur(cluster: dict) -> bool:
@@ -753,27 +897,58 @@ def lead_candidates(clusters: list[dict]) -> list[dict]:
     apply_lead and rotate_lead, so rotation can never promote a cluster apply_lead would have
     refused — promoting a stale one made build() abort the whole run, publishing nothing at all and
     not even refreshing the अंतिम जाँच heartbeat."""
-    fresh = [c for c in clusters if c.get("fresh", True) and not c.get("ceremonial")]
+    fresh = [c for c in clusters
+             if c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")]
     return fresh or [c for c in clusters if c.get("fresh", True)]
 
 
-def apply_lead(clusters: list[dict]) -> list[dict]:
-    """Choose the lead (clusters[0]): the first fresh, non-ceremonial cluster in the ranked race.
+def prefer_watchdog(candidates: list[dict]) -> list[dict]:
+    """Sort an already coverage-sorted candidate list so WATCHDOG stories come first.
 
-    Story SELECTION is purely coverage-based — the locality gate has already run in build() and
-    `clusters` is coverage-sorted, so the lead is the Jaipur event the most outlets are covering,
-    whatever its topic. Negativity is NOT decided here by any keyword list — the AI reads the chosen
-    story's sources and leads its headline/analysis with whichever source challenges the government/
-    system when one does (see the Groq prompt), and fills the "जवाबदेही के सवाल" critique.
+    Coverage breadth answers "what is being talked about most", which is not the same question as
+    "what matters most": on 30 Jul a ₹1 lakh ACB bribery trap on an ADM's PA carried two outlets
+    against a domestic murder's three and never left the secondary pool. So accountability news
+    leads, and coverage orders the stories within each group.
+
+    ALL of them move up, not just the best one, so a capped watchdog lead is replaced by the next
+    watchdog story instead of handing the page to crime for the length of its cooldown.
+
+    The exception is DOMINANCE. "Watchdog always wins" would let a minor bribery item outrank the
+    story the whole city is actually living through, so a non-watchdog story out-covering the best
+    watchdog one by WATCHDOG_OVERRIDE_RATIO keeps the lead. Returns `candidates` untouched when there
+    is no watchdog story, or when one is out-covered that far."""
+    watch = [c for c in candidates if c.get("watchdog")]
+    if not watch:
+        return candidates
+    rival = max((c.get("sources", 0) for c in candidates if not c.get("watchdog")), default=0)
+    if rival >= WATCHDOG_OVERRIDE_RATIO * max(watch[0].get("sources", 0), 1):
+        print(f"  watchdog: '{watch[0]['headline'][:56]}' held back — a {rival}-outlet story dominates")
+        return candidates
+    if candidates[0] is not watch[0]:
+        print(f"  watchdog: leading with '{watch[0]['headline'][:56]}' "
+              f"({watch[0].get('sources', 0)} outlet(s))")
+    return watch + [c for c in candidates if not c.get("watchdog")]
+
+
+def apply_lead(clusters: list[dict]) -> list[dict]:
+    """Choose the lead (clusters[0]): the first fresh, non-ceremonial cluster in the ranked race,
+    watchdog news first.
+
+    There is no topic gate — the locality gate has already run in build() and `clusters` is
+    coverage-sorted, so any Jaipur event can lead. Two editorial rules order the candidates:
+    accountability news outranks better-covered ordinary news unless the latter dominates
+    (prefer_watchdog), and feel-good or PR items never lead at all. Which SOURCE's angle and tone the
+    write-up adopts is still the AI's call inside the chosen story (see the Groq prompt), as is the
+    "जवाबदेही के सवाल" critique.
 
     - Only a FRESH cluster can lead — archive-only backfill items seed the timeline but never lead.
-    - Ceremonial/feel-good items are demoted so a felicitation photo-op never leads.
+    - Ceremonial/feel-good and corporate-PR items are demoted so a photo-op never leads.
     - With nothing fresh at all the list comes back empty and build() keeps the last good page.
 
     Returns the clusters reordered with the chosen lead first, or [] when nothing fresh qualifies."""
     if not clusters:
         return []
-    fresh = lead_candidates(clusters)
+    fresh = prefer_watchdog(lead_candidates(clusters))
     if not fresh:
         return []  # nothing fresh at all — build() keeps the last good page
     lead = fresh[0]
@@ -1152,9 +1327,7 @@ def matching_stories(archive: dict, cluster: dict) -> list[dict]:
     Lead rotation needs the other question, "has this EVENT been on the front page?", and those differ:
     an event drifts into several rows as its wording moves (the 30 Jul protest held five), and a row
     with no lead stamps is indistinguishable from a story that has never led. So a row matches on the
-    archive jaccard OR on headline linkage against the headlines it has archived — at the looser
-    EVENT_BLOCK_MIN_SHARED, since holding a story back one rotation costs hours while missing a
-    fragment costs another frozen day."""
+    archive jaccard OR on headline linkage against the headlines it has archived."""
     kw = set(cluster["keywords"])
     heads = _headline_sets(i["title"] for i in cluster["items"])
     out = []
@@ -1163,7 +1336,7 @@ def matching_stories(archive: dict, cluster: dict) -> list[dict]:
             out.append(story)
             continue
         archived = _headline_sets(p.get("text_en", "") for p in story.get("points", []))
-        if _headlines_link(heads, archived, EVENT_BLOCK_MIN_SHARED):
+        if _headlines_link(heads, archived, EVENT_MIN_SHARED):
             out.append(story)
     return out
 
@@ -1239,7 +1412,9 @@ def rotate_lead(clusters: list[dict], archive: dict, now: datetime) -> list[dict
     refreshes the "अंतिम जाँच" stamp."""
     if len(clusters) < 2:
         return clusters
-    eligible = lead_candidates(clusters)
+    # Same ordering apply_lead used, so a demoted watchdog lead is replaced by the next watchdog
+    # story rather than by crime for the length of its cooldown.
+    eligible = prefer_watchdog(lead_candidates(clusters))
     for i, cl in enumerate(eligible):
         rest = LEAD_DOMINANT_COOLDOWN_HOURS if lead_dominates(eligible, i) else LEAD_COOLDOWN_HOURS
         reason = event_block_reason(matching_stories(archive, cl), now, rest)
@@ -1492,20 +1667,31 @@ def _build_cluster(items: list[dict]) -> dict:
     return cl
 
 
-# Web-enrichment tuning. ENRICH_MAX caps how many related items are folded in per run; a related item
-# is kept when it shares ENRICH_MIN_SHARED of the lead's distinctive query terms (see enrich_lead).
+# Web-enrichment tuning. ENRICH_MAX caps how many related items are folded in per run; a fetched item
+# is kept only when it is the SAME EVENT as the lead (see enrich_lead), by the same test merge_events
+# uses. It used to be kept on sharing ENRICH_MIN_SHARED (2) of the lead's five longest tokens, which
+# is how the 30 Jul page came to lead with two unrelated murders welded together: the NICU newborn
+# lead's longest tokens were {allegedly, strangled, arrested, hospital, newborn}, and "Man strangled
+# to death in Jaipur hotel over liquor bill dispute, two arrested" shares two of them. The generic
+# filter alone would not have saved it — the ACCEPTANCE test has to be the same one that decides what
+# is one story, or the two will keep drifting apart.
 ENRICH_MAX = 16
-ENRICH_MIN_SHARED = 2
 
 
 def _lead_query_terms(cluster: dict, max_terms: int = 5) -> list[str]:
     """The most distinctive keywords for a related-coverage web search. Uses the first non-digest
     article title in the cluster (falling back to the headline) so the search terms describe ONE
-    story, not a muddled digest's many topics. Longer, more specific tokens first (a name / department
-    / place), stopwords already removed."""
+    story, not a muddled digest's many topics.
+
+    DISTINCTIVE terms come first — a search for the lead's rarest words ("nicu newborn") returns that
+    story's coverage, while its commonest ones ("strangled arrested") return every similar crime in
+    the city. Length breaks ties among equally distinctive tokens, which is the whole of what this
+    used to sort on. Generic terms are kept as a tail rather than dropped, so a story whose every word
+    is common still yields a query."""
     rep = next((it["title"] for it in cluster.get("items", []) if not is_roundup(it)),
                cluster.get("headline", ""))
-    toks = sorted(keywords(rep), key=lambda t: (len(t), t), reverse=True)
+    toks = sorted(keywords(rep),
+                  key=lambda t: (t not in GENERIC_TERMS, len(t), t), reverse=True)
     return toks[:max_terms]
 
 
@@ -1513,15 +1699,14 @@ def enrich_lead(cluster: dict, items: list[dict]) -> dict:
     """Search Google News for related coverage of the CHOSEN lead story and fold matching items into
     the cluster, so the timeline gains more granular, timestamped points from many outlets. This is
     the 'go search the same news on the web and find related feeds' step. Only items that (a) are
-    Jaipur-local, (b) are not digests, and (c) share ≥ENRICH_MIN_SHARED of the lead's distinctive
-    terms are kept — so the page stays a single story. Returns the (possibly) enriched cluster; on a
-    feed error or no matches, returns it unchanged with its original headline/flags intact."""
+    Jaipur-local, (b) are not digests, and (c) are the SAME EVENT as the lead by the same test
+    merge_events uses are kept — so the page stays a single story. Returns the (possibly) enriched
+    cluster; on a feed error or no matches, returns it unchanged with its headline/flags intact."""
     terms = _lead_query_terms(cluster)
     if len(terms) < 2:
         return cluster
     core = " ".join(terms)
-    core_terms = set(terms)
-    need = min(ENRICH_MIN_SHARED, len(core_terms))
+    lead_heads = _headline_sets(i["title"] for i in cluster["items"])
     subject = terms[0]  # the single most distinctive token (a name / place / topic)
     # A Jaipur anchor keeps the related search local; the windows widen the arc from a fresh sighting
     # to the weeks of prior coverage, so the timeline gains earlier, sourced points on the same story.
@@ -1543,11 +1728,9 @@ def enrich_lead(cluster: dict, items: list[dict]) -> dict:
                 continue
             if not is_local({"items": [it]}):
                 continue
-            it_kw = keywords(it["title"] + " " + it.get("summary", ""))
-            shared = len(core_terms & it_kw)
-            # Same story: enough shared distinctive terms — never an unrelated item (too few shared
-            # terms), so the page stays single-focus.
-            if shared < need:
+            # Same story by the publishing threshold — the identical bar merge_events applies, so a
+            # fetched article can never enter the lead on evidence too thin to have merged it.
+            if not _headlines_link(lead_heads, _headline_sets([it["title"]]), EVENT_MIN_SHARED):
                 continue
             extra.append(it)
             seen.add(key)
@@ -1657,20 +1840,21 @@ def build() -> None:
             print("No feed items; keeping existing page (no commit).")
         return
 
+    # Loaded before ANY same-story test runs: the archive both remembers which story has been leading
+    # and for how long (state is wiped at IST midnight, so tenure can't live there) and supplies the
+    # background word frequencies that tell a story's own vocabulary from the city's common one.
+    archive = load_archive()
+    # Merge any id-collided entries ONCE, up front. This must happen before ingest_cluster/mark_lead
+    # run: merging discards the losing story dict, so doing it later could throw away the very record
+    # the lead's tenure stamps and headline were just written to.
+    dedupe_stories(archive)
+
     clusters = cluster_items(items)
     clusters = filter_local(clusters)  # Jaipur only — drop out-of-area stories
     print(f"  {len(clusters)} Jaipur cluster(s) after locality gate")
     # ...then fold the clusters that are really ONE event, so coverage breadth is counted per event
     # (the lead race's whole basis) and one story cannot occupy several slots in it.
     clusters = merge_events(clusters)
-
-    # Loaded before the lead is chosen: the archive is what remembers which story has been leading and
-    # for how long (state is wiped at IST midnight, so tenure can't live there). Ingested further down.
-    archive = load_archive()
-    # Merge any id-collided entries ONCE, up front. This must happen before ingest_cluster/mark_lead
-    # run: merging discards the losing story dict, so doing it later could throw away the very record
-    # the lead's tenure stamps and headline were just written to.
-    dedupe_stories(archive)
 
     # A manual pin (override.json / FORCE_* inputs) can force a chosen story to lead.
     override = load_override()
@@ -1756,17 +1940,17 @@ def build() -> None:
     prune_archive(archive, now)
     # The timeline ("घटनाक्रम") is ALWAYS the ONE lead story's own chronology, built from the ENRICHED
     # LEAD CLUSTER's own articles (top["items"]) — the exact coverage the AI titles from — so the
-    # headline and the timeline can never describe different stories. Older same-story points from the
-    # 30-day archive are folded in only when they share ≥ENRICH_MIN_SHARED of the lead's distinctive
-    # title terms, so a DIFFERENT activity of the same body (that merely shares a generic org word)
-    # never leaks into the arc.
+    # headline and the timeline can never describe different stories. Older points from the 30-day
+    # archive are folded in only when they are the SAME EVENT by the publishing threshold — the same
+    # test enrich_lead and merge_events apply — so a DIFFERENT activity of the same body (sharing only
+    # a generic org word) never leaks into the arc.
     cluster_pts = _cluster_points(top)
     cluster_urls = {p.get("url") for p in cluster_pts}
-    case_terms = set(_lead_query_terms(top, max_terms=6))
-    need = min(ENRICH_MIN_SHARED, len(case_terms))
+    lead_heads = _headline_sets(i["title"] for i in top["items"])
     extra_pts = [p for p in story.get("points", [])
-                 if p.get("url") not in cluster_urls and need
-                 and len(case_terms & keywords(p.get("text_en", ""))) >= need]
+                 if p.get("url") not in cluster_urls
+                 and _headlines_link(lead_heads, _headline_sets([p.get("text_en", "")]),
+                                     EVENT_MIN_SHARED)]
     arc = _arc_sample(sorted(cluster_pts + extra_pts, key=lambda p: p.get("iso", "")), TIMELINE_MAX)
     tl_heading, tl_note = "घटनाक्रम", "इसी खबर का सिलसिला — नवीनतम अपडेट सबसे ऊपर।"
     print(f"  archive: {len(archive['stories'])} story(ies); lead cluster {len(cluster_pts)} own "

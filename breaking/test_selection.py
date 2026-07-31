@@ -48,6 +48,24 @@ NSUI_TITLES = [
     "Jaipur: NSUI activists climb water tank for student union elections",
 ]
 
+# The five articles that were welded into ONE lead on the 30 Jul page — three about a newborn
+# strangled in a hospital NICU, two about a killing over a hotel liquor bill. Verbatim from
+# data/archive.json (story 2cb7cc6d0bee).
+NICU_TITLES = [
+    "Newborn allegedly strangled inside Jaipur Hospital NICU, father arrested",
+    "Man allegedly strangles newborn daughter in Jaipur hospital",
+    "Father strangles newborn daughter in hospital: Allegedly got angry over birth of third girl child",
+]
+HOTEL_TITLES = [
+    "Rajasthan: Man strangled to death in Jaipur hotel over liquor bill dispute, two arrested",
+    "Man strangled over liquor bill dispute in Jaipur hotel; two arrested",
+]
+# The watchdog story that sat in यह भी ब्रेकिंग while the murder led.
+BRIBE_TITLES = [
+    "Jaipur ADM Office Assistant Caught Accepting ₹1 Lakh Bribe, ACB Conducts Trap",
+    "Jaipur ADM PA arrested for accepting Rs 1 lakh bribe",
+]
+
 
 def item(title: str, source: str, age_h: float = 1.0, summary: str = "") -> dict:
     return {
@@ -104,17 +122,8 @@ class TestMergeEvents(unittest.TestCase):
     def test_the_nsui_fragments_become_one_event(self):
         frags = [cluster([t], [f"Outlet {i}"]) for i, t in enumerate(NSUI_TITLES)]
         merged = bn.merge_events(frags)
-        self.assertEqual(len(merged), 2, "the protest is one event plus one loose re-report")
-        self.assertEqual(merged[0]["sources"], 4, "coverage breadth counts the whole event")
-
-    def test_the_straggler_is_still_recognised_as_a_repeat(self):
-        """The publish threshold is deliberately conservative, so a thin re-report ("NSUI's Latest
-        Protest Is In Jaipur - On Top Of A Water Tank") stays its own cluster. It must still count as
-        the same event where the cost of being wrong is only a delayed rotation."""
-        event = cluster(NSUI_TITLES[:3], ["ANI", "PTI", "Patrika"])
-        straggler = cluster([NSUI_TITLES[3]], ["Bhaskar"])
-        self.assertFalse(bn.same_event(event, straggler))
-        self.assertTrue(bn.same_event(event, straggler, bn.EVENT_BLOCK_MIN_SHARED))
+        self.assertEqual(len(merged), 1, "one protest is one event")
+        self.assertEqual(merged[0]["sources"], 5, "coverage breadth counts the whole event")
 
     def test_unrelated_jaipur_stories_stay_apart(self):
         others = [
@@ -143,8 +152,43 @@ class TestMergeEvents(unittest.TestCase):
         )
         self.assertGreater(rival["score"], max(f["score"] for f in frags))
         merged = bn.merge_events(frags + [rival])
-        self.assertEqual(merged[0]["sources"], 4)
+        self.assertEqual(merged[0]["sources"], 5)
         self.assertIs(bn.apply_lead(merged)[0], merged[0])
+
+
+class TestUnrelatedStoriesNeverBlend(unittest.TestCase):
+    """The 30 Jul lead was a hospital infanticide and a hotel killing welded into one story, with the
+    AI narrating both under one headline ("दो अलग-अलग हत्या मामलों"). They share {strangled, arrested,
+    death} — nothing that says WHICH story it is."""
+
+    def test_the_two_murders_are_two_stories(self):
+        nicu = cluster(NICU_TITLES, ["Medical Dialogues", "The Times of India", "Bhaskar English"])
+        hotel = cluster(HOTEL_TITLES, ["lokmattimes.com", "thenewsmill.com"])
+        self.assertFalse(bn.same_event(nicu, hotel))
+        self.assertEqual(len(bn.merge_events([nicu, hotel])), 2)
+
+    def test_a_hotel_murder_article_is_not_folded_into_the_newborn_lead(self):
+        """enrich_lead's acceptance test, which is where the blend actually happened: it kept any
+        article sharing 2 of the lead's 5 longest words — {strangled, arrested}."""
+        nicu = cluster(NICU_TITLES, ["Medical Dialogues", "The Times of India", "Bhaskar English"])
+        lead_heads = bn._headline_sets(i["title"] for i in nicu["items"])
+        for title in HOTEL_TITLES:
+            self.assertFalse(
+                bn._headlines_link(lead_heads, bn._headline_sets([title]), bn.EVENT_MIN_SHARED),
+                f"unrelated article would be folded into the lead: {title}",
+            )
+        for title in ["Yearning For Son, Man Strangles Newborn Girl To Death In Rajasthan's Jaipur"]:
+            self.assertTrue(
+                bn._headlines_link(lead_heads, bn._headline_sets([title]), bn.EVENT_MIN_SHARED),
+                f"genuine same-story coverage was rejected: {title}",
+            )
+
+    def test_generic_words_alone_are_never_evidence(self):
+        for word in ("police", "arrested", "protest", "death", "case", "dispute"):
+            self.assertIn(word, bn.GENERIC_TERMS)
+        for word in ("nsui", "nicu", "liquor", "metro", "bribe", "acb", "newborn", "tank"):
+            self.assertNotIn(word, bn.GENERIC_TERMS,
+                             f"{word} identifies a story and must stay distinctive")
 
     def test_secondary_pool_drops_the_leads_own_story(self):
         """merge_events runs before enrich_lead grows the lead cluster, so a same-event repeat can
@@ -234,6 +278,88 @@ class TestRotationPerEvent(unittest.TestCase):
         capped = cluster([NSUI_TITLES[0]], ["ANI"])
         sibling = cluster([NSUI_TITLES[4]], ["PTI"])
         self.assertIs(bn.rotate_lead([capped, sibling], archive, NOW)[0], capped)
+
+
+class TestWatchdogLeads(unittest.TestCase):
+    """On 30 Jul a ₹1 lakh ACB bribery trap on an ADM's PA carried two outlets against a domestic
+    murder's five, and sat in यह भी ब्रेकिंग while the murder led the page."""
+
+    def bribery(self):
+        return cluster(BRIBE_TITLES, ["Udaipur Kiran", "thehawk.in"])
+
+    def test_the_bribery_arrest_leads_over_a_better_covered_crime(self):
+        bribe = self.bribery()
+        nicu = cluster(NICU_TITLES, ["Medical Dialogues", "The Times of India", "Bhaskar English"])
+        self.assertTrue(bribe["watchdog"])
+        self.assertFalse(nicu["watchdog"])
+        self.assertGreater(nicu["score"], bribe["score"], "the crime story is better covered")
+        ranked = sorted([nicu, bribe], key=lambda c: c["score"], reverse=True)
+        self.assertIs(bn.apply_lead(ranked)[0], bribe)
+
+    def test_a_dominant_story_still_wins(self):
+        """Watchdog first is not watchdog always — the city's biggest story keeps the top slot."""
+        bribe = self.bribery()
+        citywide = cluster(["Wall collapse in Jaipur kills 10 as heavy rain floods the old city"] * 8,
+                           [f"Outlet {i}" for i in range(8)])
+        ranked = sorted([citywide, bribe], key=lambda c: c["score"], reverse=True)
+        self.assertIs(bn.apply_lead(ranked)[0], citywide)
+
+    def test_each_watchdog_category_is_recognised(self):
+        for title in [
+            "Jaipur ADM PA arrested for accepting Rs 1 lakh bribe",                     # corruption
+            "Police use water cannons on protesters in Jaipur, several detained",       # state excess
+            "Jaipur hospital denied treatment to patient, negligence probe ordered",    # failure
+            "High Court issues notice to state government over Jaipur civic works",     # oversight
+        ]:
+            self.assertTrue(cluster([title])["watchdog"], title)
+
+    def test_ordinary_news_is_not_watchdog(self):
+        for title in [
+            "Akasa Air adds Jaipur to network with daily flights to Mumbai",
+            "Jaipur Metro Phase 2 construction starts in Rajasthan",
+            "Man allegedly strangles newborn daughter in Jaipur hospital",
+        ]:
+            self.assertFalse(cluster([title])["watchdog"], title)
+
+    def test_rotation_promotes_the_next_watchdog_story(self):
+        """A capped watchdog lead must not hand the page to crime for its whole cooldown."""
+        capped = self.bribery()
+        archive = {"stories": [{"id": "b", "keywords": sorted(capped["keywords"]),
+                                "points": [{"text_en": t, "url": f"u{i}"}
+                                           for i, t in enumerate(BRIBE_TITLES)],
+                                "led_since": (NOW - timedelta(hours=7)).isoformat()}]}
+        crime = cluster(NICU_TITLES, ["Medical Dialogues", "The Times of India", "Bhaskar English"])
+        other_watchdog = cluster(["Jaipur civic body engineer suspended after audit finds fake bills"],
+                                 ["Patrika"])
+        promoted = bn.rotate_lead([capped, crime, other_watchdog], archive, NOW)[0]
+        self.assertIs(promoted, other_watchdog)
+
+
+class TestPressReleases(unittest.TestCase):
+    """Removing the topic gate let corporate PR into the pool — 30 Jul shipped "Hyatt Place Jaipur
+    Malviya Nagar appoints Director of Sales and Chief Engineer" as a यह भी ब्रेकिंग card."""
+
+    PR = "Hyatt Place Jaipur Malviya Nagar appoints Director of Sales and Chief Engineer"
+
+    def test_a_press_release_never_leads(self):
+        pr = cluster([self.PR] * 4, [f"Outlet {i}" for i in range(4)])
+        real = cluster(["Woman robbed at knifepoint on way to temple in Jaipur"], ["Patrika"])
+        self.assertTrue(pr["press_release"])
+        self.assertIs(bn.apply_lead([pr, real])[0], real)
+
+    def test_a_press_release_never_fills_a_secondary_card(self):
+        lead = cluster(["Woman robbed at knifepoint on way to temple in Jaipur"], ["Patrika"])
+        pr = cluster([self.PR], ["BW Hotelier"])
+        other = cluster(["Jaipur Metro Phase 2 construction starts in Rajasthan"], ["NDTV"])
+        pool = bn.order_secondary([lead, pr, other])
+        self.assertNotIn(pr, pool)
+        self.assertIn(other, pool)
+
+    def test_a_real_incident_is_never_mistaken_for_pr(self):
+        """A launch event where someone died is news, on the same reasoning that spares a stampede
+        at a festival from the ceremonial demotion."""
+        cl = cluster(["Jaipur mall launches new outlet; one killed in stampede at the opening"])
+        self.assertFalse(cl["press_release"])
 
 
 class TestLeadCandidates(unittest.TestCase):

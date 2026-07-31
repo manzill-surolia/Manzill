@@ -8,12 +8,19 @@ needs lives in **this folder**. For the rest of the site, see the repo-root
 
 An **AI-generated, fully-Hindi live single-story breaking-news page** for **Jaipur**: the city's top
 story right now, one at a time. Coverage is **Jaipur-only** and there is **no topic gate** — crime,
-civic, courts, administration and politics all compete on the same three tests:
+civic, courts, administration and politics all compete on the same four tests:
 
 1. **local** — the story names Jaipur (`is_local`);
 2. **currently happening** — its newest article is within `FRESH_LEAD_HOURS` (20);
 3. **reported by the most media players** — distinct outlet count governs the rank, recency only
-   breaks ties.
+   breaks ties;
+4. **watchdog news first** — among those candidates, a story that holds power to account
+   (`is_watchdog`: corruption, state excess, official failure, oversight acting on the state) leads
+   over better-covered ordinary news, unless an ordinary story out-covers it by
+   `WATCHDOG_OVERRIDE_RATIO` (3x outlets). Coverage breadth answers "what is being talked about
+   most", which is not "what matters most": a ₹1 lakh ACB bribery trap on an ADM's PA carried two
+   outlets against a domestic murder's three and sat in the secondary pool while the murder led.
+   Corporate PR (`is_press_release` — appointments, launches, awards) never leads or fills a card.
 
 Then, inside the winning story, the AI reads its sources: **if one challenges the government or the
 system** (delay, cost, failure, criticism, protest), that source's **angle and tone** lead the
@@ -26,6 +33,7 @@ run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
 > A hard **political gate** used to govern the lead (`is_political`/`filter_political`,
 > `POLITICAL_KEYWORDS`). It was removed: it cut ~106 Jaipur clusters to ONE on an ordinary day, and a
 > one-story race cannot rotate, so the page camped on a single headline for a day and a half.
+> `WATCHDOG_KEYWORDS` is **not** its replacement — it is a priority, not a gate, and drops nothing.
 
 ## Files in this folder
 
@@ -57,7 +65,7 @@ backfill) → **drop digest/roundup items** (`is_roundup`,
 so unrelated stories never merge into one headline) → cluster → keep **Jaipur** stories (`is_local`,
 exactly `is_jaipur`) → **merge the clusters that are one event** (`merge_events`, so coverage breadth
 is counted per event) → pick a single fresh **lead** (`apply_lead`: the **most-covered** fresh,
-non-ceremonial cluster — distinct source count governs, recency breaks ties) → **rotate the
+non-ceremonial cluster, watchdog news first — distinct source count governs, recency breaks ties) → **rotate the
 lead** (`rotate_lead`) so no one story monopolises the top slot. **Negativity
 is NOT decided by a keyword list** (the old `is_negative`/`NEGATIVE_KEYWORDS` selector was removed):
 the AI reads the chosen story's sources and, **when one of them challenges the government/system**
@@ -65,7 +73,7 @@ the AI reads the chosen story's sources and, **when one of them challenges the g
 the opening paragraph, returns its `lead_source_index` so its स्रोत card leads, and fills the
 "जवाबदेही के सवाल" critique. When no source does, the story is written **as most outlets reported
 it** → **web-enrich**: search related coverage of that one story and fold it
-in (`enrich_lead`) → archive **every** story's multi-day arc (rolling 30 days) → call **Groq** for a
+in (`enrich_lead`, which accepts only same-event articles) → archive **every** story's multi-day arc (rolling 30 days) → call **Groq** for a
 Hindi write-up with a rich, **multi-step, sourced** timeline — a generic story arc (पृष्ठभूमि →
 घटना → कार्रवाई → आधिकारिक प्रतिक्रिया → प्रतिक्रियाएँ → आगे) as 2–3 sentence dated/relative-labelled
 steps, not one-liners; a single-source scoop is padded from its own `key_facts`/`what_next` to
@@ -116,6 +124,21 @@ Two more parts of the same fix:
 - **Rotation only considers clusters that could actually lead** (`lead_candidates`, the same gate
   `apply_lead` uses). It used to scan the whole ranked list; promoting a stale cluster then made
   `build()` abort before publishing anything — no new page *and* no अंतिम जाँच heartbeat.
+
+**One story means one story — `distinctive()` and `GENERIC_TERMS`.** On 30 Jul the page led with a
+hospital infanticide and a hotel liquor-bill killing **welded into one story**: five source cards and
+one interleaved timeline, with the AI narrating "दो अलग-अलग हत्या मामलों" under a single headline. The
+weld came from `enrich_lead`, which kept any fetched article sharing 2 of the lead's five *longest*
+words — for that lead, `{allegedly, strangled, arrested, hospital, newborn}`, and a hotel strangling
+shares two. So every same-story test now counts only **distinctive** terms: `GENERIC_TERMS` strikes
+out the vocabulary any Jaipur story could use (police, arrested, protest, crore, lathi, charge…) plus
+bare numbers, and the three tests that ask "is this the same story?" — `merge_events`, `enrich_lead`'s
+acceptance filter, and the timeline's archive fold — all go through `_headlines_link` at the one
+threshold `EVENT_MIN_SHARED` (2). Measured on the real headlines: same-story pairs share 2–5
+distinctive terms, unrelated pairs 0–1, and the threshold sits in that gap.
+**Deriving the generic list from the archive was tried and rejected** — counting how many archived
+stories a term appears in is circular, because the NSUI protest held five rows and so made "nsui",
+"tank" and "water" look common, breaking the merge the filter exists to enable.
 
 **Headline stability.** While the lead is unchanged the AI re-translates its headline every run (one
 groundbreaking became "ग्राउंडब्रेकिंग" → "भूस्खलन" → "शिलान्यास" → "निर्माण कार्य शुरू"), which reads

@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "43"
+RENDER_VERSION = "44"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -170,6 +170,13 @@ HINDI_SOURCE = {
     # Devanagari byline they haven't earned.
     "asianet newsable": "एशियानेट न्यूज़ेबल", "deccan chronicle": "डेक्कन क्रॉनिकल",
     "bhaskar english": "भास्कर", "ani news": "एएनआई", "patrika news": "पत्रिका",
+    # The Hindi edition names its outlets by DOMAIN, and _squash_outlet's label fallback cannot
+    # reach these: "bhaskar.com" squashes its longest label to "bhaskar", which matches neither
+    # "dainikbhaskar" nor "bhaskarenglish". The first live Hindi run logged all three as unmapped,
+    # so Dainik Bhaskar finally reached the page and still rendered without a byline.
+    "bhaskar": "दैनिक भास्कर", "bhaskar.com": "दैनिक भास्कर",
+    "bhaskardigital": "दैनिक भास्कर", "bhaskardigital.com": "दैनिक भास्कर",
+    "ndtv rajasthan": "एनडीटीवी राजस्थान",
     "the assam tribune": "द असम ट्रिब्यून", "the hans india": "द हंस इंडिया",
     "times now": "टाइम्स नाउ", "news on air": "न्यूज़ ऑन एयर", "orissa post": "ओडिशा पोस्ट",
     "the hawk": "द हॉक", "jaipur times": "जयपुर टाइम्स", "construction world": "कंस्ट्रक्शन वर्ल्ड",
@@ -547,7 +554,24 @@ launch launched launches begins began start started continues continued
 demand demands demanded seeks sought row dispute clash use used using
 crore crores lakh lakhs rs inr rupees cr project projects scheme schemes work works plan plans
 lathi charge lathicharge tear gas cannon baton force
+""".split()) | frozenset("""
+पुलिस गिरफ्तार गिरफ्तारी हिरासत आरोपी आरोप मामला मामले केस जांच जाँच पड़ताल दर्ज थाना
+हत्या मौत मृत शव घायल हमला वारदात घटना अपराध चोरी लूट
+अधिकारी अधिकारियों प्रशासन विभाग सरकार सरकारी मंत्री नेता कार्यकर्ता
+प्रदर्शन विरोध धरना हड़ताल आंदोलन रैली जुलूस
+रिपोर्ट बयान कहा बताया दावा आरोपों सूत्रों अनुसार
+कार्रवाई आदेश निर्देश फैसला कदम शुरू जारी
+लोग लोगों निवासी शहर इलाके क्षेत्र जिला राज्य
+करोड़ लाख हजार रुपये रुपए परियोजना योजना काम
+युवक युवती महिला पुरुष व्यक्ति शख्स छात्र छात्रा बच्ची बच्चा पिता माँ बेटा बेटी भाई बहन
+किया किए की गई गए हुई हुए रहा रहे वाला वाली वाले बड़ा बड़ी सनसनी खुलासा
 """.split())
+# Devanagari half added after the Hindi edition went live: GENERIC_TERMS was English-only, so
+# _headlines_link saw two unrelated Hindi crime stories share {पुलिस, गिरफ्तार, हत्या, किया} — the
+# Devanagari spellings of words ALREADY on the English list — and merge_events' single-linkage
+# chained them. One live run welded a hunger strike, a murder over eggs, a car crash, an exam scam
+# and an infanticide into a single 52-outlet "event", and the स्रोत cards under the NSUI headline
+# were five different stories. Same bug the English list exists to prevent, in the other script.
 # The last two lines are the ones a reader will doubt, so: they were added because the replay merged
 # the Metro Phase-2 groundbreaking with a Manglam Group property launch on {crore, project}, and the
 # NSUI water-tank protest with both a Congress detention and a nomadic-communities reservation

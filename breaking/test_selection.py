@@ -684,6 +684,40 @@ class TestHindiEditionIsSourceSide(unittest.TestCase):
         self.assertTrue(bn.is_local(hindi))
         self.assertEqual(bn.filter_local([hindi]), [hindi])
 
+    def test_hindi_crime_vocabulary_cannot_weld_unrelated_stories(self):
+        """The 52-outlet weld, verbatim from the first live Hindi run.
+
+        GENERIC_TERMS was English-only, so two unrelated Hindi crime stories shared
+        {पुलिस, गिरफ्तार, हत्या, किया} — the Devanagari spellings of words ALREADY on that list — and
+        merge_events' single-linkage chained them. The published page ran a hunger strike, a murder
+        over eggs, a car crash, an exam scam and an infanticide as ONE event, and the स्रोत cards
+        under the NSUI headline were five different stories."""
+        nsui = "जयपुर में टंकी पर चढ़े छात्र नेताओं के समर्थन में NSUI का बड़ा प्रदर्शन"
+        egg = "अंडे के लिए खूनी खेल! मजदूर की हत्या से सनसनी, पुलिस ने आरोपी को गिरफ्तार किया"
+        infant = "बेटे की चाह में हैवान बना पिता! 13 घंटे की बच्ची की हत्या, पुलिस ने गिरफ्तार किया"
+        crash = "जयपुर में तेज रफ्तार कार ने छात्र को कुचला, पुलिस जांच में जुटी"
+        for a, b in ((nsui, egg), (egg, infant), (nsui, crash), (infant, crash)):
+            with self.subTest(a=a[:24], b=b[:24]):
+                self.assertFalse(
+                    bn._headlines_link(bn._headline_sets([a]), bn._headline_sets([b]),
+                                       bn.EVENT_MIN_SHARED),
+                    "shared crime vocabulary is not a shared event")
+        # ...and two genuine reports of the SAME story must still link.
+        nsui2 = "जयपुर में टंकी पर चढ़े एनएसयूआई छात्र नेताओं को पुलिस ने जबरन उतारा"
+        self.assertTrue(bn._headlines_link(bn._headline_sets([nsui]), bn._headline_sets([nsui2]),
+                                           bn.EVENT_MIN_SHARED))
+        self.assertEqual(len(bn.merge_events([self._hindi_cluster(t, f"O{i}") for i, t in
+                                              enumerate([nsui, egg, infant, crash])])), 4)
+
+    def test_the_hindi_editions_domain_bylines_resolve(self):
+        """The Hindi edition names outlets by DOMAIN, and the squash fallback could not reach these:
+        'bhaskar.com' squashes to 'bhaskar', which matched neither 'dainikbhaskar' nor
+        'bhaskarenglish'. Bhaskar finally reached the page and still rendered without a byline."""
+        for raw in ("bhaskar.com", "bhaskardigital.com"):
+            self.assertEqual(bn.hindi_source(raw), "दैनिक भास्कर")
+        self.assertEqual(bn.hindi_source("NDTV Rajasthan"), "एनडीटीवी राजस्थान")
+        self.assertEqual(bn.hindi_source("patrika.com"), "पत्रिका")
+
     def test_hindi_function_words_cannot_weld_two_stories(self):
         """में/से/के/की are the tokens any two Hindi headlines share — exactly how a jaccard
         threshold welds unrelated stories, which is what GENERIC_TERMS exists to stop in English."""

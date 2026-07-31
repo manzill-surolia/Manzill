@@ -150,8 +150,15 @@ the pipeline, not by reading it:
    the **empty string** — `gather_items()` dropped every one on its `if not key` guard.
 2. `JAIPUR_TERMS` contains `जयपुर`. The locality gate reads normalized text, so without it
    `filter_local()` deleted every Hindi cluster.
-3. `STOPWORDS` contains the Hindi function words (में/से/के/की/और/पर…). They are the tokens any two
-   Hindi headlines share, i.e. exactly how a jaccard threshold welds unrelated stories together.
+3. `STOPWORDS` contains the Hindi function words (में/से/के/की/और/पर…), and **`GENERIC_TERMS` has a
+   Devanagari half** (पुलिस/गिरफ्तार/हत्या/मामला/किया…). Both are the tokens any two Hindi headlines
+   share, i.e. exactly how a threshold welds unrelated stories. The first live Hindi run shipped
+   without the second one and published a **52-outlet "event"** that was a hunger strike, a murder
+   over eggs, a car crash, an exam scam and an infanticide chained together by single-linkage — the
+   स्रोत cards under the NSUI headline were five different stories. **If you add a language, add its
+   generic vocabulary in the same commit.**
+4. `HINDI_SOURCE` carries the outlets' DOMAIN spellings (`bhaskar.com`, `bhaskardigital.com`), which
+   is how the Hindi edition names them; the squash fallback cannot reach those on its own.
 
 **Multi-day stories get a shorter cooldown, never a longer tenure.** A story out-covering its best
 rival by `LEAD_DOMINANT_RATIO` (1.5x distinct outlets) rests only `LEAD_DOMINANT_COOLDOWN_HOURS` (2)

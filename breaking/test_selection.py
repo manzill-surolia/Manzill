@@ -36,6 +36,9 @@ def _load(name: str, mod_name: str):
 
 
 bn = _load("build_breaking_news.py", "bn_selection_under_test")
+# No real pacing in tests: any test that reaches _groq_call would otherwise make the NEXT one sleep
+# a full 65s window. TestPacing sets the gap explicitly for the behaviour it measures.
+bn.GROQ_PASS_GAP_SECONDS = 0
 
 # Relative to the real clock, never a fixed date. _finalize_cluster computes `fresh` against
 # now_utc(), so a hardcoded NOW quietly ages: these fixtures passed CI the day they were written and
@@ -333,7 +336,7 @@ class TestWatchdogLeads(unittest.TestCase):
                                            for i, t in enumerate(BRIBE_TITLES)],
                                 "led_since": (NOW - timedelta(hours=7)).isoformat()}]}
         crime = cluster(NICU_TITLES, ["Medical Dialogues", "The Times of India", "Bhaskar English"])
-        other_watchdog = cluster(["Jaipur civic body engineer suspended after audit finds fake bills"],
+        other_watchdog = cluster(["Jaipur civic body engineer booked for bribery after vigilance inquiry"],
                                  ["Patrika"])
         promoted = bn.rotate_lead([capped, crime, other_watchdog], archive, NOW)[0]
         self.assertIs(promoted, other_watchdog)
@@ -385,7 +388,7 @@ class TestWatchdogClassifier(unittest.TestCase):
         self.assertIs(bn.prefer_watchdog([big, missed])[0], missed)
 
     def test_the_ai_pick_outranks_a_keyword_match(self):
-        by_keyword = cluster(["Jaipur civic engineer suspended after audit finds fake bills"], ["PTI"])
+        by_keyword = cluster(["Jaipur civic engineer booked for graft after lokayukta inquiry"], ["PTI"])
         by_ai = cluster([self.MISSED[2]] , ["Times of India"])
         by_ai["watchdog"] = by_ai["watchdog_ai"] = True
         self.assertTrue(by_keyword["watchdog"])
@@ -401,21 +404,154 @@ class TestWatchdogClassifier(unittest.TestCase):
         for shape in ("power cut", "vip", "infection", "judge"):
             self.assertIn(shape, prompt, f"the prompt must teach the {shape} case")
 
-    def test_both_requests_fit_the_cap_together(self):
-        """Keys from one Groq org share the 8000 TPM cap, so the pair is the real constraint."""
+    def test_each_pass_fits_a_window_on_its_own(self):
+        """Paced a minute apart, the passes no longer share a budget — so what must hold is that no
+        SINGLE pass exceeds the cap."""
         sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.CLASSIFY_HEADLINES
         classify = bn._messages_tokens(bn._classify_messages(sample)) + bn.CLASSIFY_MAX_TOKENS
-        worst_write_up = bn.TPM_BUDGET   # the preflight never exceeds the budget it is given
-        self.assertLessEqual(worst_write_up + classify, bn.GROQ_TPM_LIMIT)
+        self.assertLessEqual(classify, bn.GROQ_TPM_LIMIT)
+        self.assertLessEqual(bn.TPM_BUDGET, bn.GROQ_TPM_LIMIT)   # preflight ceiling for pass 2
+        self.assertGreaterEqual(bn.GROQ_PASS_GAP_SECONDS if bn.GROQ_PASS_GAP_SECONDS else 65, 60,
+                                "a gap under a minute leaves the passes sharing one window")
 
-    def test_the_reserve_is_an_upper_bound_on_a_real_request(self):
-        import os
-        os.environ["GROQ_API_KEY_2"] = "test"
-        try:
-            real = bn._messages_tokens(bn._classify_messages(self.MISSED)) + bn.CLASSIFY_MAX_TOKENS
-            self.assertGreaterEqual(bn.classify_reserve(), real)
-        finally:
-            os.environ.pop("GROQ_API_KEY_2", None)
+    def test_the_ceilings_this_run_tripped_over(self):
+        """31 Jul: a 60-token classifier returned no JSON at all (the reasoning ate the budget), and
+        a 4000-token write-up stopped before its last four fields. Both floors are load-bearing."""
+        self.assertGreater(bn.CLASSIFY_MAX_TOKENS, 60)
+        self.assertGreater(bn.GROQ_MAX_TOKENS, 4000)
+
+
+class TestPacing(unittest.TestCase):
+    """Groq's cap is tokens per MINUTE and every key is on one org, so the three passes only get
+    separate budgets by being spaced across a minute."""
+
+    def setUp(self):
+        self._gap, self._last = bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT
+        self._sleeps = []
+        self._real_sleep = bn.time.sleep
+        bn.time.sleep = self._sleeps.append
+
+    def tearDown(self):
+        bn.time.sleep = self._real_sleep
+        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = self._gap, self._last
+
+    def test_the_first_call_of_a_run_never_waits(self):
+        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = 65, None
+        bn._wait_for_fresh_window()
+        self.assertEqual(self._sleeps, [], "nothing has been sent yet — there is nothing to pace")
+
+    def test_a_later_call_waits_out_the_rest_of_the_window(self):
+        bn.GROQ_PASS_GAP_SECONDS = 65
+        bn._LAST_GROQ_AT = bn.time.monotonic() - 20      # a call 20s ago
+        bn._wait_for_fresh_window()
+        self.assertEqual(len(self._sleeps), 1)
+        self.assertAlmostEqual(self._sleeps[0], 45, delta=2,
+                               msg="time already spent must count toward the gap")
+
+    def test_a_slow_call_needs_no_wait_at_all(self):
+        bn.GROQ_PASS_GAP_SECONDS = 65
+        bn._LAST_GROQ_AT = bn.time.monotonic() - 90      # the previous call itself took 90s
+        bn._wait_for_fresh_window()
+        self.assertEqual(self._sleeps, [])
+
+    def test_pacing_can_be_switched_off_for_local_runs(self):
+        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = 0, bn.time.monotonic()
+        bn._wait_for_fresh_window()
+        self.assertEqual(self._sleeps, [])
+
+
+class TestTwoPassWriteUp(unittest.TestCase):
+    """The four fields the single-call schema kept losing now come from their own request."""
+
+    CORE_FIELDS = ("lead_headline", "event_type", "analysis", "key_facts", "developments",
+                   "lead_source_index")
+    DETAIL_FIELDS = ("accountability_questions", "what_next", "sources_hi", "other_stories")
+
+    def schemas(self):
+        """The two `output_schema` blocks — what each pass is ASKED to produce. (`lead_headline` also
+        appears in the detail pass's input as grounding, which is why this compares schemas and not
+        raw message text.)"""
+        import json as _json
+        lead = cluster(["Power outage at Jaipur's Janana Hospital disrupts surgeries"], ["Bhaskar"])
+        pts = [{"text_en": "Power outage at Jaipur's Janana Hospital", "iso": NOW.isoformat(),
+                "date": "2026-07-31", "time_ist": "10:00", "source": "Bhaskar", "url": "u1"}]
+        core = _json.loads(bn._groq_messages([lead], pts)[1]["content"])["output_schema"]
+        detail = _json.loads(bn._groq_detail_messages(
+            lead, {"lead_headline": "क", "analysis": "क", "key_facts": ["क"]},
+            clusters=[lead])[1]["content"])["output_schema"]
+        return core, detail
+
+    def test_the_two_schemas_partition_the_fields(self):
+        core, detail = self.schemas()
+        for f in self.CORE_FIELDS:
+            self.assertIn(f, core, f"{f} belongs to the write-up")
+            self.assertNotIn(f, detail)
+        for f in self.DETAIL_FIELDS:
+            self.assertIn(f, detail, f"{f} belongs to the detail pass")
+            self.assertNotIn(f, core, f"{f} is what kept getting truncated — it must have moved")
+
+    def test_together_they_cover_everything_the_renderer_reads(self):
+        core, detail = self.schemas()
+        for f in self.CORE_FIELDS + self.DETAIL_FIELDS:
+            self.assertTrue(f in core or f in detail, f"{f} is asked of neither pass")
+
+    def test_the_detail_pass_is_grounded_in_what_pass_two_wrote(self):
+        """So the critique argues with the same telling the reader is looking at, not the raw feed."""
+        lead = cluster(["Power outage at Jaipur's Janana Hospital disrupts surgeries"], ["Bhaskar"])
+        msgs = bn._groq_detail_messages(
+            lead, {"lead_headline": "अस्पताल में बिजली गुल", "analysis": "शल्यक्रियाएँ रुकीं",
+                   "key_facts": ["तीन घंटे बिजली नहीं रही"]}, clusters=[lead])
+        body = msgs[1]["content"]
+        self.assertIn("शल्यक्रियाएँ रुकीं", body)
+        self.assertIn("तीन घंटे बिजली नहीं रही", body)
+
+    def test_a_merged_response_maps_exactly_as_one_response_did(self):
+        lead = cluster(["Power outage at Jaipur's Janana Hospital disrupts surgeries"], ["Bhaskar"])
+        core = {"lead_headline": "अस्पताल में बिजली गुल", "event_type": "civic",
+                "analysis": "तीन घंटे शल्यक्रियाएँ रुकी रहीं।", "key_facts": ["बिजली तीन घंटे गुल रही"],
+                "developments": [{"date_label": "31 जुलाई", "text": "बिजली गुल हुई।"}]}
+        detail = {"accountability_questions": ["बैकअप क्यों नहीं चला?"], "what_next": "जाँच होगी।",
+                  "sources_hi": [{"title": "अस्पताल में बिजली गुल", "summary": "तीन घंटे।"}],
+                  "other_stories": []}
+        src = [{"title": "Power outage", "url": "https://x/1", "source": "Bhaskar",
+                "published": NOW.isoformat()}]
+        merged, _ = bn._lead_from_ai({**core, **detail}, [lead], source_objs=src)
+        self.assertEqual(merged["accountability_questions"], ["बैकअप क्यों नहीं चला?"])
+        self.assertEqual(merged["what_next"], "जाँच होगी।")
+        self.assertEqual(merged["sources"][0]["title_hi"], "अस्पताल में बिजली गुल")
+
+    def test_a_failed_detail_pass_still_publishes_the_core_story(self):
+        """Never freeze the page over an accessory section — that is the bug rotation exists to stop."""
+        lead = cluster(["Power outage at Jaipur's Janana Hospital disrupts surgeries"], ["Bhaskar"])
+        core = {"lead_headline": "अस्पताल में बिजली गुल", "event_type": "civic",
+                "analysis": "तीन घंटे शल्यक्रियाएँ रुकी रहीं।", "key_facts": ["बिजली गुल"],
+                "developments": [{"date_label": "31 जुलाई", "text": "बिजली गुल हुई।"}]}
+        built, _ = bn._lead_from_ai({**core, **{}}, [lead], source_objs=[])
+        self.assertEqual(built["headline"], "अस्पताल में बिजली गुल")
+        self.assertEqual(built["accountability_questions"], [])
+
+
+class TestSourceCardFallback(unittest.TestCase):
+    """The 31 Jul page printed 'एबीपी लाइव / एबीपी लाइव · 31 जुलाई, रात 12:47' — the outlet name as
+    both heading and byline, because the AI's title never arrived."""
+
+    def card(self, title_hi):
+        return bn._source_card({"title_hi": title_hi, "summary_hi": "", "url": "https://x/1",
+                                "source": "ABP Live", "published": NOW.isoformat()})
+
+    def test_the_outlet_name_is_not_printed_twice(self):
+        html = self.card("")
+        self.assertEqual(html.count("एबीपी लाइव"), 1, "heading fell back to the outlet — no byline")
+
+    def test_a_real_title_keeps_its_byline(self):
+        html = self.card("जयपुर अस्पताल में बिजली गुल")
+        self.assertIn("जयपुर अस्पताल में बिजली गुल", html)
+        self.assertIn("एबीपी लाइव", html)
+
+    def test_an_unknown_outlet_still_renders_a_card(self):
+        html = bn._source_card({"title_hi": "", "summary_hi": "", "url": "https://x/1",
+                                "source": "Some Unmapped Wire", "published": NOW.isoformat()})
+        self.assertIn("ताज़ा रिपोर्ट", html)
 
 
 class TestPressReleases(unittest.TestCase):

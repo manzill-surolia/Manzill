@@ -33,6 +33,7 @@ import os
 import re
 import shutil
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -77,7 +78,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "39"
+RENDER_VERSION = "40"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -85,12 +86,13 @@ RENDER_VERSION = "39"
 # tokenizes expensively), so a growing prompt silently drifts over the cap. Check any prompt change
 # with `python breaking/check_tpm.py` (offline estimate) or `--api` (Groq's exact prompt_tokens).
 GROQ_TPM_LIMIT = 8000        # the account tier's tokens-per-minute cap
-# Output cap; prompt + this must stay < GROQ_TPM_LIMIT (5200 → 413, so 4500 was the baseline). Cut to
-# 4000 when the watchdog classifier was added: it is a second request in the same minute, and keys
-# from one Groq org share the cap, so the honest worst case is both requests together. At 4500 that
-# pair came to 8425 against a cap of 8000. If the classifier key ever moves to a genuinely separate
-# Groq account this can go back to 4500 — check_tpm.py prices both requests and will tell you.
-GROQ_MAX_TOKENS = 4000
+# Output cap; prompt + this must stay < GROQ_TPM_LIMIT (5200 → 413, so 4500 is the baseline). It was
+# briefly cut to 4000 to squeeze the classifier into the same minute, and that broke the page: the
+# write-up is produced by a REASONING model, so tokens go to thinking first, and at 4000 the answer
+# stopped before its last four fields — the स्रोत titles, यह भी ब्रेकिंग, जवाबदेही के सवाल and आगे
+# क्या all vanished from the live page. The passes are paced a minute apart now (see
+# GROQ_PASS_GAP_SECONDS), so each owns a full window and this can stay at the known-good value.
+GROQ_MAX_TOKENS = 4500
 TPM_BUDGET = 7000            # design ceiling for (est. prompt + max_tokens); ~1000 tokens of margin
 
 # --- The watchdog classifier ----------------------------------------------- #
@@ -108,8 +110,20 @@ TPM_BUDGET = 7000            # design ceiling for (est. prompt + max_tokens); ~1
 # costs is reserved out of the main write-up's budget (see groq_analyze), so a single shared cap still
 # holds. If the keys really are separate orgs, that reservation is simply unused headroom.
 CLASSIFY_KEY_ENVS = ("GROQ_API_KEY_2", "GROQ_API_KEY_3")
-CLASSIFY_MAX_TOKENS = 60     # {"index": 7, "why": "…"} and nothing more
-CLASSIFY_HEADLINES = 12      # candidates shown, in coverage order
+# 60 was not enough: gpt-oss-120b is a REASONING model and spends output tokens thinking before it
+# answers, so the whole ceiling went to reasoning and Groq returned HTTP 400 json_validate_failed
+# with an empty `failed_generation` — the classifier's first live run produced nothing at all.
+CLASSIFY_MAX_TOKENS = 300
+CLASSIFY_HEADLINES = 20      # candidates shown, in coverage order
+
+# --- Pacing the passes ------------------------------------------------------ #
+# The run makes THREE Groq calls: pick the watchdog story, write it up, then fill in the critique,
+# what-next, source titles and secondary cards. Groq's cap is tokens per MINUTE on a rolling window
+# and every key here is on one org, so calls seconds apart share one 8000-token budget — only
+# crossing the minute earns a fresh one. 65s of daylight between requests gives each pass a full
+# window, which is why the write-up can afford GROQ_MAX_TOKENS 4500 and still leave room for the
+# other two. Set GROQ_PASS_GAP_SECONDS=0 for local runs and tests.
+GROQ_PASS_GAP_SECONDS = float(os.environ.get("GROQ_PASS_GAP_SECONDS", "65"))
 
 # strftime has no Hindi locale, so map month names for the Hindi date/time strings.
 HINDI_MONTHS = [
@@ -166,6 +180,12 @@ HINDI_SOURCE = {
     # would collapse genuinely distinct desks — HINDI_SOURCE already keys "news18 hindi" separately
     # from "news18". So they are listed explicitly.
     "abp live english": "एबीपी लाइव", "construction world india": "कंस्ट्रक्शन वर्ल्ड",
+    # Logged as unmapped by recent runs, so their स्रोत cards rendered with no byline at all
+    # (PUBLISHER_COVERAGE warned 3 of 7 cards named an outlet). Genuine newsrooms only — "Social News
+    # XYZ" is deliberately NOT here: it is a syndication farm, and the rule above is that aggregators
+    # keep resolving to "" rather than earning a Devanagari byline.
+    "careers360": "करियर्स360", "news24online.com": "न्यूज़24", "news24online": "न्यूज़24",
+    "udaipur kiran": "उदयपुर किरण", "medical dialogues": "मेडिकल डायलॉग्स",
     "big news network": "बिग न्यूज़ नेटवर्क",
 }
 
@@ -322,11 +342,15 @@ WATCHDOG_KEYWORDS = [
     # official failure / negligence
     "negligence", "negligent", "dereliction", "apathy", "denied treatment", "denied admission",
     "unpaid dues", "pending dues", "delayed project", "stalled project", "sewage", "waterlogging",
-    "collapsed", "collapse", "potholes", "encroachment", "illegal construction", "demolition drive",
+    "potholes", "encroachment", "illegal construction", "demolition drive",
     # oversight acting on the state
-    "strictures", "contempt", "notice to government", "notice to state", "summons", "chargesheet",
-    "suspended", "suspension", "inquiry ordered", "probe ordered", "audit", "cag", "lokayukta",
+    "strictures", "contempt", "notice to government", "notice to state", "chargesheet",
+    "inquiry ordered", "probe ordered", "cag", "lokayukta",
     "vigilance", "ed raid", "cbi", "enforcement directorate", "pil",
+    # Dropped as too eager, each observed firing on ordinary news: "collapse"/"collapsed" (a wall
+    # falling in the rain), "trap" (any police sting), "suspended"/"suspension" (a match, a licence),
+    # "audit" (a company's), "harassment" (a private complaint), "summons" (routine court process).
+    # The classifier reads the headline and catches the real ones; this list is only the fallback.
 ]
 
 # Corporate PR dressed as news — appointments, launches, awards, tie-ups. With the topic gate gone
@@ -559,6 +583,13 @@ MODEL_PREFERENCE = [
     "openai/gpt-oss-20b",
     "llama-3.1-8b-instant",
 ]
+# The watchdog classifier picks one integer out of twenty headlines, which is not work for a 120b
+# reasoning model — and the reasoning is what broke its first live run, eating the token ceiling
+# before any JSON appeared. Prefer a plain instruct model, biggest first; see classify_model().
+CLASSIFY_MODEL_PREFERENCE = [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+]
 
 
 # --------------------------------------------------------------------------- #
@@ -740,12 +771,21 @@ def gather_items() -> list[dict]:
         ):
             seen[key] = it
 
+    # Log what each query CONTRIBUTED that no earlier query had, not how many items it returned.
+    # Five of these queries are topic-shaped (crime / politics / assembly / civic / protest), left
+    # over from the deleted politics beat; with no topic gate they may be earning their keep on
+    # recall or may be pure duplication of the two broad queries. A week of these lines answers that
+    # with data instead of an argument.
     for query in FEED_QUERIES:          # fresh sightings first (when:1d/2d)
+        before = len(seen)
         for it in fetch_feed(query, archival=False):
             consider(it)
+        print(f"  feed +{len(seen) - before:3d} new · {query[:64]}")
     for query in ARCHIVAL_QUERIES:      # then wider-window backfill (when:14d/30d)
+        before = len(seen)
         for it in fetch_feed(query, archival=True):
             consider(it)
+        print(f"  feed +{len(seen) - before:3d} new · [backfill] {query[:52]}")
     items = list(seen.values())
     items.sort(key=lambda x: x["published"], reverse=True)
     return items
@@ -1057,6 +1097,25 @@ def groq_pick_model(api_key: str) -> str:
     return env_model or MODEL_PREFERENCE[0]
 
 
+def classify_model(api_key: str) -> str:
+    """Model for the watchdog pick — a small instruct model in preference to the big reasoner.
+
+    Choosing one integer out of twenty headlines is not work for a 120b reasoning model, and the
+    reasoning is exactly what broke the first live run: it consumed the token ceiling and returned no
+    JSON. A plain instruct model answers in a handful of tokens with no thinking phase. Falls back to
+    whatever groq_pick_model chooses when none of these is on the account."""
+    try:
+        raw = http_get(f"{GROQ_BASE}/models",
+                       headers={"Authorization": f"Bearer {api_key}", "User-Agent": GROQ_UA})
+        ids = {m.get("id") for m in json.loads(raw).get("data", [])}
+    except Exception:
+        return groq_pick_model(api_key)
+    for m in CLASSIFY_MODEL_PREFERENCE:
+        if m in ids:
+            return m
+    return groq_pick_model(api_key)
+
+
 def estimate_tokens(text: str) -> int:
     """Conservative (over-)estimate of tokens for the o200k-family tokenizer gpt-oss uses. ASCII ≈ 1
     token / 3.5 chars; non-ASCII (Devanagari codepoints + combining marks) ≈ 1 token / 2 chars.
@@ -1149,6 +1208,43 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
                             "भी एक चरण पर न रुकें)। text = 2-3 हिंदी वाक्य: क्या हुआ, कहाँ/किसने, "
                             "क्या कार्रवाई, क्या असर। date_label = पुष्ट तिथि या सापेक्ष हिंदी "
                             "लेबल; मनगढ़ंत समय/तिथि नहीं; इनपुट फ़ील्ड का नाम कभी नहीं",
+        },
+    }
+    return [{"role": "system", "content": system},
+            {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
+
+
+def _groq_detail_messages(lead: dict, core: dict, *, sources: int = 5, others: int = 4,
+                          source_objs: list[dict] | None = None,
+                          clusters: list[dict] | None = None) -> list[dict]:
+    """PASS 3 — the four fields that the single-call schema kept losing.
+
+    `accountability_questions`, `what_next`, `sources_hi` and `other_stories` sat at the TAIL of the
+    old schema, so when the write-up ran short they were what went missing: the 31 Jul page shipped
+    with no जवाबदेही card, no आगे क्या, no यह भी ब्रेकिंग, and स्रोत cards showing an outlet name
+    where a headline should be. Asking for them separately means neither response has to be long.
+
+    Grounded in what pass 2 actually wrote (`analysis`, `key_facts`) rather than in the raw feed, so
+    the critique argues with the same telling of events the reader is looking at."""
+    _src = source_objs if source_objs is not None else cluster_sources(lead, limit=sources)
+    lead_sources = [s["title"] for s in _src[:max(sources, 6)]]
+    others_cl = order_secondary(clusters or [lead])[:max(others, 0)]
+
+    system = (
+        "आप जयपुर (राजस्थान, भारत) की एक हिंदी ब्रेकिंग-न्यूज़ वेबसाइट के वरिष्ठ समाचार संपादक हैं। नीचे उसी "
+        "खबर की प्रकाशित रिपोर्ट दी है। उसी तथ्यों के आधार पर चार फ़ील्ड भरें — कोई नया तथ्य, आँकड़ा या "
+        "आरोप न गढ़ें, और रिपोर्ट से बाहर की बात न जोड़ें। हर दावा हवाले से ('पुलिस के अनुसार', 'विपक्ष ने "
+        "कहा')। भाषा (कठोर): हर फ़ील्ड पूर्णतः देवनागरी — कोई रोमन/अंग्रेज़ी अक्षर या संक्षिप्ति नहीं "
+        "(जैसे जेडीए→जयपुर विकास प्राधिकरण)। सिर्फ़ मान्य JSON लौटाएँ।"
+    )
+    user = {
+        "task": "प्रकाशित रिपोर्ट के पूरक हिस्से भरें।",
+        "lead_headline": _ai_str(core.get("lead_headline") or lead.get("headline", "")),
+        "analysis": _ai_str(core.get("analysis") or ""),
+        "key_facts": _ai_str_list(core.get("key_facts"), 8),
+        "lead_sources_en": lead_sources,
+        "other_stories_en": [c["headline"] for c in others_cl],
+        "output_schema": {
             "accountability_questions": "3-5 हिंदी सवालों/बिंदुओं की array — सरकार/प्रशासन की जवाबदेही "
                                         "पर पैने सवाल; कवरेज में आलोचना हो तो हवाले से, वरना उपलब्ध तथ्यों "
                                         "पर आधारित सवाल; संस्था-स्तर, नामित व्यक्ति पर मनगढ़ंत आरोप नहीं",
@@ -1156,7 +1252,7 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
                          "तथ्यात्मक व हवाले से; अपनी राय/उपदेश नहीं",
             "sources_hi": "{title, summary} की array हिंदी में — lead_sources_en के समान क्रम व "
                           "संख्या; title एक-पंक्ति शीर्षक, summary उसी रिपोर्ट ने क्या बताया इसकी एक "
-                          "तथ्यात्मक पंक्ति (developments की नकल नहीं)",
+                          "तथ्यात्मक पंक्ति (analysis की नकल नहीं)",
             "other_stories": "{headline, summary} की array हिंदी में — other_stories_en के समान क्रम व "
                              "संख्या; हर summary एक तथ्यात्मक हार्ड-न्यूज़ पंक्ति",
         },
@@ -1165,15 +1261,48 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
             {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
 
 
-def _groq_call(api_key: str, model: str, messages: list[dict], max_tokens: int) -> tuple[dict | None, int]:
+_LAST_GROQ_AT: float | None = None
+
+
+def _wait_for_fresh_window() -> None:
+    """Sleep until this run's previous Groq request is a full TPM window behind us.
+
+    Groq's cap is tokens per MINUTE on a rolling window, so two requests seconds apart draw on one
+    8000-token budget no matter how they are spaced; only crossing the minute gets a fresh one. All
+    the repo's keys sit on one Groq org and therefore share that budget, so pacing is the only way to
+    give each pass a window of its own.
+
+    The wait is measured from the LAST REQUEST, not slept blindly: a call that itself took 20s only
+    waits another 45, and the first call of a run never waits at all. That last part is what keeps
+    the Actions bill down on a quiet day: the lead has to be chosen before build() can tell whether
+    the story changed, so the classifier runs on every run — but it is the FIRST call, so it never
+    sleeps, and a run that then takes the feed-hash heartbeat path exits at ~30s having paid for one
+    billed minute, exactly as before this change."""
+    if _LAST_GROQ_AT is None or GROQ_PASS_GAP_SECONDS <= 0:
+        return
+    wait = GROQ_PASS_GAP_SECONDS - (time.monotonic() - _LAST_GROQ_AT)
+    if wait > 0:
+        print(f"  pacing: waiting {wait:.0f}s for a fresh {GROQ_TPM_LIMIT}-token window")
+        time.sleep(wait)
+
+
+def _groq_call(api_key: str, model: str, messages: list[dict], max_tokens: int,
+               extra: dict | None = None) -> tuple[dict | None, int]:
     """POST one chat-completion. Returns (parsed_json | None, http_status): 200 on success, the HTTP
-    status on an HTTPError (e.g. 413 = over the TPM cap), or -1 on any other failure."""
+    status on an HTTPError (e.g. 413 = over the TPM cap), or -1 on any other failure.
+
+    `extra` merges into the request body — `reasoning_effort` for the classifier, where a reasoning
+    model would otherwise spend the whole `max_tokens` thinking and return no JSON at all."""
+    global _LAST_GROQ_AT
+    _wait_for_fresh_window()
+    _LAST_GROQ_AT = time.monotonic()
     payload = json.dumps({
         "model": model,
         "messages": messages,
         "temperature": 0.35,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
+        **(extra or {}),
     }).encode()
     req = urllib.request.Request(
         f"{GROQ_BASE}/chat/completions", data=payload,
@@ -1235,7 +1364,11 @@ def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
     messages = _classify_messages(heads)
     est = _messages_tokens(messages)
     print(f"  watchdog classifier: {len(heads)} headlines, est. {est} + {CLASSIFY_MAX_TOKENS} tokens")
-    data, _ = _groq_call(api_key, groq_pick_model(api_key), messages, CLASSIFY_MAX_TOKENS)
+    # reasoning_effort=low because this is a one-line judgement and the model is a reasoner: left to
+    # itself it thinks until the token ceiling and returns nothing (HTTP 400 json_validate_failed).
+    # Groq ignores unknown fields on models that don't support it, so this is safe on any model.
+    data, _ = _groq_call(api_key, classify_model(api_key), messages, CLASSIFY_MAX_TOKENS,
+                         extra={"reasoning_effort": "low"})
     if not isinstance(data, dict):
         print("  ! watchdog classifier unavailable — falling back to WATCHDOG_KEYWORDS",
               file=sys.stderr)
@@ -1253,20 +1386,11 @@ def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
     return idx
 
 
-# A representative long Jaipur headline, used to price the classifier's worst case. Repeating a
-# filler string instead underprices it — "x" * 60 tokenises to a fraction of what 60 characters of
-# real English does, and the reserve has to be an upper bound to be worth anything.
+# A representative long Jaipur headline, used to price the classifier's worst case in check_tpm.py.
+# Repeating a filler string instead underprices it — "x" * 60 tokenises to a fraction of what 60
+# characters of real English does.
 CLASSIFY_SAMPLE_HEADLINE = ("Power outage at Jaipur's Janana Hospital disrupts surgeries and blood "
                             "bank for three hours, officials order an inquiry")
-
-
-def classify_reserve() -> int:
-    """Tokens to hold back from the write-up's budget for the classifier, so the pair fits the cap
-    even when both keys draw on the SAME Groq org. Zero when no classifier is configured."""
-    if not classify_key():
-        return 0
-    sample = [CLASSIFY_SAMPLE_HEADLINE] * CLASSIFY_HEADLINES
-    return _messages_tokens(_classify_messages(sample)) + CLASSIFY_MAX_TOKENS
 
 
 def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
@@ -1312,6 +1436,32 @@ def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
         messages = _groq_messages(clusters, points, snippets=0, others=0,
                                   history_max=min(8, len(points)) or None, source_objs=source_objs)
         data, _ = _groq_call(api_key, model, messages, 3500)
+    return data
+
+
+GROQ_DETAIL_MAX_TOKENS = 2500   # four fields; far smaller than the write-up it accompanies
+
+
+def groq_detail(api_key: str, lead: dict, core: dict, clusters: list[dict],
+                source_objs: list[dict] | None = None) -> dict:
+    """PASS 3 — the critique, what-next, Hindi source titles and secondary cards, in their own window.
+
+    Returns {} on any failure. That is deliberate and is the one place this pipeline does NOT wait for
+    a fully baked story: the core page (headline, body, timeline, facts) is already complete and
+    publishing it beats serving yesterday's news, which is the freeze the whole rotation design exists
+    to prevent. The missing sections simply don't render, and page_contract reports them as WARNs."""
+    messages = _groq_detail_messages(lead, core, source_objs=source_objs, clusters=clusters)
+    est = _messages_tokens(messages)
+    print(f"  TPM (detail): est. prompt {est} + max_tokens {GROQ_DETAIL_MAX_TOKENS} = "
+          f"{est + GROQ_DETAIL_MAX_TOKENS} (cap {GROQ_TPM_LIMIT})")
+    data, _ = _groq_call(api_key, groq_pick_model(api_key), messages, GROQ_DETAIL_MAX_TOKENS)
+    if not isinstance(data, dict):
+        print("  ! detail pass failed — publishing the core story without the जवाबदेही/आगे क्या/"
+              "यह भी ब्रेकिंग sections", file=sys.stderr)
+        return {}
+    got = [k for k in ("accountability_questions", "what_next", "sources_hi", "other_stories")
+           if data.get(k)]
+    print(f"  detail pass: {', '.join(got) if got else 'nothing usable'}")
     return data
 
 
@@ -2105,9 +2255,12 @@ def build() -> None:
         print("Asking Groq for analysis...")
         # The classifier's tokens are reserved out of this budget, so the two requests fit the cap
         # together even when both keys draw on one Groq org.
-        ai = groq_analyze(api_key, clusters, arc, source_objs=src_objs,
-                          budget=TPM_BUDGET - classify_reserve())
-        if ai:
+        core = groq_analyze(api_key, clusters, arc, source_objs=src_objs)
+        if core:
+            # PASS 3, a fresh token window later: the critique, what-next, Hindi source titles and
+            # secondary cards. Merging the two responses means _lead_from_ai reads exactly the shape
+            # it always has — it cannot tell the story arrived in two pieces.
+            ai = {**core, **groq_detail(api_key, top, core, clusters, source_objs=src_objs)}
             lead, other_stories = _lead_from_ai(ai, clusters, source_objs=src_objs)
 
     ai_headline = lead is not None   # a holding-page headline must never be remembered as the story's
@@ -2519,6 +2672,26 @@ def _src_time(s: dict) -> str:
     return f"{d.day} {HINDI_MONTHS[d.month - 1]}, {_hindi_clock(d)}"
 
 
+def _source_card(s: dict) -> str:
+    """One स्रोत card. The heading prefers the AI's Hindi title and falls back to the outlet name.
+
+    When it DOES fall back, the outlet name is dropped from the byline below — otherwise the card
+    prints the same words twice, which is what the 31 Jul page shipped: "एबीपी लाइव / एबीपी लाइव ·
+    31 जुलाई, रात 12:47". The timestamp alone reads as a deliberate short card rather than a bug."""
+    name_hi = hindi_source(s.get("source", ""))
+    title = _ai_str(s.get("title_hi") or "")
+    heading = title or name_hi or "ताज़ा रिपोर्ट"
+    byline = "" if not title else name_hi     # heading already IS the outlet — don't repeat it
+    return (
+        f'<div class="card-text fade-in">'
+        f'<a href="{esc(s["url"])}" rel="nofollow">'
+        f'<h3>{esc(heading)}</h3>'
+        + (f'<p class="desc">{esc(s["summary_hi"])}</p>' if s.get("summary_hi") else "")
+        + f'<div class="info">{_src_meta(byline, _src_time(s))}</div>'
+        f'</a></div>'
+    )
+
+
 def _src_meta(name_hi: str, time_hi: str) -> str:
     """Build the '.info' row from a Hindi source name + Hindi time, omitting blanks."""
     parts = []
@@ -2739,15 +2912,7 @@ def render(state: dict, now: datetime) -> None:
     # Links open in the SAME tab.
     sources = lead.get("sources", [])
     if sources:
-        source_items = "\n".join(
-            f'<div class="card-text fade-in">'
-            f'<a href="{esc(s["url"])}" rel="nofollow">'
-            f'<h3>{esc(s.get("title_hi") or hindi_source(s.get("source", "")) or "ताज़ा रिपोर्ट")}</h3>'
-            + (f'<p class="desc">{esc(s["summary_hi"])}</p>' if s.get("summary_hi") else "")
-            + f'<div class="info">{_src_meta(hindi_source(s.get("source", "")), _src_time(s))}</div>'
-            f'</a></div>'
-            for s in sources
-        )
+        source_items = "\n".join(_source_card(s) for s in sources)
     else:
         source_items = '<div class="empty-note">स्रोत जुटाए जा रहे हैं।</div>'
 

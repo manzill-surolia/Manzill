@@ -399,8 +399,8 @@ class TestWatchdogClassifier(unittest.TestCase):
 
     def test_a_failed_classifier_changes_nothing(self):
         """-1 on any failure — no key, HTTP error, junk JSON — and the keyword list decides alone."""
-        self.assertEqual(bn.groq_pick_watchdog("", [cluster([t]) for t in self.MISSED]), -1)
-        self.assertEqual(bn.groq_pick_watchdog("k", [cluster([self.MISSED[0]])]), -1)  # too few
+        self.assertEqual(bn.groq_pick_lead("", [cluster([t]) for t in self.MISSED]), -1)
+        self.assertEqual(bn.groq_pick_lead("k", [cluster([self.MISSED[0]])]), -1)  # too few
 
     def test_the_classifier_prompt_names_the_shapes_the_keywords_miss(self):
         prompt = bn._classify_messages(["a headline"])[0]["content"].lower()
@@ -509,7 +509,7 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
                                     ("openai/gpt-oss-120b", {"reasoning_effort": "low"})):
                 bn.classify_model = lambda key, m=model: m
                 with contextlib.redirect_stdout(io.StringIO()):
-                    bn.groq_pick_watchdog("key", cands)
+                    bn.groq_pick_lead("key", cands)
                 self.assertEqual(seen["extra"], expected, f"{model} got the wrong extra")
         finally:
             bn._groq_call, bn.classify_model = real_call, real_model
@@ -568,6 +568,137 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         self.assertEqual(len(sleeps), 1, "one pacing wait for the pass, none for the retry")
 
 
+class TestEditorOwnsRotation(unittest.TestCase):
+    """The lead is the AI editor's call, and nothing mechanical overrides it.
+
+    On 31 Jul the editor picked correctly — the Kuchaman eye-infection story, an accountability story
+    the keyword list cannot see — and rotate_lead() threw it away because that story had led 3.8h
+    earlier and the cooldown was 6h. The clock had no idea whether the story had developed."""
+
+    KUCHAMAN = "Kuchaman eye infections echo 2023 Jaipur cataract surgery scare"
+    TOLL = "No more toll plazas? Gurugram-Jaipur NH-48 to become barrier-free"
+
+    def setUp(self):
+        self._call, self._model = bn._groq_call, bn.classify_model
+        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+
+    def tearDown(self):
+        bn._groq_call, bn.classify_model = self._call, self._model
+
+    def _archive_where_kuchaman_just_led(self, cl):
+        """An archive row for `cl` stamped as having led 3.8h ago — the exact 31 Jul situation."""
+        recent = (NOW - timedelta(hours=3.8)).isoformat()
+        return {"stories": [{"id": "k", "keywords": sorted(cl["keywords"]), "last_led": recent,
+                             "points": [{"iso": (NOW - timedelta(hours=1)).isoformat(),
+                                         "text_en": self.KUCHAMAN, "source": "TOI"}]}]}
+
+    def test_the_editors_pick_leads_even_though_it_led_hours_ago(self):
+        kuchaman = cluster([self.KUCHAMAN], ["Times of India"])
+        toll = cluster([self.TOLL] * 5, [f"Outlet {i}" for i in range(5)])
+        archive = self._archive_where_kuchaman_just_led(kuchaman)
+        bn._groq_call = lambda *a, **k: ({"index": 0, "why": "government surgery scare"}, 200)
+
+        clusters = bn.apply_lead([kuchaman, toll])
+        cands = bn.lead_candidates(clusters)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            pick = bn.groq_pick_lead("key", cands, archive, NOW)
+        self.assertEqual(pick, 0)
+        self.assertIs(cands[pick], kuchaman)
+        # ...and the run says so, because nothing now stops a repeat.
+        self.assertIn("already led 3.8h ago", out.getvalue())
+
+    def test_a_silent_editor_falls_back_to_the_mechanical_rotation(self):
+        """--no-ai, no key or a failed call must NOT mean 'no rotation at all' — that is the frozen
+        page this whole design exists to prevent."""
+        bn._groq_call = lambda *a, **k: (None, 500)
+        cands = [cluster([self.KUCHAMAN], ["TOI"]), cluster([self.TOLL], ["PTI"])]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(bn.groq_pick_lead("key", cands, {"stories": []}, NOW), -1)
+
+    def test_the_prompt_carries_the_rotation_facts(self):
+        cl = cluster([self.KUCHAMAN], ["Times of India"])
+        sig = bn.lead_signals(cl, self._archive_where_kuchaman_just_led(cl), NOW)
+        self.assertAlmostEqual(sig["led_h_ago"], 3.8, places=1)
+        self.assertEqual(sig["new_6h"], 1, "one report filed in the last six hours")
+        system, user = (m["content"] for m in bn._classify_messages([self.KUCHAMAN], [sig]))
+        self.assertIn("led_h_ago", system)
+        self.assertIn("new_since_led", system)
+        self.assertIn("ROTATION", system)
+        self.assertIn('"led_h_ago": 3.8', user)
+
+    def test_without_an_archive_it_is_still_the_plain_beat_question(self):
+        """check_tpm and the no-archive path must keep working."""
+        system, user = (m["content"] for m in bn._classify_messages(["a headline"]))
+        self.assertNotIn("ROTATION", system)
+        self.assertNotIn("led_h_ago", user)
+
+
+class TestHindiEditionIsSourceSide(unittest.TestCase):
+    """`ceid=IN:en` is the ENGLISH edition, which is why Dainik Bhaskar and Rajasthan Patrika had
+    never appeared on the page despite being mapped in HINDI_SOURCE all along."""
+
+    def _hindi_cluster(self, title, source):
+        cl = cluster([title], [source])
+        for it in cl["items"]:
+            it["hindi"] = True
+        return bn._finalize_cluster({"items": cl["items"], "keywords": cl["keywords"]})
+
+    def test_the_hindi_edition_is_actually_queried(self):
+        self.assertIn("ceid=IN:hi", bn.GNEWS_HI)
+        self.assertTrue(bn.HINDI_QUERIES, "there must be Devanagari queries to send it")
+        for q in bn.HINDI_QUERIES:
+            self.assertRegex(q, r'[ऀ-ॿ]', "an English query gets little from the hi edition")
+
+    def test_a_hindi_only_story_never_leads(self):
+        """A Hindi headline shares almost no tokens with its English twin, so merge_events cannot
+        fold them — letting one lead would put the same story on the page twice."""
+        hindi = self._hindi_cluster("जयपुर में बिजली गुल, अस्पताल में सर्जरी रुकीं", "Dainik Bhaskar")
+        english = cluster(["Jaipur civic body clears illegal encroachments"], ["PTI"])
+        self.assertTrue(hindi["hindi_only"])
+        self.assertNotIn(hindi, bn.lead_candidates([hindi, english]))
+        self.assertIs(bn.apply_lead([hindi, english])[0], english)
+
+    def test_but_it_can_fill_a_secondary_card(self):
+        """This is where भास्कर/पत्रिका finally get a byline — and the headline is already Devanagari,
+        so it needs no AI translation."""
+        lead = cluster(["Jaipur civic body clears illegal encroachments"], ["PTI"])
+        hindi = self._hindi_cluster("जयपुर में बिजली गुल, अस्पताल में सर्जरी रुकीं", "Dainik Bhaskar")
+        self.assertIn(hindi, bn.order_secondary([lead, hindi]))
+        self.assertEqual(bn.hindi_source("Dainik Bhaskar"), "दैनिक भास्कर")
+
+    def test_devanagari_survives_normalize(self):
+        """Found by replaying the pipeline: a Hindi headline normalized to '', so gather_items()
+        dropped every Hindi item on its `if not key` guard and keywords() returned an empty set.
+        The feed was wired up correctly and delivered nothing at all."""
+        hi = "जयपुर में बिजली गुल रहने से जनाना अस्पताल में सर्जरी रुकीं"
+        self.assertTrue(bn.normalize(hi), "Devanagari must not normalize to the empty string")
+        self.assertTrue(bn.keywords(hi), "…and must yield real clustering tokens")
+        # Latin behaviour is untouched (runs of punctuation still leave runs of spaces, as before).
+        self.assertEqual(bn.normalize("Jaipur: ADM's PA held!"), "jaipur  adm s pa held")
+
+    def test_the_locality_gate_knows_the_citys_hindi_name(self):
+        """is_jaipur() reads normalize()d text, so a Devanagari headline spells the city जयपुर —
+        without that token filter_local() dropped every Hindi cluster before it could be a card."""
+        self.assertIn("जयपुर", bn.JAIPUR_TERMS)
+        hindi = self._hindi_cluster("जयपुर नगर निगम पर भ्रष्टाचार के आरोप, जांच शुरू", "Rajasthan Patrika")
+        self.assertTrue(bn.is_local(hindi))
+        self.assertEqual(bn.filter_local([hindi]), [hindi])
+
+    def test_hindi_function_words_cannot_weld_two_stories(self):
+        """में/से/के/की are the tokens any two Hindi headlines share — exactly how a jaccard
+        threshold welds unrelated stories, which is what GENERIC_TERMS exists to stop in English."""
+        a = self._hindi_cluster("जयपुर में बिजली गुल से अस्पताल की सर्जरी रुकीं", "Dainik Bhaskar")
+        b = self._hindi_cluster("जयपुर में मेट्रो के दूसरे चरण की शुरुआत", "Rajasthan Patrika")
+        self.assertEqual(len(bn.merge_events([a, b])), 2, "different stories, different events")
+
+    def test_a_mixed_cluster_leads_normally(self):
+        """A Hindi item that DID token-match into an English cluster is not hindi_only — the cluster
+        keeps its place in the race and gains a Hindi source."""
+        cl = cluster(["Jaipur metro phase 2 work begins"] * 2, ["PTI", "Dainik Bhaskar"])
+        cl["items"][1]["hindi"] = True
+        self.assertFalse(bn._finalize_cluster(cl)["hindi_only"])
+
+
 class TestClassifierAlwaysSpeaks(unittest.TestCase):
     """The first live run logged the request and then nothing — the parse-failure path returned -1
     silently, so the log could not say whether the call failed, the answer was unreadable, or the
@@ -590,7 +721,7 @@ class TestClassifierAlwaysSpeaks(unittest.TestCase):
         bn._groq_call = lambda *a, **k: (response, code)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            idx = bn.groq_pick_watchdog("key", self.cands)
+            idx = bn.groq_pick_lead("key", self.cands)
         return idx, out.getvalue()
 
     def test_a_pick_is_logged_with_its_reason(self):
@@ -603,7 +734,7 @@ class TestClassifierAlwaysSpeaks(unittest.TestCase):
         idx, log = self.run_with(None, code=400)
         self.assertEqual(idx, -1)
         self.assertIn("400", log)
-        self.assertIn("WATCHDOG_KEYWORDS", log)
+        self.assertIn("mechanical rotation", log)
 
     def test_an_unreadable_index_is_logged_with_what_came_back(self):
         """This is the path that was silent — and the one that most needs the raw answer to debug."""
@@ -614,14 +745,14 @@ class TestClassifierAlwaysSpeaks(unittest.TestCase):
     def test_no_qualifying_story_is_logged(self):
         idx, log = self.run_with({"index": -1, "why": "nothing qualifies"})
         self.assertEqual(idx, -1)
-        self.assertIn("no accountability story", log)
+        self.assertIn("no story fits the beat", log)
 
     def test_every_path_says_something(self):
         for response, code in (({"index": 0, "why": "x"}, 200), (None, 400), (None, -1),
                                ({"index": "x"}, 200), ({"index": 99}, 200), ({}, 200)):
             with self.subTest(response=response):
                 _, log = self.run_with(response, code)
-                self.assertIn("watchdog classifier:", log)
+                self.assertIn("lead editor:", log)
                 self.assertGreater(len(log.strip().splitlines()), 1, "request line plus a verdict")
 
 

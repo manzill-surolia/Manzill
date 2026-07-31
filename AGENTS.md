@@ -34,9 +34,11 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 - **Generators run in CI and commit their output:**
   - **Breaking-news page** — `breaking/build_breaking_news.py` → `.github/workflows/breaking-news.yml`
     (cron `7 */2` = every 2h + manual dispatch). A single-story, fully-Hindi **Jaipur breaking news**
-    desk (Jaipur-only, no topic filter): it fetches Google News RSS, folds the clusters that describe
-    one event, picks the fresh Jaipur story that holds power to account — or, failing that, the one
-    the most outlets are covering — web-enriches it, archives
+    desk (Jaipur-only, no topic filter): it fetches Google News RSS — the English edition **and the
+    Hindi one**, so the Jaipur local press (भास्कर, पत्रिका) reaches the page — folds the clusters
+    that describe one event, then lets **Groq pick the lead**: which fresh Jaipur story holds power to
+    account, and whether it should lead right now (freshness, whether coverage is still arriving, and
+    whether the page already ran it). Then it web-enriches that story, archives
     every story's multi-day arc, and calls **Groq** for a rich Hindi write-up — led by whichever
     source challenges the government/system, if one does —
     then commits `breaking/index.html` (+ RSS + news sitemap) only on change. Needs the repo

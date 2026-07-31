@@ -129,17 +129,34 @@ def main() -> int:
             return 2
 
     est = bn._messages_tokens(messages)
-    # The watchdog classifier is a SECOND request in the same minute. Keys from one Groq org share the
-    # cap, so the honest worst case is both requests together — price it whether or not a classifier
-    # key happens to be set in this shell.
+    # THREE requests per run, paced GROQ_PASS_GAP_SECONDS apart so each lands in its own
+    # tokens-per-minute window. So each is measured against the whole cap on its own — summing them
+    # would be the wrong test once they no longer share a minute. What must hold is that no single
+    # pass exceeds the cap, and that the pacing is actually configured to keep them apart.
     sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.CLASSIFY_HEADLINES
     classify = bn._messages_tokens(bn._classify_messages(sample)) + bn.CLASSIFY_MAX_TOKENS
-    print(f"  watchdog classifier  : {classify:>6}   [second request, same minute]")
-    print(f"  reserved from budget : {classify:>6}   (write-up budget becomes {budget - classify})")
-    rc = _fmt(est, max_tokens, cap, budget - classify, exact=False)
-    total = est + max_tokens + classify
-    print(f"  BOTH REQUESTS        : {total:>6}   (hard cap {cap}, margin {cap - total:+})")
-    return 1 if total > cap else rc
+    detail = bn._messages_tokens(bn._groq_detail_messages(
+        {"headline": bn.CLASSIFY_SAMPLE_HEADLINE, "items": []},
+        {"lead_headline": bn.CLASSIFY_SAMPLE_HEADLINE,
+         "analysis": "क" * 900, "key_facts": ["क" * 90] * 8},
+        source_objs=[{"title": bn.CLASSIFY_SAMPLE_HEADLINE, "url": "", "source": "x",
+                      "published": ""}] * 6,
+    )) + bn.GROQ_DETAIL_MAX_TOKENS
+
+    rc = _fmt(est, max_tokens, cap, budget, exact=False)
+    print(f"\n  pass 1 · watchdog classifier : {classify:>6}   (cap {cap}, margin {cap - classify:+})")
+    print(f"  pass 2 · write-up            : {est + max_tokens:>6}   (cap {cap}, "
+          f"margin {cap - est - max_tokens:+})")
+    print(f"  pass 3 · detail              : {detail:>6}   (cap {cap}, margin {cap - detail:+})")
+    print(f"  paced {bn.GROQ_PASS_GAP_SECONDS:.0f}s apart — each pass gets its own minute")
+    worst = max(classify, est + max_tokens, detail)
+    if worst > cap:
+        print(f"  VERDICT: FAIL ✗  the largest pass ({worst}) exceeds the {cap} cap.")
+        return 1
+    if bn.GROQ_PASS_GAP_SECONDS < 60:
+        print("  VERDICT: FAIL ✗  GROQ_PASS_GAP_SECONDS < 60 — the passes would share one window.")
+        return 1
+    return rc
 
 
 if __name__ == "__main__":

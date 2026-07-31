@@ -47,8 +47,8 @@ an operator guide.
   surgery, and a trial frozen four months for want of a judge, because each describes accountability
   by its consequence rather than by an accusing word. Its verdict outranks a keyword match; only a
   story with `WATCHDOG_AI_OVERRIDE_OUTLETS` (8) outlets takes the lead off it. A failure of this call
-  changes nothing — the keyword list decides alone. Keys from one Groq org share the 8000 TPM cap, so
-  the classifier's tokens are reserved out of the write-up's budget.
+  changes nothing — the keyword list decides alone. It is **pass 1 of three**, each spaced 65s apart so
+  each gets its own tokens-per-minute window (all keys share one Groq org); see `breaking/AGENTS.md`.
 - **Watchdog news leads (`is_watchdog` / `prefer_watchdog`):** among those candidates, a story that
   holds power to account — corruption, state excess, official failure, oversight acting on the state
   — leads over better-covered ordinary news, unless an ordinary story out-covers it by

@@ -33,7 +33,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   branch (`main`) at `www.manzill.com`. Editing an `.html` file and merging to `main` publishes it.
 - **Generators run in CI and commit their output:**
   - **Breaking-news page** — `breaking/build_breaking_news.py` → `.github/workflows/breaking-news.yml`
-    (cron `*/20` + manual dispatch). A single-story, fully-Hindi **Jaipur breaking news**
+    (cron `7 */2` = every 2h + manual dispatch). A single-story, fully-Hindi **Jaipur breaking news**
     desk (Jaipur-only, no topic filter): it fetches Google News RSS, folds the clusters that describe
     one event, picks the fresh Jaipur story that holds power to account — or, failing that, the one
     the most outlets are covering — web-enriches it, archives

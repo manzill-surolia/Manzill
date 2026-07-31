@@ -252,7 +252,11 @@ class TestContractRules(unittest.TestCase):
                 self.assertIn("H3_DEVANAGARI", self._rules(mutated))
 
     def test_english_text_is_caught(self):
-        mutated = self.good.replace('<p class="desc">', '<p class="desc">Reuters reported that ', 1)
+        # Anchored on the timeline, which every publishable page has (TIMELINE_NONEMPTY is a FAIL
+        # rule). It used to inject into <p class="desc">, which only exists when the model returned
+        # source summaries — so a legitimately sparse page failed these tests rather than the rule
+        # they guard. Exactly the trap AGENTS.md warns about with contract rules.
+        mutated = self.good.replace('<li class="tl-item', 'Reuters reported that <li class="tl-item', 1)
         self.assertIn("NO_LATIN", self._rules(mutated))
 
     def test_unreplaced_template_slot_is_caught(self):
@@ -263,12 +267,14 @@ class TestContractRules(unittest.TestCase):
         self.assertIn("SECTIONS_PRESENT", self._rules(self.good.replace("<h2>स्रोत</h2>", "<h2>x</h2>")))
 
     def test_section_order_is_caught(self):
-        mutated = self.good.replace("<h2>मुख्य तथ्य</h2>", "<h2>ZZ</h2>")
-        mutated = mutated.replace("<h2>आगे क्या</h2>", "<h2>आगे क्या</h2><h2>मुख्य तथ्य</h2>")
+        # Swap the two REQUIRED sections; the optional ones are absent whenever the model returned
+        # nothing for them, which made this test depend on how rich the last render happened to be.
+        mutated = self.good.replace("<h2>पूरी खबर</h2>", "<h2>ZZ</h2>", 1)
+        mutated = mutated.replace("<h2>स्रोत</h2>", "<h2>स्रोत</h2><h2>पूरी खबर</h2>", 1)
         self.assertIn("SECTION_ORDER", self._rules(mutated))
 
     def test_backslash_in_visible_text_is_caught(self):
-        mutated = self.good.replace('<p class="desc">', '<p class="desc">\\ ', 1)
+        mutated = self.good.replace('<li class="tl-item', '\\ <li class="tl-item', 1)
         self.assertIn("NO_BACKSLASH", self._rules(mutated))
 
     def test_blank_card_href_is_caught(self):
@@ -276,7 +282,7 @@ class TestContractRules(unittest.TestCase):
         self.assertIn("CARD_HREF", self._rules(mutated))
 
     def test_empty_elements_are_caught(self):
-        mutated = self.good.replace('<p class="desc">', '<p class="desc"></p><p class="desc">', 1)
+        mutated = self.good.replace('<li class="tl-item', '<h3></h3><li class="tl-item', 1)
         self.assertIn("NO_EMPTY_ELEMENTS", self._rules(mutated))
 
     def test_empty_timeline_is_caught(self):

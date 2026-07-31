@@ -15,7 +15,7 @@ civic, courts, administration and politics all compete on the same four tests:
 3. **reported by the most media players** — distinct outlet count governs the rank, recency only
    breaks ties;
 4. **watchdog news first** — among those candidates, a story that holds power to account leads
-   over better-covered ordinary news. **A second, tiny Groq call picks it** (`groq_pick_watchdog`,
+   over better-covered ordinary news. **Groq pass 1 picks it** (`groq_pick_watchdog`,
    key `GROQ_API_KEY_2`): it reads the candidate headlines and names the one most holding power to
    account, because `WATCHDOG_KEYWORDS` alone cannot. On 31 Jul the pool held a power cut that
    stopped hospital surgeries, police clearing citizens off a road for a VIP, an eye-infection
@@ -278,6 +278,39 @@ immediately if it rejects a page that was already published.
   hand-edit `index.html` — it is overwritten by the bot.
 - **Publish immediately** (don't wait for cron): **Actions → Breaking News Update → Run workflow → main**.
 - The workflow commits with `git add -A breaking`; only files under `breaking/` are published.
+
+## Three paced passes — read before touching the Groq calls
+
+A run makes **three** Groq requests, deliberately spaced `GROQ_PASS_GAP_SECONDS` (65) apart:
+
+| pass | what | max_tokens |
+|---|---|---|
+| 1 | `groq_pick_watchdog` — which candidate holds power to account | `CLASSIFY_MAX_TOKENS` 300 |
+| 2 | `groq_analyze` — headline, body, key facts, timeline | `GROQ_MAX_TOKENS` 4500 |
+| 3 | `groq_detail` — जवाबदेही के सवाल, आगे क्या, स्रोत titles, यह भी ब्रेकिंग | `GROQ_DETAIL_MAX_TOKENS` 2500 |
+
+**Why paced, not batched.** Groq's cap is tokens per MINUTE on a rolling window, and every key in
+this repo is on one Groq org, so requests seconds apart share a single 8000-token budget however they
+are spaced — only crossing the minute earns a fresh one. `_wait_for_fresh_window()` measures from the
+last request, so a slow call counts toward the gap and the FIRST call never waits.
+
+**Why split at all.** `openai/gpt-oss-120b` is a reasoning model: it spends output tokens thinking
+before it answers. On 31 Jul the single-call schema ran out mid-answer and its last four fields —
+`sources_hi`, `other_stories`, `accountability_questions`, `what_next` — never arrived, so the live
+page shipped with no यह भी ब्रेकिंग, no जवाबदेही card, and स्रोत cards showing an outlet name where a
+headline should be. Split, neither response has to be long. Same reasoning for `CLASSIFY_MAX_TOKENS`
+being 300 and not 60: at 60 the classifier thought until the ceiling and returned HTTP 400
+`json_validate_failed` with an empty `failed_generation`.
+
+**Pass 3 failing is not fatal.** It returns `{}` and the core page publishes without those sections —
+a complete story beats a frozen page, which is what the rotation work exists for.
+
+**The cost.** Two 65s waits turn a 27s job into ~2.6 min, and Actions bills each job rounded UP to the
+whole minute. The cron is therefore `7 */2 * * *` (12 runs/day) — at most 1,080 min/month against a
+3,000 Pro allowance, typically ~240. Quiet runs pay for the classifier only (the first call never
+waits) and exit on the heartbeat path at ~30s. **If you add a fourth pass or shorten the cron, redo
+that arithmetic.**
+
 
 ## ⚠️ Groq TPM gotcha — read before touching the generator
 

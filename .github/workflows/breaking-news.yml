@@ -14,7 +14,14 @@ name: Breaking News Update
 
 on:
   schedule:
-    - cron: "7,27,47 * * * *"
+    # Every TWO hours, around the clock — 12 runs/day. The generator now makes three Groq calls per
+    # run, paced ~65s apart so each gets its own tokens-per-minute window (Groq's cap is per minute,
+    # and all the keys share one org), which turns a 27-second job into ~2.6 minutes. Actions bills
+    # each job rounded UP to the whole minute, so the old 72-runs/day cadence would have cost up to
+    # 6,480 min/month against a 3,000 Pro allowance. At 12/day the worst case is 1,080 and the
+    # typical case ~240. Nothing editorial is lost: a story may hold the lead for LEAD_MAX_HOURS (6),
+    # i.e. three runs, and MAX_STALE_HOURS (3) forces a re-render on the first run past that mark.
+    - cron: "7 */2 * * *"
   workflow_dispatch:
     inputs:
       force_query:
@@ -47,6 +54,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    # The job sleeps ~2 minutes between Groq passes, so it must not be mistaken for a hung run —
+    # but it must also never be able to burn hours of the Actions allowance if a call does hang.
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4

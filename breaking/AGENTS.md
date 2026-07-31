@@ -287,7 +287,7 @@ A run makes **three** Groq requests, deliberately spaced `GROQ_PASS_GAP_SECONDS`
 |---|---|---|
 | 1 | `groq_pick_watchdog` — which candidate holds power to account | `CLASSIFY_MAX_TOKENS` 300 |
 | 2 | `groq_analyze` — headline, body, key facts, timeline | `GROQ_MAX_TOKENS` 4500 |
-| 3 | `groq_detail` — जवाबदेही के सवाल, आगे क्या, स्रोत titles, यह भी ब्रेकिंग | `GROQ_DETAIL_MAX_TOKENS` 2500 |
+| 3 | `groq_detail` — जवाबदेही के सवाल, आगे क्या, स्रोत titles, यह भी ब्रेकिंग | `GROQ_DETAIL_MAX_TOKENS` 4000 |
 
 **Why paced, not batched.** Groq's cap is tokens per MINUTE on a rolling window, and every key in
 this repo is on one Groq org, so requests seconds apart share a single 8000-token budget however they
@@ -301,6 +301,25 @@ page shipped with no यह भी ब्रेकिंग, no जवाबद�
 headline should be. Split, neither response has to be long. Same reasoning for `CLASSIFY_MAX_TOKENS`
 being 300 and not 60: at 60 the classifier thought until the ceiling and returned HTTP 400
 `json_validate_failed` with an empty `failed_generation`.
+
+**Whatever is LAST in a schema is what goes missing.** Three runs, three times: the single-call
+schema lost its final four fields; pass 3 then lost `other_stories` twice, each time returning
+*valid* JSON that simply stopped early — budget pressure, not truncation, so nothing errored. Two
+defences, and you need both. Order the schema so the field with the worst record comes **first**
+(`other_stories`) and the cheapest to lose comes last (`what_next`); and leave real headroom —
+`GROQ_DETAIL_MAX_TOKENS` went 2500 → 4000 because the reasoner's *thinking* comes out of that same
+ceiling before a character of answer is written.
+
+**`reasoning_effort` goes only to the reasoners** (`is_reasoning_model` — the `gpt-oss` family).
+Groq **rejects it outright** on models that don't support it — `HTTP 400 reasoning_effort is not
+supported with this model` — so it is *not* the harmless no-op an earlier comment in this repo
+claimed. It was being sent to the classifier, which `classify_model()` deliberately points at a
+llama **instruct** model precisely so there is no thinking phase to cap; the result was that every
+classifier call 400'd for two days and the watchdog tier silently ran on `WATCHDOG_KEYWORDS` alone.
+The parameter belongs on pass 3, where the reasoner competes with its own answer for tokens.
+`_groq_call` retries once without `extra` on a 400 that names it — a tuning parameter must never be
+able to cost the whole call — and that retry skips the pacing wait, because a request Groq rejected
+as malformed never reached the model and burned no tokens.
 
 **Pass 3 failing is not fatal.** It returns `{}` and the core page publishes without those sections —
 a complete story beats a frozen page, which is what the rotation work exists for.

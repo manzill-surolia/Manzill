@@ -78,7 +78,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "41"
+RENDER_VERSION = "42"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -590,6 +590,20 @@ CLASSIFY_MODEL_PREFERENCE = [
     "llama-3.3-70b-versatile",
     "llama-3.1-8b-instant",
 ]
+
+
+def is_reasoning_model(model: str) -> bool:
+    """True if `model` thinks before it answers, and therefore accepts `reasoning_effort`.
+
+    This is not cosmetic. Groq REJECTS the parameter outright on models that don't support it —
+    `HTTP 400 "reasoning_effort is not supported with this model"` — so sending it blindly is not the
+    harmless no-op an earlier comment here claimed. That claim cost the watchdog classifier its first
+    two live runs: classify_model() deliberately prefers a llama INSTRUCT model, which is exactly the
+    kind that 400s, so every classifier call failed and WATCHDOG_KEYWORDS decided alone.
+
+    The parameter belongs on the opposite side of that split — the gpt-oss reasoners, where thinking
+    tokens come out of the same max_tokens the answer needs. See groq_detail()."""
+    return "gpt-oss" in (model or "")
 
 
 # --------------------------------------------------------------------------- #
@@ -1133,14 +1147,13 @@ def _messages_tokens(messages: list[dict]) -> int:
 
 
 def _groq_messages(clusters: list[dict], points: list[dict], *,
-                   snippets: int = 3, others: int = 4, sources: int = 5,
+                   snippets: int = 3, sources: int = 5,
                    history_max: int | None = None, source_objs: list[dict] | None = None) -> list[dict]:
     """Build the Groq chat `messages` (system + user JSON) for the lead's arc. The caps are parameters
     so groq_analyze's TPM preflight can shrink an over-budget request, and check_tpm.py can measure the
     exact request the generator sends. Kept lean — the prompt is Devanagari-heavy (see the TPM budget);
     the hard guarantees (Devanagari-only via to_hindi) live in code, not in prompt verbosity."""
     lead = clusters[0]
-    others_cl = order_secondary(clusters)[:max(others, 0)]
     # The arc sources are the lead story's own outlets, so the AI Hindi-titles the same cards the page
     # renders; fall back to the lead cluster's own sources.
     _src = source_objs if source_objs is not None else cluster_sources(lead, limit=sources)
@@ -1187,7 +1200,9 @@ def _groq_messages(clusters: list[dict], points: list[dict], *,
         "lead_story": {"headline": lead["headline"], "snippets": lead_snippets},
         "story_history": history,
         "lead_sources_en": lead_sources,
-        "other_stories_en": [c["headline"] for c in others_cl],
+        # No other_stories_en here. Pass 3 owns the secondary cards, and pass 2's schema has not asked
+        # for them since the split — so sending the headlines to this pass spent prompt tokens, in the
+        # tightest budget of the three, on input the model was given no way to use.
         "output_schema": {
             "lead_headline": "संक्षिप्त, सटीक हिंदी शीर्षक — जवाबदेही/विफलता का पहलू (देरी/लागत/आलोचना/"
                              "विरोध) स्रोतों में हो तो उसी स्रोत के कोण से, वरना सबसे नई/बड़ी घटना; तथ्यात्मक "
@@ -1253,19 +1268,24 @@ def _groq_detail_messages(lead: dict, core: dict, *, sources: int = 5, others: i
         "key_facts": _ai_str_list(core.get("key_facts"), 8),
         "lead_sources_en": lead_sources,
         "other_stories_en": [c["headline"] for c in others_cl],
+        # FIELD ORDER IS LOAD-BEARING. Whatever sits last in this schema is what goes missing when
+        # the model runs short of budget: the old single-call schema lost its last FOUR fields, and
+        # pass 3 then lost its last ONE — other_stories — twice running, returning valid JSON that
+        # simply ended early. So the field with the worst track record is written FIRST, and
+        # what_next (one or two sentences, the least costly to lose) sits last.
         "output_schema": {
-            "accountability_questions": "3-5 हिंदी सवालों/बिंदुओं की array — सरकार/प्रशासन की जवाबदेही "
-                                        "पर पैने सवाल; कवरेज में आलोचना हो तो हवाले से, वरना उपलब्ध तथ्यों "
-                                        "पर आधारित सवाल; संस्था-स्तर, नामित व्यक्ति पर मनगढ़ंत आरोप नहीं",
-            "what_next": "1-2 हिंदी वाक्य — आगे की अपेक्षित प्रक्रिया या घटनाक्रम (जाँच/सुनवाई/अगला कदम), "
-                         "तथ्यात्मक व हवाले से; अपनी राय/उपदेश नहीं",
-            "sources_hi": "{title, summary} की array हिंदी में — lead_sources_en के समान क्रम व "
-                          "संख्या; title एक-पंक्ति शीर्षक, summary उसी रिपोर्ट ने क्या बताया इसकी एक "
-                          "तथ्यात्मक पंक्ति (analysis की नकल नहीं)",
             "other_stories": "{headline, summary} की array हिंदी में — other_stories_en के हर शीर्षक के "
                              "लिए एक प्रविष्टि, उसी क्रम व संख्या में (खाली array न लौटाएँ)। ये मुख्य खबर "
                              "से अलग खबरें हैं: headline उसी शीर्षक का हिंदी रूप, summary उसी शीर्षक में जो "
                              "बताया गया है उसकी एक तथ्यात्मक पंक्ति — उससे आगे कुछ न जोड़ें",
+            "accountability_questions": "3-5 हिंदी सवालों/बिंदुओं की array — सरकार/प्रशासन की जवाबदेही "
+                                        "पर पैने सवाल; कवरेज में आलोचना हो तो हवाले से, वरना उपलब्ध तथ्यों "
+                                        "पर आधारित सवाल; संस्था-स्तर, नामित व्यक्ति पर मनगढ़ंत आरोप नहीं",
+            "sources_hi": "{title, summary} की array हिंदी में — lead_sources_en के समान क्रम व "
+                          "संख्या; title एक-पंक्ति शीर्षक, summary उसी रिपोर्ट ने क्या बताया इसकी एक "
+                          "तथ्यात्मक पंक्ति (analysis की नकल नहीं)",
+            "what_next": "1-2 हिंदी वाक्य — आगे की अपेक्षित प्रक्रिया या घटनाक्रम (जाँच/सुनवाई/अगला कदम), "
+                         "तथ्यात्मक व हवाले से; अपनी राय/उपदेश नहीं",
         },
     }
     return [{"role": "system", "content": system},
@@ -1302,36 +1322,49 @@ def _groq_call(api_key: str, model: str, messages: list[dict], max_tokens: int,
     """POST one chat-completion. Returns (parsed_json | None, http_status): 200 on success, the HTTP
     status on an HTTPError (e.g. 413 = over the TPM cap), or -1 on any other failure.
 
-    `extra` merges into the request body — `reasoning_effort` for the classifier, where a reasoning
-    model would otherwise spend the whole `max_tokens` thinking and return no JSON at all."""
+    `extra` merges into the request body — `reasoning_effort` on the gpt-oss reasoners, which
+    otherwise spend the `max_tokens` their ANSWER needs on thinking (see is_reasoning_model).
+
+    A 400 that names `extra` as unsupported retries ONCE without it, because a tuning parameter must
+    never be able to cost us the whole call: the classifier's 400 only degraded the page's watchdog
+    tier, but the same mistake on the detail pass would silently drop three sections. The retry does
+    NOT wait for a fresh TPM window — a request Groq rejected as malformed never reached the model
+    and so burned no tokens, and sleeping 65s here would buy an Actions minute for nothing."""
     global _LAST_GROQ_AT
-    _wait_for_fresh_window()
-    _LAST_GROQ_AT = time.monotonic()
-    payload = json.dumps({
+
+    def post(body: dict) -> tuple[dict | None, int]:
+        req = urllib.request.Request(
+            f"{GROQ_BASE}/chat/completions", data=json.dumps(body).encode(),
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
+                     "User-Agent": GROQ_UA}, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                payload = json.loads(resp.read())
+            content = payload["choices"][0]["message"]["content"]
+            print(f"  Groq model {model} responded ({len(content)} chars, max_tokens={max_tokens})")
+            return json.loads(content), 200
+        except urllib.error.HTTPError as exc:
+            print(f"  ! Groq HTTP {exc.code}: {exc.read()[:200]!r}", file=sys.stderr)
+            return None, exc.code
+        except Exception as exc:
+            print(f"  ! Groq call failed: {exc}", file=sys.stderr)
+            return None, -1
+
+    base = {
         "model": model,
         "messages": messages,
         "temperature": 0.35,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
-        **(extra or {}),
-    }).encode()
-    req = urllib.request.Request(
-        f"{GROQ_BASE}/chat/completions", data=payload,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
-                 "User-Agent": GROQ_UA}, method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            body = json.loads(resp.read())
-        content = body["choices"][0]["message"]["content"]
-        print(f"  Groq model {model} responded ({len(content)} chars, max_tokens={max_tokens})")
-        return json.loads(content), 200
-    except urllib.error.HTTPError as exc:
-        print(f"  ! Groq HTTP {exc.code}: {exc.read()[:200]!r}", file=sys.stderr)
-        return None, exc.code
-    except Exception as exc:
-        print(f"  ! Groq call failed: {exc}", file=sys.stderr)
-        return None, -1
+    }
+    _wait_for_fresh_window()
+    _LAST_GROQ_AT = time.monotonic()
+    data, code = post({**base, **(extra or {})})
+    if data is None and code == 400 and extra:
+        print(f"  ! retrying without {sorted(extra)} — the model rejected it", file=sys.stderr)
+        data, code = post(base)
+    return data, code
 
 
 def classify_key() -> str:
@@ -1372,14 +1405,24 @@ def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
     heads = [c.get("headline", "") for c in candidates[:CLASSIFY_HEADLINES]]
     if len(heads) < 2:
         return -1
+    if not api_key:
+        # Short-circuit: a keyless call can only ever 401. Without this it still returned -1, but only
+        # after two real HTTPS round trips (the model list, then the completion) — wasted seconds on
+        # every run with no classifier key configured, and the one place the unit tests touched the
+        # network. The keyword list decides, and says so.
+        print("  watchdog classifier: no key configured — WATCHDOG_KEYWORDS decides")
+        return -1
     messages = _classify_messages(heads)
     est = _messages_tokens(messages)
     print(f"  watchdog classifier: {len(heads)} headlines, est. {est} + {CLASSIFY_MAX_TOKENS} tokens")
-    # reasoning_effort=low because this is a one-line judgement and the model is a reasoner: left to
-    # itself it thinks until the token ceiling and returns nothing (HTTP 400 json_validate_failed).
-    # Groq ignores unknown fields on models that don't support it, so this is safe on any model.
-    data, code = _groq_call(api_key, classify_model(api_key), messages, CLASSIFY_MAX_TOKENS,
-                            extra={"reasoning_effort": "low"})
+    # reasoning_effort caps the thinking phase that ate this call's token ceiling on its very first
+    # run — but ONLY the reasoners accept the parameter, and classify_model() prefers an instruct
+    # model precisely so there is no thinking phase to cap. Sending it anyway is what broke the two
+    # runs after that fix: `HTTP 400 reasoning_effort is not supported with this model`, every run,
+    # so the classifier never once returned a verdict. Send it only where it means something.
+    model = classify_model(api_key)
+    extra = {"reasoning_effort": "low"} if is_reasoning_model(model) else None
+    data, code = _groq_call(api_key, model, messages, CLASSIFY_MAX_TOKENS, extra=extra)
     # EVERY exit says what happened. The first live run logged the request and then nothing at all,
     # because the parse-failure branch below returned -1 silently — so the run could not say whether
     # the call failed, the answer was unreadable, or the pool genuinely held no accountability story.
@@ -1423,9 +1466,9 @@ def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
     `source_objs` (the lead story's arc sources) are Hindi-titled by the AI to match the rendered cards."""
     model = groq_pick_model(api_key)
     max_tokens = GROQ_MAX_TOKENS
-    snippets, others, hist = 3, 4, None
+    snippets, hist = 3, None
     budget = TPM_BUDGET if budget is None else budget
-    messages = _groq_messages(clusters, points, snippets=snippets, others=others, history_max=hist,
+    messages = _groq_messages(clusters, points, snippets=snippets, history_max=hist,
                               source_objs=source_objs)
     # Preflight: shrink the request until the estimated prompt + output fits the TPM budget. On a
     # normal day the default already fits, so nothing is dropped; only a big enrichment day trims.
@@ -1434,8 +1477,6 @@ def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
             break
         if snippets:
             snippets = 0
-        elif others:
-            others = 0
         elif hist is None:
             hist = min(8, len(points)) or None
         elif hist and hist > 5:
@@ -1444,7 +1485,7 @@ def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
             max_tokens = 3500
         else:
             break
-        messages = _groq_messages(clusters, points, snippets=snippets, others=others,
+        messages = _groq_messages(clusters, points, snippets=snippets,
                                   history_max=hist, source_objs=source_objs)
     est = _messages_tokens(messages)
     print(f"  TPM: est. prompt {est} + max_tokens {max_tokens} = {est + max_tokens} "
@@ -1453,13 +1494,20 @@ def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
     data, code = _groq_call(api_key, model, messages, max_tokens)
     if data is None and code == 413:
         print("  ! Groq 413 — retrying once with a minimal request.", file=sys.stderr)
-        messages = _groq_messages(clusters, points, snippets=0, others=0,
+        messages = _groq_messages(clusters, points, snippets=0,
                                   history_max=min(8, len(points)) or None, source_objs=source_objs)
         data, _ = _groq_call(api_key, model, messages, 3500)
     return data
 
 
-GROQ_DETAIL_MAX_TOKENS = 2500   # four fields; far smaller than the write-up it accompanies
+# Four fields, still far smaller than the write-up it accompanies — but NOT as small as it looks.
+# gpt-oss-120b is a reasoner, so its thinking comes out of this same ceiling before a single character
+# of answer is written. At 2500 the model returned VALID JSON that simply stopped after three fields
+# (1495 chars, no truncation error) — the classic budget-pressure ending, and the third run in a row
+# where the LAST field of a schema went missing. 4000 + reasoning_effort=low attacks both halves:
+# less spent thinking, more left to answer. Still comfortably inside the cap — est. prompt ~1500 +
+# 4000 = ~5500 against GROQ_TPM_LIMIT 8000, and check_tpm.py prices it on every PR.
+GROQ_DETAIL_MAX_TOKENS = 4000
 
 
 def groq_detail(api_key: str, lead: dict, core: dict, clusters: list[dict],
@@ -1474,7 +1522,9 @@ def groq_detail(api_key: str, lead: dict, core: dict, clusters: list[dict],
     est = _messages_tokens(messages)
     print(f"  TPM (detail): est. prompt {est} + max_tokens {GROQ_DETAIL_MAX_TOKENS} = "
           f"{est + GROQ_DETAIL_MAX_TOKENS} (cap {GROQ_TPM_LIMIT})")
-    data, _ = _groq_call(api_key, groq_pick_model(api_key), messages, GROQ_DETAIL_MAX_TOKENS)
+    model = groq_pick_model(api_key)
+    extra = {"reasoning_effort": "low"} if is_reasoning_model(model) else None
+    data, _ = _groq_call(api_key, model, messages, GROQ_DETAIL_MAX_TOKENS, extra=extra)
     if not isinstance(data, dict):
         print("  ! detail pass failed — publishing the core story without the जवाबदेही/आगे क्या/"
               "यह भी ब्रेकिंग sections", file=sys.stderr)

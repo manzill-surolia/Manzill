@@ -20,7 +20,10 @@ Every case here is a real failure the live page shipped, not a hypothetical:
 """
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
+import json
 import unittest
 from datetime import timedelta
 from pathlib import Path
@@ -452,6 +455,117 @@ class TestDetailPassScope(unittest.TestCase):
     def test_an_empty_other_stories_array_is_discouraged(self):
         _, user = self.prompt()
         self.assertIn("खाली array न लौटाएँ", user)
+
+    def test_other_stories_is_asked_for_FIRST(self):
+        """Field order is load-bearing. Three runs, three times the LAST field of a schema went
+        missing — the single-call schema lost its final four, then pass 3 lost other_stories twice,
+        each time returning valid JSON that simply stopped early. So the field with the worst record
+        is written first and the cheapest one to lose sits last."""
+        _, user = self.prompt()
+        schema = json.loads(user)["output_schema"]
+        self.assertEqual(list(schema)[0], "other_stories")
+        self.assertEqual(list(schema)[-1], "what_next")
+
+    def test_the_write_up_pass_does_not_pay_for_secondary_headlines(self):
+        """Pass 3 owns the secondary cards; pass 2's schema has not asked for them since the split, so
+        sending them there spent prompt tokens — in the tightest budget of the three — on input the
+        model had no way to use."""
+        lead = cluster(["Power outage at Jaipur's Janana Hospital disrupts surgeries"], ["Bhaskar"])
+        other = cluster(["Jaipur Metro Phase 2 construction starts in Rajasthan"], ["NDTV"])
+        user = json.loads(bn._groq_messages([lead, other], [])[1]["content"])
+        self.assertNotIn("other_stories_en", user)
+        self.assertNotIn("other_stories", user["output_schema"])
+
+    def test_the_detail_pass_has_room_to_finish(self):
+        """gpt-oss-120b is a reasoner, so its thinking comes out of the same ceiling as its answer.
+        At 2500 it returned valid JSON that stopped after three fields."""
+        self.assertGreaterEqual(bn.GROQ_DETAIL_MAX_TOKENS, 4000)
+        est = bn._messages_tokens(bn._groq_detail_messages(
+            cluster(["Power outage at Jaipur's Janana Hospital disrupts surgeries"], ["Bhaskar"]),
+            {"lead_headline": "क"*60, "analysis": "क"*900, "key_facts": ["क"*90]*8}))
+        self.assertLessEqual(est + bn.GROQ_DETAIL_MAX_TOKENS, bn.GROQ_TPM_LIMIT)
+
+
+class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
+    """`reasoning_effort` is NOT the harmless no-op an earlier comment claimed: Groq answers
+    `HTTP 400 reasoning_effort is not supported with this model`. It went to the classifier, which
+    deliberately prefers a llama INSTRUCT model — so every classifier call 400'd and the watchdog
+    tier ran on keywords alone for two days, while the gpt-oss reasoner that actually needed its
+    thinking capped never got it."""
+
+    def test_only_the_reasoners_take_the_parameter(self):
+        self.assertTrue(bn.is_reasoning_model("openai/gpt-oss-120b"))
+        self.assertTrue(bn.is_reasoning_model("openai/gpt-oss-20b"))
+        for instruct in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant", ""):
+            self.assertFalse(bn.is_reasoning_model(instruct))
+
+    def test_the_classifier_sends_it_only_to_a_model_that_accepts_it(self):
+        seen = {}
+        real_call, real_model = bn._groq_call, bn.classify_model
+        try:
+            bn._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")), ({"index": -1}, 200))[1]
+            cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(["a headline", "b headline"])]
+            for model, expected in (("llama-3.3-70b-versatile", None),
+                                    ("openai/gpt-oss-120b", {"reasoning_effort": "low"})):
+                bn.classify_model = lambda key, m=model: m
+                with contextlib.redirect_stdout(io.StringIO()):
+                    bn.groq_pick_watchdog("key", cands)
+                self.assertEqual(seen["extra"], expected, f"{model} got the wrong extra")
+        finally:
+            bn._groq_call, bn.classify_model = real_call, real_model
+
+    def test_a_rejected_parameter_costs_the_retry_not_the_call(self):
+        """A tuning parameter must never be able to lose the whole response. On the classifier a 400
+        only degraded the watchdog tier; the same mistake on the detail pass would silently drop
+        three sections of the page."""
+        bodies, real_open = [], bn.urllib.request.urlopen
+
+        class Resp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return json.dumps(
+                {"choices": [{"message": {"content": '{"index": 1, "why": "ok"}'}}]}).encode()
+
+        def fake_open(req, timeout=None):
+            bodies.append(json.loads(req.data))
+            if len(bodies) == 1:
+                raise bn.urllib.error.HTTPError(
+                    req.full_url, 400, "Bad Request", {},
+                    io.BytesIO(b'{"error":{"message":"`reasoning_effort` is not supported"}}'))
+            return Resp()
+
+        try:
+            bn.urllib.request.urlopen = fake_open
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                data, code = bn._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
+        finally:
+            bn.urllib.request.urlopen = real_open
+
+        self.assertEqual((data, code), ({"index": 1, "why": "ok"}, 200), "the answer still arrives")
+        self.assertEqual(len(bodies), 2, "exactly one retry")
+        self.assertIn("reasoning_effort", bodies[0])
+        self.assertNotIn("reasoning_effort", bodies[1], "the retry drops the rejected parameter")
+        self.assertEqual(bodies[1]["max_tokens"], 300, "and changes nothing else")
+
+    def test_the_retry_does_not_burn_a_pacing_window(self):
+        """A request Groq rejected as malformed never reached the model, so it spent no tokens —
+        sleeping 65s before retrying would buy an Actions minute for nothing."""
+        sleeps, real_sleep = [], bn.time.sleep
+        real_open, gap = bn.urllib.request.urlopen, bn.GROQ_PASS_GAP_SECONDS
+
+        def fake_open(req, timeout=None):
+            raise bn.urllib.error.HTTPError(req.full_url, 400, "Bad", {}, io.BytesIO(b"{}"))
+
+        try:
+            bn.time.sleep, bn.GROQ_PASS_GAP_SECONDS = sleeps.append, 65
+            bn.urllib.request.urlopen, bn._LAST_GROQ_AT = fake_open, bn.time.monotonic()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                bn._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
+        finally:
+            bn.time.sleep, bn.GROQ_PASS_GAP_SECONDS = real_sleep, gap
+            bn.urllib.request.urlopen, bn._LAST_GROQ_AT = real_open, None
+
+        self.assertEqual(len(sleeps), 1, "one pacing wait for the pass, none for the retry")
 
 
 class TestClassifierAlwaysSpeaks(unittest.TestCase):

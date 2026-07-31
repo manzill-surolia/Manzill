@@ -54,8 +54,12 @@ an operator guide.
   — leads over better-covered ordinary news, unless an ordinary story out-covers it by
   `WATCHDOG_OVERRIDE_RATIO` (3x distinct outlets). Coverage breadth measures what is *talked about*
   most, not what *matters* most: a ₹1 lakh ACB bribery trap on an ADM's PA carried two outlets
-  against a domestic murder's three and never left the secondary pool. This keyword list is now the
-  FALLBACK behind the classifier above, not the primary signal.
+  against a domestic murder's three and never left the secondary pool. This keyword list is meant to
+  be the FALLBACK behind the classifier above, not the primary signal — but note that for the first
+  two days after the classifier shipped it was the *only* signal, because every classifier call
+  failed with `HTTP 400 reasoning_effort is not supported with this model` and no exit path logged
+  it. Both are fixed; treat a live log line naming the classifier's verdict as the proof that the
+  AI tier is actually running.
   A hard **political gate** (`filter_political`/`is_political`, `POLITICAL_KEYWORDS`) governed this
   until it was removed: it cut ~106 Jaipur clusters to ONE on an ordinary day, and a one-story race
   cannot rotate, so the page camped on one headline for a day and a half.

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import importlib.util
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -37,7 +37,11 @@ def _load(name: str, mod_name: str):
 
 bn = _load("build_breaking_news.py", "bn_selection_under_test")
 
-NOW = datetime(2026, 7, 30, 14, 0, tzinfo=timezone.utc)
+# Relative to the real clock, never a fixed date. _finalize_cluster computes `fresh` against
+# now_utc(), so a hardcoded NOW quietly ages: these fixtures passed CI the day they were written and
+# failed 20h later (FRESH_LEAD_HOURS), when every cluster went stale, lead_candidates came back empty
+# and six tests fell over on a code path that was never broken.
+NOW = bn.now_utc()
 
 # The five clusters the one NSUI protest actually fragmented into, by their published titles.
 NSUI_TITLES = [

@@ -37,7 +37,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -46,7 +46,6 @@ try:
     from zoneinfo import ZoneInfo
     IST = ZoneInfo("Asia/Kolkata")
 except Exception:  # pragma: no cover - fallback if tzdata unavailable
-    from datetime import timedelta
     IST = timezone(timedelta(hours=5, minutes=30), name="IST")
 
 # --------------------------------------------------------------------------- #
@@ -78,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "42"
+RENDER_VERSION = "43"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -263,6 +262,11 @@ TERM_HI = {
 # Feeds & scoring
 # --------------------------------------------------------------------------- #
 GNEWS = "https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+# The HINDI edition of the same search. `ceid=IN:en` above returns Google News's ENGLISH edition and
+# nothing else, which is why Dainik Bhaskar, Rajasthan Patrika, Amar Ujala and News18 Rajasthan had
+# never once appeared on this page: HINDI_SOURCE has mapped them all along, but the feed could not
+# return them. (The one "Bhaskar" in the whole archive is `Bhaskar English`, its English edition.)
+GNEWS_HI = "https://news.google.com/rss/search?q={q}&hl=hi&gl=IN&ceid=IN:hi"
 # The beat is JAIPUR, whatever is happening. Queries are anchored to Jaipur so the feed stays local,
 # and exactly ONE gate applies to the lead race — the locality gate (is_local). There is no topic
 # filter: crime, civic, courts, administration and politics are all eligible, and the lead is simply
@@ -301,6 +305,21 @@ ARCHIVAL_QUERIES = [
     "OR election OR JDA OR \"nagar nigam\") when:30d",
 ]
 
+# HINDI-edition queries — the Jaipur local press (भास्कर, पत्रिका, अमर उजाला, राजस्थान न्यूज़18).
+# Devanagari on purpose: an English query against the Hindi edition returns little, because the
+# edition indexes what those outlets actually publish.
+#
+# These clusters are SOURCE-SIDE ONLY — see `hindi_only` in _finalize_cluster. They never enter the
+# lead race, because a Hindi headline and an English headline of the same event share almost no
+# tokens, so merge_events()/_headlines_link() cannot fold them and the same story would lead twice.
+# They DO compete for यह भी ब्रेकिंग, which is where these outlets' bylines become visible, and their
+# titles are already Devanagari so they need no AI translation.
+HINDI_QUERIES = [
+    "जयपुर समाचार when:1d",
+    "जयपुर (पुलिस OR प्रशासन OR भ्रष्टाचार OR घोटाला OR जांच OR अदालत) when:2d",
+    "जयपुर (विरोध OR प्रदर्शन OR धरना OR हड़ताल OR आंदोलन) when:2d",
+]
+
 # --------------------------------------------------------------------------- #
 # Jaipur locality gate (Jaipur-only)
 # --------------------------------------------------------------------------- #
@@ -308,7 +327,10 @@ ARCHIVAL_QUERIES = [
 # "Jaipur …"-anchored, so keying on the city name covers the WHOLE city — no enumerated colony/
 # landmark list to maintain or keep in sync. `normalize()` keeps "jaipur" in the raw text (it is
 # only stripped for clustering, via STOPWORDS).
-JAIPUR_TERMS = {"jaipur", "jaipurite", "jaipurites"}
+# "जयपुर" is not decoration: the locality gate reads normalize()d text, and a Hindi-edition headline
+# spells the city in Devanagari, so without it every Hindi cluster failed is_jaipur() and was dropped
+# by filter_local() before it could reach a यह भी ब्रेकिंग card.
+JAIPUR_TERMS = {"jaipur", "jaipurite", "jaipurites", "जयपुर"}
 
 # NOTE: there is no topic GATE. A POLITICAL_KEYWORDS list used to decide which Jaipur stories were
 # allowed to lead (politics only, everything else dropped), which is why a quiet political day left
@@ -564,7 +586,12 @@ STOPWORDS = set(
     "the a an of to in on for and or with at by from as is are was were be been "
     "over after amid new latest news update jaipur rajasthan india said says say "
     "will has have had its it this that these those into out up down off near "
-    "day today man woman year old two three four five".split()
+    "day today man woman year old two three four five "
+    # Hindi function words + the Devanagari spellings of the words already stopped above. Without
+    # these, "में/से/के/की/और/पर" are the tokens two unrelated Hindi headlines most reliably share,
+    # which is exactly how a jaccard threshold welds unrelated stories together.
+    "में से के की का को और पर है हैं था थे ने कि जो यह वह इस उस एक दो तीन नहीं भी तक हुई हुए हुआ "
+    "जयपुर राजस्थान समाचार खबर आज नई नए बड़ा बड़ी लिए साथ बाद".split()
 )
 
 USER_AGENT = (
@@ -622,7 +649,13 @@ def fmt_ist(dt: datetime) -> str:
 
 
 def normalize(text: str) -> str:
-    return re.sub(r"[^a-z0-9 ]+", " ", text.lower()).strip()
+    """Lowercase and strip to letters/digits/spaces — Latin AND Devanagari.
+
+    Devanagari has to survive: a Hindi-edition headline used to normalize to the EMPTY string, so
+    gather_items() dropped every one of them on its `if not key` guard and keywords() returned an
+    empty set — the Hindi feed looked wired up and delivered nothing. Latin-only text is unaffected,
+    since it contains no Devanagari to keep."""
+    return re.sub(r"[^a-z0-9ऀ-ॿ ]+", " ", text.lower()).strip()
 
 
 def keywords(text: str) -> set[str]:
@@ -725,8 +758,8 @@ def clean_summary(raw: str | None) -> str:
     return re.sub(r"\s+", " ", text).strip()[:400]
 
 
-def fetch_feed(query: str, archival: bool = False) -> list[dict]:
-    url = GNEWS.format(q=urllib.request.quote(query))
+def fetch_feed(query: str, archival: bool = False, hindi: bool = False) -> list[dict]:
+    url = (GNEWS_HI if hindi else GNEWS).format(q=urllib.request.quote(query))
     try:
         raw = http_get(url)
     except (urllib.error.URLError, OSError, TimeoutError) as exc:
@@ -763,6 +796,9 @@ def fetch_feed(query: str, archival: bool = False) -> list[dict]:
                 # archival=True items come from the wider-window backfill queries: they seed the
                 # timeline/archive but are too old to lead or show as a "breaking" card.
                 "archival": archival,
+                # hindi=True items come from the Hindi edition. Unlike archival ones these ARE fresh,
+                # so age alone would let them lead — `hindi_only` is what holds them out of that race.
+                "hindi": hindi,
             }
         )
     return items
@@ -800,6 +836,11 @@ def gather_items() -> list[dict]:
         for it in fetch_feed(query, archival=True):
             consider(it)
         print(f"  feed +{len(seen) - before:3d} new · [backfill] {query[:52]}")
+    for query in HINDI_QUERIES:         # finally the Hindi edition (source-side only)
+        before = len(seen)
+        for it in fetch_feed(query, hindi=True):
+            consider(it)
+        print(f"  feed +{len(seen) - before:3d} new · [hindi] {query[:52]}")
     items = list(seen.values())
     items.sort(key=lambda x: x["published"], reverse=True)
     return items
@@ -848,6 +889,12 @@ def _finalize_cluster(cluster: dict) -> dict:
     cluster["press_release"] = is_press_release(cluster)  # corporate PR, not breaking news
     cluster["watchdog"] = is_watchdog(cluster)           # holds power to account — leads (see apply_lead)
     cluster["fresh"] = age_h <= FRESH_LEAD_HOURS     # lead/secondary eligibility (vs archive-only)
+    # Every item came from the Hindi edition, so nothing here can be token-matched against the
+    # English clusters — this story may well BE one of them in the other language. Barred from the
+    # lead race (lead_candidates) for exactly that reason; still eligible for यह भी ब्रेकिंग, which is
+    # where the Jaipur Hindi press finally gets a byline on the page. A MIXED cluster (a Hindi item
+    # that did token-match its way into an English one) is not hindi_only and leads normally.
+    cluster["hindi_only"] = all(i.get("hindi") for i in cluster["items"])
     # The lead is the Jaipur story the MOST outlets are covering — no topic gate. Coverage GOVERNS;
     # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are excluded
     # by the gate in apply_lead/order_secondary rather than scored down.
@@ -960,7 +1007,12 @@ def order_secondary(clusters: list[dict]) -> list[dict]:
 
     Same-event repeats of the lead are dropped: merge_events() already folds the fragments it can see,
     but the lead cluster grows again in enrich_lead() (web-enrichment runs after the merge), so a
-    secondary cluster can turn out to be the lead's own story only once the lead is final."""
+    secondary cluster can turn out to be the lead's own story only once the lead is final.
+
+    Hindi-edition clusters ARE allowed here, unlike in lead_candidates(). The asymmetry is deliberate:
+    a wrong same-event guess costs a duplicated secondary card, which is a blemish, whereas the same
+    guess in the lead race costs a duplicated front page. This is the section where भास्कर/पत्रिका
+    actually get a byline, and their headlines arrive in Devanagari already."""
     lead = clusters[0] if clusters else None
     return [c for c in clusters[1:]
             if c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")
@@ -994,8 +1046,10 @@ def lead_candidates(clusters: list[dict]) -> list[dict]:
     refused — promoting a stale one made build() abort the whole run, publishing nothing at all and
     not even refreshing the अंतिम जाँच heartbeat."""
     fresh = [c for c in clusters
-             if c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")]
-    return fresh or [c for c in clusters if c.get("fresh", True)]
+             if c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")
+             and not c.get("hindi_only")]
+    return fresh or [c for c in clusters
+                     if c.get("fresh", True) and not c.get("hindi_only")]
 
 
 def prefer_watchdog(candidates: list[dict]) -> list[dict]:
@@ -1378,30 +1432,68 @@ def classify_key() -> str:
     return ""
 
 
-def _classify_messages(headlines: list[str]) -> list[dict]:
-    """Messages for the watchdog pick. English and terse on purpose: this is an internal judgement,
-    never page content, and English tokenises a fraction of what the Hindi prompt costs."""
+def _classify_messages(headlines: list[str], signals: list[dict] | None = None) -> list[dict]:
+    """Messages for the lead pick. English and terse on purpose: this is an internal judgement, never
+    page content, and English tokenises a fraction of what the Hindi prompt costs.
+
+    `signals` (one dict per headline, from lead_signals) turns this from "which story holds power to
+    account?" into "…and should it lead right now?" — the rotation decision that used to belong to a
+    fixed clock in rotate_lead(). Omitted, the prompt degrades to the pure accountability question."""
     system = (
-        "You are the news editor of a Jaipur newspaper. From the numbered headlines, choose the ONE "
-        "that most holds government or public institutions to account: corruption, misuse of power, "
-        "official negligence or failure, a public service breaking down on citizens, or a court, "
-        "audit or commission acting against the state. A story counts even when it never uses those "
-        "words — a power cut that stops hospital surgeries, police clearing citizens off a road for a "
-        "VIP, an infection outbreak after government surgery, a trial stalled for want of a judge are "
-        "all accountability stories. Do NOT choose a routine government announcement or inauguration, "
-        "a crime between private individuals with no institutional failure, or a company press "
-        "release. Reply only as JSON: {\"index\": <number>, \"why\": \"<max 6 words>\"}. "
-        "Use index -1 if none qualifies."
+        "You are the news editor of a Jaipur newspaper choosing the ONE story to lead the front page "
+        "right now.\n"
+        "BEAT: Jaipur news that holds government or public institutions to account — corruption, "
+        "misuse of power, official negligence or failure, a public service breaking down on citizens, "
+        "or a court, audit or commission acting against the state. A story counts even when it never "
+        "uses those words — a power cut that stops hospital surgeries, police clearing citizens off a "
+        "road for a VIP, an infection outbreak after government surgery, a trial stalled for want of "
+        "a judge are all accountability stories. Do NOT choose a routine government announcement or "
+        "inauguration, a crime between private individuals with no institutional failure, or a "
+        "company press release."
     )
-    user = "\n".join(f"{i}. {h}" for i, h in enumerate(headlines))
+    if signals:
+        system += (
+            "\nEach headline carries facts about it. Weigh them in this order, after the beat:\n"
+            "- age_h: hours since the newest report. Prefer what is happening NOW.\n"
+            "- new_6h: reports filed in the last 6 hours. High = the story is still developing and "
+            "coverage is accelerating; this is the strongest signal that it is what the city is "
+            "following right now.\n"
+            "- outlets: how many outlets carry it. Breadth, not importance — a small story that holds "
+            "power to account still outranks a big ordinary one.\n"
+            "- led_h_ago / held_h: this story ALREADY led the page that recently, for that long. "
+            "new_since_led: reports filed since it last led.\n"
+            "ROTATION: a story that already led may lead again ONLY if it has genuinely moved on "
+            "since — new_since_led is meaningful, or it is the one hard-pressing story of the day. "
+            "Otherwise pick the freshest story that fits the beat, so the page keeps changing. "
+            "Nothing forces you either way; this judgement is yours alone."
+        )
+    system += (
+        "\nReply only as JSON: {\"index\": <number>, \"why\": \"<max 8 words>\"}. "
+        "Use index -1 if no story fits the beat."
+    )
+    if signals:
+        user = "\n".join(
+            f"{i}. {h}\n   {json.dumps({k: v for k, v in s.items() if v is not None})}"
+            for i, (h, s) in enumerate(zip(headlines, signals))
+        )
+    else:
+        user = "\n".join(f"{i}. {h}" for i, h in enumerate(headlines))
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
-    """Index into `candidates` of the story that most holds power to account, or -1.
+def groq_pick_lead(api_key: str, candidates: list[dict],
+                   archive: dict | None = None, now: datetime | None = None) -> int:
+    """Index into `candidates` of the story that should LEAD the page right now, or -1.
 
-    Failure of any kind returns -1, which just means the keyword list decides on its own — the page
-    must never depend on this call succeeding."""
+    This is the editor, not just a topic classifier. Given `archive` and `now` it also sees each
+    candidate's rotation facts (lead_signals) — freshness, whether coverage is still arriving, and
+    whether the page already ran this story — and makes the rotation call itself. That decision used
+    to sit in rotate_lead() on a fixed 6-hour cooldown, which had no idea whether a story had
+    developed: on 31 Jul it discarded a correct pick (the Kuchaman eye-infection story) purely
+    because that story had led 3.8h earlier.
+
+    Failure of any kind returns -1. The caller then falls back to the mechanical rotation, which is
+    what keeps a no-AI run (--no-ai, no key, Groq down) from freezing on one headline."""
     heads = [c.get("headline", "") for c in candidates[:CLASSIFY_HEADLINES]]
     if len(heads) < 2:
         return -1
@@ -1409,12 +1501,14 @@ def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
         # Short-circuit: a keyless call can only ever 401. Without this it still returned -1, but only
         # after two real HTTPS round trips (the model list, then the completion) — wasted seconds on
         # every run with no classifier key configured, and the one place the unit tests touched the
-        # network. The keyword list decides, and says so.
-        print("  watchdog classifier: no key configured — WATCHDOG_KEYWORDS decides")
+        # network. The mechanical rotation decides, and says so.
+        print("  lead editor: no key configured — mechanical rotation decides")
         return -1
-    messages = _classify_messages(heads)
+    signals = ([lead_signals(c, archive, now) for c in candidates[:CLASSIFY_HEADLINES]]
+               if archive is not None and now is not None else None)
+    messages = _classify_messages(heads, signals)
     est = _messages_tokens(messages)
-    print(f"  watchdog classifier: {len(heads)} headlines, est. {est} + {CLASSIFY_MAX_TOKENS} tokens")
+    print(f"  lead editor: {len(heads)} headlines, est. {est} + {CLASSIFY_MAX_TOKENS} tokens")
     # reasoning_effort caps the thinking phase that ate this call's token ceiling on its very first
     # run — but ONLY the reasoners accept the parameter, and classify_model() prefers an instruct
     # model precisely so there is no thinking phase to cap. Sending it anyway is what broke the two
@@ -1429,23 +1523,31 @@ def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
     # The page was fine either way (the keyword list decides on -1), but a signal that fails
     # invisibly cannot be tuned, and this one is meant to be tuned by reading the log.
     if not isinstance(data, dict):
-        print(f"  watchdog classifier: no verdict (HTTP {code}) — WATCHDOG_KEYWORDS decides")
+        print(f"  lead editor: no verdict (HTTP {code}) — mechanical rotation decides")
         return -1
     raw = data.get("index")
     try:
         idx = int(raw)
     except (TypeError, ValueError):
-        print(f"  watchdog classifier: unreadable index {raw!r} in {str(data)[:120]!r} — "
-              "WATCHDOG_KEYWORDS decides")
+        print(f"  lead editor: unreadable index {raw!r} in {str(data)[:120]!r} — "
+              "mechanical rotation decides")
         return -1
     if not 0 <= idx < len(heads):
-        print(f"  watchdog classifier: no accountability story in the pool (index {idx})")
+        print(f"  lead editor: no story fits the beat (index {idx}) — mechanical rotation decides")
         return -1
     # NOT _ai_str: that runs to_hindi(), which strips Latin for the Devanagari-only page — and the
-    # classifier answers in English, so the reason logged as '' even on a successful pick. This never
+    # editor answers in English, so the reason logged as '' even on a successful pick. This never
     # reaches the page; it exists to be read in the Actions log.
     why = str(data.get("why") or "").strip()[:48]
-    print(f"  watchdog classifier: #{idx} — {why!r} {heads[idx][:64]!r}")
+    print(f"  lead editor: #{idx} — {why!r} {heads[idx][:64]!r}")
+    # Nothing now stops the editor re-picking the same story indefinitely (that was the explicit
+    # choice: no mechanical ceiling). So make a repeat VISIBLE — a freeze has to be readable in the
+    # log even when nothing prevents it.
+    if signals:
+        s = signals[idx]
+        if s.get("led_h_ago") is not None:
+            print(f"  lead editor: this story already led {s['led_h_ago']}h ago "
+                  f"({s.get('new_since_led') or 0} new report(s) since)")
     return idx
 
 
@@ -1683,6 +1785,47 @@ def matching_stories(archive: dict, cluster: dict) -> list[dict]:
         if _headlines_link(heads, archived, EVENT_MIN_SHARED):
             out.append(story)
     return out
+
+
+def lead_signals(cluster: dict, archive: dict, now: datetime) -> dict:
+    """The rotation facts about one candidate, for the AI editor to weigh (see groq_pick_lead).
+
+    This is what turns a one-shot "which story holds power to account?" classifier into an editor
+    that can also answer "…and should it lead RIGHT NOW?". Every value is derived, not guessed:
+
+    - `age_h`        — hours since the newest article. Freshness.
+    - `outlets`      — distinct outlets covering it. Breadth.
+    - `new_6h`       — archived points filed in the last six hours. This is the "is it still moving?"
+                       signal, and the agreed stand-in for "most searched": there is no search-volume
+                       feed anywhere in this pipeline, and coverage ACCELERATION is the observable
+                       that actually tracks a story blowing up.
+    - `new_since_led`— points filed since it last led. A story the page already ran earns the slot
+                       back by having genuinely moved on, not by waiting out a clock.
+    - `led_h_ago` / `held_h` — what the page has already shown, and for how long.
+
+    Hours are rounded to keep the prompt cheap; `led_h_ago` is None for a story that has never led."""
+    stories = matching_stories(archive, cluster)
+    newest = max((i["published"] for i in cluster["items"]), default=now)
+    points = [p for s in stories for p in s.get("points", [])]
+
+    last_led = max((s.get("last_led") for s in stories if s.get("last_led")), default=None)
+    led_since = min((s.get("led_since") for s in stories if s.get("led_since")), default=None)
+
+    def _newer_than(iso: str | None) -> int:
+        if not iso:
+            return len(points)
+        return sum(1 for p in points if (p.get("iso") or "") > iso)
+
+    six_h_ago = (now - timedelta(hours=6)).isoformat()
+    return {
+        "age_h": round(max((now - newest).total_seconds() / 3600, 0.0), 1),
+        "outlets": cluster.get("sources", 0),
+        "new_6h": _newer_than(six_h_ago),
+        "new_since_led": _newer_than(last_led) if last_led else None,
+        "led_h_ago": round(_hours_since(last_led, now), 1) if last_led else None,
+        "held_h": round(_hours_since(led_since, now), 1) if led_since else None,
+        "watchdog_kw": bool(cluster.get("watchdog")),
+    }
 
 
 def lead_block_reason(story: dict | None, now: datetime,
@@ -2212,23 +2355,28 @@ def build() -> None:
         if clusters:
             clusters = [clusters[0]] + filter_local(clusters[1:])
     else:
-        # Ask the classifier which candidate holds power to account, and mark it. It runs before the
-        # lead is picked (that is the whole point) and only over clusters that could actually lead, so
-        # a stale or ceremonial story can't be nominated. A failure here changes nothing: the flag
-        # simply isn't set and WATCHDOG_KEYWORDS decides alone.
+        # The beat is JAIPUR, no topic gate: rank the fresh, non-ceremonial events — a protest, a
+        # crime, a court order or a civic failure are all eligible. With nothing fresh at all this
+        # comes back empty and we keep the last good page.
+        clusters = apply_lead(clusters)
+        # THE EDITOR PICKS THE LEAD. It sees only clusters that could legitimately lead (every gate
+        # above has already run) plus each one's rotation facts, and it answers both questions at
+        # once: which story holds power to account, and should it lead right now. Its choice is
+        # final — no tenure cap, no cooldown, no outlet-count ceiling overrides it.
+        pick = -1
         if use_ai and ai_watchdog_key:
             cands = lead_candidates(clusters)
-            pick = groq_pick_watchdog(ai_watchdog_key, cands)
+            pick = groq_pick_lead(ai_watchdog_key, cands, archive, now)
             if pick >= 0:
-                cands[pick]["watchdog"] = True
-                cands[pick]["watchdog_ai"] = True
-        # The beat is JAIPUR, no topic gate: lead with the most-covered fresh, non-ceremonial event,
-        # whether that is a protest, a crime, a court order or a civic failure. With nothing fresh at
-        # all we keep the last good page.
-        clusters = apply_lead(clusters)
-        # ...then rotate: the most-covered story keeps renewing its own freshness, so without a tenure
-        # cap it holds the top slot indefinitely and the page looks dead. A manual pin is exempt.
-        clusters = rotate_lead(clusters, archive, now)
+                chosen = cands[pick]
+                chosen["watchdog"] = chosen["watchdog_ai"] = True
+                clusters = [chosen] + [c for c in clusters if c is not chosen]
+        if pick < 0:
+            # No editor this run (--no-ai, no key, or the call failed//was unreadable). Fall back to
+            # the mechanical rotation — otherwise these runs have nothing at all to stop the
+            # most-covered story renewing its own freshness and holding the slot forever, which is
+            # the frozen page this whole design exists to prevent.
+            clusters = rotate_lead(clusters, archive, now)
     if not clusters:
         print("No fresh Jaipur lead; keeping last page (no commit).")
         return
@@ -3280,6 +3428,10 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 :root {
   --brand: #b71c1c;
   --brand-dark: #7f0000;
+  /* Lighter tint of --brand, for the SETTLED timeline steps. The newest step keeps the full --brand
+     plus its glow, so the chain now reads as one red family fading back in time instead of a red
+     head on an amber tail. Only .tl-item::before uses this; --accent stays amber everywhere else. */
+  --brand-soft: #e57373;
   --accent: #f5b400;
   --bg: #fafafa;
   --surface: #ffffff;
@@ -3685,7 +3837,7 @@ ul.timeline { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .tl-item::before {
   content: ""; position: absolute; left: -7px; top: 3px;
   width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); border: 2px solid var(--surface);
+  background: var(--brand-soft); border: 2px solid var(--surface);
 }
 /* newest development (TOP of the chain, since the list is newest-first) = the "live/developing"
    step — glowing pulse */

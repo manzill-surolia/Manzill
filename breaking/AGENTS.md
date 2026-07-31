@@ -15,18 +15,17 @@ civic, courts, administration and politics all compete on the same four tests:
 3. **reported by the most media players** — distinct outlet count governs the rank, recency only
    breaks ties;
 4. **watchdog news first** — among those candidates, a story that holds power to account leads
-   over better-covered ordinary news. **Groq pass 1 picks it** (`groq_pick_watchdog`,
-   key `GROQ_API_KEY_2`): it reads the candidate headlines and names the one most holding power to
-   account, because `WATCHDOG_KEYWORDS` alone cannot. On 31 Jul the pool held a power cut that
+   over better-covered ordinary news. **Groq pass 1 picks the lead outright** (`groq_pick_lead`,
+   key `GROQ_API_KEY_2`): it reads the candidate headlines *and each one's rotation facts* and names
+   the story to lead right now, because `WATCHDOG_KEYWORDS` alone cannot. On 31 Jul the pool held a power cut that
    stopped hospital surgeries, police clearing citizens off a road for a VIP, an eye-infection
    outbreak after government cataract surgery and a trial frozen four months for want of a judge —
    the keyword list scored all four False, because they describe accountability by its CONSEQUENCE
    and the list only knows its vocabulary. The page led with a toll-plaza announcement.
-   The classifier's verdict outranks a keyword match, and only a story with
-   `WATCHDOG_AI_OVERRIDE_OUTLETS` (8) distinct outlets takes the lead off it — a ratio is the wrong
-   shape when an accountability story often carries one outlet. A keyword-only match keeps the
-   softer `WATCHDOG_OVERRIDE_RATIO` (3x). **The call failing changes nothing**: no flag is set and
-   the keyword list decides alone, exactly as before.
+   **The editor's pick is final** — nothing mechanical overrides it, including
+   `WATCHDOG_AI_OVERRIDE_OUTLETS`, which now applies only on the no-AI fallback path along with the
+   keyword tier's `WATCHDOG_OVERRIDE_RATIO` (3x). **The call failing is safe**: `rotate_lead` and the
+   keyword list decide instead, exactly as before the editor existed.
    Corporate PR (`is_press_release` — appointments, launches, awards) never leads or fills a card.
 
 Coverage breadth answers "what is being talked about most", which is not "what matters most" — a
@@ -64,7 +63,7 @@ run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
 | `check_page.py` | CI gate: re-checks the written `index.html` against `page_contract`. |
 | `test_page_contract.py` | Unit tests for the contract and the Hindi sanitiser (`python -m unittest discover -s breaking -p 'test_*.py'`). |
 | `test_selection.py` | Unit tests for the beat, same-event merging and lead rotation (same runner). |
-| `check_tpm.py` | Groq TPM budget checker — prices the write-up AND the watchdog classifier together; run before shipping any prompt change. |
+| `check_tpm.py` | Groq TPM budget checker — prices all THREE passes separately against the 8000 cap; run before shipping any prompt change. |
 | `breaking-news.md` | Full spec + operator guide. |
 | `breaking-benchmark.md` | The golden "good-to-follow" worked example (a single lead story's chronology) + the standards the output must match. |
 | `breaking-cases.json` | The same two use cases in machine-readable form (a **reference**, not runtime-injected). |
@@ -84,8 +83,9 @@ backfill) → **drop digest/roundup items** (`is_roundup`,
 so unrelated stories never merge into one headline) → cluster → keep **Jaipur** stories (`is_local`,
 exactly `is_jaipur`) → **merge the clusters that are one event** (`merge_events`, so coverage breadth
 is counted per event) → pick a single fresh **lead** (`apply_lead`: the **most-covered** fresh,
-non-ceremonial cluster, watchdog news first — distinct source count governs, recency breaks ties) → **rotate the
-lead** (`rotate_lead`) so no one story monopolises the top slot. **Negativity
+non-ceremonial cluster, watchdog news first — distinct source count governs, recency breaks ties) →
+**the editor picks the lead** (`groq_pick_lead`, see below), falling back to `rotate_lead` when there
+is no AI. **Negativity
 is NOT decided by a keyword list** (the old `is_negative`/`NEGATIVE_KEYWORDS` selector was removed):
 the AI reads the chosen story's sources and, **when one of them challenges the government/system**
 (delay/cost/criticism/failure/protest), **adopts that source's angle and tone** for the headline and
@@ -102,13 +102,56 @@ stays eligible to lead for `FRESH_LEAD_HOURS` (20) so a day-old one-off ages out
 unchanged → skip" gate is overridden once the page is older than `MAX_STALE_HOURS` (3) so it never
 freezes on a stale lead.
 
-**Lead rotation (`rotate_lead`) — no story may camp on the front page.** Coverage breadth alone is
-self-perpetuating: the most-covered story keeps attracting new articles, each renewing its freshness,
-so it re-wins the lead every run. Left unbounded the Metro Phase-2 story led for **29 hours straight**
-with only its wording changing. So a story may hold the top slot for at most `LEAD_MAX_HOURS` (6) of
-**wall-clock** time (not runs — the cron is throttled hard), after which the next eligible cluster is
-promoted; a demoted story then waits `LEAD_COOLDOWN_HOURS` (6) before it may lead again. If *every*
-candidate is capped or cooling down the current lead is kept — a repeated headline beats a blank page.
+**THE EDITOR PICKS THE LEAD (`groq_pick_lead`) — and nothing mechanical overrides it.** Pass 1 is not
+a topic classifier any more. It sees every cluster that could legitimately lead (all the gates below
+have already run) plus each one's rotation facts from `lead_signals()` — `age_h`, `outlets`,
+`new_6h`, `new_since_led`, `led_h_ago`, `held_h` — and answers both questions at once: which story
+holds power to account, *and* should it lead right now. Its choice is final: no tenure cap, no
+cooldown, no outlet-count ceiling. This was a deliberate call by the site owner, made against the
+alternative of a 12h backstop.
+
+`new_6h` (reports filed in the last six hours) is the stand-in for "what is most searched". There is
+no search-volume feed anywhere in this pipeline and Google News RSS carries none; coverage
+**acceleration** is the observable that actually tracks a story blowing up. Don't add a Google Trends
+dependency without re-reading that trade-off.
+
+**Nothing now prevents a frozen page — so it has to be visible.** When the editor re-picks a story
+that already led, the run logs `this story already led Nh ago (M new report(s) since)`. That line is
+the only warning you get; if you see it repeating across runs with `M` stuck at 0, the editor is
+camping and the prompt needs work.
+
+**`rotate_lead` is now the NO-AI fallback only.** `--no-ai`, no classifier key, or a failed/unreadable
+call, and the mechanical rotation below decides — because otherwise those runs have nothing at all to
+stop the most-covered story renewing its own freshness forever. Left unbounded the Metro Phase-2 story
+led for **29 hours straight** with only its wording changing. On that path a story may hold the top
+slot for at most `LEAD_MAX_HOURS` (6) of **wall-clock** time (not runs — the cron is throttled hard),
+after which the next eligible cluster is promoted; a demoted story then waits `LEAD_COOLDOWN_HOURS`
+(6) before it may lead again. If *every* candidate is capped or cooling down the current lead is kept
+— a repeated headline beats a blank page.
+
+**The Hindi edition is SOURCE-SIDE ONLY (`GNEWS_HI` / `HINDI_QUERIES` / `hindi_only`).** `GNEWS` is
+`ceid=IN:en` — Google News's **English** edition and nothing else. That single parameter is why दैनिक
+भास्कर, राजस्थान पत्रिका and अमर उजाला had never once appeared on this page: `HINDI_SOURCE` has mapped
+them all along, but the feed could not return them. (The only "Bhaskar" in the whole archive is
+`Bhaskar English`.) `GNEWS_HI` adds the `IN:hi` edition with **Devanagari** queries — an English query
+against it returns little, because that edition indexes what those outlets actually publish.
+
+A cluster whose every item came from that feed is `hindi_only`, and it is **barred from the lead
+race** (`lead_candidates`) while staying eligible for यह भी ब्रेकिंग (`order_secondary`). The
+asymmetry is the point: a Hindi headline and its English twin share almost no tokens, so
+`merge_events`/`_headlines_link` cannot fold them, and a wrong same-event guess costs a duplicated
+secondary card rather than a duplicated front page. **Cross-script event matching is unsolved here** —
+until it is, do not let `hindi_only` clusters lead.
+
+Three things had to change for Devanagari to survive at all, and all three were found by replaying
+the pipeline, not by reading it:
+
+1. `normalize()` keeps `[ऀ-ॿ]`. It used to strip to `[a-z0-9 ]`, so a Hindi headline normalized to
+   the **empty string** — `gather_items()` dropped every one on its `if not key` guard.
+2. `JAIPUR_TERMS` contains `जयपुर`. The locality gate reads normalized text, so without it
+   `filter_local()` deleted every Hindi cluster.
+3. `STOPWORDS` contains the Hindi function words (में/से/के/की/और/पर…). They are the tokens any two
+   Hindi headlines share, i.e. exactly how a jaccard threshold welds unrelated stories together.
 
 **Multi-day stories get a shorter cooldown, never a longer tenure.** A story out-covering its best
 rival by `LEAD_DOMINANT_RATIO` (1.5x distinct outlets) rests only `LEAD_DOMINANT_COOLDOWN_HOURS` (2)
@@ -285,7 +328,7 @@ A run makes **three** Groq requests, deliberately spaced `GROQ_PASS_GAP_SECONDS`
 
 | pass | what | max_tokens |
 |---|---|---|
-| 1 | `groq_pick_watchdog` — which candidate holds power to account | `CLASSIFY_MAX_TOKENS` 300 |
+| 1 | `groq_pick_lead` — which candidate leads, and whether it should lead NOW | `CLASSIFY_MAX_TOKENS` 300 |
 | 2 | `groq_analyze` — headline, body, key facts, timeline | `GROQ_MAX_TOKENS` 4500 |
 | 3 | `groq_detail` — जवाबदेही के सवाल, आगे क्या, स्रोत titles, यह भी ब्रेकिंग | `GROQ_DETAIL_MAX_TOKENS` 4000 |
 

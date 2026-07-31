@@ -40,14 +40,16 @@ an operator guide.
   business or politics — on three tests: **local** (`is_local`), **currently happening**
   (`fresh`, within `FRESH_LEAD_HOURS`) and **reported by the most media players** (`apply_lead`).
   Ceremonial/feel-good items and corporate PR (`is_press_release`) are kept out of the lead slot.
-- **A second Groq call picks the watchdog story (`groq_pick_watchdog`, key `GROQ_API_KEY_2`):** it
+- **A second Groq call picks the LEAD (`groq_pick_lead`, key `GROQ_API_KEY_2`):** it
   reads the candidate headlines and names the one most holding power to account. The keyword list
   below cannot do this — on 31 Jul it scored False on a power cut that stopped hospital surgeries,
   police clearing citizens off a road for a VIP, an eye-infection outbreak after government cataract
   surgery, and a trial frozen four months for want of a judge, because each describes accountability
-  by its consequence rather than by an accusing word. Its verdict outranks a keyword match; only a
-  story with `WATCHDOG_AI_OVERRIDE_OUTLETS` (8) outlets takes the lead off it. A failure of this call
-  changes nothing — the keyword list decides alone. It is **pass 1 of three**, each spaced 65s apart so
+  by its consequence rather than by an accusing word. It also sees each candidate's ROTATION facts
+  (`lead_signals`: freshness, outlets, reports filed in the last 6h, reports since it last led, how
+  long ago and for how long it led) and decides whether that story should lead **right now** —
+  **its pick is final**, with no tenure cap, cooldown or outlet ceiling over it. A failure of this
+  call is safe: `rotate_lead` and the keyword list decide instead. It is **pass 1 of three**, each spaced 65s apart so
   each gets its own tokens-per-minute window (all keys share one Groq org); see `breaking/AGENTS.md`.
 - **Watchdog news leads (`is_watchdog` / `prefer_watchdog`):** among those candidates, a story that
   holds power to account — corruption, state excess, official failure, oversight acting on the state
@@ -89,6 +91,12 @@ an operator guide.
   अनुसार", "विपक्ष ने कहा", "नागरिकों ने माँग की"); the page never adds its own opinion or takes a
   side for or against any party/authority. The `lead_headline` foregrounds the newest/biggest
   development, neutrally.
+- **The Hindi local press (`GNEWS_HI`):** `GNEWS` is `ceid=IN:en`, the ENGLISH edition, which is why
+  दैनिक भास्कर / राजस्थान पत्रिका / अमर उजाला never appeared on the page — `HINDI_SOURCE` mapped them
+  all along but the feed could not return them. A second feed queries the `IN:hi` edition in
+  Devanagari. Those clusters are **source-side only** (`hindi_only`): they fill यह भी ब्रेकिंग with
+  real Devanagari headlines and bylines, but never lead, because a Hindi headline and its English
+  twin share too few tokens for `merge_events` to fold them and the same story would lead twice.
 - **Coverage — Jaipur only:** the locality gate (`is_local` / `filter_local`) is now exactly
   `is_jaipur`, which keys on the **word "jaipur"** — a story must name Jaipur to be in scope, and
   out-of-Jaipur items are dropped. There is **no enumerated colony/landmark list**: because every

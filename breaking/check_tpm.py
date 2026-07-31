@@ -134,7 +134,12 @@ def main() -> int:
     # would be the wrong test once they no longer share a minute. What must hold is that no single
     # pass exceeds the cap, and that the pacing is actually configured to keep them apart.
     sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.CLASSIFY_HEADLINES
-    classify = bn._messages_tokens(bn._classify_messages(sample)) + bn.CLASSIFY_MAX_TOKENS
+    # WITH signals — the editor's prompt now carries a rotation-facts dict per headline, so pricing
+    # the bare headline list would underprice the request the generator actually sends.
+    sample_signals = [{"age_h": 23.5, "outlets": 12, "new_6h": 8, "new_since_led": 14,
+                       "led_h_ago": 18.5, "held_h": 6.5, "watchdog_kw": True}] * len(sample)
+    classify = (bn._messages_tokens(bn._classify_messages(sample, sample_signals))
+                + bn.CLASSIFY_MAX_TOKENS)
     detail = bn._messages_tokens(bn._groq_detail_messages(
         {"headline": bn.CLASSIFY_SAMPLE_HEADLINE, "items": []},
         {"lead_headline": bn.CLASSIFY_SAMPLE_HEADLINE,
@@ -144,7 +149,7 @@ def main() -> int:
     )) + bn.GROQ_DETAIL_MAX_TOKENS
 
     rc = _fmt(est, max_tokens, cap, budget, exact=False)
-    print(f"\n  pass 1 · watchdog classifier : {classify:>6}   (cap {cap}, margin {cap - classify:+})")
+    print(f"\n  pass 1 · lead editor        : {classify:>6}   (cap {cap}, margin {cap - classify:+})")
     print(f"  pass 2 · write-up            : {est + max_tokens:>6}   (cap {cap}, "
           f"margin {cap - est - max_tokens:+})")
     print(f"  pass 3 · detail              : {detail:>6}   (cap {cap}, margin {cap - detail:+})")

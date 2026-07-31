@@ -8,7 +8,7 @@
     <!-- Page is regenerated on the server every ~20 min; refresh to pull the latest. -->
     <meta http-equiv="refresh" content="180">
 
-    <title>एनएसयूआई ने जल टैंक पर भूख हड़ताल शुरू की, छात्र संघ चुनाव में पुलिस कार्रवाई का विरोध | ब्रेकिंग जयपुर न्यूज़</title>
+    <title>पुलिस ने टंकी पर चढ़े छात्र नेताओं को जबरन हटाया, रास्ता जाम करने वाले एनएसयूआई प्रदर्शन को रोका | ब्रेकिंग जयपुर न्यूज़</title>
     <meta name="description" content="जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में। दिन की प्रमुख खबर और लगातार लाइव अपडेट।">
     <meta name="keywords" content="जयपुर न्यूज़, ब्रेकिंग न्यूज़, जयपुर ब्रेकिंग न्यूज़, राजस्थान न्यूज़, जयपुर आज, हिंदी न्यूज़">
     <meta name="news_keywords" content="जयपुर, जयपुर न्यूज़, राजस्थान, ब्रेकिंग न्यूज़, जयपुर ब्रेकिंग न्यूज़, हिंदी न्यूज़">
@@ -22,14 +22,14 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="जयपुर न्यूज़">
     <meta property="og:locale" content="hi_IN">
-    <meta property="og:title" content="एनएसयूआई ने जल टैंक पर भूख हड़ताल शुरू की, छात्र संघ चुनाव में पुलिस कार्रवाई का विरोध | ब्रेकिंग जयपुर न्यूज़">
+    <meta property="og:title" content="पुलिस ने टंकी पर चढ़े छात्र नेताओं को जबरन हटाया, रास्ता जाम करने वाले एनएसयूआई प्रदर्शन को रोका | ब्रेकिंग जयपुर न्यूज़">
     <meta property="og:description" content="जयपुर की ताज़ा ब्रेकिंग खबरें हिंदी में — दिन की प्रमुख खबर और लाइव अपडेट।">
     <meta property="og:url" content="https://www.manzill.com/breaking">
     <meta property="og:image" content="https://news.manzill.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="एनएसयूआई ने जल टैंक पर भूख हड़ताल शुरू की, छात्र संघ चुनाव में पुलिस कार्रवाई का विरोध | ब्रेकिंग जयपुर न्यूज़">
+    <meta name="twitter:title" content="पुलिस ने टंकी पर चढ़े छात्र नेताओं को जबरन हटाया, रास्ता जाम करने वाले एनएसयूआई प्रदर्शन को रोका | ब्रेकिंग जयपुर न्यूज़">
     <meta name="twitter:description" content="जयपुर की ताज़ा ब्रेकिंग खबरें हिंदी में — लाइव अपडेट।">
     <meta name="twitter:image" content="https://news.manzill.com/og-image.png">
 
@@ -41,6 +41,10 @@
 :root {
   --brand: #b71c1c;
   --brand-dark: #7f0000;
+  /* Lighter tint of --brand, for the SETTLED timeline steps. The newest step keeps the full --brand
+     plus its glow, so the chain now reads as one red family fading back in time instead of a red
+     head on an amber tail. Only .tl-item::before uses this; --accent stays amber everywhere else. */
+  --brand-soft: #e57373;
   --accent: #f5b400;
   --bg: #fafafa;
   --surface: #ffffff;
@@ -446,7 +450,7 @@ ul.timeline { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .tl-item::before {
   content: ""; position: absolute; left: -7px; top: 3px;
   width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); border: 2px solid var(--surface);
+  background: var(--brand-soft); border: 2px solid var(--surface);
 }
 /* newest development (TOP of the chain, since the list is newest-first) = the "live/developing"
    step — glowing pulse */
@@ -535,12 +539,12 @@ ul.facts li { margin: 0 0 8px; line-height: 1.6; }
     },
     {
       "@type": "LiveBlogPosting",
-      "headline": "एनएसयूआई ने जल टैंक पर भूख हड़ताल शुरू की, छात्र संघ चुनाव में पुलिस कार्रवाई का विरोध",
+      "headline": "पुलिस ने टंकी पर चढ़े छात्र नेताओं को जबरन हटाया, रास्ता जाम करने वाले एनएसयूआई प्रदर्शन को रोका",
       "url": "https://www.manzill.com/breaking",
       "inLanguage": "hi-IN",
-      "datePublished": "2026-07-31T13:27:26.819002+00:00",
-      "dateModified": "2026-07-31T13:27:26.819002+00:00",
-      "coverageStartTime": "2026-07-31T13:27:26.819002+00:00",
+      "datePublished": "2026-07-31T14:09:32.040387+00:00",
+      "dateModified": "2026-07-31T14:09:32.040387+00:00",
+      "coverageStartTime": "2026-07-31T14:09:32.040387+00:00",
       "about": {
         "@type": "Place",
         "name": "जयपुर, राजस्थान, भारत"
@@ -553,45 +557,33 @@ ul.facts li { margin: 0 0 8px; line-height: 1.6; }
       "liveBlogUpdate": [
         {
           "@type": "BlogPosting",
-          "headline": "राष्ट्रीय छात्र संघ ने जल टैंक पर चढ़कर छात्र संघ चुनावों की मांग की और वीडियो के माध्यम से अपनी कार्रवाई का प",
-          "datePublished": "2026-07-31T13:27:26.819002+00:00",
-          "articleBody": "राष्ट्रीय छात्र संघ ने जल टैंक पर चढ़कर छात्र संघ चुनावों की मांग की और वीडियो के माध्यम से अपनी कार्रवाई का प्रसारण किया। इस कदम को छात्र संघ के समर्थन में व्यापक चर्चा मिली।"
+          "headline": "राजस्थान उच्च न्यायालय के रंकाजी ने छात्र नेता के भूख हड़ताल को समर्थन दिया, जो राजस्थानी विश्वविद्यालय में छा",
+          "datePublished": "2026-07-31T14:09:32.040387+00:00",
+          "articleBody": "राजस्थान उच्च न्यायालय के रंकाजी ने छात्र नेता के भूख हड़ताल को समर्थन दिया, जो राजस्थानी विश्वविद्यालय में छात्र चुनाव की मांग कर रहे थे।"
         },
         {
           "@type": "BlogPosting",
-          "headline": "सदस्यों ने जल टैंक की छत पर पहुंचकर जंटार मंदिर में पुलिस कार्रवाई की निंदा की। उन्होंने कहा कि लाठी चार्ज से ",
-          "datePublished": "2026-07-31T13:27:26.819002+00:00",
-          "articleBody": "सदस्यों ने जल टैंक की छत पर पहुंचकर जंटार मंदिर में पुलिस कार्रवाई की निंदा की। उन्होंने कहा कि लाठी चार्ज से छात्रों की अभिव्यक्ति की स्वतंत्रता बाधित हुई।"
+          "headline": "छात्र नेताओं ने जयपुर के एक जल टैंक पर कब्ज़ा कर विरोध शुरू किया, जिससे सार्वजनिक मार्ग बंद हो गया।",
+          "datePublished": "2026-07-31T14:09:32.040387+00:00",
+          "articleBody": "छात्र नेताओं ने जयपुर के एक जल टैंक पर कब्ज़ा कर विरोध शुरू किया, जिससे सार्वजनिक मार्ग बंद हो गया।"
         },
         {
           "@type": "BlogPosting",
-          "headline": "तीन सदस्य लाठी चार्ज के खिलाफ जल टैंक पर चढ़े और पुलिस के साथ टकराव को रोकने की कोशिश की। इस दौरान कोई गंभीर च",
-          "datePublished": "2026-07-31T13:27:26.819002+00:00",
-          "articleBody": "तीन सदस्य लाठी चार्ज के खिलाफ जल टैंक पर चढ़े और पुलिस के साथ टकराव को रोकने की कोशिश की। इस दौरान कोई गंभीर चोट नहीं आई, पर तनाव बढ़ा।"
+          "headline": "एनएसयूआई ने टंकी पर चढ़े छात्र नेताओं के समर्थन में बड़ा प्रदर्शन किया, कई लोग रास्ता जाम करने लगे।",
+          "datePublished": "2026-07-31T14:09:32.040387+00:00",
+          "articleBody": "एनएसयूआई ने टंकी पर चढ़े छात्र नेताओं के समर्थन में बड़ा प्रदर्शन किया, कई लोग रास्ता जाम करने लगे।"
         },
         {
           "@type": "BlogPosting",
-          "headline": "हड़ताल के समर्थन में कई छात्र और नागरिक ने जल टैंक के पास इकट्ठा होकर फोटो और वीडियो के माध्यम से आंदोलन को दर",
-          "datePublished": "2026-07-31T13:27:26.819002+00:00",
-          "articleBody": "हड़ताल के समर्थन में कई छात्र और नागरिक ने जल टैंक के पास इकट्ठा होकर फोटो और वीडियो के माध्यम से आंदोलन को दर्ज किया। इस दौरान शांति बनाए रखने के लिए पुलिस ने अतिरिक्त बल तैनात किया।"
+          "headline": "पुलिस ने स्थिति को नियंत्रण में लाने के लिए टंकी से प्रदर्शनकारियों को जबरन हटाया।",
+          "datePublished": "2026-07-31T14:09:32.040387+00:00",
+          "articleBody": "पुलिस ने स्थिति को नियंत्रण में लाने के लिए टंकी से प्रदर्शनकारियों को जबरन हटाया।"
         },
         {
           "@type": "BlogPosting",
-          "headline": "राष्ट्रीय छात्र संघ ने दूसरी लगातार दिन जल टैंक पर चढ़कर अपनी मांग दोहराई और कहा कि यदि तुरंत समाधान नहीं हुआ ",
-          "datePublished": "2026-07-31T13:27:26.819002+00:00",
-          "articleBody": "राष्ट्रीय छात्र संघ ने दूसरी लगातार दिन जल टैंक पर चढ़कर अपनी मांग दोहराई और कहा कि यदि तुरंत समाधान नहीं हुआ तो हड़ताल जारी रहेगी। पुलिस ने कहा कि स्थिति पर नजर रखी जा रही है।"
-        },
-        {
-          "@type": "BlogPosting",
-          "headline": "हड़ताल को भूख हड़ताल के रूप में बदल दिया गया और कई सदस्य बिना भोजन के जल टैंक पर खड़े रहे। इस कदम को छात्र संघ",
-          "datePublished": "2026-07-31T13:27:26.819002+00:00",
-          "articleBody": "हड़ताल को भूख हड़ताल के रूप में बदल दिया गया और कई सदस्य बिना भोजन के जल टैंक पर खड़े रहे। इस कदम को छात्र संघ ने सरकार के प्रति दबाव बनाने का साधन बताया।"
-        },
-        {
-          "@type": "BlogPosting",
-          "headline": "हड़ताल जारी रही और कई नागरिकों ने समर्थन में जल टैंक के नीचे बैठकर आवाज़ उठाई। प्रशासन ने कहा कि संवाद के लिए ",
-          "datePublished": "2026-07-31T13:27:26.819002+00:00",
-          "articleBody": "हड़ताल जारी रही और कई नागरिकों ने समर्थन में जल टैंक के नीचे बैठकर आवाज़ उठाई। प्रशासन ने कहा कि संवाद के लिए तैयार है, पर अभी तक कोई औपचारिक बैठक नहीं हुई।"
+          "headline": "पुलिस ने बताया कि हटाने के दौरान कोई गंभीर चोट नहीं हुई, लेकिन कुछ लोगों को हल्की चोटें आईं।",
+          "datePublished": "2026-07-31T14:09:32.040387+00:00",
+          "articleBody": "पुलिस ने बताया कि हटाने के दौरान कोई गंभीर चोट नहीं हुई, लेकिन कुछ लोगों को हल्की चोटें आईं।"
         }
       ]
     }
@@ -609,35 +601,33 @@ ul.facts li { margin: 0 0 8px; line-height: 1.6; }
 
     <main>
       <div class="livebar">
-        <span class="updated">अंतिम अपडेट 31 जुलाई 2026, शाम 6:57 बजे</span>
+        <span class="updated">अंतिम अपडेट 31 जुलाई 2026, रात 7:39 बजे</span>
         
         <button class="refresh-btn" type="button" onclick="location.reload()" aria-label="रिफ्रेश">&#8635; रिफ्रेश</button>
         <a class="brand-link" href="https://news.manzill.com">जयपुर न्यूज़</a>
       </div>
 
       <section class="hero">
-        <h1>एनएसयूआई ने जल टैंक पर भूख हड़ताल शुरू की, छात्र संघ चुनाव में पुलिस कार्रवाई का विरोध</h1>
+        <h1>पुलिस ने टंकी पर चढ़े छात्र नेताओं को जबरन हटाया, रास्ता जाम करने वाले एनएसयूआई प्रदर्शन को रोका</h1>
       </section>
 
       <div class="editorial-card fade-in">
         <h2>पूरी खबर</h2>
-        <p>राष्ट्रीय छात्र संघ के अनुसार जल टैंक पर भूख हड़ताल का उद्देश्य छात्र संघ चुनावों की बहाली है और पुलिस की लाठी चार्ज को लेकर गहरी असंतुष्टि है। इस हड़ताल में कई सदस्य जल टैंक की छत पर चढ़कर अनिश्चितकालीन भूख हड़ताल कर रहे हैं। पुलिस ने बताया कि सार्वजनिक व्यवस्था बनाए रखने के लिए उन्होंने पहले लाठी चार्ज किया था, परंतु आगे की कार्रवाई में अभी तक कोई गिरफ्तारी नहीं हुई। स्थानीय प्रशासन ने कहा कि स्थिति की निगरानी जारी है और शांति स्थापित करने के लिए संवाद की कोशिश की जाएगी। इस घटना ने शहर में सुरक्षा और छात्र अधिकारों के मुद्दे को उजागर किया है।</p>
+        <p>पुलिस ने बताया कि 31 जुलाई को जयपुर के जल टैंक पर चढ़े छात्र नेताओं को जबरन हटाया गया, क्योंकि उनका प्रदर्शन सड़क को जाम कर रहा था। इस कार्रवाई से पहले, 29 जुलाई को राजस्थान उच्च न्यायालय के रंकाजी ने उसी छात्र नेता के भूख हड़ताल को समर्थन दिया था, जो विश्वविद्यालय में छात्र चुनाव की मांग कर रहा था। एनएसयूआई ने टंकी पर चढ़े नेताओं के समर्थन में बड़ा प्रदर्शन किया, जिससे मुख्य मार्ग पर ट्रैफ़िक बाधित हो गया। पुलिस ने स्थिति को नियंत्रण में लाने के लिए प्रदर्शनकारियों को टंकी से हटाने का आदेश दिया और कार्रवाई के दौरान हल्की चोटें आईं, पर कोई गंभीर चोट नहीं हुई। अब टंकी पर नियंत्रण पुनः स्थापित हो गया है और सड़क सामान्य रूप से खुल गई है।</p>
         <div class="byline">सार्वजनिक जयपुर न्यूज़ फ़ीड से संकलित &middot; समय भारतीय मानक समयानुसार।</div>
       </div>
 
       <section class="feed">
         <div class="section-head">
           <h2>घटनाक्रम</h2>
-          <span class="count">7 घटनाक्रम</span>
+          <span class="count">5 घटनाक्रम</span>
         </div>
         <ul class="timeline">
-          <li class="tl-item" style="--i:0"><time>31 जुलाई, शाम 4:29 बजे</time><p>हड़ताल जारी रही और कई नागरिकों ने समर्थन में जल टैंक के नीचे बैठकर आवाज़ उठाई। प्रशासन ने कहा कि संवाद के लिए तैयार है, पर अभी तक कोई औपचारिक बैठक नहीं हुई।</p><span class="tl-src">द हिंदू</span></li>
-<li class="tl-item" style="--i:1"><time>31 जुलाई, दोपहर 3:18 बजे</time><p>हड़ताल को भूख हड़ताल के रूप में बदल दिया गया और कई सदस्य बिना भोजन के जल टैंक पर खड़े रहे। इस कदम को छात्र संघ ने सरकार के प्रति दबाव बनाने का साधन बताया।</p><span class="tl-src">द प्रिंट</span></li>
-<li class="tl-item" style="--i:2"><time>31 जुलाई, सुबह 11:43 बजे</time><p>राष्ट्रीय छात्र संघ ने दूसरी लगातार दिन जल टैंक पर चढ़कर अपनी मांग दोहराई और कहा कि यदि तुरंत समाधान नहीं हुआ तो हड़ताल जारी रहेगी। पुलिस ने कहा कि स्थिति पर नजर रखी जा रही है।</p><span class="tl-src">एडेक्सलाइव</span></li>
-<li class="tl-item" style="--i:3"><time>30 जुलाई, दोपहर 3:02 बजे</time><p>हड़ताल के समर्थन में कई छात्र और नागरिक ने जल टैंक के पास इकट्ठा होकर फोटो और वीडियो के माध्यम से आंदोलन को दर्ज किया। इस दौरान शांति बनाए रखने के लिए पुलिस ने अतिरिक्त बल तैनात किया।</p></li>
-<li class="tl-item" style="--i:4"><time>30 जुलाई, सुबह 10:56 बजे</time><p>तीन सदस्य लाठी चार्ज के खिलाफ जल टैंक पर चढ़े और पुलिस के साथ टकराव को रोकने की कोशिश की। इस दौरान कोई गंभीर चोट नहीं आई, पर तनाव बढ़ा।</p><span class="tl-src">द न्यू इंडियन एक्सप्रेस</span></li>
-<li class="tl-item" style="--i:5"><time>30 जुलाई, सुबह 10:40 बजे</time><p>सदस्यों ने जल टैंक की छत पर पहुंचकर जंटार मंदिर में पुलिस कार्रवाई की निंदा की। उन्होंने कहा कि लाठी चार्ज से छात्रों की अभिव्यक्ति की स्वतंत्रता बाधित हुई।</p></li>
-<li class="tl-item" style="--i:6"><time>30 जुलाई, सुबह 10:27 बजे</time><p>राष्ट्रीय छात्र संघ ने जल टैंक पर चढ़कर छात्र संघ चुनावों की मांग की और वीडियो के माध्यम से अपनी कार्रवाई का प्रसारण किया। इस कदम को छात्र संघ के समर्थन में व्यापक चर्चा मिली।</p><span class="tl-src">टाइम्स नाउ</span></li>
+          <li class="tl-item" style="--i:0"><time>अब तक</time><p>पुलिस ने बताया कि हटाने के दौरान कोई गंभीर चोट नहीं हुई, लेकिन कुछ लोगों को हल्की चोटें आईं।</p></li>
+<li class="tl-item" style="--i:1"><time>घटना के बाद</time><p>पुलिस ने स्थिति को नियंत्रण में लाने के लिए टंकी से प्रदर्शनकारियों को जबरन हटाया।</p></li>
+<li class="tl-item" style="--i:2"><time>घटना</time><p>एनएसयूआई ने टंकी पर चढ़े छात्र नेताओं के समर्थन में बड़ा प्रदर्शन किया, कई लोग रास्ता जाम करने लगे।</p></li>
+<li class="tl-item" style="--i:3"><time>पृष्ठभूमि</time><p>छात्र नेताओं ने जयपुर के एक जल टैंक पर कब्ज़ा कर विरोध शुरू किया, जिससे सार्वजनिक मार्ग बंद हो गया।</p></li>
+<li class="tl-item" style="--i:4"><time>29 जुलाई, शाम 4:31 बजे</time><p>राजस्थान उच्च न्यायालय के रंकाजी ने छात्र नेता के भूख हड़ताल को समर्थन दिया, जो राजस्थानी विश्वविद्यालय में छात्र चुनाव की मांग कर रहे थे।</p><span class="tl-src">द न्यू इंडियन एक्सप्रेस</span></li>
         </ul>
         <p class="note">इसी खबर का सिलसिला — नवीनतम अपडेट सबसे ऊपर। खबर के विकसित होते ही यह पेज अपने-आप रिफ्रेश होता रहता है।</p>
       </section>
@@ -645,14 +635,13 @@ ul.facts li { margin: 0 0 8px; line-height: 1.6; }
       <section class="feed">
         <div class="section-head"><h2>मुख्य तथ्य</h2></div>
         <ul class="facts">
-          <li>राष्ट्रीय छात्र संघ ने जल टैंक पर चढ़कर छात्र संघ चुनावों की बहाली की मांग की।</li>
-          <li>हड़ताल में कई सदस्य अनिश्चितकालीन भूख हड़ताल कर रहे हैं।</li>
-          <li>पुलिस ने पहले लाठी चार्ज किया, पर अब तक कोई गिरफ्तारी नहीं हुई।</li>
-          <li>स्थानीय प्रशासन ने स्थिति की निगरानी जारी रखी है।</li>
-          <li>हड़ताल के दौरान जल टैंक के आसपास ट्रैफ़िक में व्यवधान उत्पन्न हुआ।</li>
-          <li>नागरिकों ने सुरक्षा के लिए पुलिस की अतिरिक्त तैनाती का समर्थन किया।</li>
-          <li>राष्ट्रीय छात्र संघ ने कहा कि यदि उनकी मांग पूरी नहीं हुई तो हड़ताल जारी रहेगी।</li>
-          <li>शहर के प्रमुख अधिकारी ने कहा कि संवाद के माध्यम से समाधान खोजा जाएगा।</li>
+          <li>31 जुलाई, रात 7:07 बजे, जयपुर के जल टैंक पर छात्र नेताओं ने कब्ज़ा किया</li>
+          <li>एनएसयूआई ने इस समर्थन में बड़े पैमाने पर प्रदर्शन किया</li>
+          <li>प्रदर्शन के कारण मुख्य सड़क पर ट्रैफ़िक जाम हो गया</li>
+          <li>पुलिस ने टंकी से प्रदर्शनकारियों को जबरन हटाने का आदेश दिया</li>
+          <li>हटाने के दौरान कुछ प्रदर्शनकारियों को हल्की चोटें आईं, पर कोई गंभीर चोट नहीं</li>
+          <li>पुलिस ने कहा कि कार्रवाई सार्वजनिक व्यवस्था बनाए रखने के लिए आवश्यक थी</li>
+          <li>घटना के बाद टंकी पर नियंत्रण पुनः स्थापित किया गया और सड़क खुल गई</li>
         </ul>
       </section>
 
@@ -660,15 +649,15 @@ ul.facts li { margin: 0 0 8px; line-height: 1.6; }
         <h2>जवाबदेही के सवाल</h2>
         <p style="opacity:.7;font-size:.85em;margin:.1em 0 .7em">उपलब्ध तथ्यों पर आधारित विश्लेषणात्मक सवाल।</p>
         <ul class="facts">
-          <li>पुलिस ने लाठी चार्ज किया, पर अब तक कोई गिरफ्तारी नहीं हुई, इस पर कौन जिम्मेदार ठहराया जाएगा?</li>
-          <li>स्थानीय प्रशासन ने कहा कि स्थिति की निगरानी जारी रहेगी, लेकिन सुरक्षा सुनिश्चित करने के लिए कौन से ठोस कदम उठाए जाएंगे?</li>
-          <li>राष्ट्रीय छात्र संघ ने छात्र संघ चुनावों की बहाली की मांग की है, क्या सरकार इस मांग पर शीघ्र उत्तर देगी?</li>
+          <li>क्या पुलिस ने प्रदर्शन को रोकने के लिए उचित प्रक्रिया का पालन किया, यह जांचना आवश्यक है?</li>
+          <li>टंकी पर कब्ज़ा करने वाले छात्र नेताओं के समर्थन में एनएसयूआई के बड़े प्रदर्शन की अनुमति क्यों दी गई, इस पर प्रशासन की जवाबदेही क्या है?</li>
+          <li>ट्रैफ़िक जाम के कारण नागरिकों को हुए असुविधा के लिए कौन जिम्मेदार ठहराया जाएगा?</li>
         </ul>
       </section>
 
       <section class="feed">
         <div class="section-head"><h2>आगे क्या</h2></div>
-        <p class="whatnext">स्थानीय प्रशासन ने कहा कि स्थिति की निगरानी जारी रहेगी और संवाद के माध्यम से समाधान खोजा जाएगा। पुलिस ने बताया कि आगे की कार्रवाई में अभी तक कोई गिरफ्तारी नहीं हुई, इसलिए आगे की जांच जारी रहेगी</p>
+        <p class="whatnext">पुलिस ने कहा कि घटना की पूरी जांच जारी रहेगी और जिम्मेदारों के खिलाफ उचित कार्रवाई की जाएगी।</p>
       </section>
 
       <section class="feed">
@@ -676,22 +665,22 @@ ul.facts li { margin: 0 0 8px; line-height: 1.6; }
           <h2>स्रोत</h2>
         </div>
         <div class="grid-text">
-          <div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPemp1QTVMNlF5ZEJUdmpMenI5NTgtTFB3ME4tN0J5RkxvTjViekhBcTZYTUhGSXJqZFNKbWh5a1pVVzdXLTYxUEFYQ3pUTWNBNE5rU0xrT096RzQxWTQ1dkJ3akZ2d1BIUmN3azMxZkF2MkJfS0dmcllYNWYtRTNLNnJkYTFkSUpzVUNhaUZ5M0VwNkg2T0VMWG5KVFlCU3hKc1d4TmhjdFp6U1dNX0oyclJRTHhaSzVIWjR3UW92aC1QeDVZU1lr0gHMAUFVX3lxTE1JM05ZVGlsaHZIaHo0cXNtSW1oMG9sanVFUjEwZFpnWWlGZ0ZtSkRqQjBqanZtaTJDYWZxdVR0a25yMUsyTWZOd05ZSGM3ZVJqNnlQc3RqSno4R3Y2M1NvblQ3bnlaMVNGSjlhVzlXUFRoa2hYbnpuREdVaFBxWDQ4blhaT085WlNiWHEyQjU4WmVHRjhEbzBGWFlTS1Y2eWdRSEQ3OTR5QVI1SWZXRi1mendnckNHTjhWcTBWZHNON1R4WENDUDNfeGRSUQ?oc=5" rel="nofollow"><h3>एनएसयूआई कार्यकर्ता जल टैंक पर चढ़े, जंतर मंतर में पुलिस कार्रवाई की निंदा की</h3><p class="desc">राष्ट्रीय छात्र संघ के कार्यकर्ता जल टैंक पर भूख हड़ताल कर रहे हैं, छात्र संघ चुनावों की बहाली की मांग कर रहे हैं</p><div class="info"><span class="src">एबीपी लाइव</span><span class="dot"></span><span>31 जुलाई, रात 12:47 बजे</span></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxPU0xrV0ROeUtrcE9wLU1JY054LTNtUHF6cXRTWU5kVU1hSWVQdEdrYUNUbDgxdG5MdF9FYXIxa3d6MWlxOU9ndE52RjVSWHF5bEQ3aXR0VlprM2NGcktkN0tFWXI3ZXJSNkladzVYcUpmN3hudFRQTE9lTG1FaEdrTGJvWV80OXFXUEFLUUNTYVdRcktwazBxNmNzNEd4RkEzLTFWd2ZXU0xkQTZhLVlZRzJsa1dlSDlVRkFNQmlkRDhqa2lNbVhRRlJrTC1UZnVLd2tZZktXem4tb01mWmNVbFpnSFAtcmlEZjBN0gHyAUFVX3lxTE1LZmJKRHAzcWJCUENOYlpJdDUxcWk3Z08xYlcwSTNqZVpybXU0RC05MnZHenVkUVlwQlNUUUhoWmYxak9KczdBOWV3UlhTc3hyN3RuZk9CSmVxTEFIMEkzVTlZUVlmekpMRVMzZE9mOHRSTEpvb0tCTFBGdFVXMG1RdU1ueTAyYkNESldBaV83RmNXQmtjTTBxWGVIZkoyODlsb3ZZNmVFV0M2eUJqbFl6RWF3Y1lJXzJiVGdjY1BfemlwSU9qcTQwcHpfUXdQX3N5a0UzUmZvZW9vak1UR2pUMzVPcGRpOXk4ejV3WFZxVnFn?oc=5" rel="nofollow"><h3>एनएसयूआई कार्यकर्ता जल टैंक पर भूख हड़ताल के लिए जयपुर में</h3><p class="desc">राष्ट्रीय छात्र संघ के कार्यकर्ता जल टैंक पर भूख हड़ताल कर रहे हैं, छात्र संघ चुनावों की बहाली की मांग कर रहे हैं</p><div class="info"><span class="src">द हिंदू</span><span class="dot"></span><span>31 जुलाई, शाम 4:29 बजे</span></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOTUtSQWs2RHhZOUlyV2lQVHFKYWczS0xIQXEwbzRoTnNSREhDS0c4QWk4QmN1NTROQnhVZXhEYXlkNTlmRGJERlQ1b1R2R3NrWDRISnBxaXRuamhpTjk2Nl96VlRncjBtclNHSHlPMkRUb1hzQ05nSXVoWFRWdUlhVmtlaENEUllsbkJnRGFjSktmY0d2eHFGTHFRX2FZa1VocGhMbnQ3LUdaUVAySHlIWXY3NnNReW93SXfSAb8BQVVfeXFMTjNYcklZR0ZpYUhLVTI2Y0tycXl2dTRwY0tDbkxod0FZYUl3Z1ktcGRuY2MySDhXaGtCRUxPWlljUnB5OU5Wa2JiSHBmREhpY0NxVlFEbHRmT0FEVlVVVVpkY0NJRXp1eXdPTzRsNXpCZnJKWnB4OFhiTTFNelV6TW90aFdRSmJvY3Z4NFhZVFpOZmtnWlhaeE1mMzVSYnVsV01FenplNmxRWjFvZHQ2OGdic3JIOF92c3p3N01xbXc?oc=5" rel="nofollow"><h3>जयपुर: छात्र संघ चुनावों की बहाली के लिए जल टैंक पर एनएसयूआई कार्यकर्ता भूख हड़ताल</h3><p class="desc">राष्ट्रीय छात्र संघ के कार्यकर्ता जल टैंक पर भूख हड़ताल कर रहे हैं, छात्र संघ चुनावों की बहाली की मांग कर रहे हैं</p><div class="info"><span class="src">द प्रिंट</span><span class="dot"></span><span>31 जुलाई, दोपहर 3:18 बजे</span></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxQXy0yUU9nb0pSYTNNVlhqWFJwNHl3eXRrRW1mbDBMeWV4RmE1NjZOS25BdUNITGYyMk5jYmFrQmRjY3ZLczNISDQxOGhwQ2k2cDN6SG5WdV9idnhBaDQxTXp3dXRsRmlVYnpOTGQyQTR2QjZOSkI1Y2dCZ3RLNUZfTHJKelVXSlJON3k4cDdER3Y5M2wyYXBNSjU5RC1HYXpUdmZUSFJvMkdOdFd6ZEpEY3h2SnBaNTVlR21uRVRCaElieG41Y0VRRnFnV1dnU3Uy0gHQAUFVX3lxTFBfLTJRT2dvSlJhM01WWGpYUnA0eXd5dGtFbWZsMEx5ZXhGYTU2Nk5LbkF1Q0hMZjIyTmNiYWtCZGNjdktzM0hINDE4aHBDaTZwM3pIblZ1X2J2eEFoNDFNend1dGxGaVViek5MZDJBNHZCNk5KQjVjZ0JndEs1Rl9Mckp6VVdKUk43eThwN0RHdjkzbDJhcE1KNTlELUdhelR2ZlRIUm8yR050V3pkSkRjeHZKcFo1NWVHbW5FVEJoSWJ4bjVjRVFGcWdXV2dTdTI?oc=5" rel="nofollow"><h3>एनएसयूआई कार्यकर्ता लगातार दूसरे दिन जल टैंक पर चढ़े, छात्र संघ चुनावों की मांग</h3><p class="desc">राष्ट्रीय छात्र संघ के कार्यकर्ता जल टैंक पर भूख हड़ताल कर रहे हैं, छात्र संघ चुनावों की बहाली की मांग कर रहे हैं</p><div class="info"><span class="src">एडेक्सलाइव</span><span class="dot"></span><span>31 जुलाई, सुबह 11:43 बजे</span></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPc2djTkdlUldNUkR4N0FYeWJnRlZ4S2kzZFZxNlhuUlFKVHg5M05QZzNtWGVCNDNZWGdON3EtQmh5bWRuS1A4dHh6ZmFMZ2VadVRoRGl4VHM0VkxUb1lDdldZekd1ZGk3SVRFM2ZaUlZtdHpKeGpxdFFiZkk2Q3dDSWNrY3B6cEFRUmJJM0pLSFhFSGU3TWlnamxLNVBhVkpJdVRtZlFHZ0JDaGdkTjJucEcxSExBd3QwSE5GMDBObG80a1nSAcMBQVVfeXFMT3NnY05HZVJXTVJEeDdBWHliZ0ZWeEtpM2RWcTZYblJRSlR4OTNOUGczbVhlQjQzWVhnTjdxLUJoeW1kbktQOHR4emZhTGdlWnVUaERpeFRzNFZMVG9ZQ3ZXWXpHdWRpN0lURTNmWlJWbXR6SnhqcXRRYmZJNkN3Q0lja2NwenBBUVJiSTNKS0hYRUhlN01pZ2psSzVQYVZKSXVUbWZRR2dCQ2hnZE4ybnBHMUhMQXd0MEhORjAwTmxvNGtZ?oc=5" rel="nofollow"><h3>जयपुर: छात्र संघ चुनावों की बहाली के लिए एनएसयूआई छात्र नेता विरोध प्रदर्शन</h3><p class="desc">राष्ट्रीय छात्र संघ के कार्यकर्ता जल टैंक पर भूख हड़ताल कर रहे हैं, छात्र संघ चुनावों की बहाली की मांग कर रहे हैं</p><div class="info"><span>31 जुलाई, रात 12:31 बजे</span></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbGU0U3RrUEppbGJ1bVZ1NU5NUnJtVlllTEFRenNIRnFhMzdONFp3LXd0SFdaOGJUV0lkSG1LUVZiTFFZVXJXV2ZwOGVENVRQT0x3aUo1QjZaamJHLUV3NEpycEtnbGt5WW5YekV6UmJ0Rm1xQUZFTkgyRlNmNnZWUDNXaVN2cUpjWTNZb3B3VmlPNFFwYngwd0ZWbkdVbW12RVlvTjlqLXVkdjZldE0zSVg3LWdSUjdlcWMxRFJ6ekoxQ2PSAcgBQVVfeXFMUFVlVTBhUzVlTlhYTzBpZ3NWNGM5NXlrYllabjFXcDIwajdjcjBYMWZoakhMdkY0c3NKcUlQTHNFVXczMTZtb1dCbmEzY2duanBud2hGYVJvUERlZWtfU3VCQ2hfdVF4VmkwYnlMa282bDE2NFpJSkxuNldnSzBabTk1ZE8yakh1SW5wdXoyZjQ3M1FUUDZpSjl3RHJkdUJlTjFRUlBiNGNoMnFxQkctTUJRak1DU21lcnJjNGhXTXRFYUh1a1B5LXo?oc=5" rel="nofollow"><h3>जयपुर: छात्र संघ चुनावों की बहाली के लिए एनएसयूआई कार्यकर्ता जल टैंक पर चढ़े</h3><p class="desc">राष्ट्रीय छात्र संघ के कार्यकर्ता जल टैंक पर भूख हड़ताल कर रहे हैं, छात्र संघ चुनावों की बहाली की मांग कर रहे हैं</p><div class="info"><span class="src">एशियानेट न्यूज़ेबल</span><span class="dot"></span><span>30 जुलाई, सुबह 11:00 बजे</span></div></a></div>
+          <div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTjgwdUF3OTNrWS1oeHVTZ1J5bXBtbllzeEsyNU5XNkdoYjZHRVhpZHRJYUM2UWJ0U19LMDRlSEdELWUtbFl6eXVfUGFCOWNFalV5LWg1bVJVTl9XNHdQcGFKUUpQdEIxSG5hUWxvUDhZNG4wMkpFaXZjYkg5YmVQaGpmd0dmdDRXMzlDY3JtYUdOcFZaTFdPOTZzZGRlZWlqYWxSUm1CR2VIajZ4X2lFVXZJV21oUmJvbzNyMkd6V1kzTWhmWHNpdFdBQ20zU3hHWlpaM2FUNmpMSjZsSXRNMFJISdIB6AFBVV95cUxNZnE0TC1KSGcyLU1lamVhYTBJaXRGZTkzbGo5LWcwb1A3bTZrVUk2WVpJVGlIOHFveUxzTnY5MVc1N2xDVHBObGVmLU5mWmhUamxndTVWdUVRMno2a0phc05XNXdTc1FodlBGTXRsTTNHR3p5eVU1WHJpVzJwSFJoaEd1U212WlBOMGdaZUVicUpnaDFNZG5jU1UzSHpwdFd0ejJ6OFVSRjFScXFTZTMtS3F5b2lpVWJVOWlFZ2lzS1V3OE9FSmhua1FKenZZWXREMktBcjdZM1dEaEdwRmFKYVdka09kR1Vp?oc=5" rel="nofollow"><h3>जयपुर में टंकी पर चढ़े छात्र नेताओं के समर्थन में एनएसयूआई का बड़ा प्रदर्शन, रास्ता जाम करने लगे तो पुलिस ने जबरन उठाया</h3><p class="desc">एनएसयूआई ने टंकी पर चढ़े छात्र नेताओं के समर्थन में बड़ा प्रदर्शन किया, जिससे रास्ता जाम हो गया और पुलिस ने उन्हें जबरन हटाया</p><div class="info"><span class="src">नवभारत टाइम्स</span><span class="dot"></span><span>31 जुलाई, रात 7:07 बजे</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPRkJhTGR0T0Z5N1MxQkZ5T3hKdU53RVNKTXNyT0l1M2tnTlJtcGp4NHlTUVRxZ29LRWdiTEc2Wml3Ukc2WTBZRWFYdC1yODAwMUR3QUpBOHQ1VjJuczRPQlpRZUtpQ0FYcEZrYUNGYXVOVWZ6Um15d3RZdm45eVliekM3c3RBQnZydDh6TmtCM3Aza2R0SVV5Wm5aSDM?oc=5" rel="nofollow"><h3>ताज़ा रिपोर्ट</h3><p class="desc">तीन छात्र नेता जल टैंक पर कब्ज़ा कर विरोध प्रदर्शन कर रहे थे</p><div class="info"><span>31 जुलाई, दोपहर 3:55 बजे</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOd2hEZlZ6VzE2cC1acEI0M0FZY1Z2WkRNZWZwaFJMWEtFU21kd1YzNlJxY0RxYW50Z1lDajRkX1A4OVRKNXFJcHc3TXNNNjRkTkYteXJ4TGVNMEVlYkdjUVE4bGt5bU9QbWtLRDF0d25YMXRhcWpRczNsa2dOU2FZc2pLc0RlMjBKUEY3MDA4SnQwNlFYNEktMkZSYVZHRWs5R0puWW5GNlp1MUk2TWlNNTVSN2pqUThkYWFoYUNRMEo0d0RGVThONF9PV2E3S3hybDZQX09RQjQ?oc=5" rel="nofollow"><h3>अंडे के लिए खूनी खेल! मजदूर की हत्या से सनसनी, 4 आरोपी गिरफ्तार</h3><p class="desc">जैपुर में अंडे के लिए मजदूर की हत्या का मामला, चार आरोपी गिरफ्तार हुए</p><div class="info"><span>31 जुलाई, दोपहर 12:40 बजे</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOWFpNc2tIajNUa2J0SXJTMkpqR3ZEN1U1ekhBR0UxOHBPWURPTDYwaUdwa0g0Sms5c3c0a1Q2UDlicEkxVm0wYTl2ckd6X2VDZ0R6N2NjaHhVNkZhVGFhaFNrdWhXMFJwbkMtekJwR2ItZU50bEF4NWVJYmc1M2FRbWxvTTRaT2x1Z0ZUcDZUUUVWMVdKakM1UWY3dE00UWlvV0cxcGsyc2psMWUzWS1IWGNUa9IBuAFBVV95cUxPcXA1RWlRY0N2R2xjMEFkTU5CV2dTSVU3eVVELW1VTTJ2V1FnUWgzbzZUVklpT0E3OG9DSU9najNKbWZUUVh4UlNzQ0FnQWJYbVRWaHNQUXFkOVJNNkFwOVQ5Tjd4cWFiNzBPXzFvTFQ4Z1dOMTNWOGlOeXB4TkR3Y1FIWUdqMVEzSzl6bjF3blRUS2FBZmpwclBfY21nSG53eVJadGcxcm1JVjFBbk03QXkzZ3Jjc2lB?oc=5" rel="nofollow"><h3>जयपुर में तेज रफ्तार कार ने छात्र को कुचला, भयावह हादसा में कैद</h3><p class="desc">एक तेज रफ्तार कार ने जयपुर में छात्र को कुचल दिया, घटना में दर्ज हुई</p><div class="info"><span class="src">टीवी9 भारतवर्ष</span><span class="dot"></span><span>31 जुलाई, सुबह 9:31 बजे</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxNVlpmMXVwb0RhZjdSU3pjVzFsMUNfVy1UY1dCNG9PMVFNS3QyRk0wVGY5UVVHcVBCblEtRlhXWFlSdEN1OEpCNHhUb3hWX1p1MnZseU9yQnM4eEpRZFcxdTh4QmNLcG45TzFKV1NDaXhVdkxHNkt6U0dYZnJGYTlUMy1rQ2pjTGh4T0RTNWVxVllYQVlqdWZtT19mdkdZUkdkUjVFRGllRHloRU1GSkc2NXBub3RCTVNSeFZiX2E1dVlNUUhMTGtxbmpWSWJrdGZ6bjk3Uy1MbTd5SUxXYktmSWpnV1JMNFJLaWUtZHFTMVZJNDBNY3BuetIB_gFBVV95cUxNcVpvUjZIY2F2RnQtdHRIYU5YcDlUSUwwZk1KOFpOVXhFd3ZGQjJmU1VsdTJaWXVieTJUeTdOUmxiYTdlZHB1aUhBaFR0N185V0szbjRrM2pqTGlCbTk4emNQMjdPczRnZHVuWXlUd0hBTVVsN3ZmODlXY2p6Tl9iZzdfVzFoUjdrRFhCVXE4d2pYVENVbm54UGp1ZHItQUVDRjIxLTVfM2VYQTBiaTI5N0Nfb3huTWZZdmgwX3lMWFI5d0JmSTJWclMwWWRCcmFnUFQtaWhDVGxIRVVMS1YxVXBYYlRoRGRFQUctMzVULWhyOTM3SXBZYWswVEFQZw?oc=5" rel="nofollow"><h3>भाई की जगह परीक्षा देने वाले पूर्व कांस्टेबल को जयपुर पुलिस ने क्रिकेट खेलते हुए पकड़ा</h3><p class="desc">पूर्व कांस्टेबल ने भाई की जगह परीक्षा दी और उसे क्रिकेट खेलते हुए पुलिस ने पकड़ा</p><div class="info"><span>31 जुलाई, सुबह 6:24 बजे</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxORTM4RXpjVEYzTHF4b0pFWERoS2w1dlNNZFJqTmtITDd4eXVBQ3hib2VQN1g5Qm56RW45ZVp1anpYSVdsY0EzVWxMUmtwYy0tRm55TXo1RW1mbmkzTjUwX3pMNHVQWE1DWFowYjRnYWZ5UmdCOWV1dXZJV1JUNHJiekJWcnJ6NUloRF9FU0Z3ZW5XbUdvV2lTVjVhTVJkUk5mU2IxUFBlQ1pOdE5vZUNBWHk2MXg4QzVnUEhkeElHWGI1V0o2aGlHNE9mSHBUVE5TSFZUdzhJNEk?oc=5" rel="nofollow"><h3>बेटे की चाह में हैवान बना पिता! 13 घंटे की बेटी की कर दी हत्या</h3><p class="desc">जयपुर में पिता ने १३ घंटे तक बेटी की हत्या की, यह अपराध समाचार में दिखाया गया</p><div class="info"><span>30 जुलाई, रात 10:35 बजे</span></div></a></div>
         </div>
       </section>
 
       <section class="feed">
         <div class="section-head"><h2>यह भी ब्रेकिंग</h2></div>
         <div class="grid-text">
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOHZEbkk4cEtYOGJFSm5PNVJPN0JpbHpmYzhTTkNIYTZnTy0xT1NMeXBDMjRMb1loMWpNT2FGQWFDbVNmN3N5OGlxVlVFc2IzdFdIZHc2TkNGZUJoemtMa1hPeFlobzZlbDE2dzFYNlhCR3hBY0Vaa29nbVpxdlFRRTJnM0lPdWlDM3BmVnA5allhTjJ1WnZrbS1fcmg2WnBxeTJ6V0wzQnJpcGhTbkpLY1hfa0JFOHVJRzhSQmZVTjNuR3AzSEdiclRJakI3S2hSWVloa29EZnDSAdgBQVVfeXFMUDh2RG5JOHBLWDhiRUpuTzVSTzdCaWx6ZmM4U05DSGE2Z08tMU9TTHlwQzI0TG9ZaDFqTU9hRkFhQ21TZjdzeThpcVZVRXNiM3RXSGR3Nk5DRmVCaHprTGtYT3hZaG82ZWwxNncxWDZYQkd4QWNFWmtvZ21acXZRUUUyZzNJT3VpQzNwZlZwOWpZYU4ydVp2a20tX3JoNlpwcXkyeldMM0JyaXBoU25KS2NYX2tCRTh1SUc4UkJmVU4zbkdwM0hHYnJUSWpCN0toUllZaGtvRGZw?oc=5" rel="nofollow"><h3>कुचामन में आँखों के संक्रमण 2023 जयपुर मोतियाबिंद सर्जरी डर को दोहराते हैं</h3><p class="desc">कुचामन में आँखों के संक्रमण ने 2023 में जयपुर में मोतियाबिंद सर्जरी के डर को दोहराया</p><div class="info"><span class="src">टाइम्स ऑफ इंडिया</span></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMU93VjNZQzFiR2dtWjhQNG9ETG5BdWdLZGlGX0JRa3QyXzFWM1Z3cEFBWlJPYk1VMk5LYWlKaGNjbjZxdGk3dW9KYnRtSTJGTkRHTy1yVDVISTR5aGpPeFVlemE0clJ3cmRsM3g5eUlUVkdfeE40YWNoMTRpZzhlTjdYczdyeFdWVktqYmVxMWVYWGtVSjdSN0NLTUxVYkhzWFlBNndJdUI1QTjSAbMBQVVfeXFMT0w0ekJDdmNaYnFsaFNhaUR2VWkzQUVvcUtCQUN1QW4tNzV1M3hZRFotNnF1WGE2ZjJiX3drckloUkNKa2JIdkdzcFNhS3dTR19ndUJxWG1UUGJ4dTcxWGtGWmloYTZmOEkxaXkwTjU4OUo2d19Pd3pmbHZNS2x0VHk2bXJ4Vk1DSnUxOFZmSEJNaUIwYWxYNmpNTXNEUjJ0aHFUQk9QaUdXbGREU1ZnWnRHdUE?oc=5" rel="nofollow"><h3>दिल्ली-जयपुर यात्रियों को १ अगस्त से टोल प्लाज़ा पर रुकना नहीं पड़ेगा</h3><p class="desc">१ अगस्त से दिल्ली-जयपुर यात्रियों को टोल प्लाज़ा पर रुकना अनिवार्य नहीं रहेगा</p><div class="info"><span class="src">एनडीटीवी</span></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxQU3djck52bkl2SDUyblpONWZTcFg5WnZBVGxWNjA1NzV1SEpTN0NlSWhkLVhraFBwT0wtSFFYUW1IQjlKMWZ3bE4ta21kbnA4OXdpTkcwdWhoOVZjcGR2dHFlMC1VRFVtZkRRWXB5NlJPWjlxYmdVbmRmS3RuQ1h5Y3RZaEQ5ZFo3eE1kQmp2YktmbEZPNllBZ2VUaFNHOXY2WGZJay1STVpvZ2NEckNTZmc1VUZfa3FvYzNheG5kMHB3Q1RwWVdnWUl1M25QNzEzb282YnE3VVdUT1B4aVJDZm82a1ptNEpiSF9F0gHrAUFVX3lxTFBTd2NyTnZuSXZINTJuWk41ZlNwWDladkFUbFY2MDU3NXVISlM3Q2VJaGQtWGtoUHBPTC1IUVhRbUhCOUoxZndsTi1rbWRucDg5d2lORzB1aGg5VmNwZHZ0cWUwLVVEVW1mRFFZcHk2Uk9aOXFiZ1VuZGZLdG5DWHljdFloRDlkWjd4TWRCanZiS2ZsRk82WUFnZVRoU0c5djZYZklrLVJNWm9nY0RyQ1NmZzVVRl9rcW9jM2F4bmQwcHdDVHBZV2dZSXUzblA3MTNvbzZicTdVV1RPUHhpUkNmbzZrWm00SmJIX0U?oc=5" rel="nofollow"><h3>जयपुर ग्रामीण 2024 लोकसभा चुनाव याचिका | उच्च न्यायालय ने चुनाव प्राधिकरणों को उत्तरदायी नहीं माना</h3><p class="desc">उच्च न्यायालय ने जयपुर ग्रामीण 2024 लोकसभा चुनाव में चुनाव प्राधिकरणों को उत्तरदायी बनाये रखने से इनकार किया</p><div class="info"></div></a></div>
-<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQRHpsT3p6bmVKc09NNEhZcER0Q1FOYVc2dnczb3pVMVlHZ2dEbU5QMDBSN0JrNlVUZ040WEwyV1dUeGdPRkszVkFtdmlwM1ZLem5kbHZHdk9UR2xaYXhNYnBpZnBsMlhyZXhSaUJTRlNldFF6WTdNWU1rTmxMQy1MdG9JZEhiamg4Y2pRUDdZWFpHbzFkVjhmbTBqT1llNE5oc1ZwOVF5R3NrMmpQZmpCcVVyYUJtQ3Y2VFVOcldGMXQ5aVnSAcMBQVVfeXFMUER6bE96em5lSnNPTTRIWXBEdENRTmFXNnZ3M296VTFZR2dnRG1OUDAwUjdCazZVVGdONFhMMldXVHhnT0ZLM1ZBbXZpcDNWS3puZGx2R3ZPVEdsWmF4TWJwaWZwbDJYcmV4UmlCU0ZTZXRRelk3TVlNa05sTEMtTHRvSWRIYmpoOGNqUVA3WVhaR28xZFY4Zm0wak9ZZTROaHNWcDlReUdzazJqUGZqQnFVcmFCbUN2NlRVTnJXRjF0OWlZ?oc=5" rel="nofollow"><h3>शेओपुर के व्यक्ति को जयपुर में छोटे विवाद पर सार्वजनिक रूप से मारकर मार दिया गया, 4 गिरफ्तार</h3><p class="desc">शेओपुर के एक व्यक्ति को जयपुर में छोटे विवाद के कारण सार्वजनिक रूप से मारकर मार दिया गया और चार लोगों को हिरासत में लिया गया</p><div class="info"><span class="src">फ्री प्रेस जर्नल</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMU93VjNZQzFiR2dtWjhQNG9ETG5BdWdLZGlGX0JRa3QyXzFWM1Z3cEFBWlJPYk1VMk5LYWlKaGNjbjZxdGk3dW9KYnRtSTJGTkRHTy1yVDVISTR5aGpPeFVlemE0clJ3cmRsM3g5eUlUVkdfeE40YWNoMTRpZzhlTjdYczdyeFdWVktqYmVxMWVYWGtVSjdSN0NLTUxVYkhzWFlBNndJdUI1QTjSAbMBQVVfeXFMT0w0ekJDdmNaYnFsaFNhaUR2VWkzQUVvcUtCQUN1QW4tNzV1M3hZRFotNnF1WGE2ZjJiX3drckloUkNKa2JIdkdzcFNhS3dTR19ndUJxWG1UUGJ4dTcxWGtGWmloYTZmOEkxaXkwTjU4OUo2d19Pd3pmbHZNS2x0VHk2bXJ4Vk1DSnUxOFZmSEJNaUIwYWxYNmpNTXNEUjJ0aHFUQk9QaUdXbGREU1ZnWnRHdUE?oc=5" rel="nofollow"><h3>दिल्ली‑जयपुर यात्रियों को १ अगस्त से टोल प्लाज़ा पर रुकना नहीं पड़ेगा</h3><p class="desc">१ अगस्त से दिल्ली‑जयपुर मार्ग पर टोल प्लाज़ा पर रुकना अनिवार्य नहीं रहेगा</p><div class="info"><span class="src">एनडीटीवी</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQN3pRdVl6c2lhUVRpX1ZOUzlydDB1R2VGOExzd3Rqc1hPTWFYOF9TVXJOMzJLUHJVNHc0bE00ZEpsYlZpNU9UamVsY2xpUVc2ekpCV0Q5UEhxOVRVblZzQWMzdFRoSGNJQjhtSmxjWlozRlhlOWhEX0sxUXZZWVFsVjhWUi04XzNCcmpEelg5Z1o0UWFYUjVfQmlLWXZ5VG9XeDNoUWhmbVJpWTRUTVdiVQ?oc=5" rel="nofollow"><h3>राजस्थान उच्च न्यायालय: तीन दिन जयपुर में रहेंगे ३९ जज, जानें क्या है मामला</h3><p class="desc">राजस्थान उच्च न्यायालय ने कहा कि अगले तीन दिन जयपुर में ३९ जज रहेंगे</p><div class="info"></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxPcGtHbXFFWjRmVk1iS01rSTh3Smx2dlFnXzA4NTZxdTdMQmpkY01tOHM4VHJaeXZQeklNazdjdUdoajBrdkQ0em5JNEtxdVNhT3RXT3RTOGZ3ZjZ5Vk1BdTZNLUowbUtSUy1WbjFKLWJod2dEOC12eEJJcnNtUGluam1ldlFTMUpSdzFISmJjYTlJc21HamcyVVdWU1VWcklFS3lFRThvalpzaWpqNDZRY2g4YXc0QTRFRk5seDhaTWpDVHNFbnZZckI1S3JDMjlWVHVsMnBtRWpDNEIxOGZvY29PaF9sRVlpc0piU1ln0gHzAUFVX3lxTE00SUdFbWZRV3pQc25TUS1LR2NqN2R1UmVQY0FsZUs2VjhDU2t1NTBqWkYtdUw4SldFblFJd3JoSjhONW9HR21aYWF5c3JKQnVaS1Awc2tYUU9BYUxOV1ZJb1BPakZibnRPbm9yLWQyT19JMkVYWTJ3UmNEa0lBQUg0T3ppUXI5NThXWThoTTJkekV3TFRpT1ZPVWJmVWJzdllNaUpYLXhteXc2eDJ0TXA3QkFXUV9VdTZCYnNnREV2OGU1OXVJMDM4MWpKbTQyWnNFY3BBZmxGNWR6X3NMUC1GaVJqRGwzZUxTM3RHdXFROTRJYw?oc=5" rel="nofollow"><h3>टोल टैक्स: गुरुग्राम‑जयपुर के बीच चल रही गाड़ी, एक अगस्त से टोल में बड़ा बदलाव</h3><p class="desc">एक अगस्त से गुरुग्राम‑जयपुर के बीच टोल प्रणाली में परिवर्तन होगा</p><div class="info"><span class="src">अमर उजाला</span></div></a></div>
+<div class="card-text fade-in"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOHZEbkk4cEtYOGJFSm5PNVJPN0JpbHpmYzhTTkNIYTZnTy0xT1NMeXBDMjRMb1loMWpNT2FGQWFDbVNmN3N5OGlxVlVFc2IzdFdIZHc2TkNGZUJoemtMa1hPeFlobzZlbDE2dzFYNlhCR3hBY0Vaa29nbVpxdlFRRTJnM0lPdWlDM3BmVnA5allhTjJ1WnZrbS1fcmg2WnBxeTJ6V0wzQnJpcGhTbkpLY1hfa0JFOHVJRzhSQmZVTjNuR3AzSEdiclRJakI3S2hSWVloa29EZnDSAdgBQVVfeXFMUDh2RG5JOHBLWDhiRUpuTzVSTzdCaWx6ZmM4U05DSGE2Z08tMU9TTHlwQzI0TG9ZaDFqTU9hRkFhQ21TZjdzeThpcVZVRXNiM3RXSGR3Nk5DRmVCaHprTGtYT3hZaG82ZWwxNncxWDZYQkd4QWNFWmtvZ21acXZRUUUyZzNJT3VpQzNwZlZwOWpZYU4ydVp2a20tX3JoNlpwcXkyeldMM0JyaXBoU25KS2NYX2tCRTh1SUc4UkJmVU4zbkdwM0hHYnJUSWpCN0toUllZaGtvRGZw?oc=5" rel="nofollow"><h3>कुचामन में आँखों के संक्रमण की गूँज २०२३ जयपुर मोतियाबिंद सर्जरी डर से जुड़ी</h3><p class="desc">कुचामन में आँखों के संक्रमण की खबर २०२३ में जयपुर की मोतियाबिंद सर्जरी से जुड़ी थी</p><div class="info"><span class="src">टाइम्स ऑफ इंडिया</span></div></a></div>
         </div>
       </section>
     </main>

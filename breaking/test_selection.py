@@ -421,6 +421,96 @@ class TestWatchdogClassifier(unittest.TestCase):
         self.assertGreater(bn.GROQ_MAX_TOKENS, 4000)
 
 
+class TestDetailPassScope(unittest.TestCase):
+    """The 31 Jul run returned three of four fields. The missing one, other_stories, is the only one
+    needing material from OUTSIDE the lead story — and the prompt told the model to add nothing
+    outside the report, so it obeyed and returned an empty array. यह भी ब्रेकिंग vanished."""
+
+    def prompt(self):
+        lead = cluster(["Power outage at Jaipur's Janana Hospital disrupts surgeries"], ["Bhaskar"])
+        other = cluster(["Jaipur Metro Phase 2 construction starts in Rajasthan"], ["NDTV"])
+        msgs = bn._groq_detail_messages(
+            lead, {"lead_headline": "क"*20, "analysis": "क"*40, "key_facts": ["क"*20]},
+            clusters=[lead, other])
+        return msgs[0]["content"], msgs[1]["content"]
+
+    def test_the_secondary_headlines_are_actually_sent(self):
+        _, user = self.prompt()
+        self.assertIn("other_stories_en", user)
+        self.assertIn("Jaipur Metro Phase 2 construction starts", user)
+
+    def test_no_blanket_ban_on_material_outside_the_lead_story(self):
+        """The exact instruction that emptied the section. Scope must be stated per field instead."""
+        system, _ = self.prompt()
+        self.assertNotIn("रिपोर्ट से बाहर की बात न जोड़ें", system)
+
+    def test_the_prompt_names_each_field_and_its_own_scope(self):
+        system, _ = self.prompt()
+        for field in ("accountability_questions", "what_next", "sources_hi", "other_stories"):
+            self.assertIn(field, system, f"{field} needs its scope spelled out")
+
+    def test_an_empty_other_stories_array_is_discouraged(self):
+        _, user = self.prompt()
+        self.assertIn("खाली array न लौटाएँ", user)
+
+
+class TestClassifierAlwaysSpeaks(unittest.TestCase):
+    """The first live run logged the request and then nothing — the parse-failure path returned -1
+    silently, so the log could not say whether the call failed, the answer was unreadable, or the
+    pool held nothing. A signal meant to be tuned by reading the log has to say what it did."""
+
+    def setUp(self):
+        self.cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(
+            ["Power outage at Jaipur's Janana Hospital disrupts surgeries",
+             "Jaipur Metro Phase 2 construction starts in Rajasthan"])]
+        self._real, self._model = bn._groq_call, bn.classify_model
+        # classify_model asks Groq for the model list; unstubbed that is a real HTTP call per test,
+        # which in CI means waiting out a connection timeout six times over.
+        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+
+    def tearDown(self):
+        bn._groq_call, bn.classify_model = self._real, self._model
+
+    def run_with(self, response, code=200):
+        import contextlib, io
+        bn._groq_call = lambda *a, **k: (response, code)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            idx = bn.groq_pick_watchdog("key", self.cands)
+        return idx, out.getvalue()
+
+    def test_a_pick_is_logged_with_its_reason(self):
+        idx, log = self.run_with({"index": 0, "why": "power cut stopped surgeries"})
+        self.assertEqual(idx, 0)
+        self.assertIn("#0", log)
+        self.assertIn("power cut stopped surgeries", log)
+
+    def test_a_failed_call_is_logged(self):
+        idx, log = self.run_with(None, code=400)
+        self.assertEqual(idx, -1)
+        self.assertIn("400", log)
+        self.assertIn("WATCHDOG_KEYWORDS", log)
+
+    def test_an_unreadable_index_is_logged_with_what_came_back(self):
+        """This is the path that was silent — and the one that most needs the raw answer to debug."""
+        idx, log = self.run_with({"index": "the second one"})
+        self.assertEqual(idx, -1)
+        self.assertIn("the second one", log, "log the value it could not read")
+
+    def test_no_qualifying_story_is_logged(self):
+        idx, log = self.run_with({"index": -1, "why": "nothing qualifies"})
+        self.assertEqual(idx, -1)
+        self.assertIn("no accountability story", log)
+
+    def test_every_path_says_something(self):
+        for response, code in (({"index": 0, "why": "x"}, 200), (None, 400), (None, -1),
+                               ({"index": "x"}, 200), ({"index": 99}, 200), ({}, 200)):
+            with self.subTest(response=response):
+                _, log = self.run_with(response, code)
+                self.assertIn("watchdog classifier:", log)
+                self.assertGreater(len(log.strip().splitlines()), 1, "request line plus a verdict")
+
+
 class TestPacing(unittest.TestCase):
     """Groq's cap is tokens per MINUTE and every key is on one org, so the three passes only get
     separate budgets by being spaced across a minute."""

@@ -14,13 +14,32 @@ civic, courts, administration and politics all compete on the same four tests:
 2. **currently happening** — its newest article is within `FRESH_LEAD_HOURS` (20);
 3. **reported by the most media players** — distinct outlet count governs the rank, recency only
    breaks ties;
-4. **watchdog news first** — among those candidates, a story that holds power to account
-   (`is_watchdog`: corruption, state excess, official failure, oversight acting on the state) leads
-   over better-covered ordinary news, unless an ordinary story out-covers it by
-   `WATCHDOG_OVERRIDE_RATIO` (3x outlets). Coverage breadth answers "what is being talked about
-   most", which is not "what matters most": a ₹1 lakh ACB bribery trap on an ADM's PA carried two
-   outlets against a domestic murder's three and sat in the secondary pool while the murder led.
+4. **watchdog news first** — among those candidates, a story that holds power to account leads
+   over better-covered ordinary news. **A second, tiny Groq call picks it** (`groq_pick_watchdog`,
+   key `GROQ_API_KEY_2`): it reads the candidate headlines and names the one most holding power to
+   account, because `WATCHDOG_KEYWORDS` alone cannot. On 31 Jul the pool held a power cut that
+   stopped hospital surgeries, police clearing citizens off a road for a VIP, an eye-infection
+   outbreak after government cataract surgery and a trial frozen four months for want of a judge —
+   the keyword list scored all four False, because they describe accountability by its CONSEQUENCE
+   and the list only knows its vocabulary. The page led with a toll-plaza announcement.
+   The classifier's verdict outranks a keyword match, and only a story with
+   `WATCHDOG_AI_OVERRIDE_OUTLETS` (8) distinct outlets takes the lead off it — a ratio is the wrong
+   shape when an accountability story often carries one outlet. A keyword-only match keeps the
+   softer `WATCHDOG_OVERRIDE_RATIO` (3x). **The call failing changes nothing**: no flag is set and
+   the keyword list decides alone, exactly as before.
    Corporate PR (`is_press_release` — appointments, launches, awards) never leads or fills a card.
+
+Coverage breadth answers "what is being talked about most", which is not "what matters most" — a
+₹1 lakh ACB bribery trap on an ADM's PA carried two outlets against a domestic murder's three and sat
+in the secondary pool while the murder led. That is the whole reason for test 4.
+
+**Groq keys.** `GROQ_API_KEY` writes the page; `GROQ_API_KEY_2` (falling back to `GROQ_API_KEY_3`)
+runs the classifier. Keys from the SAME Groq org **share the one 8000 TPM cap** — a second key is
+extra headroom only when it belongs to a separate Groq account. The generator does not care either
+way: it reserves the classifier's tokens out of the write-up's budget (`classify_reserve`), and
+`GROQ_MAX_TOKENS` came down 4500 → 4000 so both requests fit the cap together (7925 worst case).
+`check_tpm.py` prices the pair and fails when they don't fit. If the keys ever move to separate
+accounts, the reservation can go and `GROQ_MAX_TOKENS` can return to 4500.
 
 Then, inside the winning story, the AI reads its sources: **if one challenges the government or the
 system** (delay, cost, failure, criticism, protest), that source's **angle and tone** lead the
@@ -45,7 +64,7 @@ run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
 | `check_page.py` | CI gate: re-checks the written `index.html` against `page_contract`. |
 | `test_page_contract.py` | Unit tests for the contract and the Hindi sanitiser (`python -m unittest discover -s breaking -p 'test_*.py'`). |
 | `test_selection.py` | Unit tests for the beat, same-event merging and lead rotation (same runner). |
-| `check_tpm.py` | Groq TPM budget checker — run before shipping any prompt change. |
+| `check_tpm.py` | Groq TPM budget checker — prices the write-up AND the watchdog classifier together; run before shipping any prompt change. |
 | `breaking-news.md` | Full spec + operator guide. |
 | `breaking-benchmark.md` | The golden "good-to-follow" worked example (a single lead story's chronology) + the standards the output must match. |
 | `breaking-cases.json` | The same two use cases in machine-readable form (a **reference**, not runtime-injected). |

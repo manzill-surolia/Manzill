@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "38"
+RENDER_VERSION = "39"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -85,8 +85,31 @@ RENDER_VERSION = "38"
 # tokenizes expensively), so a growing prompt silently drifts over the cap. Check any prompt change
 # with `python breaking/check_tpm.py` (offline estimate) or `--api` (Groq's exact prompt_tokens).
 GROQ_TPM_LIMIT = 8000        # the account tier's tokens-per-minute cap
-GROQ_MAX_TOKENS = 4500       # output cap; prompt + this must stay < GROQ_TPM_LIMIT (was 5200 → 413)
+# Output cap; prompt + this must stay < GROQ_TPM_LIMIT (5200 → 413, so 4500 was the baseline). Cut to
+# 4000 when the watchdog classifier was added: it is a second request in the same minute, and keys
+# from one Groq org share the cap, so the honest worst case is both requests together. At 4500 that
+# pair came to 8425 against a cap of 8000. If the classifier key ever moves to a genuinely separate
+# Groq account this can go back to 4500 — check_tpm.py prices both requests and will tell you.
+GROQ_MAX_TOKENS = 4000
 TPM_BUDGET = 7000            # design ceiling for (est. prompt + max_tokens); ~1000 tokens of margin
+
+# --- The watchdog classifier ----------------------------------------------- #
+# A SECOND, tiny Groq call that reads the day's candidate headlines and names the one that most holds
+# power to account. It exists because WATCHDOG_KEYWORDS cannot: on 31 Jul the pool held a power cut
+# that stopped surgeries at a government hospital, police clearing citizens off a road for a VIP, an
+# eye-infection outbreak after cataract surgery, a trial frozen four months for want of a judge — and
+# the keyword list scored every one of them False, because they describe accountability by its
+# CONSEQUENCE and the list only knows its vocabulary (bribe, negligence, custodial). No word list
+# fixes that; reading the headline does.
+#
+# Uses a separate key (GROQ_API_KEY_2), and note what that does and does not buy: keys from the SAME
+# Groq org share the one 8000 TPM cap, so a second key is extra headroom only when it belongs to a
+# separate account. This is written not to care — the request is ~60 output tokens, and whatever it
+# costs is reserved out of the main write-up's budget (see groq_analyze), so a single shared cap still
+# holds. If the keys really are separate orgs, that reservation is simply unused headroom.
+CLASSIFY_KEY_ENVS = ("GROQ_API_KEY_2", "GROQ_API_KEY_3")
+CLASSIFY_MAX_TOKENS = 60     # {"index": 7, "why": "…"} and nothing more
+CLASSIFY_HEADLINES = 12      # candidates shown, in coverage order
 
 # strftime has no Hindi locale, so map month names for the Hindi date/time strings.
 HINDI_MONTHS = [
@@ -182,6 +205,17 @@ ORG_HI = {
     "ips": "आईपीएस", "ias": "आईएएस", "ras": "आरएएस", "sho": "एसएचओ", "dsp": "डीएसपी",
     "sdm": "एसडीएम", "sp": "एसपी", "dm": "डीएम", "cm": "मुख्यमंत्री", "pm": "प्रधानमंत्री",
     "mla": "विधायक", "acp": "एसीपी", "ssp": "एसएसपी", "adg": "एडीजी", "dgp": "डीजीपी",
+    # Highways. The Latin strip left "NH-48" as a dangling "-48", so the 31 Jul page led with
+    # "‑48 गुरुग्राम‑जयपुर कॉरिडोर…" and the timeline repeated it. The number has to survive with its
+    # road name attached, and "nh" alone would mangle any word starting with those letters.
+    "nh": "राष्ट्रीय राजमार्ग", "nhai": "भारतीय राष्ट्रीय राजमार्ग प्राधिकरण",
+    "sh": "राज्य राजमार्ग", "rsrtc": "राजस्थान रोडवेज", "rrts": "आरआरटीएस",
+    # District administration, utilities and the hospital every Jaipur referral names. Each was
+    # observed being deleted outright by the Latin strip: "ACB ने ADM के पीए को" lost its subject and
+    # read "एसीबी ने के पीए को" — an accountability headline with the accused office missing.
+    "adm": "अतिरिक्त जिलाधिकारी", "ldm": "अग्रणी जिला प्रबंधक", "pa": "निजी सहायक",
+    "pwd": "सार्वजनिक निर्माण विभाग", "phed": "जन स्वास्थ्य अभियांत्रिकी विभाग",
+    "jvvnl": "जयपुर विद्युत वितरण निगम", "sms": "एसएमएस", "pocso": "पॉक्सो",
 }
 
 # Literal-translation traps: Hindi the model produces by translating an English phrase word-by-word,
@@ -393,6 +427,14 @@ LEAD_DOMINANT_COOLDOWN_HOURS = 2.0
 # needs a much wider margin: a 2-outlet corruption story yields only to a 6-outlet one, i.e. to the
 # story the city is genuinely living through, not merely to one more outlet having picked it up.
 WATCHDOG_OVERRIDE_RATIO = 3.0
+
+# ...and when the classifier picked the story, that bar rises to an absolute one: only a genuinely
+# citywide story takes the lead off it. A ratio is the wrong shape here — an accountability story
+# often carries ONE outlet (the Janana Hospital power cut did), and 3x of one outlet is three, so a
+# routine toll-plaza announcement carried by five would have buried it. That is the complaint this
+# whole change exists to answer. Coverage counts how re-reportable a story is; the classifier has
+# actually read it, so it takes an event the whole city is covering to outrank its judgement.
+WATCHDOG_AI_OVERRIDE_OUTLETS = 8
 
 # Same-EVENT identity (see same_event/merge_events). Same-run clustering at jaccard 0.28 splits one
 # real event into several clusters as the wording drifts between outlets — the 30 Jul NSUI water-tank
@@ -917,11 +959,17 @@ def prefer_watchdog(candidates: list[dict]) -> list[dict]:
     story the whole city is actually living through, so a non-watchdog story out-covering the best
     watchdog one by WATCHDOG_OVERRIDE_RATIO keeps the lead. Returns `candidates` untouched when there
     is no watchdog story, or when one is out-covered that far."""
-    watch = [c for c in candidates if c.get("watchdog")]
+    # The AI's pick leads the watchdog group: it read the headline, the keyword list only matched
+    # vocabulary, so where they disagree the reader wins by trusting the one that can see a power cut
+    # stopping surgeries for what it is.
+    watch = ([c for c in candidates if c.get("watchdog_ai")]
+             + [c for c in candidates if c.get("watchdog") and not c.get("watchdog_ai")])
     if not watch:
         return candidates
     rival = max((c.get("sources", 0) for c in candidates if not c.get("watchdog")), default=0)
-    if rival >= WATCHDOG_OVERRIDE_RATIO * max(watch[0].get("sources", 0), 1):
+    ceiling = (WATCHDOG_AI_OVERRIDE_OUTLETS if watch[0].get("watchdog_ai")
+               else WATCHDOG_OVERRIDE_RATIO * max(watch[0].get("sources", 0), 1))
+    if rival >= ceiling:
         print(f"  watchdog: '{watch[0]['headline'][:56]}' held back — a {rival}-outlet story dominates")
         return candidates
     if candidates[0] is not watch[0]:
@@ -1146,8 +1194,83 @@ def _groq_call(api_key: str, model: str, messages: list[dict], max_tokens: int) 
         return None, -1
 
 
+def classify_key() -> str:
+    """The key for the watchdog classifier, or "" when none is configured (the run then falls back to
+    WATCHDOG_KEYWORDS alone). Kept separate from GROQ_API_KEY so the write-up never loses budget to a
+    classifier failure, and so the two calls can sit on different Groq accounts."""
+    for name in CLASSIFY_KEY_ENVS:
+        key = os.environ.get(name, "").strip()
+        if key:
+            return key
+    return ""
+
+
+def _classify_messages(headlines: list[str]) -> list[dict]:
+    """Messages for the watchdog pick. English and terse on purpose: this is an internal judgement,
+    never page content, and English tokenises a fraction of what the Hindi prompt costs."""
+    system = (
+        "You are the news editor of a Jaipur newspaper. From the numbered headlines, choose the ONE "
+        "that most holds government or public institutions to account: corruption, misuse of power, "
+        "official negligence or failure, a public service breaking down on citizens, or a court, "
+        "audit or commission acting against the state. A story counts even when it never uses those "
+        "words — a power cut that stops hospital surgeries, police clearing citizens off a road for a "
+        "VIP, an infection outbreak after government surgery, a trial stalled for want of a judge are "
+        "all accountability stories. Do NOT choose a routine government announcement or inauguration, "
+        "a crime between private individuals with no institutional failure, or a company press "
+        "release. Reply only as JSON: {\"index\": <number>, \"why\": \"<max 6 words>\"}. "
+        "Use index -1 if none qualifies."
+    )
+    user = "\n".join(f"{i}. {h}" for i, h in enumerate(headlines))
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+def groq_pick_watchdog(api_key: str, candidates: list[dict]) -> int:
+    """Index into `candidates` of the story that most holds power to account, or -1.
+
+    Failure of any kind returns -1, which just means the keyword list decides on its own — the page
+    must never depend on this call succeeding."""
+    heads = [c.get("headline", "") for c in candidates[:CLASSIFY_HEADLINES]]
+    if len(heads) < 2:
+        return -1
+    messages = _classify_messages(heads)
+    est = _messages_tokens(messages)
+    print(f"  watchdog classifier: {len(heads)} headlines, est. {est} + {CLASSIFY_MAX_TOKENS} tokens")
+    data, _ = _groq_call(api_key, groq_pick_model(api_key), messages, CLASSIFY_MAX_TOKENS)
+    if not isinstance(data, dict):
+        print("  ! watchdog classifier unavailable — falling back to WATCHDOG_KEYWORDS",
+              file=sys.stderr)
+        return -1
+    raw = data.get("index")
+    try:
+        idx = int(raw)
+    except (TypeError, ValueError):
+        return -1
+    if not 0 <= idx < len(heads):
+        print("  watchdog classifier: no accountability story in the pool")
+        return -1
+    print(f"  watchdog classifier: #{idx} — {_ai_str(data.get('why') or '')[:40]!r} "
+          f"{heads[idx][:64]!r}")
+    return idx
+
+
+# A representative long Jaipur headline, used to price the classifier's worst case. Repeating a
+# filler string instead underprices it — "x" * 60 tokenises to a fraction of what 60 characters of
+# real English does, and the reserve has to be an upper bound to be worth anything.
+CLASSIFY_SAMPLE_HEADLINE = ("Power outage at Jaipur's Janana Hospital disrupts surgeries and blood "
+                            "bank for three hours, officials order an inquiry")
+
+
+def classify_reserve() -> int:
+    """Tokens to hold back from the write-up's budget for the classifier, so the pair fits the cap
+    even when both keys draw on the SAME Groq org. Zero when no classifier is configured."""
+    if not classify_key():
+        return 0
+    sample = [CLASSIFY_SAMPLE_HEADLINE] * CLASSIFY_HEADLINES
+    return _messages_tokens(_classify_messages(sample)) + CLASSIFY_MAX_TOKENS
+
+
 def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
-                 source_objs: list[dict] | None = None) -> dict | None:
+                 source_objs: list[dict] | None = None, budget: int | None = None) -> dict | None:
     """Ask Groq for the deep HINDI package (analysis, key facts, dated developments, accountability
     questions, what-next, Hindi sources/secondary stories). Preflight-shrinks the request to the
     TPM budget before sending (Groq bills prompt+max_tokens against an 8000/min cap), and retries once
@@ -1157,12 +1280,13 @@ def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
     model = groq_pick_model(api_key)
     max_tokens = GROQ_MAX_TOKENS
     snippets, others, hist = 3, 4, None
+    budget = TPM_BUDGET if budget is None else budget
     messages = _groq_messages(clusters, points, snippets=snippets, others=others, history_max=hist,
                               source_objs=source_objs)
     # Preflight: shrink the request until the estimated prompt + output fits the TPM budget. On a
     # normal day the default already fits, so nothing is dropped; only a big enrichment day trims.
     for _ in range(8):
-        if _messages_tokens(messages) + max_tokens <= TPM_BUDGET:
+        if _messages_tokens(messages) + max_tokens <= budget:
             break
         if snippets:
             snippets = 0
@@ -1180,7 +1304,7 @@ def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
                                   history_max=hist, source_objs=source_objs)
     est = _messages_tokens(messages)
     print(f"  TPM: est. prompt {est} + max_tokens {max_tokens} = {est + max_tokens} "
-          f"(budget {TPM_BUDGET}, cap {GROQ_TPM_LIMIT})")
+          f"(budget {budget}, cap {GROQ_TPM_LIMIT})")
 
     data, code = _groq_call(api_key, model, messages, max_tokens)
     if data is None and code == 413:
@@ -1811,10 +1935,14 @@ def build() -> None:
 
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
     use_ai = bool(api_key) and not args.no_ai
+    ai_watchdog_key = classify_key() if use_ai else ""
     if args.no_ai:
         print("Running in --no-ai mode (feeds only).")
     elif not api_key:
         print("GROQ_API_KEY not set — running in feeds-only fallback mode.")
+    elif not ai_watchdog_key:
+        print(f"No classifier key ({'/'.join(CLASSIFY_KEY_ENVS)}) — the watchdog beat falls back to "
+              "WATCHDOG_KEYWORDS, which misses accountability phrased as consequence.")
 
     # The page moved to /breaking; delete the retired /breaking-news folder.
     cleanup_old_dir()
@@ -1864,6 +1992,16 @@ def build() -> None:
         if clusters:
             clusters = [clusters[0]] + filter_local(clusters[1:])
     else:
+        # Ask the classifier which candidate holds power to account, and mark it. It runs before the
+        # lead is picked (that is the whole point) and only over clusters that could actually lead, so
+        # a stale or ceremonial story can't be nominated. A failure here changes nothing: the flag
+        # simply isn't set and WATCHDOG_KEYWORDS decides alone.
+        if use_ai and ai_watchdog_key:
+            cands = lead_candidates(clusters)
+            pick = groq_pick_watchdog(ai_watchdog_key, cands)
+            if pick >= 0:
+                cands[pick]["watchdog"] = True
+                cands[pick]["watchdog_ai"] = True
         # The beat is JAIPUR, no topic gate: lead with the most-covered fresh, non-ceremonial event,
         # whether that is a protest, a crime, a court order or a civic failure. With nothing fresh at
         # all we keep the last good page.
@@ -1965,7 +2103,10 @@ def build() -> None:
     other_stories: list[dict] = []
     if use_ai:
         print("Asking Groq for analysis...")
-        ai = groq_analyze(api_key, clusters, arc, source_objs=src_objs)
+        # The classifier's tokens are reserved out of this budget, so the two requests fit the cap
+        # together even when both keys draw on one Groq org.
+        ai = groq_analyze(api_key, clusters, arc, source_objs=src_objs,
+                          budget=TPM_BUDGET - classify_reserve())
         if ai:
             lead, other_stories = _lead_from_ai(ai, clusters, source_objs=src_objs)
 

@@ -40,13 +40,22 @@ an operator guide.
   business or politics — on three tests: **local** (`is_local`), **currently happening**
   (`fresh`, within `FRESH_LEAD_HOURS`) and **reported by the most media players** (`apply_lead`).
   Ceremonial/feel-good items and corporate PR (`is_press_release`) are kept out of the lead slot.
+- **A second Groq call picks the watchdog story (`groq_pick_watchdog`, key `GROQ_API_KEY_2`):** it
+  reads the candidate headlines and names the one most holding power to account. The keyword list
+  below cannot do this — on 31 Jul it scored False on a power cut that stopped hospital surgeries,
+  police clearing citizens off a road for a VIP, an eye-infection outbreak after government cataract
+  surgery, and a trial frozen four months for want of a judge, because each describes accountability
+  by its consequence rather than by an accusing word. Its verdict outranks a keyword match; only a
+  story with `WATCHDOG_AI_OVERRIDE_OUTLETS` (8) outlets takes the lead off it. A failure of this call
+  changes nothing — the keyword list decides alone. Keys from one Groq org share the 8000 TPM cap, so
+  the classifier's tokens are reserved out of the write-up's budget.
 - **Watchdog news leads (`is_watchdog` / `prefer_watchdog`):** among those candidates, a story that
   holds power to account — corruption, state excess, official failure, oversight acting on the state
   — leads over better-covered ordinary news, unless an ordinary story out-covers it by
   `WATCHDOG_OVERRIDE_RATIO` (3x distinct outlets). Coverage breadth measures what is *talked about*
   most, not what *matters* most: a ₹1 lakh ACB bribery trap on an ADM's PA carried two outlets
-  against a domestic murder's three and never left the secondary pool. This IS a keyword list, unlike
-  the AI-judged framing — selection runs before the single Groq pass, so it must be decidable in code.
+  against a domestic murder's three and never left the secondary pool. This keyword list is now the
+  FALLBACK behind the classifier above, not the primary signal.
   A hard **political gate** (`filter_political`/`is_political`, `POLITICAL_KEYWORDS`) governed this
   until it was removed: it cut ~106 Jaipur clusters to ONE on an ordinary day, and a one-story race
   cannot rotate, so the page camped on one headline for a day and a half.

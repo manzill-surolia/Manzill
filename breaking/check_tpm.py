@@ -129,7 +129,17 @@ def main() -> int:
             return 2
 
     est = bn._messages_tokens(messages)
-    return _fmt(est, max_tokens, cap, budget, exact=False)
+    # The watchdog classifier is a SECOND request in the same minute. Keys from one Groq org share the
+    # cap, so the honest worst case is both requests together — price it whether or not a classifier
+    # key happens to be set in this shell.
+    sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.CLASSIFY_HEADLINES
+    classify = bn._messages_tokens(bn._classify_messages(sample)) + bn.CLASSIFY_MAX_TOKENS
+    print(f"  watchdog classifier  : {classify:>6}   [second request, same minute]")
+    print(f"  reserved from budget : {classify:>6}   (write-up budget becomes {budget - classify})")
+    rc = _fmt(est, max_tokens, cap, budget - classify, exact=False)
+    total = est + max_tokens + classify
+    print(f"  BOTH REQUESTS        : {total:>6}   (hard cap {cap}, margin {cap - total:+})")
+    return 1 if total > cap else rc
 
 
 if __name__ == "__main__":

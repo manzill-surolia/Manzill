@@ -339,6 +339,85 @@ class TestWatchdogLeads(unittest.TestCase):
         self.assertIs(promoted, other_watchdog)
 
 
+class TestWatchdogClassifier(unittest.TestCase):
+    """The keyword list is blind to accountability phrased as consequence. These are the six stories
+    it scored False on 31 Jul, while the page led with a toll-plaza announcement."""
+
+    MISSED = [
+        "Power outage at Jaipur's Janana Hospital disrupts surgeries and blood bank for three hours",
+        "Jaipur Police Remove People Sheltering From Rain For VIP Movement",
+        "Kuchaman eye infections echo 2023 Jaipur cataract surgery scare",
+        "Declared open defecation free, slum settlements in Jaipur tell a darker story",
+        "2023 Jaipur-Mumbai train shooting case: Absence of judge halts hearings for 4 months",
+        "Jaipur POCSO Court Sentences Former MP AIG To Life For Rape",
+    ]
+
+    def test_the_ai_pick_can_lead_a_story_the_keywords_miss(self):
+        missed = cluster([self.MISSED[0]], ["Bhaskar"])
+        toll = cluster(["No more toll plazas? Gurugram-Jaipur NH-48 to become barrier-free"] * 5,
+                       [f"Outlet {i}" for i in range(5)])
+        self.assertFalse(missed["watchdog"], "the keyword list cannot see this one")
+        ranked = sorted([toll, missed], key=lambda c: c["score"], reverse=True)
+        self.assertIs(bn.apply_lead(ranked)[0], toll, "…so coverage wins, which is the bug")
+
+        missed["watchdog"] = missed["watchdog_ai"] = True      # what the classifier returns
+        self.assertIs(bn.apply_lead(ranked)[0], missed)
+
+    def test_a_citywide_story_still_takes_the_lead_from_an_ai_pick(self):
+        missed = cluster([self.MISSED[0]], ["Bhaskar"])
+        missed["watchdog"] = missed["watchdog_ai"] = True
+        citywide = cluster(["Jaipur receives record rainfall as monsoon peaks, schools shut"] * 9,
+                           [f"Outlet {i}" for i in range(9)])
+        self.assertFalse(citywide["watchdog"], "an ordinary story, not accountability news")
+        self.assertGreaterEqual(citywide["sources"], bn.WATCHDOG_AI_OVERRIDE_OUTLETS)
+        ranked = sorted([citywide, missed], key=lambda c: c["score"], reverse=True)
+        self.assertIs(bn.apply_lead(ranked)[0], citywide)
+
+    def test_the_override_only_guards_against_ORDINARY_news(self):
+        """When the big story is itself accountability news, the classifier has already weighed the
+        two and its pick stands — the ceiling exists to stop a routine announcement burying a small
+        watchdog story, not to rank two watchdog stories by outlet count."""
+        missed = cluster([self.MISSED[0]], ["Bhaskar"])
+        missed["watchdog"] = missed["watchdog_ai"] = True
+        big = cluster(["Wall collapse in Jaipur kills 10, negligence probe ordered"] * 9,
+                      [f"Outlet {i}" for i in range(9)])
+        self.assertTrue(big["watchdog"])
+        self.assertIs(bn.prefer_watchdog([big, missed])[0], missed)
+
+    def test_the_ai_pick_outranks_a_keyword_match(self):
+        by_keyword = cluster(["Jaipur civic engineer suspended after audit finds fake bills"], ["PTI"])
+        by_ai = cluster([self.MISSED[2]] , ["Times of India"])
+        by_ai["watchdog"] = by_ai["watchdog_ai"] = True
+        self.assertTrue(by_keyword["watchdog"])
+        self.assertIs(bn.prefer_watchdog([by_keyword, by_ai])[0], by_ai)
+
+    def test_a_failed_classifier_changes_nothing(self):
+        """-1 on any failure — no key, HTTP error, junk JSON — and the keyword list decides alone."""
+        self.assertEqual(bn.groq_pick_watchdog("", [cluster([t]) for t in self.MISSED]), -1)
+        self.assertEqual(bn.groq_pick_watchdog("k", [cluster([self.MISSED[0]])]), -1)  # too few
+
+    def test_the_classifier_prompt_names_the_shapes_the_keywords_miss(self):
+        prompt = bn._classify_messages(["a headline"])[0]["content"].lower()
+        for shape in ("power cut", "vip", "infection", "judge"):
+            self.assertIn(shape, prompt, f"the prompt must teach the {shape} case")
+
+    def test_both_requests_fit_the_cap_together(self):
+        """Keys from one Groq org share the 8000 TPM cap, so the pair is the real constraint."""
+        sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.CLASSIFY_HEADLINES
+        classify = bn._messages_tokens(bn._classify_messages(sample)) + bn.CLASSIFY_MAX_TOKENS
+        worst_write_up = bn.TPM_BUDGET   # the preflight never exceeds the budget it is given
+        self.assertLessEqual(worst_write_up + classify, bn.GROQ_TPM_LIMIT)
+
+    def test_the_reserve_is_an_upper_bound_on_a_real_request(self):
+        import os
+        os.environ["GROQ_API_KEY_2"] = "test"
+        try:
+            real = bn._messages_tokens(bn._classify_messages(self.MISSED)) + bn.CLASSIFY_MAX_TOKENS
+            self.assertGreaterEqual(bn.classify_reserve(), real)
+        finally:
+            os.environ.pop("GROQ_API_KEY_2", None)
+
+
 class TestPressReleases(unittest.TestCase):
     """Removing the topic gate let corporate PR into the pool — 30 Jul shipped "Hyatt Place Jaipur
     Malviya Nagar appoints Director of Sales and Chief Engineer" as a यह भी ब्रेकिंग card."""

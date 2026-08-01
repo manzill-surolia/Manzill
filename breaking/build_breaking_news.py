@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "47"
+RENDER_VERSION = "48"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -639,10 +639,19 @@ MODEL_PREFERENCE = [
     "openai/gpt-oss-20b",
     "llama-3.1-8b-instant",
 ]
-# The watchdog classifier picks one integer out of twenty headlines, which is not work for a 120b
-# reasoning model — and the reasoning is what broke its first live run, eating the token ceiling
-# before any JSON appeared. Prefer a plain instruct model, biggest first; see classify_model().
+# Pass 1 is no longer "pick one integer out of twenty headlines" — it is the EDITOR, weighing six
+# rotation signals against an accountability gate, and that is work for a reasoner. The instruct model
+# was chosen when this call was a one-line topic classification, and it shows: across four consecutive
+# live runs llama-3.3-70b answered `#0` every time — always the top-scored candidate — and re-picked a
+# story that had led 0.7h, 3.5h, 2.2h and 2.0h earlier with ZERO new reports since. It reads the
+# signals and does not act on them; on 1 Aug it held the front page for four hours on one story.
+#
+# The original objection to a reasoner here was that thinking ate the token ceiling and returned no
+# JSON. That is solved: `reasoning_effort: low` caps the thinking phase and is_reasoning_model() sends
+# it only where it is accepted. Pass 1 is also the FIRST call of a run, so it never waits for a pacing
+# window — the swap costs no Actions minutes.
 CLASSIFY_MODEL_PREFERENCE = [
+    "openai/gpt-oss-120b",
     "llama-3.3-70b-versatile",
     "llama-3.1-8b-instant",
 ]
@@ -1195,11 +1204,15 @@ def groq_pick_model(api_key: str) -> str:
 
 
 def classify_model(api_key: str) -> str:
-    """Model for the watchdog pick — a small instruct model in preference to the big reasoner.
+    """Model for the LEAD pick — the reasoner first, instruct models as fallback.
 
-    Choosing one integer out of twenty headlines is not work for a 120b reasoning model, and the
-    reasoning is exactly what broke the first live run: it consumed the token ceiling and returned no
-    JSON. A plain instruct model answers in a handful of tokens with no thinking phase. Falls back to
+    This preference inverted once pass 1 stopped being a topic classifier. Weighing an accountability
+    gate against six rotation signals is reasoning work, and the instruct model demonstrably did not
+    do it: four consecutive live runs answered `#0` — always the top-scored candidate — while the
+    signals in front of it said the story had already led with no new reporting.
+
+    The old objection (thinking eats the ceiling, no JSON comes back) is handled by
+    `reasoning_effort: low`, which groq_pick_lead sends only to models that accept it. Falls back to
     whatever groq_pick_model chooses when none of these is on the account."""
     try:
         raw = http_get(f"{GROQ_BASE}/models",
@@ -1486,7 +1499,11 @@ BEAT_CATEGORIES = frozenset({
     "negligence",       # official failure, dereliction, a service that broke on citizens
     "state_excess",     # power used against people — force, detention, denial of rights
     "service_failure",  # a public service not delivered: water, power, health, transport
-    "citizen_demand",   # protest, strike, petition — people forced to act to be heard
+    # protest, strike, petition — people forced to act to be heard BY THE STATE. The target matters:
+    # written without it, this category let a demand for an FIR over a film star's remarks about
+    # students lead the 1 Aug 17:11 page as 'citizen_demand'. A grievance against a private person or
+    # a celebrity is not this beat, however many citizens are demanding it.
+    "citizen_demand",
     "oversight",        # court, audit, commission or agency acting against the state
 })
 
@@ -1518,10 +1535,15 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
         "never uses those words — a power cut that stops hospital surgeries, police clearing citizens "
         "off a road for a VIP, an infection outbreak after government surgery, a trial stalled for "
         "want of a judge, students on hunger strike because an election was cancelled are ALL "
-        "accountability stories. These are NOT: a party's election strategy or campaign planning, a "
-        "government announcement, launch or inauguration, a minister's speech or claim, a conference "
-        "or ceremony, a crime between private individuals with no institutional failure, weather, "
-        "sport, prices, or a company press release.\n"
+        "accountability stories.\n"
+        "THE TARGET MUST BE THE STATE. Ask: is a government, a public body, or an official being "
+        "held to account here? If the story's target is a private person, a company or a celebrity, "
+        "it FAILS the gate no matter how many citizens are angry about it — outrage at a film star's "
+        "remarks is not this beat, even when students are demanding an FIR.\n"
+        "These are NOT: a party's election strategy or campaign planning, a government announcement, "
+        "launch or inauguration, a minister's speech or claim, a conference or ceremony, a crime "
+        "between private individuals with no institutional failure, a row over a public figure's "
+        "remarks, weather, sport, prices, or a company press release.\n"
         "STEP 2 — CHOOSE WITHIN THE GATE. If ANY headline passed step 1 you MUST pick one of them, "
         "even if it is smaller or less covered than the rest of the day's news. Only if NOTHING "
         "passes step 1 do you answer -1, and the page then falls back to the most-reported story on "

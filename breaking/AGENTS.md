@@ -147,8 +147,22 @@ dependency without re-reading that trade-off.
 
 **Nothing now prevents a frozen page — so it has to be visible.** When the editor re-picks a story
 that already led, the run logs `this story already led Nh ago (M new report(s) since)`. That line is
-the only warning you get; if you see it repeating across runs with `M` stuck at 0, the editor is
-camping and the prompt needs work.
+the only warning you get, and it is how the camping was caught: four consecutive runs answered `#0`
+— always the top-scored candidate — on stories that had led 0.7h, 3.5h, 2.2h and 2.0h earlier with
+**zero** new reports. On 1 Aug that held the front page for four hours.
+
+**That is why pass 1 runs on the REASONER** (`CLASSIFY_MODEL_PREFERENCE[0]` = `openai/gpt-oss-120b`).
+The instruct model was chosen when this call was a one-line topic classification; weighing a gate
+against six rotation signals is different work, and it demonstrably read the signals without acting
+on them. `reasoning_effort: low` answers the original objection (thinking ate the ceiling, no JSON
+came back), and pass 1 is the FIRST call of a run so it never waits for a pacing window — the swap
+costs no Actions minutes. If camping returns on the reasoner, the prompt is next, not a mechanical cap.
+
+**The gate's target must be the STATE.** `citizen_demand` without that qualifier is a hole: on
+1 Aug 17:11 the page led with students demanding an FIR over a film star's remarks, correctly
+labelled `citizen_demand` by the letter of the definition and holding no power to account at all.
+The prompt now asks explicitly whether a government, public body or official is being held to
+account, and names "a row over a public figure's remarks" as out of scope.
 
 **`rotate_lead` is now the NO-AI fallback only.** `--no-ai`, no classifier key, or a failed/unreadable
 call, and the mechanical rotation below decides — because otherwise those runs have nothing at all to

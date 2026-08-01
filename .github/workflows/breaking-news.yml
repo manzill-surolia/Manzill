@@ -60,6 +60,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # full history so the push step can rebase if main advanced mid-run
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -107,10 +109,26 @@ jobs:
           git add -A breaking
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "Update Jaipur breaking news"
-            git push
+            exit 0
           fi
+          git commit -m "Update Jaipur breaking news"
+          # A concurrent run — or a PR merge landing mid-run — advances main between checkout and push.
+          # A plain `git push` then fails "fetch first", the whole job fails, and the failure handler
+          # opens a false "frozen page" issue even though the page generated fine (this is exactly what
+          # happened around the PR #79 merge). Rebase our breaking/ commit onto the latest main and
+          # retry: our commit only touches breaking/, so it replays cleanly over another run's page
+          # commit. A genuine conflict still exits non-zero, keeping the last good page live.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt) — rebasing onto latest origin/main and retrying."
+            git pull --rebase --autostash origin main || exit 1
+            sleep $((attempt * 3))
+          done
+          echo "Push still failing after retries."
+          exit 1
 
       # A failed run does not break the site — it leaves the LAST GOOD page live, which is the whole
       # point of gating before the commit. The hazard is that this is invisible: /breaking keeps

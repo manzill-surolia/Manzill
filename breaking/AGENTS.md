@@ -223,9 +223,20 @@ at four different stories. Two defences, and you need both:
 > that approach in two scripts. Two language-agnostic replacements were measured against every weld
 > the live page actually shipped and BOTH failed: document frequency puts `nsui` and `court` at the
 > same value, and an IDF sum scores the false pairs 14.1/21.2 against true pairs 16.0/24.7/23.4 —
-> overlapping ranges. The route that would actually retire the lists is to have **pass 1 group the
+> overlapping ranges. The route that actually retires the lists is to have **pass 1 group the
 > same-story headlines** in the call it already makes; the model knows "police" and "election" are
-> generic vocabulary. That is a pipeline-order change and is not done yet.
+> generic vocabulary.
+>
+> **This is now the primary path (`groq_editor`/`merge_by_groups`).** Pass 1 runs BEFORE the merge, on
+> the RAW candidate clusters, and returns an event `groups` partition alongside the lead pick.
+> `merge_by_groups()` folds by that partition — the model's verdict decides both ways, so two Devanagari
+> stories that share only `{मांग, छात्राओं}` are NOT welded, and two wordings of one event ARE merged
+> even when the tokens miss. Points are tagged with their event at ingest (`ingest_cluster`); the arc
+> filter and `split_drifted_stories` key on that tag, with `_headlines_link` kept as the deterministic
+> **fallback** for `--no-ai`, a missing key, a failed call, or an untagged legacy point — so "the call
+> failing is safe" still holds. Rows welded before tagging existed are repaired once by
+> `build_breaking_news.py --heal-archive` (needs a classifier key), which LLM-groups each row's points,
+> tags them, and splits the drifted rows; ingest keeps rows coherent thereafter.
 
 **Multi-day stories get a shorter cooldown, never a longer tenure.** A story out-covering its best
 rival by `LEAD_DOMINANT_RATIO` (1.5x distinct outlets) rests only `LEAD_DOMINANT_COOLDOWN_HOURS` (2)
@@ -402,7 +413,7 @@ A run makes **three** Groq requests, deliberately spaced `GROQ_PASS_GAP_SECONDS`
 
 | pass | what | max_tokens |
 |---|---|---|
-| 1 | `groq_pick_lead` — which candidate leads, and whether it should lead NOW | `CLASSIFY_MAX_TOKENS` 300 |
+| 1 | `groq_editor` — partition the candidates into events (`groups`) AND which one leads NOW | `CLASSIFY_MAX_TOKENS` 600 |
 | 2 | `groq_analyze` — headline, body, key facts, timeline | `GROQ_MAX_TOKENS` 4500 |
 | 3 | `groq_detail` — जवाबदेही के सवाल, आगे क्या, स्रोत titles, यह भी ब्रेकिंग | `GROQ_DETAIL_MAX_TOKENS` 4000 |
 

@@ -112,8 +112,14 @@ CLASSIFY_KEY_ENVS = ("GROQ_API_KEY_2", "GROQ_API_KEY_3")
 # 60 was not enough: gpt-oss-120b is a REASONING model and spends output tokens thinking before it
 # answers, so the whole ceiling went to reasoning and Groq returned HTTP 400 json_validate_failed
 # with an empty `failed_generation` — the classifier's first live run produced nothing at all.
-CLASSIFY_MAX_TOKENS = 300
-CLASSIFY_HEADLINES = 20      # candidates shown, in coverage order
+# 300 -> 600: pass 1 now also returns an event PARTITION of the candidates (see _classify_messages /
+# groq_editor), so the answer carries a list of index-groups on top of the scalar pick. Still a
+# fraction of the write-up's budget — check_tpm.py prices it on every PR.
+CLASSIFY_MAX_TOKENS = 600
+CLASSIFY_HEADLINES = 20      # candidates shown to the LEAD pick, in coverage order
+# The grouping pass sees MORE than the lead pick: the true accountability story is often low-coverage
+# and fragmented, so a fragment must not fall off the list before the model can group it back together.
+GROUP_INPUT_MAX = 40
 
 # --- Pacing the passes ------------------------------------------------------ #
 # The run makes THREE Groq calls: pick the watchdog story, write it up, then fill in the critique,
@@ -908,6 +914,22 @@ def cluster_items(items: list[dict], threshold: float = 0.28) -> list[dict]:
     return clusters
 
 
+def _is_devanagari_title(text: str) -> bool:
+    """True when a headline is written in Devanagari — judged by SCRIPT, not by which feed fetched it.
+
+    hindi_only used to trust a per-item `hindi` fetch-provenance flag, but the English edition
+    (ceid=IN:en) returns genuinely-Hindi items for Jaipur queries and enrich_lead fetches with
+    hindi=False, so a single Devanagari item tagged hindi=False flipped a wholly-Hindi cluster to
+    "mixed" and let it evade the hindi_only lead-ban. The script is the fact that actually matters: a
+    Devanagari headline shares almost no tokens with its English twin, which is the real reason it must
+    not lead (merge_events cannot dedupe the two, so letting one lead double-runs the story). A stray
+    Latin acronym (NSUI, BJP) inside a Hindi headline keeps it Devanagari — the test is a majority, not
+    "any Latin at all"."""
+    deva = sum(1 for ch in text if "ऀ" <= ch <= "ॿ")
+    latin = sum(1 for ch in text if "a" <= ch.lower() <= "z")
+    return deva > 0 and deva >= latin
+
+
 def _finalize_cluster(cluster: dict) -> dict:
     """(Re)compute a cluster's derived fields — headline, coverage breadth, freshness, ceremonial flag
     and score. Called for every cluster cluster_items() builds AND for every cluster merge_events()
@@ -932,7 +954,10 @@ def _finalize_cluster(cluster: dict) -> dict:
     # lead race (lead_candidates) for exactly that reason; still eligible for यह भी ब्रेकिंग, which is
     # where the Jaipur Hindi press finally gets a byline on the page. A MIXED cluster (a Hindi item
     # that did token-match its way into an English one) is not hindi_only and leads normally.
-    cluster["hindi_only"] = all(i.get("hindi") for i in cluster["items"])
+    # Judged by SCRIPT (see _is_devanagari_title), not the per-item `hindi` fetch flag: the English
+    # edition and enrich_lead return genuinely-Devanagari items tagged hindi=False, which used to flip
+    # a wholly-Hindi cluster to "mixed" and evade this bar.
+    cluster["hindi_only"] = all(_is_devanagari_title(i.get("title", "")) for i in cluster["items"])
     # The lead is the Jaipur story the MOST outlets are covering — no topic gate. Coverage GOVERNS;
     # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are excluded
     # by the gate in apply_lead/order_secondary rather than scored down.
@@ -987,23 +1012,12 @@ def same_event(a: dict, b: dict, min_shared: int = EVENT_MIN_SHARED) -> bool:
     )
 
 
-def merge_events(clusters: list[dict]) -> list[dict]:
-    """Fold clusters that describe the same event into one, highest-ranked first (score order in,
-    score order out).
-
-    Same-run clustering keys on whole-title keyword overlap, so one event fragments as outlets word it
-    differently — five clusters for one protest, each carrying two or three outlets. Everything
-    downstream then reads those fragments as different stories: coverage breadth is split (so the
-    most-covered story loses the lead race it should win), the secondary pool re-lists the lead's own
-    story, and lead rotation's tenure cap leaks because a demoted story's fragment carries no lead
-    stamps. Merging here fixes all three from one place.
-
-    Grouping is single-linkage over ALL pairs (union-find), not "fold each cluster into the first host
-    that matches". Two wordings of one event often link only through a third — of the five NSUI
-    clusters, three linked to the fifth and to no other — so a one-pass greedy fold leaves an event
-    split by nothing but the order it happened to see them in."""
+def _fold_clusters(clusters: list[dict], link) -> list[dict]:
+    """Union-find fold shared by merge_events and merge_by_groups. `link(i, j) -> bool` decides whether
+    clusters i and j are the same event; everything else — single-linkage grouping, the component's
+    highest-ranked cluster hosting it, the de-duped item merge and re-finalise, score order in/out — is
+    identical for both callers, so they cannot disagree about anything except what "same event" means."""
     n = len(clusters)
-    heads = [_headline_sets(i["title"] for i in cl["items"]) for cl in clusters]
     parent = list(range(n))
 
     def find(x: int) -> int:
@@ -1014,7 +1028,7 @@ def merge_events(clusters: list[dict]) -> list[dict]:
 
     for i in range(n):
         for j in range(i + 1, n):
-            if find(i) != find(j) and _headlines_link(heads[i], heads[j], EVENT_MIN_SHARED):
+            if find(i) != find(j) and link(i, j):
                 parent[find(j)] = find(i)
 
     merged: list[dict] = []
@@ -1036,6 +1050,50 @@ def merge_events(clusters: list[dict]) -> list[dict]:
         print(f"  events: merged {folded} fragment(s) into {len(merged)} event(s)")
     merged.sort(key=lambda c: c["score"], reverse=True)
     return merged
+
+
+def merge_events(clusters: list[dict]) -> list[dict]:
+    """Fold clusters that describe the same event into one, highest-ranked first (score order in,
+    score order out).
+
+    Same-run clustering keys on whole-title keyword overlap, so one event fragments as outlets word it
+    differently — five clusters for one protest, each carrying two or three outlets. Everything
+    downstream then reads those fragments as different stories: coverage breadth is split (so the
+    most-covered story loses the lead race it should win), the secondary pool re-lists the lead's own
+    story, and lead rotation's tenure cap leaks because a demoted story's fragment carries no lead
+    stamps. Merging here fixes all three from one place.
+
+    Grouping is single-linkage over ALL pairs (union-find), not "fold each cluster into the first host
+    that matches". Two wordings of one event often link only through a third — of the five NSUI
+    clusters, three linked to the fifth and to no other — so a one-pass greedy fold leaves an event
+    split by nothing but the order it happened to see them in."""
+    heads = [_headline_sets(i["title"] for i in cl["items"]) for cl in clusters]
+    return _fold_clusters(
+        clusters,
+        lambda i, j: _headlines_link(heads[i], heads[j], EVENT_MIN_SHARED),
+    )
+
+
+def merge_by_groups(clusters: list[dict], group_of: dict[int, int]) -> list[dict]:
+    """Fold clusters into events using pass 1's LLM partition as the PRIMARY signal, with headline
+    linkage only as the fallback for clusters the model never saw.
+
+    `group_of` maps a cluster's index in `clusters` to its LLM group label; a cluster the model was not
+    shown — not a lead candidate (ceremonial, press-release, hindi-only) or beyond GROUP_INPUT_MAX — is
+    absent. For two clusters the model DID see, its verdict decides BOTH ways: the same label merges,
+    different labels never merge, even when they share tokens like {मांग, छात्राओं} (the exact overlap
+    that welded a Kangana-Ranaut-FIR demand to a students'-union-election protest). For any pair
+    involving an unseen cluster, fall back to _headlines_link, so a ceremonial fragment still folds into
+    its event and a run with no grouping behaves exactly as merge_events did."""
+    heads = [_headline_sets(i["title"] for i in cl["items"]) for cl in clusters]
+
+    def link(i: int, j: int) -> bool:
+        gi, gj = group_of.get(i), group_of.get(j)
+        if gi is not None and gj is not None:
+            return gi == gj
+        return _headlines_link(heads[i], heads[j], EVENT_MIN_SHARED)
+
+    return _fold_clusters(clusters, link)
 
 
 def order_secondary(clusters: list[dict]) -> list[dict]:
@@ -1549,6 +1607,16 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
         "passes step 1 do you answer -1, and the page then falls back to the most-reported story on "
         "its own. Never pick a story that failed step 1 because it looked bigger or fresher."
     )
+    system += (
+        "\nSTEP 3 — GROUP THE HEADLINES BY EVENT. Partition EVERY headline into events: put the "
+        "headlines that report the SAME real-world event (same incident, same place, same actors, "
+        "one continuing story) in one group, and headlines about DIFFERENT events in different "
+        "groups. A shared GENERIC word is NOT a shared event — a demand for an FIR against a "
+        "celebrity, a students' union-election protest, a recruitment-waiting-list demand and a "
+        "party's poll-strategy meeting are FOUR different events even though all four are 'people in "
+        "Jaipur demanding something'. Every index appears in exactly one group. This partition, not "
+        "word overlap, is what keeps four unrelated stories from sharing one headline and timeline."
+    )
     if signals:
         system += (
             "\nEach headline carries facts about it. Use them ONLY to choose between the stories that "
@@ -1567,7 +1635,9 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
         )
     system += (
         "\nReply only as JSON: {\"index\": <number>, \"beat\": \"<category>\", \"why\": \"<max 8 "
-        "words>\"}.\n"
+        "words>\", \"groups\": [[<index>, <index>], [<index>], ...]}.\n"
+        "groups MUST partition every headline index shown into events (STEP 3); each index appears "
+        "exactly once. index is the ONE story to lead and must be a member of one of the groups.\n"
         f"beat MUST be one of: {', '.join(sorted(BEAT_CATEGORIES))}, or \"none\".\n"
         "`why` must name the ACCOUNTABILITY angle — who failed, who is being held to account, what "
         "citizens are being denied. \"Fresh story\", \"developing story\" and \"big story\" are NOT "
@@ -1585,9 +1655,43 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-def groq_pick_lead(api_key: str, candidates: list[dict],
-                   archive: dict | None = None, now: datetime | None = None) -> int:
-    """Index into `candidates` of the story that should LEAD the page right now, or -1.
+def _parse_groups(raw: object, n: int) -> list[list[int]]:
+    """Normalise pass 1's `groups` into a clean partition of range(n): keep valid, in-range, non-
+    duplicate int indices, and put any index the model failed to place into its own singleton, so the
+    result always partitions every shown headline. Returns [] when nothing usable came back — the
+    caller then falls back to _headlines_link (the no-AI path), so a bad grouping call is still safe."""
+    if not isinstance(raw, (list, tuple)):
+        return []
+    seen: set[int] = set()
+    groups: list[list[int]] = []
+    for g in raw:
+        if not isinstance(g, (list, tuple)):
+            continue
+        members: list[int] = []
+        for x in g:
+            try:
+                i = int(x)
+            except (TypeError, ValueError):
+                continue
+            if 0 <= i < n and i not in seen:
+                seen.add(i)
+                members.append(i)
+        if members:
+            groups.append(members)
+    if not groups:
+        return []
+    groups.extend([i] for i in range(n) if i not in seen)   # anything the model dropped is its own event
+    return groups
+
+
+def groq_editor(api_key: str, candidates: list[dict],
+                archive: dict | None = None, now: datetime | None = None
+                ) -> tuple[int, list[list[int]], str]:
+    """PASS 1 — the editor. In ONE call it partitions the candidate headlines into events AND picks
+    the ONE event to lead. Returns (lead_index, groups, beat); groq_pick_lead is the thin
+    int-returning wrapper the rest of the code and the tests call.
+
+    lead_index: index into `candidates` of the story that should LEAD the page right now, or -1.
 
     This is the editor, not just a topic classifier. Given `archive` and `now` it also sees each
     candidate's rotation facts (lead_signals) — freshness, whether coverage is still arriving, and
@@ -1598,17 +1702,17 @@ def groq_pick_lead(api_key: str, candidates: list[dict],
 
     Failure of any kind returns -1. The caller then falls back to the mechanical rotation, which is
     what keeps a no-AI run (--no-ai, no key, Groq down) from freezing on one headline."""
-    heads = [c.get("headline", "") for c in candidates[:CLASSIFY_HEADLINES]]
+    heads = [c.get("headline", "") for c in candidates[:GROUP_INPUT_MAX]]
     if len(heads) < 2:
-        return -1
+        return -1, [], ""
     if not api_key:
         # Short-circuit: a keyless call can only ever 401. Without this it still returned -1, but only
         # after two real HTTPS round trips (the model list, then the completion) — wasted seconds on
         # every run with no classifier key configured, and the one place the unit tests touched the
         # network. The mechanical rotation decides, and says so.
         print("  lead editor: no key configured — mechanical rotation decides")
-        return -1
-    signals = ([lead_signals(c, archive, now) for c in candidates[:CLASSIFY_HEADLINES]]
+        return -1, [], ""
+    signals = ([lead_signals(c, archive, now) for c in candidates[:GROUP_INPUT_MAX]]
                if archive is not None and now is not None else None)
     messages = _classify_messages(heads, signals)
     est = _messages_tokens(messages)
@@ -1628,17 +1732,21 @@ def groq_pick_lead(api_key: str, candidates: list[dict],
     # invisibly cannot be tuned, and this one is meant to be tuned by reading the log.
     if not isinstance(data, dict):
         print(f"  lead editor: no verdict (HTTP {code}) — mechanical rotation decides")
-        return -1
+        return -1, [], ""
+    # The event PARTITION is the primary boundary signal; merge_by_groups() consumes it in place of
+    # headline-token overlap (which welded four unrelated "demand"/"student" stories into one row).
+    # It is independent of the pick, so it is still returned even when the beat gate rejects the lead.
+    groups = _parse_groups(data.get("groups"), len(heads))
     raw = data.get("index")
     try:
         idx = int(raw)
     except (TypeError, ValueError):
         print(f"  lead editor: unreadable index {raw!r} in {str(data)[:120]!r} — "
               "mechanical rotation decides")
-        return -1
+        return -1, groups, ""
     if not 0 <= idx < len(heads):
         print(f"  lead editor: no story fits the beat (index {idx}) — mechanical rotation decides")
-        return -1
+        return -1, groups, ""
     # THE GATE, ENFORCED IN CODE. The editor must say which accountability category its pick falls
     # into; "none" or anything unrecognised means it has admitted the story does not hold power to
     # account, and it does not get the front page for it. Prose alone was not enough — the previous
@@ -1653,7 +1761,7 @@ def groq_pick_lead(api_key: str, candidates: list[dict],
     if beat not in BEAT_CATEGORIES:
         print(f"  lead editor: pick #{idx} rejected — beat {beat or '(missing)'!r} is not "
               f"accountability news ({why!r}); most-reported story decides")
-        return -1
+        return -1, groups, ""
     print(f"  lead editor: #{idx} [{beat}] — {why!r} {heads[idx][:64]!r}")
     # Nothing now stops the editor re-picking the same story indefinitely (that was the explicit
     # choice: no mechanical ceiling). So make a repeat VISIBLE — a freeze has to be readable in the
@@ -1663,6 +1771,15 @@ def groq_pick_lead(api_key: str, candidates: list[dict],
         if s.get("led_h_ago") is not None:
             print(f"  lead editor: this story already led {s['led_h_ago']}h ago "
                   f"({s.get('new_since_led') or 0} new report(s) since)")
+    return idx, groups, beat
+
+
+def groq_pick_lead(api_key: str, candidates: list[dict],
+                   archive: dict | None = None, now: datetime | None = None) -> int:
+    """Index into `candidates` of the story that should LEAD, or -1 — the int-returning wrapper over
+    groq_editor (which also returns the event partition build() uses). Unchanged contract: the
+    mechanical-rotation fallback and the unit tests call this one."""
+    idx, _groups, _beat = groq_editor(api_key, candidates, archive, now)
     return idx
 
 
@@ -1924,8 +2041,9 @@ def _points_keywords(points: list[dict]) -> set[str]:
     return out
 
 
-def _event_groups(points: list[dict]) -> list[list[dict]]:
-    """Partition a row's points into same-event groups under the CURRENT linking rule."""
+def _link_groups(points: list[dict]) -> list[list[dict]]:
+    """Partition points into same-event groups by headline-linkage union-find (the token-overlap
+    rule). The FALLBACK path for points with no persisted `event` tag — see _event_groups."""
     sets = [_headline_sets([p.get("text_en", "")]) for p in points]
     parent = list(range(len(points)))
 
@@ -1943,6 +2061,27 @@ def _event_groups(points: list[dict]) -> list[list[dict]]:
     for i, p in enumerate(points):
         groups.setdefault(find(i), []).append(p)
     return list(groups.values())
+
+
+def _event_groups(points: list[dict]) -> list[list[dict]]:
+    """Partition a row's points into same-event groups.
+
+    PRIMARY: the persisted per-point `event` tag (set at ingest and by --heal-archive) — deterministic,
+    and the only thing that can separate two Devanagari events a shared generic word would weld.
+    FALLBACK: points with no tag are grouped by _link_groups (token overlap), so an archive written
+    before tagging still heals. Reading order within a group is preserved."""
+    tagged: dict[str, list[dict]] = {}
+    untagged: list[dict] = []
+    for p in points:
+        ev = p.get("event")
+        if ev:
+            tagged.setdefault(ev, []).append(p)
+        else:
+            untagged.append(p)
+    groups: list[list[dict]] = list(tagged.values())
+    if untagged:
+        groups.extend(_link_groups(untagged))
+    return groups
 
 
 def split_drifted_stories(archive: dict) -> int:
@@ -1966,11 +2105,16 @@ def split_drifted_stories(archive: dict) -> int:
             continue
         groups.sort(key=len, reverse=True)
         story["points"] = groups[0]
+        for p in groups[0]:                          # keep the tag = row-id invariant after a split
+            p["event"] = story.get("id", "")
         story["keywords"] = sorted(_points_keywords(groups[0]))
         for extra in groups[1:]:
             seed = extra[0].get("url") or extra[0].get("text_en", "")
+            new_id = hashlib.sha1((story.get("id", "") + seed).encode()).hexdigest()[:12]
+            for p in extra:
+                p["event"] = new_id
             fresh.append({
-                "id": hashlib.sha1((story.get("id", "") + seed).encode()).hexdigest()[:12],
+                "id": new_id,
                 "first_seen": extra[0].get("iso") or story.get("first_seen", ""),
                 "last_seen": extra[-1].get("iso") or story.get("last_seen", ""),
                 "keywords": sorted(_points_keywords(extra)),
@@ -2175,13 +2319,17 @@ def ingest_cluster(archive: dict, cluster: dict, now: datetime) -> dict:
         best["keywords"] = _rank_keywords(set(best.get("keywords", [])) | kw, best["points"], kw)
 
     best["last_seen"] = now.isoformat()
+    event_id = best.get("id", "")
     seen_urls = {p.get("url") for p in best["points"]}
     seen_titles = {normalize(p.get("text_en", ""))[:80] for p in best["points"]}
     for it in cluster["items"]:
         key = normalize(it["title"])[:80]
         if it["link"] in seen_urls or key in seen_titles:
             continue
-        best["points"].append(_item_to_point(it))
+        # Tag each point with the row (event) it belongs to. The arc filter in build() and
+        # split_drifted_stories() key on this, so a point is placed by which story it IS rather than
+        # re-guessed from headline-token overlap — the guess that welded four events into one row.
+        best["points"].append({**_item_to_point(it), "event": event_id})
         seen_urls.add(it["link"])
         seen_titles.add(key)
     # Chronological history, oldest first.
@@ -2488,9 +2636,82 @@ def _force_lead(clusters: list[dict], items: list[dict], ov: dict) -> list[dict]
     return clusters
 
 
+def _group_of(clusters: list[dict], cands: list[dict],
+              groups_idx: list[list[int]]) -> dict[int, int]:
+    """Map each cluster's index in `clusters` to its LLM event-group label, for the candidates the
+    editor grouped. Returns {} when there is no grouping (the no-AI path), so build() falls back to
+    merge_events. `groups_idx` partitions positions in `cands`; translate those to positions in the
+    full `clusters` list by object identity (cands are drawn from clusters)."""
+    if not groups_idx:
+        return {}
+    pos = {id(c): i for i, c in enumerate(clusters)}
+    out: dict[int, int] = {}
+    for label, group in enumerate(groups_idx):
+        for ci in group:
+            if 0 <= ci < len(cands):
+                i = pos.get(id(cands[ci]))
+                if i is not None:
+                    out[i] = label
+    return out
+
+
+def _find_merged(clusters: list[dict], picked: dict) -> dict | None:
+    """The merged cluster that carries `picked` after the fold — `picked` itself if it hosted its
+    event, else the host that absorbed its items (matched by a shared item link)."""
+    for c in clusters:
+        if c is picked:
+            return c
+    links = {it.get("link") for it in picked.get("items", [])}
+    for c in clusters:
+        if links & {it.get("link") for it in c.get("items", [])}:
+            return c
+    return None
+
+
+def heal_archive(archive: dict, api_key: str) -> int:
+    """One-off: re-derive per-event tags for every archived point with the pass-1 grouping model, then
+    split the rows that turn out to hold more than one event. This is what dismantles rows welded by
+    the old token-overlap rule — e.g. the 20-point attractor ddcee664da29, four unrelated events under
+    one id — which predate per-point tagging and cannot be split by the (same) broken token test.
+
+    Each row's point headlines are grouped; every point gets a transient `{row_id}:{group}` tag, and
+    split_drifted_stories() then partitions the row by those tags. Afterwards every point is normalised
+    to its (possibly new) row id, restoring the tag = row-id invariant that ingest maintains from then
+    on. A row the model can't group (call failed) is left for split's headline-linkage fallback.
+    Returns the number of rows split."""
+    for story in archive.get("stories", []):
+        pts = story.get("points", [])
+        if len(pts) < 2:
+            continue
+        cands = [{"headline": p.get("text_en", "")} for p in pts]
+        _idx, groups_idx, _beat = groq_editor(api_key, cands)
+        if not groups_idx:
+            print(f"  heal: row {story.get('id', '')[:12]} — no grouping, left to the fallback split")
+            continue
+        for label, group in enumerate(groups_idx):
+            tag = f"{story.get('id', '')}:{label}"
+            for i in group:
+                if 0 <= i < len(pts):
+                    pts[i]["event"] = tag
+        if len(groups_idx) > 1:
+            print(f"  heal: row {story.get('id', '')[:12]} — {len(pts)} points in "
+                  f"{len(groups_idx)} events")
+    healed = split_drifted_stories(archive)
+    # Post-split every row is a single event; normalise every point's tag to its row id so future
+    # ingest stays consistent (the `{row_id}:{group}` tags were only a scaffold for the split).
+    for story in archive.get("stories", []):
+        rid = story.get("id", "")
+        for p in story.get("points", []):
+            p["event"] = rid
+    return healed
+
+
 def build() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-ai", action="store_true", help="skip Groq, render from feeds only")
+    parser.add_argument("--heal-archive", action="store_true",
+                        help="one-off: LLM-group each archive row's points, tag them, split drifted "
+                             "rows, and rewrite data/archive.json (needs a classifier key). Then exit.")
     args = parser.parse_args()
 
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
@@ -2503,6 +2724,24 @@ def build() -> None:
     elif not ai_watchdog_key:
         print(f"No classifier key ({'/'.join(CLASSIFY_KEY_ENVS)}) — the watchdog beat falls back to "
               "WATCHDOG_KEYWORDS, which misses accountability phrased as consequence.")
+
+    # ONE-OFF MAINTENANCE: re-tag and split archive rows welded by the old token-overlap rule, then
+    # exit. Fetches no feeds and writes no page — it only rewrites data/archive.json. Needs a
+    # classifier key (the grouping model). Run once after this change ships; ingest keeps rows coherent
+    # thereafter, so it never runs on the cron.
+    if args.heal_archive:
+        heal_key = classify_key()
+        if not heal_key:
+            print(f"--heal-archive needs a classifier key ({'/'.join(CLASSIFY_KEY_ENVS)} or "
+                  "GROQ_API_KEY); nothing changed.")
+            return
+        archive = load_archive()
+        dedupe_stories(archive)
+        n = heal_archive(archive, heal_key)
+        prune_archive(archive, now_utc())
+        save_archive(archive)
+        print(f"Healed archive: split {n} drifted row(s); rewrote {ARCHIVE_PATH}.")
+        return
 
     # The page moved to /breaking; delete the retired /breaking-news folder.
     cleanup_old_dir()
@@ -2544,12 +2783,27 @@ def build() -> None:
     clusters = cluster_items(items)
     clusters = filter_local(clusters)  # Jaipur only — drop out-of-area stories
     print(f"  {len(clusters)} Jaipur cluster(s) after locality gate")
-    # ...then fold the clusters that are really ONE event, so coverage breadth is counted per event
-    # (the lead race's whole basis) and one story cannot occupy several slots in it.
-    clusters = merge_events(clusters)
 
     # A manual pin (override.json / FORCE_* inputs) can force a chosen story to lead.
     override = load_override()
+
+    # PASS 1 — THE EDITOR, now BEFORE the merge. It sees the RAW candidate clusters (merging first
+    # collapses each event's fragments into one representative headline, so the model could no longer
+    # separate the pieces) and returns TWO things in one call: an event PARTITION of the candidates —
+    # the primary same-event signal, replacing headline-token overlap, which welded four unrelated
+    # "demand"/"student" stories into one row — and the lead pick with its accountability beat. Skipped
+    # for a manual pin and on the no-AI paths, which fall back to merge_events + rotate_lead as before.
+    pick_idx, groups_idx, group_cands = -1, [], []
+    if not override and use_ai and ai_watchdog_key:
+        group_cands = lead_candidates(clusters)
+        pick_idx, groups_idx, _beat = groq_editor(ai_watchdog_key, group_cands, archive, now)
+
+    # Fold the clusters that are really ONE event, so coverage breadth is counted per event (the lead
+    # race's whole basis). The LLM partition decides it when we have one; headline linkage (merge_events)
+    # is the fallback for a no-AI run or a failed call — so "the call failing is safe" still holds.
+    group_of = _group_of(clusters, group_cands, groups_idx)
+    clusters = merge_by_groups(clusters, group_of) if group_of else merge_events(clusters)
+
     if override:
         clusters = _force_lead(clusters, items, override)
         # Honour the explicit pin as the lead, but keep the secondary pool Jaipur-local.
@@ -2560,23 +2814,20 @@ def build() -> None:
         # crime, a court order or a civic failure are all eligible. With nothing fresh at all this
         # comes back empty and we keep the last good page.
         clusters = apply_lead(clusters)
-        # THE EDITOR PICKS THE LEAD. It sees only clusters that could legitimately lead (every gate
-        # above has already run) plus each one's rotation facts, and it answers both questions at
-        # once: which story holds power to account, and should it lead right now. Its choice is
-        # final — no tenure cap, no cooldown, no outlet-count ceiling overrides it.
-        pick = -1
-        if use_ai and ai_watchdog_key:
-            cands = lead_candidates(clusters)
-            pick = groq_pick_lead(ai_watchdog_key, cands, archive, now)
-            if pick >= 0:
-                chosen = cands[pick]
-                chosen["watchdog"] = chosen["watchdog_ai"] = True
-                clusters = [chosen] + [c for c in clusters if c is not chosen]
-        if pick < 0:
-            # No editor this run (--no-ai, no key, or the call failed//was unreadable). Fall back to
-            # the mechanical rotation — otherwise these runs have nothing at all to stop the
-            # most-covered story renewing its own freshness and holding the slot forever, which is
-            # the frozen page this whole design exists to prevent.
+        # Promote the editor's pick. Its choice is final — no tenure cap, cooldown or outlet ceiling
+        # overrides it. The picked RAW cluster may have been folded into a merged event, so locate the
+        # merged cluster that now carries its items.
+        chosen = None
+        if 0 <= pick_idx < len(group_cands):
+            chosen = _find_merged(clusters, group_cands[pick_idx])
+        if chosen is not None:
+            chosen["watchdog"] = chosen["watchdog_ai"] = True
+            clusters = [chosen] + [c for c in clusters if c is not chosen]
+        else:
+            # No editor this run (--no-ai, no key, the call failed/was unreadable, or the beat gate
+            # rejected the pick). Fall back to the mechanical rotation — otherwise these runs have
+            # nothing to stop the most-covered story renewing its own freshness and holding the slot
+            # forever, the frozen page this whole design exists to prevent.
             clusters = rotate_lead(clusters, archive, now)
     if not clusters:
         print("No fresh Jaipur lead; keeping last page (no commit).")
@@ -2648,16 +2899,23 @@ def build() -> None:
     # The timeline ("घटनाक्रम") is ALWAYS the ONE lead story's own chronology, built from the ENRICHED
     # LEAD CLUSTER's own articles (top["items"]) — the exact coverage the AI titles from — so the
     # headline and the timeline can never describe different stories. Older points from the 30-day
-    # archive are folded in only when they are the SAME EVENT by the publishing threshold — the same
-    # test enrich_lead and merge_events apply — so a DIFFERENT activity of the same body (sharing only
-    # a generic org word) never leaks into the arc.
+    # archive are folded in only when they are the SAME EVENT: a point that carries an `event` tag must
+    # match the lead row's, so a DIFFERENT event sitting in the same row (the four-events-one-row bug)
+    # is excluded even when it shares a generic word like मांग/छात्राओं with the lead. Untagged legacy
+    # points fall back to headline linkage until --heal-archive tags them.
     cluster_pts = _cluster_points(top)
     cluster_urls = {p.get("url") for p in cluster_pts}
     lead_heads = _headline_sets(i["title"] for i in top["items"])
+    lead_event = story.get("id", "")
+
+    def _same_event_point(p: dict) -> bool:
+        ev = p.get("event")
+        if ev:
+            return ev == lead_event
+        return _headlines_link(lead_heads, _headline_sets([p.get("text_en", "")]), EVENT_MIN_SHARED)
+
     extra_pts = [p for p in story.get("points", [])
-                 if p.get("url") not in cluster_urls
-                 and _headlines_link(lead_heads, _headline_sets([p.get("text_en", "")]),
-                                     EVENT_MIN_SHARED)]
+                 if p.get("url") not in cluster_urls and _same_event_point(p)]
     arc = _arc_sample(sorted(cluster_pts + extra_pts, key=lambda p: p.get("iso", "")), TIMELINE_MAX)
     tl_heading, tl_note = "घटनाक्रम", "इसी खबर का सिलसिला — नवीनतम अपडेट सबसे ऊपर।"
     print(f"  archive: {len(archive['stories'])} story(ies); lead cluster {len(cluster_pts)} own "

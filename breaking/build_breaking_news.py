@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "46"
+RENDER_VERSION = "47"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -1410,12 +1410,26 @@ def _groq_call(api_key: str, model: str, messages: list[dict], max_tokens: int,
 
     A 400 that names `extra` as unsupported retries ONCE without it, because a tuning parameter must
     never be able to cost us the whole call: the classifier's 400 only degraded the page's watchdog
-    tier, but the same mistake on the detail pass would silently drop three sections. The retry does
-    NOT wait for a fresh TPM window — a request Groq rejected as malformed never reached the model
-    and so burned no tokens, and sleeping 65s here would buy an Actions minute for nothing."""
+    tier, but the same mistake on the detail pass would silently drop three sections. That retry skips
+    the pacing wait, because a request rejected on its PARAMETERS never reached the model and burned
+    no tokens.
+
+    THE RETRY MUST READ THE ERROR, NOT JUST THE STATUS. Groq returns 400 for two entirely different
+    things, and treating them alike cost the 1 Aug 13:47 page three sections:
+
+        ! Groq HTTP 400: json_validate_failed          <- the model RAN and produced bad JSON
+        ! retrying without ['reasoning_effort'] ...    <- wrong diagnosis, and no pacing wait
+        ! Groq HTTP 429: Limit 8000, Used 5016         <- guaranteed: the tokens were already spent
+
+    `json_validate_failed` happens AFTER generation, so the window is gone and an immediate retry can
+    only 429. Retrying it also cannot help — the same prompt produced the bad JSON. So the retry now
+    fires only when the error text actually names a key we sent in `extra`."""
     global _LAST_GROQ_AT
+    last_error = ""
 
     def post(body: dict) -> tuple[dict | None, int]:
+        nonlocal last_error
+        last_error = ""
         req = urllib.request.Request(
             f"{GROQ_BASE}/chat/completions", data=json.dumps(body).encode(),
             headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
@@ -1428,7 +1442,8 @@ def _groq_call(api_key: str, model: str, messages: list[dict], max_tokens: int,
             print(f"  Groq model {model} responded ({len(content)} chars, max_tokens={max_tokens})")
             return json.loads(content), 200
         except urllib.error.HTTPError as exc:
-            print(f"  ! Groq HTTP {exc.code}: {exc.read()[:200]!r}", file=sys.stderr)
+            last_error = exc.read()[:400].decode("utf-8", "replace")
+            print(f"  ! Groq HTTP {exc.code}: {last_error[:200]!r}", file=sys.stderr)
             return None, exc.code
         except Exception as exc:
             print(f"  ! Groq call failed: {exc}", file=sys.stderr)
@@ -1444,8 +1459,9 @@ def _groq_call(api_key: str, model: str, messages: list[dict], max_tokens: int,
     _wait_for_fresh_window()
     _LAST_GROQ_AT = time.monotonic()
     data, code = post({**base, **(extra or {})})
-    if data is None and code == 400 and extra:
-        print(f"  ! retrying without {sorted(extra)} — the model rejected it", file=sys.stderr)
+    rejected = [k for k in (extra or {}) if k in last_error]
+    if data is None and code == 400 and rejected:
+        print(f"  ! retrying without {sorted(rejected)} — the model rejected it", file=sys.stderr)
         data, code = post(base)
     return data, code
 

@@ -420,9 +420,17 @@ claimed. It was being sent to the classifier, which `classify_model()` deliberat
 llama **instruct** model precisely so there is no thinking phase to cap; the result was that every
 classifier call 400'd for two days and the watchdog tier silently ran on `WATCHDOG_KEYWORDS` alone.
 The parameter belongs on pass 3, where the reasoner competes with its own answer for tokens.
-`_groq_call` retries once without `extra` on a 400 that names it — a tuning parameter must never be
-able to cost the whole call — and that retry skips the pacing wait, because a request Groq rejected
-as malformed never reached the model and burned no tokens.
+`_groq_call` retries once without `extra` on a 400 that **names it** — a tuning parameter must never
+be able to cost the whole call — and that retry skips the pacing wait, because a request rejected on
+its PARAMETERS never reached the model and burned no tokens.
+
+**Read the error, not just the status.** Groq returns 400 for two different things, and treating them
+alike cost the 1 Aug 13:47 page three sections: a `json_validate_failed` 400 (the model ran and
+produced bad JSON) was misdiagnosed as a parameter rejection, retried with no pacing wait, and hit
+`429 Limit 8000, Used 5016` — guaranteed, because those tokens were already spent. That kind of 400
+happens AFTER generation, so retrying it immediately can only 429 and retrying it at all cannot help,
+the same prompt having produced the bad JSON. The retry now fires only when the error text names a
+key that was actually sent in `extra`.
 
 **Pass 3 failing is not fatal.** It returns `{}` and the core page publishes without those sections —
 a complete story beats a frozen page, which is what the rotation work exists for.

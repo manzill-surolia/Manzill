@@ -514,6 +514,38 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         finally:
             bn._groq_call, bn.classify_model = real_call, real_model
 
+    def test_a_content_400_is_not_retried_as_a_parameter_400(self):
+        """The 1 Aug 13:47 page lost three sections to this. Groq returns 400 for two different
+        things and the retry treated them alike:
+
+            ! Groq HTTP 400: json_validate_failed       <- the model RAN and produced bad JSON
+            ! retrying without ['reasoning_effort'] …   <- wrong diagnosis, and no pacing wait
+            ! Groq HTTP 429: Limit 8000, Used 5016      <- guaranteed: the tokens were already spent
+
+        `json_validate_failed` happens AFTER generation, so the window is spent and an immediate
+        retry can only 429 — and retrying cannot help anyway, since the same prompt produced the
+        bad JSON."""
+        calls, real_open = [], bn.urllib.request.urlopen
+
+        def fake_open(req, timeout=None):
+            calls.append(json.loads(req.data))
+            raise bn.urllib.error.HTTPError(
+                req.full_url, 400, "Bad Request", {},
+                io.BytesIO(b'{"error":{"message":"Failed to generate JSON. Please adjust your '
+                           b'prompt.","code":"json_validate_failed"}}'))
+
+        try:
+            bn.urllib.request.urlopen = fake_open
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                data, code = bn._groq_call("k", "m", [], 4000, extra={"reasoning_effort": "low"})
+        finally:
+            bn.urllib.request.urlopen = real_open
+
+        self.assertEqual(len(calls), 1, "a content failure must NOT trigger the parameter retry")
+        self.assertEqual((data, code), (None, 400))
+        self.assertNotIn("retrying without", err.getvalue(),
+                         "and must not claim the model rejected the parameter")
+
     def test_a_rejected_parameter_costs_the_retry_not_the_call(self):
         """A tuning parameter must never be able to lose the whole response. On the classifier a 400
         only degraded the watchdog tier; the same mistake on the detail pass would silently drop

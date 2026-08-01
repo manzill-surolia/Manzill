@@ -791,6 +791,42 @@ class TestBeatIsAGate(unittest.TestCase):
         # A party's campaign planning is named as out of scope, since that is what it chose.
         self.assertIn("election strategy", system)
 
+    def test_the_gate_requires_the_target_to_be_the_state(self):
+        """The 1 Aug 17:11 page led with students demanding an FIR over a film star's remarks,
+        labelled `citizen_demand`. Citizens WERE demanding something, so the category fit the letter
+        of the definition — but the target was a celebrity, not the administration, so the story held
+        no power to account. `citizen_demand` without a named target is a hole in the gate."""
+        system = bn._classify_messages(["a headline"])[0]["content"]
+        self.assertIn("THE TARGET MUST BE THE STATE", system)
+        self.assertIn("private person, a company or a celebrity", system)
+        self.assertIn("remarks", system, "the row-over-remarks shape must be named as out of scope")
+
+    def test_the_editor_runs_on_a_reasoning_model(self):
+        """Pass 1 stopped being a topic classifier when it took on the gate plus six rotation
+        signals. The instruct model demonstrably did not do that work: four consecutive live runs
+        answered `#0` — always the top-scored candidate — while the signals in front of it said the
+        story had already led with no new reporting (0.7h, 3.5h, 2.2h, 2.0h)."""
+        self.assertEqual(bn.CLASSIFY_MODEL_PREFERENCE[0], "openai/gpt-oss-120b")
+        self.assertTrue(bn.is_reasoning_model(bn.CLASSIFY_MODEL_PREFERENCE[0]),
+                        "…so reasoning_effort must reach it")
+        # The instruct models stay as fallback — the reasoner may not be on every account.
+        self.assertIn("llama-3.3-70b-versatile", bn.CLASSIFY_MODEL_PREFERENCE)
+
+    def test_the_reasoner_gets_its_thinking_capped(self):
+        """The original objection to a reasoner here was that thinking ate the ceiling and no JSON
+        came back. reasoning_effort=low is what makes the swap safe."""
+        seen = {}
+        real_call, real_model = bn._groq_call, bn.classify_model
+        try:
+            bn._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")),
+                                             ({"index": 0, "beat": "corruption", "why": "x"}, 200))[1]
+            bn.classify_model = lambda key: "openai/gpt-oss-120b"
+            with contextlib.redirect_stdout(io.StringIO()):
+                bn.groq_pick_lead("key", self.cands)
+        finally:
+            bn._groq_call, bn.classify_model = real_call, real_model
+        self.assertEqual(seen["extra"], {"reasoning_effort": "low"})
+
     def test_the_prompt_refuses_a_timing_word_as_the_reason(self):
         """'Fresh developing story' describes timing, not the beat — and was the tell both times."""
         system = bn._classify_messages(["a headline"])[0]["content"]

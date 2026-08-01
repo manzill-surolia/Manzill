@@ -133,7 +133,11 @@ def main() -> int:
     # tokens-per-minute window. So each is measured against the whole cap on its own — summing them
     # would be the wrong test once they no longer share a minute. What must hold is that no single
     # pass exceeds the cap, and that the pacing is actually configured to keep them apart.
-    sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.CLASSIFY_HEADLINES
+    # Price the GROUPING worst case: pass 1 now shows up to GROUP_INPUT_MAX headlines (more than the
+    # lead pick alone needs, so a fragmented accountability story isn't cut off) and returns an event
+    # partition on top of the pick, so CLASSIFY_MAX_TOKENS was raised. Pricing CLASSIFY_HEADLINES (20)
+    # would underprice the request the generator actually sends.
+    sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.GROUP_INPUT_MAX
     # WITH signals — the editor's prompt now carries a rotation-facts dict per headline, so pricing
     # the bare headline list would underprice the request the generator actually sends.
     sample_signals = [{"age_h": 23.5, "outlets": 12, "new_6h": 8, "new_since_led": 14,

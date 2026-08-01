@@ -1129,5 +1129,128 @@ class TestKeywordMemory(unittest.TestCase):
         self.assertEqual(bn._rank_keywords(terms), sorted(bn._rank_keywords(terms)))
 
 
+class TestLLMGroupingIsPrimary(unittest.TestCase):
+    """Pass 1 now returns an event PARTITION of the candidates, and merge_by_groups() uses it in place
+    of headline-token overlap. That overlap is what welded four unrelated Jaipur stories — a Kangana
+    Ranaut FIR demand, an NSUI water-tank union-election protest, a peon-recruitment waiting-list
+    demand and a party's civic-poll meeting — into one archive row, so one headline sat over four
+    different stories' timeline and source cards. The LLM knows मांग/चुनाव/छात्र are generic vocabulary;
+    the token test cannot."""
+
+    # The four real events, in Devanagari as the Hindi edition carries them.
+    FOUR = [
+        "कंगना रनौत के बयान पर एफआईआर दर्ज करने की मांग, जयपुर में छात्राओं ने की शिकायत",
+        "छात्रसंघ चुनाव बहाली की मांग को लेकर जयपुर में छात्राओं का जोरदार प्रदर्शन",
+        "राजस्थान चपरासी भर्ती: 54 हजार पदों पर वेटिंग लिस्ट लागू करने की मांग, जयपुर में प्रदर्शन",
+        "राजस्थान निकाय चुनाव को लेकर बीजेपी का बड़ा प्लान, जयपुर बैठक में बनी रणनीति",
+    ]
+
+    def _four(self):
+        return [cluster([t], [f"O{i}"]) for i, t in enumerate(self.FOUR)]
+
+    def test_the_four_jaipur_events_form_four_groups(self):
+        merged = bn.merge_by_groups(self._four(), {0: 0, 1: 1, 2: 2, 3: 3})
+        self.assertEqual(len(merged), 4, "four unrelated events stay four under the LLM partition")
+        # ...and the old token test welds at least two of them — the shipped bug this fix exists for.
+        self.assertLess(len(bn.merge_events(self._four())), 4,
+                        "headline-token overlap welds unrelated 'demand'/'student' stories")
+
+    def test_shared_generic_terms_do_not_weld_on_the_llm_path(self):
+        kangana, protest = cluster([self.FOUR[0]], ["A"]), cluster([self.FOUR[1]], ["B"])
+        # They share {मांग, छात्राओं}, so headline linkage DOES link them...
+        self.assertTrue(bn._headlines_link(bn._headline_sets([self.FOUR[0]]),
+                                           bn._headline_sets([self.FOUR[1]]), bn.EVENT_MIN_SHARED),
+                        "the token test would weld the FIR demand into the protest")
+        # ...but the editor said different events, and its verdict decides both ways.
+        self.assertEqual(len(bn.merge_by_groups([kangana, protest], {0: 0, 1: 1})), 2)
+
+    def test_a_same_story_pair_still_groups(self):
+        frags = [cluster([t], [f"O{i}"]) for i, t in enumerate(NSUI_TITLES[:2])]
+        merged = bn.merge_by_groups(frags, {0: 0, 1: 0})
+        self.assertEqual(len(merged), 1, "the editor grouping them merges the fragments")
+        self.assertEqual(merged[0]["sources"], 2, "coverage counts the whole event")
+
+    def test_no_ai_fallback_still_merges_via_headlines_link(self):
+        frags = [cluster([t], [f"O{i}"]) for i, t in enumerate(NSUI_TITLES)]
+        # Empty group map = the no-AI / failed-call path: merge_by_groups falls back to _headlines_link,
+        # so a run with no grouping behaves exactly as merge_events did.
+        self.assertEqual(len(bn.merge_by_groups(frags, {})), 1, "one protest is still one event")
+
+    def test_parse_groups_normalises_a_messy_partition(self):
+        groups = bn._parse_groups([[0, 1], [2, "x", 9], "nope"], 4)
+        self.assertEqual(sorted(sorted(g) for g in groups), [[0, 1], [2], [3]],
+                         "junk dropped, out-of-range dropped, unplaced index becomes its own event")
+        self.assertEqual(bn._parse_groups("not a list", 3), [])
+        self.assertEqual(bn._parse_groups([], 3), [])
+
+    def test_groq_editor_returns_the_partition_and_the_wrapper_stays_int(self):
+        cands = self._four()
+        real = (bn._groq_call, bn.classify_model)
+        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        try:
+            bn._groq_call = lambda *a, **k: (
+                {"index": 0, "beat": "citizen_demand", "groups": [[0], [1], [2], [3]], "why": "x"}, 200)
+            with contextlib.redirect_stdout(io.StringIO()):
+                idx, groups, beat = bn.groq_editor("key", cands)
+            self.assertEqual((idx, beat), (0, "citizen_demand"))
+            self.assertEqual(len(groups), 4)
+            # the int-returning wrapper the tests/fallback use is unchanged
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(bn.groq_pick_lead("key", cands), 0)
+        finally:
+            bn._groq_call, bn.classify_model = real
+
+    def test_points_are_tagged_with_their_row_at_ingest(self):
+        archive = {"stories": []}
+        cl = cluster(["Jaipur ADM PA caught taking Rs 1 lakh bribe, ACB traps him"], ["ACB"])
+        story = bn.ingest_cluster(archive, cl, NOW)
+        self.assertTrue(story["points"], "a point was ingested")
+        self.assertTrue(all(p.get("event") == story["id"] for p in story["points"]),
+                        "every ingested point carries its row (event) id")
+
+    def test_split_separates_a_two_tag_row(self):
+        a = [{"text_en": f"protest day {i}", "url": f"a{i}", "iso": f"2026-08-0{i + 1}T00:00:00",
+              "event": "EV_A"} for i in range(3)]
+        b = [{"text_en": "unrelated bribery arrest", "url": "b0", "iso": "2026-08-05T00:00:00",
+              "event": "EV_B"}]
+        archive = {"stories": [{"id": "row1", "first_seen": "2026-08-01T00:00:00",
+                                "last_seen": "2026-08-05T00:00:00", "keywords": [], "points": a + b}]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            n = bn.split_drifted_stories(archive)
+        self.assertEqual(n, 1)
+        self.assertEqual(len(archive["stories"]), 2, "the row split into its two events")
+        kept = next(s for s in archive["stories"] if s["id"] == "row1")
+        self.assertEqual(len(kept["points"]), 3, "the largest event keeps the original row id")
+        for s in archive["stories"]:  # the tag = row-id invariant is restored after a split
+            self.assertTrue(all(p["event"] == s["id"] for p in s["points"]))
+
+    def test_group_of_maps_candidates_to_full_cluster_positions(self):
+        four = self._four()
+        cands = [four[2], four[0]]                      # a subset, in a different order
+        self.assertEqual(bn._group_of(four, cands, [[0], [1]]), {2: 0, 0: 1},
+                         "cand positions translate to positions in the full cluster list")
+        self.assertEqual(bn._group_of(four, cands, []), {}, "no grouping -> merge_events fallback")
+
+    def test_find_merged_locates_the_host_after_a_fold(self):
+        frags = [cluster([t], [f"O{i}"]) for i, t in enumerate(NSUI_TITLES[:3])]
+        picked = frags[1]
+        with contextlib.redirect_stdout(io.StringIO()):
+            merged = bn.merge_by_groups(frags, {0: 0, 1: 0, 2: 0})   # all one event
+        host = bn._find_merged(merged, picked)
+        self.assertIsNotNone(host, "the picked fragment's host survives the merge")
+        self.assertIn(picked["items"][0]["link"], {it.get("link") for it in host["items"]})
+
+    def test_hindi_only_is_judged_by_script_not_fetch_provenance(self):
+        # A Devanagari headline the ENGLISH edition returned carries hindi=False, yet must still be
+        # barred from the lead — the evasion that let an all-Hindi mixed cluster reach the front page.
+        cl = cluster(["जयपुर नगर निगम में भ्रष्टाचार के आरोप, जांच शुरू"], ["Amar Ujala"])
+        for it in cl["items"]:
+            it["hindi"] = False
+        self.assertTrue(bn._finalize_cluster(cl)["hindi_only"])
+        self.assertTrue(bn._is_devanagari_title("जयपुर में NSUI का प्रदर्शन जारी"),
+                        "a stray Latin acronym does not flip a Hindi headline to English")
+        self.assertFalse(bn._is_devanagari_title("Jaipur civic body clears encroachments"))
+
+
 if __name__ == "__main__":
     unittest.main()

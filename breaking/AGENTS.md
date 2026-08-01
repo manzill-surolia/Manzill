@@ -110,6 +110,29 @@ holds power to account, *and* should it lead right now. Its choice is final: no 
 cooldown, no outlet-count ceiling. This was a deliberate call by the site owner, made against the
 alternative of a 12h backstop.
 
+**THE BEAT IS A GATE, NOT A TIEBREAK — and the prompt's ORDER is load-bearing.** The first version to
+carry rotation signals gave accountability one paragraph and freshness five sentences, called `new_6h`
+"the strongest signal", and closed with *"pick the freshest story that fits the beat, so the page keeps
+changing"*. The model obeyed the loudest instruction and echoed the wording straight back: on 31 Jul
+and 1 Aug it answered **"Fresh watchdog story"** and **"Fresh developing story"**, and led the page
+with a party's internal civic-poll strategy meeting while students occupied a water tank over
+cancelled union elections and police hauled them down. Campaign planning is the exact opposite of
+holding power to account.
+
+The prompt now runs **STEP 1 (the gate)** before any signal is mentioned, and the signals are
+explicitly *"ONLY to choose between the stories that already passed the gate"*. The gate is worded in
+the site owner's own terms — *"decide which ones are AGAINST THE SYSTEM AND GOVERNMENT, locally in
+Jaipur"* — and a test asserts that exact phrase, because softening it back into passive institutional
+language is how the beat got diluted the first time. **If you edit this prompt, keep the gate first
+and keep freshness subordinate to it.**
+
+**The gate is enforced in code, not just prose.** The editor must return a `beat` category from
+`BEAT_CATEGORIES`; `"none"` or anything unrecognised means it has admitted the story is not
+accountability news, so `groq_pick_lead` rejects the pick and the page falls back to the most-reported
+story. Prose alone was not enough — the previous prompt already asked for the beat and still returned
+the party meeting, because nothing checked. The category is logged
+(`lead editor: #3 [negligence] — …`) so picks can be audited from the run log.
+
 `new_6h` (reports filed in the last six hours) is the stand-in for "what is most searched". There is
 no search-volume feed anywhere in this pipeline and Google News RSS carries none; coverage
 **acceleration** is the observable that actually tracks a story blowing up. Don't add a Google Trends
@@ -159,6 +182,30 @@ the pipeline, not by reading it:
    generic vocabulary in the same commit.**
 4. `HINDI_SOURCE` carries the outlets' DOMAIN spellings (`bhaskar.com`, `bhaskardigital.com`), which
    is how the Hindi edition names them; the squash fallback cannot reach those on its own.
+
+**A row must not become an attractor (`ARCHIVE_LINK_POINTS`, `split_drifted_stories`).** A cluster
+joined an archived row by sharing 2 distinctive terms with **any one** of its points — so every point
+a row gained widened the net that caught the next. Row `ddcee664da29` reached 20 points across four
+unrelated events (an NSUI hunger strike, the Gurugram–Jaipur toll plaza, a peon-recruitment demand, a
+party's poll strategy) and the lead inherited all of them: the स्रोत cards under one headline pointed
+at four different stories. Two defences, and you need both:
+
+- **Bound the surface.** `matching_stories` links against a row's newest `ARCHIVE_LINK_POINTS` (8)
+  points only, so a row is matched on what the story IS NOW rather than everything it has drifted
+  through, and cannot grow its own catchment.
+- **Heal what already drifted.** `split_drifted_stories()` runs once per build, after
+  `dedupe_stories()` and before ingest, splitting any row whose points form more than one event under
+  the current rule. The largest event keeps the row's id and lead stamps; the rest become new rows
+  with none, which is the truthful record. On the live archive it split 6 rows into 17 and the NSUI
+  row went from 20 mixed points to 13 that are all the protest.
+
+> **Do not fix this class of bug by growing a word list.** `GENERIC_TERMS` already carries the cost of
+> that approach in two scripts. Two language-agnostic replacements were measured against every weld
+> the live page actually shipped and BOTH failed: document frequency puts `nsui` and `court` at the
+> same value, and an IDF sum scores the false pairs 14.1/21.2 against true pairs 16.0/24.7/23.4 —
+> overlapping ranges. The route that would actually retire the lists is to have **pass 1 group the
+> same-story headlines** in the call it already makes; the model knows "police" and "election" are
+> generic vocabulary. That is a pipeline-order change and is not done yet.
 
 **Multi-day stories get a shorter cooldown, never a longer tenure.** A story out-covering its best
 rival by `LEAD_DOMINANT_RATIO` (1.5x distinct outlets) rests only `LEAD_DOMINANT_COOLDOWN_HOURS` (2)

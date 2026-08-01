@@ -749,6 +749,10 @@ class TestBeatIsAGate(unittest.TestCase):
         self.assertLess(system.index("STEP 1"), system.index("age_h"),
                         "the gate must be stated before any freshness signal")
         self.assertIn("MUST pick one of them", system)
+        # The gate's own wording, in the site owner's words. Softening this back into the passive
+        # institutional phrasing is how the beat got diluted the first time.
+        self.assertIn("AGAINST THE SYSTEM AND GOVERNMENT", system)
+        self.assertIn("locally in Jaipur", system)
         # The two phrasings that caused the failure must not come back.
         self.assertNotIn("the strongest signal", system)
         self.assertNotIn("pick the freshest story that fits the beat", system)

@@ -120,8 +120,11 @@ cancelled union elections and police hauled them down. Campaign planning is the 
 holding power to account.
 
 The prompt now runs **STEP 1 (the gate)** before any signal is mentioned, and the signals are
-explicitly *"ONLY to choose between the stories that already passed the gate"*. **If you edit this
-prompt, keep the gate first and keep freshness subordinate to it.**
+explicitly *"ONLY to choose between the stories that already passed the gate"*. The gate is worded in
+the site owner's own terms — *"decide which ones are AGAINST THE SYSTEM AND GOVERNMENT, locally in
+Jaipur"* — and a test asserts that exact phrase, because softening it back into passive institutional
+language is how the beat got diluted the first time. **If you edit this prompt, keep the gate first
+and keep freshness subordinate to it.**
 
 **The gate is enforced in code, not just prose.** The editor must return a `beat` category from
 `BEAT_CATEGORIES`; `"none"` or anything unrecognised means it has admitted the story is not

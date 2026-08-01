@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "45"
+RENDER_VERSION = "46"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -1495,9 +1495,9 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
     system = (
         "You are the news editor of a Jaipur newspaper choosing the ONE story to lead the front page "
         "right now. Your paper's whole reason to exist is holding power to account in Jaipur.\n"
-        "STEP 1 — THE GATE. Read every headline and decide which ones hold government or public "
-        "institutions to account: corruption, misuse of power, official negligence or failure, a "
-        "public service breaking down on citizens, citizens forced to protest or petition to be "
+        "STEP 1 — THE GATE. Read every headline and decide which ones are AGAINST THE SYSTEM AND "
+        "GOVERNMENT, locally in Jaipur: corruption, misuse of power, official negligence or failure, "
+        "a public service breaking down on citizens, citizens forced to protest or petition to be "
         "heard, or a court, audit or commission acting against the state. A story counts even when it "
         "never uses those words — a power cut that stops hospital surgeries, police clearing citizens "
         "off a road for a VIP, an infection outbreak after government surgery, a trial stalled for "

@@ -7,25 +7,28 @@ needs lives in **this folder**. For the rest of the site, see the repo-root
 ## What this is
 
 An **AI-generated, fully-Hindi live single-story breaking-news page** for **Jaipur**: the city's top
-story right now, one at a time. Coverage is **Jaipur-only** and there is **no topic gate** — crime,
-civic, courts, administration and politics all compete on the same four tests:
+story right now, one at a time. Coverage is **Jaipur-only**. There is **no SUBJECT filter** — crime,
+civic, courts, administration and politics are all eligible — but the lead is gated on what the story
+DOES, not what it is about. Four tests:
 
 1. **local** — the story names Jaipur (`is_local`);
 2. **currently happening** — its newest article is within `FRESH_LEAD_HOURS` (20);
 3. **reported by the most media players** — distinct outlet count governs the rank, recency only
    breaks ties;
-4. **watchdog news first** — among those candidates, a story that holds power to account leads
-   over better-covered ordinary news. **Groq pass 1 picks the lead outright** (`groq_pick_lead`,
-   key `GROQ_API_KEY_2`): it reads the candidate headlines *and each one's rotation facts* and names
-   the story to lead right now, because `WATCHDOG_KEYWORDS` alone cannot. On 31 Jul the pool held a power cut that
+4. **against the system and government — a GATE, not a ranking.** The lead must be a story that
+   holds power to account; freshness and coverage only choose *among* those. **Groq pass 1 decides it**
+   (`groq_pick_lead`, key `GROQ_API_KEY_2`): it reads the candidate headlines *and each one's rotation
+   facts*, names the story to lead right now, and must label the accountability category it picked.
+   `WATCHDOG_KEYWORDS` alone cannot do this. On 31 Jul the pool held a power cut that
    stopped hospital surgeries, police clearing citizens off a road for a VIP, an eye-infection
    outbreak after government cataract surgery and a trial frozen four months for want of a judge —
    the keyword list scored all four False, because they describe accountability by its CONSEQUENCE
    and the list only knows its vocabulary. The page led with a toll-plaza announcement.
-   **The editor's pick is final** — nothing mechanical overrides it, including
-   `WATCHDOG_AI_OVERRIDE_OUTLETS`, which now applies only on the no-AI fallback path along with the
-   keyword tier's `WATCHDOG_OVERRIDE_RATIO` (3x). **The call failing is safe**: `rotate_lead` and the
-   keyword list decide instead, exactly as before the editor existed.
+   **No tenure cap, cooldown or outlet ceiling overrides the editor's pick** —
+   `WATCHDOG_AI_OVERRIDE_OUTLETS` and `WATCHDOG_OVERRIDE_RATIO` (3x) now apply only on the no-AI
+   fallback path. The one thing that *can* reject a pick is the gate itself: a `beat` of `"none"` or
+   an unrecognised category (see `BEAT_CATEGORIES`). **The call failing is safe**: `rotate_lead` and
+   the keyword list decide instead, exactly as before the editor existed.
    Corporate PR (`is_press_release` — appointments, launches, awards) never leads or fills a card.
 
 Coverage breadth answers "what is being talked about most", which is not "what matters most" — a
@@ -35,10 +38,11 @@ in the secondary pool while the murder led. That is the whole reason for test 4.
 **Groq keys.** `GROQ_API_KEY` writes the page; `GROQ_API_KEY_2` (falling back to `GROQ_API_KEY_3`)
 runs the classifier. Keys from the SAME Groq org **share the one 8000 TPM cap** — a second key is
 extra headroom only when it belongs to a separate Groq account. The generator does not care either
-way: it reserves the classifier's tokens out of the write-up's budget (`classify_reserve`), and
-`GROQ_MAX_TOKENS` came down 4500 → 4000 so both requests fit the cap together (7925 worst case).
-`check_tpm.py` prices the pair and fails when they don't fit. If the keys ever move to separate
-accounts, the reservation can go and `GROQ_MAX_TOKENS` can return to 4500.
+way: the three passes are **paced a minute apart** (`GROQ_PASS_GAP_SECONDS`), so each gets its own
+window and none has to be shrunk to fit alongside another. `check_tpm.py` prices all three separately
+against the cap and fails if any one exceeds it. (An earlier design reserved the classifier's tokens
+out of the write-up's budget and cut `GROQ_MAX_TOKENS` to 4000; pacing replaced it and the write-up
+went back to 4500.)
 
 Then, inside the winning story, the AI reads its sources: **if one challenges the government or the
 system** (delay, cost, failure, criticism, protest), that source's **angle and tone** lead the
@@ -51,7 +55,9 @@ run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
 > A hard **political gate** used to govern the lead (`is_political`/`filter_political`,
 > `POLITICAL_KEYWORDS`). It was removed: it cut ~106 Jaipur clusters to ONE on an ordinary day, and a
 > one-story race cannot rotate, so the page camped on a single headline for a day and a half.
-> `WATCHDOG_KEYWORDS` is **not** its replacement — it is a priority, not a gate, and drops nothing.
+> `WATCHDOG_KEYWORDS` is **not** its replacement — it is a fallback signal, and it drops nothing from
+> the pool. The gate that does exist (test 4) is applied by the AI editor to the LEAD only; every
+> Jaipur story stays in the running for यह भी ब्रेकिंग whatever its subject.
 
 ## Files in this folder
 
@@ -74,9 +80,10 @@ run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
 
 ## How it builds & deploys
 
-`build_breaking_news.py` → `../.github/workflows/breaking-news.yml` (cron `7,27,47` + manual
-dispatch — odd minutes because GitHub drops most scheduled runs queued at the contended `:00/:20/:40`
-slots; expect runs **hours** apart in practice, not every 20 minutes).
+`build_breaking_news.py` → `../.github/workflows/breaking-news.yml` (cron `7 */2 * * *` — every two
+hours, 12 runs/day — plus manual dispatch. Minute 7 rather than :00 because GitHub drops most
+scheduled runs queued at the contended `:00/:20/:40` slots; expect runs to slip, and see "The cost"
+below for why the cadence is two-hourly.)
 The page is a **single-story news desk for Jaipur**: it covers ONE story at a time — the top fresh
 Jaipur story of the day, on any subject. Flow: fetch Google News RSS (Jaipur queries + wider-window
 backfill) → **drop digest/roundup items** (`is_roundup`,
@@ -166,20 +173,19 @@ asymmetry is the point: a Hindi headline and its English twin share almost no to
 secondary card rather than a duplicated front page. **Cross-script event matching is unsolved here** —
 until it is, do not let `hindi_only` clusters lead.
 
-Three things had to change for Devanagari to survive at all, and all three were found by replaying
+Four things had to change for Devanagari to survive at all, and all of them were found by replaying
 the pipeline, not by reading it:
 
 1. `normalize()` keeps `[ऀ-ॿ]`. It used to strip to `[a-z0-9 ]`, so a Hindi headline normalized to
    the **empty string** — `gather_items()` dropped every one on its `if not key` guard.
 2. `JAIPUR_TERMS` contains `जयपुर`. The locality gate reads normalized text, so without it
    `filter_local()` deleted every Hindi cluster.
-3. `STOPWORDS` contains the Hindi function words (में/से/के/की/और/पर…), and **`GENERIC_TERMS` has a
-   Devanagari half** (पुलिस/गिरफ्तार/हत्या/मामला/किया…). Both are the tokens any two Hindi headlines
-   share, i.e. exactly how a threshold welds unrelated stories. The first live Hindi run shipped
-   without the second one and published a **52-outlet "event"** that was a hunger strike, a murder
-   over eggs, a car crash, an exam scam and an infanticide chained together by single-linkage — the
-   स्रोत cards under the NSUI headline were five different stories. **If you add a language, add its
-   generic vocabulary in the same commit.**
+3. `STOPWORDS` and `GENERIC_TERMS` both carry Devanagari entries. They are the tokens any two Hindi
+   headlines share, i.e. exactly how a threshold welds unrelated stories: the first live Hindi run
+   shipped without them and published a **52-outlet "event"** that was a hunger strike, a murder over
+   eggs, a car crash, an exam scam and an infanticide chained by single-linkage — the स्रोत cards
+   under the NSUI headline were five different stories. They are load-bearing today, but see the
+   warning below: **do not grow them further.**
 4. `HINDI_SOURCE` carries the outlets' DOMAIN spellings (`bhaskar.com`, `bhaskardigital.com`), which
    is how the Hindi edition names them; the squash fallback cannot reach those on its own.
 
@@ -442,8 +448,10 @@ expensively, so a prompt edit can silently drift over the cap → `HTTP 413` →
   shrinks the request (drop snippets → other-stories → down-sample history → lower max_tokens) to fit
   `TPM_BUDGET` before sending, and **retries once** with a minimal request on a 413 before falling
   back to the holding page. The message building is `_groq_messages` (shared with `check_tpm.py`).
-- Keep the request's **`max_tokens ≤ ~5000`**; known-good baseline `4500`.
-- Run a **single** AI pass. Two passes (e.g. reporter + editor) can't both fit in one minute.
+- Keep any single request's **`max_tokens ≤ ~5000`**; known-good baseline `4500`.
+- Passes must be **spaced across separate minutes**, never batched — see "Three paced passes" above.
+  Two requests seconds apart share one 8000-token budget however they are ordered; only crossing the
+  minute earns a fresh one.
 - Extra API keys from the **same Groq org share the one cap** — no added headroom. Only a higher
   tier or keys in *separate* orgs give independent budgets.
 - **Symptom of violating this:** `HTTP 413 "Request too large … TPM: Limit 8000"` → the script falls

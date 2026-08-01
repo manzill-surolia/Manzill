@@ -596,7 +596,8 @@ class TestEditorOwnsRotation(unittest.TestCase):
         kuchaman = cluster([self.KUCHAMAN], ["Times of India"])
         toll = cluster([self.TOLL] * 5, [f"Outlet {i}" for i in range(5)])
         archive = self._archive_where_kuchaman_just_led(kuchaman)
-        bn._groq_call = lambda *a, **k: ({"index": 0, "why": "government surgery scare"}, 200)
+        bn._groq_call = lambda *a, **k: (
+            {"index": 0, "beat": "negligence", "why": "government surgery scare"}, 200)
 
         clusters = bn.apply_lead([kuchaman, toll])
         cands = bn.lead_candidates(clusters)
@@ -631,6 +632,136 @@ class TestEditorOwnsRotation(unittest.TestCase):
         system, user = (m["content"] for m in bn._classify_messages(["a headline"]))
         self.assertNotIn("ROTATION", system)
         self.assertNotIn("led_h_ago", user)
+
+
+class TestArchiveRowsDoNotBecomeAttractors(unittest.TestCase):
+    """A row matched if a cluster shared 2 distinctive terms with ANY ONE of its points, so every
+    point a row gained widened the net that caught the next. Row ddcee664da29 reached 20 points over
+    four unrelated events and the lead inherited all of them — the स्रोत cards under one headline
+    pointed at four different stories, which is what a reader actually saw go wrong."""
+
+    # The real NSUI points cohere on टंकी — the water tank, a genuinely distinctive object. They do
+    # NOT cohere on चुनाव/प्रदर्शन, which any Jaipur political story carries and which are now generic.
+    NSUI = [
+        "जयपुर में टंकी पर चढ़े छात्र नेताओं के समर्थन में NSUI का बड़ा प्रदर्शन, रास्ता जाम",
+        "जयपुर में 40 घंटे बाद छात्र नेताओं को टंकी से उतारा गया, मांग पूरी न होने पर आंदोलन",
+        "जयपुर में 26 घंटे से पानी की टंकी पर चढ़े है छात्र नेता; छात्रसंघ चुनाव की मांग",
+    ]
+    BJP = "राजस्थान निकाय चुनाव को लेकर BJP का बड़ा प्लान, जयपुर बैठक में बनी नई रणनीति"
+    TOLL = "Delhi-Jaipur Travellers Won't Need To Stop At Toll Plazas From August 1"
+
+    def _row(self, texts, sid="row1"):
+        return {"id": sid, "first_seen": NOW.isoformat(), "last_seen": NOW.isoformat(),
+                "keywords": sorted(set().union(*[bn.keywords(t) for t in texts])),
+                "points": [{"iso": (NOW - timedelta(hours=len(texts) - i)).isoformat(),
+                            "text_en": t, "source": f"O{i}", "url": f"https://x.test/{i}"}
+                           for i, t in enumerate(texts)]}
+
+    def test_a_party_strategy_meeting_is_not_the_student_protest(self):
+        """The live weld, on its real tokens: both said 'चुनाव' (election) and 'लेकर' (regarding).
+        One is a party planning a campaign, the other is students hauled off a water tank."""
+        for nsui in self.NSUI:
+            with self.subTest(nsui=nsui[:30]):
+                self.assertFalse(bn._headlines_link(bn._headline_sets([self.BJP]),
+                                                    bn._headline_sets([nsui]), bn.EVENT_MIN_SHARED))
+
+    def test_a_drifted_row_is_split_and_the_biggest_event_keeps_the_identity(self):
+        archive = {"stories": [self._row(self.NSUI + [self.TOLL, self.BJP], sid="drifted")]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            split = bn.split_drifted_stories(archive)
+        self.assertEqual(split, 1)
+        rows = {r["id"]: r for r in archive["stories"]}
+        self.assertEqual(len(rows), 3, "one row per event")
+        self.assertEqual(len(rows["drifted"]["points"]), 3,
+                         "the largest event keeps the original id and its lead stamps")
+
+    def test_a_coherent_row_is_left_alone(self):
+        archive = {"stories": [self._row(self.NSUI)]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(bn.split_drifted_stories(archive), 0)
+        self.assertEqual(len(archive["stories"]), 1)
+
+    def test_only_the_recent_points_can_catch_a_new_story(self):
+        """The bound is what stops a row growing its own catchment: an old point buried under
+        ARCHIVE_LINK_POINTS newer ones can no longer pull an unrelated cluster in."""
+        old = "Jaipur ADM PA arrested for accepting Rs 1 lakh bribe from a contractor"
+        recent = [f"Jaipur Metro Phase 2 tunnelling reaches Mansarovar stretch, update {i}"
+                  for i in range(bn.ARCHIVE_LINK_POINTS)]
+        row = self._row([old] + recent)
+        newcomer = cluster(["Jaipur ADM PA arrested for accepting Rs 1 lakh bribe, ACB trap"], ["ACB"])
+        self.assertNotIn(row, bn.matching_stories({"stories": [row]}, newcomer),
+                         "the bribe point is older than the window and must not match")
+        short = self._row([old] + recent[:2])
+        self.assertIn(short, bn.matching_stories({"stories": [short]}, newcomer))
+
+
+class TestBeatIsAGate(unittest.TestCase):
+    """The page exists to hold power to account. Freshness may ORDER the stories that do that; it may
+    never put a story that doesn't on the front page.
+
+    On 1 Aug the live page led with 'राजस्थान निकाय चुनाव को लेकर BJP का बड़ा प्लान' — a party's
+    internal election-strategy meeting — while students occupied a water tank over cancelled union
+    elections and police hauled them down. The editor's stated reason was 'Fresh developing story'.
+    The prompt was the cause: it gave the beat one paragraph, gave freshness five sentences, called
+    new_6h 'the strongest signal', and ended 'pick the freshest story that fits the beat'. The model
+    echoed that wording straight back."""
+
+    def setUp(self):
+        self.cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(
+            ["Jaipur civic body clears illegal encroachments",
+             "BJP plans Rajasthan civic poll strategy at Jaipur meeting"])]
+        self._call, self._model = bn._groq_call, bn.classify_model
+        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+
+    def tearDown(self):
+        bn._groq_call, bn.classify_model = self._call, self._model
+
+    def _pick(self, response):
+        bn._groq_call = lambda *a, **k: (response, 200)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            return bn.groq_pick_lead("key", self.cands), out.getvalue()
+
+    def test_a_pick_the_editor_admits_is_not_accountability_is_rejected(self):
+        """The exact 1 Aug failure: a real index, a plausible-sounding reason, and a beat the editor
+        itself cannot name. It does not get the front page for that."""
+        idx, log = self._pick({"index": 1, "beat": "none", "why": "Fresh developing story"})
+        self.assertEqual(idx, -1)
+        self.assertIn("rejected", log)
+        self.assertIn("most-reported story decides", log)
+
+    def test_a_missing_or_invented_category_is_also_rejected(self):
+        for beat in (None, "", "politics", "election", "big_news"):
+            with self.subTest(beat=beat):
+                idx, _ = self._pick({"index": 0, "beat": beat, "why": "x"})
+                self.assertEqual(idx, -1, f"{beat!r} is not an accountability category")
+
+    def test_every_real_category_is_accepted(self):
+        for beat in sorted(bn.BEAT_CATEGORIES):
+            with self.subTest(beat=beat):
+                idx, log = self._pick({"index": 0, "beat": beat, "why": "officials failed residents"})
+                self.assertEqual(idx, 0)
+                self.assertIn(f"[{beat}]", log, "the category is logged so picks can be audited")
+
+    def test_the_prompt_gates_before_it_ranks(self):
+        sig = {"age_h": 1.0, "outlets": 20, "new_6h": 9}
+        system = bn._classify_messages(["a headline"], [sig])[0]["content"]
+        self.assertLess(system.index("STEP 1"), system.index("age_h"),
+                        "the gate must be stated before any freshness signal")
+        self.assertIn("MUST pick one of them", system)
+        # The two phrasings that caused the failure must not come back.
+        self.assertNotIn("the strongest signal", system)
+        self.assertNotIn("pick the freshest story that fits the beat", system)
+        # A party's campaign planning is named as out of scope, since that is what it chose.
+        self.assertIn("election strategy", system)
+
+    def test_the_prompt_refuses_a_timing_word_as_the_reason(self):
+        """'Fresh developing story' describes timing, not the beat — and was the tell both times."""
+        system = bn._classify_messages(["a headline"])[0]["content"]
+        self.assertIn("NOT acceptable answers", system)
+        self.assertIn("ACCOUNTABILITY angle", system)
+        for dodge in ("Fresh story", "developing story", "big story"):
+            self.assertIn(dodge, system, "name the dodges the model actually used")
 
 
 class TestHindiEditionIsSourceSide(unittest.TestCase):
@@ -759,7 +890,8 @@ class TestClassifierAlwaysSpeaks(unittest.TestCase):
         return idx, out.getvalue()
 
     def test_a_pick_is_logged_with_its_reason(self):
-        idx, log = self.run_with({"index": 0, "why": "power cut stopped surgeries"})
+        idx, log = self.run_with({"index": 0, "beat": "service_failure",
+                                  "why": "power cut stopped surgeries"})
         self.assertEqual(idx, 0)
         self.assertIn("#0", log)
         self.assertIn("power cut stopped surgeries", log)
@@ -777,13 +909,15 @@ class TestClassifierAlwaysSpeaks(unittest.TestCase):
         self.assertIn("the second one", log, "log the value it could not read")
 
     def test_no_qualifying_story_is_logged(self):
-        idx, log = self.run_with({"index": -1, "why": "nothing qualifies"})
+        idx, log = self.run_with({"index": -1, "beat": "none", "why": "nothing qualifies"})
         self.assertEqual(idx, -1)
         self.assertIn("no story fits the beat", log)
 
     def test_every_path_says_something(self):
-        for response, code in (({"index": 0, "why": "x"}, 200), (None, 400), (None, -1),
-                               ({"index": "x"}, 200), ({"index": 99}, 200), ({}, 200)):
+        for response, code in (({"index": 0, "beat": "corruption", "why": "x"}, 200),
+                               (None, 400), (None, -1), ({"index": "x"}, 200),
+                               ({"index": 99}, 200), ({}, 200),
+                               ({"index": 0, "beat": "none", "why": "fresh story"}, 200)):
             with self.subTest(response=response):
                 _, log = self.run_with(response, code)
                 self.assertIn("lead editor:", log)

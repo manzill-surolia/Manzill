@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "44"
+RENDER_VERSION = "45"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -176,7 +176,9 @@ HINDI_SOURCE = {
     # so Dainik Bhaskar finally reached the page and still rendered without a byline.
     "bhaskar": "दैनिक भास्कर", "bhaskar.com": "दैनिक भास्कर",
     "bhaskardigital": "दैनिक भास्कर", "bhaskardigital.com": "दैनिक भास्कर",
-    "ndtv rajasthan": "एनडीटीवी राजस्थान",
+    "ndtv rajasthan": "एनडीटीवी राजस्थान", "newstak": "न्यूज़तक", "news tak": "न्यूज़तक",
+    "politalks news": "पॉलिटॉक्स", "politalks": "पॉलिटॉक्स",
+    "first india news": "फ़र्स्ट इंडिया न्यूज़", "khaskhabar.com": "खास खबर",
     "the assam tribune": "द असम ट्रिब्यून", "the hans india": "द हंस इंडिया",
     "times now": "टाइम्स नाउ", "news on air": "न्यूज़ ऑन एयर", "orissa post": "ओडिशा पोस्ट",
     "the hawk": "द हॉक", "jaipur times": "जयपुर टाइम्स", "construction world": "कंस्ट्रक्शन वर्ल्ड",
@@ -554,6 +556,9 @@ launch launched launches begins began start started continues continued
 demand demands demanded seeks sought row dispute clash use used using
 crore crores lakh lakhs rs inr rupees cr project projects scheme schemes work works plan plans
 lathi charge lathicharge tear gas cannon baton force
+election elections poll polls polling vote votes voting electoral candidate candidates
+meeting meet strategy plan planning campaign
+court courts supreme high bench judge judges judicial hearing plea petition verdict ruling
 """.split()) | frozenset("""
 पुलिस गिरफ्तार गिरफ्तारी हिरासत आरोपी आरोप मामला मामले केस जांच जाँच पड़ताल दर्ज थाना
 हत्या मौत मृत शव घायल हमला वारदात घटना अपराध चोरी लूट
@@ -1456,44 +1461,81 @@ def classify_key() -> str:
     return ""
 
 
+# The accountability categories the editor must classify its pick into. Asking for the CATEGORY as
+# well as the index is what makes the beat enforceable in code rather than hopefully-obeyed prose:
+# groq_pick_lead rejects a pick whose category is "none" or unrecognised, so a model that drifts off
+# the beat and says so loses the lead instead of silently taking the front page with an announcement.
+BEAT_CATEGORIES = frozenset({
+    "corruption",       # bribery, graft, embezzlement, a scam
+    "negligence",       # official failure, dereliction, a service that broke on citizens
+    "state_excess",     # power used against people — force, detention, denial of rights
+    "service_failure",  # a public service not delivered: water, power, health, transport
+    "citizen_demand",   # protest, strike, petition — people forced to act to be heard
+    "oversight",        # court, audit, commission or agency acting against the state
+})
+
+
 def _classify_messages(headlines: list[str], signals: list[dict] | None = None) -> list[dict]:
     """Messages for the lead pick. English and terse on purpose: this is an internal judgement, never
     page content, and English tokenises a fraction of what the Hindi prompt costs.
 
     `signals` (one dict per headline, from lead_signals) turns this from "which story holds power to
     account?" into "…and should it lead right now?" — the rotation decision that used to belong to a
-    fixed clock in rotate_lead(). Omitted, the prompt degrades to the pure accountability question."""
+    fixed clock in rotate_lead(). Omitted, the prompt degrades to the pure accountability question.
+
+    THE BEAT IS A GATE, NOT A TIEBREAK, and the ORDER of this prompt is the reason. The first version
+    to carry rotation signals gave accountability ONE paragraph and freshness five sentences — one of
+    them calling `new_6h` "the strongest signal" — and closed with "pick the freshest story that fits
+    the beat, so the page keeps changing". The model obeyed the loudest instruction: on 31 Jul and
+    1 Aug it answered "Fresh watchdog story" and "Fresh developing story", echoing that wording back,
+    and led the page with a party's internal civic-poll strategy meeting while students occupied a
+    water tank over cancelled union elections and police hauled them down. Campaign planning is the
+    exact opposite of holding power to account. Freshness now only ORDERS the stories that already
+    fit the beat; it can never put a non-beat story on the front page."""
     system = (
         "You are the news editor of a Jaipur newspaper choosing the ONE story to lead the front page "
-        "right now.\n"
-        "BEAT: Jaipur news that holds government or public institutions to account — corruption, "
-        "misuse of power, official negligence or failure, a public service breaking down on citizens, "
-        "or a court, audit or commission acting against the state. A story counts even when it never "
-        "uses those words — a power cut that stops hospital surgeries, police clearing citizens off a "
-        "road for a VIP, an infection outbreak after government surgery, a trial stalled for want of "
-        "a judge are all accountability stories. Do NOT choose a routine government announcement or "
-        "inauguration, a crime between private individuals with no institutional failure, or a "
-        "company press release."
+        "right now. Your paper's whole reason to exist is holding power to account in Jaipur.\n"
+        "STEP 1 — THE GATE. Read every headline and decide which ones hold government or public "
+        "institutions to account: corruption, misuse of power, official negligence or failure, a "
+        "public service breaking down on citizens, citizens forced to protest or petition to be "
+        "heard, or a court, audit or commission acting against the state. A story counts even when it "
+        "never uses those words — a power cut that stops hospital surgeries, police clearing citizens "
+        "off a road for a VIP, an infection outbreak after government surgery, a trial stalled for "
+        "want of a judge, students on hunger strike because an election was cancelled are ALL "
+        "accountability stories. These are NOT: a party's election strategy or campaign planning, a "
+        "government announcement, launch or inauguration, a minister's speech or claim, a conference "
+        "or ceremony, a crime between private individuals with no institutional failure, weather, "
+        "sport, prices, or a company press release.\n"
+        "STEP 2 — CHOOSE WITHIN THE GATE. If ANY headline passed step 1 you MUST pick one of them, "
+        "even if it is smaller or less covered than the rest of the day's news. Only if NOTHING "
+        "passes step 1 do you answer -1, and the page then falls back to the most-reported story on "
+        "its own. Never pick a story that failed step 1 because it looked bigger or fresher."
     )
     if signals:
         system += (
-            "\nEach headline carries facts about it. Weigh them in this order, after the beat:\n"
-            "- age_h: hours since the newest report. Prefer what is happening NOW.\n"
-            "- new_6h: reports filed in the last 6 hours. High = the story is still developing and "
-            "coverage is accelerating; this is the strongest signal that it is what the city is "
-            "following right now.\n"
-            "- outlets: how many outlets carry it. Breadth, not importance — a small story that holds "
-            "power to account still outranks a big ordinary one.\n"
+            "\nEach headline carries facts about it. Use them ONLY to choose between the stories that "
+            "already passed the gate — never to let a non-accountability story in:\n"
+            "- age_h: hours since the newest report. Among beat stories, prefer what is happening NOW.\n"
+            "- new_6h: reports filed in the last 6 hours — the story is still developing.\n"
+            "- outlets: how many outlets carry it. Breadth, not importance — a one-outlet story that "
+            "holds power to account beats a twenty-outlet story that does not.\n"
             "- led_h_ago / held_h: this story ALREADY led the page that recently, for that long. "
             "new_since_led: reports filed since it last led.\n"
-            "ROTATION: a story that already led may lead again ONLY if it has genuinely moved on "
-            "since — new_since_led is meaningful, or it is the one hard-pressing story of the day. "
-            "Otherwise pick the freshest story that fits the beat, so the page keeps changing. "
-            "Nothing forces you either way; this judgement is yours alone."
+            "ROTATION: among the stories that passed the gate, one that already led may lead again "
+            "ONLY if it has genuinely moved on since — new_since_led is meaningful, or it is the one "
+            "hard-pressing accountability story of the day. Otherwise prefer another story that also "
+            "passed the gate, so the page keeps changing. A story that already led still beats a "
+            "story that failed the gate. This judgement is yours alone."
         )
     system += (
-        "\nReply only as JSON: {\"index\": <number>, \"why\": \"<max 8 words>\"}. "
-        "Use index -1 if no story fits the beat."
+        "\nReply only as JSON: {\"index\": <number>, \"beat\": \"<category>\", \"why\": \"<max 8 "
+        "words>\"}.\n"
+        f"beat MUST be one of: {', '.join(sorted(BEAT_CATEGORIES))}, or \"none\".\n"
+        "`why` must name the ACCOUNTABILITY angle — who failed, who is being held to account, what "
+        "citizens are being denied. \"Fresh story\", \"developing story\" and \"big story\" are NOT "
+        "acceptable answers; they describe timing, not the beat.\n"
+        "If nothing holds power to account, answer index -1 and beat \"none\". That is a legitimate "
+        "answer on a quiet day and is better than promoting an announcement."
     )
     if signals:
         user = "\n".join(
@@ -1559,11 +1601,22 @@ def groq_pick_lead(api_key: str, candidates: list[dict],
     if not 0 <= idx < len(heads):
         print(f"  lead editor: no story fits the beat (index {idx}) — mechanical rotation decides")
         return -1
+    # THE GATE, ENFORCED IN CODE. The editor must say which accountability category its pick falls
+    # into; "none" or anything unrecognised means it has admitted the story does not hold power to
+    # account, and it does not get the front page for it. Prose alone was not enough — the previous
+    # prompt asked for the beat and still returned a party's election-strategy meeting, because
+    # nothing checked. On rejection the page falls back to the most-reported story, which is the
+    # documented behaviour for a day with no accountability news.
+    beat = str(data.get("beat") or "").strip().lower().replace(" ", "_").replace("-", "_")
     # NOT _ai_str: that runs to_hindi(), which strips Latin for the Devanagari-only page — and the
     # editor answers in English, so the reason logged as '' even on a successful pick. This never
     # reaches the page; it exists to be read in the Actions log.
     why = str(data.get("why") or "").strip()[:48]
-    print(f"  lead editor: #{idx} — {why!r} {heads[idx][:64]!r}")
+    if beat not in BEAT_CATEGORIES:
+        print(f"  lead editor: pick #{idx} rejected — beat {beat or '(missing)'!r} is not "
+              f"accountability news ({why!r}); most-reported story decides")
+        return -1
+    print(f"  lead editor: #{idx} [{beat}] — {why!r} {heads[idx][:64]!r}")
     # Nothing now stops the editor re-picking the same story indefinitely (that was the explicit
     # choice: no mechanical ceiling). So make a repeat VISIBLE — a freeze has to be readable in the
     # log even when nothing prevents it.
@@ -1805,10 +1858,92 @@ def matching_stories(archive: dict, cluster: dict) -> list[dict]:
         if jaccard(kw, set(story.get("keywords", []))) >= ARCHIVE_MATCH_MIN:
             out.append(story)
             continue
-        archived = _headline_sets(p.get("text_en", "") for p in story.get("points", []))
-        if _headlines_link(heads, archived, EVENT_MIN_SHARED):
+        if _headlines_link(heads, _recent_headline_sets(story), EVENT_MIN_SHARED):
             out.append(story)
     return out
+
+
+# How many of a story's NEWEST points a new cluster may be linked against. Unbounded, this was a
+# runaway: a row matched if the cluster shared two distinctive terms with ANY ONE of its points, so
+# every point a row gained widened the net that caught the next one. Row ddcee664da29 reached 20
+# points spanning four unrelated events — an NSUI hunger strike, the Gurugram-Jaipur toll plaza, a
+# peon-recruitment demand and a party's civic-poll strategy — and the lead inherited all of them, so
+# the स्रोत cards under one headline pointed at four different stories. Bounding the surface to the
+# most recent points means a row is matched on what the story IS NOW, not on everything it has ever
+# drifted through, and a row can no longer grow its own catchment.
+ARCHIVE_LINK_POINTS = 8
+
+
+def _recent_headline_sets(story: dict) -> list[set[str]]:
+    """Headline token-sets for a story's newest ARCHIVE_LINK_POINTS points (points are oldest->newest)."""
+    return _headline_sets(p.get("text_en", "") for p in story.get("points", [])[-ARCHIVE_LINK_POINTS:])
+
+
+def _points_keywords(points: list[dict]) -> set[str]:
+    out: set[str] = set()
+    for p in points:
+        out |= keywords(p.get("text_en", ""))
+    return out
+
+
+def _event_groups(points: list[dict]) -> list[list[dict]]:
+    """Partition a row's points into same-event groups under the CURRENT linking rule."""
+    sets = [_headline_sets([p.get("text_en", "")]) for p in points]
+    parent = list(range(len(points)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i in range(len(points)):
+        for j in range(i + 1, len(points)):
+            if _headlines_link(sets[i], sets[j], EVENT_MIN_SHARED):
+                parent[find(i)] = find(j)
+    groups: dict[int, list[dict]] = {}
+    for i, p in enumerate(points):
+        groups.setdefault(find(i), []).append(p)
+    return list(groups.values())
+
+
+def split_drifted_stories(archive: dict) -> int:
+    """Split any archived row that has come to hold more than one event. Returns the number split.
+
+    Self-healing for rows welded by earlier, looser rules — the alternative was hand-editing
+    data/archive.json, which fixes today and not tomorrow. Runs once per build next to
+    dedupe_stories(), BEFORE ingest, so a contaminated row cannot seed another run's timeline.
+
+    The largest event keeps the original row (its id, first_seen and lead stamps, so rotation history
+    survives); the rest become new rows with no stamps, which is the truthful record — they have never
+    led under their own identity."""
+    fresh: list[dict] = []
+    split = 0
+    for story in archive.get("stories", []):
+        pts = story.get("points", [])
+        if len(pts) < 2:
+            continue
+        groups = _event_groups(pts)
+        if len(groups) < 2:
+            continue
+        groups.sort(key=len, reverse=True)
+        story["points"] = groups[0]
+        story["keywords"] = sorted(_points_keywords(groups[0]))
+        for extra in groups[1:]:
+            seed = extra[0].get("url") or extra[0].get("text_en", "")
+            fresh.append({
+                "id": hashlib.sha1((story.get("id", "") + seed).encode()).hexdigest()[:12],
+                "first_seen": extra[0].get("iso") or story.get("first_seen", ""),
+                "last_seen": extra[-1].get("iso") or story.get("last_seen", ""),
+                "keywords": sorted(_points_keywords(extra)),
+                "points": extra,
+            })
+        split += 1
+    if fresh:
+        archive.setdefault("stories", []).extend(fresh)
+        print(f"  archive: split {split} drifted row(s) into {split + len(fresh)} — "
+              f"they held more than one event")
+    return split
 
 
 def lead_signals(cluster: dict, archive: dict, now: datetime) -> dict:
@@ -2363,6 +2498,10 @@ def build() -> None:
     # run: merging discards the losing story dict, so doing it later could throw away the very record
     # the lead's tenure stamps and headline were just written to.
     dedupe_stories(archive)
+    # ...then split any row that has drifted into holding several events. Order matters: dedupe MERGES
+    # id-collided rows and this SPLITS incoherent ones, so splitting second means a row merged a moment
+    # ago is also checked for coherence.
+    split_drifted_stories(archive)
 
     clusters = cluster_items(items)
     clusters = filter_local(clusters)  # Jaipur only — drop out-of-area stories

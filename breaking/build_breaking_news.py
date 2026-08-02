@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "48"
+RENDER_VERSION = "49"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -113,9 +113,22 @@ CLASSIFY_KEY_ENVS = ("GROQ_API_KEY_2", "GROQ_API_KEY_3")
 # answers, so the whole ceiling went to reasoning and Groq returned HTTP 400 json_validate_failed
 # with an empty `failed_generation` — the classifier's first live run produced nothing at all.
 # 300 -> 600: pass 1 now also returns an event PARTITION of the candidates (see _classify_messages /
-# groq_editor), so the answer carries a list of index-groups on top of the scalar pick. Still a
-# fraction of the write-up's budget — check_tpm.py prices it on every PR.
-CLASSIFY_MAX_TOKENS = 600
+# groq_editor), so the answer carries a list of index-groups on top of the scalar pick.
+#
+# 600 -> 2500, because 600 was still sized for the SCALAR pick. Partitioning up to GROUP_INPUT_MAX
+# (40) headlines is a much larger answer AND much harder thinking, and on a reasoner the ceiling
+# covers both. Every run after the grouping change died the same way:
+#
+#   lead editor: 29 headlines, est. 2616 + 600 tokens
+#   ! Groq HTTP 400: {"code":"json_validate_failed","failed_generation":""}
+#   lead editor: no verdict (HTTP 400) — mechanical rotation decides
+#
+# An EMPTY failed_generation is the signature of the ceiling going entirely to reasoning — the same
+# way the 60-token version failed — so the AI editor was dead on every run and the page was being led
+# by the mechanical fallback. Worst case is now 4082 + 2500 = 6582 against the 8000 cap.
+# IF YOU RAISE GROUP_INPUT_MAX, RAISE THIS TOO: the answer scales with the number of headlines
+# grouped, and test_the_editor_can_afford_to_group_what_it_is_shown holds the two in proportion.
+CLASSIFY_MAX_TOKENS = 2500
 CLASSIFY_HEADLINES = 20      # candidates shown to the LEAD pick, in coverage order
 # The grouping pass sees MORE than the lead pick: the true accountability story is often low-coverage
 # and fragmented, so a fragment must not fall off the list before the model can group it back together.

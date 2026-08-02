@@ -1472,6 +1472,53 @@ class TestLocalHindiPriority(unittest.TestCase):
         self.assertGreater(bigger["score"], local["score"], "one more outlet still beats the tie-break")
 
 
+class TestSourceCardEventGuard(unittest.TestCase):
+    """The स्रोत cards must reflect the outlets that reported the LEAD story, not whatever a welded
+    'attractor' archive row happens to carry. A row can hold several events under one `event` id, and
+    split_drifted_stories can't separate a single tag — so is_same_event_point re-verifies a tagged
+    point against the lead's coverage by distinctive headline overlap. This is the 2 Aug live bug, where
+    a student-protest lead's cards showed a swimming meet, a parking notice and a BJP civic-poll."""
+
+    LEAD = "LEAD_EVENT_ID"
+    LEAD_HEADS = [
+        "राजस्थानी भाषा के लिए जयपुर में छात्रों का आंदोलन, 11 दिन से अनशन पर शुभम रेवाड़ भर्ती",
+        "NSUI Leaders Climb Water Tank In Jaipur, Demand student union elections",
+    ]
+
+    def _heads(self):
+        return bn._headline_sets(self.LEAD_HEADS)
+
+    def test_a_genuine_same_event_point_under_the_lead_tag_is_kept(self):
+        p = {"text_en": "जयपुर में आमरण-अनशन पर बैठे छात्र नेता की बिगड़ी तबीयत, शुभम रेवाड़ भर्ती",
+             "event": self.LEAD}
+        self.assertTrue(bn.is_same_event_point(p, self._heads(), self.LEAD),
+                        "a real same-event point must survive even under a contaminated row's tag")
+
+    def test_offtopic_points_welded_under_the_lead_tag_are_dropped(self):
+        for title in [
+            "जयपुर के पानी में तैरेंगे भविष्य के तैराक, 6 से 9 अगस्त तक 42वीं सब जूनियर नेशनल तैराकी, देखिए खास रिपोर्ट",
+            "जयपुर सड़क से पार्किंग हटेगी, लेकिन जाम कैसे हटेगा, देखिए खास रिपोर्ट",
+            "राजस्थान निकाय चुनाव को लेकर BJP का बड़ा प्लान, जयपुर बैठक में बनी नई रणनीति",
+        ]:
+            p = {"text_en": title, "event": self.LEAD}
+            self.assertFalse(bn.is_same_event_point(p, self._heads(), self.LEAD),
+                             f"a welded off-topic point must not count as the lead's: {title[:32]}")
+
+    def test_a_point_tagged_to_a_different_event_is_dropped(self):
+        p = {"text_en": "राजस्थानी भाषा के लिए जयपुर में छात्रों का आंदोलन, शुभम रेवाड़", "event": "OTHER"}
+        self.assertFalse(bn.is_same_event_point(p, self._heads(), self.LEAD),
+                         "a different event's tag is honoured even when the headline overlaps")
+
+    def test_bulletin_furniture_does_not_link_two_unrelated_video_clips(self):
+        # First India News titles every clip "…, देखिए खास रिपोर्ट" / "VIDEO: …"; that framing must not
+        # make a swimming meet and the protest read as one event (the weld behind the contaminated row).
+        swim = cluster(["जयपुर के पानी में तैरेंगे भविष्य के तैराक, देखिए खास रिपोर्ट"], ["First India News"])
+        prot = cluster(["जयपुर: VIDEO: छात्रसंघ चुनाव बहाली की मांग, पानी की टंकी से, देखिए ये रिपोर्ट"],
+                       ["First India News"])
+        self.assertFalse(bn.same_event(swim, prot),
+                         "shared bulletin boilerplate (video/देखिए/खास) is not a same-event signal")
+
+
 class TestArchivalIsNotAFreshLead(unittest.TestCase):
     """The `archival` flag is documented as 'too old to lead or show as a breaking card' and was
     enforced nowhere: `fresh` read the newest item of ANY kind, so one backfill article kept a dead

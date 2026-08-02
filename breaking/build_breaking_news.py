@@ -209,6 +209,7 @@ from newsgen.archive import (  # noqa: F401
     arc_sources,
     dedupe_stories,
     ingest_cluster,
+    is_same_event_point,
     load_archive,
     load_state,
     match_story,
@@ -758,14 +759,13 @@ def build() -> None:
     lead_heads = _headline_sets(i["title"] for i in top["items"])
     lead_event = story.get("id", "")
 
-    def _same_event_point(p: dict) -> bool:
-        ev = p.get("event")
-        if ev:
-            return ev == lead_event
-        return _headlines_link(lead_heads, _headline_sets([p.get("text_en", "")]), EVENT_MIN_SHARED)
-
+    # A tagged point is folded in only when it ALSO links to the lead's coverage by distinctive headline
+    # overlap — see is_same_event_point. Trusting the `event` tag alone let a legacy attractor row (many
+    # events welded under one id) put swimming/parking/civic-poll bulletins onto the स्रोत cards of a
+    # student protest, because they all carried the protest row's tag.
     extra_pts = [p for p in story.get("points", [])
-                 if p.get("url") not in cluster_urls and _same_event_point(p)]
+                 if p.get("url") not in cluster_urls
+                 and is_same_event_point(p, lead_heads, lead_event)]
     all_pts = sorted(cluster_pts + extra_pts, key=lambda p: p.get("iso", ""))
     # Anchor the arc on the fresh burst: drop points older than the newest by more than ARC_SPAN_DAYS,
     # so a stale namesake point can't stretch a "breaking" timeline across weeks or mis-date the update

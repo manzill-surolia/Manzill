@@ -46,7 +46,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "50"
+RENDER_VERSION = "51"
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
 # the page falls back to the empty Hindi holding scaffold. The prompt is Devanagari-heavy (Hindi
@@ -390,6 +390,13 @@ EVENT_MIN_SHARED = 2
 # The test is: would this word be equally at home in a story about something else entirely? "police",
 # "arrested" and "protest" would. "nsui", "nicu", "liquor" and "metro" would not — those stay out of
 # this list, because they are exactly what identifies a story.
+#
+# BULLETIN FURNITURE (video / वीडियो / देखिए / खास): the local Hindi video desks title every clip the
+# same way — "जयपुर …, देखिए खास रिपोर्ट" / "जयपुर: VIDEO: …". Those framing words are NOT the story, yet
+# they were distinctive (only "रिपोर्ट" was already listed), so two unrelated First India News bulletins
+# — a swimming meet and the student protest — "linked" on {देखिए, video} alone and were folded into one
+# event, seeding the स्रोत cards with off-topic outlets. Struck out here so a bulletin is matched on its
+# subject, not its desk's boilerplate.
 GENERIC_TERMS = frozenset("""
 police arrested arrest arrests held detained detention custody case cases probe investigation
 investigate accused alleged allegedly suspect suspects charged booked fir complaint
@@ -407,6 +414,7 @@ lathi charge lathicharge tear gas cannon baton force
 election elections poll polls polling vote votes voting electoral candidate candidates
 meeting meet strategy plan planning campaign
 court courts supreme high bench judge judges judicial hearing plea petition verdict ruling
+video
 """.split()) | frozenset("""
 पुलिस गिरफ्तार गिरफ्तारी हिरासत आरोपी आरोप मामला मामले केस जांच जाँच पड़ताल दर्ज थाना
 हत्या मौत मृत शव घायल हमला वारदात घटना अपराध चोरी लूट
@@ -418,6 +426,7 @@ court courts supreme high bench judge judges judicial hearing plea petition verd
 करोड़ लाख हजार रुपये रुपए परियोजना योजना काम
 युवक युवती महिला पुरुष व्यक्ति शख्स छात्र छात्रा बच्ची बच्चा पिता माँ बेटा बेटी भाई बहन
 किया किए की गई गए हुई हुए रहा रहे वाला वाली वाले बड़ा बड़ी सनसनी खुलासा
+वीडियो देखिए खास
 """.split())
 # The feed-hash skip (see build()) avoids a Groq call + commit when the lead's coverage is
 # unchanged. But a single-source lead's title set never changes, so without an upper bound the page

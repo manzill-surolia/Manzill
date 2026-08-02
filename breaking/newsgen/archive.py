@@ -319,6 +319,28 @@ def prune_archive(archive: dict, now: datetime) -> None:
         kept.append(s)
     kept.sort(key=lambda s: s.get("last_seen", ""), reverse=True)
     archive["stories"] = kept[:ARCHIVE_MAX_STORIES]
+def is_same_event_point(point: dict, lead_heads: list[set[str]], lead_event: str) -> bool:
+    """True when an archived point belongs to the lead story — used to fold older archive points into
+    the lead's arc (see build()).
+
+    The `event` tag is the primary signal, but it is NOT trusted blindly: a legacy "attractor" row can
+    hold several unrelated events under ONE id (welded by the old token-overlap rule and beyond the
+    reach of split_drifted_stories, which sees one tag -> one group -> no split). Trusting the tag alone
+    put a swimming meet, a parking notice and a BJP civic-poll meeting onto the स्रोत cards of a student
+    protest, because all of them carried the protest row's id.
+
+    So a point is the lead's only when it BOTH is not tagged to a different event AND still links to the
+    lead's own coverage by distinctive headline overlap (the same EVENT_MIN_SHARED test the rest of the
+    pipeline uses). A genuine same-event point — including a cross-script one, which shares the subject
+    or a Latin acronym with the enriched English coverage in `lead_heads` — clears the bar; a welded
+    outlier shares only generic/boilerplate words and is dropped. Untagged legacy points fall through to
+    the same linkage test, exactly as before. `--heal-archive` remains the way to also separate two
+    genuinely-adjacent events a shared distinctive word cannot (e.g. a nurses' vs a students' hunger
+    strike); this guard is what keeps a contaminated row from reaching the page in the meantime."""
+    ev = point.get("event")
+    if ev and ev != lead_event:
+        return False
+    return _headlines_link(lead_heads, _headline_sets([point.get("text_en", "")]), EVENT_MIN_SHARED)
 def arc_sources(points: list[dict], limit: int = 6) -> list[dict]:
     """Distinct sources behind the lead story's arc — deduped by url — so the स्रोत cards show the
     varied outlets that reported the story instead of one repeated placeholder. Shape matches

@@ -133,11 +133,12 @@ def main() -> int:
     # tokens-per-minute window. So each is measured against the whole cap on its own — summing them
     # would be the wrong test once they no longer share a minute. What must hold is that no single
     # pass exceeds the cap, and that the pacing is actually configured to keep them apart.
-    # Price the GROUPING worst case: pass 1 now shows up to GROUP_INPUT_MAX headlines (more than the
-    # lead pick alone needs, so a fragmented accountability story isn't cut off) and returns an event
-    # partition on top of the pick, so CLASSIFY_MAX_TOKENS was raised. Pricing CLASSIFY_HEADLINES (20)
+    # Price the GROUPING worst case: pass 1 shows up to GROUP_INPUT_MAX headlines (more than the lead
+    # pick alone needs) and returns an event partition on top of the pick, so CLASSIFY_MAX_TOKENS was
+    # raised. The input now includes the local HINDI press, and Devanagari tokenises ~2x per char, so
+    # the honest worst case is an all-Hindi headline list — pricing English (or CLASSIFY_HEADLINES 20)
     # would underprice the request the generator actually sends.
-    sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.GROUP_INPUT_MAX
+    sample = [bn.CLASSIFY_SAMPLE_HEADLINE_HI] * bn.GROUP_INPUT_MAX
     # WITH signals — the editor's prompt now carries a rotation-facts dict per headline, so pricing
     # the bare headline list would underprice the request the generator actually sends.
     sample_signals = [{"age_h": 23.5, "outlets": 12, "new_6h": 8, "new_since_led": 14,

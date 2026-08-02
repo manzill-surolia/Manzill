@@ -1320,5 +1320,100 @@ class TestLLMGroupingIsPrimary(unittest.TestCase):
         self.assertFalse(bn._is_devanagari_title("Jaipur civic body clears encroachments"))
 
 
+class TestLocalHindiPriority(unittest.TestCase):
+    """This is a LOCAL Jaipur page, so the local Hindi press (Dainik Bhaskar, Rajasthan Patrika…) is
+    prioritised over English wire outlets. Pass 1 matches a Hindi headline to its English twin
+    cross-script, so the twins merge into one event carrying both sources and a local-only story can
+    lead — without double-running, because the merge itself is the protection."""
+
+    HI = "जयपुर में वन विभाग की इमारत की छत गिरने से 11 घायल"
+    EN = "11 injured as under-construction Forest Department building roof collapses in Jaipur"
+
+    def test_a_hindi_twin_groups_cross_script_and_carries_both_sources(self):
+        hi = cluster([self.HI], ["Dainik Bhaskar"])
+        en = cluster([self.EN], ["ANI"])
+        self.assertTrue(hi["hindi_only"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            merged = bn.merge_by_groups([hi, en], {0: 0, 1: 0})   # the editor grouped the twins
+        self.assertEqual(len(merged), 1, "the Hindi headline and its English twin merge into one event")
+        self.assertEqual(merged[0]["sources"], 2, "the merged event carries BOTH outlets")
+        self.assertFalse(merged[0]["hindi_only"], "a merged cross-script event is no longer hindi_only")
+
+    def test_source_cards_lead_with_the_local_hindi_outlet(self):
+        # The English point is NEWER, yet the local Hindi card must still lead (local-first, then iso).
+        pts = [
+            {"text_en": self.EN, "source": "ANI", "url": "u_en", "iso": "2026-08-01T18:00:00+00:00"},
+            {"text_en": self.HI, "source": "Dainik Bhaskar", "url": "u_hi",
+             "iso": "2026-08-01T12:00:00+00:00"},
+        ]
+        cards = bn.arc_sources(pts)
+        self.assertEqual(cards[0]["source"], "Dainik Bhaskar", "the local Hindi card leads")
+        self.assertEqual(cards[1]["source"], "ANI")
+
+    def test_a_hindi_leads_english_twin_is_dropped_from_secondaries(self):
+        lead = cluster([self.HI], ["Dainik Bhaskar"]); lead["event_group"] = 0
+        twin = cluster([self.EN], ["ANI"]); twin["event_group"] = 0
+        other = cluster(["Jaipur civic body clears illegal encroachments"], ["PTI"])
+        other["event_group"] = 1
+        # token same_event can't match the twin cross-script; the event_group label is what drops it.
+        self.assertFalse(bn.same_event(lead, twin))
+        sec = bn.order_secondary([lead, twin, other])
+        self.assertNotIn(twin, sec, "the lead's English twin is dropped by its event_group label")
+        self.assertIn(other, sec, "an unrelated story still fills a secondary card")
+
+    def test_group_input_shows_the_editor_the_hindi_press(self):
+        hindi = cluster(["जयपुर नगर निगम में भ्रष्टाचार के आरोप, जांच शुरू"], ["Rajasthan Patrika"])
+        english = cluster(["Jaipur civic body clears illegal encroachments"], ["PTI"])
+        self.assertIn(hindi, bn.group_input([english, hindi]),
+                      "the local Hindi press is shown to the editor for cross-script grouping")
+        self.assertNotIn(hindi, bn.lead_candidates([english, hindi]),
+                         "but plain lead_candidates still bars it pre-editor (no editor_saw)")
+
+    def test_hindi_only_still_barred_on_the_no_ai_path(self):
+        hindi = cluster(["जयपुर नगर निगम में भ्रष्टाचार के आरोप, जांच शुरू"], ["Rajasthan Patrika"])
+        english = cluster(["Jaipur civic body clears illegal encroachments"], ["PTI"])
+        self.assertNotIn(hindi, bn.lead_candidates([hindi, english]))
+        self.assertIs(bn.apply_lead([hindi, english])[0], english)
+
+    def test_a_pure_hindi_cluster_leads_when_the_editor_saw_it(self):
+        hindi = cluster(["जयपुर नगर निगम में भ्रष्टाचार के आरोप, जांच शुरू"], ["Dainik Bhaskar"])
+        hindi["editor_saw"] = True                          # pass 1 examined it, found no English twin
+        self.assertIn(hindi, bn.lead_candidates([hindi]), "a local-only Hindi story can now lead")
+
+    def test_local_hindi_bonus_breaks_a_tie_but_never_overturns_coverage(self):
+        local = cluster(["जयपुर में भ्रष्टाचार जांच शुरू"], ["Dainik Bhaskar"])
+        wire = cluster(["Jaipur audit finds financial irregularities"], ["ANI"])
+        self.assertGreater(local["score"], wire["score"], "local coverage breaks an EXACT tie")
+        bigger = cluster(["Jaipur audit finds financial irregularities"] * 2, ["ANI", "PTI"])
+        self.assertGreater(bigger["score"], local["score"], "one more outlet still beats the tie-break")
+
+
+class TestArchivalIsNotAFreshLead(unittest.TestCase):
+    """The `archival` flag was documented as 'can never lead' but never enforced: a fresh re-report of
+    a month-old event clustered with the archival original and led (the stale roof-collapse lead).
+    lead_fresh enforces it — judged on non-archival items, False for a lone re-report over an archival
+    body."""
+
+    def test_a_lone_fresh_reprint_of_an_archival_event_is_not_lead_eligible(self):
+        fresh_it = item("11 injured in Jaipur roof collapse", "The News Mill", age_h=2.0)
+        old_it = item("11 injured as Forest Dept building roof collapses in Jaipur", "ANI",
+                      age_h=24 * 26)
+        old_it["archival"] = True
+        cl = bn._finalize_cluster({"items": [fresh_it, old_it],
+                                   "keywords": bn.keywords(fresh_it["title"])})
+        self.assertTrue(cl["fresh"], "display freshness is still True (newest item is recent)")
+        self.assertFalse(cl["lead_fresh"], "but a lone re-report over an archival body is not a LEAD")
+        self.assertNotIn(cl, bn.lead_candidates([cl]))
+
+    def test_a_genuine_multiday_story_still_leads(self):
+        a = item("Jaipur NSUI protest enters day two atop the water tank", "Zee News", age_h=2.0)
+        b = item("NSUI students climb Jaipur water tank for union polls", "PTI", age_h=10.0)
+        old = item("Jaipur students first demand union elections", "TOI", age_h=24 * 10)
+        old["archival"] = True
+        cl = bn._finalize_cluster({"items": [a, b, old], "keywords": bn.keywords(a["title"])})
+        self.assertTrue(cl["lead_fresh"], "two fresh non-archival reports = a genuine fresh lead")
+        self.assertIn(cl, bn.lead_candidates([cl]))
+
+
 if __name__ == "__main__":
     unittest.main()

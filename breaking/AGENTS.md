@@ -180,12 +180,30 @@ them all along, but the feed could not return them. (The only "Bhaskar" in the w
 `Bhaskar English`.) `GNEWS_HI` adds the `IN:hi` edition with **Devanagari** queries — an English query
 against it returns little, because that edition indexes what those outlets actually publish.
 
-A cluster whose every item came from that feed is `hindi_only`, and it is **barred from the lead
-race** (`lead_candidates`) while staying eligible for यह भी ब्रेकिंग (`order_secondary`). The
-asymmetry is the point: a Hindi headline and its English twin share almost no tokens, so
-`merge_events`/`_headlines_link` cannot fold them, and a wrong same-event guess costs a duplicated
-secondary card rather than a duplicated front page. **Cross-script event matching is unsolved here** —
-until it is, do not let `hindi_only` clusters lead.
+**This is a LOCAL page — the Hindi press is PRIORITIZED, not barred.** A cluster whose every item is
+Devanagari is `hindi_only` (judged by SCRIPT, `_is_devanagari_title`). It used to be barred from the
+lead because a Hindi headline and its English twin share almost no tokens, so
+`merge_events`/`_headlines_link` could not fold them and the story would lead twice. **Pass-1 LLM
+grouping now matches them cross-script** (it reads both scripts), so:
+
+- `group_input` shows the editor the local Hindi press ALONGSIDE the English candidates (`lead_candidates`
+  still bars `hindi_only` pre-editor). The STEP-3 prompt tells it to put a Hindi headline and its English
+  twin in the SAME group by meaning. `merge_by_groups` folds them into ONE event that carries both
+  scripts' sources — so a locally-covered event out-covers a wire-only one, and भास्कर/पत्रिका appear as
+  the lead's स्रोत.
+- The `hindi_only` lead-bar is **lifted only when the editor SAW the cluster** (`editor_saw`, set in
+  `build()` once a grouping is returned): pass 1 checked it for a twin and either folded it or found
+  none, so a merged event (no longer `hindi_only`) or a pure-Hindi local story can lead **without
+  double-running**. `arc_sources` puts the local outlets' cards first; `LOCAL_HINDI_BONUS` breaks exact
+  coverage ties toward locally-covered events (never overturns coverage or the accountability gate).
+
+**Double-run safety.** The merge itself is the protection — grouped twins become one survivor carrying
+both scripts, nothing to duplicate. Two guards catch the residual: `lead_candidates` keeps the bar on
+the **no-AI / no-key / failed-call** path (no `editor_saw` → `hindi_only` barred, since token merge
+can't match cross-script), and `order_secondary` drops the lead's twin by the editor's `event_group`
+label (token `same_event` fails cross-script). The only irreducible residual is an editor MISS (twins
+wrongly split) → one duplicated **secondary** card, never a duplicated front page — the tolerance the
+secondary pool already accepts.
 
 Four things had to change for Devanagari to survive at all, and all of them were found by replaying
 the pipeline, not by reading it:

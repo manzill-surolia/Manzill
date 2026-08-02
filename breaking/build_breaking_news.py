@@ -77,7 +77,7 @@ NEWS_PUBLICATION_NAME = "Manzill"
 # Bump whenever the rendered output (template/RSS/sitemap format) changes. A mismatch
 # with the value stored in state forces a one-time re-render even when the feed is
 # unchanged, so a redesign rolls out on the next scheduled run without a manual push.
-RENDER_VERSION = "49"
+RENDER_VERSION = "50"
 
 # --- Groq TPM budget ------------------------------------------------------- #
 # Groq bills prompt_tokens + max_tokens against a per-minute cap; exceeding it returns HTTP 413 and
@@ -132,7 +132,21 @@ CLASSIFY_MAX_TOKENS = 2500
 CLASSIFY_HEADLINES = 20      # candidates shown to the LEAD pick, in coverage order
 # The grouping pass sees MORE than the lead pick: the true accountability story is often low-coverage
 # and fragmented, so a fragment must not fall off the list before the model can group it back together.
+# The Hindi local press is shown here too (group_input), so pass 1 can match a Hindi headline to its
+# English twin cross-script.
 GROUP_INPUT_MAX = 40
+
+# The Jaipur LOCAL PRESS — outlet-name substrings (lowercased), NOT a topic keyword list. Used to put
+# these outlets' source cards first and to break EXACT coverage ties toward locally-covered events; a
+# Hindi-edition (Devanagari-titled) source counts as local too (see _is_local_hindi_src).
+LOCAL_HINDI_OUTLETS = frozenset({
+    "bhaskar", "patrika", "amar ujala", "amarujala", "news18 rajasthan", "rajasthan news18",
+    "news18 hindi", "first india", "firstindia", "dainik navajyoti", "navajyoti", "zee rajasthan",
+    "etv rajasthan", "rajasthan tak", "pinkcity", "sach bedhadak",
+})
+LOCAL_HINDI_BONUS = 2.0      # score TIE-BREAK only: <= SOURCE_WEIGHT, so it never overturns coverage
+ENRICH_MAX_AGE_DAYS = 14     # enrich_lead never folds an article older than this (no age bound before)
+ARC_SPAN_DAYS = 21           # arc points older than the newest by more than this are dropped (outliers)
 
 # --- Pacing the passes ------------------------------------------------------ #
 # The run makes THREE Groq calls: pick the watchdog story, write it up, then fill in the critique,
@@ -330,22 +344,34 @@ FEED_QUERIES = [
 ARCHIVAL_QUERIES = [
     "Jaipur (news OR incident OR case OR probe OR investigation OR court OR development) when:14d",
     "Jaipur (politics OR government OR BJP OR Congress OR MLA OR minister OR assembly "
-    "OR election OR JDA OR \"nagar nigam\") when:30d",
+    "OR election OR JDA OR \"nagar nigam\") when:7d",
 ]
 
-# HINDI-edition queries — the Jaipur local press (भास्कर, पत्रिका, अमर उजाला, राजस्थान न्यूज़18).
-# Devanagari on purpose: an English query against the Hindi edition returns little, because the
-# edition indexes what those outlets actually publish.
+# HINDI-edition queries — the Jaipur LOCAL PRESS (दैनिक भास्कर, राजस्थान पत्रिका, अमर उजाला,
+# न्यूज़18 राजस्थान). Devanagari on purpose: an English query against the Hindi edition returns little,
+# because the edition indexes what those outlets actually publish. Broadened to MIRROR FEED_QUERIES so
+# the local press is well represented — this is a local page and its coverage should lead, not fill.
 #
-# These clusters are SOURCE-SIDE ONLY — see `hindi_only` in _finalize_cluster. They never enter the
-# lead race, because a Hindi headline and an English headline of the same event share almost no
-# tokens, so merge_events()/_headlines_link() cannot fold them and the same story would lead twice.
-# They DO compete for यह भी ब्रेकिंग, which is where these outlets' bylines become visible, and their
-# titles are already Devanagari so they need no AI translation.
+# These USED to be source-side only (barred from the lead), because a Hindi headline and its English
+# twin share almost no tokens, so merge_events()/_headlines_link() could not fold them and the story
+# would lead twice. Pass-1 LLM grouping now matches them CROSS-SCRIPT (see group_input /
+# merge_by_groups / the hindi_only bar in lead_candidates), so a local-press event leads and its
+# outlets appear as the lead's स्रोत. The bar is kept only on the no-AI fallback, where there is no
+# cross-script matching. Titles are already Devanagari, so they need no AI translation.
 HINDI_QUERIES = [
     "जयपुर समाचार when:1d",
-    "जयपुर (पुलिस OR प्रशासन OR भ्रष्टाचार OR घोटाला OR जांच OR अदालत) when:2d",
-    "जयपुर (विरोध OR प्रदर्शन OR धरना OR हड़ताल OR आंदोलन) when:2d",
+    "जयपुर (अपराध OR हत्या OR लूट OR दुर्घटना OR आग OR मुठभेड़ OR गिरफ्तार OR झगड़ा OR दुष्कर्म OR छापा) when:2d",
+    "जयपुर (भाजपा OR कांग्रेस OR विधायक OR मंत्री OR राजनीति OR चुनाव OR महापौर OR पार्षद OR \"नगर निगम\" OR जेडीए) when:2d",
+    "जयपुर (विधानसभा OR कैबिनेट OR मुख्यमंत्री OR सरकार OR राज्यपाल OR बजट OR सत्र) when:2d",
+    "जयपुर (यातायात OR पानी OR बिजली OR मेट्रो OR सड़क OR विकास OR मौसम OR विरासत OR स्वास्थ्य OR स्कूल) when:2d",
+    "जयपुर (विरोध OR प्रदर्शन OR धरना OR घेराव OR रैली OR मार्च OR हड़ताल OR आंदोलन OR मोर्चा) when:2d",
+    "जयपुर ताज़ा खबर when:1d",
+]
+
+# Hindi-edition BACKFILL (archival): seeds the local-press history of a developing story so its
+# timeline can show prior Hindi coverage. Narrower window than the English backfill on purpose.
+HINDI_ARCHIVAL_QUERIES = [
+    "जयपुर (जांच OR मामला OR अदालत OR घटनाक्रम OR प्रकरण) when:7d",
 ]
 
 # --------------------------------------------------------------------------- #
@@ -893,11 +919,16 @@ def gather_items() -> list[dict]:
         for it in fetch_feed(query, archival=True):
             consider(it)
         print(f"  feed +{len(seen) - before:3d} new · [backfill] {query[:52]}")
-    for query in HINDI_QUERIES:         # finally the Hindi edition (source-side only)
+    for query in HINDI_QUERIES:         # the local Hindi press (fresh; can now lead via grouping)
         before = len(seen)
         for it in fetch_feed(query, hindi=True):
             consider(it)
         print(f"  feed +{len(seen) - before:3d} new · [hindi] {query[:52]}")
+    for query in HINDI_ARCHIVAL_QUERIES:  # local-press backfill — seeds the Hindi timeline history
+        before = len(seen)
+        for it in fetch_feed(query, archival=True, hindi=True):
+            consider(it)
+        print(f"  feed +{len(seen) - before:3d} new · [hindi backfill] {query[:44]}")
     items = list(seen.values())
     items.sort(key=lambda x: x["published"], reverse=True)
     return items
@@ -943,6 +974,16 @@ def _is_devanagari_title(text: str) -> bool:
     return deva > 0 and deva >= latin
 
 
+def _is_local_hindi(title: str, source: str) -> bool:
+    """A Jaipur LOCAL-PRESS signal: a Devanagari (Hindi-edition) headline, or one of the named local
+    outlets (LOCAL_HINDI_OUTLETS). Used to put these outlets' source cards first and to break exact
+    coverage ties toward locally-covered events — an outlet check, never a topic keyword list."""
+    if _is_devanagari_title(title or ""):
+        return True
+    s = (source or "").strip().lower()
+    return any(o in s for o in LOCAL_HINDI_OUTLETS)
+
+
 def _finalize_cluster(cluster: dict) -> dict:
     """(Re)compute a cluster's derived fields — headline, coverage breadth, freshness, ceremonial flag
     and score. Called for every cluster cluster_items() builds AND for every cluster merge_events()
@@ -961,20 +1002,31 @@ def _finalize_cluster(cluster: dict) -> dict:
     cluster["ceremonial"] = is_ceremonial(cluster)      # feel-good item that must not lead
     cluster["press_release"] = is_press_release(cluster)  # corporate PR, not breaking news
     cluster["watchdog"] = is_watchdog(cluster)           # holds power to account — leads (see apply_lead)
-    cluster["fresh"] = age_h <= FRESH_LEAD_HOURS     # lead/secondary eligibility (vs archive-only)
-    # Every item came from the Hindi edition, so nothing here can be token-matched against the
-    # English clusters — this story may well BE one of them in the other language. Barred from the
-    # lead race (lead_candidates) for exactly that reason; still eligible for यह भी ब्रेकिंग, which is
-    # where the Jaipur Hindi press finally gets a byline on the page. A MIXED cluster (a Hindi item
-    # that did token-match its way into an English one) is not hindi_only and leads normally.
-    # Judged by SCRIPT (see _is_devanagari_title), not the per-item `hindi` fetch flag: the English
-    # edition and enrich_lead return genuinely-Devanagari items tagged hindi=False, which used to flip
-    # a wholly-Hindi cluster to "mixed" and evade this bar.
+    cluster["fresh"] = age_h <= FRESH_LEAD_HOURS     # display/secondary eligibility (vs archive-only)
+    # LEAD freshness — stricter than display `fresh`: judged on NON-archival items, and False when a
+    # cluster is carried into freshness ONLY by a lone fresh re-report over an archival body (the
+    # roof-collapse case: a 1-Aug re-report of a 6-Jul event). This enforces the `archival` flag's
+    # documented "can never lead" intent, which `fresh` (newest-item-only) silently defeated.
+    non_arch = [i for i in cluster["items"] if not i.get("archival")]
+    n_arch = sum(1 for i in cluster["items"] if i.get("archival"))
+    newest_fresh = max((i["published"] for i in non_arch), default=None)
+    fresh_ok = (newest_fresh is not None
+                and (now_utc() - newest_fresh).total_seconds() / 3600 <= FRESH_LEAD_HOURS)
+    cluster["lead_fresh"] = fresh_ok and not (len(non_arch) <= 1 and n_arch >= 1)
+    # The local Hindi press may now LEAD, not just fill secondary cards: pass 1 groups a Hindi headline
+    # with its English twin cross-script, so a Hindi cluster that merges with an English one is no longer
+    # hindi_only, and a PURE-Hindi cluster the editor SAW (editor_saw) is admitted by lead_candidates —
+    # a local-only story can lead without double-running. On the no-AI path the bar still holds. Judged
+    # by SCRIPT (see _is_devanagari_title), not the per-item `hindi` fetch flag.
     cluster["hindi_only"] = all(_is_devanagari_title(i.get("title", "")) for i in cluster["items"])
     # The lead is the Jaipur story the MOST outlets are covering — no topic gate. Coverage GOVERNS;
-    # recency (0..1) only breaks ties between equally-covered stories. Ceremonial items are excluded
-    # by the gate in apply_lead/order_secondary rather than scored down.
-    cluster["score"] = cluster["sources"] * SOURCE_WEIGHT + recency
+    # recency (0..1) breaks ties. A small LOCAL_HINDI_BONUS (<= SOURCE_WEIGHT, capped at 3 outlets)
+    # breaks EXACT coverage ties toward the event the LOCAL PRESS covers — it can never overturn a
+    # coverage difference or the accountability gate.
+    n_local_hi = sum(1 for i in cluster["items"]
+                     if _is_local_hindi(i.get("title", ""), i.get("source", "")))
+    cluster["score"] = (cluster["sources"] * SOURCE_WEIGHT + recency
+                        + LOCAL_HINDI_BONUS * min(n_local_hi, 3))
     return cluster
 
 
@@ -1118,14 +1170,19 @@ def order_secondary(clusters: list[dict]) -> list[dict]:
     but the lead cluster grows again in enrich_lead() (web-enrichment runs after the merge), so a
     secondary cluster can turn out to be the lead's own story only once the lead is final.
 
-    Hindi-edition clusters ARE allowed here, unlike in lead_candidates(). The asymmetry is deliberate:
-    a wrong same-event guess costs a duplicated secondary card, which is a blemish, whereas the same
-    guess in the lead race costs a duplicated front page. This is the section where भास्कर/पत्रिका
-    actually get a byline, and their headlines arrive in Devanagari already."""
+    Hindi-edition clusters ARE allowed here. This is where भास्कर/पत्रिका get a byline when they are not
+    the lead, and their headlines arrive in Devanagari already.
+
+    Two drops for the lead's own story: token `same_event` (English↔English), AND — because
+    `same_event`/`_headlines_link` FAIL cross-script — the editor's `event_group` label, so when the
+    lead is a Hindi story its English twin (grouped with it by pass 1) cannot re-appear here as a
+    secondary card. Without the group drop, lifting the hindi_only lead-bar would double-run the story."""
     lead = clusters[0] if clusters else None
+    lead_group = lead.get("event_group") if lead is not None else None
     return [c for c in clusters[1:]
             if c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")
-            and not (lead is not None and same_event(lead, c))][:5]
+            and not (lead is not None and same_event(lead, c))
+            and not (lead_group is not None and c.get("event_group") == lead_group)][:5]
 
 
 def is_jaipur(cluster: dict) -> bool:
@@ -1153,12 +1210,42 @@ def lead_candidates(clusters: list[dict]) -> list[dict]:
     fresh cluster when every fresh one is ceremonial (a slow day still gets a page). Used by both
     apply_lead and rotate_lead, so rotation can never promote a cluster apply_lead would have
     refused — promoting a stale one made build() abort the whole run, publishing nothing at all and
-    not even refreshing the अंतिम जाँच heartbeat."""
+    not even refreshing the अंतिम जाँच heartbeat.
+
+    Two gates beyond ceremonial/PR:
+    - `hindi_only` is admitted ONLY when the editor SAW it (`editor_saw`): pass 1 checked it for a
+      cross-script twin and either folded it or found none, so letting it lead cannot double-run a
+      story. On the no-AI / no-key / failed-call path `editor_saw` is never set, so the bar holds
+      exactly as before (token merge cannot match a Hindi headline to its English twin).
+    - freshness is judged on `lead_fresh` (a lone fresh re-report of an otherwise-archival event is not
+      a fresh LEAD — see _finalize_cluster), falling back to `fresh`."""
+    def _fresh(c: dict) -> bool:
+        return c.get("lead_fresh", c.get("fresh", True))
+
+    def _hi_ok(c: dict) -> bool:
+        return (not c.get("hindi_only")) or bool(c.get("editor_saw"))
+
     fresh = [c for c in clusters
-             if c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")
-             and not c.get("hindi_only")]
-    return fresh or [c for c in clusters
-                     if c.get("fresh", True) and not c.get("hindi_only")]
+             if _fresh(c) and not c.get("ceremonial") and not c.get("press_release") and _hi_ok(c)]
+    return fresh or [c for c in clusters if _fresh(c) and _hi_ok(c)]
+
+
+def group_input(clusters: list[dict]) -> list[dict]:
+    """The candidates SHOWN to pass 1 for grouping + the lead pick — a superset of lead_candidates that
+    ALSO includes the local Hindi press (`hindi_only`), so the editor can match a Hindi headline to its
+    English twin cross-script (it never sees them via lead_candidates, which bars them pre-editor).
+
+    Score-sorted, capped at GROUP_INPUT_MAX. On a normal Jaipur day the union is well under the cap, so
+    every Hindi cluster is shown; when it truncates, the lowest-scored fall off (coverage order)."""
+    seen = {id(c) for c in clusters}
+    base = lead_candidates(clusters)
+    in_base = {id(c) for c in base}
+    hindi = [c for c in clusters
+             if id(c) in seen and id(c) not in in_base and c.get("hindi_only")
+             and c.get("fresh", True) and not c.get("ceremonial") and not c.get("press_release")]
+    merged = base + hindi
+    merged.sort(key=lambda c: c.get("score", 0.0), reverse=True)
+    return merged[:GROUP_INPUT_MAX]
 
 
 def prefer_watchdog(candidates: list[dict]) -> list[dict]:
@@ -1628,7 +1715,11 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
         "celebrity, a students' union-election protest, a recruitment-waiting-list demand and a "
         "party's poll-strategy meeting are FOUR different events even though all four are 'people in "
         "Jaipur demanding something'. Every index appears in exactly one group. This partition, not "
-        "word overlap, is what keeps four unrelated stories from sharing one headline and timeline."
+        "word overlap, is what keeps four unrelated stories from sharing one headline and timeline.\n"
+        "Headlines come in Hindi (Devanagari) and English. A Hindi headline and an English headline "
+        "that report the SAME real-world event MUST go in the SAME group even though they share almost "
+        "no words — match them by MEANING (same incident, same place, same actors), not by script or "
+        "spelling. This is how the local Hindi press and the wire outlets covering one story are joined."
     )
     if signals:
         system += (
@@ -1801,6 +1892,10 @@ def groq_pick_lead(api_key: str, candidates: list[dict],
 # characters of real English does.
 CLASSIFY_SAMPLE_HEADLINE = ("Power outage at Jaipur's Janana Hospital disrupts surgeries and blood "
                             "bank for three hours, officials order an inquiry")
+# The Devanagari worst case: pass 1 now shows the local Hindi press too, and Devanagari tokenises about
+# twice as expensively per character, so a Hindi headline is what check_tpm.py must price against.
+CLASSIFY_SAMPLE_HEADLINE_HI = ("जयपुर के जनाना अस्पताल में तीन घंटे बिजली गुल रहने से सर्जरी और ब्लड बैंक "
+                               "ठप, अधिकारियों ने जांच के आदेश दिए")
 
 
 def groq_analyze(api_key: str, clusters: list[dict], points: list[dict],
@@ -2401,14 +2496,21 @@ def prune_archive(archive: dict, now: datetime) -> None:
 
 
 def arc_sources(points: list[dict], limit: int = 6) -> list[dict]:
-    """Distinct sources behind the lead story's arc — newest first, deduped by url — so the स्रोत cards
-    show the varied outlets that reported the story instead of one repeated placeholder. Shape
-    matches cluster_sources (title=English text_en for AI Hindi-titling, url, source outlet, published)
-    so _groq_messages / _lead_from_ai consume it unchanged."""
+    """Distinct sources behind the lead story's arc — deduped by url — so the स्रोत cards show the
+    varied outlets that reported the story instead of one repeated placeholder. Shape matches
+    cluster_sources (title=English text_en for AI Hindi-titling, url, source outlet, published) so
+    _groq_messages / _lead_from_ai consume it unchanged.
+
+    LOCAL HINDI PRESS FIRST (this is a local page), then English wire outlets, each newest-first — and
+    the ordering is applied BEFORE the dedup/cap so the local cards survive the 6-card limit.
+    _lead_from_ai's lead_source_index (the accountability-angle source) still reorders last, on top of
+    this base order."""
     out: list[dict] = []
     seen_url: set[str] = set()
     seen_title: set[str] = set()
-    for p in sorted(points, key=lambda p: p.get("iso", ""), reverse=True):
+    ordered = sorted(points, key=lambda p: p.get("iso", ""), reverse=True)   # newest first...
+    ordered.sort(key=lambda p: not _is_local_hindi(p.get("text_en", ""), p.get("source", "")))  # ...local first (stable)
+    for p in ordered:
         url = p.get("url") or ""
         # Dedupe by url AND by normalized title — two feed URLs for the same article can differ only
         # by a tracking suffix (e.g. ET Realty), so url-only dedupe left a duplicate source card.
@@ -2556,10 +2658,10 @@ def enrich_lead(cluster: dict, items: list[dict]) -> dict:
     # A Jaipur anchor keeps the related search local; the windows widen the arc from a fresh sighting
     # to the weeks of prior coverage, so the timeline gains earlier, sourced points on the same story.
     queries = [
-        f"Jaipur {core} when:2d",   # NEW: today's developments so the timeline advances
+        f"Jaipur {core} when:2d",   # today's developments so the timeline advances
         f"Jaipur {core} when:7d",
-        f"{core} when:30d",
-        f"Jaipur {subject} when:30d",
+        f"{core} when:14d",
+        f"Jaipur {subject} when:14d",
     ]
 
     seen = {normalize(i["title"])[:80] for i in cluster["items"]}
@@ -2576,6 +2678,11 @@ def enrich_lead(cluster: dict, items: list[dict]) -> dict:
             # Same story by the publishing threshold — the identical bar merge_events applies, so a
             # fetched article can never enter the lead on evidence too thin to have merged it.
             if not _headlines_link(lead_heads, _headline_sets([it["title"]]), EVENT_MIN_SHARED):
+                continue
+            # Age bound: never fold a stale namesake into a "breaking" lead. The roof-collapse bug
+            # folded a month-old ANI piece via a when:30d window; a same-event article weeks old is
+            # history, not a fresh development. (No age check existed here before.)
+            if (now_utc() - it["published"]) > timedelta(days=ENRICH_MAX_AGE_DAYS):
                 continue
             extra.append(it)
             seen.add(key)
@@ -2808,13 +2915,26 @@ def build() -> None:
     # for a manual pin and on the no-AI paths, which fall back to merge_events + rotate_lead as before.
     pick_idx, groups_idx, group_cands = -1, [], []
     if not override and use_ai and ai_watchdog_key:
-        group_cands = lead_candidates(clusters)
+        # group_input, NOT lead_candidates: it ALSO shows the editor the local Hindi press, so pass 1
+        # can match a Hindi headline to its English twin cross-script (lead_candidates bars hindi_only
+        # pre-editor). The grouping folds the twins into one event carrying both scripts' sources.
+        group_cands = group_input(clusters)
         pick_idx, groups_idx, _beat = groq_editor(ai_watchdog_key, group_cands, archive, now)
 
     # Fold the clusters that are really ONE event, so coverage breadth is counted per event (the lead
     # race's whole basis). The LLM partition decides it when we have one; headline linkage (merge_events)
     # is the fallback for a no-AI run or a failed call — so "the call failing is safe" still holds.
     group_of = _group_of(clusters, group_cands, groups_idx)
+    if group_of:
+        # The editor SAW these clusters (checked each for a cross-script twin), so lead_candidates may
+        # now admit a hindi_only one. And stamp each cluster's event-group label — BEFORE the merge, so
+        # a merged host inherits it — so order_secondary can drop a Hindi lead's English twin (token
+        # same_event can't match across scripts).
+        for c in group_cands:
+            c["editor_saw"] = True
+        for i, c in enumerate(clusters):
+            if i in group_of:
+                c["event_group"] = group_of[i]
     clusters = merge_by_groups(clusters, group_of) if group_of else merge_events(clusters)
 
     if override:
@@ -2826,30 +2946,33 @@ def build() -> None:
         # The beat is JAIPUR, no topic gate: rank the fresh, non-ceremonial events — a protest, a
         # crime, a court order or a civic failure are all eligible. With nothing fresh at all this
         # comes back empty and we keep the last good page.
-        clusters = apply_lead(clusters)
+        ranked = apply_lead(clusters)
         # Promote the editor's pick. Its choice is final — no tenure cap, cooldown or outlet ceiling
         # overrides it. The picked RAW cluster may have been folded into a merged event, so locate the
-        # merged cluster that now carries its items.
+        # merged cluster that now carries its items. `ranked or clusters` guards an all-local-Hindi day:
+        # the editor already vetted the pick, so promote it even if apply_lead's ranking came back thin.
         chosen = None
         if 0 <= pick_idx < len(group_cands):
-            chosen = _find_merged(clusters, group_cands[pick_idx])
+            chosen = _find_merged(ranked or clusters, group_cands[pick_idx])
         if chosen is not None:
             chosen["watchdog"] = chosen["watchdog_ai"] = True
-            clusters = [chosen] + [c for c in clusters if c is not chosen]
+            pool = ranked or clusters
+            clusters = [chosen] + [c for c in pool if c is not chosen]
         else:
             # No editor this run (--no-ai, no key, the call failed/was unreadable, or the beat gate
             # rejected the pick). Fall back to the mechanical rotation — otherwise these runs have
             # nothing to stop the most-covered story renewing its own freshness and holding the slot
             # forever, the frozen page this whole design exists to prevent.
-            clusters = rotate_lead(clusters, archive, now)
+            clusters = rotate_lead(ranked, archive, now)
     if not clusters:
         print("No fresh Jaipur lead; keeping last page (no commit).")
         return
 
     top = clusters[0]
-    # Never headline a stale item as "breaking now": if the auto-picked lead isn't fresh (e.g. only
-    # the wider-window backfill produced clusters), keep the last good page. Manual pins are exempt.
-    if not override and not top.get("fresh", True):
+    # Never headline a stale item as "breaking now": if the auto-picked lead isn't fresh, keep the last
+    # good page. `lead_fresh` (not `fresh`) is the test — a lone fresh re-report of an archival event is
+    # not a fresh lead (the roof-collapse case). Manual pins are exempt.
+    if not override and not top.get("lead_fresh", top.get("fresh", True)):
         print("No fresh Jaipur lead; keeping existing page (no commit).")
         return
 
@@ -2929,7 +3052,14 @@ def build() -> None:
 
     extra_pts = [p for p in story.get("points", [])
                  if p.get("url") not in cluster_urls and _same_event_point(p)]
-    arc = _arc_sample(sorted(cluster_pts + extra_pts, key=lambda p: p.get("iso", "")), TIMELINE_MAX)
+    all_pts = sorted(cluster_pts + extra_pts, key=lambda p: p.get("iso", ""))
+    # Anchor the arc on the fresh burst: drop points older than the newest by more than ARC_SPAN_DAYS,
+    # so a stale namesake point can't stretch a "breaking" timeline across weeks or mis-date the update
+    # stamp (the roof-collapse arc spanned 6 Jul -> 1 Aug). A genuine multi-week arc is kept; outliers go.
+    if all_pts:
+        newest_dt = _iso_or(all_pts[-1].get("iso", ""), now)
+        all_pts = [p for p in all_pts if _days_ago(p.get("iso", ""), newest_dt) <= ARC_SPAN_DAYS]
+    arc = _arc_sample(all_pts, TIMELINE_MAX)
     tl_heading, tl_note = "घटनाक्रम", "इसी खबर का सिलसिला — नवीनतम अपडेट सबसे ऊपर।"
     print(f"  archive: {len(archive['stories'])} story(ies); lead cluster {len(cluster_pts)} own "
           f"point(s) + {len(extra_pts)} archived; narrating {len(arc)}")

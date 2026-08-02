@@ -36,6 +36,12 @@ def _load(name: str, mod_name: str):
 
 
 bn = _load("build_breaking_news.py", "bn_under_test")
+
+# Patch the module that OWNS a name, not the re-export. `build_breaking_news` does
+# `from newsgen.groq import classify_model`, which binds the name in that module only — rebinding it
+# there is invisible to groq_editor(), which resolves classify_model in its own globals. Reads work
+# through either name; writes have to go to the owner.
+from newsgen import groq as bn_groq, render as bn_render  # noqa: E402
 pc = _load("page_contract.py", "pc_under_test")
 
 # The pre-existing single-paragraph rule, which predates the dated snapshots from 21-28 July: those
@@ -159,17 +165,17 @@ class TestSourceCardDegrade(unittest.TestCase):
 
     def _render_state(self, tmp: Path, lead: dict, other=()):
         """Render a state into a temp dir and return the HTML."""
-        bn.OUT_HTML = tmp / "index.html"
-        bn.RSS_PATH = tmp / "rss.xml"
-        bn.NEWS_SITEMAP_PATH = tmp / "sitemap.xml"
+        bn_render.OUT_HTML = tmp / "index.html"
+        bn_render.RSS_PATH = tmp / "rss.xml"
+        bn_render.NEWS_SITEMAP_PATH = tmp / "sitemap.xml"
         state = {"lead": lead, "other_stories": list(other),
                  "last_updated": "2026-07-30T12:00:00+00:00",
                  "last_checked": "2026-07-30T12:00:00+00:00"}
         bn.render(state, bn.datetime(2026, 7, 30, 12, 0, tzinfo=bn.timezone.utc))
-        return bn.OUT_HTML.read_text(encoding="utf-8")
+        return bn_render.OUT_HTML.read_text(encoding="utf-8")
 
     def setUp(self):
-        self._saved = (bn.OUT_HTML, bn.RSS_PATH, bn.NEWS_SITEMAP_PATH)
+        self._saved = (bn_render.OUT_HTML, bn_render.RSS_PATH, bn_render.NEWS_SITEMAP_PATH)
         # A minimal but contract-valid lead; individual tests vary only the sources.
         self.lead = {
             "id": "t", "headline": "एनएसयूआई ने छात्र संघ चुनावों की मांग पर प्रदर्शन किया",
@@ -184,7 +190,7 @@ class TestSourceCardDegrade(unittest.TestCase):
         }
 
     def tearDown(self):
-        bn.OUT_HTML, bn.RSS_PATH, bn.NEWS_SITEMAP_PATH = self._saved
+        bn_render.OUT_HTML, bn_render.RSS_PATH, bn_render.NEWS_SITEMAP_PATH = self._saved
 
     def test_blank_title_falls_back_and_keeps_the_description(self):
         import tempfile
@@ -337,19 +343,19 @@ class TestAntiFreeze(unittest.TestCase):
         """Groq unreachable renders a deliberately sparse page — it must stay publishable, or a
         Groq outage plus a strict contract equals a permanently frozen front page."""
         import tempfile
-        saved = (bn.OUT_HTML, bn.RSS_PATH, bn.NEWS_SITEMAP_PATH)
+        saved = (bn_render.OUT_HTML, bn_render.RSS_PATH, bn_render.NEWS_SITEMAP_PATH)
         try:
             with tempfile.TemporaryDirectory() as td:
-                bn.OUT_HTML = Path(td) / "index.html"
-                bn.RSS_PATH = Path(td) / "rss.xml"
-                bn.NEWS_SITEMAP_PATH = Path(td) / "sitemap.xml"
+                bn_render.OUT_HTML = Path(td) / "index.html"
+                bn_render.RSS_PATH = Path(td) / "rss.xml"
+                bn_render.NEWS_SITEMAP_PATH = Path(td) / "sitemap.xml"
                 state = {"lead": bn._holding_lead(), "other_stories": [],
                          "last_updated": "2026-07-30T12:00:00+00:00",
                          "last_checked": "2026-07-30T12:00:00+00:00"}
                 bn.render(state, bn.datetime(2026, 7, 30, 12, 0, tzinfo=bn.timezone.utc))
-                html_text = bn.OUT_HTML.read_text(encoding="utf-8")
+                html_text = bn_render.OUT_HTML.read_text(encoding="utf-8")
         finally:
-            bn.OUT_HTML, bn.RSS_PATH, bn.NEWS_SITEMAP_PATH = saved
+            bn_render.OUT_HTML, bn_render.RSS_PATH, bn_render.NEWS_SITEMAP_PATH = saved
         found = fails(html_text)
         self.assertEqual(found, [], f"the holding page must remain publishable: {found}")
         # It should still be loud in the log about being thin.

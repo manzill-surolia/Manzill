@@ -39,9 +39,15 @@ def _load(name: str, mod_name: str):
 
 
 bn = _load("build_breaking_news.py", "bn_selection_under_test")
+
+# Patch the module that OWNS a name, not the re-export. `build_breaking_news` does
+# `from newsgen.groq import classify_model`, which binds the name in that module only — rebinding it
+# there is invisible to groq_editor(), which resolves classify_model in its own globals. Reads work
+# through either name; writes have to go to the owner.
+from newsgen import groq as bn_groq, render as bn_render  # noqa: E402
 # No real pacing in tests: any test that reaches _groq_call would otherwise make the NEXT one sleep
 # a full 65s window. TestPacing sets the gap explicitly for the behaviour it measures.
-bn.GROQ_PASS_GAP_SECONDS = 0
+bn_groq.GROQ_PASS_GAP_SECONDS = 0
 
 # Relative to the real clock, never a fixed date. _finalize_cluster computes `fresh` against
 # now_utc(), so a hardcoded NOW quietly ages: these fixtures passed CI the day they were written and
@@ -414,7 +420,7 @@ class TestWatchdogClassifier(unittest.TestCase):
         reading, which underpriced the real request and duplicated the stronger check. What is left
         here is the part neither of those covers: the pacing that gives each pass a window at all."""
         self.assertLessEqual(bn.TPM_BUDGET, bn.GROQ_TPM_LIMIT)   # preflight ceiling for pass 2
-        self.assertGreaterEqual(bn.GROQ_PASS_GAP_SECONDS if bn.GROQ_PASS_GAP_SECONDS else 65, 60,
+        self.assertGreaterEqual(bn_groq.GROQ_PASS_GAP_SECONDS if bn_groq.GROQ_PASS_GAP_SECONDS else 65, 60,
                                 "a gap under a minute leaves the passes sharing one window")
 
     def test_the_ceilings_this_run_tripped_over(self):
@@ -501,18 +507,18 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
 
     def test_the_classifier_sends_it_only_to_a_model_that_accepts_it(self):
         seen = {}
-        real_call, real_model = bn._groq_call, bn.classify_model
+        real_call, real_model = bn_groq._groq_call, bn_groq.classify_model
         try:
-            bn._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")), ({"index": -1}, 200))[1]
+            bn_groq._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")), ({"index": -1}, 200))[1]
             cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(["a headline", "b headline"])]
             for model, expected in (("llama-3.3-70b-versatile", None),
                                     ("openai/gpt-oss-120b", {"reasoning_effort": "low"})):
-                bn.classify_model = lambda key, m=model: m
+                bn_groq.classify_model = lambda key, m=model: m
                 with contextlib.redirect_stdout(io.StringIO()):
                     bn.groq_editor("key", cands)[0]
                 self.assertEqual(seen["extra"], expected, f"{model} got the wrong extra")
         finally:
-            bn._groq_call, bn.classify_model = real_call, real_model
+            bn_groq._groq_call, bn_groq.classify_model = real_call, real_model
 
     def test_a_content_400_is_not_retried_as_a_parameter_400(self):
         """The 1 Aug 13:47 page lost three sections to this. Groq returns 400 for two different
@@ -537,7 +543,7 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         try:
             bn.urllib.request.urlopen = fake_open
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
-                data, code = bn._groq_call("k", "m", [], 4000, extra={"reasoning_effort": "low"})
+                data, code = bn_groq._groq_call("k", "m", [], 4000, extra={"reasoning_effort": "low"})
         finally:
             bn.urllib.request.urlopen = real_open
 
@@ -569,7 +575,7 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         try:
             bn.urllib.request.urlopen = fake_open
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                data, code = bn._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
+                data, code = bn_groq._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
         finally:
             bn.urllib.request.urlopen = real_open
 
@@ -583,19 +589,19 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         """A request Groq rejected as malformed never reached the model, so it spent no tokens —
         sleeping 65s before retrying would buy an Actions minute for nothing."""
         sleeps, real_sleep = [], bn.time.sleep
-        real_open, gap = bn.urllib.request.urlopen, bn.GROQ_PASS_GAP_SECONDS
+        real_open, gap = bn.urllib.request.urlopen, bn_groq.GROQ_PASS_GAP_SECONDS
 
         def fake_open(req, timeout=None):
             raise bn.urllib.error.HTTPError(req.full_url, 400, "Bad", {}, io.BytesIO(b"{}"))
 
         try:
-            bn.time.sleep, bn.GROQ_PASS_GAP_SECONDS = sleeps.append, 65
-            bn.urllib.request.urlopen, bn._LAST_GROQ_AT = fake_open, bn.time.monotonic()
+            bn.time.sleep, bn_groq.GROQ_PASS_GAP_SECONDS = sleeps.append, 65
+            bn.urllib.request.urlopen, bn_groq._LAST_GROQ_AT = fake_open, bn.time.monotonic()
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                bn._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
+                bn_groq._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
         finally:
-            bn.time.sleep, bn.GROQ_PASS_GAP_SECONDS = real_sleep, gap
-            bn.urllib.request.urlopen, bn._LAST_GROQ_AT = real_open, None
+            bn.time.sleep, bn_groq.GROQ_PASS_GAP_SECONDS = real_sleep, gap
+            bn.urllib.request.urlopen, bn_groq._LAST_GROQ_AT = real_open, None
 
         self.assertEqual(len(sleeps), 1, "one pacing wait for the pass, none for the retry")
 
@@ -614,11 +620,11 @@ class TestEditorProposesRotationDisposes(unittest.TestCase):
     TOLL = "No more toll plazas? Gurugram-Jaipur NH-48 to become barrier-free"
 
     def setUp(self):
-        self._call, self._model = bn._groq_call, bn.classify_model
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        self._call, self._model = bn_groq._groq_call, bn_groq.classify_model
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
 
     def tearDown(self):
-        bn._groq_call, bn.classify_model = self._call, self._model
+        bn_groq._groq_call, bn_groq.classify_model = self._call, self._model
 
     def _archive_where_kuchaman_just_led(self, cl):
         """An archive row for `cl` stamped as having led 3.8h ago — the exact 31 Jul situation."""
@@ -633,7 +639,7 @@ class TestEditorProposesRotationDisposes(unittest.TestCase):
         kuchaman = cluster([self.KUCHAMAN], ["Times of India"])
         toll = cluster([self.TOLL] * 5, [f"Outlet {i}" for i in range(5)])
         archive = self._archive_where_kuchaman_just_led(kuchaman)
-        bn._groq_call = lambda *a, **k: (
+        bn_groq._groq_call = lambda *a, **k: (
             {"index": 0, "beat": "negligence", "why": "government surgery scare"}, 200)
 
         cands = bn.lead_candidates(bn.apply_lead([kuchaman, toll]))
@@ -681,7 +687,7 @@ class TestEditorProposesRotationDisposes(unittest.TestCase):
     def test_a_silent_editor_falls_back_to_the_mechanical_rotation(self):
         """--no-ai, no key or a failed call must NOT mean 'no rotation at all' — that is the frozen
         page this whole design exists to prevent."""
-        bn._groq_call = lambda *a, **k: (None, 500)
+        bn_groq._groq_call = lambda *a, **k: (None, 500)
         cands = [cluster([self.KUCHAMAN], ["TOI"]), cluster([self.TOLL], ["PTI"])]
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(bn.groq_editor("key", cands, {"stories": []}, NOW)[0], -1)
@@ -818,14 +824,14 @@ class TestBeatIsAGate(unittest.TestCase):
         self.cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(
             ["Jaipur civic body clears illegal encroachments",
              "BJP plans Rajasthan civic poll strategy at Jaipur meeting"])]
-        self._call, self._model = bn._groq_call, bn.classify_model
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        self._call, self._model = bn_groq._groq_call, bn_groq.classify_model
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
 
     def tearDown(self):
-        bn._groq_call, bn.classify_model = self._call, self._model
+        bn_groq._groq_call, bn_groq.classify_model = self._call, self._model
 
     def _pick(self, response):
-        bn._groq_call = lambda *a, **k: (response, 200)
+        bn_groq._groq_call = lambda *a, **k: (response, 200)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             return bn.groq_editor("key", self.cands)[0], out.getvalue()
@@ -892,15 +898,15 @@ class TestBeatIsAGate(unittest.TestCase):
         """The original objection to a reasoner here was that thinking ate the ceiling and no JSON
         came back. reasoning_effort=low is what makes the swap safe."""
         seen = {}
-        real_call, real_model = bn._groq_call, bn.classify_model
+        real_call, real_model = bn_groq._groq_call, bn_groq.classify_model
         try:
-            bn._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")),
+            bn_groq._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")),
                                              ({"index": 0, "beat": "corruption", "why": "x"}, 200))[1]
-            bn.classify_model = lambda key: "openai/gpt-oss-120b"
+            bn_groq.classify_model = lambda key: "openai/gpt-oss-120b"
             with contextlib.redirect_stdout(io.StringIO()):
                 bn.groq_editor("key", self.cands)[0]
         finally:
-            bn._groq_call, bn.classify_model = real_call, real_model
+            bn_groq._groq_call, bn_groq.classify_model = real_call, real_model
         self.assertEqual(seen["extra"], {"reasoning_effort": "low"})
 
     def test_the_prompt_refuses_a_timing_word_as_the_reason(self):
@@ -1021,17 +1027,17 @@ class TestClassifierAlwaysSpeaks(unittest.TestCase):
         self.cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(
             ["Power outage at Jaipur's Janana Hospital disrupts surgeries",
              "Jaipur Metro Phase 2 construction starts in Rajasthan"])]
-        self._real, self._model = bn._groq_call, bn.classify_model
+        self._real, self._model = bn_groq._groq_call, bn_groq.classify_model
         # classify_model asks Groq for the model list; unstubbed that is a real HTTP call per test,
         # which in CI means waiting out a connection timeout six times over.
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
 
     def tearDown(self):
-        bn._groq_call, bn.classify_model = self._real, self._model
+        bn_groq._groq_call, bn_groq.classify_model = self._real, self._model
 
     def run_with(self, response, code=200):
         import contextlib, io
-        bn._groq_call = lambda *a, **k: (response, code)
+        bn_groq._groq_call = lambda *a, **k: (response, code)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             idx = bn.groq_editor("key", self.cands)[0]
@@ -1077,36 +1083,36 @@ class TestPacing(unittest.TestCase):
     separate budgets by being spaced across a minute."""
 
     def setUp(self):
-        self._gap, self._last = bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT
+        self._gap, self._last = bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT
         self._sleeps = []
         self._real_sleep = bn.time.sleep
         bn.time.sleep = self._sleeps.append
 
     def tearDown(self):
         bn.time.sleep = self._real_sleep
-        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = self._gap, self._last
+        bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT = self._gap, self._last
 
     def test_the_first_call_of_a_run_never_waits(self):
-        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = 65, None
+        bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT = 65, None
         bn._wait_for_fresh_window()
         self.assertEqual(self._sleeps, [], "nothing has been sent yet — there is nothing to pace")
 
     def test_a_later_call_waits_out_the_rest_of_the_window(self):
-        bn.GROQ_PASS_GAP_SECONDS = 65
-        bn._LAST_GROQ_AT = bn.time.monotonic() - 20      # a call 20s ago
+        bn_groq.GROQ_PASS_GAP_SECONDS = 65
+        bn_groq._LAST_GROQ_AT = bn.time.monotonic() - 20      # a call 20s ago
         bn._wait_for_fresh_window()
         self.assertEqual(len(self._sleeps), 1)
         self.assertAlmostEqual(self._sleeps[0], 45, delta=2,
                                msg="time already spent must count toward the gap")
 
     def test_a_slow_call_needs_no_wait_at_all(self):
-        bn.GROQ_PASS_GAP_SECONDS = 65
-        bn._LAST_GROQ_AT = bn.time.monotonic() - 90      # the previous call itself took 90s
+        bn_groq.GROQ_PASS_GAP_SECONDS = 65
+        bn_groq._LAST_GROQ_AT = bn.time.monotonic() - 90      # the previous call itself took 90s
         bn._wait_for_fresh_window()
         self.assertEqual(self._sleeps, [])
 
     def test_pacing_can_be_switched_off_for_local_runs(self):
-        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = 0, bn.time.monotonic()
+        bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT = 0, bn.time.monotonic()
         bn._wait_for_fresh_window()
         self.assertEqual(self._sleeps, [])
 
@@ -1329,10 +1335,10 @@ class TestLLMGroupingIsPrimary(unittest.TestCase):
 
     def test_groq_editor_returns_the_partition_and_the_wrapper_stays_int(self):
         cands = self._four()
-        real = (bn._groq_call, bn.classify_model)
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        real = (bn_groq._groq_call, bn_groq.classify_model)
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
         try:
-            bn._groq_call = lambda *a, **k: (
+            bn_groq._groq_call = lambda *a, **k: (
                 {"index": 0, "beat": "citizen_demand", "groups": [[0], [1], [2], [3]], "why": "x"}, 200)
             with contextlib.redirect_stdout(io.StringIO()):
                 idx, groups, beat = bn.groq_editor("key", cands)
@@ -1342,7 +1348,7 @@ class TestLLMGroupingIsPrimary(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(bn.groq_editor("key", cands)[0], 0)
         finally:
-            bn._groq_call, bn.classify_model = real
+            bn_groq._groq_call, bn_groq.classify_model = real
 
     def test_points_are_tagged_with_their_row_at_ingest(self):
         archive = {"stories": []}

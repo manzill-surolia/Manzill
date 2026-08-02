@@ -63,7 +63,8 @@ run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
 
 | Path | What it is |
 |------|-----------|
-| `build_breaking_news.py` | The generator (fetch → cluster → lead → enrich → archive → Groq → render). Owns the HTML template, the Groq prompt, and the pipeline. |
+| `build_breaking_news.py` | **Entry point and pipeline**: `build()`, the manual pin (`load_override`/`_force_lead`), web enrichment (`enrich_lead`) and the one-off `--heal-archive`. Re-exports every name in `newsgen/`, so this is still the only file a caller needs to import. |
+| `newsgen/` | The generator in one-way layers — see below. Was one 4,600-line file until the split. |
 | `snapshot.py` | Copies the live `index.html` into a dated archive folder (`breaking/2026/07/20/`) for the daily 12:00 IST snapshot. |
 | `page_contract.py` | The **page contract** — what a renderable page must look like, section by section. Run by `render()` before writing and by `check_page.py` in CI. See "The page contract" below. |
 | `check_page.py` | CI gate: re-checks the written `index.html` against `page_contract`. |
@@ -77,6 +78,38 @@ run). Full spec + operator guide: [`breaking-news.md`](breaking-news.md).
 | `<YYYY>/<MM>/<DD>/index.html` | Daily archive snapshots (e.g. `2026/07/20/`) — static copies of the live page, published at 12:00 IST. |
 | `rss.xml`, `sitemap.xml`, `favicon.svg` | Hindi RSS feed, news sitemap, Hawa Mahal favicon. |
 | `data/state.json`, `data/archive.json`, `data/override.json` | Last-render state (+ `render_version` gate), rolling 30-day story archive, optional manual pin. |
+
+### `newsgen/` — the layers
+
+Every arrow points one way; there are no cycles, so a module can only ever be broken by something
+below it.
+
+```
+config → util → hindi → feeds → clustering → archive → selection → groq → render
+```
+
+| Module | Owns |
+|--------|------|
+| `config.py` | Every tunable constant, feed query and keyword list. Nothing that acts. |
+| `util.py` | Time, text and HTTP primitives (`now_utc`, `normalize`, `keywords`, `jaccard`, `http_get`). |
+| `hindi.py` | Devanagari output: `to_hindi()`, outlet names, Hindi dates. |
+| `feeds.py` | Google News RSS → deduped feed items. |
+| `clustering.py` | Items → stories, scoring, and "are these two clusters one event?". |
+| `archive.py` | The rolling 30-day memory, plus `state.json` load/save. |
+| `selection.py` | Which story leads: candidate gates, beat ordering, and **lead rotation**. |
+| `groq.py` | All three Groq passes, their prompts and their pacing. |
+| `render.py` | `index.html`, `rss.xml`, the news sitemap, and the page template. |
+
+Two things to know before editing:
+
+- **`breaking/` is never on `sys.path`.** Everything here is loaded by path with
+  `spec_from_file_location` from whatever cwd CI runs in, so `build_breaking_news.py` bootstraps the
+  package from `__file__` (never cwd) before importing it. Don't replace that with a plain import.
+- **Patch the module that OWNS a name, not the re-export.** `from newsgen.groq import classify_model`
+  binds the name in `build_breaking_news` only; `groq_editor()` resolves it in *its* globals. Tests
+  therefore write to `newsgen.groq.classify_model` / `newsgen.render.OUT_HTML` and read through
+  either. Getting this wrong fails loudly (a test that patched `OUT_HTML` on the wrong module wrote
+  to the real `index.html`).
 
 ## How it builds & deploys
 

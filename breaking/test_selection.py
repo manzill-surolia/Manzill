@@ -39,9 +39,15 @@ def _load(name: str, mod_name: str):
 
 
 bn = _load("build_breaking_news.py", "bn_selection_under_test")
+
+# Patch the module that OWNS a name, not the re-export. `build_breaking_news` does
+# `from newsgen.groq import classify_model`, which binds the name in that module only — rebinding it
+# there is invisible to groq_editor(), which resolves classify_model in its own globals. Reads work
+# through either name; writes have to go to the owner.
+from newsgen import groq as bn_groq, render as bn_render  # noqa: E402
 # No real pacing in tests: any test that reaches _groq_call would otherwise make the NEXT one sleep
 # a full 65s window. TestPacing sets the gap explicitly for the behaviour it measures.
-bn.GROQ_PASS_GAP_SECONDS = 0
+bn_groq.GROQ_PASS_GAP_SECONDS = 0
 
 # Relative to the real clock, never a fixed date. _finalize_cluster computes `fresh` against
 # now_utc(), so a hardcoded NOW quietly ages: these fixtures passed CI the day they were written and
@@ -399,22 +405,22 @@ class TestWatchdogClassifier(unittest.TestCase):
 
     def test_a_failed_classifier_changes_nothing(self):
         """-1 on any failure — no key, HTTP error, junk JSON — and the keyword list decides alone."""
-        self.assertEqual(bn.groq_pick_lead("", [cluster([t]) for t in self.MISSED]), -1)
-        self.assertEqual(bn.groq_pick_lead("k", [cluster([self.MISSED[0]])]), -1)  # too few
+        self.assertEqual(bn.groq_editor("", [cluster([t]) for t in self.MISSED])[0], -1)
+        self.assertEqual(bn.groq_editor("k", [cluster([self.MISSED[0]])])[0], -1)  # too few
 
     def test_the_classifier_prompt_names_the_shapes_the_keywords_miss(self):
         prompt = bn._classify_messages(["a headline"])[0]["content"].lower()
         for shape in ("power cut", "vip", "infection", "judge"):
             self.assertIn(shape, prompt, f"the prompt must teach the {shape} case")
 
-    def test_each_pass_fits_a_window_on_its_own(self):
-        """Paced a minute apart, the passes no longer share a budget — so what must hold is that no
-        SINGLE pass exceeds the cap."""
-        sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.CLASSIFY_HEADLINES
-        classify = bn._messages_tokens(bn._classify_messages(sample)) + bn.CLASSIFY_MAX_TOKENS
-        self.assertLessEqual(classify, bn.GROQ_TPM_LIMIT)
+    def test_the_passes_are_paced_far_enough_apart_to_own_a_window(self):
+        """Pass 1's own worst case is priced by TestEditorCanAffordItsAnswer (40 DEVANAGARI headlines
+        WITH signals — the request the generator actually sends). This used to re-price it at 20
+        English headlines with no signals, via a CLASSIFY_HEADLINES constant the generator had stopped
+        reading, which underpriced the real request and duplicated the stronger check. What is left
+        here is the part neither of those covers: the pacing that gives each pass a window at all."""
         self.assertLessEqual(bn.TPM_BUDGET, bn.GROQ_TPM_LIMIT)   # preflight ceiling for pass 2
-        self.assertGreaterEqual(bn.GROQ_PASS_GAP_SECONDS if bn.GROQ_PASS_GAP_SECONDS else 65, 60,
+        self.assertGreaterEqual(bn_groq.GROQ_PASS_GAP_SECONDS if bn_groq.GROQ_PASS_GAP_SECONDS else 65, 60,
                                 "a gap under a minute leaves the passes sharing one window")
 
     def test_the_ceilings_this_run_tripped_over(self):
@@ -501,18 +507,18 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
 
     def test_the_classifier_sends_it_only_to_a_model_that_accepts_it(self):
         seen = {}
-        real_call, real_model = bn._groq_call, bn.classify_model
+        real_call, real_model = bn_groq._groq_call, bn_groq.classify_model
         try:
-            bn._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")), ({"index": -1}, 200))[1]
+            bn_groq._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")), ({"index": -1}, 200))[1]
             cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(["a headline", "b headline"])]
             for model, expected in (("llama-3.3-70b-versatile", None),
                                     ("openai/gpt-oss-120b", {"reasoning_effort": "low"})):
-                bn.classify_model = lambda key, m=model: m
+                bn_groq.classify_model = lambda key, m=model: m
                 with contextlib.redirect_stdout(io.StringIO()):
-                    bn.groq_pick_lead("key", cands)
+                    bn.groq_editor("key", cands)[0]
                 self.assertEqual(seen["extra"], expected, f"{model} got the wrong extra")
         finally:
-            bn._groq_call, bn.classify_model = real_call, real_model
+            bn_groq._groq_call, bn_groq.classify_model = real_call, real_model
 
     def test_a_content_400_is_not_retried_as_a_parameter_400(self):
         """The 1 Aug 13:47 page lost three sections to this. Groq returns 400 for two different
@@ -537,7 +543,7 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         try:
             bn.urllib.request.urlopen = fake_open
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
-                data, code = bn._groq_call("k", "m", [], 4000, extra={"reasoning_effort": "low"})
+                data, code = bn_groq._groq_call("k", "m", [], 4000, extra={"reasoning_effort": "low"})
         finally:
             bn.urllib.request.urlopen = real_open
 
@@ -569,7 +575,7 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         try:
             bn.urllib.request.urlopen = fake_open
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                data, code = bn._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
+                data, code = bn_groq._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
         finally:
             bn.urllib.request.urlopen = real_open
 
@@ -583,39 +589,42 @@ class TestReasoningEffortGoesOnlyToReasoners(unittest.TestCase):
         """A request Groq rejected as malformed never reached the model, so it spent no tokens —
         sleeping 65s before retrying would buy an Actions minute for nothing."""
         sleeps, real_sleep = [], bn.time.sleep
-        real_open, gap = bn.urllib.request.urlopen, bn.GROQ_PASS_GAP_SECONDS
+        real_open, gap = bn.urllib.request.urlopen, bn_groq.GROQ_PASS_GAP_SECONDS
 
         def fake_open(req, timeout=None):
             raise bn.urllib.error.HTTPError(req.full_url, 400, "Bad", {}, io.BytesIO(b"{}"))
 
         try:
-            bn.time.sleep, bn.GROQ_PASS_GAP_SECONDS = sleeps.append, 65
-            bn.urllib.request.urlopen, bn._LAST_GROQ_AT = fake_open, bn.time.monotonic()
+            bn.time.sleep, bn_groq.GROQ_PASS_GAP_SECONDS = sleeps.append, 65
+            bn.urllib.request.urlopen, bn_groq._LAST_GROQ_AT = fake_open, bn.time.monotonic()
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                bn._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
+                bn_groq._groq_call("k", "m", [], 300, extra={"reasoning_effort": "low"})
         finally:
-            bn.time.sleep, bn.GROQ_PASS_GAP_SECONDS = real_sleep, gap
-            bn.urllib.request.urlopen, bn._LAST_GROQ_AT = real_open, None
+            bn.time.sleep, bn_groq.GROQ_PASS_GAP_SECONDS = real_sleep, gap
+            bn.urllib.request.urlopen, bn_groq._LAST_GROQ_AT = real_open, None
 
         self.assertEqual(len(sleeps), 1, "one pacing wait for the pass, none for the retry")
 
 
-class TestEditorOwnsRotation(unittest.TestCase):
-    """The lead is the AI editor's call, and nothing mechanical overrides it.
+class TestEditorProposesRotationDisposes(unittest.TestCase):
+    """The editor picks the BEAT; rotation decides whether that pick may lead RIGHT NOW.
 
-    On 31 Jul the editor picked correctly — the Kuchaman eye-infection story, an accountability story
-    the keyword list cannot see — and rotate_lead() threw it away because that story had led 3.8h
-    earlier and the cooldown was 6h. The clock had no idea whether the story had developed."""
+    This class used to assert the opposite — "nothing mechanical overrides it" — written after 31 Jul,
+    when rotate_lead() discarded a correct pick (the Kuchaman eye-infection story) because it had led
+    3.8h earlier. The exemption that fixed that case is what froze the page: with no ceiling at all,
+    the editor re-picked one story for hours (2 Aug: led 3.4h ago, ZERO new reports, ONE outlet out of
+    145 candidates) and nothing could refuse it. Rotation is a cap on tenure, not a judgement about
+    the beat, so both belong — the pick just no longer skips it."""
 
     KUCHAMAN = "Kuchaman eye infections echo 2023 Jaipur cataract surgery scare"
     TOLL = "No more toll plazas? Gurugram-Jaipur NH-48 to become barrier-free"
 
     def setUp(self):
-        self._call, self._model = bn._groq_call, bn.classify_model
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        self._call, self._model = bn_groq._groq_call, bn_groq.classify_model
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
 
     def tearDown(self):
-        bn._groq_call, bn.classify_model = self._call, self._model
+        bn_groq._groq_call, bn_groq.classify_model = self._call, self._model
 
     def _archive_where_kuchaman_just_led(self, cl):
         """An archive row for `cl` stamped as having led 3.8h ago — the exact 31 Jul situation."""
@@ -624,46 +633,86 @@ class TestEditorOwnsRotation(unittest.TestCase):
                              "points": [{"iso": (NOW - timedelta(hours=1)).isoformat(),
                                          "text_en": self.KUCHAMAN, "source": "TOI"}]}]}
 
-    def test_the_editors_pick_leads_even_though_it_led_hours_ago(self):
+    def test_the_editor_still_picks_the_story_the_keywords_cannot_see(self):
+        """The 31 Jul half that was right: the beat call is the editor's, and a low-coverage
+        accountability story beats a well-covered announcement."""
         kuchaman = cluster([self.KUCHAMAN], ["Times of India"])
         toll = cluster([self.TOLL] * 5, [f"Outlet {i}" for i in range(5)])
         archive = self._archive_where_kuchaman_just_led(kuchaman)
-        bn._groq_call = lambda *a, **k: (
+        bn_groq._groq_call = lambda *a, **k: (
             {"index": 0, "beat": "negligence", "why": "government surgery scare"}, 200)
 
-        clusters = bn.apply_lead([kuchaman, toll])
-        cands = bn.lead_candidates(clusters)
+        cands = bn.lead_candidates(bn.apply_lead([kuchaman, toll]))
+        with contextlib.redirect_stdout(io.StringIO()):
+            idx, _groups, beat = bn.groq_editor("key", cands, archive, NOW)
+        self.assertIs(cands[idx], kuchaman)
+        self.assertEqual(beat, "negligence")
+
+    def test_a_pick_that_is_serving_its_tenure_cap_does_not_lead(self):
+        """The 2 Aug half that was wrong. The editor may name the same story every run; rotation is
+        what keeps it off the front page once it has had its turn."""
+        kuchaman = cluster([self.KUCHAMAN], ["Times of India"])
+        toll = cluster([self.TOLL] * 5, [f"Outlet {i}" for i in range(5)])
+        capped = (NOW - timedelta(hours=bn.LEAD_MAX_HOURS + 1)).isoformat()
+        archive = {"stories": [{"id": "k", "keywords": sorted(kuchaman["keywords"]),
+                                "led_since": capped, "last_led": capped,
+                                "points": [{"iso": capped, "text_en": self.KUCHAMAN}]}]}
+        kuchaman["watchdog"] = kuchaman["watchdog_ai"] = True   # as build() flags the editor's pick
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            pick = bn.groq_pick_lead("key", cands, archive, NOW)
-        self.assertEqual(pick, 0)
-        self.assertIs(cands[pick], kuchaman)
-        # ...and the run says so, because nothing now stops a repeat.
-        self.assertIn("already led 3.8h ago", out.getvalue())
+            ordered = bn.rotate_lead([kuchaman, toll], archive, NOW)
+        self.assertIsNot(ordered[0], kuchaman)
+        self.assertIn("cap", out.getvalue())
+
+    def test_an_unblocked_pick_is_promoted_over_better_covered_news(self):
+        """Rotation is a CAP, not a demotion: with no tenure to serve, the editor's 1-outlet pick
+        still leads a 5-outlet announcement (prefer_watchdog puts watchdog_ai first)."""
+        kuchaman = cluster([self.KUCHAMAN], ["Times of India"])
+        toll = cluster([self.TOLL] * 5, [f"Outlet {i}" for i in range(5)])
+        kuchaman["watchdog"] = kuchaman["watchdog_ai"] = True
+        with contextlib.redirect_stdout(io.StringIO()):
+            ordered = bn.rotate_lead([toll, kuchaman], {"stories": []}, NOW)
+        self.assertIs(ordered[0], kuchaman)
+
+    def test_a_citywide_story_still_outranks_the_pick(self):
+        """WATCHDOG_AI_OVERRIDE_OUTLETS was unreachable while the pick was promoted directly. Routing
+        through rotate_lead restores it: a genuinely citywide event takes the lead back."""
+        kuchaman = cluster([self.KUCHAMAN], ["Times of India"])
+        citywide = cluster([self.TOLL] * bn.WATCHDOG_AI_OVERRIDE_OUTLETS,
+                           [f"Outlet {i}" for i in range(bn.WATCHDOG_AI_OVERRIDE_OUTLETS)])
+        kuchaman["watchdog"] = kuchaman["watchdog_ai"] = True
+        with contextlib.redirect_stdout(io.StringIO()):
+            ordered = bn.rotate_lead([citywide, kuchaman], {"stories": []}, NOW)
+        self.assertIs(ordered[0], citywide)
 
     def test_a_silent_editor_falls_back_to_the_mechanical_rotation(self):
         """--no-ai, no key or a failed call must NOT mean 'no rotation at all' — that is the frozen
         page this whole design exists to prevent."""
-        bn._groq_call = lambda *a, **k: (None, 500)
+        bn_groq._groq_call = lambda *a, **k: (None, 500)
         cands = [cluster([self.KUCHAMAN], ["TOI"]), cluster([self.TOLL], ["PTI"])]
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(bn.groq_pick_lead("key", cands, {"stories": []}, NOW), -1)
+            self.assertEqual(bn.groq_editor("key", cands, {"stories": []}, NOW)[0], -1)
 
-    def test_the_prompt_carries_the_rotation_facts(self):
+    def test_the_prompt_carries_liveness_but_not_lead_history(self):
+        """Two owners of one decision is the bug this whole change removes. The model orders the beat
+        stories by how alive they are; it is never shown, or asked about, what the page already ran."""
         cl = cluster([self.KUCHAMAN], ["Times of India"])
         sig = bn.lead_signals(cl, self._archive_where_kuchaman_just_led(cl), NOW)
-        self.assertAlmostEqual(sig["led_h_ago"], 3.8, places=1)
         self.assertEqual(sig["new_6h"], 1, "one report filed in the last six hours")
+        for gone in ("led_h_ago", "held_h", "new_since_led"):
+            self.assertNotIn(gone, sig, f"{gone} is code's business now, not the model's")
+
         system, user = (m["content"] for m in bn._classify_messages([self.KUCHAMAN], [sig]))
-        self.assertIn("led_h_ago", system)
-        self.assertIn("new_since_led", system)
-        self.assertIn("ROTATION", system)
-        self.assertIn('"led_h_ago": 3.8', user)
+        self.assertIn("age_h", system)
+        self.assertIn("new_6h", system)
+        for gone in ("led_h_ago", "new_since_led", "ROTATION"):
+            self.assertNotIn(gone, system, f"the prompt must not re-litigate {gone}")
+        self.assertNotIn("led_h_ago", user)
 
     def test_without_an_archive_it_is_still_the_plain_beat_question(self):
         """check_tpm and the no-archive path must keep working."""
         system, user = (m["content"] for m in bn._classify_messages(["a headline"]))
-        self.assertNotIn("ROTATION", system)
-        self.assertNotIn("led_h_ago", user)
+        self.assertNotIn("age_h", system)
+        self.assertNotIn("new_6h", user)
 
 
 class TestArchiveRowsDoNotBecomeAttractors(unittest.TestCase):
@@ -775,17 +824,17 @@ class TestBeatIsAGate(unittest.TestCase):
         self.cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(
             ["Jaipur civic body clears illegal encroachments",
              "BJP plans Rajasthan civic poll strategy at Jaipur meeting"])]
-        self._call, self._model = bn._groq_call, bn.classify_model
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        self._call, self._model = bn_groq._groq_call, bn_groq.classify_model
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
 
     def tearDown(self):
-        bn._groq_call, bn.classify_model = self._call, self._model
+        bn_groq._groq_call, bn_groq.classify_model = self._call, self._model
 
     def _pick(self, response):
-        bn._groq_call = lambda *a, **k: (response, 200)
+        bn_groq._groq_call = lambda *a, **k: (response, 200)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            return bn.groq_pick_lead("key", self.cands), out.getvalue()
+            return bn.groq_editor("key", self.cands)[0], out.getvalue()
 
     def test_a_pick_the_editor_admits_is_not_accountability_is_rejected(self):
         """The exact 1 Aug failure: a real index, a plausible-sounding reason, and a beat the editor
@@ -849,15 +898,15 @@ class TestBeatIsAGate(unittest.TestCase):
         """The original objection to a reasoner here was that thinking ate the ceiling and no JSON
         came back. reasoning_effort=low is what makes the swap safe."""
         seen = {}
-        real_call, real_model = bn._groq_call, bn.classify_model
+        real_call, real_model = bn_groq._groq_call, bn_groq.classify_model
         try:
-            bn._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")),
+            bn_groq._groq_call = lambda *a, **k: (seen.update(extra=k.get("extra")),
                                              ({"index": 0, "beat": "corruption", "why": "x"}, 200))[1]
-            bn.classify_model = lambda key: "openai/gpt-oss-120b"
+            bn_groq.classify_model = lambda key: "openai/gpt-oss-120b"
             with contextlib.redirect_stdout(io.StringIO()):
-                bn.groq_pick_lead("key", self.cands)
+                bn.groq_editor("key", self.cands)[0]
         finally:
-            bn._groq_call, bn.classify_model = real_call, real_model
+            bn_groq._groq_call, bn_groq.classify_model = real_call, real_model
         self.assertEqual(seen["extra"], {"reasoning_effort": "low"})
 
     def test_the_prompt_refuses_a_timing_word_as_the_reason(self):
@@ -917,7 +966,7 @@ class TestHindiEditionIsSourceSide(unittest.TestCase):
         without that token filter_local() dropped every Hindi cluster before it could be a card."""
         self.assertIn("जयपुर", bn.JAIPUR_TERMS)
         hindi = self._hindi_cluster("जयपुर नगर निगम पर भ्रष्टाचार के आरोप, जांच शुरू", "Rajasthan Patrika")
-        self.assertTrue(bn.is_local(hindi))
+        self.assertTrue(bn.is_jaipur(hindi))
         self.assertEqual(bn.filter_local([hindi]), [hindi])
 
     def test_hindi_crime_vocabulary_cannot_weld_unrelated_stories(self):
@@ -978,20 +1027,20 @@ class TestClassifierAlwaysSpeaks(unittest.TestCase):
         self.cands = [cluster([t], [f"O{i}"]) for i, t in enumerate(
             ["Power outage at Jaipur's Janana Hospital disrupts surgeries",
              "Jaipur Metro Phase 2 construction starts in Rajasthan"])]
-        self._real, self._model = bn._groq_call, bn.classify_model
+        self._real, self._model = bn_groq._groq_call, bn_groq.classify_model
         # classify_model asks Groq for the model list; unstubbed that is a real HTTP call per test,
         # which in CI means waiting out a connection timeout six times over.
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
 
     def tearDown(self):
-        bn._groq_call, bn.classify_model = self._real, self._model
+        bn_groq._groq_call, bn_groq.classify_model = self._real, self._model
 
     def run_with(self, response, code=200):
         import contextlib, io
-        bn._groq_call = lambda *a, **k: (response, code)
+        bn_groq._groq_call = lambda *a, **k: (response, code)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            idx = bn.groq_pick_lead("key", self.cands)
+            idx = bn.groq_editor("key", self.cands)[0]
         return idx, out.getvalue()
 
     def test_a_pick_is_logged_with_its_reason(self):
@@ -1034,36 +1083,36 @@ class TestPacing(unittest.TestCase):
     separate budgets by being spaced across a minute."""
 
     def setUp(self):
-        self._gap, self._last = bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT
+        self._gap, self._last = bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT
         self._sleeps = []
         self._real_sleep = bn.time.sleep
         bn.time.sleep = self._sleeps.append
 
     def tearDown(self):
         bn.time.sleep = self._real_sleep
-        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = self._gap, self._last
+        bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT = self._gap, self._last
 
     def test_the_first_call_of_a_run_never_waits(self):
-        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = 65, None
+        bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT = 65, None
         bn._wait_for_fresh_window()
         self.assertEqual(self._sleeps, [], "nothing has been sent yet — there is nothing to pace")
 
     def test_a_later_call_waits_out_the_rest_of_the_window(self):
-        bn.GROQ_PASS_GAP_SECONDS = 65
-        bn._LAST_GROQ_AT = bn.time.monotonic() - 20      # a call 20s ago
+        bn_groq.GROQ_PASS_GAP_SECONDS = 65
+        bn_groq._LAST_GROQ_AT = bn.time.monotonic() - 20      # a call 20s ago
         bn._wait_for_fresh_window()
         self.assertEqual(len(self._sleeps), 1)
         self.assertAlmostEqual(self._sleeps[0], 45, delta=2,
                                msg="time already spent must count toward the gap")
 
     def test_a_slow_call_needs_no_wait_at_all(self):
-        bn.GROQ_PASS_GAP_SECONDS = 65
-        bn._LAST_GROQ_AT = bn.time.monotonic() - 90      # the previous call itself took 90s
+        bn_groq.GROQ_PASS_GAP_SECONDS = 65
+        bn_groq._LAST_GROQ_AT = bn.time.monotonic() - 90      # the previous call itself took 90s
         bn._wait_for_fresh_window()
         self.assertEqual(self._sleeps, [])
 
     def test_pacing_can_be_switched_off_for_local_runs(self):
-        bn.GROQ_PASS_GAP_SECONDS, bn._LAST_GROQ_AT = 0, bn.time.monotonic()
+        bn_groq.GROQ_PASS_GAP_SECONDS, bn_groq._LAST_GROQ_AT = 0, bn.time.monotonic()
         bn._wait_for_fresh_window()
         self.assertEqual(self._sleeps, [])
 
@@ -1286,10 +1335,10 @@ class TestLLMGroupingIsPrimary(unittest.TestCase):
 
     def test_groq_editor_returns_the_partition_and_the_wrapper_stays_int(self):
         cands = self._four()
-        real = (bn._groq_call, bn.classify_model)
-        bn.classify_model = lambda key: "llama-3.1-8b-instant"
+        real = (bn_groq._groq_call, bn_groq.classify_model)
+        bn_groq.classify_model = lambda key: "llama-3.1-8b-instant"
         try:
-            bn._groq_call = lambda *a, **k: (
+            bn_groq._groq_call = lambda *a, **k: (
                 {"index": 0, "beat": "citizen_demand", "groups": [[0], [1], [2], [3]], "why": "x"}, 200)
             with contextlib.redirect_stdout(io.StringIO()):
                 idx, groups, beat = bn.groq_editor("key", cands)
@@ -1297,9 +1346,9 @@ class TestLLMGroupingIsPrimary(unittest.TestCase):
             self.assertEqual(len(groups), 4)
             # the int-returning wrapper the tests/fallback use is unchanged
             with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(bn.groq_pick_lead("key", cands), 0)
+                self.assertEqual(bn.groq_editor("key", cands)[0], 0)
         finally:
-            bn._groq_call, bn.classify_model = real
+            bn_groq._groq_call, bn_groq.classify_model = real
 
     def test_points_are_tagged_with_their_row_at_ingest(self):
         archive = {"stories": []}
@@ -1422,20 +1471,20 @@ class TestLocalHindiPriority(unittest.TestCase):
 
 
 class TestArchivalIsNotAFreshLead(unittest.TestCase):
-    """The `archival` flag was documented as 'can never lead' but never enforced: a fresh re-report of
-    a month-old event clustered with the archival original and led (the stale roof-collapse lead).
-    lead_fresh enforces it — judged on non-archival items, False for a lone re-report over an archival
-    body."""
+    """The `archival` flag is documented as 'too old to lead or show as a breaking card' and was
+    enforced nowhere: `fresh` read the newest item of ANY kind, so one backfill article kept a dead
+    cluster eligible.
 
-    def test_a_lone_fresh_reprint_of_an_archival_event_is_not_lead_eligible(self):
-        fresh_it = item("11 injured in Jaipur roof collapse", "The News Mill", age_h=2.0)
-        old_it = item("11 injured as Forest Dept building roof collapses in Jaipur", "ANI",
-                      age_h=24 * 26)
-        old_it["archival"] = True
-        cl = bn._finalize_cluster({"items": [fresh_it, old_it],
-                                   "keywords": bn.keywords(fresh_it["title"])})
-        self.assertTrue(cl["fresh"], "display freshness is still True (newest item is recent)")
-        self.assertFalse(cl["lead_fresh"], "but a lone re-report over an archival body is not a LEAD")
+    There were briefly TWO flags — `fresh` plus a stricter `lead_fresh` — and the second never fired
+    on the case it was written for (it needed an `archival` companion, and the same change narrowed
+    the backfill windows that produced them). ONE flag now, judged on non-archival items only."""
+
+    def test_a_cluster_carried_only_by_backfill_is_not_fresh(self):
+        old = item("11 injured as Forest Dept building roof collapses in Jaipur", "ANI",
+                   age_h=24 * 26)
+        old["archival"] = True
+        cl = bn._finalize_cluster({"items": [old], "keywords": bn.keywords(old["title"])})
+        self.assertFalse(cl["fresh"], "an archival-only cluster can never be a breaking lead")
         self.assertNotIn(cl, bn.lead_candidates([cl]))
 
     def test_a_genuine_multiday_story_still_leads(self):
@@ -1444,8 +1493,48 @@ class TestArchivalIsNotAFreshLead(unittest.TestCase):
         old = item("Jaipur students first demand union elections", "TOI", age_h=24 * 10)
         old["archival"] = True
         cl = bn._finalize_cluster({"items": [a, b, old], "keywords": bn.keywords(a["title"])})
-        self.assertTrue(cl["lead_fresh"], "two fresh non-archival reports = a genuine fresh lead")
+        self.assertTrue(cl["fresh"], "fresh non-archival coverage = a genuine fresh lead")
         self.assertIn(cl, bn.lead_candidates([cl]))
+
+    def _live_2aug_page(self, held_h: float):
+        """THE LIVE 2 AUG PAGE: a 1-Aug News Mill re-report of a 6-Jul roof collapse, ONE outlet and
+        no archival companion — so no freshness rule can see it is old, because its pubDate really is
+        recent. Returns (stale_cluster, rival, archive) with the stale one `held_h` into its tenure."""
+        stale = cluster(["11 injured in Jaipur roof collapse at Forest Dept building"],
+                        ["The News Mill"])
+        rival = cluster(["Jaipur ACB traps JDA clerk taking Rs 50,000 bribe"] * 2, ["PTI", "TOI"])
+        led = (NOW - timedelta(hours=held_h)).isoformat()
+        archive = {"stories": [{"id": "roof", "keywords": sorted(stale["keywords"]),
+                                "led_since": led, "last_led": led,
+                                "points": [{"iso": led, "text_en": stale["headline"]}]}]}
+        stale["watchdog"] = stale["watchdog_ai"] = True   # the editor re-picks it, as on run 346
+        return stale, rival, archive
+
+    def test_freshness_cannot_see_the_stale_reprint_at_all(self):
+        """Worth stating plainly, because two flags were written on the theory that it could: the
+        re-report's own pubDate is 16h old, so `fresh` is True and always would be. Whatever refuses
+        this story, it is not a freshness rule."""
+        stale, _rival, _archive = self._live_2aug_page(3.4)
+        self.assertTrue(stale["fresh"])
+        self.assertIn(stale, bn.lead_candidates([stale]))
+
+    def test_the_reprint_cannot_hold_the_page_past_its_tenure(self):
+        """What DOES refuse it: the tenure cap, once the editor's pick stops being exempt from it.
+        Bounded at LEAD_MAX_HOURS of continuous lead — not instant, but no longer unbounded."""
+        stale, rival, archive = self._live_2aug_page(bn.LEAD_MAX_HOURS + 1)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            ordered = bn.rotate_lead([stale, rival], archive, NOW)
+        self.assertIsNot(ordered[0], stale, "past the cap it must hand the slot over")
+        self.assertIs(ordered[0], rival)
+        self.assertIn("looking for another", out.getvalue())
+
+    def test_inside_its_tenure_the_pick_still_leads(self):
+        """The other side of the same cap, and the 31 Jul complaint: rotation must not throw away a
+        correct pick that has simply been on the page a little while."""
+        stale, rival, archive = self._live_2aug_page(bn.LEAD_MAX_HOURS - 2)
+        with contextlib.redirect_stdout(io.StringIO()):
+            ordered = bn.rotate_lead([stale, rival], archive, NOW)
+        self.assertIs(ordered[0], stale)
 
 
 if __name__ == "__main__":

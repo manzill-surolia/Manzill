@@ -727,6 +727,39 @@ class TestArchiveRowsDoNotBecomeAttractors(unittest.TestCase):
         self.assertIn(short, bn.matching_stories({"stories": [short]}, newcomer))
 
 
+class TestEditorCanAffordItsAnswer(unittest.TestCase):
+    """Pass 1's output ceiling has to match the SIZE OF THE ANSWER, and the answer grew twice.
+
+    It started as a scalar pick (60 tokens — died, empty failed_generation), became a pick plus a
+    category (300, then 600), and now returns an event PARTITION of up to GROUP_INPUT_MAX headlines
+    on top of both. 600 was still the scalar-pick number, and on a reasoner the ceiling covers the
+    thinking as well as the answer, so every run after the grouping change died identically:
+
+        lead editor: 29 headlines, est. 2616 + 600 tokens
+        ! Groq HTTP 400: {"code":"json_validate_failed","failed_generation":""}
+        lead editor: no verdict (HTTP 400) — mechanical rotation decides
+
+    An EMPTY failed_generation means nothing was emitted at all. The AI editor was dead on every run
+    and the mechanical fallback was choosing the front page."""
+
+    def test_the_editor_can_afford_to_group_what_it_is_shown(self):
+        """Roughly 60 output tokens per headline the model must place in a group, which leaves room
+        for the reasoning as well as the JSON. This is what ties the two constants together."""
+        self.assertGreaterEqual(
+            bn.CLASSIFY_MAX_TOKENS, bn.GROUP_INPUT_MAX * 60,
+            "raising GROUP_INPUT_MAX without raising CLASSIFY_MAX_TOKENS starves the answer — "
+            "the model burns the ceiling thinking and returns an empty failed_generation")
+
+    def test_the_worst_case_still_fits_the_tpm_cap(self):
+        """The other side of the same trade: the ceiling must not push pass 1 over the hard cap."""
+        sample = [bn.CLASSIFY_SAMPLE_HEADLINE] * bn.GROUP_INPUT_MAX
+        signals = [{"age_h": 23.5, "outlets": 12, "new_6h": 8, "new_since_led": 14,
+                    "led_h_ago": 18.5, "held_h": 6.5, "watchdog_kw": True}] * len(sample)
+        worst = bn._messages_tokens(bn._classify_messages(sample, signals)) + bn.CLASSIFY_MAX_TOKENS
+        self.assertLessEqual(worst, bn.GROQ_TPM_LIMIT,
+                             f"pass 1 worst case {worst} exceeds the {bn.GROQ_TPM_LIMIT} cap")
+
+
 class TestBeatIsAGate(unittest.TestCase):
     """The page exists to hold power to account. Freshness may ORDER the stories that do that; it may
     never put a story that doesn't on the front page.

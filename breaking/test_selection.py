@@ -20,6 +20,8 @@ Every case here is a real failure the live page shipped, not a hypothetical:
 """
 from __future__ import annotations
 
+import ast
+import builtins
 import contextlib
 import importlib.util
 import io
@@ -1535,6 +1537,77 @@ class TestArchivalIsNotAFreshLead(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             ordered = bn.rotate_lead([stale, rival], archive, NOW)
         self.assertIs(ordered[0], stale)
+
+
+class TestEveryNameResolves(unittest.TestCase):
+    """Every name every module reads must actually be bound in it.
+
+    THE BUG THIS EXISTS FOR. Splitting the generator into newsgen/ COMPUTED each module's imports
+    from the names it referenced — except the entry point's header, which was written by hand, and
+    which lost `import hashlib`. build() uses hashlib.sha1 for the feed hash, so the run died at
+    `NameError: name 'hashlib' is not defined` on line 706 in production.
+
+    Nothing else could have caught it. `compileall` only checks syntax; a NameError needs the line to
+    RUN. No test drives build() end to end — it wants live feeds and a Groq key — so all 154 tests
+    passed without reaching that line. And the "203 symbols moved byte-identical" check compared
+    function BODIES, so the one hand-written part of the file was the one part it could not see.
+
+    This is a whole-class check, not a hashlib check: it resolves every Name load in every module
+    against every binding form, so the next hand-edited import list cannot ship the same way."""
+
+    MODULES = ["build_breaking_news.py", "page_contract.py", "check_page.py", "check_tpm.py",
+               "snapshot.py"] + [f"newsgen/{m}.py" for m in
+                                 ("__init__", "config", "util", "hindi", "feeds", "clustering",
+                                  "archive", "selection", "groq", "render")]
+    # Module dunders are always present at runtime but are never "bound" in the AST.
+    DUNDERS = {"__file__", "__name__", "__doc__", "__spec__", "__package__", "__loader__"}
+
+    @staticmethod
+    def _bound(tree) -> set[str]:
+        """Every name a module binds, by any means Python offers."""
+        out: set[str] = set()
+
+        def target(node) -> None:
+            for x in ast.walk(node):
+                if isinstance(x, ast.Name):
+                    out.add(x.id)
+
+        for n in ast.walk(tree):
+            if isinstance(n, (ast.Import, ast.ImportFrom)):
+                out.update((a.asname or a.name).split(".")[0] for a in n.names)
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                out.add(n.name)
+            elif isinstance(n, ast.Assign):
+                for t in n.targets:
+                    target(t)
+            elif isinstance(n, (ast.AnnAssign, ast.AugAssign, ast.NamedExpr)):
+                target(n.target)
+            elif isinstance(n, (ast.For, ast.AsyncFor, ast.comprehension)):
+                target(n.target)
+            elif isinstance(n, ast.withitem) and n.optional_vars is not None:
+                target(n.optional_vars)
+            elif isinstance(n, ast.ExceptHandler) and n.name:
+                out.add(n.name)
+            elif isinstance(n, ast.arguments):
+                out.update(a.arg for a in
+                           [*n.posonlyargs, *n.args, *n.kwonlyargs,
+                            *([n.vararg] if n.vararg else []), *([n.kwarg] if n.kwarg else [])])
+            elif isinstance(n, (ast.Global, ast.Nonlocal)):
+                out.update(n.names)
+        return out
+
+    def test_no_module_reads_a_name_it_never_binds(self):
+        here = Path(__file__).resolve().parent
+        for rel in self.MODULES:
+            with self.subTest(module=rel):
+                tree = ast.parse((here / rel).read_text(encoding="utf-8"))
+                bound = self._bound(tree) | set(dir(builtins)) | self.DUNDERS
+                missing = sorted({n.id for n in ast.walk(tree)
+                                  if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+                                  and n.id not in bound})
+                self.assertEqual(missing, [], f"{rel} reads names it never binds: {missing} — "
+                                              "a missing import, and a NameError the moment that "
+                                              "line runs in production")
 
 
 if __name__ == "__main__":

@@ -33,6 +33,7 @@ both test modules) still only need to know about this file.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys

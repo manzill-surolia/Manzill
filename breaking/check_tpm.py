@@ -136,7 +136,7 @@ def main() -> int:
     # Price the GROUPING worst case: pass 1 shows up to GROUP_INPUT_MAX headlines (more than the lead
     # pick alone needs) and returns an event partition on top of the pick, so CLASSIFY_MAX_TOKENS was
     # raised. The input now includes the local HINDI press, and Devanagari tokenises ~2x per char, so
-    # the honest worst case is an all-Hindi headline list — pricing English (or CLASSIFY_HEADLINES 20)
+    # the honest worst case is an all-Hindi headline list — pricing English (or a bare 20-headline list)
     # would underprice the request the generator actually sends.
     sample = [bn.CLASSIFY_SAMPLE_HEADLINE_HI] * bn.GROUP_INPUT_MAX
     # WITH signals — the editor's prompt now carries a rotation-facts dict per headline, so pricing

@@ -79,10 +79,10 @@ _TAG_RE = re.compile(r"<[^>]+>")
 # card's closing </div> for any older snapshot that predates the byline.
 _BODY_BLOCK_RE = re.compile(r"<h2>\s*पूरी खबर\s*</h2>(.*?)(?:<div class=\"byline\"|</div>)", re.S)
 # Tolerant on purpose: the real markup is `<li class="tl-item sev-high" style="--i:0">`, so an exact
-# class match reports zero timeline items on pages that have eight. Same reasoning for the card and
-# timeline containers below — match the class token inside the attribute, never the whole attribute.
+# class match reports zero timeline items on pages that have eight — match the class token inside the
+# attribute, never the whole attribute. (A `_CARD_RE` written to the same rule sat here unused: _cards()
+# has always had its own card regex, so the two could drift with only one of them under test.)
 _TL_ITEM_RE = re.compile(r'<li[^>]*class="[^"]*\btl-item\b', re.I)
-_CARD_RE = re.compile(r'<div[^>]*class="[^"]*\bcard-text\b[^"]*"[^>]*>(.*?)</div>\s*(?=<div[^>]*class="[^"]*\bcard-text\b|\s*</div>)', re.S | re.I)
 _H3_RE = re.compile(r"<h3[^>]*>(.*?)</h3>", re.S | re.I)
 _HREF_RE = re.compile(r'<a\s[^>]*href="([^"]*)"', re.I)
 _H2_RE = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S | re.I)

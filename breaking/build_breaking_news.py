@@ -129,7 +129,6 @@ CLASSIFY_KEY_ENVS = ("GROQ_API_KEY_2", "GROQ_API_KEY_3")
 # IF YOU RAISE GROUP_INPUT_MAX, RAISE THIS TOO: the answer scales with the number of headlines
 # grouped, and test_the_editor_can_afford_to_group_what_it_is_shown holds the two in proportion.
 CLASSIFY_MAX_TOKENS = 2500
-CLASSIFY_HEADLINES = 20      # candidates shown to the LEAD pick, in coverage order
 # The grouping pass sees MORE than the lead pick: the true accountability story is often low-coverage
 # and fragmented, so a fragment must not fall off the list before the model can group it back together.
 # The Hindi local press is shown here too (group_input), so pass 1 can match a Hindi headline to its
@@ -138,15 +137,20 @@ GROUP_INPUT_MAX = 40
 
 # The Jaipur LOCAL PRESS — outlet-name substrings (lowercased), NOT a topic keyword list. Used to put
 # these outlets' source cards first and to break EXACT coverage ties toward locally-covered events; a
-# Hindi-edition (Devanagari-titled) source counts as local too (see _is_local_hindi_src).
+# Hindi-edition (Devanagari-titled) source counts as local too (see _is_local_hindi).
 LOCAL_HINDI_OUTLETS = frozenset({
     "bhaskar", "patrika", "amar ujala", "amarujala", "news18 rajasthan", "rajasthan news18",
     "news18 hindi", "first india", "firstindia", "dainik navajyoti", "navajyoti", "zee rajasthan",
     "etv rajasthan", "rajasthan tak", "pinkcity", "sach bedhadak",
 })
 LOCAL_HINDI_BONUS = 2.0      # score TIE-BREAK only: <= SOURCE_WEIGHT, so it never overturns coverage
-ENRICH_MAX_AGE_DAYS = 14     # enrich_lead never folds an article older than this (no age bound before)
-ARC_SPAN_DAYS = 21           # arc points older than the newest by more than this are dropped (outliers)
+# enrich_lead never folds an article older than this. It had NO bound at all, which is how a 6-Jul ANI
+# article was folded into a 2-Aug "breaking" lead and put "6 जुलाई दोपहर 12:30 बजे" on the live page.
+# 14 was the first bound and is still three weeks of slack on a page whose whole claim is "right now";
+# a same-event article three days old is background, and the archive (ARCHIVE_DAYS) is where a long
+# arc belongs.
+ENRICH_MAX_AGE_DAYS = 3
+ARC_SPAN_DAYS = 7            # arc points older than the newest by more than this are dropped (outliers)
 
 # --- Pacing the passes ------------------------------------------------------ #
 # The run makes THREE Groq calls: pick the watchdog story, write it up, then fill in the critique,
@@ -310,7 +314,7 @@ GNEWS = "https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
 # return them. (The one "Bhaskar" in the whole archive is `Bhaskar English`, its English edition.)
 GNEWS_HI = "https://news.google.com/rss/search?q={q}&hl=hi&gl=IN&ceid=IN:hi"
 # The beat is JAIPUR, whatever is happening. Queries are anchored to Jaipur so the feed stays local,
-# and exactly ONE gate applies to the lead race — the locality gate (is_local). There is no topic
+# and exactly ONE gate applies to the lead race — the locality gate (is_jaipur). There is no topic
 # filter: crime, civic, courts, administration and politics are all eligible, and the lead is simply
 # the fresh Jaipur story the MOST media outlets cover (source count governs, recency breaks ties —
 # see cluster_items/apply_lead). The queries below are broad on purpose, so whatever the city is
@@ -727,10 +731,6 @@ def to_ist(dt: datetime) -> datetime:
     return dt.astimezone(IST)
 
 
-def fmt_ist(dt: datetime) -> str:
-    return to_ist(dt).strftime("%d %b %Y, %I:%M %p IST")
-
-
 def normalize(text: str) -> str:
     """Lowercase and strip to letters/digits/spaces — Latin AND Devanagari.
 
@@ -1002,17 +1002,21 @@ def _finalize_cluster(cluster: dict) -> dict:
     cluster["ceremonial"] = is_ceremonial(cluster)      # feel-good item that must not lead
     cluster["press_release"] = is_press_release(cluster)  # corporate PR, not breaking news
     cluster["watchdog"] = is_watchdog(cluster)           # holds power to account — leads (see apply_lead)
-    cluster["fresh"] = age_h <= FRESH_LEAD_HOURS     # display/secondary eligibility (vs archive-only)
-    # LEAD freshness — stricter than display `fresh`: judged on NON-archival items, and False when a
-    # cluster is carried into freshness ONLY by a lone fresh re-report over an archival body (the
-    # roof-collapse case: a 1-Aug re-report of a 6-Jul event). This enforces the `archival` flag's
-    # documented "can never lead" intent, which `fresh` (newest-item-only) silently defeated.
+    # ONE freshness flag, judged on NON-ARCHIVAL items only — which is what the `archival` flag has
+    # always promised (see fetch_feed: "too old to lead or show as a breaking card") and what nothing
+    # actually enforced. `fresh` used to read the newest item of ANY kind, so a backfill article
+    # pulled by a when:14d query kept a dead cluster eligible.
+    #
+    # There were briefly TWO flags here: `lead_fresh` was added alongside this one to catch a stale
+    # event resurfaced by a fresh re-report, but it required an `archival` companion item to fire, and
+    # the same change narrowed the backfill windows that produced those companions — so it never fired
+    # on the case it was written for, while `lead_candidates` fell back to `fresh` anyway. Two flags,
+    # neither enforcing anything. A repeat lead is now refused by rotate_lead, which is where the
+    # question belongs; freshness only has to mean freshness.
     non_arch = [i for i in cluster["items"] if not i.get("archival")]
-    n_arch = sum(1 for i in cluster["items"] if i.get("archival"))
     newest_fresh = max((i["published"] for i in non_arch), default=None)
-    fresh_ok = (newest_fresh is not None
-                and (now_utc() - newest_fresh).total_seconds() / 3600 <= FRESH_LEAD_HOURS)
-    cluster["lead_fresh"] = fresh_ok and not (len(non_arch) <= 1 and n_arch >= 1)
+    cluster["fresh"] = (newest_fresh is not None
+                        and (now_utc() - newest_fresh).total_seconds() / 3600 <= FRESH_LEAD_HOURS)
     # The local Hindi press may now LEAD, not just fill secondary cards: pass 1 groups a Hindi headline
     # with its English twin cross-script, so a Hindi cluster that merges with an English one is no longer
     # hindi_only, and a PURE-Hindi cluster the editor SAW (editor_saw) is admitted by lead_candidates —
@@ -1195,14 +1199,9 @@ def is_jaipur(cluster: dict) -> bool:
     return bool(set(text.split()) & JAIPUR_TERMS)
 
 
-def is_local(cluster: dict) -> bool:
-    """True if the cluster is a Jaipur story. Coverage is Jaipur-only, so this is exactly is_jaipur()."""
-    return is_jaipur(cluster)
-
-
 def filter_local(clusters: list[dict]) -> list[dict]:
     """Drop every cluster that is not a Jaipur story (keeps order)."""
-    return [c for c in clusters if is_local(c)]
+    return [c for c in clusters if is_jaipur(c)]
 
 
 def lead_candidates(clusters: list[dict]) -> list[dict]:
@@ -1212,22 +1211,21 @@ def lead_candidates(clusters: list[dict]) -> list[dict]:
     refused — promoting a stale one made build() abort the whole run, publishing nothing at all and
     not even refreshing the अंतिम जाँच heartbeat.
 
-    Two gates beyond ceremonial/PR:
-    - `hindi_only` is admitted ONLY when the editor SAW it (`editor_saw`): pass 1 checked it for a
-      cross-script twin and either folded it or found none, so letting it lead cannot double-run a
-      story. On the no-AI / no-key / failed-call path `editor_saw` is never set, so the bar holds
-      exactly as before (token merge cannot match a Hindi headline to its English twin).
-    - freshness is judged on `lead_fresh` (a lone fresh re-report of an otherwise-archival event is not
-      a fresh LEAD — see _finalize_cluster), falling back to `fresh`."""
-    def _fresh(c: dict) -> bool:
-        return c.get("lead_fresh", c.get("fresh", True))
+    One gate beyond ceremonial/PR: `hindi_only` is admitted ONLY when the editor SAW it
+    (`editor_saw`): pass 1 checked it for a cross-script twin and either folded it or found none, so
+    letting it lead cannot double-run a story. On the no-AI / no-key / failed-call path `editor_saw`
+    is never set, so the bar holds exactly as before (token merge cannot match a Hindi headline to its
+    English twin).
 
+    Freshness is the single `fresh` flag — see _finalize_cluster for why there is no longer a second,
+    lead-only one."""
     def _hi_ok(c: dict) -> bool:
         return (not c.get("hindi_only")) or bool(c.get("editor_saw"))
 
     fresh = [c for c in clusters
-             if _fresh(c) and not c.get("ceremonial") and not c.get("press_release") and _hi_ok(c)]
-    return fresh or [c for c in clusters if _fresh(c) and _hi_ok(c)]
+             if c.get("fresh", True) and not c.get("ceremonial")
+             and not c.get("press_release") and _hi_ok(c)]
+    return fresh or [c for c in clusters if c.get("fresh", True) and _hi_ok(c)]
 
 
 def group_input(clusters: list[dict]) -> list[dict]:
@@ -1370,7 +1368,7 @@ def classify_model(api_key: str) -> str:
     signals in front of it said the story had already led with no new reporting.
 
     The old objection (thinking eats the ceiling, no JSON comes back) is handled by
-    `reasoning_effort: low`, which groq_pick_lead sends only to models that accept it. Falls back to
+    `reasoning_effort: low`, which groq_editor sends only to models that accept it. Falls back to
     whatever groq_pick_model chooses when none of these is on the account."""
     try:
         raw = http_get(f"{GROQ_BASE}/models",
@@ -1650,7 +1648,7 @@ def classify_key() -> str:
 
 # The accountability categories the editor must classify its pick into. Asking for the CATEGORY as
 # well as the index is what makes the beat enforceable in code rather than hopefully-obeyed prose:
-# groq_pick_lead rejects a pick whose category is "none" or unrecognised, so a model that drifts off
+# groq_editor rejects a pick whose category is "none" or unrecognised, so a model that drifts off
 # the beat and says so loses the lead instead of silently taking the front page with an announcement.
 BEAT_CATEGORIES = frozenset({
     "corruption",       # bribery, graft, embezzlement, a scam
@@ -1670,9 +1668,10 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
     """Messages for the lead pick. English and terse on purpose: this is an internal judgement, never
     page content, and English tokenises a fraction of what the Hindi prompt costs.
 
-    `signals` (one dict per headline, from lead_signals) turns this from "which story holds power to
-    account?" into "…and should it lead right now?" — the rotation decision that used to belong to a
-    fixed clock in rotate_lead(). Omitted, the prompt degrades to the pure accountability question.
+    `signals` (one dict per headline, from lead_signals) lets the model ORDER the stories that pass
+    the gate by how alive each one is. It no longer carries lead history: asking the model to also
+    decide rotation gave that decision two owners and it was never the model's — see lead_signals.
+    Omitted, the prompt degrades to the pure accountability question.
 
     THE BEAT IS A GATE, NOT A TIEBREAK, and the ORDER of this prompt is the reason. The first version
     to carry rotation signals gave accountability ONE paragraph and freshness five sentences — one of
@@ -1729,13 +1728,9 @@ def _classify_messages(headlines: list[str], signals: list[dict] | None = None) 
             "- new_6h: reports filed in the last 6 hours — the story is still developing.\n"
             "- outlets: how many outlets carry it. Breadth, not importance — a one-outlet story that "
             "holds power to account beats a twenty-outlet story that does not.\n"
-            "- led_h_ago / held_h: this story ALREADY led the page that recently, for that long. "
-            "new_since_led: reports filed since it last led.\n"
-            "ROTATION: among the stories that passed the gate, one that already led may lead again "
-            "ONLY if it has genuinely moved on since — new_since_led is meaningful, or it is the one "
-            "hard-pressing accountability story of the day. Otherwise prefer another story that also "
-            "passed the gate, so the page keeps changing. A story that already led still beats a "
-            "story that failed the gate. This judgement is yours alone."
+            "Rank the stories that passed the gate by which is most ALIVE right now. You are not "
+            "being asked whether the page has run a story before: rotation is decided after you "
+            "answer, so pick on the merits and let it be enforced."
         )
     system += (
         "\nReply only as JSON: {\"index\": <number>, \"beat\": \"<category>\", \"why\": \"<max 8 "
@@ -1792,19 +1787,20 @@ def groq_editor(api_key: str, candidates: list[dict],
                 archive: dict | None = None, now: datetime | None = None
                 ) -> tuple[int, list[list[int]], str]:
     """PASS 1 — the editor. In ONE call it partitions the candidate headlines into events AND picks
-    the ONE event to lead. Returns (lead_index, groups, beat); groq_pick_lead is the thin
-    int-returning wrapper the rest of the code and the tests call.
+    the ONE event to lead. Returns (lead_index, groups, beat).
 
     lead_index: index into `candidates` of the story that should LEAD the page right now, or -1.
 
-    This is the editor, not just a topic classifier. Given `archive` and `now` it also sees each
-    candidate's rotation facts (lead_signals) — freshness, whether coverage is still arriving, and
-    whether the page already ran this story — and makes the rotation call itself. That decision used
-    to sit in rotate_lead() on a fixed 6-hour cooldown, which had no idea whether a story had
-    developed: on 31 Jul it discarded a correct pick (the Kuchaman eye-infection story) purely
-    because that story had led 3.8h earlier.
+    This is the editor, not just a topic classifier. Given `archive` and `now` it also sees how alive
+    each candidate is (lead_signals: freshness, breadth, whether coverage is still arriving) and
+    orders the beat stories by that.
 
-    Failure of any kind returns -1. The caller then falls back to the mechanical rotation, which is
+    It does NOT decide rotation. It was given that job — and the lead stamps to do it with — and did
+    not do it: four consecutive llama runs answered `#0`, and on 2 Aug gpt-oss re-picked a story that
+    had led 3.4h earlier with zero new reports. build() now feeds the pick to rotate_lead(), which
+    can refuse it, so this returns a PREFERENCE rather than a verdict.
+
+    Failure of any kind returns -1, and rotate_lead simply ranks on coverage instead — which is also
     what keeps a no-AI run (--no-ai, no key, Groq down) from freezing on one headline."""
     heads = [c.get("headline", "") for c in candidates[:GROUP_INPUT_MAX]]
     if len(heads) < 2:
@@ -1867,24 +1863,10 @@ def groq_editor(api_key: str, candidates: list[dict],
               f"accountability news ({why!r}); most-reported story decides")
         return -1, groups, ""
     print(f"  lead editor: #{idx} [{beat}] — {why!r} {heads[idx][:64]!r}")
-    # Nothing now stops the editor re-picking the same story indefinitely (that was the explicit
-    # choice: no mechanical ceiling). So make a repeat VISIBLE — a freeze has to be readable in the
-    # log even when nothing prevents it.
-    if signals:
-        s = signals[idx]
-        if s.get("led_h_ago") is not None:
-            print(f"  lead editor: this story already led {s['led_h_ago']}h ago "
-                  f"({s.get('new_since_led') or 0} new report(s) since)")
+    # A repeat used to be logged here, because nothing prevented one. rotate_lead() now refuses it and
+    # prints WHY ("top story has led for 7.0h (cap 6h) — looking for another"), so a second line here
+    # would only be a quieter duplicate of the decision that actually gets made.
     return idx, groups, beat
-
-
-def groq_pick_lead(api_key: str, candidates: list[dict],
-                   archive: dict | None = None, now: datetime | None = None) -> int:
-    """Index into `candidates` of the story that should LEAD, or -1 — the int-returning wrapper over
-    groq_editor (which also returns the event partition build() uses). Unchanged contract: the
-    mechanical-rotation fallback and the unit tests call this one."""
-    idx, _groups, _beat = groq_editor(api_key, candidates, archive, now)
-    return idx
 
 
 # A representative long Jaipur headline, used to price the classifier's worst case in check_tpm.py.
@@ -2237,7 +2219,7 @@ def split_drifted_stories(archive: dict) -> int:
 
 
 def lead_signals(cluster: dict, archive: dict, now: datetime) -> dict:
-    """The rotation facts about one candidate, for the AI editor to weigh (see groq_pick_lead).
+    """What one candidate looks like right now, for the AI editor to weigh (see groq_editor).
 
     This is what turns a one-shot "which story holds power to account?" classifier into an editor
     that can also answer "…and should it lead RIGHT NOW?". Every value is derived, not guessed:
@@ -2248,31 +2230,25 @@ def lead_signals(cluster: dict, archive: dict, now: datetime) -> dict:
                        signal, and the agreed stand-in for "most searched": there is no search-volume
                        feed anywhere in this pipeline, and coverage ACCELERATION is the observable
                        that actually tracks a story blowing up.
-    - `new_since_led`— points filed since it last led. A story the page already ran earns the slot
-                       back by having genuinely moved on, not by waiting out a clock.
-    - `led_h_ago` / `held_h` — what the page has already shown, and for how long.
+    LEAD HISTORY IS DELIBERATELY ABSENT. This used to also carry `led_h_ago`, `held_h` and
+    `new_since_led`, so the model could make the rotation call itself — which put TWO owners on one
+    decision, and the model was not one of them: four consecutive llama runs answered `#0` with the
+    stamps in front of them, and on 2 Aug gpt-oss re-picked a story that had led 3.4h earlier with
+    zero new reports. Rotation is now enforced in code (event_block_reason, reached through
+    rotate_lead), so restating it here would only give a second, weaker owner. What is left is the
+    question code does NOT answer — which of the stories that already passed the beat gate is most
+    alive right now.
 
-    Hours are rounded to keep the prompt cheap; `led_h_ago` is None for a story that has never led."""
+    Hours are rounded to keep the prompt cheap."""
     stories = matching_stories(archive, cluster)
     newest = max((i["published"] for i in cluster["items"]), default=now)
     points = [p for s in stories for p in s.get("points", [])]
-
-    last_led = max((s.get("last_led") for s in stories if s.get("last_led")), default=None)
-    led_since = min((s.get("led_since") for s in stories if s.get("led_since")), default=None)
-
-    def _newer_than(iso: str | None) -> int:
-        if not iso:
-            return len(points)
-        return sum(1 for p in points if (p.get("iso") or "") > iso)
 
     six_h_ago = (now - timedelta(hours=6)).isoformat()
     return {
         "age_h": round(max((now - newest).total_seconds() / 3600, 0.0), 1),
         "outlets": cluster.get("sources", 0),
-        "new_6h": _newer_than(six_h_ago),
-        "new_since_led": _newer_than(last_led) if last_led else None,
-        "led_h_ago": round(_hours_since(last_led, now), 1) if last_led else None,
-        "held_h": round(_hours_since(led_since, now), 1) if led_since else None,
+        "new_6h": sum(1 for p in points if (p.get("iso") or "") > six_h_ago),
         "watchdog_kw": bool(cluster.get("watchdog")),
     }
 
@@ -2527,17 +2503,6 @@ def arc_sources(points: list[dict], limit: int = 6) -> list[dict]:
     return out
 
 
-def minutes_since(iso: str | None) -> float:
-    if not iso:
-        return 1e9
-    try:
-        dt = datetime.fromisoformat(iso)
-    except Exception:
-        return 1e9
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return (now_utc() - dt).total_seconds() / 60.0
-
 
 # --------------------------------------------------------------------------- #
 # Manual override — force a chosen story to lead
@@ -2673,7 +2638,7 @@ def enrich_lead(cluster: dict, items: list[dict]) -> dict:
             key = normalize(it["title"])[:80]
             if not key or key in seen or is_roundup(it):
                 continue
-            if not is_local({"items": [it]}):
+            if not is_jaipur({"items": [it]}):
                 continue
             # Same story by the publishing threshold — the identical bar merge_events applies, so a
             # fetched article can never enter the lead on evidence too thin to have merged it.
@@ -2877,15 +2842,26 @@ def build() -> None:
         state = {"ist_day": ist_day, "lead": None, "other_stories": [], "last_feed_hash": None}
 
     if not items:
-        # Feeds unreachable/empty: keep the last good page untouched (no commit).
+        # ZERO items is the FEED BEING DOWN, not a quiet news day. Every healthy run pulls hundreds
+        # across the 17 queries (418 on 2 Aug 10:05); a Jaipur day with literally nothing has never
+        # happened. On 2 Aug 10:42 Google News answered 503 to all 17 and this branch printed
+        # "keeping existing page (no commit)" and returned ZERO — so the job went green, the
+        # `Report a frozen page` step (which is gated on failure()) never ran, and /breaking served a
+        # 6-July story behind a passing tick for hours.
+        #
+        # So fail the run instead. Nothing new is needed to raise the alarm: breaking-news.yml already
+        # opens/comments a GitHub issue on failure, and the page itself is untouched either way —
+        # gating BEFORE the commit step is what keeps the last good page live.
         if not OUT_HTML.exists():
             render(state, now)
             save_state({**state, "last_updated": now.isoformat(),
                         "render_version": RENDER_VERSION})
             print("No feed items; wrote initial placeholder.")
-        else:
-            print("No feed items; keeping existing page (no commit).")
-        return
+            return
+        print("No feed items at all — the feeds are unreachable, not quiet. "
+              "Keeping the last good page and FAILING the run so the freeze is visible.",
+              file=sys.stderr)
+        sys.exit(1)
 
     # Loaded before ANY same-story test runs: the archive both remembers which story has been leading
     # and for how long (state is wiped at IST midnight, so tenure can't live there) and supplies the
@@ -2947,32 +2923,36 @@ def build() -> None:
         # crime, a court order or a civic failure are all eligible. With nothing fresh at all this
         # comes back empty and we keep the last good page.
         ranked = apply_lead(clusters)
-        # Promote the editor's pick. Its choice is final — no tenure cap, cooldown or outlet ceiling
-        # overrides it. The picked RAW cluster may have been folded into a merged event, so locate the
-        # merged cluster that now carries its items. `ranked or clusters` guards an all-local-Hindi day:
-        # the editor already vetted the pick, so promote it even if apply_lead's ranking came back thin.
-        chosen = None
+        # ONE promotion path, whether or not the editor spoke. The editor's pick used to be promoted
+        # here directly and was documented as "final — no tenure cap, cooldown or outlet ceiling
+        # overrides it", which is precisely what froze the page: on 2 Aug it re-picked a story that
+        # had led 3.4h earlier with ZERO new reports, carrying ONE outlet against 145 candidates, and
+        # nothing could refuse it. That exemption also switched off the rotation built by PRs #62/#63
+        # and the coverage ceiling in prefer_watchdog, since both are reached only through
+        # rotate_lead().
+        #
+        # So the pick is now a PREFERENCE, not a bypass: flagging it `watchdog_ai` puts it at the head
+        # of prefer_watchdog's ordering (where WATCHDOG_AI_OVERRIDE_OUTLETS still yields to a genuinely
+        # citywide story), and rotate_lead promotes the highest-ranked candidate that is not serving a
+        # tenure cap or cooldown. A blocked pick hands the slot to the next story that passed the beat
+        # gate rather than to nothing. The picked RAW cluster may have been folded into a merged event,
+        # so locate the merged cluster carrying its items; `ranked or clusters` guards an
+        # all-local-Hindi day, where the editor has already vetted what apply_lead ranked thin.
+        pool = ranked or clusters
         if 0 <= pick_idx < len(group_cands):
-            chosen = _find_merged(ranked or clusters, group_cands[pick_idx])
-        if chosen is not None:
-            chosen["watchdog"] = chosen["watchdog_ai"] = True
-            pool = ranked or clusters
-            clusters = [chosen] + [c for c in pool if c is not chosen]
-        else:
-            # No editor this run (--no-ai, no key, the call failed/was unreadable, or the beat gate
-            # rejected the pick). Fall back to the mechanical rotation — otherwise these runs have
-            # nothing to stop the most-covered story renewing its own freshness and holding the slot
-            # forever, the frozen page this whole design exists to prevent.
-            clusters = rotate_lead(ranked, archive, now)
+            chosen = _find_merged(pool, group_cands[pick_idx])
+            if chosen is not None:
+                chosen["watchdog"] = chosen["watchdog_ai"] = True
+        clusters = rotate_lead(pool, archive, now)
     if not clusters:
         print("No fresh Jaipur lead; keeping last page (no commit).")
         return
 
     top = clusters[0]
     # Never headline a stale item as "breaking now": if the auto-picked lead isn't fresh, keep the last
-    # good page. `lead_fresh` (not `fresh`) is the test — a lone fresh re-report of an archival event is
-    # not a fresh lead (the roof-collapse case). Manual pins are exempt.
-    if not override and not top.get("lead_fresh", top.get("fresh", True)):
+    # good page. `fresh` is judged on non-archival items only (see _finalize_cluster), so a cluster
+    # held up by backfill articles alone cannot pass here. Manual pins are exempt.
+    if not override and not top.get("fresh", True):
         print("No fresh Jaipur lead; keeping existing page (no commit).")
         return
 

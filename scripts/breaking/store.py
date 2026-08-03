@@ -1,0 +1,255 @@
+"""Run state: the memory that turns hourly snapshots into a developing story.
+
+`data/state.json` is committed on every run. Without it each hour would rewrite
+the page from scratch and the घटनाक्रम timeline — the thing that makes the page
+read as live coverage rather than as a feed — would reset every hour.
+
+Two rules carry most of the weight:
+
+* A settled timeline step never re-dates itself. Its `at` and `date_label` are
+  written once. Otherwise every hour would rewrite every row, the page diff
+  would be pure noise, and a two-day-old development would keep claiming to have
+  happened this morning.
+* The model states a preference for what should lead; `should_rollover` decides.
+  A model asked "what is the biggest story" will happily answer with the same
+  story for the fifth hour running even when nothing new has been reported.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from datetime import datetime, timedelta
+
+from . import config
+from .util import iso, normalize, now_utc, parse_iso, sha
+
+SCHEMA = 1
+
+
+def empty_state() -> dict:
+    return {
+        "schema": SCHEMA,
+        "render_version": config.RENDER_VERSION,
+        "generated_at": None,
+        "checked_at": None,
+        "feed_hash": "",
+        "models": {"ids": [], "fetched_at": None},
+        "lead": None,
+        "other_stories": [],
+        "seen": {},
+        "story_log": [],
+        "feed_health": {},
+        "last_snapshot_date": None,
+    }
+
+
+def load(path=None) -> dict:
+    path = path or config.STATE_PATH
+    if not path.exists():
+        return empty_state()
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return empty_state()
+    if not isinstance(state, dict) or state.get("schema") != SCHEMA:
+        return empty_state()
+    base = empty_state()
+    base.update(state)
+    return base
+
+
+def save(state: dict, path=None) -> None:
+    path = path or config.STATE_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- #
+# Timeline
+# --------------------------------------------------------------------------- #
+def development_key(text: str) -> str:
+    return sha(normalize(text)[:64])
+
+
+def merge_developments(stored: list[dict], fresh: list[dict], *,
+                       cap: int = config.TIMELINE_MAX) -> list[dict]:
+    """Fold this run's developments into the accumulated timeline."""
+    by_key = {d["key"]: dict(d) for d in stored if d.get("key")}
+
+    for entry in fresh:
+        key = entry.get("key") or development_key(entry.get("text", ""))
+        existing = by_key.get(key)
+        if existing:
+            # Refresh the wording and pick up a source we did not have, but
+            # leave `at` and `date_label` alone — this step already happened.
+            existing["text"] = entry.get("text") or existing["text"]
+            existing["source_hi"] = existing.get("source_hi") or entry.get("source_hi", "")
+        else:
+            entry = dict(entry)
+            entry["key"] = key
+            by_key[key] = entry
+
+    points = list(by_key.values())
+    points.sort(key=lambda d: parse_iso(d.get("at")) or datetime.min.replace(
+        tzinfo=now_utc().tzinfo), reverse=True)
+
+    points = _drop_outliers(points)
+    return _downsample(points, cap)
+
+
+def _drop_outliers(points: list[dict]) -> list[dict]:
+    """A point far older than the newest is background from another story."""
+    stamps = [parse_iso(p.get("at")) for p in points]
+    stamps = [s for s in stamps if s]
+    if not stamps:
+        return points
+    cutoff = max(stamps) - timedelta(days=config.ARC_SPAN_DAYS)
+    out = []
+    for point in points:
+        at = parse_iso(point.get("at"))
+        if at is None or at >= cutoff:
+            out.append(point)
+    return out
+
+
+# A run of identical ordinal labels ("जाँच के दौरान" three times over) reads a
+# little like padding, and an earlier version of this file capped them. That was
+# the wrong trade: the cap dropped whole sourced developments to fix a purely
+# cosmetic repetition. Losing reported content is strictly worse than a
+# repetitive <time> label, so every point that earns its place now keeps it.
+
+
+def _downsample(points: list[dict], cap: int) -> list[dict]:
+    """Keep the newest points in full, then thin older ones evenly.
+
+    Plain truncation would turn a week-long arc into "the last 14 hours" and
+    throw away the origin of the story, which is the part readers arriving late
+    actually need.
+    """
+    if len(points) <= cap:
+        return points
+    head = points[:config.TIMELINE_RECENT]
+    tail = points[config.TIMELINE_RECENT:]
+    slots = cap - len(head)
+    if slots <= 0:
+        return head[:cap]
+    step = len(tail) / slots
+    thinned = [tail[min(len(tail) - 1, int(i * step))] for i in range(slots)]
+    seen, unique = set(), []
+    for point in thinned:
+        if point["key"] not in seen:
+            seen.add(point["key"])
+            unique.append(point)
+    return head + unique
+
+
+# --------------------------------------------------------------------------- #
+# Rollover
+# --------------------------------------------------------------------------- #
+def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
+                    now: datetime | None = None) -> tuple[bool, str]:
+    """Decide whether `new_id` takes over the front page."""
+    if not lead:
+        return True, "no current lead"
+    if lead.get("id") == new_id:
+        return False, "same story"
+
+    now = now or now_utc()
+    started = parse_iso(lead.get("started_at"))
+    newest = parse_iso(lead.get("newest_evidence_at")) or started
+    age = (now - started).total_seconds() / 3600 if started else 1e9
+    quiet = (now - newest).total_seconds() / 3600 if newest else 1e9
+    severity = int(lead.get("severity") or 0)
+
+    if new_severity >= severity + config.SEVERITY_JUMP:
+        return True, f"severity {new_severity} beats {severity}"
+    if age >= config.LEAD_HARD_HOURS:
+        return True, f"current lead is {age:.0f}h old"
+    if quiet >= config.LEAD_STALE_HOURS:
+        return True, f"no new reporting for {quiet:.0f}h"
+    if age >= config.LEAD_MAX_HOURS:
+        return True, f"current lead led for {age:.0f}h"
+    return False, (f"current lead held: {age:.1f}h old, last report "
+                   f"{quiet:.1f}h ago, severity {severity} vs {new_severity}")
+
+
+def retire_lead(state: dict, now: datetime | None = None) -> None:
+    lead = state.get("lead")
+    if not lead:
+        return
+    now = now or now_utc()
+    state.setdefault("story_log", []).insert(0, {
+        "id": lead.get("id"),
+        "headline": lead.get("headline"),
+        "beat": lead.get("beat"),
+        "severity": lead.get("severity"),
+        "led_from": lead.get("started_at"),
+        "led_to": iso(now),
+    })
+    prune_story_log(state, now)
+
+
+# --------------------------------------------------------------------------- #
+# Pruning
+# --------------------------------------------------------------------------- #
+def prune_seen(state: dict, now: datetime | None = None) -> None:
+    now = now or now_utc()
+    cutoff = now - timedelta(days=config.SEEN_RETENTION_DAYS)
+    state["seen"] = {
+        key: stamp for key, stamp in (state.get("seen") or {}).items()
+        if (parse_iso(stamp) or now) >= cutoff
+    }
+
+
+def prune_story_log(state: dict, now: datetime | None = None) -> None:
+    now = now or now_utc()
+    cutoff = now - timedelta(days=config.STORY_LOG_DAYS)
+    state["story_log"] = [
+        entry for entry in (state.get("story_log") or [])
+        if (parse_iso(entry.get("led_to")) or now) >= cutoff
+    ][:120]
+
+
+def mark_seen(state: dict, items, now: datetime | None = None) -> int:
+    """Record item keys, returning how many were new this run."""
+    now = now or now_utc()
+    seen = state.setdefault("seen", {})
+    fresh = 0
+    for item in items:
+        if item.key not in seen:
+            seen[item.key] = iso(now)
+            fresh += 1
+    return fresh
+
+
+def feed_hash(items) -> str:
+    return sha(*sorted(item.key for item in items), length=16)
+
+
+def is_quiet(state: dict, items, *, now: datetime | None = None) -> tuple[bool, str]:
+    """True when nothing has changed and the current lead is still fresh.
+
+    This is the cost control that makes an hourly cadence affordable: on a quiet
+    hour the run costs one feed sweep and zero Groq calls.
+    """
+    lead = state.get("lead")
+    if not lead:
+        return False, "no lead yet"
+    if state.get("render_version") != config.RENDER_VERSION:
+        return False, "render version changed"
+    if state.get("feed_hash") != feed_hash(items):
+        return False, "feeds changed"
+    generated = parse_iso(state.get("generated_at"))
+    if generated is None:
+        return False, "never generated"
+    age = ((now or now_utc()) - generated).total_seconds() / 3600
+    if age >= config.MAX_STALE_HOURS:
+        return False, f"page is {age:.1f}h old"
+    return True, f"no feed change and the page is {age:.1f}h old"
+
+
+def snapshot_lead(state: dict) -> dict:
+    return copy.deepcopy(state.get("lead") or {})

@@ -1,0 +1,148 @@
+"""Constants and tunables for the /breaking generator.
+
+Everything that a human might want to change without reading code lives here or
+in `data/feeds.json`. No behaviour, no imports from the rest of the package.
+"""
+
+from __future__ import annotations
+
+import os
+from datetime import timezone, timedelta
+from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+    IST = ZoneInfo("Asia/Kolkata")
+except Exception:  # pragma: no cover - tzdata missing on a minimal runner
+    IST = timezone(timedelta(hours=5, minutes=30), name="IST")
+
+# --------------------------------------------------------------------------- #
+# Paths
+# --------------------------------------------------------------------------- #
+PKG = Path(__file__).resolve().parent
+ROOT = PKG.parent.parent                       # repo root
+BREAKING_DIR = ROOT / "breaking"
+TEMPLATES = PKG / "templates"
+DATA = PKG / "data"
+STATE_PATH = DATA / "state.json"
+FEEDS_PATH = DATA / "feeds.json"
+
+SITE = "https://www.manzill.com"
+BREAKING_URL = f"{SITE}/breaking"
+ARCHIVE_URL = f"{SITE}/breaking/archive"
+
+# The publisher identity used in JSON-LD and in the Google News sitemap. The
+# news:publication name MUST match the publication registered in Google
+# Publisher Center or the news sitemap is ignored outright.
+PUBLICATION_NAME = "जयपुर न्यूज़ | Jaipur News"
+PUBLICATION_SHORT = "Jaipur News"
+PUBLICATION_LANG = "hi"
+
+# --------------------------------------------------------------------------- #
+# HTTP
+# --------------------------------------------------------------------------- #
+# Google News serves a fuller feed to a browser-shaped UA. Groq must NOT get
+# this one — it sits behind a WAF that rejects spoofed browser signatures — so
+# the API client uses GROQ_UA instead.
+FEED_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+           "Chrome/125.0.0.0 Safari/537.36")
+GROQ_UA = "Manzill-BreakingNews/1.0 (+https://www.manzill.com/breaking)"
+
+FEED_TIMEOUT = 12          # seconds per feed
+FEED_RETRIES = 3
+FEED_PHASE_BUDGET = 120    # seconds for the whole fetch phase
+MAX_RESPONSE_BYTES = 4 * 1024 * 1024   # cap before handing bytes to the XML parser
+
+# --------------------------------------------------------------------------- #
+# Groq
+# --------------------------------------------------------------------------- #
+GROQ_BASE = "https://api.groq.com/openai/v1"
+GROQ_TIMEOUT = 90
+
+# Ordered: primary is tried first, reserve is held back until the other two have
+# both failed on the same request. This is the user's "give one for fallback".
+GROQ_KEY_ENV = ("GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3")
+
+# Groq retires model IDs with little notice, so treat these as preferences, not
+# guarantees: the client intersects them with a live GET /models before use.
+WRITER_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b",
+                 "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+EDITOR_MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b",
+                 "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+MODEL_EXCLUDE = ("whisper", "embed", "tts", "guard", "vision", "distil")
+
+EDITOR_MAX_TOKENS = 2500
+WRITER_MAX_TOKENS = 4500
+TAIL_MAX_TOKENS = 2000
+EDITOR_TEMPERATURE = 0.2
+WRITER_TEMPERATURE = 0.35
+
+# Free-tier tokens-per-minute headroom. The editor and writer passes each fit
+# under this on their own but not back to back, so the client paces reactively:
+# it only waits after an actual 429/413, never speculatively.
+TPM_BUDGET = 7000
+
+# --------------------------------------------------------------------------- #
+# Editorial policy
+# --------------------------------------------------------------------------- #
+# The beat is a GATE, not a tiebreak. A pick whose beat is outside this set is
+# rejected in code regardless of how convincing the model's prose was.
+BEATS = ("corruption", "negligence", "state_excess",
+         "service_failure", "citizen_demand", "oversight")
+
+# Below this the story does not indict anyone badly enough to lead an
+# accountability page, and the run takes the keep-last-page path.
+MIN_SEVERITY = 4
+
+MAX_CANDIDATES = 40        # cluster headlines shown to the editor pass
+MAX_EVIDENCE = 12          # source items handed to the writer pass
+TIMELINE_MAX = 14
+TIMELINE_RECENT = 8        # newest N kept in full before older ones are thinned
+MAX_SOURCE_CARDS = 6
+MAX_OTHER_STORIES = 6
+MIN_FACTS = 3
+MIN_DEVELOPMENTS = 2
+MIN_QUESTIONS = 2
+
+# Rollover. The model states a preference; these thresholds decide.
+LEAD_MAX_HOURS = 6         # a new story may take over after this
+LEAD_HARD_HOURS = 24       # nothing leads for longer than this
+LEAD_STALE_HOURS = 8       # no new evidence for this long -> stop leading
+SEVERITY_JUMP = 2          # a materially worse indictment wins immediately
+
+ARC_SPAN_DAYS = 7          # timeline points older than this are not this story
+ENRICH_MAX_AGE_DAYS = 3    # an item older than this cannot join a live story
+SEEN_RETENTION_DAYS = 7
+STORY_LOG_DAYS = 30
+
+# Skip the expensive writer pass when the feeds returned nothing new and the
+# current lead is still fresh.
+MAX_STALE_HOURS = 3
+
+# Closed set of non-clock timeline labels. Anything else the model invents is
+# coerced away, so it can never fabricate a time it does not have.
+DATE_LABELS = ("पृष्ठभूमि", "घटना के बाद", "जाँच के दौरान",
+               "अब तक", "ताज़ा स्थिति", "आगे")
+
+# An allegation needs an attribution marker in the same sentence, or the whole
+# response is rejected. This is the defamation guard.
+ALLEGATION_TOKENS = ("आरोप", "भ्रष्टाचार", "घोटाला", "रिश्वत", "घूस", "लापरवाही",
+                     "गबन", "अनियमितता", "धोखाधड़ी", "मिलीभगत", "ज्यादती")
+ATTRIBUTION_MARKERS = ("के अनुसार", "ने कहा", "ने आरोप", "के हवाले", "ने बताया",
+                       "के मुताबिक", "रिपोर्ट में", "ने दावा", "के अनुसार,",
+                       "ने माँग", "ने मांग", "के अनुसार।")
+
+MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
+
+# --------------------------------------------------------------------------- #
+# Rendering
+# --------------------------------------------------------------------------- #
+# Bump to force every page to re-render after a template change even when the
+# story itself has not moved.
+RENDER_VERSION = "1"
+
+# Auto-refresh on the live page only. The frozen archive pages never carry it.
+LIVE_REFRESH_SECONDS = 900
+
+CONTRACT_MODE = os.environ.get("BREAKING_CONTRACT_MODE", "strict")
+DRY_RUN = os.environ.get("BREAKING_DRY_RUN", "false").lower() == "true"

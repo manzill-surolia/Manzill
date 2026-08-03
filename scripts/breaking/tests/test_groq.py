@@ -1,0 +1,234 @@
+"""Key failover, model drift and response parsing — all without a network."""
+
+from __future__ import annotations
+
+import json
+import unittest
+
+from breaking import config, groqclient
+from breaking.util import HttpError
+
+
+class KeyRingTest(unittest.TestCase):
+    def ring(self, **env) -> groqclient.KeyRing:
+        return groqclient.KeyRing(environ=env)
+
+    def test_the_third_key_is_held_in_reserve(self):
+        ring = self.ring(GROQ_API_KEY="a", GROQ_API_KEY_2="b", GROQ_API_KEY_3="c")
+        roles = [k.role for k in ring.keys]
+        self.assertEqual(roles, ["working", "working", "reserve"])
+        self.assertEqual(len(ring.candidates(allow_reserve=False)), 2)
+        self.assertEqual(len(ring.candidates(allow_reserve=True)), 3)
+
+    def test_a_lone_key_is_never_only_a_reserve(self):
+        ring = self.ring(GROQ_API_KEY="a")
+        self.assertEqual(ring.keys[0].role, "working")
+        self.assertTrue(ring.candidates(allow_reserve=False))
+
+    def test_missing_keys_are_skipped_not_fatal(self):
+        ring = self.ring(GROQ_API_KEY="a", GROQ_API_KEY_3="c")
+        self.assertEqual([k.env for k in ring.keys],
+                         ["GROQ_API_KEY", "GROQ_API_KEY_3"])
+
+    def test_no_keys_at_all_is_falsy(self):
+        self.assertFalse(self.ring())
+
+    def test_an_unauthorised_key_is_retired_for_the_run(self):
+        ring = self.ring(GROQ_API_KEY="a", GROQ_API_KEY_2="b", GROQ_API_KEY_3="c")
+        ring.burn(ring.keys[0], 401)
+        self.assertTrue(ring.keys[0].dead)
+        self.assertNotIn(ring.keys[0], ring.candidates(allow_reserve=True))
+
+    def test_a_rate_limited_key_only_cools_down(self):
+        ring = self.ring(GROQ_API_KEY="a", GROQ_API_KEY_2="b", GROQ_API_KEY_3="c")
+        ring.burn(ring.keys[0], 429)
+        self.assertFalse(ring.keys[0].dead)
+        self.assertFalse(ring.keys[0].available)
+        self.assertEqual(ring.candidates(allow_reserve=False)[0].env, "GROQ_API_KEY_2")
+
+
+class FakeTransport:
+    """Scripted responses for post_json, so failover is observable."""
+
+    def __init__(self, script):
+        self.script = list(script)
+        self.calls = []
+
+    def __call__(self, url, payload, *, api_key, timeout=None):
+        self.calls.append((api_key, payload.get("model"),
+                           payload.get("response_format", {}).get("type"),
+                           "reasoning_effort" in payload))
+        outcome = self.script.pop(0) if self.script else {"ok": {"x": 1}}
+        if "raise" in outcome:
+            raise outcome["raise"]
+        return {"choices": [{"message": {"content": json.dumps(outcome["ok"])}}]}
+
+
+class ChatTest(unittest.TestCase):
+    def client(self, script, **env):
+        env.setdefault("GROQ_API_KEY", "key-a")
+        env.setdefault("GROQ_API_KEY_2", "key-b")
+        env.setdefault("GROQ_API_KEY_3", "key-c")
+        client = groqclient.GroqClient(
+            keyring=groqclient.KeyRing(environ=env), log=lambda *a: None)
+        client._models = list(config.WRITER_MODELS)
+        transport = FakeTransport(script)
+        groqclient.post_json = transport            # patched below in setUp/tearDown
+        return client, transport
+
+    def setUp(self):
+        self._real_post = groqclient.post_json
+
+    def tearDown(self):
+        groqclient.post_json = self._real_post
+
+    def call(self, client, **kw):
+        params = dict(name="writer", model="openai/gpt-oss-120b",
+                      system="s", user="u", max_tokens=100)
+        params.update(kw)
+        return client.chat(**params)
+
+    def test_a_clean_response_is_parsed(self):
+        client, transport = self.client([{"ok": {"headline": "ठीक"}}])
+        self.assertEqual(self.call(client), {"headline": "ठीक"})
+        self.assertEqual(len(transport.calls), 1)
+
+    def test_a_rate_limited_key_fails_over_to_the_next(self):
+        client, transport = self.client([
+            {"raise": HttpError(429, "rate limit")},
+            {"ok": {"headline": "दूसरी कुंजी से"}},
+        ])
+        self.assertEqual(self.call(client), {"headline": "दूसरी कुंजी से"})
+        self.assertEqual([c[0] for c in transport.calls], ["key-a", "key-b"])
+
+    def test_the_reserve_key_is_used_only_after_both_working_keys_fail(self):
+        client, transport = self.client([
+            {"raise": HttpError(429, "rate limit")},
+            {"raise": HttpError(429, "rate limit")},
+            {"ok": {"headline": "रिज़र्व कुंजी से"}},
+        ])
+        self.assertEqual(self.call(client), {"headline": "रिज़र्व कुंजी से"})
+        self.assertEqual([c[0] for c in transport.calls],
+                         ["key-a", "key-b", "key-c"])
+
+    def test_every_key_failing_returns_none_rather_than_raising(self):
+        client, _ = self.client([{"raise": HttpError(500, "boom")}] * 6)
+        self.assertIsNone(self.call(client))
+
+    def test_a_decommissioned_model_advances_the_chain(self):
+        client, transport = self.client([
+            {"raise": HttpError(400, '{"error":{"code":"model_decommissioned"}}')},
+            {"ok": {"headline": "नए मॉडल से"}},
+        ])
+        self.assertEqual(self.call(client), {"headline": "नए मॉडल से"})
+        models = [c[1] for c in transport.calls]
+        self.assertEqual(models[0], "openai/gpt-oss-120b")
+        self.assertEqual(models[1], "openai/gpt-oss-20b")
+
+    def test_a_model_that_rejects_json_schema_falls_back_to_json_object(self):
+        client, transport = self.client([
+            {"raise": HttpError(400, "response_format json_schema not supported")},
+            {"ok": {"headline": "ठीक"}},
+        ])
+        self.assertEqual(self.call(client, schema={"type": "object"}),
+                         {"headline": "ठीक"})
+        self.assertEqual([c[2] for c in transport.calls],
+                         ["json_schema", "json_object"])
+
+    def test_a_model_that_rejects_reasoning_effort_retries_without_it(self):
+        client, transport = self.client([
+            {"raise": HttpError(400, "reasoning_effort is not supported with this model")},
+            {"ok": {"headline": "ठीक"}},
+        ])
+        self.assertEqual(self.call(client), {"headline": "ठीक"})
+        self.assertEqual([c[3] for c in transport.calls], [True, False])
+
+    def test_reasoning_effort_is_only_sent_to_reasoning_models(self):
+        client, transport = self.client([{"ok": {"a": 1}}])
+        self.call(client, model="llama-3.3-70b-versatile")
+        self.assertFalse(transport.calls[0][3])
+
+    def test_a_failed_generation_does_not_burn_another_key_immediately(self):
+        """400 json_validate_failed means the model ran and the window is
+        spent; retrying at once just earns a 429."""
+        client, transport = self.client([
+            {"raise": HttpError(400, '{"error":{"code":"json_validate_failed"}}')},
+        ])
+        self.assertIsNone(self.call(client))
+        self.assertEqual(len(transport.calls), 1)
+
+
+class ParseTest(unittest.TestCase):
+    def parse(self, content):
+        return groqclient.GroqClient._parse(
+            "x", {"choices": [{"message": {"content": content}}]})
+
+    def test_plain_json(self):
+        self.assertEqual(self.parse('{"a": 1}'), {"a": 1})
+
+    def test_a_fenced_object_is_recovered(self):
+        self.assertEqual(self.parse('```json\n{"a": 1}\n```'), {"a": 1})
+
+    def test_empty_content_is_none(self):
+        self.assertIsNone(self.parse(""))
+        self.assertIsNone(self.parse("   "))
+
+    def test_unparseable_content_is_none(self):
+        self.assertIsNone(self.parse("I'm afraid I can't do that"))
+
+    def test_a_malformed_envelope_is_none(self):
+        self.assertIsNone(groqclient.GroqClient._parse("x", {}))
+        self.assertIsNone(groqclient.GroqClient._parse("x", {"choices": []}))
+
+
+class ModelResolutionTest(unittest.TestCase):
+    def client(self, models):
+        client = groqclient.GroqClient(
+            keyring=groqclient.KeyRing(environ={"GROQ_API_KEY": "a"}),
+            log=lambda *a: None)
+        client._models = models
+        return client
+
+    def test_the_first_live_preference_wins(self):
+        client = self.client(["openai/gpt-oss-20b", "llama-3.3-70b-versatile"])
+        self.assertEqual(client.resolve_model(config.WRITER_MODELS),
+                         "openai/gpt-oss-20b")
+
+    def test_an_unknown_account_falls_back_to_a_usable_chat_model(self):
+        client = self.client(["some-new-chat-model", "whisper-large-v3"])
+        self.assertEqual(client.resolve_model(config.WRITER_MODELS),
+                         "some-new-chat-model")
+
+    def test_non_chat_models_are_never_chosen(self):
+        client = self.client(["whisper-large-v3", "text-embedding-3"])
+        with self.assertRaises(groqclient.GroqUnavailable):
+            client.resolve_model(config.WRITER_MODELS)
+
+    def test_an_empty_model_list_keeps_the_first_preference(self):
+        self.assertEqual(self.client([]).resolve_model(config.WRITER_MODELS),
+                         config.WRITER_MODELS[0])
+
+    def test_cached_ids_are_used_when_models_is_unreachable(self):
+        client = groqclient.GroqClient(
+            keyring=groqclient.KeyRing(environ={}), log=lambda *a: None)
+        cached = {"ids": ["openai/gpt-oss-20b"], "fetched_at": "2026-08-01T00:00:00Z"}
+        self.assertEqual(client.available_models(cached), ["openai/gpt-oss-20b"])
+
+
+class FixtureModeTest(unittest.TestCase):
+    def test_fixtures_bypass_the_network_entirely(self):
+        from . import support
+        client = groqclient.GroqClient(fixtures=str(support.GROQ),
+                                       log=lambda *a: None)
+        answer = client.chat(name="editor", model="x", system="s", user="u")
+        self.assertEqual(answer["beat"], "corruption")
+
+    def test_a_missing_fixture_is_none_not_an_error(self):
+        from . import support
+        client = groqclient.GroqClient(fixtures=str(support.GROQ),
+                                       log=lambda *a: None)
+        self.assertIsNone(client.chat(name="nope", model="x", system="s", user="u"))
+
+
+if __name__ == "__main__":
+    unittest.main()

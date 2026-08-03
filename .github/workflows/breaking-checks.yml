@@ -1,0 +1,62 @@
+name: Breaking News Checks
+
+# Runs the generator's test suite and a full offline build on every pull request
+# that touches it. No secrets are used, so this is safe on fork PRs, and the
+# uploaded preview is a real HTML page a human can open and look at.
+
+on:
+  pull_request:
+    paths:
+      - "scripts/breaking/**"
+      - "scripts/build_breaking*.py"
+      - "scripts/check_breaking_page.py"
+      - "scripts/build_sitemap.py"
+      - "breaking/**"
+      - ".github/workflows/breaking*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Unit tests
+        working-directory: scripts
+        run: python -m unittest discover -s breaking/tests -t . -v
+
+      - name: Offline end-to-end build
+        # Fixture feeds and fixture Groq responses, so the whole pipeline is
+        # exercised without a network or an API key.
+        run: python scripts/build_breaking.py --offline --out /tmp/breaking-preview
+
+      - name: Page contract — the offline build
+        run: python scripts/check_breaking_page.py /tmp/breaking-preview/breaking/index.html
+
+      - name: Page contract — every page committed in the repo
+        run: python scripts/check_breaking_page.py --all
+
+      - name: Sitemap is deterministic
+        # It must be a no-op when nothing changed; a dirty tree here means the
+        # generator and the committed sitemap disagree.
+        run: |
+          python scripts/build_sitemap.py
+          git diff --exit-code sitemap.xml
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-preview
+          path: /tmp/breaking-preview
+          if-no-files-found: warn

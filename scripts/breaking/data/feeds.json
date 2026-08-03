@@ -1,0 +1,65 @@
+{
+  "_comment": [
+    "Feed registry for /breaking. Edit this file, not the code.",
+    "",
+    "tier 'core'  — Google News RSS. Always on. The page can be built from these alone.",
+    "tier 'probe' — direct outlet RSS whose URL has NOT been verified against the live",
+    "               web. Run `python scripts/build_breaking.py --probe-feeds` from a",
+    "               GitHub Actions runner (workflow_dispatch), then promote what answers",
+    "               to tier 'direct' and delete what does not.",
+    "tier 'direct'— verified outlet feed.",
+    "",
+    "'archival' feeds may contribute background to a timeline but can never lead.",
+    "A feed that fails 5 runs in a row is parked for 24h automatically (see state.feed_health)."
+  ],
+
+  "gnews": {
+    "search_hi": "https://news.google.com/rss/search?q={q}&hl=hi&gl=IN&ceid=IN:hi",
+    "search_en": "https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en",
+    "geo": "https://news.google.com/rss/headlines/section/geo/Jaipur?hl=hi&gl=IN&ceid=IN:hi"
+  },
+
+  "queries_hi": [
+    {"id": "hi-corruption",  "q": "जयपुर (भ्रष्टाचार OR रिश्वत OR घूस OR घोटाला OR एसीबी OR ट्रैप OR गबन) when:2d"},
+    {"id": "hi-negligence",  "q": "जयपुर (लापरवाही OR अनियमितता OR गड़बड़ी OR निलंबित OR बर्खास्त OR \"जांच के आदेश\") when:2d"},
+    {"id": "hi-protest",     "q": "जयपुर (प्रदर्शन OR धरना OR घेराव OR हड़ताल OR आंदोलन OR चक्काजाम OR \"भूख हड़ताल\") when:2d"},
+    {"id": "hi-police",      "q": "जयपुर (हिरासत OR लॉकअप OR लाठीचार्ज OR \"पुलिस ज्यादती\" OR \"मुकदमा दर्ज नहीं\") when:3d"},
+    {"id": "hi-tender",      "q": "जयपुर (टेंडर OR ठेका OR निविदा OR कमीशन OR \"अवैध वसूली\" OR \"फर्जी बिल\") when:3d"},
+    {"id": "hi-civicbody",   "q": "जयपुर (जेडीए OR \"नगर निगम\" OR जलदाय OR डिस्कॉम) (शिकायत OR विरोध OR विफल OR ठप OR नाराज) when:3d"},
+    {"id": "hi-services",    "q": "जयपुर (सीवर OR \"टूटी सड़क\" OR गड्ढा OR जलभराव OR \"बिजली कटौती\" OR पेयजल OR कचरा) (परेशान OR ठप OR विरोध) when:2d"},
+    {"id": "hi-health",      "q": "जयपुर (\"एसएमएस अस्पताल\" OR \"सरकारी अस्पताल\" OR \"जेके लोन\") (लापरवाही OR मौत OR हंगामा OR ठप) when:3d"},
+    {"id": "hi-court",       "q": "जयपुर (हाईकोर्ट OR \"राजस्थान उच्च न्यायालय\") (फटकार OR अवमानना OR नोटिस OR \"स्वत: संज्ञान\") when:3d"},
+    {"id": "hi-oversight",   "q": "जयपुर (सीएजी OR ऑडिट OR लोकायुक्त OR \"मानवाधिकार आयोग\" OR \"सूचना का अधिकार\") when:7d", "archival": true},
+    {"id": "hi-broad",       "q": "जयपुर when:1d"},
+    {"id": "hi-rajasthan",   "q": "राजस्थान सरकार (आरोप OR जांच OR विरोध OR नाकामी) when:2d"}
+  ],
+
+  "queries_en": [
+    {"id": "en-corruption", "q": "Jaipur (corruption OR bribe OR ACB OR trap OR scam OR embezzlement OR tender) when:2d"},
+    {"id": "en-police",     "q": "Jaipur (negligence OR custodial OR lockup OR lathicharge OR \"police excess\") when:3d"},
+    {"id": "en-protest",    "q": "Jaipur (protest OR dharna OR gherao OR strike OR agitation) when:2d"},
+    {"id": "en-civicbody",  "q": "Jaipur (JDA OR \"Nagar Nigam\" OR \"municipal corporation\" OR PHED OR discom) (failure OR complaint OR protest OR probe) when:3d"},
+    {"id": "en-court",      "q": "Jaipur \"High Court\" (raps OR contempt OR notice OR directs OR \"suo motu\") when:3d"},
+    {"id": "en-oversight",  "q": "Jaipur (audit OR CAG OR Lokayukta OR \"human rights commission\" OR RTI) when:7d", "archival": true},
+    {"id": "en-broad",      "q": "Jaipur Rajasthan when:1d"}
+  ],
+
+  "outlets": [
+    {"id": "toi-jaipur",     "tier": "probe", "lang": "en", "outlet": "The Times of India",
+     "url": "https://timesofindia.indiatimes.com/rssfeeds/3012535.cms"},
+    {"id": "news18-raj",     "tier": "probe", "lang": "hi", "outlet": "News18 Rajasthan",
+     "url": "https://hindi.news18.com/commonfeeds/v1/hin/rss/rajasthan.xml"},
+    {"id": "amarujala-raj",  "tier": "probe", "lang": "hi", "outlet": "Amar Ujala",
+     "url": "https://www.amarujala.com/rss/rajasthan.xml"},
+    {"id": "zee-raj",        "tier": "probe", "lang": "hi", "outlet": "Zee Rajasthan",
+     "url": "https://zeenews.india.com/hindi/india/rajasthan/rssfeed"},
+    {"id": "bhaskar-raj",    "tier": "probe", "lang": "hi", "outlet": "Dainik Bhaskar",
+     "url": "https://www.bhaskar.com/rss-v1--category-1927.xml"},
+    {"id": "patrika-jaipur", "tier": "probe", "lang": "hi", "outlet": "Rajasthan Patrika",
+     "url": "https://www.patrika.com/rss/jaipur-news.xml"},
+    {"id": "etv-raj",        "tier": "probe", "lang": "hi", "outlet": "ETV Bharat",
+     "url": "https://www.etvbharat.com/rss/rajasthan"},
+    {"id": "firstindia",     "tier": "probe", "lang": "hi", "outlet": "First India",
+     "url": "https://firstindia.co.in/feed"}
+  ]
+}

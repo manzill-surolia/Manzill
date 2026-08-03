@@ -19,6 +19,7 @@ changes a page; also runnable locally:
 from __future__ import annotations
 
 import html
+import re
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -48,12 +49,20 @@ EXCLUDE_DIRS = {".github", "scripts", "docs", "node_modules"}
 # out of the sitemap. Add the OLD slug here whenever a page is renamed.
 REDIRECT_SLUGS = {"cybersecurity-certifications", "security-tooling-landscape"}
 
-# Live pages deliberately left out of the sitemap. `breaking` is a placeholder
-# skeleton while the news generator is rebuilt — it carries `robots: noindex`, so
-# advertising it here would contradict the page itself. Matching is on the EXACT
-# slug, not the path segment, so the published `breaking/2026/...` archive pages
-# stay listed. Drop the entry once /breaking has real content again.
-UNLISTED_SLUGS = {"breaking"}
+# Live pages deliberately left out of the sitemap. Matching is on the EXACT slug,
+# not the path segment. Normally empty — a page that should not be indexed is
+# better off saying so itself (see NOINDEX_RE below), which keeps the page and
+# the sitemap from ever disagreeing.
+UNLISTED_SLUGS: set[str] = set()
+
+# A page that declares `robots: noindex` is skipped automatically. Advertising a
+# noindex page in the sitemap tells crawlers two contradictory things, and
+# maintaining a hand-written exclusion list alongside the pages themselves is how
+# they drift apart. This also means /breaking enters the sitemap by itself the
+# moment its generator writes a real, indexable page — no manual flip to forget.
+NOINDEX_RE = re.compile(
+    r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*\bnoindex\b',
+    re.IGNORECASE)
 
 # Per-route <changefreq>/<priority>. Keyed by slug ("" is the homepage). Any
 # route not listed here — e.g. a page added in the future — uses DEFAULT_META,
@@ -64,7 +73,27 @@ META = {
     "": {"changefreq": "monthly", "priority": "1.0"},
     "jaipur-news": {"changefreq": "daily", "priority": "0.8"},
     "jaipur-properties": {"changefreq": "weekly", "priority": "0.8"},
+    "breaking": {"changefreq": "hourly", "priority": "0.9"},
+    "breaking/archive": {"changefreq": "daily", "priority": "0.6"},
 }
+
+# Prefix rules, consulted before DEFAULT_META. The dated /breaking snapshots are
+# frozen the moment they are published and there is one per day — without this,
+# a year of them would be 365 URLs all claiming to change weekly at priority 0.8,
+# which is both false and enough to drown out the pages that matter.
+META_PREFIX = [
+    (re.compile(r"^breaking/\d{4}/\d{2}/\d{2}$"),
+     {"changefreq": "yearly", "priority": "0.5"}),
+]
+
+
+def meta_for(slug: str) -> dict:
+    if slug in META:
+        return META[slug]
+    for pattern, meta in META_PREFIX:
+        if pattern.match(slug):
+            return meta
+    return DEFAULT_META
 
 
 # --------------------------------------------------------------------------- #
@@ -85,6 +114,8 @@ def discover_slugs(root: Path) -> list[str]:
             continue
         slug = "/".join(parts)
         if slug in REDIRECT_SLUGS or slug in UNLISTED_SLUGS:
+            continue
+        if NOINDEX_RE.search(path.read_text(encoding="utf-8", errors="replace")):
             continue
         slugs.append(slug)
     return slugs
@@ -130,7 +161,7 @@ def render_sitemap(root: Path, now: datetime) -> str:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for slug in slugs:
-        meta = META.get(slug, DEFAULT_META)
+        meta = meta_for(slug)
         index_path = root / slug / "index.html" if slug else root / "index.html"
         lastmod = git_lastmod(index_path, today)
         lines += [

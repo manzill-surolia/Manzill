@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Groq keys live in Settings > Secrets. This is here so a local .env used while
+# testing the breaking-news generator can never be committed by accident.
+.env
+.env.*
+!.env.example

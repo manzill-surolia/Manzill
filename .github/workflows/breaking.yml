@@ -59,9 +59,19 @@ jobs:
         run: pip install -r scripts/requirements.txt
 
       - name: Install a Devanagari font
-        # Without this the headless-Chromium OG card renders tofu boxes instead
-        # of Hindi, and the failure is silent — the PNG is produced either way.
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-devanagari
+        # Only the OG link-preview card needs this: without a Devanagari face,
+        # headless Chromium renders tofu boxes and the failure is silent because
+        # the PNG is produced either way. ogcard.py checks for the font and skips
+        # the card when it is missing.
+        #
+        # So this must never be fatal. It was, and an apt hiccup took the whole
+        # job down with it — every later step skipped, no page published, over a
+        # decorative image.
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq fonts-noto-devanagari \
+            || echo "No Devanagari font available — the OG card will be skipped this run."
 
       - name: Probe feeds
         if: ${{ github.event.inputs.probe_feeds == 'true' }}

@@ -40,14 +40,20 @@ SITE = "https://www.manzill.com"
 
 # Top-level folders that are not published pages. Any directory whose path
 # contains one of these segments (or a dotfolder like .git/.github) is skipped
-# during discovery. `breaking-news` is the retired path the breaking-news bot
-# deletes each run; listed here so a stale copy can never leak into the sitemap.
-EXCLUDE_DIRS = {".github", "scripts", "docs", "node_modules", "breaking-news"}
+# during discovery.
+EXCLUDE_DIRS = {".github", "scripts", "docs", "node_modules"}
 
 # Retired slugs that now hold a redirect stub (moved to a new URL). Their
 # index.html only meta-refreshes to the new canonical path, so they must stay
 # out of the sitemap. Add the OLD slug here whenever a page is renamed.
 REDIRECT_SLUGS = {"cybersecurity-certifications", "security-tooling-landscape"}
+
+# Live pages deliberately left out of the sitemap. `breaking` is a placeholder
+# skeleton while the news generator is rebuilt — it carries `robots: noindex`, so
+# advertising it here would contradict the page itself. Matching is on the EXACT
+# slug, not the path segment, so the published `breaking/2026/...` archive pages
+# stay listed. Drop the entry once /breaking has real content again.
+UNLISTED_SLUGS = {"breaking"}
 
 # Per-route <changefreq>/<priority>. Keyed by slug ("" is the homepage). Any
 # route not listed here — e.g. a page added in the future — uses DEFAULT_META,
@@ -56,7 +62,6 @@ REDIRECT_SLUGS = {"cybersecurity-certifications", "security-tooling-landscape"}
 DEFAULT_META = {"changefreq": "weekly", "priority": "0.8"}
 META = {
     "": {"changefreq": "monthly", "priority": "1.0"},
-    "breaking": {"changefreq": "hourly", "priority": "0.9"},
     "jaipur-news": {"changefreq": "daily", "priority": "0.8"},
     "jaipur-properties": {"changefreq": "weekly", "priority": "0.8"},
 }
@@ -79,7 +84,7 @@ def discover_slugs(root: Path) -> list[str]:
         if any(p in EXCLUDE_DIRS or p.startswith(".") for p in parts):
             continue
         slug = "/".join(parts)
-        if slug in REDIRECT_SLUGS:
+        if slug in REDIRECT_SLUGS or slug in UNLISTED_SLUGS:
             continue
         slugs.append(slug)
     return slugs

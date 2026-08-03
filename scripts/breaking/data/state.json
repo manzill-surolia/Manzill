@@ -1,243 +1,250 @@
 {
-  "checked_at": "2026-08-03T17:18:04.750515+00:00",
-  "feed_hash": "a4b6e7e3b4b99400",
+  "checked_at": "2026-08-03T18:58:44.929143+00:00",
+  "feed_hash": "e01b6ab7f08cc8d4",
   "feed_health": {
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "bhaskar-raj": {
       "disabled_until": null,
-      "fail": 2,
+      "fail": 3,
       "last_ok": null,
       "note": "HTTP 500",
       "ok": 0,
-      "streak": 2
+      "streak": 3
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "etv-raj": {
       "disabled_until": null,
-      "fail": 2,
+      "fail": 3,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 2
+      "streak": 3
     },
     "firstindia": {
       "disabled_until": null,
-      "fail": 2,
+      "fail": 3,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 2
+      "streak": 3
     },
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "news18-raj": {
       "disabled_until": null,
-      "fail": 2,
+      "fail": 3,
       "last_ok": null,
       "note": "HTTP 403",
       "ok": 0,
-      "streak": 2
+      "streak": 3
     },
     "patrika-jaipur": {
       "disabled_until": null,
-      "fail": 2,
+      "fail": 3,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 2
+      "streak": 3
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-03T17:18:04.750954+00:00",
+      "last_ok": "2026-08-03T18:58:44.929918+00:00",
       "note": "",
-      "ok": 2,
+      "ok": 3,
       "streak": 0
     },
     "zee-raj": {
       "disabled_until": null,
-      "fail": 2,
+      "fail": 3,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 2
+      "streak": 3
     }
   },
-  "generated_at": "2026-08-03T15:04:58.239423+00:00",
+  "generated_at": "2026-08-03T18:58:44.929143+00:00",
   "last_snapshot_date": null,
   "lead": {
     "accountability_questions": [
-      "क्या जयपुर पुलिस आयुक्तालय ने वाटर कैनन के प्रयोग के लिए स्पष्ट प्रोटोकॉल जारी किया है?",
-      "क्या नगर निगम ने प्रदर्शन के दौरान स्थापित बैरिकेड की सुरक्षा व्यवस्था की समीक्षा की है?",
-      "क्या पुलिस ने लाठीचार्ज और वाटर कैनन के उपयोग के लिए आवश्यक न्यायिक मंजूरी प्राप्त की थी?"
+      "क्या पुलिस आयुक्तालय ने लाठीचार्ज के दौरान बल प्रयोग के मानक का पालन किया?",
+      "नगर निगम ने प्रदर्शन स्थल की सुरक्षा व्यवस्था में कमी को कैसे सुधारा?",
+      "UGC ने अपने नियमों की सार्वजनिक परामर्श प्रक्रिया में पारदर्शिता सुनिश्चित करने के लिये कौन से कदम उठाएंगे?"
     ],
-    "analysis": "3 अगस्त 2026 को जयपुर में UGC नियमों के विरोध में करणी सेना ने रैली आयोजित की। प्रदर्शनकारियों ने बैरिकेड तोड़कर आगे बढ़ते हुए सार्वजनिक स्थानों में हंगामा मचाया। पुलिस ने स्थिति को नियंत्रित करने के लिए लाठीचार्ज के साथ-साथ वाटर कैनन का प्रयोग किया, जैसा कि विभिन्न समाचार स्रोतों ने बताया। इस कार्रवाई के बाद भी प्रदर्शन जारी रहा, जिससे सुरक्षा बलों और प्रदर्शनकारियों के बीच टकराव बढ़ गया। अब सवाल यह है कि क्या पुलिस ने अत्यधिक बल प्रयोग किया और क्या इस प्रयोग के लिए कोई स्पष्ट प्रोटोकॉल मौजूद था।",
-    "beat": "state_excess",
+    "analysis": "3 अगस्त 2026 को जयपुर में करणी सेना ने यूजीसी के प्रस्तावित नियमों के विरोध में रैली आयोजित की। प्रदर्शन के दौरान पुलिस ने लाठीचार्ज किया, जिससे कई प्रदर्शनकारियों को चोटें आईं। विभिन्न समाचार स्रोतों ने बताया कि लाठीचार्ज के बाद भी पुलिस ने कार्रवाई जारी रखी, जबकि प्रदर्शनकारियों ने बैरिकेड तोड़कर सड़कों में प्रवेश किया। अब सवाल यह है कि क्या पुलिस ने अनुचित बल प्रयोग किया और क्या यूजीसी को अपने नियमों की समीक्षा करनी चाहिए।",
+    "beat": "citizen_demand",
     "developments": [
+      {
+        "at": "2026-08-03T17:45:45+00:00",
+        "date_label": "पृष्ठभूमि",
+        "key": "496f1b15f2b3",
+        "source_hi": "Sabguru News",
+        "text": "करणी सेना ने यूजीसी के प्रस्तावित नियमों को वापस लेने के लिये रैली का आयोजन किया।"
+      },
       {
         "at": "2026-08-03T13:12:10+00:00",
         "date_label": "ताज़ा स्थिति",
@@ -253,85 +260,103 @@
         "text": "करणी सेना ने UGC के प्रस्तावित नियमों के विरोध में रैली आयोजित की"
       },
       {
+        "at": "2026-08-03T12:58:00+00:00",
+        "date_label": "ताज़ा स्थिति",
+        "key": "ffeec4b8ace1",
+        "source_hi": "Lokmat News Hindi",
+        "text": "पोलिस ने लाठीचार्ज जारी रखने के बाद भी प्रदर्शनकारियों को रोकने के लिये अतिरिक्त बल प्रयोग किया।"
+      },
+      {
         "at": "2026-08-02T23:35:10+00:00",
         "date_label": "घटना के बाद",
         "key": "ffd89fc6e1d4",
         "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "text": "प्रदर्शनकारियों ने बैरिकेड तोड़कर सड़कों में प्रवेश किया"
+        "text": "प्रदर्शनकारियों ने बैरिकेड तोड़कर सड़कों में प्रवेश किया।"
       }
     ],
-    "headline": "जयपुर में करणी सेना के प्रदर्शन पर पुलिस ने वाटर कैनन और लाठीचार्ज से किया बल प्रयोग",
-    "id": "e2e98013606a",
+    "headline": "जयपुर में करणी सेना का यूजीसी नियम विरोध प्रदर्शन, पुलिस ने लाठीचार्ज जारी किया",
+    "id": "4b4beca76bf2",
     "key_facts": [
       {
         "evidence_ids": [
+          0
+        ],
+        "text": "करणी सेना ने यूजीसी के नए नियमों के विरोध में जयपुर में रैली की।"
+      },
+      {
+        "evidence_ids": [
           1,
+          3,
+          4
+        ],
+        "text": "पुलिस ने प्रदर्शन के दौरान लाठीचार्ज किया।"
+      },
+      {
+        "evidence_ids": [
           2,
           3,
           4
         ],
-        "text": "पोलिस ने प्रदर्शन के दौरान लाठीचार्ज किया"
+        "text": "करणी सेना के अध्यक्ष महिपाल सिंह मकराना ने नियम वापस लेने की मांग की।"
       },
       {
         "evidence_ids": [
-          0,
-          2,
-          3,
-          4
+          1
         ],
-        "text": "पोलिस ने वाटर कैनन का इस्तेमाल किया"
-      },
-      {
-        "evidence_ids": [
-          4
-        ],
-        "text": "प्रदर्शनकारियों ने बैरिकेड तोड़कर आगे बढ़े"
+        "text": "पोलिस ने लाठीचार्ज के बाद भी कार्रवाई जारी रखी।"
       }
     ],
-    "newest_evidence_at": "2026-08-03T13:12:10+00:00",
-    "severity": 5,
+    "newest_evidence_at": "2026-08-03T17:45:45+00:00",
+    "severity": 4,
     "sources": [
       {
-        "outlet": "bhaskarhindi.com",
-        "summary": "",
-        "title": "जयपुर में करणी सेना का प्रदर्शन, बैरिकेड्स भी हटाए, पुलिस ने वाटर कैनन का किया इस्तेमाल",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPQXI4UjVvZF9qX2tRTVVTeFlYUmRCWWg4WVNsdldDamNXcDZ0eVFmVUNQWHVOSUcwYmRWMmdHUmpuenZSS0hwSWRyZ0hPcC1TalRIN1BBMWtmZlpRRVY1dVNqOEdtNnF3ZEhpdXhuMl9zUFY1SV9MWlpoWjk2cklLMGo4Sjg5Q2IySHMteTZ0QnFHVDg0R1VPX2R3bThVUWdCYkt1Q19Bb0EyVUFocHB3RDVLeVNuOUJWWDRqcU82M2VrUUR2bUxsM2xFc1VUR19GMjliUHEwNjFhR0pwRjhvZUdaRkhOOEk?oc=5",
-        "when": "3 अगस्त, शाम 6:42 बजे"
+        "outlet": "Sabguru News",
+        "summary": "करणी सेना ने यूजीसी के नियमों के विरोध में रैली की, कई लोग शामिल हुए।",
+        "title": "जयपुर में करणी सेना ने यूजीसी के नए नियमों के विरोध में किया प्रदर्शन",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeVBZblEzTW1RSHlYS010NmdwWlRhVmhCUkpUYVF1bnh6T0hIM1J2djhwaDNxLXpJbklKZGQyOWF5SGFyQlRSdUtPZWJ6MWhTa0VCVVRYRUtsY3JkeG5GX2FJb2t1WEJKdnZFT0pCS2NsYmxkZ2NBYzgtVWkycllJazVpVlRHVUI3RUVyOWhOejBlSm1ZakI5WVRLUWVpTDF4T3pvNG5TTy1RQQ?oc=5",
+        "when": "3 अगस्त, रात 11:15 बजे"
       },
       {
-        "outlet": "lokmatnews.in",
-        "summary": "",
+        "outlet": "Lokmat News Hindi",
+        "summary": "पुलिस ने प्रदर्शन के दौरान लाठीचार्ज किया, कई प्रदर्शनकारियों को चोटें आईं।",
         "title": "UGC नियमों के खिलाफ जयपुर में करणी सेना का प्रदर्शन, पुलिस ने किया लाठीचार्ज",
         "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd1MwMXFneExRYl9FcmRIemFNUkVwVk12MW9TQnRaUlV1aDJPT21mWXpTM2d4UVhHSHNnWFR6Tk8wZVNQcHN5bC10ZlltYU4tNThfeU9abktoZkVjdG1nQzQwX085bUVzRjdrTHRRQnU3ZzFPM1hJZjNidjlKaTlSY3ZPcU9JeG1HcUM4SFoyREZFdHZrUW0w0gGcAUFVX3lxTE9uVDk2NEZGdjZvU3dtX25vQUgxYTNpME9HWllraEtHa3BPVWpSanVWMHh3aE84RHV4bHBmaUIyU1VzQzd5MXdKWjduWEdkN2xqclZwTXZSXzNvdjB4bDZRcWNLdUdHS2ozTnF3V2NhNTlKdkUyNUEtRmVkWXZTYXdGQjRtWlRvRThTQkdzMmNFaGhNbzlQT2lCeE0xVA?oc=5",
         "when": "3 अगस्त, शाम 6:28 बजे"
       },
       {
-        "outlet": "dainiknavajyoti.com",
-        "summary": "",
-        "title": "जयपुर में करणी सेना की रैली पर बवाल: पुलिस ने किया लाठीचार्ज और वाटर कैनन का इस्तेमाल, कई जगह धक्का-मुक्की",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUmRPWEl0RHJSWXVoc0gxTWwwdVd2c2RTdklmcGY1VW9VYVRLMVpSQkNxUnJ1WWc1bTB5WV80bm9QQXpFOHVaZE9oMkpYdFp4dFBBeXdUQ2czVzRFT1dYT1RObU9La0RKY1dSYXZXSll4YmZjb2xzaUR1UjFpaVVyRmFWSDJQQmwzalJjc3ZaRVhPMldBNElHcTBUbTNSLTk4T2t2ckFuU3A3Ty1WNjVNY05ianNlbGFmdHVOYw?oc=5",
-        "when": "3 अगस्त, दोपहर 3:46 बजे"
-      },
-      {
         "outlet": "Patrika News",
-        "summary": "",
-        "title": "जयपुर में UGC नियमों के विरोध पर करणी सेना के प्रदर्शन में बवाल, वॉटर कैनन के बाद पुलिस ने किया लाठीचार्ज",
-        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX09CaWVKQU5vdWlJaThUd1FYMUdGZnNmT0VCRmpudG43b3FXaE9rd0ZEU1NwQkIwajRITFBod2RPNXZFRzg3ak5id1lZTEJoNDR1RUZUdHUwclZYOEczdUcxcXhKc1JlSUlJQUdYcjhDU3B1MlR6d1EzUXVpUUd0aVJkNVlyY3pGUlg3RkVST1JBNkp1ZUlnbGxSRUtfUkFDcmpJWUx30gGrAUFVX3lxTE45ZUYtRTl1N1NrMUYwUV8teUV3cl9MUnFsR3dSc0ZpWDJjRC1VUEhWcjVGN0hLb003bEF5aWlDb0xaMDZmN25Wc1dYaXFvVUduN3BkVFZTVWJ3UjlIWnM3QU1FaV9NblBjdmxmLVJ3WGFaRmczaEdnY0tETWhqUUFEVTBEYXdEX1JNZ1Z6OVBlbmtQMG5sRmFEcm1DcnVMSWxYWUVEUkk1SlJMVQ?oc=5",
-        "when": "3 अगस्त, दोपहर 2:21 बजे"
+        "summary": "अध्यक्ष ने यूजीसी नियमों को वापस लेने की मांग की।",
+        "title": "Jaipur: करणी सेना के अध्यक्ष महिपाल सिंह मकराना ने कलक्ट्रेट सर्किल पर रखी नई मांग, UGC नियमों के विरोध में निकाली थी रैली",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOS3RSdGlNXzVreWN4TXd3U3lNWGZLVjdEeWxUaDljV1dNYVFSXzNrbjlIejJyRVNBaXVWWXVCSnl1Rkc3eXVyYTBzdUp1cm4xWGpvVDBkVjZvTXpBWWx3ZHhyUDc1R0tJMmxCLUNkaWRGM05jaXdfSTBmbVFVTVRsMGxVOURuV2R5NFNyTmotbHVkaThicGpham1QRmdXZEFpcDByMGZJZ09USWlR0gGyAUFVX3lxTFA1SmVweThONG9VQnNOQzJWMGdkQVcyVEZuNGQ1LTRuV2NxNkRraWZzRTR6RUpVZnVURjNaRFdXWllQQTc5cUNrVTNyM2Yxd3FsZ3huNjNhZnpvU19UWU5lRU80VzhITGQzQUpFbFJwbHlTS0U5V2xKNzFZVGl2WFR0ZFRsbFFHd0JZMGlVRlhHbENnbzZCTmJHM090YWJoeC0tN3pOYm05MmlYanhHdUxGVmc?oc=5",
+        "when": "3 अगस्त, शाम 5:26 बजे"
       },
       {
-        "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "summary": "",
-        "title": "करणी सेना की रैली में बवाल: बैरिकेड तोड़कर आगे बढ़े प्रदर्शनकारी, पुलिस ने लाठीचार्ज और वाटर कैनन चलाकर खदेड़ा",
-        "url": "https://www.amarujala.com/rajasthan/jaipur/jaipur-news-karni-sena-protesters-breach-barricades-police-respond-with-lathi-charge-and-water-cannons-2026-08-03",
-        "when": "3 अगस्त, सुबह 5:05 बजे"
+        "outlet": "The Sootr",
+        "summary": "रैली के दौरान लाठीचार्ज हुआ, प्रदर्शनकारियों ने नियम वापस करने की मांग की।",
+        "title": "जयपुर में करणी सेना की रैली पर लाठीचार्ज: UGC के नए नियमों को वापस लेने की मांग",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcVF6R1BBM0wyRGR5c3lDcV9YS0RiSl81ek5CTWRyV0xSS1QtcUtMSUd6X0VCYWpCTXJySGJYeHpKclU2dGlHZFBoUnlyaHlCWXZJdHZuSXpzb0t1MGVvdzA5NXUtZ1hCdEItdFBLbG1wdXE1bVlaRkY0cFdiNk4yT1JZUXdINVhzaFVSdk03VWbSAZABQVVfeXFMTnFRekdQQTNMMkRkeXN5Q3FfWEtEYkpfNXpOQk1kcldMUktULXFLTElHel9FQmFqQk1yckhiWHh6SnJVNnRpR2RQaFJ5cmh5Qll2SXR2bkl6c29LdTBlb3cwOTV1LWdYQnRCLXRQS2xtcHVxNW1ZWkZGNHBXYjZOMk9SWVF3SDVYc2hVUnZNN1Vm?oc=5",
+        "when": "3 अगस्त, शाम 5:18 बजे"
+      },
+      {
+        "outlet": "ndtv.in",
+        "summary": "पुलिस ने लाठीचार्ज किया, नेता ने कूच की घोषणा की।",
+        "title": "जयपुर की सड़कों पर करणी सेना का बवाल, पुलिस ने लाठीचार्ज किया; महिपाल मकराना बोले- दिल्ली की ओर कूच करेंगे",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQS0J5ZTZqN2poblo5NTVBV2ZlSnF4UUZJWU5HdHAxZTNjZnBFeXgzTmdOYzNBSXA3M0dxLUlHVEt0dE5jWkY0UGY2d00tMUF4Sjlzb0RaeEpibnM5M3JEeGJBb1ZpNVJRSW9RNXpKQXdMVnd3UmNOcGQybUtHbk1zVnY2bHRCT3lBV2J6d2tTbkNhNTV1RWR0V0UwYlNtMmtvRk1WanlwWkc0ODJhaEJqM1BEemFNdk05ZWlBWDFUUHFJLVlzcFVMUmRxZjlDa3hCSmhndXdhSzY?oc=5",
+        "when": "3 अगस्त, शाम 5:06 बजे"
+      },
+      {
+        "outlet": "sachkahoon.com",
+        "summary": "प्रदर्शन के बाद प्रदर्शनकारियों ने बैरिकेड तोड़कर सड़कों में प्रवेश किया।",
+        "title": "Karni Sena Protest: जयपुर में करणी सेना का प्रदर्शन, यूजीसी नियमों के विरोध में पुलिस से झड़प",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbUtMLThoaVVmM2tOS3ZTUVJCUmQzZUNrYU45Y2JfRFhhTWRvUDJxRVQtdGJBRDllRnV2RHFHSGFfNWNoaWVRTjlDbE5WRjI1aEhGSF9KTnk0NmdzWlE1RjVoZF9BVEJTXzFmSzVkMHllR2MxdTA4TzktZ0J2QjNuQkl6WVRNYlRlVTN3aFJMZVNYMkgwSkpXdlVxSENPcXJiU2ZHbTdCRDhhbmdvU21OMnQ3MnFMUQ?oc=5",
+        "when": "3 अगस्त, दोपहर 4:30 बजे"
       }
     ],
     "started_at": "2026-08-03T15:04:58.239423+00:00",
-    "what_next": "अगले सप्ताह में पुलिस आयुक्तालय की कार्यवाही रिपोर्ट और नगर निगम की सुरक्षा समीक्षा पर नज़र रखें।"
+    "what_next": "अगले सप्ताह में पुलिस आयुक्तालय की कार्रवाई रिपोर्ट और यूजीसी की नियम समीक्षा समिति की बैठक की तिथि पर नज़र रखें।"
   },
   "models": {
-    "fetched_at": "2026-08-03T15:04:58.239423+00:00",
+    "fetched_at": "2026-08-03T18:58:44.929143+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -353,48 +378,48 @@
   "other_stories": [
     {
       "outlet": "Patrika News",
-      "summary": "खेल संघ में भ्रष्टाचार के आरोप, खिलाड़ियों ने जांच की मांग की।",
-      "title": "राजस्थान बैडमिंटन एसोसिएशन में भ्रष्टाचार के आरोप, खिलाड़ियों ने सरकार से जांच की मांग की",
+      "summary": "बैडमिंटन एसोसिएशन में भ्रष्टाचार के आरोपों पर खिलाड़ियों ने जांच की मांग की।",
+      "title": "Corruption Allegations: राजस्थान बैडमिंटन एसोसिएशन में भ्रष्टाचार के आरोप, खिलाड़ियों ने सरकार से जांच की मांग की",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQW8tRmZUNHZMZURqOXF6dlROeDdMM3lsVVhuNUxiYWdJR1k3RUJJNmJKZDBWYjN3ZzhoV0dfQm12c3llOFZOOUhmMEZ4clVycF9SSUk2dk1BRzhpbVVHblZMNUpsSnpDMmFCUjgyTjVxTXFoRFJUdHo2WGE0dUZGMUZhYXlZcnNqMHJMOHBIM3FISzhrc0I1R0M4TmNlMVg3TF85cF9WNzNQZG11Yk5WcDJ1c0N6bjAxOW1QZ21XRDdPWDNfZURiOEdoRE9tNmE0Z2Z2V9IB2gFBVV95cUxQTWdhbm5iVUh6eFc4TE5DTm9HRnZkWUROaWY4eGd0bHJCZW8xTnJIUW5QaWZTTVVTWTQzU0oyaVhhN0lOTThyTXFkMElKUDVoalNaZTIxX1VnSi16cExRQnl1QTRFTXJqeFphZW44ZDM4eWJNSUFEV1Y1MXQ5ZDVRejBkN3RDOEQ0ek9VZnpVbVc5QkRnczBTMGRwQ1dXdkRTUjE1bTQ4M1psOTMybmFQMTJ0UFRyQWx2MjAtVmU2SHU4eWtNRFU3aDNVU09uQzBXSnYwaWtXRTRUQQ?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "रोहित गैंग के वकील पर घूस लेने का मामला, गिरफ्तार।",
-      "title": "रोहित गैंग की कमजोर पैरवी के लिए 50 हजार घूस ली; सरकारी वकील गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNQ1FJM2U0Z3VkOWg3bmJnN1B0X0xKTGVOem5lTVo5ZHZSbzVxaW9uanpNTnlyRmRRaFV5SnJrVTczaEVvOTJSTDR5cUVSbnhpNUtLUFFoNHp6ekl0X1NlWjZlZ0ZzODlvZDM0N2JkWU9UMVQyNloydDRoOUdTRW1xSlBtTTZLYkFnM2xFQlZFVS01TDBWclFKVmVycVBxVUhtbDUyZXhKTF9FS0hmdkRSSnVsLXgyYVROSXRuTFp1aWpWZEFBOW1ScktMSVAtU1BYRzFJVWg0cXBhWDcxcTNJWkNVWE96Mml6WEdxcVg2WkvSAfYBQVVfeXFMTnZ3UUN0WnpLRXBOVlZEMVhfNDNkODJfbjFIQm56Z1J0QldVaGp3TnNlVXg3ZVNrckhpVmhrRndaWFJyQlRuSjk4ZGpsb1pHR1ljYVZ6NEFFVmtNekRKMVBSNExKajhPLUlOR1ZybXhRNXg1SUhUeWNFRGh5SU1lQ0xRbEoyeXhlT3BZaFNiOHpOWmpKWDl2OEgtQTU0ZE4zUjN0NkxVeEZsMzZ5VHk0S3MwNDNEMEdsMUgyenJqVUF1SjVxeWJ4cXBTS3A3Z3VvSklueF9hU2JnOHd2NVNkLVZ0ZEZHeGhVUzZSMl9NYlJSMHBjNjdn?oc=5",
+      "summary": "शिक्षकों ने ट्रांसफर की मांग में प्रदर्शन किया और कलेक्टर को ज्ञापन सौंपा।",
+      "title": "ग्रेड थर्ड टीचर के ट्रांसफर की मांग को लेकर प्रदर्शन: जिला कलेक्टर को ज्ञापन सौंपा, 5 अगस्त को जयपुर में धर...",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVjNQODR0QXRWb016b3FtT0ZBbzQwSzN1a2ttdGxrdXQwd2ZCMFRjOHFiT0tBVHNhd0tnMTRiNGF5NThWUGg4ZFJmdGp5cExyQWJUZjBSMFhlOG04RUo4VmxETVFEZTdNWDMtZXJEOU1TRXFBSkhUR0lvZ1YxdnV1OEgwUU1TR0VWVUZnVkp4N2dMWmQ0UXJvOUdJNDRKMFYwb2k4MVpra2tKekZKX1QtWU1VeTRIZGsxZmZ3aDRRUFNOLUl0MFN6aNIBzgFBVV95cUxQMG1LSkRxRjJObXBpYnJqUnlMbXo1dXl2VG94c2trZHFqUkNmT3Z0LWM5Wjgxbkc2c01OU2ZtcGI1b25aNDRhX2ZXSXc2b1pRd2tFSWhyVlU3OUViV2EyZ3pGNEVsN3BpbFk3N2kyM01FQWpZMGJVYlE3bHZlZTl2OEphT2VJWGNjTHpmMHRqT05XazA2MVZZY3pTZ1d1d0IzN01EbXBRVV9iNUtmRlk1LUpZZWU1elFlbjNKcWZqM09PYUlfRXJzOWk0X3hHZw?oc=5",
       "when": ""
     },
     {
-      "outlet": "abplive.com",
-      "summary": "सरकारी अस्पतालों में लापरवाही पर केंद्रीय स्वास्थ्य अधिकारी की टिप्पणी।",
+      "outlet": "जागरण",
+      "summary": "बाड़मेर में पुलिस ने बड़ी मात्रा में तरल पदार्थ जब्त किया।",
+      "title": "राजस्थान: बाड़मेर में पुलिस ने एक हजार लीटर तरल पदार्थ किया जब्त, तीन पिकअप जब्त; व्यक्ति हिरासत में",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQc0tZMkJ3RWhFNDBGVDQxMmJjMW13YWw0RTBYQUJxU2gtOFluSTQ1SlZiZzJqSUxvdVdHNzhlWHc0cXRCX3pKRkR6N0FyYW5mQVlWamtyc1BidVJIWWdDMDV5bmsxUDVfNTF1Nk43dHF0MEFXR1FIVkdqNllKeGFFVG9VOUU2cXJFVDNJeUMwQzFsQVZOYzhlNlQ0UEItTFo4NDFSSlVQdFM1dmwwY05j?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "एबीपी न्यूज़",
+      "summary": "सरकारी अस्पतालों में लापरवाही पर केंद्रीय सचिव ने कड़ी टिप्पणी की।",
       "title": "राजस्थान: सरकारी अस्पतालों में लापरवाही पर CS सख्त, जानें क्या कहा",
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxONzZhT05sbFlBRmdObXN6aDNtRzh5dUs5WklMMTBqeUNhYkhlYUphUmZmMVZIOWRkbkdpODdoZ0tJOExxNnlBSk1hamlEVnpiZDg4WGdMYnpvbG0tOWhuMFluSWRBQmRYWDdzWVdIcldYTkE5MW93SGozX1pteEVhck9fbko3R0tDMDJ6MF9jQnVfODhsaVVwWXZST0JlOV9oTWtERGl1SU5BTWlGTjhHSE1vOGxCdEwyaTd0RDN1V0pXNkp3Tm43TllmSjFaWkhtVnlidjRUSVJKaTRmZlJjZzJTcDBQc3BvekM4NGNLWjl0bHpoTElvMzdB0gH_AUFVX3lxTE5GQW5MU2hQQVZVZ0VnNjNkcTl0SXExYm9Qa2hzUzFHV2Iyc3plRWFSVlkxYkJvY2ZVcVNVMkx2RWVrTDk0ZnBQMGV0RW1feS1xSzZ3OGxPM0VvWnBkYjJsRjRXWGkwOFVhQjdzM09mV0ZwdS11S0p4TXhTWGYzdzFQTlZNYnRWdk02WUpySFN4aWgwS0VnVmROSkYxdFZ5T25paElPY0NNdllBdk1CRXo1RUY2QnpfX2MzQ29UQUZGSTE2LW9tajdVX0ZSUVRtQjF6N0J2Tkw0eGFiWG04aUUxSVB0bm5tSEFTRHIzcy1qUldoRWZIR1ZqckRKcG9GVQ?oc=5",
       "when": ""
     },
     {
       "outlet": "अमर उजाला",
-      "summary": "विकास कार्यों में लापरवाही पर सांसद की कड़ी प्रतिक्रिया।",
+      "summary": "विकास कार्यों में लापरवाही पर सांसद ने अधिकारियों को चेतावनी दी।",
       "title": "राजस्थान: विकास कार्यों में लापरवाही पर सांसद सख्त! अफसरों को सुनाई खरी-खरी, कहा- मिलावटी दूध पर लगे तुरंत रोक",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYlJ6c08zUmhNdUt2MHhvNWpWUmIyTEdSNFRiUXJXZ0diSFFSX0UwdVZZaTFoOEhhY1g0aklIdWw5NW1SZHZfREVMZUcxeUl4Qm5weFl1cmE5VVpSM2FoWWp6NEJwQ3ctUjBiamVaQW9TQmVFbHozYUlJa1R0TDVQd0R3T3g2YTY3UUNhUTR6ejk4NDdSd2xfWWNaNVdxSlhNVHRBTURuanVHdzRZcmV6ZXRkNkdUN28wY2p4bHhaNHIxakR6eXJabmtWd3o0TjlhbldveHpIMErSAdgBQVVfeXFMUGJSenNPM1JoTXVLdjB4bzVqVlJiMkxHUjRUYlFyV2dHYkhRUl9FMHVWWWkxaDhIYWNYNGpJSHVsOTVtUmR2X0RFTGVHMXlJeEJucHhZdXJhOVVaUjNhaFlqejRCcEN3LVIwYmplWkFvU0JlRWx6M2FJSWtUdEw1UHdEd094NmE2N1FDYVE0eno5ODQ3UndsX1ljWjVXcUpYTVR0QU1Ebmp1R3c0WXJlemV0ZDZHVDdvMGNqeGx4WjRyMWpEenlyWm5rVnd6NE45YW5Xb3h6SDBK?oc=5",
       "when": ""
     },
     {
-      "outlet": "gexpressnews.com",
-      "summary": "जीपीएस निरीक्षण में लापरवाही, कई अनुदेशक अनुपस्थित।",
-      "title": "विद्यार्थियों के भविष्य से खिलवाड़ पर सख्त प्रशासन: जयपुर में जीपीएस निरीक्षण में खुली लापरवाही, 80 से अधिक मदरसा शिक्षा अनुदेशक अनुपस्थित",
-      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5NazFld1lWVEMyWEdUbkNzUGVXMnFqdHNFanNKZEFmRHV1R1pRSXhrNUJGb2sxd25FS190RExnT0dEN0hE?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "नवभारत टाइम्स",
-      "summary": "सीवर- पैनजल लाइन की समस्या पर सांसद की आलोचना।",
-      "title": "25 दिन सीवर- पेयजल लाइन एक हुई, बच्चे बीमार हुए तो अधिकारियों को आया होश, सांसद बेनीवाल बोले - ये शर्मनाक",
-      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxOV3Z3VXhIaldrcTV6bkEtUVJmTnN4Vjl2TE95elJxMEcyUTVPNGg5LVY2M3BYOHJxZmFnWi00Nll1VF94cWNWRXVMUFlwaXJGT0ZIS3ZHTTByUXVSbGx5WGhrZDZzUXphZlBCMTMwSmhSTk1XSjlsdFl4WnFuRmhQRE4ycmNFNzBJTVc2UzRhaWN4LU5MV0hIaEstTmJ0Und6WTRuakpKZVkwaGpZZV9SamRaRWpVai1vOWNCeHozMC1BZDlmMjlnZFJ0bzRxR2l4bzZTOTJkajgwcnhSUjR5N3VHbUNSaXhiQ1RjOG1oTTNmemFGQXBkMmtzVFRSVlByNHhWQVNsU05lTWRrNzhPOVVMMHdBS3NWLUN3VjlR0gGjAkFVX3lxTFByaXBPXzZxUGg2c1AwMzRtWGxJQ2o3QkRjM1JsZVhvRlZzcnk3WmVEV21ramViVXlrRzJzcXVGMWZUVUYzUzdvZGEydFkyZDdwYkFUM1p0T1pwUnpFRkM3NzNwVi1jdW1pRDVDUWxCVnBldVV0b1kwemNtcmFzQzFlNk5NSGRTbXhLZjRJZjRBMG5YYmZQcU8xZ2xiaGthRXlSOVdCT21TMV9LejhTQmZqUVR0SDEzNVF6Z2hKR05WMUU3YXlEb2FyUWdrSE1lVE5maS1fanBvcEhqZGR3Q005c1puYktrMUtIUTNRQWpzd3ZVYVhwS0o1N0NRb2ljOHVNa01DMDZ0bDlLRlhCQ1lYS3hOTXZxYkFHUnFZVjdRbHEwNA?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "सांगानेर में अधिवक्ताओं की हड़ताल जारी रही।",
+      "title": "सांगानेर कोर्ट अधिवक्ताओं की हड़ताल, 3 घंटे टोंक रोड जाम: कानून मंत्री से वार्ता के बाद भी आंदोलन जारी; न्य...",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOc1Bfd3FESEpZc3pKb3liS29ibHlxclhtOXpjY0J0OGNvWHFPUEI5UG56elFNMkRqLS1aaEFlcF8xcUhNeE02Q01ZWElvRnVCU2hIRkdueGY0b2lWR3E4NEMzY1dBWjFUejVLTk5xX3NrX3pLaVdVWUdlUmtPcjh0RS15ZHNhR1hNU3UtMU5WUFRlclN0aThGaGlZUWRQNGY2eldpZlNVRE45c3hRbDdubXJZbXJsRVhJcEZUREFReDJXa3lGR0ZwVnEtal9Vbnd1bWfSAdcBQVVfeXFMTlhOemZiUlFIc3o1YjRRZ1o5VHgwTExnajVEcDc1Tl9RdVh1OXBvMmx2SnFjM24xTkJmdWJ0NjJQZzFqVkRzb1VsYjZnUFVudmpWNWRfX3I4Q0k0bTF3dE1iOUtxUnE1RHFlbkQzVUx2TUtoczlhM0ROSzBDclBSX3BMNEFVbmVpbUpyWWI1OEhFYllkOTJiUjNoOVJlV1pYNTlhTy1JcmRDUFluWXlIMEZjMTVvNmo1MlBkcGRHbi04Zmg1YnJTYzBMT3FMSmRaU2lDMDRYeDg?oc=5",
       "when": ""
     }
   ],
-  "render_version": "1",
+  "render_version": "2",
   "schema": 1,
   "seen": {
     "0100d5be1217": "2026-08-03T17:18:04.750515+00:00",
@@ -403,6 +428,7 @@
     "019ccea539aa": "2026-08-03T15:04:58.239423+00:00",
     "021eab87aa8b": "2026-08-03T17:18:04.750515+00:00",
     "037dae7f2a80": "2026-08-03T15:04:58.239423+00:00",
+    "03ece6547479": "2026-08-03T18:58:44.929143+00:00",
     "0472f93eaa6b": "2026-08-03T15:04:58.239423+00:00",
     "04a7b64f66de": "2026-08-03T15:04:58.239423+00:00",
     "04f2bff4ee3f": "2026-08-03T15:04:58.239423+00:00",
@@ -417,6 +443,7 @@
     "074a5b3472dc": "2026-08-03T15:04:58.239423+00:00",
     "07855c3d467f": "2026-08-03T15:04:58.239423+00:00",
     "07b194b5abef": "2026-08-03T15:04:58.239423+00:00",
+    "083ed3e0595d": "2026-08-03T18:58:44.929143+00:00",
     "08bbba3899da": "2026-08-03T15:04:58.239423+00:00",
     "09005b342ba2": "2026-08-03T15:04:58.239423+00:00",
     "09ad0a7299e8": "2026-08-03T15:04:58.239423+00:00",
@@ -434,6 +461,7 @@
     "0f6b873cd911": "2026-08-03T15:04:58.239423+00:00",
     "0f6f3555e6e0": "2026-08-03T15:04:58.239423+00:00",
     "0f98e60f11c9": "2026-08-03T15:04:58.239423+00:00",
+    "0f9cd6c830c0": "2026-08-03T18:58:44.929143+00:00",
     "0fc663826082": "2026-08-03T15:04:58.239423+00:00",
     "1000cf340944": "2026-08-03T15:04:58.239423+00:00",
     "100ccf1995f7": "2026-08-03T15:04:58.239423+00:00",
@@ -453,6 +481,7 @@
     "197246154abe": "2026-08-03T15:04:58.239423+00:00",
     "19ab8ade640a": "2026-08-03T15:04:58.239423+00:00",
     "19ef2e4071a9": "2026-08-03T15:04:58.239423+00:00",
+    "1a33bc2c4f54": "2026-08-03T18:58:44.929143+00:00",
     "1adebd006910": "2026-08-03T17:18:04.750515+00:00",
     "1ae4a6839bbe": "2026-08-03T15:04:58.239423+00:00",
     "1b62318e5e54": "2026-08-03T15:04:58.239423+00:00",
@@ -462,6 +491,7 @@
     "1dfa6c4e9829": "2026-08-03T17:18:04.750515+00:00",
     "1e2b21a4c80c": "2026-08-03T15:04:58.239423+00:00",
     "1ee81d5d3f22": "2026-08-03T15:04:58.239423+00:00",
+    "1f53691abf32": "2026-08-03T18:58:44.929143+00:00",
     "1fa97f9d63df": "2026-08-03T15:04:58.239423+00:00",
     "1ff53990a60b": "2026-08-03T15:04:58.239423+00:00",
     "20ca633336b3": "2026-08-03T15:04:58.239423+00:00",
@@ -487,6 +517,8 @@
     "28b3291df08e": "2026-08-03T15:04:58.239423+00:00",
     "28e51974298d": "2026-08-03T15:04:58.239423+00:00",
     "28e849294149": "2026-08-03T15:04:58.239423+00:00",
+    "299ab05c3278": "2026-08-03T18:58:44.929143+00:00",
+    "29ee45084783": "2026-08-03T18:58:44.929143+00:00",
     "2bf70e2ca7c5": "2026-08-03T15:04:58.239423+00:00",
     "2c8dd31a2d16": "2026-08-03T17:18:04.750515+00:00",
     "2ce21f3a9de1": "2026-08-03T15:04:58.239423+00:00",
@@ -499,6 +531,7 @@
     "2f8d94eedebe": "2026-08-03T15:04:58.239423+00:00",
     "2fa4f9024155": "2026-08-03T15:04:58.239423+00:00",
     "315244025428": "2026-08-03T15:04:58.239423+00:00",
+    "319ed47b1cae": "2026-08-03T18:58:44.929143+00:00",
     "31c456634c93": "2026-08-03T15:04:58.239423+00:00",
     "33060612ec01": "2026-08-03T15:04:58.239423+00:00",
     "3392d83882b7": "2026-08-03T15:04:58.239423+00:00",
@@ -510,6 +543,7 @@
     "34ecddd076c0": "2026-08-03T17:18:04.750515+00:00",
     "35417285967f": "2026-08-03T15:04:58.239423+00:00",
     "370a2461df43": "2026-08-03T15:04:58.239423+00:00",
+    "378cf37e9b74": "2026-08-03T18:58:44.929143+00:00",
     "37afddb2af49": "2026-08-03T15:04:58.239423+00:00",
     "37db012fb371": "2026-08-03T15:04:58.239423+00:00",
     "3802ec0b8ec7": "2026-08-03T15:04:58.239423+00:00",
@@ -519,6 +553,7 @@
     "3a873085dab3": "2026-08-03T15:04:58.239423+00:00",
     "3af6718c7404": "2026-08-03T15:04:58.239423+00:00",
     "3af7e38f5340": "2026-08-03T15:04:58.239423+00:00",
+    "3b28559422f7": "2026-08-03T18:58:44.929143+00:00",
     "3b286209017b": "2026-08-03T15:04:58.239423+00:00",
     "3c3f96efd503": "2026-08-03T15:04:58.239423+00:00",
     "3c64eed031ec": "2026-08-03T15:04:58.239423+00:00",
@@ -530,6 +565,8 @@
     "3f57688dd424": "2026-08-03T15:04:58.239423+00:00",
     "3ff7c0116508": "2026-08-03T15:04:58.239423+00:00",
     "4038e0c05bd8": "2026-08-03T15:04:58.239423+00:00",
+    "410685198549": "2026-08-03T18:58:44.929143+00:00",
+    "41a735a68138": "2026-08-03T18:58:44.929143+00:00",
     "41ea657dc788": "2026-08-03T15:04:58.239423+00:00",
     "4203de883688": "2026-08-03T15:04:58.239423+00:00",
     "42402d5fd21d": "2026-08-03T15:04:58.239423+00:00",
@@ -560,9 +597,11 @@
     "4c963aad2301": "2026-08-03T15:04:58.239423+00:00",
     "4ca69e079e5f": "2026-08-03T15:04:58.239423+00:00",
     "4d34fd881995": "2026-08-03T15:04:58.239423+00:00",
+    "4e28c17bcf3c": "2026-08-03T18:58:44.929143+00:00",
     "4e7f8f3526f5": "2026-08-03T15:04:58.239423+00:00",
     "4eaa5a30c473": "2026-08-03T15:04:58.239423+00:00",
     "4ee7d6cf3e1d": "2026-08-03T17:18:04.750515+00:00",
+    "4ee9f2c5dc66": "2026-08-03T18:58:44.929143+00:00",
     "4f189861eb85": "2026-08-03T15:04:58.239423+00:00",
     "4f92824fc4fd": "2026-08-03T15:04:58.239423+00:00",
     "4fd5f10a3898": "2026-08-03T17:18:04.750515+00:00",
@@ -571,7 +610,9 @@
     "506325498897": "2026-08-03T15:04:58.239423+00:00",
     "50762c63be48": "2026-08-03T17:18:04.750515+00:00",
     "508c6e98bbbe": "2026-08-03T15:04:58.239423+00:00",
+    "50c94cebe597": "2026-08-03T18:58:44.929143+00:00",
     "50ea878b5abe": "2026-08-03T15:04:58.239423+00:00",
+    "51130c51342e": "2026-08-03T18:58:44.929143+00:00",
     "5165d41c6931": "2026-08-03T15:04:58.239423+00:00",
     "519addd68887": "2026-08-03T15:04:58.239423+00:00",
     "5239162ac0c3": "2026-08-03T15:04:58.239423+00:00",
@@ -580,6 +621,7 @@
     "552422d2dcee": "2026-08-03T15:04:58.239423+00:00",
     "55e992ef401f": "2026-08-03T15:04:58.239423+00:00",
     "55fdd2404b13": "2026-08-03T15:04:58.239423+00:00",
+    "567af12e83ae": "2026-08-03T18:58:44.929143+00:00",
     "569a77da41b1": "2026-08-03T15:04:58.239423+00:00",
     "56b026ef1c55": "2026-08-03T17:18:04.750515+00:00",
     "56bd7a08cd5a": "2026-08-03T15:04:58.239423+00:00",
@@ -602,6 +644,7 @@
     "5cff46a38478": "2026-08-03T15:04:58.239423+00:00",
     "5de1e87704cd": "2026-08-03T15:04:58.239423+00:00",
     "5ed3abaaa18b": "2026-08-03T15:04:58.239423+00:00",
+    "5fb83c022156": "2026-08-03T18:58:44.929143+00:00",
     "6038e32a2397": "2026-08-03T17:18:04.750515+00:00",
     "604fdec86609": "2026-08-03T15:04:58.239423+00:00",
     "60f5f321ab4a": "2026-08-03T15:04:58.239423+00:00",
@@ -659,11 +702,15 @@
     "73a4f708e262": "2026-08-03T15:04:58.239423+00:00",
     "73ca1d64d4f8": "2026-08-03T15:04:58.239423+00:00",
     "741aeb26f322": "2026-08-03T15:04:58.239423+00:00",
+    "75966ea8a4b5": "2026-08-03T18:58:44.929143+00:00",
     "765c5e46aced": "2026-08-03T15:04:58.239423+00:00",
     "7723f85fdef2": "2026-08-03T15:04:58.239423+00:00",
+    "77bcb394a0b6": "2026-08-03T18:58:44.929143+00:00",
     "78801501771a": "2026-08-03T15:04:58.239423+00:00",
+    "790a4716eb48": "2026-08-03T18:58:44.929143+00:00",
     "79609bf27713": "2026-08-03T15:04:58.239423+00:00",
     "7986fed1431c": "2026-08-03T15:04:58.239423+00:00",
+    "7999b3cb765b": "2026-08-03T18:58:44.929143+00:00",
     "79b3fe3598c5": "2026-08-03T15:04:58.239423+00:00",
     "79b69964333e": "2026-08-03T15:04:58.239423+00:00",
     "7a0f50005ead": "2026-08-03T15:04:58.239423+00:00",
@@ -709,6 +756,7 @@
     "8b495e97d867": "2026-08-03T15:04:58.239423+00:00",
     "8bc4dde76c8a": "2026-08-03T15:04:58.239423+00:00",
     "8c8ea4175a74": "2026-08-03T15:04:58.239423+00:00",
+    "8cd73571f7c4": "2026-08-03T18:58:44.929143+00:00",
     "8d0e01b575d5": "2026-08-03T15:04:58.239423+00:00",
     "8d41fea4a4df": "2026-08-03T15:04:58.239423+00:00",
     "8d88cd8e13be": "2026-08-03T15:04:58.239423+00:00",
@@ -741,6 +789,7 @@
     "97ff1ad068b2": "2026-08-03T15:04:58.239423+00:00",
     "9820b21beb0b": "2026-08-03T15:04:58.239423+00:00",
     "98e334c19f97": "2026-08-03T15:04:58.239423+00:00",
+    "99036fdd8905": "2026-08-03T18:58:44.929143+00:00",
     "994e5263bc0d": "2026-08-03T15:04:58.239423+00:00",
     "9aa1407d8d87": "2026-08-03T15:04:58.239423+00:00",
     "9ab2f1b93fe2": "2026-08-03T15:04:58.239423+00:00",
@@ -750,6 +799,7 @@
     "9ba993b69eab": "2026-08-03T15:04:58.239423+00:00",
     "9c0af5e1e484": "2026-08-03T15:04:58.239423+00:00",
     "9c41012e9145": "2026-08-03T17:18:04.750515+00:00",
+    "9cadd7bddc90": "2026-08-03T18:58:44.929143+00:00",
     "9d72a8662de0": "2026-08-03T15:04:58.239423+00:00",
     "9dc046fbf694": "2026-08-03T15:04:58.239423+00:00",
     "9e35a284e577": "2026-08-03T15:04:58.239423+00:00",
@@ -758,6 +808,7 @@
     "9f781b3a0d6d": "2026-08-03T15:04:58.239423+00:00",
     "a04862686e73": "2026-08-03T15:04:58.239423+00:00",
     "a05bbc24c4fe": "2026-08-03T15:04:58.239423+00:00",
+    "a0eeb875a07b": "2026-08-03T18:58:44.929143+00:00",
     "a0fb7a0a6dec": "2026-08-03T15:04:58.239423+00:00",
     "a124917161fb": "2026-08-03T15:04:58.239423+00:00",
     "a1c58fbfa130": "2026-08-03T15:04:58.239423+00:00",
@@ -790,19 +841,27 @@
     "ae5a7ac58433": "2026-08-03T15:04:58.239423+00:00",
     "ae84d207321c": "2026-08-03T15:04:58.239423+00:00",
     "ae9a99e72db7": "2026-08-03T15:04:58.239423+00:00",
+    "aeb98d3d6bae": "2026-08-03T18:58:44.929143+00:00",
     "af38847bef3b": "2026-08-03T15:04:58.239423+00:00",
     "af875ba2b358": "2026-08-03T15:04:58.239423+00:00",
+    "afbd52a845c7": "2026-08-03T18:58:44.929143+00:00",
     "b1ac0b932a3e": "2026-08-03T15:04:58.239423+00:00",
     "b2159188cdce": "2026-08-03T15:04:58.239423+00:00",
+    "b29fd432af5e": "2026-08-03T18:58:44.929143+00:00",
     "b2bd8f9db94d": "2026-08-03T15:04:58.239423+00:00",
+    "b30b5a01d181": "2026-08-03T18:58:44.929143+00:00",
     "b32cdd587547": "2026-08-03T15:04:58.239423+00:00",
+    "b3416068d2b3": "2026-08-03T18:58:44.929143+00:00",
     "b35bfb9f509e": "2026-08-03T15:04:58.239423+00:00",
     "b36c990f9b18": "2026-08-03T15:04:58.239423+00:00",
     "b3b83483b643": "2026-08-03T15:04:58.239423+00:00",
+    "b40f15b0c66e": "2026-08-03T18:58:44.929143+00:00",
     "b50c7f3d6183": "2026-08-03T15:04:58.239423+00:00",
+    "b52d06a1b2a8": "2026-08-03T18:58:44.929143+00:00",
     "b60f58679338": "2026-08-03T15:04:58.239423+00:00",
     "b662b513f434": "2026-08-03T15:04:58.239423+00:00",
     "b6aa3d21ce89": "2026-08-03T15:04:58.239423+00:00",
+    "b6b167cb096e": "2026-08-03T18:58:44.929143+00:00",
     "b6bd8e9bc04b": "2026-08-03T15:04:58.239423+00:00",
     "b737dfd4cda1": "2026-08-03T15:04:58.239423+00:00",
     "b86854e38ff3": "2026-08-03T15:04:58.239423+00:00",
@@ -815,14 +874,17 @@
     "b975af2e9523": "2026-08-03T15:04:58.239423+00:00",
     "b9cfacdd7aef": "2026-08-03T15:04:58.239423+00:00",
     "ba4ef7e38da7": "2026-08-03T15:04:58.239423+00:00",
+    "bb4ffd69cf1d": "2026-08-03T18:58:44.929143+00:00",
     "bbc7152ad9c3": "2026-08-03T15:04:58.239423+00:00",
     "bc1056a773a5": "2026-08-03T15:04:58.239423+00:00",
+    "bcadaa0b8451": "2026-08-03T18:58:44.929143+00:00",
     "be21d28b5471": "2026-08-03T15:04:58.239423+00:00",
     "bf11987791a7": "2026-08-03T17:18:04.750515+00:00",
     "bf268eb41ec2": "2026-08-03T15:04:58.239423+00:00",
     "bf39c12765d4": "2026-08-03T15:04:58.239423+00:00",
     "bfb864fce495": "2026-08-03T15:04:58.239423+00:00",
     "bffe75aed1f6": "2026-08-03T15:04:58.239423+00:00",
+    "c043a44a73ee": "2026-08-03T18:58:44.929143+00:00",
     "c064efc1e8ac": "2026-08-03T15:04:58.239423+00:00",
     "c11754bbe68b": "2026-08-03T15:04:58.239423+00:00",
     "c1885c387fcd": "2026-08-03T15:04:58.239423+00:00",
@@ -847,8 +909,11 @@
     "c76693c7f3b0": "2026-08-03T15:04:58.239423+00:00",
     "c81bc71034b9": "2026-08-03T15:04:58.239423+00:00",
     "c880d52bf6a0": "2026-08-03T15:04:58.239423+00:00",
+    "c8ac13414fbb": "2026-08-03T18:58:44.929143+00:00",
     "c8e9e6308fcf": "2026-08-03T15:04:58.239423+00:00",
     "c8ead2edd091": "2026-08-03T15:04:58.239423+00:00",
+    "c8f652b56504": "2026-08-03T18:58:44.929143+00:00",
+    "c9166514556c": "2026-08-03T18:58:44.929143+00:00",
     "c9d43a0f4fc5": "2026-08-03T15:04:58.239423+00:00",
     "ca99638bb62c": "2026-08-03T15:04:58.239423+00:00",
     "cab38fe475e4": "2026-08-03T15:04:58.239423+00:00",
@@ -890,6 +955,7 @@
     "d9eef79beb68": "2026-08-03T15:04:58.239423+00:00",
     "db27ba40c8a1": "2026-08-03T15:04:58.239423+00:00",
     "db6e60b30368": "2026-08-03T15:04:58.239423+00:00",
+    "dbad983276a2": "2026-08-03T18:58:44.929143+00:00",
     "dbff13f43104": "2026-08-03T15:04:58.239423+00:00",
     "dc25907a17e4": "2026-08-03T15:04:58.239423+00:00",
     "dc86b7ca3d86": "2026-08-03T17:18:04.750515+00:00",
@@ -899,6 +965,7 @@
     "de148ea44186": "2026-08-03T15:04:58.239423+00:00",
     "deeda65a9561": "2026-08-03T15:04:58.239423+00:00",
     "e032c33400da": "2026-08-03T15:04:58.239423+00:00",
+    "e10fef4e6aa8": "2026-08-03T18:58:44.929143+00:00",
     "e11691e5b2f6": "2026-08-03T15:04:58.239423+00:00",
     "e11e78b3104f": "2026-08-03T15:04:58.239423+00:00",
     "e11ffd52065f": "2026-08-03T15:04:58.239423+00:00",

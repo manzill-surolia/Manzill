@@ -22,16 +22,27 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
-| `breaking/` | `/breaking` | **Blank slate, pending rebuild.** This was a fully-Hindi live Jaipur news page written by a generator in this folder; the generator, its data, tests, spec, feeds and workflows have all been removed. What is left is `index.html` as an **empty styled skeleton** — the stylesheet and the section structure, filled with placeholder text — plus `favicon.svg` and the 13 published daily archive pages under `breaking/2026/`. The page carries `robots: noindex` and is kept out of the sitemap until it has real content. The Groq API keys stay in Settings → Secrets. |
-| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), and `requirements.txt` (stdlib only; just `tzdata`). |
-| `.github/workflows/` | — | `sitemap.yml`. |
+| `breaking/` | `/breaking` | **Live Hindi Jaipur accountability news**, regenerated hourly by `scripts/breaking/`. Holds the generated `index.html`, `archive/index.html`, `rss.xml`, `news-sitemap.xml`, `og.png`, `favicon.svg`, `icon-512.png`, and the dated snapshots under `breaking/2026/`. Groq API keys live in Settings → Secrets. |
+| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` (the breaking-news generator's CLIs), the `breaking/` package, and `requirements.txt` (stdlib only; just `tzdata`). |
+| `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
 ## How it builds & deploys
 
 - **Static pages:** no build step — GitHub Pages serves the committed files from the default
   branch (`main`) at `www.manzill.com`. Editing an `.html` file and merging to `main` publishes it.
-- **The generator runs in CI and commits its output:**
+- **The generators run in CI and commit their output:**
+  - `scripts/build_breaking.py` → `.github/workflows/breaking.yml` (hourly at `11 * * * *`,
+    i.e. :41 IST). Fetches the Jaipur feeds in `scripts/breaking/data/feeds.json`, asks Groq to
+    pick the story that most badly indicts government/police/administration and to write it in
+    Hindi, **validates every generated claim against its cited sources**, and commits
+    `breaking/index.html` + `rss.xml` + `news-sitemap.xml` + `og.png` + `state.json`.
+    A run that finds nothing usable is a success: it refreshes the `अंतिम जाँच` stamp and leaves
+    the published story alone.
+  - `scripts/build_breaking_archive.py` → `.github/workflows/breaking-archive.yml`
+    (`30 6 * * *` = **12:00 IST**). Freezes the live page as `breaking/YYYY/MM/DD/index.html`,
+    rebuilds `breaking/archive/`, the feeds and the root sitemap. It runs `build_sitemap.py`
+    itself because its own `GITHUB_TOKEN` commit cannot trigger `sitemap.yml`.
   - `scripts/build_sitemap.py` → `.github/workflows/sitemap.yml` (push to any `**/index.html`,
     daily cron, or dispatch). Auto-discovers routes (**any folder containing `index.html`**;
     `EXCLUDE_DIRS = {.github, scripts, docs, node_modules}`, `REDIRECT_SLUGS` — retired paths that
@@ -65,11 +76,23 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `location.replace(...)`) and add `<old>` to `REDIRECT_SLUGS` in `build_sitemap.py` so the stub
   stays out of the sitemap. GitHub Pages can't server-redirect, so the stub is what preserves
   already-shared links.
-- **Edit the breaking page:** nothing generates it any more, so edit `breaking/index.html`
-  directly. Keep the `<style>` block and the section structure intact — they are the whole point
-  of what was kept — and when the page has real content again, drop its `robots: noindex` meta and
-  remove `"breaking"` from `UNLISTED_SLUGS` in `build_sitemap.py`. The 13 dated pages under
-  `breaking/2026/` are frozen published snapshots; leave them alone.
+- **Never hand-edit `breaking/index.html`** — the hourly workflow overwrites it. Change
+  `scripts/breaking/templates/page.html` instead, and bump `RENDER_VERSION` in
+  `scripts/breaking/config.py` so the next run re-renders even on a quiet news hour.
+- **`scripts/breaking/templates/style.css` is a contract.** It is the stylesheet the section
+  structure was written against, and a unit test asserts every rendered page carries it
+  byte-for-byte. Change it only together with the markup that depends on it.
+- **Tune the news, not the code:** feed queries and outlet URLs live in
+  `scripts/breaking/data/feeds.json`. Outlets are tier `probe` until verified — run
+  `python scripts/build_breaking.py --probe-feeds` from a `workflow_dispatch` (a runner has real
+  internet; most dev sandboxes do not), then promote what answers and delete what does not.
+- **The dated pages under `breaking/2026/` are frozen published snapshots; leave them alone.**
+  They predate this generator and do not satisfy today's page contract, so
+  `check_breaking_page.py` detects them by the absent `<!--CHECKED-->` anchor and holds them to
+  a reduced skeleton check instead.
+- **`/breaking` enters the sitemap by itself.** `build_sitemap.py` skips any page declaring
+  `robots: noindex`, so the placeholder stays out and the real page is listed the moment the
+  generator first writes one — there is no manual flip to remember.
 
 ## Conventions & other gotchas
 
@@ -77,8 +100,17 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `sitemap.yml` also has a daily cron.
 - `sitemap.yml` commits under a narrow `git add` path (`sitemap.xml`) and only when something
   changed, so quiet runs produce no commits.
-- The `/breaking` page is **fully-Hindi** (Devanagari only) — keep placeholder and future copy in
-  Devanagari.
+- The `/breaking` page is **fully-Hindi** (Devanagari only) — keep all copy in Devanagari.
+  Outlet names are the deliberate exception: an unrecognised outlet keeps its Latin name rather
+  than being mangled by a character-level transliteration.
+- **The editorial line is enforced in code, not in the prompt.** `scripts/breaking/validate.py`
+  drops any claim whose numbers are not in its cited sources, drops any fact with no citation,
+  and **rejects the whole response** if an allegation appears without an attributing phrase.
+  Accountability items must be phrased as questions. Weakening these turns a sourced news page
+  into an unsourced one — do not relax them to get more copy onto the page.
+- The breaking workflows share a `breaking` concurrency group so the hourly run and the daily
+  snapshot queue instead of racing. Both rebase-and-retry on push, because a PR merging
+  mid-run would otherwise fail the job and open a spurious "page is frozen" issue.
 
 ## Local dev / testing
 
@@ -86,3 +118,12 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 - Preview statically: `python -m http.server` from the repo root, then open the routes above.
 - Sitemap: `python scripts/build_sitemap.py` (deterministic — no-op when nothing changed; needs a
   full, non-shallow clone for correct `lastmod` values).
+- Breaking-news tests: `cd scripts && python -m unittest discover -s breaking/tests -t .`
+- Breaking-news offline build (no network, no API key — uses fixture feeds and fixture Groq
+  responses): `python scripts/build_breaking.py --offline --out /tmp/preview`
+- Page contract: `python scripts/check_breaking_page.py --all`
+
+Note that most dev sandboxes cannot reach `news.google.com` or `api.groq.com` at all, which is
+why the offline path exists and why the network path is proven with a `workflow_dispatch` run
+(`dry_run: true` builds against the real feeds and real Groq, commits nothing, and uploads the
+page as an artifact).

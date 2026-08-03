@@ -1,0 +1,296 @@
+"""Prompt and schema construction. No transport, so this file is unit-testable.
+
+Two passes:
+
+* **editor** — English, terse. Picks the lead and partitions the candidates into
+  events. Its job is editorial judgement, not prose.
+* **writer** — Hindi. Turns one event's evidence into the page's copy.
+
+The single most important structural decision here is that the *beat gate comes
+before the freshness signals* in the editor prompt, and that freshness is
+presented as data rather than as an instruction. Ordering it the other way round
+makes the model optimise for "newest" and quietly lead the page with a press
+conference while a genuine accountability story sits below it.
+
+The second is field ordering in the writer schema. Whatever sits last is what
+disappears when a generation runs out of room, so the sections that have the
+worst track record of surviving are generated first.
+"""
+
+from __future__ import annotations
+
+import json
+
+from . import config
+from .hindi import hindi_datetime
+from .util import truncate
+
+# --------------------------------------------------------------------------- #
+# Editor pass
+# --------------------------------------------------------------------------- #
+EDITOR_SYSTEM = """\
+You are the night editor of a Hindi accountability newsroom in Jaipur, Rajasthan.
+
+Your ONLY job is to choose which story leads the front page, and to group the
+candidate list into distinct real-world events.
+
+THE BEAT — this is a gate, not a preference. A story may lead ONLY if the
+subject of the story is the STATE failing, abusing power, or being held to
+account. Concretely, one of:
+  corruption      — bribery, kickbacks, embezzlement, tender or contract rigging,
+                    an ACB trap, misuse of public funds
+  negligence      — a public body's failure or dereliction that harmed people:
+                    collapses, deaths in public facilities, unsafe public works
+  state_excess    — police or administrative excess: custodial harm, lathicharge,
+                    illegal detention, refusal to register a complaint, demolition
+                    without process
+  service_failure — the state failing to deliver: water, power, sewage, roads,
+                    hospitals, schools, transport
+  citizen_demand  — organised public pressure ON the state: protest, dharna,
+                    gherao, strike, hunger strike, a memorandum of demands
+  oversight       — a court, auditor, ombudsman, commission or RTI finding acting
+                    against a public body
+
+If NO candidate meets that bar, return index -1 and beat "none". Returning -1 is
+a correct, expected answer on a quiet day. Never stretch a story to fit.
+
+DISQUALIFIED, no matter how prominent or how recent:
+  * inaugurations, launches, foundation stones, ribbon-cuttings, awards,
+    felicitations, anniversaries, festivals
+  * government announcements, schemes and achievements reported approvingly
+  * party organisational news, internal politics, election strategy meetings
+  * crime with no state failure in it (a private assault, a family dispute,
+    a road accident with no negligence angle)
+  * demands aimed at private individuals, celebrities or other citizens rather
+    than at the state
+  * sport, entertainment, astrology, weather, markets
+
+SEVERITY, 0-10 — how badly this indicts public power:
+  9-10  deaths or grave harm directly caused by state action or failure;
+        corruption proven at scale
+  7-8   an arrest or a formal finding against officials; sustained mass protest;
+        a court holding a public body in contempt
+  5-6   a credible allegation with named institutions; an ordered inquiry;
+        a service collapse affecting a whole locality
+  3-4   a complaint or a small localised failure
+  0-2   nothing much is being alleged against anyone
+
+ORDERING, applied ONLY among stories that already passed the gate: prefer higher
+severity; then more corroborating outlets; then the more recent story. Freshness
+never promotes a story through the gate.
+
+GROUPING: partition EVERY candidate index into events. Two headlines describing
+the same incident belong together even when one is Hindi and the other English,
+or when they use different numbers. A candidate that stands alone gets its own
+single-element group.
+
+Reply with JSON only."""
+
+EDITOR_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["index", "beat", "severity", "why", "groups"],
+    "properties": {
+        "index": {"type": "integer",
+                  "description": "candidate index to lead with, or -1 for none"},
+        "beat": {"type": "string",
+                 "enum": list(config.BEATS) + ["none"]},
+        "severity": {"type": "integer", "minimum": 0, "maximum": 10},
+        "why": {"type": "string",
+                "description": "one short English clause naming who failed"},
+        "groups": {"type": "array",
+                   "items": {"type": "array", "items": {"type": "integer"}}},
+    },
+}
+
+
+def editor_user(candidates) -> str:
+    """`candidates` is a list of (cluster, signals) pairs, already ranked."""
+    lines = ["CANDIDATES (index | headline | outlets | signals):", ""]
+    for index, (cluster, sig) in enumerate(candidates):
+        lead = cluster.lead
+        outlets = ", ".join(cluster.outlets[:3]) or "—"
+        lines.append(
+            f"[{index}] {truncate(lead.title, 190)}\n"
+            f"     outlets: {outlets} ({sig['reports']} reports)\n"
+            f"     signals: age={sig['age_h']}h new_6h={sig['new_6h']} "
+            f"local={sig['local']} background_only={sig['archival']}"
+        )
+    lines += [
+        "",
+        "Choose the lead index under the beat gate, then partition every index "
+        "above into events.",
+    ]
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- #
+# Writer pass
+# --------------------------------------------------------------------------- #
+WRITER_SYSTEM = """\
+आप जयपुर के एक हिंदी समाचार डेस्क के वरिष्ठ संवाददाता हैं। आपका बीट है — सरकार,
+प्रशासन और पुलिस की जवाबदेही।
+
+आपको नीचे EVIDENCE नाम की सूची दी जाएगी। **वही सूची आपके लिए दुनिया के सारे तथ्य
+हैं।** उसके बाहर का एक भी तथ्य, नाम, आँकड़ा, तारीख, समय या रकम आप नहीं लिख सकते।
+अगर कोई बात EVIDENCE में नहीं है तो वह बात पेज पर नहीं जाएगी — चाहे आप उसे सच
+मानते हों।
+
+लहजा: तीखा लेकिन तथ्यपरक। सवाल पूछिए, आरोप मत लगाइए।
+  * हर आरोप, दावे या माँग के साथ स्रोत बताइए — "पुलिस के अनुसार", "याचिका में कहा
+    गया", "प्रदर्शनकारियों ने आरोप लगाया", "रिपोर्ट के मुताबिक"।
+  * बिना स्रोत के किसी व्यक्ति या संस्था को दोषी मत ठहराइए।
+  * अपनी राय, सलाह या भविष्यवाणी मत लिखिए।
+  * जवाबदेही के सवाल संस्थाओं और पदों से पूछिए (नगर निगम, जेडीए, पुलिस आयुक्तालय,
+    संबंधित विभाग), किसी नामज़द व्यक्ति से नहीं।
+
+भाषा: पूरी तरह देवनागरी हिंदी। अंग्रेज़ी शब्द तभी, जब कोई हिंदी शब्द न हो।
+
+हर फ़ील्ड कैसे लिखें:
+  lead_headline  एक पंक्ति, 12-18 शब्द। कौन-सी संस्था, क्या चूक। सनसनी नहीं।
+  analysis       120-180 शब्द का एक अनुच्छेद — क्या हुआ, किसने क्या कहा, अब कहाँ
+                 अटका है।
+  key_facts      4-6 छोटे तथ्य। हर तथ्य के साथ उसका evidence_ids।
+  developments   3-6 घटनाक्रम, नया सबसे पहले। हर एक के साथ evidence_ids।
+                 date_label में या तो EVIDENCE में दिया गया समय लिखिए, या इनमें से
+                 कोई एक: पृष्ठभूमि / घटना के बाद / जाँच के दौरान / अब तक /
+                 ताज़ा स्थिति / आगे। **मनगढ़ंत समय कभी नहीं।**
+  accountability_questions
+                 3-5 सवाल। हर वाक्य प्रश्नवाचक हो और '?' पर ख़त्म हो। यही इस पेज
+                 की धार है — तथ्यों से जो सवाल बनते हैं, वे पूछिए।
+  what_next      2-3 वाक्य — आगे किस तारीख़, सुनवाई, रिपोर्ट या कार्रवाई पर नज़र
+                 रखनी है।
+  sources_hi     हर स्रोत लेख का हिंदी शीर्षक और एक पंक्ति का सार, उसके evidence id
+                 के साथ।
+
+सिर्फ़ JSON लौटाइए।"""
+
+# Field order is load-bearing: a truncated generation loses whatever comes last,
+# so the sections that historically vanish are asked for first.
+WRITER_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["accountability_questions", "developments", "other_stories",
+                 "key_facts", "sources_hi", "analysis", "lead_headline",
+                 "what_next"],
+    "properties": {
+        "accountability_questions": {
+            "type": "array", "items": {"type": "string"}},
+        "developments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["date_label", "text", "evidence_ids"],
+                "properties": {
+                    "date_label": {"type": "string"},
+                    "text": {"type": "string"},
+                    "evidence_ids": {"type": "array", "items": {"type": "integer"}},
+                },
+            }},
+        "other_stories": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "headline", "summary"],
+                "properties": {
+                    "id": {"type": "integer"},
+                    "headline": {"type": "string"},
+                    "summary": {"type": "string"},
+                },
+            }},
+        "key_facts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["text", "evidence_ids"],
+                "properties": {
+                    "text": {"type": "string"},
+                    "evidence_ids": {"type": "array", "items": {"type": "integer"}},
+                },
+            }},
+        "sources_hi": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "title", "summary"],
+                "properties": {
+                    "id": {"type": "integer"},
+                    "title": {"type": "string"},
+                    "summary": {"type": "string"},
+                },
+            }},
+        "analysis": {"type": "string"},
+        "lead_headline": {"type": "string"},
+        "what_next": {"type": "string"},
+    },
+}
+
+TAIL_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["accountability_questions", "what_next"],
+    "properties": {
+        "accountability_questions": {"type": "array", "items": {"type": "string"}},
+        "what_next": {"type": "string"},
+    },
+}
+
+
+def evidence_block(items, *, start: int = 0) -> str:
+    lines = []
+    for offset, item in enumerate(items):
+        stamp = hindi_datetime(item.published) if item.published else "समय उपलब्ध नहीं"
+        outlet = item.outlet_hi or "स्रोत अज्ञात"
+        summary = truncate(item.summary, 260)
+        lines.append(f"[{start + offset}] {truncate(item.title, 220)}\n"
+                     f"     स्रोत: {outlet} · समय: {stamp}"
+                     + (f"\n     सार: {summary}" if summary else ""))
+    return "\n".join(lines)
+
+
+def writer_user(evidence, others, *, history=None, beat: str = "",
+                why: str = "") -> str:
+    parts = []
+    if beat or why:
+        parts.append(f"संपादकीय दिशा: बीट={beat or '—'} · {why or '—'}\n")
+
+    parts.append("EVIDENCE — मुख्य खबर के स्रोत लेख:\n")
+    parts.append(evidence_block(evidence))
+
+    if others:
+        parts.append("\n\nOTHER — 'यह भी ब्रेकिंग' के लिए अलग खबरें "
+                     "(इनका मुख्य खबर से कोई संबंध नहीं):\n")
+        parts.append(evidence_block(others, start=len(evidence)))
+
+    if history:
+        parts.append("\n\nपहले से प्रकाशित घटनाक्रम — इन्हें दोहराइए मत, सिर्फ़ नया "
+                     "जोड़िए:\n")
+        for point in history[:8]:
+            parts.append(f"  · {point.get('date_label') or '—'} — "
+                         f"{truncate(point.get('text', ''), 150)}")
+
+    parts.append(
+        "\n\nअब ऊपर दिए गए EVIDENCE के आधार पर पेज लिखिए। हर key_fact और हर "
+        "development में evidence_ids ज़रूर दीजिए। other_stories में सिर्फ़ OTHER "
+        "सूची के id इस्तेमाल कीजिए। EVIDENCE से बाहर कुछ मत जोड़िए।")
+    return "".join(parts)
+
+
+def tail_user(analysis: str, facts, evidence) -> str:
+    fact_lines = "\n".join(f"  · {f}" for f in facts[:8])
+    return (f"मुख्य खबर का विवरण:\n{analysis}\n\n"
+            f"मुख्य तथ्य:\n{fact_lines}\n\n"
+            f"स्रोत:\n{evidence_block(evidence[:6])}\n\n"
+            "इन्हीं तथ्यों के आधार पर 3-5 जवाबदेही के सवाल (हर एक '?' पर ख़त्म) "
+            "और 2-3 वाक्य का 'आगे क्या' लिखिए। कोई नया तथ्य मत जोड़िए। "
+            "सिर्फ़ JSON लौटाइए।")
+
+
+def schema_json(schema: dict) -> str:
+    """Human-readable schema, appended to the prompt when the model is running
+    in plain json_object mode and has no structured-output contract to lean on."""
+    return json.dumps(schema, ensure_ascii=False, indent=2)

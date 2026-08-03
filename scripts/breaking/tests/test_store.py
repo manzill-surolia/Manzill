@@ -1,0 +1,212 @@
+"""Timeline accumulation, dedup, downsampling and rollover."""
+
+from __future__ import annotations
+
+import unittest
+from datetime import timedelta
+
+from breaking import config, store
+from breaking.util import iso, now_utc, parse_iso
+
+from . import support
+
+
+def dev(key: str, text: str, hours_ago: float, label: str = "जाँच के दौरान",
+        source: str = "") -> dict:
+    return {"key": key, "date_label": label, "text": text, "source_hi": source,
+            "at": iso(now_utc() - timedelta(hours=hours_ago))}
+
+
+class TimelineTest(unittest.TestCase):
+    def test_developments_accumulate_across_runs(self):
+        first = store.merge_developments([], [dev("a", "पहला अपडेट", 3)])
+        second = store.merge_developments(first, [dev("b", "दूसरा अपडेट", 1)])
+        self.assertEqual([d["key"] for d in second], ["b", "a"])
+
+    def test_duplicates_do_not_stack(self):
+        stored = store.merge_developments([], [dev("a", "पहला अपडेट", 3)])
+        again = store.merge_developments(stored, [dev("a", "पहला अपडेट", 3)])
+        self.assertEqual(len(again), 1)
+
+    def test_a_settled_step_never_re_dates_itself(self):
+        """Re-dating every hour would churn the page and lie about when
+        something happened."""
+        original = dev("a", "पहला अपडेट", 6, label="पृष्ठभूमि")
+        stored = store.merge_developments([], [original])
+        later = dict(original, at=iso(now_utc()), date_label="ताज़ा स्थिति")
+        merged = store.merge_developments(stored, [later])
+        self.assertEqual(merged[0]["at"], original["at"])
+        self.assertEqual(merged[0]["date_label"], "पृष्ठभूमि")
+
+    def test_a_missing_source_is_filled_in_later(self):
+        stored = store.merge_developments([], [dev("a", "अपडेट", 3, source="")])
+        merged = store.merge_developments(
+            stored, [dev("a", "अपडेट", 3, source="पत्रिका")])
+        self.assertEqual(merged[0]["source_hi"], "पत्रिका")
+
+    def test_newest_first(self):
+        points = store.merge_developments([], [dev("a", "पुराना", 10),
+                                               dev("b", "नया", 1),
+                                               dev("c", "बीच का", 5)])
+        self.assertEqual([p["key"] for p in points], ["b", "c", "a"])
+
+    def test_the_timeline_is_capped_but_keeps_its_origin(self):
+        fresh = [dev(f"k{i}", f"अपडेट {i}", i) for i in range(40)]
+        points = store.merge_developments([], fresh)
+        self.assertLessEqual(len(points), config.TIMELINE_MAX)
+        # Plain truncation would keep only the newest and throw away where the
+        # story started, which is what a late arrival most needs.
+        ages = [(now_utc() - parse_iso(p["at"])).total_seconds() / 3600
+                for p in points]
+        self.assertGreater(max(ages), config.TIMELINE_RECENT + 4)
+
+    def test_points_far_older_than_the_story_are_dropped(self):
+        points = store.merge_developments(
+            [], [dev("new", "आज का अपडेट", 1),
+                 dev("ancient", "बहुत पुरानी बात", 24 * (config.ARC_SPAN_DAYS + 5))])
+        self.assertEqual([p["key"] for p in points], ["new"])
+
+    def test_repeated_labels_never_cost_us_a_development(self):
+        """Sourced content outranks label variety: five steps that all say
+        'जाँच के दौरान' are five steps, not two."""
+        fresh = [dev(f"k{i}", f"अपडेट {i}", i + 1, label="जाँच के दौरान")
+                 for i in range(5)]
+        points = store.merge_developments([], fresh)
+        self.assertEqual(len(points), 5)
+
+    def test_undated_points_sort_to_the_bottom(self):
+        undated = {"key": "u", "date_label": "पृष्ठभूमि", "text": "पृष्ठभूमि",
+                   "source_hi": "", "at": None}
+        points = store.merge_developments([], [undated, dev("a", "नया", 1)])
+        self.assertEqual(points[-1]["key"], "u")
+
+
+class RolloverTest(unittest.TestCase):
+    def setUp(self):
+        self.now = now_utc()
+
+    def lead(self, *, age: float, quiet: float, severity: int = 6) -> dict:
+        return {"id": "current01", "severity": severity,
+                "started_at": iso(self.now - timedelta(hours=age)),
+                "newest_evidence_at": iso(self.now - timedelta(hours=quiet))}
+
+    def test_no_lead_always_rolls(self):
+        rolled, _ = store.should_rollover(None, "new", 5, now=self.now)
+        self.assertTrue(rolled)
+
+    def test_the_same_story_never_rolls(self):
+        rolled, why = store.should_rollover(
+            self.lead(age=10, quiet=9), "current01", 9, now=self.now)
+        self.assertFalse(rolled)
+        self.assertEqual(why, "same story")
+
+    def test_a_fresh_story_holds_the_page(self):
+        """The failure this exists to prevent: a model re-picking the same
+        story hour after hour with no new reporting behind it."""
+        rolled, why = store.should_rollover(
+            self.lead(age=2, quiet=1), "other01", 6, now=self.now)
+        self.assertFalse(rolled, why)
+
+    def test_a_materially_worse_story_takes_over_immediately(self):
+        rolled, why = store.should_rollover(
+            self.lead(age=1, quiet=0.5, severity=5), "other01", 9, now=self.now)
+        self.assertTrue(rolled)
+        self.assertIn("severity", why)
+
+    def test_a_story_that_stopped_developing_is_replaced(self):
+        rolled, why = store.should_rollover(
+            self.lead(age=5, quiet=config.LEAD_STALE_HOURS + 1), "other01", 5,
+            now=self.now)
+        self.assertTrue(rolled)
+        self.assertIn("no new reporting", why)
+
+    def test_nothing_leads_past_the_hard_ceiling(self):
+        rolled, why = store.should_rollover(
+            self.lead(age=config.LEAD_HARD_HOURS + 1, quiet=0.2, severity=10),
+            "other01", 4, now=self.now)
+        self.assertTrue(rolled)
+
+    def test_a_long_running_lead_yields_after_the_soft_limit(self):
+        rolled, _ = store.should_rollover(
+            self.lead(age=config.LEAD_MAX_HOURS + 0.5, quiet=0.5), "other01", 6,
+            now=self.now)
+        self.assertTrue(rolled)
+
+    def test_retiring_a_lead_records_it_in_the_story_log(self):
+        state = support.sample_state()
+        store.retire_lead(state, self.now)
+        self.assertEqual(len(state["story_log"]), 1)
+        self.assertEqual(state["story_log"][0]["id"], "seedstory01")
+        self.assertTrue(state["story_log"][0]["led_to"])
+
+
+class QuietHourTest(unittest.TestCase):
+    def test_an_unchanged_corpus_short_circuits_the_run(self):
+        state = support.sample_state(hours_ago=0.5)
+        items = support.load_items()
+        state["feed_hash"] = store.feed_hash(items)
+        quiet, why = store.is_quiet(state, items)
+        self.assertTrue(quiet, why)
+
+    def test_changed_feeds_wake_the_run_up(self):
+        state = support.sample_state(hours_ago=0.5)
+        state["feed_hash"] = "something-else"
+        quiet, why = store.is_quiet(state, support.load_items())
+        self.assertFalse(quiet)
+        self.assertIn("feeds changed", why)
+
+    def test_a_stale_page_is_regenerated_even_with_no_new_items(self):
+        state = support.sample_state(hours_ago=config.MAX_STALE_HOURS + 1)
+        items = support.load_items()
+        state["feed_hash"] = store.feed_hash(items)
+        quiet, why = store.is_quiet(state, items)
+        self.assertFalse(quiet)
+        self.assertIn("old", why)
+
+    def test_a_template_change_forces_a_re_render(self):
+        state = support.sample_state(hours_ago=0.5)
+        items = support.load_items()
+        state["feed_hash"] = store.feed_hash(items)
+        state["render_version"] = "0"
+        quiet, why = store.is_quiet(state, items)
+        self.assertFalse(quiet)
+        self.assertIn("render version", why)
+
+
+class PruneTest(unittest.TestCase):
+    def test_old_seen_urls_are_forgotten(self):
+        now = now_utc()
+        state = store.empty_state()
+        state["seen"] = {
+            "fresh": iso(now - timedelta(days=1)),
+            "stale": iso(now - timedelta(days=config.SEEN_RETENTION_DAYS + 2)),
+        }
+        store.prune_seen(state, now)
+        self.assertEqual(list(state["seen"]), ["fresh"])
+
+    def test_mark_seen_counts_only_new_items(self):
+        state = store.empty_state()
+        items = support.load_items()
+        self.assertEqual(store.mark_seen(state, items), len(items))
+        self.assertEqual(store.mark_seen(state, items), 0)
+
+    def test_state_round_trips_through_disk(self):
+        import tempfile
+        from pathlib import Path
+        state = support.sample_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json"
+            store.save(state, path)
+            self.assertEqual(store.load(path)["lead"]["id"], "seedstory01")
+
+    def test_a_corrupt_state_file_falls_back_to_empty(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json"
+            path.write_text("{not json", encoding="utf-8")
+            self.assertIsNone(store.load(path)["lead"])
+
+
+if __name__ == "__main__":
+    unittest.main()

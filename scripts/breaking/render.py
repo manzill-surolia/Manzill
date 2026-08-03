@@ -1,0 +1,430 @@
+"""HTML rendering.
+
+Templates carry `{{SLOT}}` tokens and are filled with `str.replace`. That choice
+is deliberate: the stylesheet the page structure was written against survives as
+*literal text in a file* (`templates/style.css`) rather than as a Python string
+that a reformat could perturb, and the templates stay openable in a browser.
+
+Every value that came from a feed or from a model goes through `esc()`.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime
+
+from . import config
+from .hindi import hindi_date, hindi_datetime, hindi_day_label
+from .util import (esc, iso, ld_json, now_utc, parse_iso, safe_url, to_ist,
+                   truncate)
+
+_TOKEN_RE = re.compile(r"\{\{[A-Z_]+\}\}")
+
+
+def _template(name: str) -> str:
+    return (config.TEMPLATES / name).read_text(encoding="utf-8")
+
+
+def _style() -> str:
+    # rstrip: the file keeps a trailing newline, the template supplies its own.
+    return _template("style.css").rstrip("\n")
+
+
+def fill(template: str, slots: dict) -> str:
+    for key, value in slots.items():
+        template = template.replace("{{" + key + "}}", value)
+    return template
+
+
+def unfilled(html: str) -> list[str]:
+    return sorted(set(_TOKEN_RE.findall(html)))
+
+
+# --------------------------------------------------------------------------- #
+# Head
+# --------------------------------------------------------------------------- #
+def _meta(name: str, content: str, *, prop: bool = False) -> str:
+    attr = "property" if prop else "name"
+    return f'    <meta {attr}="{name}" content="{esc(content)}">'
+
+
+def head_meta(*, title: str, description: str, canonical: str, og_image: str,
+              mode: str, published: datetime | None = None,
+              modified: datetime | None = None,
+              prev_url: str = "", next_url: str = "") -> str:
+    lines = [
+        '    <meta name="robots" content="index, follow, max-image-preview:large, '
+        'max-snippet:-1">',
+        '    <meta name="theme-color" content="#b71c1c">',
+    ]
+    if mode == "live":
+        # Only the live page auto-refreshes. A frozen archive page reloading
+        # forever is pointless churn for the reader and a bad signal for
+        # crawlers.
+        lines.append('    <meta http-equiv="refresh" '
+                     f'content="{config.LIVE_REFRESH_SECONDS}">')
+    lines += [
+        "",
+        f"    <title>{esc(title)}</title>",
+        _meta("description", description),
+        _meta("keywords", "जयपुर न्यूज़, ब्रेकिंग न्यूज़, जयपुर ब्रेकिंग न्यूज़, "
+                          "राजस्थान न्यूज़, जयपुर आज, हिंदी न्यूज़, जयपुर जवाबदेही"),
+        _meta("news_keywords", "जयपुर, जयपुर न्यूज़, राजस्थान, ब्रेकिंग न्यूज़, "
+                               "प्रशासन, जवाबदेही, हिंदी न्यूज़"),
+        _meta("author", "जयपुर न्यूज़"),
+        "",
+        f'    <link rel="canonical" href="{esc(canonical)}">',
+        '    <link rel="icon" href="/breaking/favicon.svg" type="image/svg+xml">',
+        '    <link rel="apple-touch-icon" href="/breaking/icon-512.png">',
+        '    <link rel="alternate" type="application/rss+xml" '
+        'title="जयपुर न्यूज़ — ब्रेकिंग" href="/breaking/rss.xml">',
+    ]
+    if prev_url:
+        lines.append(f'    <link rel="prev" href="{esc(prev_url)}">')
+    if next_url:
+        lines.append(f'    <link rel="next" href="{esc(next_url)}">')
+
+    lines += [
+        "",
+        _meta("og:type", "article" if mode == "archive" else "website", prop=True),
+        _meta("og:site_name", "जयपुर न्यूज़", prop=True),
+        _meta("og:locale", "hi_IN", prop=True),
+        _meta("og:title", title, prop=True),
+        _meta("og:description", description, prop=True),
+        _meta("og:url", canonical, prop=True),
+        _meta("og:image", og_image, prop=True),
+        _meta("og:image:width", "1200", prop=True),
+        _meta("og:image:height", "630", prop=True),
+        _meta("og:image:alt", title, prop=True),
+    ]
+    if published:
+        lines.append(_meta("article:published_time", iso(published), prop=True))
+    if modified:
+        lines.append(_meta("article:modified_time", iso(modified), prop=True))
+    lines += [
+        _meta("twitter:card", "summary_large_image"),
+        _meta("twitter:title", title),
+        _meta("twitter:description", description),
+        _meta("twitter:image", og_image),
+    ]
+    return "\n".join(lines)
+
+
+def _organisation() -> dict:
+    return {
+        "@type": "NewsMediaOrganization",
+        "name": config.PUBLICATION_NAME,
+        "url": config.BREAKING_URL,
+        "inLanguage": "hi-IN",
+        "logo": {"@type": "ImageObject",
+                 "url": f"{config.SITE}/breaking/icon-512.png",
+                 "width": 512, "height": 512},
+        "image": f"{config.SITE}/breaking/og.png",
+        "description": "जयपुर और राजस्थान की जवाबदेही से जुड़ी ताज़ा खबरें हिंदी में।",
+    }
+
+
+def _breadcrumbs(extra: tuple[str, str] | None = None) -> dict:
+    items = [
+        {"@type": "ListItem", "position": 1, "name": "ब्रेकिंग जयपुर न्यूज़",
+         "item": config.BREAKING_URL},
+        {"@type": "ListItem", "position": 2, "name": "पुरालेख",
+         "item": config.ARCHIVE_URL},
+    ]
+    if extra:
+        items.append({"@type": "ListItem", "position": 3,
+                      "name": extra[0], "item": extra[1]})
+    return {"@type": "BreadcrumbList", "itemListElement": items}
+
+
+def build_jsonld(lead: dict, *, mode: str, canonical: str, og_image: str,
+                 timeline: list[dict], generated: datetime,
+                 day_label: str = "") -> str:
+    started = parse_iso(lead.get("started_at")) or generated
+    headline = lead.get("headline") or "ब्रेकिंग जयपुर न्यूज़"
+    description = truncate(lead.get("analysis") or "", 280)
+
+    common = {
+        "headline": headline,
+        "description": description,
+        "url": canonical,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+        "inLanguage": "hi-IN",
+        "image": [og_image],
+        "isAccessibleForFree": True,
+        "about": {"@type": "Place", "name": "जयपुर, राजस्थान, भारत"},
+        "publisher": {"@type": "NewsMediaOrganization",
+                      "name": config.PUBLICATION_NAME,
+                      "url": config.BREAKING_URL},
+        "author": {"@type": "Organization", "name": config.PUBLICATION_NAME,
+                   "url": config.BREAKING_URL},
+    }
+
+    if mode == "archive":
+        # A frozen page is an article, not a live blog. Dating it as one stops
+        # it competing with the live page for the same coverage window.
+        article = dict(common, **{
+            "@type": "NewsArticle",
+            "datePublished": iso(generated),
+            "dateModified": iso(generated),
+            "articleSection": "जयपुर",
+        })
+        graph = [_organisation(), article,
+                 _breadcrumbs((day_label or "पुरालेख", canonical))]
+    else:
+        updates = []
+        for point in timeline[:12]:
+            at = parse_iso(point.get("at")) or generated
+            updates.append({
+                "@type": "BlogPosting",
+                "headline": truncate(point.get("text", ""), 110),
+                "articleBody": point.get("text", ""),
+                # Each update carries its own timestamp. Stamping them all with
+                # the render instant would claim a multi-day arc happened in one
+                # microsecond.
+                "datePublished": iso(at),
+            })
+        live = dict(common, **{
+            "@type": "LiveBlogPosting",
+            "datePublished": iso(started),
+            "dateModified": iso(generated),
+            "coverageStartTime": iso(started),
+            "coverageEndTime": iso(generated),
+            "liveBlogUpdate": updates,
+        })
+        graph = [_organisation(), live, _breadcrumbs()]
+
+    return ld_json({"@context": "https://schema.org", "@graph": graph})
+
+
+# --------------------------------------------------------------------------- #
+# Body fragments
+# --------------------------------------------------------------------------- #
+def timeline_html(points: list[dict]) -> str:
+    if not points:
+        return '          <li class="tl-item" style="--i:0"><time>—</time>' \
+               '<p>अभी इस खबर का कोई सत्यापित घटनाक्रम उपलब्ध नहीं है।</p></li>'
+    rows = []
+    for index, point in enumerate(points):
+        label = esc(point.get("date_label") or "—")
+        text = esc(point.get("text", ""))
+        source = point.get("source_hi") or ""
+        src_html = f'<span class="tl-src">{esc(source)}</span>' if source else ""
+        rows.append(f'          <li class="tl-item" style="--i:{index}">'
+                    f"<time>{label}</time><p>{text}</p>{src_html}</li>")
+    return "\n".join(rows)
+
+
+def facts_html(facts: list[dict] | list[str]) -> str:
+    rows = []
+    for fact in facts:
+        text = fact["text"] if isinstance(fact, dict) else fact
+        rows.append(f"          <li>{esc(text)}</li>")
+    return "\n".join(rows) or "          <li>अभी सत्यापित तथ्य उपलब्ध नहीं हैं।</li>"
+
+
+def questions_html(questions: list[str]) -> str:
+    rows = [f"          <li>{esc(q)}</li>" for q in questions]
+    return "\n".join(rows) or (
+        "          <li>इस खबर पर संबंधित विभाग की आधिकारिक प्रतिक्रिया अब तक "
+        "उपलब्ध क्यों नहीं है?</li>")
+
+
+def _card(url: str, title: str, summary: str, outlet: str, when: str) -> str:
+    href = safe_url(url)
+    info = []
+    if outlet:
+        info.append(f'<span class="src">{esc(outlet)}</span>')
+    if when:
+        if info:
+            info.append('<span class="dot"></span>')
+        info.append(f"<span>{esc(when)}</span>")
+    desc = f'<p class="desc">{esc(summary)}</p>' if summary else ""
+    inner = (f"<h3>{esc(title)}</h3>{desc}"
+             f'<div class="info">{"".join(info)}</div>')
+    if not href:
+        # A link we cannot vouch for renders as plain text rather than as a
+        # dead or unsafe anchor.
+        return f'          <div class="card-text fade-in">{inner}</div>'
+    return (f'          <div class="card-text fade-in">'
+            f'<a href="{href}" rel="nofollow noopener" target="_blank">{inner}</a></div>')
+
+
+def cards_html(cards: list[dict], *, empty: str) -> str:
+    rows = [_card(c.get("url", ""), c.get("title", ""), c.get("summary", ""),
+                  c.get("outlet", ""), c.get("when", "")) for c in cards]
+    if not rows:
+        return f'          <p class="empty-note">{esc(empty)}</p>'
+    return "\n".join(rows)
+
+
+def date_strip(*, mode: str, generated: datetime, archive_href: str = "/breaking/archive",
+               archive_label: str = "पुरालेख") -> str:
+    return (f"\n          <span>{esc(hindi_date(generated))}</span>"
+            f'\n          <a class="archive-link" href="{esc(archive_href)}">'
+            f"{esc(archive_label)}</a>\n        ")
+
+
+def livebar_actions(mode: str) -> str:
+    if mode == "archive":
+        return ('<a class="refresh-btn" href="/breaking">&#8635; ताज़ा ख़बर</a>')
+    return ('<button class="refresh-btn" type="button" onclick="location.reload()" '
+            'aria-label="रिफ्रेश">&#8635; रिफ्रेश</button>')
+
+
+# --------------------------------------------------------------------------- #
+# Pages
+# --------------------------------------------------------------------------- #
+def render_page(state: dict, *, mode: str = "live", slug: str = "",
+                prev_slug: str = "", next_slug: str = "") -> str:
+    """Render the live page or one dated snapshot from `state`."""
+    lead = state.get("lead") or {}
+    generated = parse_iso(state.get("generated_at")) or now_utc()
+    checked = parse_iso(state.get("checked_at"))
+    timeline = lead.get("developments") or []
+
+    if mode == "archive":
+        canonical = f"{config.SITE}/breaking/{slug}"
+        og_image = f"{config.SITE}/breaking/{slug}/og.png"
+        banner = "जयपुर ब्रेकिंग — सहेजा हुआ पन्ना"
+        day_label = hindi_day_label(generated)
+        strip = date_strip(mode=mode, generated=generated,
+                           archive_href="/breaking/archive", archive_label="पुरालेख")
+        note = ("यह पन्ना " + hindi_datetime(generated) +
+                " की स्थिति है — बाद के अपडेट इसमें शामिल नहीं हैं।")
+    else:
+        canonical = config.BREAKING_URL
+        og_image = f"{config.SITE}/breaking/og.png"
+        banner = "लाइव ब्रेकिंग न्यूज़"
+        day_label = ""
+        strip = date_strip(mode=mode, generated=generated)
+        note = "इसी खबर का सिलसिला — नवीनतम अपडेट सबसे ऊपर।"
+
+    headline = lead.get("headline") or "ब्रेकिंग जयपुर न्यूज़"
+    title = f"{headline} | ब्रेकिंग जयपुर न्यूज़"
+    description = truncate(lead.get("analysis") or
+                           "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में।", 200)
+
+    # "अंतिम जाँच" appears only when the bot checked more recently than the story
+    # changed, so a quiet hour reads as "checked, nothing new" instead of a
+    # frozen page. The element is absent otherwise — an empty span would render
+    # a stray middot from the .checked::before rule.
+    checked_html = ""
+    if mode == "live" and checked and (checked - generated).total_seconds() > 60:
+        checked_html = (f'<span class="checked">अंतिम जाँच '
+                        f"{esc(hindi_datetime(checked))}</span>")
+
+    sources = [dict(c, when=c.get("when", "")) for c in lead.get("sources", [])]
+
+    slots = {
+        "STYLE": _style(),
+        "HEAD_META": head_meta(
+            title=title, description=description, canonical=canonical,
+            og_image=og_image, mode=mode,
+            published=parse_iso(lead.get("started_at")) or generated,
+            modified=generated,
+            prev_url=f"{config.SITE}/breaking/{prev_slug}" if prev_slug else "",
+            next_url=f"{config.SITE}/breaking/{next_slug}" if next_slug else ""),
+        "LDJSON": build_jsonld(lead, mode=mode, canonical=canonical,
+                               og_image=og_image, timeline=timeline,
+                               generated=generated, day_label=day_label),
+        "BANNER_LABEL": esc(banner),
+        "DATE_STRIP": strip,
+        "UPDATED": esc(f"अंतिम अपडेट {hindi_datetime(generated)}"),
+        "CHECKED": checked_html,
+        "LIVEBAR_ACTIONS": livebar_actions(mode),
+        "HEADLINE": esc(headline),
+        "ANALYSIS": esc(lead.get("analysis", "")),
+        "UPDATE_COUNT": esc(f"{len(timeline)} घटनाक्रम") if timeline else "",
+        "TIMELINE": timeline_html(timeline),
+        "TIMELINE_NOTE": esc(note),
+        "KEY_FACTS": facts_html(lead.get("key_facts", [])),
+        "ACCOUNTABILITY": questions_html(lead.get("accountability_questions", [])),
+        "WHAT_NEXT": esc(lead.get("what_next") or
+                         "इस खबर पर आधिकारिक प्रतिक्रिया और आगे की कार्रवाई का "
+                         "इंतज़ार है।"),
+        "SOURCES": cards_html(sources, empty="स्रोत लेख अभी उपलब्ध नहीं हैं।"),
+        "OTHER_STORIES": cards_html(state.get("other_stories", []),
+                                    empty="इस समय जयपुर से कोई अन्य ब्रेकिंग खबर नहीं।"),
+        "YEAR": str(to_ist(generated).year),
+    }
+    return fill(_template("page.html"), slots)
+
+
+CHECKED_RE = re.compile(r"<!--CHECKED-->.*?<!--/CHECKED-->", re.S)
+
+
+def refresh_checked(html: str, checked: datetime, generated: datetime) -> str | None:
+    """Rewrite only the 'अंतिम जाँच' stamp on an already-published page.
+
+    This is the keep-the-last-page path. Returns None when the anchor is missing
+    (an externally-edited page), because blindly regexing someone else's HTML is
+    how a good page becomes a broken one.
+    """
+    if not CHECKED_RE.search(html):
+        return None
+    inner = ""
+    if (checked - generated).total_seconds() > 60:
+        inner = (f'<span class="checked">अंतिम जाँच '
+                 f"{esc(hindi_datetime(checked))}</span>")
+    return CHECKED_RE.sub(f"<!--CHECKED-->{inner}<!--/CHECKED-->", html, count=1)
+
+
+def render_archive_index(days: list[dict]) -> str:
+    """`days` is [{slug, headline, date (datetime), url}], newest first."""
+    months: list[str] = []
+    current = None
+    cards: list[str] = []
+
+    def flush() -> None:
+        if current and cards:
+            months.append(
+                '      <section class="feed">\n'
+                f'        <div class="section-head"><h2>{esc(current)}</h2>'
+                f'<span class="count">{len(cards)} दिन</span></div>\n'
+                '        <div class="grid-text">\n' + "\n".join(cards) + "\n"
+                "        </div>\n      </section>\n")
+
+    for day in days:
+        label = f"{hindi_date(day['date']).split(' ', 1)[1]}"
+        if label != current:
+            flush()
+            current, cards = label, []
+        cards.append(_card(day["url"], day["headline"], "",
+                           "", hindi_day_label(day["date"])))
+    flush()
+
+    newest = days[0]["date"] if days else now_utc()
+    slots = {
+        "STYLE": _style(),
+        "HEAD_META": head_meta(
+            title="ब्रेकिंग जयपुर न्यूज़ पुरालेख | रोज़ का रिकॉर्ड",
+            description="जयपुर की ब्रेकिंग खबरों का दिन-वार पुरालेख — हर दिन दोपहर "
+                        "12 बजे (IST) सहेजा गया पन्ना।",
+            canonical=config.ARCHIVE_URL,
+            og_image=f"{config.SITE}/breaking/og.png", mode="archive",
+            published=days[-1]["date"] if days else newest, modified=newest),
+        "LDJSON": ld_json({
+            "@context": "https://schema.org",
+            "@graph": [
+                _organisation(),
+                {"@type": "CollectionPage",
+                 "name": "ब्रेकिंग जयपुर न्यूज़ पुरालेख",
+                 "url": config.ARCHIVE_URL,
+                 "inLanguage": "hi-IN",
+                 "mainEntity": {
+                     "@type": "ItemList",
+                     "numberOfItems": len(days),
+                     "itemListElement": [
+                         {"@type": "ListItem", "position": i + 1,
+                          "url": d["url"], "name": d["headline"]}
+                         for i, d in enumerate(days)],
+                 }},
+                _breadcrumbs(),
+            ]}),
+        "TOTAL": str(len(days)),
+        "MONTHS": "\n".join(months) or
+                  '      <p class="empty-note">अभी कोई सहेजा हुआ पन्ना नहीं है।</p>',
+        "YEAR": str(to_ist(newest).year),
+    }
+    return fill(_template("archive_index.html"), slots)

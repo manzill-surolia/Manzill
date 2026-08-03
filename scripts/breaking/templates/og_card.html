@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  1200x630 link-preview card for /breaking. Rendered by scripts/breaking/ogcard.py
+  through the same headless Chromium that scripts/build_og_images.py uses.
+
+  Devanagari needs a font that actually has the glyphs: CI installs
+  fonts-noto-devanagari, and the webfont link below is the belt-and-braces
+  second chance (the renderer passes --virtual-time-budget so it has time to
+  land). The local-font stack is what saves the card if both are missing.
+-->
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800;900&display=swap">
+<style>
+  :root{ --brand:#b71c1c; --brand-2:#7f0000; --accent:#f5b400; --ink:#ffffff; --muted:#f3d3d3; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden;background:var(--brand-2)}
+  body{
+    font-family:"Noto Sans Devanagari","Noto Sans","Lohit Devanagari","Mangal",
+                "FreeSans","DejaVu Sans",system-ui,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    position:relative;width:1200px;height:630px;overflow:hidden;
+    padding:54px 76px;display:grid;grid-template-rows:auto minmax(0,1fr) 84px;row-gap:8px;
+    background:
+      radial-gradient(1000px 520px at 90% -14%, rgba(245,180,0,.28), transparent 62%),
+      linear-gradient(135deg, #e0112b 0%, var(--brand) 55%, var(--brand-2) 100%);
+  }
+  .card::after{content:"";position:absolute;inset:24px;border:1px solid rgba(255,255,255,.10);
+    border-radius:20px;pointer-events:none}
+  .card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+    background:var(--accent)}
+
+  .top{display:flex;align-items:center;gap:24px}
+  .logo{width:92px;height:92px;flex:0 0 auto;border-radius:20px;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  .logo span{font-size:62px;line-height:1;font-weight:900;color:var(--brand);
+    transform:translateY(-2px)}
+  .kicker{display:flex;flex-direction:column;gap:8px}
+  .live{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--brand);
+    padding:6px 14px;border-radius:6px;font-size:21px;font-weight:900;letter-spacing:.14em;
+    align-self:flex-start}
+  .live i{width:11px;height:11px;border-radius:50%;background:var(--brand);display:block}
+  .kicker small{font-size:22px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+
+  .mid{display:flex;flex-direction:column;justify-content:center;min-height:0;
+    overflow:hidden;padding:6px 0}
+  .accent{width:92px;height:8px;border-radius:8px;background:var(--accent);margin-bottom:24px;
+    flex:0 0 auto}
+  h1#title{font-weight:800;line-height:1.22;font-size:74px;max-width:1030px;word-break:break-word}
+
+  .foot{display:flex;align-items:flex-end;justify-content:space-between;min-height:0;
+    overflow:hidden}
+  .date{font-size:25px;font-weight:700;color:var(--muted)}
+  .domain{font-size:26px;font-weight:900;color:#fff}
+  .domain b{color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div class="logo" aria-hidden="true"><span>ज</span></div>
+      <div class="kicker">
+        <span class="live"><i></i>लाइव</span>
+        <small>जयपुर &middot; ब्रेकिंग न्यूज़</small>
+      </div>
+    </div>
+
+    <div class="mid">
+      <div class="accent"></div>
+      <h1 id="title">__HEADLINE__</h1>
+    </div>
+
+    <div class="foot">
+      <div class="date">__DATE__</div>
+      <div class="domain">manzill.com/<b>breaking</b></div>
+    </div>
+  </div>
+
+  <script>
+    /* Shrink the headline until it fits the middle band, so a 40-character and a
+       140-character Hindi headline both stay on-brand without manual tuning. */
+    function fit(){
+      var el = document.getElementById('title');
+      var mid = el.closest('.mid');
+      var accent = mid.querySelector('.accent');
+      var avail = mid.clientHeight - accent.offsetHeight - 24 - 10;
+      var size = 74;
+      el.style.fontSize = size + 'px';
+      while (el.scrollHeight > avail && size > 32){ size -= 2; el.style.fontSize = size + 'px'; }
+      document.documentElement.setAttribute('data-fitted','1');
+    }
+    requestAnimationFrame(fit);
+    window.addEventListener('load', fit);
+  </script>
+</body>
+</html>

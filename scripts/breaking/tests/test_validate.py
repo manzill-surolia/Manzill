@@ -1,0 +1,163 @@
+"""The anti-fabrication guardrails.
+
+These are the tests that matter most: they are what stands between "a model
+wrote something plausible" and "a page asserts a thing about named public
+officials that no source ever reported".
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from breaking import config, validate
+
+from . import support
+
+
+class ValidationBaseTest(unittest.TestCase):
+    def setUp(self):
+        self.evidence, self.others = support.lead_evidence()
+
+
+class GoodResponseTest(ValidationBaseTest):
+    def test_a_well_sourced_response_survives_intact(self):
+        story, report = validate.validate_story(
+            support.groq_fixture("writer"), self.evidence, self.others)
+        self.assertIsNotNone(story, report.fatal)
+        self.assertEqual(report.dropped, 0, report.summary())
+        self.assertGreaterEqual(len(story["key_facts"]), config.MIN_FACTS)
+        self.assertGreaterEqual(len(story["developments"]), config.MIN_DEVELOPMENTS)
+        self.assertTrue(all(q.endswith("?")
+                            for q in story["accountability_questions"]))
+
+    def test_every_surviving_claim_carries_a_citation(self):
+        story, _ = validate.validate_story(
+            support.groq_fixture("writer"), self.evidence, self.others)
+        for item in story["key_facts"] + story["developments"]:
+            self.assertTrue(item["evidence_ids"], item)
+            for index in item["evidence_ids"]:
+                self.assertLess(index, len(self.evidence))
+
+
+class HallucinationTest(ValidationBaseTest):
+    def test_invented_numbers_in_the_headline_reject_the_run(self):
+        story, report = validate.validate_story(
+            support.groq_fixture("writer_hallucinated"), self.evidence, self.others)
+        self.assertIsNone(story)
+        self.assertIn("uncited number", report.fatal)
+
+    def test_invented_numbers_and_bad_citations_drop_individual_facts(self):
+        story, report = validate.validate_story(
+            support.groq_fixture("writer_bad_facts"), self.evidence, self.others)
+        # Three of four facts are unsupported, so the yield floor rejects the
+        # whole response rather than publishing the one that survived.
+        self.assertIsNone(story)
+        self.assertTrue(report.dropped >= 3, report.summary())
+        joined = " ".join(report.reasons)
+        self.assertIn("uncited number", joined)
+        self.assertIn("no usable citation", joined)
+
+    def test_a_fact_with_no_evidence_ids_is_dropped(self):
+        report = validate.Report()
+        kept = validate.clean_items(
+            [{"text": "यह तथ्य किसी स्रोत से नहीं आया है", "evidence_ids": []}],
+            self.evidence, report, kind="fact")
+        self.assertEqual(kept, [])
+        self.assertEqual(report.dropped, 1)
+
+    def test_an_out_of_range_citation_is_dropped(self):
+        report = validate.Report()
+        kept = validate.clean_items(
+            [{"text": "यह तथ्य मौजूद न होने वाले स्रोत का हवाला देता है",
+              "evidence_ids": [99]}], self.evidence, report, kind="fact")
+        self.assertEqual(kept, [])
+
+    def test_a_supported_number_is_allowed_through(self):
+        report = validate.Report()
+        kept = validate.clean_items(
+            [{"text": "शिकायतकर्ता से 50 हजार रुपये मांगे गए थे",
+              "evidence_ids": [0]}], self.evidence, report, kind="fact")
+        self.assertEqual(len(kept), 1, report.summary())
+
+    def test_an_invented_rupee_amount_is_dropped(self):
+        report = validate.Report()
+        kept = validate.clean_items(
+            [{"text": "मामले में 12 करोड़ रुपये की हेराफेरी सामने आई",
+              "evidence_ids": [0]}], self.evidence, report, kind="fact")
+        self.assertEqual(kept, [])
+
+
+class AttributionTest(ValidationBaseTest):
+    def test_an_unattributed_allegation_rejects_the_whole_response(self):
+        story, report = validate.validate_story(
+            support.groq_fixture("writer_unattributed"), self.evidence, self.others)
+        self.assertIsNone(story)
+        self.assertIn("unattributed allegation", report.fatal)
+
+    def test_an_attributed_allegation_is_fine(self):
+        self.assertIsNone(validate.check_attribution(
+            "एसीबी के अनुसार अधिकारियों ने रिश्वत ली।"))
+
+    def test_a_bare_allegation_is_caught(self):
+        self.assertIsNotNone(validate.check_attribution(
+            "अधिकारियों ने रिश्वत ली और पूरा विभाग भ्रष्टाचार में डूबा है।"))
+
+    def test_prose_without_allegations_needs_no_attribution(self):
+        self.assertIsNone(validate.check_attribution(
+            "सड़क पर जलभराव के कारण यातायात प्रभावित रहा।"))
+
+
+class QuestionTest(ValidationBaseTest):
+    def test_declarative_demands_are_dropped_from_the_questions(self):
+        story, report = validate.validate_story(
+            support.groq_fixture("writer_declarative_questions"),
+            self.evidence, self.others)
+        self.assertIsNotNone(story, report.fatal)
+        kept = story["accountability_questions"]
+        self.assertEqual(len(kept), 1)
+        self.assertTrue(kept[0].endswith("?"))
+        # The page's edge is allowed to be sharp, but only as interrogation.
+        self.assertNotIn("भंग कर देना चाहिए", " ".join(kept))
+
+    def test_questions_must_be_interrogative(self):
+        report = validate.Report()
+        kept = validate.clean_questions(
+            ["यह पूरी तरह गलत है।", "जांच रिपोर्ट कब आएगी?"], report)
+        self.assertEqual(kept, ["जांच रिपोर्ट कब आएगी?"])
+
+
+class TailTest(ValidationBaseTest):
+    def test_a_truncated_response_is_detected_and_repaired(self):
+        story, report = validate.validate_story(
+            support.groq_fixture("writer_truncated"), self.evidence, self.others)
+        self.assertIsNotNone(story, report.fatal)
+        self.assertTrue(validate.needs_tail(story))
+
+        repaired = validate.merge_tail(
+            story, support.groq_fixture("tail"), report)
+        self.assertFalse(validate.needs_tail(repaired))
+        self.assertGreaterEqual(len(repaired["accountability_questions"]),
+                                config.MIN_QUESTIONS)
+        self.assertTrue(repaired["what_next"])
+
+
+class MalformedTest(ValidationBaseTest):
+    def test_a_non_object_response_is_rejected(self):
+        story, report = validate.validate_story(["nope"], self.evidence, self.others)
+        self.assertIsNone(story)
+        self.assertIn("not a JSON object", report.fatal)
+
+    def test_an_empty_response_is_rejected(self):
+        story, report = validate.validate_story({}, self.evidence, self.others)
+        self.assertIsNone(story)
+        self.assertIn("headline", report.fatal)
+
+    def test_a_stub_write_up_is_rejected(self):
+        payload = dict(support.groq_fixture("writer"), analysis="बहुत छोटा।")
+        story, report = validate.validate_story(payload, self.evidence, self.others)
+        self.assertIsNone(story)
+        self.assertIn("too short", report.fatal)
+
+
+if __name__ == "__main__":
+    unittest.main()

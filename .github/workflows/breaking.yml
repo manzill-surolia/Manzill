@@ -1,0 +1,136 @@
+name: Breaking News Update
+
+# Regenerates www.manzill.com/breaking every hour: pulls the Jaipur feeds, uses
+# Groq to pick the story that most badly indicts government/police/administration
+# and to write it up in Hindi, validates every generated claim against its
+# sources, and commits the page plus rss.xml and news-sitemap.xml.
+#
+# A run that finds nothing usable is a SUCCESS, not a failure: it refreshes the
+# "अंतिम जाँच" stamp and leaves the published story alone. Only a crash fails.
+
+on:
+  schedule:
+    # :11 UTC = :41 IST, hourly. Deliberately off the :00 boundary — GitHub drops
+    # scheduled runs under contention, and the top of the hour is the most
+    # contended minute there is.
+    - cron: "11 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build to a temp dir and upload it as an artifact; commit nothing"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+      contract_mode:
+        description: "strict fails on a contract violation; warn publishes anyway"
+        type: choice
+        options: ["strict", "warn"]
+        default: "strict"
+      probe_feeds:
+        description: "Only report each feed's reachability, then stop"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  # Shared with breaking-archive.yml so the hourly run and the daily snapshot
+  # serialise instead of racing for the same files.
+  group: breaking
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Install a Devanagari font
+        # Without this the headless-Chromium OG card renders tofu boxes instead
+        # of Hindi, and the failure is silent — the PNG is produced either way.
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-devanagari
+
+      - name: Probe feeds
+        if: ${{ github.event.inputs.probe_feeds == 'true' }}
+        run: python scripts/build_breaking.py --probe-feeds
+
+      - name: Generate /breaking
+        if: ${{ github.event.inputs.probe_feeds != 'true' }}
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          BREAKING_CONTRACT_MODE: ${{ github.event.inputs.contract_mode || 'strict' }}
+          BREAKING_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python scripts/build_breaking.py
+
+      - name: Validate the rendered page
+        if: ${{ github.event.inputs.probe_feeds != 'true' && github.event.inputs.dry_run != 'true' }}
+        env:
+          BREAKING_CONTRACT_MODE: ${{ github.event.inputs.contract_mode || 'strict' }}
+        run: python scripts/check_breaking_page.py breaking/index.html
+
+      - name: Upload the dry-run preview
+        if: ${{ github.event.inputs.dry_run == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: breaking-preview
+          path: /tmp/breaking-preview
+          if-no-files-found: warn
+
+      - name: Commit and push if anything changed
+        if: ${{ github.event.inputs.probe_feeds != 'true' && github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A breaking scripts/breaking/data/state.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Update Jaipur breaking news"
+          # A plain push loses the race whenever a PR merges mid-run, and the
+          # resulting job failure would open a bogus "the page is frozen" issue
+          # even though the page generated perfectly well.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected — rebasing onto origin/main and retrying."
+            git pull --rebase --autostash origin main || exit 1
+            sleep $((attempt * 3))
+          done
+          echo "Still could not push after 5 attempts."
+          exit 1
+
+      - name: Report a frozen page
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="/breaking is frozen — the update workflow is failing"
+          BODY="The hourly run failed, so /breaking is still serving the previous story. Run: $RUN_URL"
+          # One issue, re-commented. At 24 runs a day, one issue per failed run
+          # would be unusable noise.
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi

@@ -4,7 +4,7 @@
     "",
     "tier 'core'  — Google News RSS. Always on. The page can be built from these alone.",
     "tier 'probe' — direct outlet RSS whose URL has NOT been verified against the live",
-    "               web. Run `python scripts/build_breaking.py --probe-feeds` from a",
+    "               web. Run `python scripts/breaking/build_breaking.py --probe-feeds` from a",
     "               GitHub Actions runner (workflow_dispatch), then promote what answers",
     "               to tier 'direct' and delete what does not.",
     "tier 'direct'— verified outlet feed.",

@@ -247,7 +247,7 @@ def _card(url: str, title: str, summary: str, outlet: str, when: str) -> str:
         # dead or unsafe anchor.
         return f'          <div class="card-text fade-in">{inner}</div>'
     return (f'          <div class="card-text fade-in">'
-            f'<a href="{href}" rel="nofollow noopener" target="_blank">{inner}</a></div>')
+            f'<a href="{href}" rel="nofollow">{inner}</a></div>')
 
 
 def cards_html(cards: list[dict], *, empty: str) -> str:
@@ -422,7 +422,6 @@ def render_archive_index(days: list[dict]) -> str:
                  }},
                 _breadcrumbs(),
             ]}),
-        "TOTAL": str(len(days)),
         "MONTHS": "\n".join(months) or
                   '      <p class="empty-note">अभी कोई सहेजा हुआ पन्ना नहीं है।</p>',
         "YEAR": str(to_ist(newest).year),

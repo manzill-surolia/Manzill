@@ -5,9 +5,9 @@ The same rules the generator applies in-process before writing anything, run
 again here against a file on disk. Used in CI so a hand-edit or a bad merge
 cannot quietly ship a page with an unstyled section or a leftover template slot.
 
-    python scripts/check_breaking_page.py breaking/index.html
-    python scripts/check_breaking_page.py breaking/2026/08/04/index.html
-    python scripts/check_breaking_page.py --all
+    python scripts/breaking/check_breaking_page.py breaking/index.html
+    python scripts/breaking/check_breaking_page.py breaking/2026/08/04/index.html
+    python scripts/breaking/check_breaking_page.py --all
 
 Exits 1 when a page has FAIL-level findings, unless BREAKING_CONTRACT_MODE=warn.
 """
@@ -18,7 +18,7 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from breaking import config, contract  # noqa: E402
 

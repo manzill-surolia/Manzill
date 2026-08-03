@@ -75,7 +75,7 @@ jobs:
 
       - name: Probe feeds
         if: ${{ github.event.inputs.probe_feeds == 'true' }}
-        run: python scripts/build_breaking.py --probe-feeds
+        run: python scripts/breaking/build_breaking.py --probe-feeds
 
       - name: Generate /breaking
         if: ${{ github.event.inputs.probe_feeds != 'true' }}
@@ -86,13 +86,13 @@ jobs:
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           BREAKING_CONTRACT_MODE: ${{ github.event.inputs.contract_mode || 'strict' }}
           BREAKING_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
-        run: python scripts/build_breaking.py
+        run: python scripts/breaking/build_breaking.py
 
       - name: Validate the rendered page
         if: ${{ github.event.inputs.probe_feeds != 'true' && github.event.inputs.dry_run != 'true' }}
         env:
           BREAKING_CONTRACT_MODE: ${{ github.event.inputs.contract_mode || 'strict' }}
-        run: python scripts/check_breaking_page.py breaking/index.html
+        run: python scripts/breaking/check_breaking_page.py breaking/index.html
 
       - name: Upload the dry-run preview
         if: ${{ github.event.inputs.dry_run == 'true' }}

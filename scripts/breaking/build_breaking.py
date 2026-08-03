@@ -9,9 +9,9 @@ news-sitemap.xml.
 
 Runs hourly from .github/workflows/breaking.yml. Also runnable locally:
 
-    python scripts/build_breaking.py                    # real run
-    python scripts/build_breaking.py --probe-feeds      # check feed URLs, write nothing
-    python scripts/build_breaking.py --offline --dry-run   # fixtures, write to /tmp
+    python scripts/breaking/build_breaking.py                    # real run
+    python scripts/breaking/build_breaking.py --probe-feeds      # check feed URLs, write nothing
+    python scripts/breaking/build_breaking.py --offline --dry-run   # fixtures, write to /tmp
 
 Environment:
     GROQ_API_KEY, GROQ_API_KEY_2   working keys, tried in order
@@ -32,11 +32,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from breaking import config, pipeline  # noqa: E402
 
-FIXTURES = Path(__file__).resolve().parent / "breaking" / "tests" / "fixtures"
+FIXTURES = Path(__file__).resolve().parent / "tests" / "fixtures"
 
 
 def main(argv: list[str]) -> int:

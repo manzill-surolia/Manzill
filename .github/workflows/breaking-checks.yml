@@ -8,8 +8,6 @@ on:
   pull_request:
     paths:
       - "scripts/breaking/**"
-      - "scripts/build_breaking*.py"
-      - "scripts/check_breaking_page.py"
       - "scripts/build_sitemap.py"
       - "breaking/**"
       - ".github/workflows/breaking*.yml"
@@ -45,13 +43,13 @@ jobs:
       - name: Offline end-to-end build
         # Fixture feeds and fixture Groq responses, so the whole pipeline is
         # exercised without a network or an API key.
-        run: python scripts/build_breaking.py --offline --out /tmp/breaking-preview
+        run: python scripts/breaking/build_breaking.py --offline --out /tmp/breaking-preview
 
       - name: Page contract — the offline build
-        run: python scripts/check_breaking_page.py /tmp/breaking-preview/breaking/index.html
+        run: python scripts/breaking/check_breaking_page.py /tmp/breaking-preview/breaking/index.html
 
       - name: Page contract — every page committed in the repo
-        run: python scripts/check_breaking_page.py --all
+        run: python scripts/breaking/check_breaking_page.py --all
 
       - name: Sitemap is deterministic
         # It must be a no-op when nothing changed; a dirty tree here means the

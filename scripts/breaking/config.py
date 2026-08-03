@@ -139,7 +139,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "1"
+RENDER_VERSION = "2"
 
 # Auto-refresh on the live page only. The frozen archive pages never carry it.
 LIVE_REFRESH_SECONDS = 900

@@ -23,7 +23,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
 | `breaking/` | `/breaking` | **Live Hindi Jaipur accountability news**, regenerated hourly by `scripts/breaking/`. Holds the generated `index.html`, `archive/index.html`, `rss.xml`, `news-sitemap.xml`, `og.png`, `favicon.svg`, `icon-512.png`, and the dated snapshots under `breaking/2026/`. Groq API keys live in Settings → Secrets. |
-| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` (the breaking-news generator's CLIs), the `breaking/` package, and `requirements.txt` (stdlib only; just `tzdata`). |
+| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), the `breaking/` package (the breaking-news generator, including its CLIs `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
 | `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
@@ -32,14 +32,14 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 - **Static pages:** no build step — GitHub Pages serves the committed files from the default
   branch (`main`) at `www.manzill.com`. Editing an `.html` file and merging to `main` publishes it.
 - **The generators run in CI and commit their output:**
-  - `scripts/build_breaking.py` → `.github/workflows/breaking.yml` (hourly at `11 * * * *`,
+  - `scripts/breaking/build_breaking.py` → `.github/workflows/breaking.yml` (hourly at `11 * * * *`,
     i.e. :41 IST). Fetches the Jaipur feeds in `scripts/breaking/data/feeds.json`, asks Groq to
     pick the story that most badly indicts government/police/administration and to write it in
     Hindi, **validates every generated claim against its cited sources**, and commits
     `breaking/index.html` + `rss.xml` + `news-sitemap.xml` + `og.png` + `state.json`.
     A run that finds nothing usable is a success: it refreshes the `अंतिम जाँच` stamp and leaves
     the published story alone.
-  - `scripts/build_breaking_archive.py` → `.github/workflows/breaking-archive.yml`
+  - `scripts/breaking/build_breaking_archive.py` → `.github/workflows/breaking-archive.yml`
     (`30 6 * * *` = **12:00 IST**). Freezes the live page as `breaking/YYYY/MM/DD/index.html`,
     rebuilds `breaking/archive/`, the feeds and the root sitemap. It runs `build_sitemap.py`
     itself because its own `GITHUB_TOKEN` commit cannot trigger `sitemap.yml`.
@@ -84,7 +84,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   byte-for-byte. Change it only together with the markup that depends on it.
 - **Tune the news, not the code:** feed queries and outlet URLs live in
   `scripts/breaking/data/feeds.json`. Outlets are tier `probe` until verified — run
-  `python scripts/build_breaking.py --probe-feeds` from a `workflow_dispatch` (a runner has real
+  `python scripts/breaking/build_breaking.py --probe-feeds` from a `workflow_dispatch` (a runner has real
   internet; most dev sandboxes do not), then promote what answers and delete what does not.
 - **The dated pages under `breaking/2026/` are frozen published snapshots; leave them alone.**
   They predate this generator and do not satisfy today's page contract, so
@@ -120,8 +120,8 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   full, non-shallow clone for correct `lastmod` values).
 - Breaking-news tests: `cd scripts && python -m unittest discover -s breaking/tests -t .`
 - Breaking-news offline build (no network, no API key — uses fixture feeds and fixture Groq
-  responses): `python scripts/build_breaking.py --offline --out /tmp/preview`
-- Page contract: `python scripts/check_breaking_page.py --all`
+  responses): `python scripts/breaking/build_breaking.py --offline --out /tmp/preview`
+- Page contract: `python scripts/breaking/check_breaking_page.py --all`
 
 Note that most dev sandboxes cannot reach `news.google.com` or `api.groq.com` at all, which is
 why the offline path exists and why the network path is proven with a `workflow_dispatch` run

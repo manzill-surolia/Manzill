@@ -8,9 +8,9 @@ byte-for-byte off the live page — so it can carry its own canonical URL,
 NewsArticle markup and prev/next links, and can leave the live page's
 auto-refresh behind.
 
-    python scripts/build_breaking_archive.py                  # today (IST)
-    python scripts/build_breaking_archive.py --date 2026/08/04
-    python scripts/build_breaking_archive.py --index-only     # just rebuild /breaking/archive
+    python scripts/breaking/build_breaking_archive.py                  # today (IST)
+    python scripts/breaking/build_breaking_archive.py --date 2026/08/04
+    python scripts/breaking/build_breaking_archive.py --index-only     # just rebuild /breaking/archive
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from breaking import pipeline  # noqa: E402
 

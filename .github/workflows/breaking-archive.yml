@@ -47,14 +47,14 @@ jobs:
 
       - name: Validate the live page before archiving it
         # Never freeze a broken page — a dated snapshot is permanent.
-        run: python scripts/check_breaking_page.py breaking/index.html
+        run: python scripts/breaking/check_breaking_page.py breaking/index.html
 
       - name: Publish the snapshot, archive index and feeds
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then
-            python scripts/build_breaking_archive.py --date "${{ github.event.inputs.date }}"
+            python scripts/breaking/build_breaking_archive.py --date "${{ github.event.inputs.date }}"
           else
-            python scripts/build_breaking_archive.py
+            python scripts/breaking/build_breaking_archive.py
           fi
 
       - name: Validate the page that was just written
@@ -62,7 +62,7 @@ jobs:
           SLUG="${{ github.event.inputs.date }}"
           if [ -z "$SLUG" ]; then SLUG="$(TZ=Asia/Kolkata date +%Y/%m/%d)"; fi
           if [ -f "breaking/$SLUG/index.html" ]; then
-            python scripts/check_breaking_page.py "breaking/$SLUG/index.html"
+            python scripts/breaking/check_breaking_page.py "breaking/$SLUG/index.html"
           else
             echo "No snapshot was written (no story in state yet) — nothing to validate."
           fi

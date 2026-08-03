@@ -24,6 +24,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: build_sitemap.py resolves each page's <lastmod> from
+          # its last commit date, so a shallow clone collapses every one of them
+          # to the clone date and the determinism check below fails for a reason
+          # that has nothing to do with the change under test.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:

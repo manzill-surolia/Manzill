@@ -30,7 +30,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import config
-from .hindi import is_allowed_label, to_hindi
+from .hindi import clean_title, enforce_hindi, is_allowed_label, is_hindi_only
 from .util import digits, normalize, to_ist, truncate
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[।?!])\s+|\n+")
@@ -154,7 +154,7 @@ def clean_items(raw, evidence, report: Report, *, kind: str) -> list[dict]:
             report.drop(f"{kind}: not an object")
             continue
 
-        text = to_hindi(str(entry.get("text") or "").strip())
+        text = enforce_hindi(str(entry.get("text") or "").strip())
         if len(text) < 12:
             report.drop(f"{kind}: too short")
             continue
@@ -193,7 +193,7 @@ def clean_questions(raw, report: Report) -> list[str]:
     out: list[str] = []
     seen: set[str] = set()
     for entry in raw or []:
-        text = to_hindi(str(entry or "").strip())
+        text = enforce_hindi(str(entry or "").strip())
         if len(text) < 12:
             report.drop("question: too short")
             continue
@@ -222,17 +222,34 @@ def clean_cards(raw, evidence, report: Report, *, key: str = "title") -> list[di
             continue
         if not (0 <= index < len(evidence)) or index in seen:
             continue
-        title = to_hindi(str(entry.get(key) or "").strip())
-        summary = to_hindi(str(entry.get("summary") or "").strip())
+        title = enforce_hindi(str(entry.get(key) or "").strip())
+        summary = enforce_hindi(str(entry.get("summary") or "").strip())
         item = evidence[index]
-        # A rewritten title still has to survive the number guard — a headline
-        # is a claim like any other.
         source = f"{item.title} {item.summary}"
-        if unsupported_claim(title, source) is not None:
-            title = item.title
-        if summary and unsupported_claim(summary, source) is not None:
+
+        # The summary is Hindi-or-nothing: a rewrite that carries Latin or an
+        # uncited number is not shown.
+        if summary and (not is_hindi_only(summary)
+                        or unsupported_claim(summary, source) is not None):
             summary = ""
-        out.append({"index": index, "title": title or item.title,
+
+        # Title fallback chain, so a page never shows a Latin headline yet keeps
+        # the source link wherever any Hindi text exists:
+        #   model's Hindi rewrite -> the source's own headline through the
+        #   harness -> the Hindi summary -> empty (pipeline then drops the card).
+        if (not is_hindi_only(title)
+                or unsupported_claim(title, source) is not None):
+            fallback = enforce_hindi(clean_title(item.title, item.outlet))
+            if is_hindi_only(fallback) and unsupported_claim(fallback, source) is None:
+                title = fallback
+            elif summary:
+                # Promote the summary to the title and clear the description, so
+                # the card is not the same sentence twice.
+                title, summary = truncate(summary, 110), ""
+            else:
+                title = ""
+
+        out.append({"index": index, "title": title,
                     "summary": truncate(summary, 220)})
         seen.add(index)
     return out
@@ -251,8 +268,8 @@ def validate_story(payload: dict, evidence, others) -> tuple[dict | None, Report
 
     corpus = list(evidence) + list(others)
 
-    headline = to_hindi(str(payload.get("lead_headline") or "").strip())
-    analysis = to_hindi(str(payload.get("analysis") or "").strip())
+    headline = enforce_hindi(str(payload.get("lead_headline") or "").strip())
+    analysis = enforce_hindi(str(payload.get("analysis") or "").strip())
     if len(headline) < 12:
         report.fatal = "no usable headline"
         return None, report
@@ -285,7 +302,7 @@ def validate_story(payload: dict, evidence, others) -> tuple[dict | None, Report
     other_cards = clean_cards(payload.get("other_stories"), corpus, report,
                               key="headline")
 
-    what_next = to_hindi(str(payload.get("what_next") or "").strip())
+    what_next = enforce_hindi(str(payload.get("what_next") or "").strip())
     if what_next and unsupported_claim(what_next, whole) is not None:
         what_next = ""
     if what_next and check_attribution(what_next):
@@ -324,7 +341,7 @@ def merge_tail(story: dict, payload: dict | None, report: Report) -> dict:
         if questions:
             story["accountability_questions"] = questions
     if not story.get("what_next"):
-        what_next = to_hindi(str(payload.get("what_next") or "").strip())
+        what_next = enforce_hindi(str(payload.get("what_next") or "").strip())
         if what_next and not check_attribution(what_next):
             story["what_next"] = what_next
     return story

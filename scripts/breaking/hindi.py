@@ -76,7 +76,41 @@ HINDI_SOURCE = {
     "jantaserishta.com": "जनता से रिश्ता",
     "lallantop": "द लल्लनटॉप",
     "the lallantop": "द लल्लनटॉप",
+    # Bare domains: Google News sometimes reports the outlet as a hostname
+    # rather than a display name, and those must not surface as Latin either.
+    "firstindia.co.in": "फ़र्स्ट इंडिया",
+    "zoomnews.in": "ज़ूम न्यूज़",
+    "bhaskarenglish.in": "भास्कर इंग्लिश",
+    "zeenews.india.com": "ज़ी न्यूज़",
+    "patrika news": "पत्रिका",
+    "patrika.com": "पत्रिका",
+    "abplive.com": "एबीपी लाइव",
+    "jagran.com": "जागरण",
+    "amarujala.com": "अमर उजाला",
+    "bhaskar.com": "दैनिक भास्कर",
+    "ndtv.com": "एनडीटीवी",
 }
+
+# Devanagari for the acronyms and organisation short-forms that ride into
+# otherwise-Hindi copy as Latin islands ("ACB", "RGHS", "SMS अस्पताल"). Only
+# unambiguous ones for this beat — the drop gate removes anything left in Latin,
+# so a missing entry costs a card, never a garbled name.
+ACRONYMS = {
+    "ACB": "एसीबी", "RGHS": "आरजीएचएस", "GCC": "जीसीसी", "JDA": "जेडीए",
+    "JMC": "जेएमसी", "SMS": "एसएमएस", "RTI": "आरटीआई", "FIR": "एफआईआर",
+    "FCRA": "एफसीआरए", "UGC": "यूजीसी", "DCP": "डीसीपी", "ACP": "एसीपी",
+    "SHO": "एसएचओ", "IAS": "आईएएस", "IPS": "आईपीएस", "RAS": "आरएएस",
+    "CBI": "सीबीआई", "ED": "ईडी", "BJP": "भाजपा", "CONGRESS": "कांग्रेस",
+    "PWD": "पीडब्ल्यूडी", "NHAI": "एनएचएआई", "RTDC": "आरटीडीसी",
+    "RSRTC": "आरएसआरटीसी", "JVVNL": "जेवीवीएनएल", "AIIMS": "एम्स",
+}
+
+_ACRONYM_RE = re.compile(r"\b[A-Za-z]{2,}\b")
+
+# Compact (letters/digits only) index of the outlet map, so a hostname whose
+# separators differ from the map key still resolves: "abplive" -> "abp live".
+_COMPACT_SOURCE = {re.sub(r"[^a-z0-9]", "", key): value
+                   for key, value in HINDI_SOURCE.items()}
 
 # Latin fragments that routinely ride along in Google News titles and add
 # nothing once the outlet name is shown separately.
@@ -91,12 +125,47 @@ _TITLE_NOISE = re.compile(
 _LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z.&'’-]{1,}(?:\s+[A-Za-z][A-Za-z.&'’-]+)*")
 
 
+def _normalise_outlet(name: str) -> str:
+    """A hostname reduced towards its map key: scheme, www. and a trailing TLD
+    stripped. Left alone when it already reads as a display name (has spaces)."""
+    base = (name or "").strip().lower()
+    base = re.sub(r"^https?://", "", base)
+    base = re.sub(r"^www\.", "", base)
+    if " " not in base:
+        base = re.sub(r"\.(co\.in|com|in|org|net|news)$", "", base)
+    return base.strip(" .")
+
+
 def hindi_source(name: str | None) -> str:
     """Devanagari name for an outlet, falling back to the name as given."""
     name = (name or "").strip()
     if not name:
         return ""
-    return HINDI_SOURCE.get(name.lower().strip(" .")) or name
+    low = name.lower().strip(" .")
+    if low in HINDI_SOURCE:
+        return HINDI_SOURCE[low]
+    base = _normalise_outlet(name)
+    if base in HINDI_SOURCE:
+        return HINDI_SOURCE[base]
+    compact = re.sub(r"[^a-z0-9]", "", base)
+    return _COMPACT_SOURCE.get(compact) or name
+
+
+def enforce_hindi(text: str) -> str:
+    """Devanagari-only rendering as far as a fixed dictionary can take it.
+
+    Known outlet names and acronyms are converted; anything else Latin is left
+    as-is for `is_hindi_only` to catch. This is the deterministic half of the
+    Hindi guarantee — the render/validation layer drops whatever Latin survives.
+    """
+    text = to_hindi(text)
+    return _ACRONYM_RE.sub(lambda m: ACRONYMS.get(m.group(0).upper(), m.group(0)),
+                           text)
+
+
+def is_hindi_only(text: str) -> bool:
+    """True when no Latin letters remain — the keep/drop gate for visible text."""
+    return not re.search(r"[A-Za-z]", text or "")
 
 
 def clean_title(title: str, outlet: str | None = None) -> str:

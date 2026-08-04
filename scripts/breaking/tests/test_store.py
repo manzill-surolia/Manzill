@@ -140,6 +140,65 @@ class RolloverTest(unittest.TestCase):
         self.assertTrue(state["story_log"][0]["led_to"])
 
 
+class ContinuationTest(unittest.TestCase):
+    """The same news the next day keeps leading and keeps its timeline."""
+
+    def setUp(self):
+        self.now = now_utc()
+        self.vocab = {"acb", "jda", "rishwat", "naksha", "adhikari", "giraftaar"}
+
+    def lead(self, *, age: float, quiet: float, words=None) -> dict:
+        return {"id": "current01", "severity": 6,
+                "started_at": iso(self.now - timedelta(hours=age)),
+                "newest_evidence_at": iso(self.now - timedelta(hours=quiet)),
+                "words": sorted(words if words is not None else self.vocab)}
+
+    def test_a_high_word_overlap_is_a_continuation(self):
+        self.assertTrue(store.is_continuation(
+            self.lead(age=30, quiet=2), self.vocab - {"giraftaar"}))
+
+    def test_an_unrelated_vocabulary_is_not_a_continuation(self):
+        self.assertFalse(store.is_continuation(
+            self.lead(age=1, quiet=1), {"jalbharav", "nala", "sadak"}))
+
+    def test_containment_catches_a_much_wordier_day(self):
+        # Low Jaccard (the new set is far larger) but the whole lead vocabulary
+        # recurs — still the same story.
+        big = self.vocab | {f"extra{i}" for i in range(40)}
+        self.assertLess(len(self.vocab & big) / len(self.vocab | big),
+                        config.CONTINUATION_SIM)
+        self.assertTrue(store.is_continuation(self.lead(age=1, quiet=1), big))
+
+    def test_a_continuing_story_holds_the_page_past_the_age_ceiling(self):
+        """The failure the owner reported: the same story the next day resetting
+        to a fresh one-day timeline instead of continuing to develop."""
+        rolled, why = store.should_rollover(
+            self.lead(age=config.LEAD_HARD_HOURS + 6, quiet=2),
+            "a_drifted_hash", 6, now=self.now, new_words=self.vocab)
+        self.assertFalse(rolled, why)
+        self.assertIn("continuation", why)
+
+    def test_a_genuinely_different_story_still_rolls_by_age(self):
+        rolled, _ = store.should_rollover(
+            self.lead(age=config.LEAD_HARD_HOURS + 1, quiet=0.2),
+            "other01", 5, now=self.now, new_words={"zoo", "tiger", "forest"})
+        self.assertTrue(rolled)
+
+    def test_a_much_worse_different_story_still_takes_over(self):
+        rolled, why = store.should_rollover(
+            self.lead(age=1, quiet=0.5), "other01", 9, now=self.now,
+            new_words={"zoo", "tiger", "forest"})
+        self.assertTrue(rolled)
+        self.assertIn("severity", why)
+
+    def test_the_existing_signature_without_words_is_unchanged(self):
+        # No vocabulary supplied -> never a continuation, old behaviour holds.
+        rolled, _ = store.should_rollover(
+            self.lead(age=config.LEAD_HARD_HOURS + 1, quiet=0.2), "other01", 4,
+            now=self.now)
+        self.assertTrue(rolled)
+
+
 class QuietHourTest(unittest.TestCase):
     def test_an_unchanged_corpus_short_circuits_the_run(self):
         state = support.sample_state(hours_ago=0.5)

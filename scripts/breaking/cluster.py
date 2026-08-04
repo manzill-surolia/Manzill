@@ -90,6 +90,18 @@ class Cluster:
         return sum(1 for i in self.items
                    if i.published and i.age_hours(ref) <= hours)
 
+    def is_current(self, hours: float, new_keys=None, ref=None) -> bool:
+        """True when the story is still being reported and may therefore LEAD.
+
+        Either a dated item inside the freshness window, or an item first seen
+        this run — the second clause is what keeps an undated Google News item
+        (which `fresh_count` cannot date) from being wrongly treated as stale.
+        """
+        if self.fresh_count(hours, ref):
+            return True
+        keys = new_keys or ()
+        return any(i.key in keys for i in self.items)
+
 
 def build(items: list[Item]) -> list[Cluster]:
     """Single-pass agglomeration against each cluster's accumulated vocabulary."""

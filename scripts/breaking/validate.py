@@ -255,11 +255,15 @@ def clean_cards(raw, evidence, report: Report, *, key: str = "title") -> list[di
     return out
 
 
-def validate_story(payload: dict, evidence, others) -> tuple[dict | None, Report]:
+def validate_story(payload: dict, evidence, others, *,
+                   general: bool = False) -> tuple[dict | None, Report]:
     """Full validation of a writer response.
 
     Returns (story, report). `story` is None when the response must be rejected
-    outright and the previous page kept.
+    outright and the previous page kept. In `general` (filler) mode the
+    developments floor is relaxed — a single fresh event need not have a
+    multi-step arc — but every anti-fabrication guard (numbers, attribution)
+    stays fully on.
     """
     report = Report()
     if not isinstance(payload, dict):
@@ -311,7 +315,8 @@ def validate_story(payload: dict, evidence, others) -> tuple[dict | None, Report
     if len(facts) < config.MIN_FACTS:
         report.fatal = f"only {len(facts)} sourced facts survived"
         return None, report
-    if len(developments) < config.MIN_DEVELOPMENTS:
+    min_dev = 1 if general else config.MIN_DEVELOPMENTS
+    if len(developments) < min_dev:
         report.fatal = f"only {len(developments)} sourced developments survived"
         return None, report
     if report.drop_ratio > config.MAX_DROP_RATIO:

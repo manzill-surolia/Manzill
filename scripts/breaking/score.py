@@ -112,6 +112,11 @@ def score_text(title: str, summary: str = "") -> int:
     return max(0, min(100, score))
 
 
+def is_promotional(cluster: Cluster) -> bool:
+    """True for ribbon-cutting / PR copy — never eligible even as filler."""
+    return _hits(normalize(cluster.lead.title), _PROMOTIONAL) > 0
+
+
 def score_cluster(cluster: Cluster) -> int:
     """Cluster score: its best headline, plus credit for corroboration."""
     if not cluster.items:

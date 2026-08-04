@@ -193,6 +193,19 @@ class TailTest(ValidationBaseTest):
         self.assertTrue(repaired["what_next"])
 
 
+class GeneralModeTest(ValidationBaseTest):
+    def test_general_mode_allows_a_single_development(self):
+        payload = dict(support.groq_fixture("writer"))
+        payload["developments"] = payload["developments"][:1]
+        strict, _ = validate.validate_story(payload, self.evidence, self.others)
+        self.assertIsNone(strict)   # below MIN_DEVELOPMENTS
+        general, report = validate.validate_story(
+            payload, self.evidence, self.others, general=True)
+        self.assertIsNotNone(general, report.fatal)
+        # Anti-fabrication guards still run even in filler mode.
+        self.assertGreaterEqual(len(general["key_facts"]), config.MIN_FACTS)
+
+
 class MalformedTest(ValidationBaseTest):
     def test_a_non_object_response_is_rejected(self):
         story, report = validate.validate_story(["nope"], self.evidence, self.others)

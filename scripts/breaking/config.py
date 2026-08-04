@@ -110,6 +110,19 @@ LEAD_HARD_HOURS = 24       # nothing leads for longer than this
 LEAD_STALE_HOURS = 8       # no new evidence for this long -> stop leading
 SEVERITY_JUMP = 2          # a materially worse indictment wins immediately
 
+# Continuation: the same news reported the next day must keep leading and keep
+# its accumulated timeline instead of resetting to a fresh one-day page. The
+# cluster id (a 14-word hash) drifts as an ongoing story's vocabulary shifts, so
+# identity is decided by *content overlap* against the stored lead's distinctive
+# words — a Jaccard at/above CONTINUATION_SIM, or an absolute overlap of at least
+# CONTINUATION_OVERLAP words (containment, for when one day's report is much
+# wordier than the other). Domain overlap is deliberately not used: unrelated
+# Jaipur stories share the same big outlets. A continuation takes over regardless
+# of the age ceilings, because it *is* the current lead continuing; a genuinely
+# different story is still bound by SEVERITY_JUMP and the ceilings below.
+CONTINUATION_SIM = 0.4
+CONTINUATION_OVERLAP = 5
+
 ARC_SPAN_DAYS = 7          # timeline points older than this are not this story
 ENRICH_MAX_AGE_DAYS = 3    # an item older than this cannot join a live story
 SEEN_RETENTION_DAYS = 7
@@ -139,7 +152,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "2"
+RENDER_VERSION = "3"
 
 # Auto-refresh on the live page only. The frozen archive pages never carry it.
 LIVE_REFRESH_SECONDS = 900

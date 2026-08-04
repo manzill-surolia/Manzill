@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import (cluster as clustering, config, contract, feeds, groqclient,
                ogcard, prompts, render, score, store, syndicate, validate)
-from .hindi import hindi_source, timeline_label
+from .hindi import is_hindi_only, timeline_label
 from .util import iso, now_utc, parse_iso, truncate
 
 
@@ -214,7 +214,7 @@ class Runner:
         return story, "", evidence, others
 
     def build_lead(self, story: dict, evidence, others, *, cluster_id: str,
-                   beat: str, severity: int, rolled: bool) -> dict:
+                   beat: str, severity: int, rolled: bool, words=None) -> dict:
         previous = self.state.get("lead") or {}
         stored = [] if rolled else (previous.get("developments") or [])
 
@@ -224,35 +224,55 @@ class Runner:
                      if 0 <= i < len(evidence)]
             stamps = [i.published for i in cited if i.published]
             at = max(stamps) if stamps else None
-            label = entry.get("date_label") or ""
-            if not label and at:
+            # A real evidence timestamp wins over whatever the model offered:
+            # the step is dated with the day and clock time it was reported
+            # ("3 अगस्त, दोपहर 2:55 बजे"), matching the source cards. The
+            # closed-set ordinal is only a fallback for a step we cannot date.
+            if at:
                 label = timeline_label(at, reference=self.now)
+            else:
+                label = entry.get("date_label") or "जाँच के दौरान"
+            src = next((i.outlet_hi for i in cited if i.outlet), "")
             fresh.append({
                 "key": store.development_key(entry["text"]),
-                "date_label": label or "जाँच के दौरान",
+                "date_label": label,
                 "text": entry["text"],
-                "source_hi": next((i.outlet_hi for i in cited if i.outlet), ""),
+                "source_hi": src if is_hindi_only(src) else "",
                 "at": iso(at) if at else None,
             })
 
         developments = store.merge_developments(stored, fresh)
 
+        # A card with a title that is empty or still carries Latin is dropped
+        # rather than published: the page is Hindi-only, and validation has
+        # already tried the source's own headline through the Hindi harness. A
+        # Latin outlet name is only omitted — it never costs the whole card.
         sources = []
         for card in story["sources"][:config.MAX_SOURCE_CARDS]:
+            title = card["title"]
+            if not title or not is_hindi_only(title):
+                continue
             item = evidence[card["index"]]
+            outlet = item.outlet_hi
             sources.append({
-                "url": item.url, "title": card["title"],
-                "summary": card["summary"], "outlet": item.outlet_hi,
+                "url": item.url, "title": title,
+                "summary": card["summary"],
+                "outlet": outlet if is_hindi_only(outlet) else "",
                 "when": timeline_label(item.published, reference=self.now),
             })
 
         corpus = list(evidence) + list(others)
         other_cards = []
         for card in story["other_stories"][:config.MAX_OTHER_STORIES]:
+            title = card["title"]
+            if not title or not is_hindi_only(title):
+                continue
             item = corpus[card["index"]]
+            outlet = item.outlet_hi
             other_cards.append({
-                "url": item.url, "title": card["title"],
-                "summary": card["summary"], "outlet": item.outlet_hi,
+                "url": item.url, "title": title,
+                "summary": card["summary"],
+                "outlet": outlet if is_hindi_only(outlet) else "",
                 "when": "",
             })
         self.state["other_stories"] = other_cards
@@ -272,6 +292,9 @@ class Runner:
             "what_next": story["what_next"],
             "developments": developments,
             "sources": sources,
+            # The cluster vocabulary, so the next run can recognise this story
+            # continuing even after its cluster id drifts (see should_rollover).
+            "words": sorted(words or []),
         }
 
     # ------------------------------------------------------------------- emit
@@ -281,6 +304,16 @@ class Runner:
         findings = contract.check(html, mode="live")
         if not contract.report(findings, log=self.log):
             raise RuntimeError("the rendered page failed its contract check")
+
+        # Hard Hindi guarantee: the card drop-gate in build_lead should make this
+        # impossible, so any Latin that reaches a visible slot is a real defect —
+        # refuse to write the page rather than ship English. The previous page
+        # stays untouched (nothing has been written yet).
+        leaks = contract.latin_leaks(html)
+        if leaks:
+            raise RuntimeError(
+                "Latin leaked into a Hindi-only slot: "
+                + "; ".join(leak[:60] for leak in leaks[:3]))
 
         self.write("breaking/index.html", html, wrote)
         self.emit_feeds(wrote)
@@ -351,7 +384,8 @@ class Runner:
 
         lead_cluster, other_clusters, beat, severity, why = chosen
         rolled, decision = store.should_rollover(
-            self.state.get("lead"), lead_cluster.id, severity, now=self.now)
+            self.state.get("lead"), lead_cluster.id, severity, now=self.now,
+            new_words=lead_cluster.words)
         self.log(f"  rollover: {'yes' if rolled else 'no'} — {decision}")
         if rolled:
             store.retire_lead(self.state, self.now)
@@ -365,7 +399,7 @@ class Runner:
         previous_headline = (self.state.get("lead") or {}).get("headline")
         self.state["lead"] = self.build_lead(
             story, evidence, others, cluster_id=lead_cluster.id, beat=beat,
-            severity=severity, rolled=rolled)
+            severity=severity, rolled=rolled, words=lead_cluster.words)
         self.state["generated_at"] = iso(self.now)
         self.state["checked_at"] = iso(self.now)
         self.state["feed_hash"] = store.feed_hash(items)

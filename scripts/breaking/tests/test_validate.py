@@ -87,6 +87,58 @@ class HallucinationTest(ValidationBaseTest):
         self.assertEqual(kept, [])
 
 
+class CardHindiTest(unittest.TestCase):
+    """A card is Hindi-only, and its link is kept whenever any Hindi text exists.
+
+    Uses an English-titled source so the fallback chain must go past the source's
+    own headline (which, for the Hindi fixtures, would otherwise win first)."""
+
+    def english_source(self):
+        from breaking import feeds
+        from breaking.util import now_utc
+        return [feeds.Item(title="Police lathi-charge protesters in Jaipur",
+                           url="https://example.com/a", summary="",
+                           outlet="randomblog.xyz", published=now_utc(), key="e0")]
+
+    def test_a_latin_title_never_survives(self):
+        cards = validate.clean_cards(
+            [{"id": 0, "title": "Police lathi-charge in Jaipur", "summary": ""}],
+            self.english_source(), validate.Report())
+        self.assertTrue(all(validate.is_hindi_only(c["title"]) for c in cards),
+                        [c["title"] for c in cards])
+
+    def test_a_latin_title_falls_back_to_the_hindi_summary(self):
+        # The card (and its link) is kept: the Hindi summary becomes the title
+        # rather than dropping the source.
+        cards = validate.clean_cards(
+            [{"id": 0, "title": "Some English Headline",
+              "summary": "पुलिस ने प्रदर्शनकारियों पर लाठीचार्ज किया"}],
+            self.english_source(), validate.Report())
+        self.assertEqual(len(cards), 1)
+        self.assertTrue(validate.is_hindi_only(cards[0]["title"]))
+        self.assertIn("लाठीचार्ज", cards[0]["title"])
+
+    def test_a_domain_inside_a_summary_is_converted(self):
+        cards = validate.clean_cards(
+            [{"id": 0, "title": "English only headline",
+              "summary": "firstindia.co.in ने बताया कि कार्रवाई हुई"}],
+            self.english_source(), validate.Report())
+        self.assertEqual(len(cards), 1)
+        self.assertIn("फ़र्स्ट इंडिया", cards[0]["title"])
+        self.assertTrue(validate.is_hindi_only(cards[0]["title"]))
+
+    def test_the_source_own_hindi_headline_is_preferred_over_the_summary(self):
+        from breaking import feeds
+        from breaking.util import now_utc
+        hindi_src = [feeds.Item(title="जेडीए अधिकारी रिश्वत लेते गिरफ्तार",
+                                url="https://example.com/b", summary="",
+                                outlet="पत्रिका", published=now_utc(), key="e1")]
+        cards = validate.clean_cards(
+            [{"id": 0, "title": "English rewrite failed",
+              "summary": "एक अलग हिंदी सारांश"}], hindi_src, validate.Report())
+        self.assertIn("रिश्वत", cards[0]["title"])   # the headline, not the summary
+
+
 class AttributionTest(ValidationBaseTest):
     def test_an_unattributed_allegation_rejects_the_whole_response(self):
         story, report = validate.validate_story(

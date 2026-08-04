@@ -188,6 +188,28 @@ class ContractTest(unittest.TestCase):
                  if f.level == "FAIL"]
         self.assertTrue(any("placeholder" in m for m in fails), fails)
 
+    def test_a_clean_page_has_no_latin_leaks(self):
+        html = render.render_page(support.sample_state(), mode="live")
+        self.assertEqual(contract.latin_leaks(html), [])
+
+    def test_latin_in_a_card_title_is_detected_and_warned(self):
+        html = render.render_page(support.sample_state(), mode="live")
+        broken = html.replace("<h3>", "<h3>Breaking ", 1)
+        self.assertTrue(contract.latin_leaks(broken))
+        # A WARN (not a FAIL) in the shared checker, so a page published before
+        # the harness landed does not hard-fail CI; generation enforces the
+        # hard stop.
+        warns = [f.message for f in contract.check(broken, mode="live")
+                 if f.level == "WARN"]
+        self.assertTrue(any("Latin" in m for m in warns), warns)
+
+    def test_the_footer_and_links_are_not_treated_as_leaks(self):
+        # X.com/Manzill and news.manzill.com are Latin by design and live in the
+        # footer, not in a Hindi-only slot.
+        html = render.render_page(support.sample_state(), mode="live")
+        self.assertIn("X.com/Manzill", html)
+        self.assertEqual(contract.latin_leaks(html), [])
+
     # The frozen pages predate this generator and do not satisfy today's full
     # contract — verified by inspecting all thirteen:
     #   * none has a <!--CHECKED--> anchor, all carry the old live auto-refresh,

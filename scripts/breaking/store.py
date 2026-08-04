@@ -22,7 +22,7 @@ import json
 from datetime import datetime, timedelta
 
 from . import config
-from .util import iso, normalize, now_utc, parse_iso, sha
+from .util import iso, jaccard, normalize, now_utc, parse_iso, sha
 
 SCHEMA = 1
 
@@ -149,13 +149,39 @@ def _downsample(points: list[dict], cap: int) -> list[dict]:
 # --------------------------------------------------------------------------- #
 # Rollover
 # --------------------------------------------------------------------------- #
+def is_continuation(lead: dict | None, new_words) -> bool:
+    """True when `new_words` is the same running story as `lead`, by content.
+
+    Cross-day identity cannot rely on the cluster id (its 14-word hash drifts as
+    the vocabulary shifts) so it is decided by distinctive-word overlap: a
+    Jaccard at/above the threshold, or a large absolute overlap for the case
+    where one day's report is much wordier than the other.
+    """
+    stored = set(lead.get("words") or []) if lead else set()
+    fresh = set(new_words or [])
+    if not stored or not fresh:
+        return False
+    if jaccard(stored, fresh) >= config.CONTINUATION_SIM:
+        return True
+    return len(stored & fresh) >= config.CONTINUATION_OVERLAP
+
+
 def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
-                    now: datetime | None = None) -> tuple[bool, str]:
-    """Decide whether `new_id` takes over the front page."""
+                    now: datetime | None = None,
+                    new_words=None) -> tuple[bool, str]:
+    """Decide whether `new_id` takes over the front page.
+
+    `new_words` is the candidate cluster's distinctive vocabulary; when it names
+    the same running story as the current lead the page holds (and keeps its
+    accumulated timeline) no matter how old the lead is — an ongoing story does
+    not "age out" while it is still being reported.
+    """
     if not lead:
         return True, "no current lead"
     if lead.get("id") == new_id:
         return False, "same story"
+    if is_continuation(lead, new_words):
+        return False, "continuation of the same story"
 
     now = now or now_utc()
     started = parse_iso(lead.get("started_at"))

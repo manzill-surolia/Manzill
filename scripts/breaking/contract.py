@@ -49,6 +49,34 @@ _TOKEN_RE = re.compile(r"\{\{[A-Z_]+\}\}")
 _TL_INDEX_RE = re.compile(r'<li class="tl-item" style="--i:(\d+)"')
 _PLACEHOLDER_RE = re.compile(r"यहाँ .{0,40}आएगा|स्रोत का नाम|यहाँ पहला|यहाँ दूसरा")
 
+# The visible, generator-controlled slots that must be Devanagari-only: card
+# titles/summaries/outlets and every timeline step. hrefs, the footer
+# (X.com/Manzill, news.manzill.com), the <style> block and the JSON-LD are not
+# scanned — they carry Latin by design.
+_HINDI_SLOT_RES = (
+    re.compile(r"<h3>(.*?)</h3>", re.S),
+    re.compile(r'<p class="desc">(.*?)</p>', re.S),
+    re.compile(r'<span class="(?:tl-)?src">(.*?)</span>', re.S),
+    re.compile(r'<li class="tl-item"[^>]*>(.*?)</li>', re.S),
+)
+_LATIN_RE = re.compile(r"[A-Za-z]")
+
+
+def latin_leaks(html: str) -> list[str]:
+    """Hindi-only slots that still contain Latin letters, stripped to text.
+
+    Empty when the page is clean. Used both as a WARN here and as the hard
+    publish-time guard in the pipeline, so a page with English in a card or a
+    timeline step is never written.
+    """
+    leaks: list[str] = []
+    for pattern in _HINDI_SLOT_RES:
+        for fragment in pattern.findall(html):
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment)).strip()
+            if _LATIN_RE.search(text):
+                leaks.append(text)
+    return leaks
+
 
 # Pages published before this generator existed cannot satisfy today's contract,
 # and rewriting them is forbidden — they are frozen history. Verified against all
@@ -174,15 +202,14 @@ def check(html: str, *, mode: str = "live") -> list[Finding]:
         warn("very few list items on the page overall")
 
     # --- language ----------------------------------------------------------
-    body_start = html.find("<body>")
-    body = html[body_start:] if body_start > 0 else html
-    body = re.sub(r"<script.*?</script>", " ", body, flags=re.S)
-    body = re.sub(r"<[^>]+>", " ", body)
-    latin = re.findall(r"[A-Za-z]{4,}", body)
-    # Outlet names are legitimately Latin (.info .src is exempt by design), so
-    # this only fires when Latin prose has taken over the page.
-    if len(latin) > 25:
-        warn(f"{len(latin)} Latin words in the body — expected Devanagari")
+    # The page is Hindi-only. This is a WARN, not a FAIL, so the file checker
+    # does not hard-fail a page published before the Hindi harness landed; the
+    # hard guarantee is enforced at generation time (pipeline.publish rejects a
+    # render whose latin_leaks is non-empty).
+    leaks = latin_leaks(html)
+    if leaks:
+        warn("Latin in a Hindi-only slot: "
+             + "; ".join(leak[:50] for leak in leaks[:3]))
 
     return findings
 

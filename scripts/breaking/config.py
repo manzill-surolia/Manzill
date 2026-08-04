@@ -110,6 +110,24 @@ LEAD_HARD_HOURS = 24       # nothing leads for longer than this
 LEAD_STALE_HOURS = 8       # no new evidence for this long -> stop leading
 SEVERITY_JUMP = 2          # a materially worse indictment wins immediately
 
+# Lead-eligibility. A story may LEAD only while it is still being reported: it has
+# an item dated within this window, or an item first seen this run (which covers
+# the undated items Google News serves). A story whose reporting has dried up
+# drops out of lead contention on its own and moves to "यह भी ब्रेकिंग", so a
+# concluded event never dominates the live page a day later. Same value as the
+# staleness ceiling by design — "no new evidence for LEAD_STALE_HOURS" and "not
+# fresh enough to lead" are the same line.
+LEAD_FRESH_HOURS = LEAD_STALE_HOURS
+
+# Last resort ("filler"): when nothing currently clears the accountability gate,
+# the page still leads with the most prominent CURRENT breaking story rather than
+# sitting on a dead one. Filler is never sticky — any accountability story that
+# surfaces reclaims the lead. FALLBACK_BEAT is outside BEATS on purpose (it is not
+# an accountability verdict) and FALLBACK_MIN_QUESTIONS drops the accountability-
+# questions floor for a general write-up.
+FALLBACK_BEAT = "breaking"
+FALLBACK_MIN_QUESTIONS = 0
+
 # Continuation: the same news reported the next day must keep leading and keep
 # its accumulated timeline instead of resetting to a fresh one-day page. The
 # cluster id (a 14-word hash) drifts as an ongoing story's vocabulary shifts, so
@@ -152,7 +170,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "3"
+RENDER_VERSION = "4"
 
 # Auto-refresh on the live page only. The frozen archive pages never carry it.
 LIVE_REFRESH_SECONDS = 900

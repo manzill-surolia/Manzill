@@ -168,16 +168,30 @@ def is_continuation(lead: dict | None, new_words) -> bool:
 
 def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
                     now: datetime | None = None,
-                    new_words=None) -> tuple[bool, str]:
+                    new_words=None, new_general: bool = False) -> tuple[bool, str]:
     """Decide whether `new_id` takes over the front page.
 
     `new_words` is the candidate cluster's distinctive vocabulary; when it names
     the same running story as the current lead the page holds (and keeps its
     accumulated timeline) no matter how old the lead is — an ongoing story does
-    not "age out" while it is still being reported.
+    not "age out" while it is still being reported. Continuation is only reached
+    for a candidate the caller has already confirmed is *current* (see
+    pipeline.choose's freshness filter), so a genuinely dead story cannot ride
+    the continuation path.
     """
     if not lead:
         return True, "no current lead"
+
+    # A filler (general) lead is a placeholder between accountability events and
+    # is never sticky: it yields to any accountability story the run selected, and
+    # to a different filler, but the same filler may keep building its timeline.
+    if lead.get("general"):
+        if new_general and (lead.get("id") == new_id
+                            or is_continuation(lead, new_words)):
+            return False, "filler continues"
+        return True, ("filler yields to an accountability story"
+                      if not new_general else "filler yields to fresher news")
+
     if lead.get("id") == new_id:
         return False, "same story"
     if is_continuation(lead, new_words):
@@ -264,6 +278,11 @@ def is_quiet(state: dict, items, *, now: datetime | None = None) -> tuple[bool, 
     lead = state.get("lead")
     if not lead:
         return False, "no lead yet"
+    if lead.get("general"):
+        # The page is on filler between accountability events. Re-evaluate every
+        # run — never bank a quiet hour — so a real story reclaims the lead the
+        # moment it surfaces, even if the feed hash looks unchanged.
+        return False, "on filler — actively checking for an accountability story"
     if state.get("render_version") != config.RENDER_VERSION:
         return False, "render version changed"
     if state.get("feed_hash") != feed_hash(items):

@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 from datetime import timedelta
 
-from breaking import config, store
+from breaking import cluster, config, feeds, store
 from breaking.util import iso, now_utc, parse_iso
 
 from . import support
@@ -199,7 +199,70 @@ class ContinuationTest(unittest.TestCase):
         self.assertTrue(rolled)
 
 
+class IsCurrentTest(unittest.TestCase):
+    """A story may lead only while it is still being reported."""
+
+    def one(self, hours, key):
+        published = None if hours is None else now_utc() - timedelta(hours=hours)
+        return cluster.Cluster(items=[feeds.Item(
+            title="t", url=key, published=published, key=key)])
+
+    def test_a_fresh_dated_story_is_current(self):
+        self.assertTrue(self.one(2, "a").is_current(config.LEAD_FRESH_HOURS, set()))
+
+    def test_a_stale_story_not_seen_this_run_is_not_current(self):
+        self.assertFalse(self.one(30, "a").is_current(config.LEAD_FRESH_HOURS, set()))
+
+    def test_an_undated_item_seen_this_run_is_current(self):
+        self.assertTrue(self.one(None, "a").is_current(config.LEAD_FRESH_HOURS, {"a"}))
+
+    def test_a_stale_item_reported_again_this_run_is_current(self):
+        self.assertTrue(self.one(30, "a").is_current(config.LEAD_FRESH_HOURS, {"a"}))
+
+
+class FillerRolloverTest(unittest.TestCase):
+    """Filler is a placeholder between accountability events — never sticky."""
+
+    def setUp(self):
+        self.now = now_utc()
+
+    def filler(self, words=("cricket", "match", "trophy")) -> dict:
+        return {"id": "f1", "severity": 1, "general": True, "words": list(words),
+                "started_at": iso(self.now - timedelta(hours=1)),
+                "newest_evidence_at": iso(self.now - timedelta(hours=1))}
+
+    def test_filler_yields_to_an_accountability_story(self):
+        rolled, why = store.should_rollover(
+            self.filler(), "acc1", 7, now=self.now,
+            new_words={"भ्रष्टाचार", "रिश्वत", "जांच"}, new_general=False)
+        self.assertTrue(rolled)
+        self.assertIn("accountability", why)
+
+    def test_the_same_filler_keeps_building(self):
+        rolled, why = store.should_rollover(
+            self.filler(), "f1", 1, now=self.now,
+            new_words={"cricket", "match", "trophy"}, new_general=True)
+        self.assertFalse(rolled)
+        self.assertIn("continues", why)
+
+    def test_a_different_filler_rolls(self):
+        rolled, _ = store.should_rollover(
+            self.filler(), "f2", 1, now=self.now,
+            new_words={"weather", "rain", "monsoon"}, new_general=True)
+        self.assertTrue(rolled)
+
+
 class QuietHourTest(unittest.TestCase):
+    def test_a_filler_lead_is_never_quiet(self):
+        state = support.sample_state(hours_ago=0.5)
+        state["lead"]["general"] = True
+        items = support.load_items()
+        state["feed_hash"] = store.feed_hash(items)
+        state["render_version"] = config.RENDER_VERSION
+        quiet, why = store.is_quiet(state, items)
+        self.assertFalse(quiet)
+        self.assertIn("filler", why)
+
     def test_an_unchanged_corpus_short_circuits_the_run(self):
         state = support.sample_state(hours_ago=0.5)
         items = support.load_items()

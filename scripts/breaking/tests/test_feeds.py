@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import unittest
+from datetime import timedelta
 
 from breaking import cluster, feeds, score
-from breaking.util import digits, normalize, safe_url
+from breaking.util import digits, normalize, now_utc, safe_url
 
 from . import support
 
@@ -169,6 +170,14 @@ class ClusterTest(unittest.TestCase):
         merged = cluster.apply_partition(
             ranked, support.groq_fixture("editor")["groups"] + [[0, 1, 2, 3, 4, 5, 6]])
         big = max(merged, key=lambda c: len(c.items))
+        # The fixtures carry absolute pubDates, so "fresher evidence exists"
+        # stops being true a day after they are written — and then this test
+        # fails on the calendar rather than on the behaviour it is checking.
+        # Build the premise here instead of inheriting it.
+        big.items.append(feeds.Item(
+            title=big.items[0].title, url="https://example.com/fresh",
+            published=now_utc() - timedelta(hours=1), feed_id="fresh",
+            key="fresh"))
         evidence = cluster.evidence_for(big, max_age_days=1)
         self.assertTrue(evidence)
         for item in evidence:

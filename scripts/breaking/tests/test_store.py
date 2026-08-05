@@ -199,6 +199,172 @@ class ContinuationTest(unittest.TestCase):
         self.assertTrue(rolled)
 
 
+class CrossScriptContinuationTest(unittest.TestCase):
+    """The failure this page actually shipped on 5 अगस्त 2026.
+
+    A story led all day off Hindi outlets; then an English report on the SAME
+    incident won the cluster. The two vocabularies shared not one token, the
+    rollover check called it a different story, and thirteen accumulated
+    घटनाक्रम were thrown away. Both vocabularies below are the real ones, taken
+    from state.json before and after that run.
+    """
+
+    HINDI = ["करणी", "सेना", "पुलिस", "जलधारा", "लाठीचार्ज", "देवराज",
+             "प्रदर्शनकारियों", "यूजीसी", "कैनन", "वॉटर", "मौत", "आयुक्तालय"]
+    ENGLISH = ["bandh", "cannon", "claims", "death", "karni", "led", "police",
+               "protester", "sena", "strike", "threatens", "water"]
+
+    def setUp(self):
+        self.now = now_utc()
+
+    def lead(self, words, *, age: float = 1, quiet: float = 1) -> dict:
+        return {"id": "current01", "severity": 6,
+                "started_at": iso(self.now - timedelta(hours=age)),
+                "newest_evidence_at": iso(self.now - timedelta(hours=quiet)),
+                "words": sorted(words)}
+
+    def test_the_same_story_in_the_other_script_is_a_continuation(self):
+        self.assertFalse(set(self.HINDI) & set(self.ENGLISH),
+                         "the two vocabularies must share no raw word")
+        self.assertTrue(store.is_continuation(self.lead(self.HINDI), self.ENGLISH))
+        # ...and symmetrically, an English-led story continuing into Hindi.
+        self.assertTrue(store.is_continuation(self.lead(self.ENGLISH), self.HINDI))
+
+    def test_the_timeline_survives_the_language_switch(self):
+        rolled, why = store.should_rollover(
+            self.lead(self.HINDI, age=config.LEAD_HARD_HOURS + 2), "drifted_id", 6,
+            now=self.now, new_words=self.ENGLISH)
+        self.assertFalse(rolled, why)
+        self.assertIn("continuation", why)
+
+    def test_an_unrelated_english_story_still_rolls(self):
+        rolled, _ = store.should_rollover(
+            self.lead(self.HINDI, age=config.LEAD_HARD_HOURS + 2), "other01", 6,
+            now=self.now,
+            new_words=["cricket", "trophy", "stadium", "innings", "bowler"])
+        self.assertTrue(rolled)
+
+    def test_an_unrelated_hindi_story_still_rolls(self):
+        rolled, _ = store.should_rollover(
+            self.lead(self.ENGLISH, age=config.LEAD_HARD_HOURS + 2), "other01", 6,
+            now=self.now,
+            new_words=["जलभराव", "नाला", "सड़क", "बारिश", "निगम"])
+        self.assertTrue(rolled)
+
+    def test_two_same_script_vocabularies_are_judged_as_before(self):
+        # The cross-script channel must never soften a same-script comparison:
+        # these two share three folded skeletons but are different stories.
+        lead = self.lead(["patwari", "rishwat", "tehsil", "girdawari", "acb"])
+        self.assertFalse(store.is_continuation(
+            lead, ["patwaari", "rishvat", "tehseel", "kisan", "muavza"]))
+
+
+class DeclaredContinuationTest(unittest.TestCase):
+    """The editor's own answer to 'is this the story we are already on?'."""
+
+    def setUp(self):
+        self.now = now_utc()
+
+    def lead(self, **overrides) -> dict:
+        base = {"id": "current01", "severity": 6,
+                "started_at": iso(self.now - timedelta(hours=config.LEAD_HARD_HOURS + 3)),
+                "newest_evidence_at": iso(self.now - timedelta(hours=1)),
+                "words": ["acb", "jda", "rishwat"]}
+        base.update(overrides)
+        return base
+
+    def test_a_declared_continuation_holds_the_page(self):
+        rolled, why = store.should_rollover(
+            self.lead(), "drifted_id", 6, now=self.now,
+            new_words=["something", "else", "entirely"],
+            declared_continuation=True)
+        self.assertFalse(rolled, why)
+        self.assertIn("editor", why)
+
+    def test_a_declared_continuation_does_not_make_filler_sticky(self):
+        # Filler yields to an accountability story no matter what the editor said
+        # about continuity — that ordering is the whole point of the filler rule.
+        rolled, why = store.should_rollover(
+            self.lead(general=True), "other01", 7, now=self.now,
+            new_general=False, declared_continuation=True)
+        self.assertTrue(rolled, why)
+
+    def test_declining_to_declare_leaves_the_old_behaviour(self):
+        for declared in (None, False):
+            with self.subTest(declared=declared):
+                rolled, _ = store.should_rollover(
+                    self.lead(), "other01", 6, now=self.now,
+                    new_words=["something", "else"],
+                    declared_continuation=declared)
+                self.assertTrue(rolled)
+
+
+class RecoveryTest(unittest.TestCase):
+    """A rollover is a judgement made on one hour's feeds, and it is sometimes
+    wrong. When the page comes back to a story it retired, the arc comes back."""
+
+    def setUp(self):
+        self.now = now_utc()
+        self.state = support.sample_state()
+        self.state["lead"]["id"] = "story01"
+        self.state["lead"]["words"] = ["करणी", "सेना", "पुलिस", "जलधारा", "देवराज"]
+        self.state["lead"]["developments"] = [
+            dev(f"k{i}", f"अपडेट {i}", i + 1) for i in range(9)]
+
+    def retire(self):
+        store.retire_lead(self.state, self.now)
+
+    def test_a_retired_arc_is_kept_on_the_story_log(self):
+        self.retire()
+        self.assertEqual(len(self.state["story_log"][0]["developments"]), 9)
+
+    def test_the_same_story_coming_back_gets_its_timeline_back(self):
+        self.retire()
+        recovered = store.recover_developments(
+            self.state, new_id="story01", new_words=["unrelated"], now=self.now)
+        self.assertEqual(len(recovered), 9)
+
+    def test_the_english_twin_gets_the_timeline_back_too(self):
+        self.retire()
+        recovered = store.recover_developments(
+            self.state, new_id="a_drifted_hash",
+            new_words=["karni", "sena", "police", "jaldhara", "devraj"],
+            now=self.now)
+        self.assertEqual(len(recovered), 9)
+
+    def test_a_genuinely_new_story_recovers_nothing(self):
+        self.retire()
+        self.assertEqual(store.recover_developments(
+            self.state, new_id="brand_new",
+            new_words=["cricket", "trophy", "stadium"], now=self.now), [])
+
+    def test_a_recovered_arc_is_a_copy(self):
+        self.retire()
+        recovered = store.recover_developments(
+            self.state, new_id="story01", now=self.now)
+        recovered[0]["text"] = "छेड़छाड़"
+        self.assertNotEqual(self.state["story_log"][0]["developments"][0]["text"],
+                            "छेड़छाड़")
+
+    def test_an_arc_older_than_the_story_window_is_not_recovered(self):
+        self.retire()
+        self.state["story_log"][0]["led_to"] = iso(
+            self.now - timedelta(days=config.ARC_SPAN_DAYS + 1))
+        self.assertEqual(store.recover_developments(
+            self.state, new_id="story01", now=self.now), [])
+
+    def test_the_log_only_carries_the_newest_few_arcs(self):
+        """state.json is committed every hour — a 30-day headline log is nearly
+        free, fourteen timeline steps per entry is not."""
+        for index in range(config.RECOVERABLE_ARCS + 3):
+            self.state["lead"]["id"] = f"story{index}"
+            self.retire()
+        carrying = [e for e in self.state["story_log"] if e.get("developments")]
+        self.assertLessEqual(len(carrying), config.RECOVERABLE_ARCS)
+        # The headlines themselves are all still there.
+        self.assertEqual(len(self.state["story_log"]), config.RECOVERABLE_ARCS + 3)
+
+
 class IsCurrentTest(unittest.TestCase):
     """A story may lead only while it is still being reported."""
 

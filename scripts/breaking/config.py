@@ -141,7 +141,20 @@ FALLBACK_MIN_QUESTIONS = 0
 CONTINUATION_SIM = 0.4
 CONTINUATION_OVERLAP = 5
 
+# Raw token overlap cannot see across scripts: a Hindi story and its English
+# twin ("करणी सेना" / "Karni Sena") share not one word, so a lead anchored on a
+# Hindi outlet reads as a *different story* the hour an English outlet's report
+# wins the cluster — and the accumulated timeline is thrown away. The cross-script
+# channel folds both vocabularies to a phonetic skeleton (hindi.fold_token) and
+# needs this many distinct folded matches. Lower than CONTINUATION_OVERLAP on
+# purpose: only proper nouns and loanwords survive transliteration cleanly, so
+# the same real overlap yields fewer matches. It is consulted ONLY when the two
+# vocabularies are in different scripts and share no raw word, so a same-script
+# comparison behaves exactly as it always has.
+CONTINUATION_CROSS_OVERLAP = 3
+
 ARC_SPAN_DAYS = 7          # timeline points older than this are not this story
+RECOVERABLE_ARCS = 3       # retired stories whose timeline is kept for recovery
 ENRICH_MAX_AGE_DAYS = 3    # an item older than this cannot join a live story
 SEEN_RETENTION_DAYS = 7
 STORY_LOG_DAYS = 30

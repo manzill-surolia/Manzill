@@ -54,6 +54,46 @@ class EnforceHindiTest(unittest.TestCase):
         self.assertFalse(hindi.is_hindi_only(out))  # the English words remain
 
 
+class FoldTest(unittest.TestCase):
+    """Cross-script folding — how the page recognises a story it has been
+    covering in Hindi when an English outlet's report wins the next cluster."""
+
+    def test_a_hindi_token_folds_like_its_english_twin(self):
+        for hindi_word, latin in (("करणी", "Karni"), ("सेना", "Sena"),
+                                  ("पुलिस", "police"), ("देवराज", "Devraj"),
+                                  ("कैनन", "cannon"), ("वॉटर", "water"),
+                                  ("जलधारा", "jaldhara")):
+            with self.subTest(word=hindi_word):
+                folded = hindi.fold_token(hindi_word)
+                self.assertTrue(folded)
+                self.assertEqual(folded, hindi.fold_token(latin))
+
+    def test_an_acronym_folds_across_the_script_line(self):
+        # "यूजीसी" transliterates to "yujisi", which no phonetic rule brings back
+        # to "ugc" — the acronym map is the only thing that can.
+        self.assertEqual(hindi.fold_token("यूजीसी"), hindi.fold_token("UGC"))
+        self.assertTrue(hindi.fold_token("यूजीसी"))
+
+    def test_unrelated_words_do_not_fold_together(self):
+        self.assertNotEqual(hindi.fold_token("भ्रष्टाचार"), hindi.fold_token("water"))
+        self.assertNotEqual(hindi.fold_token("जलभराव"), hindi.fold_token("karni"))
+
+    def test_a_token_too_short_to_have_a_frame_folds_to_nothing(self):
+        # A one- or two-letter skeleton matches far too much to be evidence.
+        for word in ("मौत", "led", "अब"):
+            with self.subTest(word=word):
+                self.assertEqual(hindi.fold_token(word), "")
+
+    def test_fold_words_drops_the_empties(self):
+        folded = hindi.fold_words(["करणी", "led", "", "सेना"])
+        self.assertEqual(folded, {hindi.fold_token("karni"), hindi.fold_token("sena")})
+
+    def test_is_devanagari(self):
+        self.assertTrue(hindi.is_devanagari("करणी"))
+        self.assertFalse(hindi.is_devanagari("karni"))
+        self.assertFalse(hindi.is_devanagari(""))
+
+
 class GateTest(unittest.TestCase):
     def test_pure_devanagari_passes(self):
         self.assertTrue(hindi.is_hindi_only("शिक्षकों का धरना, 3 अगस्त"))

@@ -118,10 +118,13 @@ class Runner:
         severity = max(1, min(10, score.score_cluster(lead) // 10))
         self.log(f"  filler: no accountability story is current — leading with "
                  f"“{lead.lead.title[:70]}”")
-        return lead, others, config.FALLBACK_BEAT, severity, why, True
+        return lead, others, config.FALLBACK_BEAT, severity, why, True, None
 
     def choose(self, items: list[feeds.Item], *, new_keys=None):
-        """Returns (lead, others, beat, severity, why, general) or None.
+        """Returns (lead, others, beat, severity, why, general, continues) or None.
+
+        `continues` is the editor's own answer to "is this the story the page is
+        already on?", or None when no editor answer was available.
 
         Only *current* clusters — ones still being reported (a fresh item, or one
         first seen this run) — are eligible to lead, so a concluded story drops
@@ -139,9 +142,11 @@ class Runner:
 
         model = self.groq.resolve_model(config.EDITOR_MODELS,
                                         cached=self.state.get("models"))
+        current_headline = (self.state.get("lead") or {}).get("headline") or ""
         answer = self.groq.chat(
             name="editor", model=model,
-            system=prompts.EDITOR_SYSTEM, user=prompts.editor_user(pairs),
+            system=prompts.EDITOR_SYSTEM,
+            user=prompts.editor_user(pairs, current_headline),
             schema=prompts.EDITOR_SCHEMA, max_tokens=config.EDITOR_MAX_TOKENS,
             temperature=config.EDITOR_TEMPERATURE)
 
@@ -171,9 +176,14 @@ class Runner:
                 wanted = ranked[index].lead.key
                 lead = next((c for c in regrouped
                              if any(i.key == wanted for i in c.items)), regrouped[0])
-            self.log(f"  editor: #{index} [{beat}/{severity}] {why}")
+            # Only meaningful when the editor was actually shown a current lead;
+            # without one the field is a guess about nothing.
+            continues = (bool(answer.get("continues_lead"))
+                         if current_headline else None)
+            self.log(f"  editor: #{index} [{beat}/{severity}] {why}"
+                     f"{' — continues the current lead' if continues else ''}")
             others = [c for c in regrouped if c is not lead]
-            return lead, others, beat, severity, why, False
+            return lead, others, beat, severity, why, False, continues
 
         # No editor answer: the heuristic score is a usable stand-in. A strong
         # accountability score leads on the beat; anything weaker becomes filler
@@ -187,7 +197,8 @@ class Runner:
         severity = max(config.MIN_SEVERITY, min(10, heuristic // 10))
         self.log(f"  editor unavailable — falling back to the heuristic pick "
                  f"(score {heuristic})")
-        return lead, ranked[1:], "negligence", severity, "heuristic selection", False
+        return (lead, ranked[1:], "negligence", severity, "heuristic selection",
+                False, None)
 
     # ------------------------------------------------------------------ write
     def compose(self, lead_cluster, other_clusters, beat: str, why: str,
@@ -247,7 +258,18 @@ class Runner:
                    beat: str, severity: int, rolled: bool, words=None,
                    general: bool = False) -> dict:
         previous = self.state.get("lead") or {}
-        stored = [] if rolled else (previous.get("developments") or [])
+        if rolled:
+            # A rollover is not the same thing as a story ending. When the page
+            # comes back to a story it retired — which is what happens whenever a
+            # continuation is missed — its timeline comes back with it instead of
+            # the arc restarting at this hour's three developments.
+            stored = store.recover_developments(
+                self.state, new_id=cluster_id, new_words=words, now=self.now)
+            if stored:
+                self.log(f"  timeline: recovered {len(stored)} step(s) from the "
+                         "retired arc for this story")
+        else:
+            stored = previous.get("developments") or []
 
         fresh = []
         for entry in story["developments"]:
@@ -421,10 +443,11 @@ class Runner:
             self.state["feed_hash"] = store.feed_hash(items)
             return self.keep_last_page("nothing is currently being reported")
 
-        lead_cluster, other_clusters, beat, severity, why, general = chosen
+        lead_cluster, other_clusters, beat, severity, why, general, continues = chosen
         rolled, decision = store.should_rollover(
             self.state.get("lead"), lead_cluster.id, severity, now=self.now,
-            new_words=lead_cluster.words, new_general=general)
+            new_words=lead_cluster.words, new_general=general,
+            declared_continuation=continues)
         self.log(f"  rollover: {'yes' if rolled else 'no'} — {decision}")
         if rolled:
             store.retire_lead(self.state, self.now)

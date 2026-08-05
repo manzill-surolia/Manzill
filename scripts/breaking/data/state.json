@@ -1,241 +1,241 @@
 {
-  "checked_at": "2026-08-05T21:31:03.991818+00:00",
-  "feed_hash": "c0b0ca7474795e27",
+  "checked_at": "2026-08-05T23:17:02.428503+00:00",
+  "feed_hash": "c690881043acf92d",
   "feed_health": {
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "bhaskar-raj": {
-      "disabled_until": "2026-08-05T21:33:11.334109+00:00",
-      "fail": 6,
+      "disabled_until": "2026-08-06T23:17:02.428921+00:00",
+      "fail": 7,
       "last_ok": null,
       "note": "HTTP 500",
       "ok": 0,
-      "streak": 6
+      "streak": 7
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "etv-raj": {
-      "disabled_until": "2026-08-05T21:33:11.334109+00:00",
-      "fail": 6,
+      "disabled_until": "2026-08-06T23:17:02.428921+00:00",
+      "fail": 7,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 6
+      "streak": 7
     },
     "firstindia": {
-      "disabled_until": "2026-08-05T21:33:11.334109+00:00",
-      "fail": 6,
+      "disabled_until": "2026-08-06T23:17:02.428921+00:00",
+      "fail": 7,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 6
+      "streak": 7
     },
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "news18-raj": {
-      "disabled_until": "2026-08-05T21:33:11.334109+00:00",
-      "fail": 6,
+      "disabled_until": "2026-08-06T23:17:02.428921+00:00",
+      "fail": 7,
       "last_ok": null,
       "note": "HTTP 403",
       "ok": 0,
-      "streak": 6
+      "streak": 7
     },
     "patrika-jaipur": {
-      "disabled_until": "2026-08-05T21:33:11.334109+00:00",
-      "fail": 6,
+      "disabled_until": "2026-08-06T23:17:02.428921+00:00",
+      "fail": 7,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 6
+      "streak": 7
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-05T21:31:03.992287+00:00",
+      "last_ok": "2026-08-05T23:17:02.428921+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "zee-raj": {
-      "disabled_until": "2026-08-05T21:33:11.334109+00:00",
-      "fail": 6,
+      "disabled_until": "2026-08-06T23:17:02.428921+00:00",
+      "fail": 7,
       "last_ok": null,
       "note": "HTTP 404",
       "ok": 0,
-      "streak": 6
+      "streak": 7
     }
   },
-  "generated_at": "2026-08-05T21:31:03.991818+00:00",
+  "generated_at": "2026-08-05T23:17:02.428503+00:00",
   "last_snapshot_date": "2026-08-05",
   "lead": {
     "accountability_questions": [
-      "क्या जिला प्रशासन ने जलधारा के दौरान सुरक्षा मानकों की पालना की या लापरवाही की?",
-      "राज्य सरकार को 1 करोड़ मुआवजा देने की कानूनी बाध्यता क्या है?",
-      "पुलिस लाठीचार्ज जारी रखने के निर्णय में कौन-से प्रोटोकॉल लागू हुए?"
+      "राज्य सरकार ने 1 करोड़ रुपये मुआवजा देने की प्रक्रिया कब शुरू की जाएगी?",
+      "पुलिस आयुक्तालय ने जलधारा के दौरान लाठीचार्ज की वैधता पर कौन से प्रोटोकॉल लागू किए?",
+      "जिला प्रशासन ने डिजिटल फुटेज की जांच के परिणामों को सार्वजनिक कब करेगा?"
     ],
-    "analysis": "करणी सेना के प्रदर्शन में जलधारा और लाठीचार्ज के बाद एक युवक की मौत हुई, जिससे महिपाल सिंह मकराना ने सरकार को एक करोड़ रुपये मुआवजा और सरकारी नौकरी की मांग की। पुलिस ने बताया कि जलधारा के बाद भी लाठीचार्ज जारी रखने का कारण प्रदर्शनकारियों की बाधा थी, जबकि जिला प्रशासन ने घटना स्थल पर वीडियो फुटेज की जांच शुरू की। अब सरकार की जवाबदेही, फोरेंसिक रिपोर्ट की स्थिति और मुआवजा मांग पर चर्चा का बिंदु बन गया है।",
+    "analysis": "करणी सेना के प्रदर्शन के दौरान जलधारा और लाठीचार्ज से घायल युवक की मौत हो गई, जिससे महिपाल सिंह मकराना ने 1 करोड़ रुपये मुआवजे की मांग की। पुलिस ने बताया कि भीड़ ने जलधारा में बाधा डाली, जबकि प्रशासन ने डिजिटल फुटेज में दूरी न देने की पुष्टि की। अब सरकार, पुलिस आयुक्तालय और जिला प्रशासन से स्पष्ट जवाबदेही और मुआवजे की प्रक्रिया की मांग की जा रही है।",
     "beat": "negligence",
     "developments": [
       {
@@ -251,6 +251,13 @@
         "key": "2a49d8eee3e3",
         "source_hi": "दैनिक भास्कर",
         "text": "करणी सेना ने मकराना को चेतावनी दी कि यदि 1 करोड़ मुआवजा नहीं मिला तो प्रदर्शन जारी रहेगा।"
+      },
+      {
+        "at": "2026-08-05T16:25:45+00:00",
+        "date_label": "5 अगस्त, रात 9:55 बजे",
+        "key": "9350e3f3ecef",
+        "source_hi": "दैनिक भास्कर",
+        "text": "करणी सेना ने मकराना को चेतावनी दी कि 1 करोड़ मुआवजा नहीं मिला तो प्रदर्शन जारी रहेगा।"
       },
       {
         "at": "2026-08-04T23:50:52+00:00",
@@ -295,18 +302,18 @@
         "text": "हिंदुस्तान ने रिपोर्ट किया कि लाठीचार्ज के बाद स्थिति बिगड़ गई।"
       },
       {
+        "at": "2026-08-04T09:28:51+00:00",
+        "date_label": "4 अगस्त, दोपहर 2:58 बजे",
+        "key": "fa0d2ebf4134",
+        "source_hi": "ईटीवी भारत",
+        "text": "पुलिस ने मृतक के परिवार को आधिकारिक रूप से सूचना दी और मुआवजा प्रक्रिया शुरू करने का वादा किया।"
+      },
+      {
         "at": "2026-08-04T07:40:21+00:00",
         "date_label": "4 अगस्त, दोपहर 1:10 बजे",
         "key": "7ad0df506fbb",
         "source_hi": "",
         "text": "करणी सेना ने प्रदर्शन के दौरान जलधारा और लाठीचार्ज के खिलाफ विरोध किया।"
-      },
-      {
-        "at": "2026-08-04T07:40:21+00:00",
-        "date_label": "4 अगस्त, दोपहर 1:10 बजे",
-        "key": "0a4ad9e1dbf7",
-        "source_hi": "",
-        "text": "पुलिस ने मृत्युदंड की पुष्टि के लिए फोरेंसिक रिपोर्ट का इंतजार जारी रखा।"
       },
       {
         "at": "2026-08-04T07:38:45+00:00",
@@ -328,24 +335,17 @@
         "key": "25c7188a3a30",
         "source_hi": "",
         "text": "पुलिस ने जलधारा चलाने के बाद भी लाठीचार्ज जारी रखा"
-      },
-      {
-        "at": "2026-08-03T13:12:10+00:00",
-        "date_label": "3 अगस्त, शाम 6:42 बजे",
-        "key": "ffd89fc6e1d4",
-        "source_hi": "",
-        "text": "प्रदर्शनकारियों ने बैरिकेड तोड़कर सड़कों में प्रवेश किया"
       }
     ],
     "general": false,
-    "headline": "राजस्थान सरकार पर करणी सेना के प्रदर्शन में जलधारा से हुई मौत के लिए 1 करोड़ मुआवजे की मांग",
+    "headline": "करणी सेना के प्रदर्शन में जलधारा से घायल युवक की मौत, 1 करोड़ मुआवजे की मांग पर सरकार को जवाबदेही की पुकार",
     "id": "d6d7a83166d7",
     "key_facts": [
       {
         "evidence_ids": [
           5
         ],
-        "text": "करणी सेना के प्रदर्शन में जलधारा के दौरान घायल युवक की मौत हुई।"
+        "text": "पानी की धारा (वॉटर कैनन) से घायल युवक की मौत हुई।"
       },
       {
         "evidence_ids": [
@@ -353,25 +353,26 @@
           3,
           4
         ],
-        "text": "महिपाल सिंह मकराना ने 1 करोड़ रुपये मुआवजा और सरकारी नौकरी की मांग की।"
+        "text": "महिपाल सिंह मकराना ने 1 करोड़ रुपये मुआवजे की मांग की।"
       },
       {
         "evidence_ids": [
           6
         ],
-        "text": "पुलिस ने जलधारा के बाद भी लाठीचार्ज जारी रखने का कारण प्रदर्शनकारियों की बाधा बताया।"
+        "text": "पुलिस ने लाठीचार्ज जारी रखने का कारण प्रदर्शनकारियों की बाधा बताया।"
+      },
+      {
+        "evidence_ids": [
+          1,
+          2
+        ],
+        "text": "डिजिटल फुटेज में जलधारा के दौरान भीड़ को पर्याप्त दूरी नहीं दी गई, यह पुष्टि हुई।"
       },
       {
         "evidence_ids": [
           2
         ],
         "text": "जिला प्रशासन ने घटना स्थल पर वीडियो फुटेज की जांच शुरू की।"
-      },
-      {
-        "evidence_ids": [
-          8
-        ],
-        "text": "पुलिस फोरेंसिक रिपोर्ट का इंतजार कर रही है।"
       }
     ],
     "newest_evidence_at": "2026-08-05T16:25:45+00:00",
@@ -379,49 +380,49 @@
     "sources": [
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "मकराना ने 1 करोड़ मुआवजे की मांग की, युवक की मौत की रिपोर्ट।",
+        "summary": "घायल युवक की मौत और मकराना की 1 करोड़ मुआवजे की मांग।",
         "title": "जयपुर-श्रीराजपूत करणी सेना के प्रदर्शन में घायल युवक की मौत: मकराना बोले- सरकार 1 करोड़ मुआवजा दे; नहीं तो ज...",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSENrQUgyNHdwbUxjZ2dZYTlrUGh4X1I4dU9LZlZDc3RCQmFOT0FsbUVRRlViRExTa0QxaUdzVTVFS0JYNHo2ZnRhcndmQnhwaWwzd0dVLUFFWWstaUNLLW9FWVZTdlpGcXU4czU5dGtnUW9IeGdwMzBqT2hWMVlZcXg3MXJsbnNCR0NfSWQxaXpOS2FtdEdGQUVScm1sbkhSN19kZi1uZnZUOFRSMlA2R21VZ1FPaTgxSVZCNWdhTHZhVzdTYUFnUF9zdVnSAdIBQVVfeXFMUHZvUVVHNWJyRWxHTHQ1TzdJei01N0duM3Y3ZGxFdEFoaUhtRkh1OXpPUGdaUi1sb0hfT0RpR3psU3FIVHozMFZvby0xRHhlU2RtRTBjcTg1dFBWV0JPc2pEYWktMFJHQ3VwYkR2OWZ6RFkzeW4tNmVIaDFuM2xCbGpHV3MwQ2p6NVhYNFBrU2hvM3gwcjZFVDlLNmVqbmpGRTNNeGRZZ0hSNWxfNm90cUFEUFEya1FSaGVoZ3RrNl91N25maURBTzhfWkhsblFoWHBn?oc=5",
         "when": "5 अगस्त, रात 9:55 बजे"
       },
       {
+        "outlet": "एबीपी न्यूज़",
+        "summary": "युवा की मौत और मुआवजे की मांग का विवरण।",
+        "title": "जयपुर: करणी सेना के प्रदर्शन में घायल युवक की मौत, मुआवजे की मांग",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOajU0YncyU2RRQ3ZWWDNrY0VLVGlDQjBpNmhxaFJDQlFnVlRvel84d3o0UzdieVZOXy1uZkxiSzJ1SUNGeFR0bXQyVzFxUmh6TzgxTWFPZUllOXpTdTZyZThYakw4T1MtRXFkN19YUDVBdDZEdnhacUNjTkUzRlpfVzhIR2ZvNWZxQkh4ZGJWenpWaGNudjhJeHpzbFZmVFNJSXN2YXAwbnVhUlVmaXY4UW8zSUg4NVRQQVFzbnpMN3VGRzRaMkdjS29uREUxcXltRWfSAdcBQVVfeXFMUGdpOVRLQ09RMTRvQ2J1TUlySm9kalNPbHpKNVdqTnUzb3hELWJYR2hhZFNMaG5tcVF1OVExZzNGeXdGYTUwLVVsa0R4QUJaTFZCSzFQNGQwQ2FrZmdMVjhKSzBNY29fNVJlYTJvU0haRi1SMmN0bjNBU09pYXZ3Y2dvOV9IZGtaWDVZckZuTnA2SWczUHJJZTVJZnhFWHQwUEFuVEIzUE85RzdJbzBJVVZmSDJ6b0c3YWJxY1lrM05TQmkwNkdEY082WDVOZ1laTm1VNlZxelU?oc=5",
+        "when": "5 अगस्त, सुबह 9:58 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "डिजिटल फुटेज जांच और दूरी न देने की पुष्टि।",
+        "title": "राजस्थान में करणी सेना का शक्ति प्रदर्शन, सरकार को दी आंदोलन तेज़ करने की चेतावनी",
+        "url": "https://www.amarujala.com/video/rajasthan/karni-sena-s-show-of-strength-in-rajasthan-warns-government-of-intensifying-the-agitation-2026-08-05",
+        "when": "5 अगस्त, रात 1:05 बजे"
+      },
+      {
         "outlet": "ज़ूम न्यूज़",
-        "summary": "मकराना ने मुआवजा और नौकरी की मांग की, प्रदर्शन जारी रखने की चेतावनी दी।",
+        "summary": "मकराना की मुआवजा मांग और प्रदर्शन बंद करने की चेतावनी।",
         "title": "करणी सेना के प्रदर्शन में युवक की मौत: महिपाल सिंह मकराना ने की 1 करोड़ मुआवजे की मांग, जयपुर बंद की चेतावनी",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNM2VteC1YVDQ5TE5BdzVZODFUYm9VU0dYNk13YzJfRXRsSEN6UEpZMUhybzdBS1NEaUdfU0hVTjNjSXZuN0Z6ZkRLZURyVVludUg3RXM5T2VBUlAwNGtnNXctWTAzQ0xxTFRBcnRxRlAzM2F2VXZpVjRqYUlZS204bzhrUHRZTWstdXRodmV4dlgybjVzbkZlblFvN2FHUjNQZkVv0gGoAUFVX3lxTFBraEJPbUxCSEE0aXlZUHRFbEp1RzlKUzVVdGRvT0F4NGxubFRVSHk5WUZobk5JUHZHX0lSSHQ3Z3diNGhiZ1VQUmp2eGxCUEdua0w2UUhVRmJMa1BMaXNmcFE4NzVmZ1YxVzN3dVBDQmFNeDRLajIyQUU5SUMtZFRyTDBtdEloR1lSZFJEbFBBSHdCRndMOVJHMy1vb1F2U2czbExIazRMYg?oc=5",
         "when": "4 अगस्त, रात 9:29 बजे"
       },
       {
         "outlet": "पत्रिका",
-        "summary": "मकराना ने गंभीर आरोप और मुआवजा मांग का उल्लेख किया।",
+        "summary": "मकराना ने गंभीर आरोप और मुआवजा व नौकरी की मांग की।",
         "title": "देवराज सिंह मौत मामला : महिपाल सिंह मकराना ने लगाए गंभीर आरोप, एक करोड़ मुआवजा-सरकारी नौकरी की मांग",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSmRPWHBxUGlKY1RSTXpzUnljYlFMbXVnbXZOWHNGRDV3bmxDWlBBT1d5UGxCU2FHLU40UTdwSW1OemZrV1RWdGJIejBsbzVaRk8xOWNROXNvSVd4aTNTVWw3T3E5WW5jR3NsZ3VxMk16WkFrWk5DTlp2VW91VmxGNjAwaERiM3RPRkk0eDNxMk1KY3JfX3FlY09kMjZ1RktiTjJKTmRBZ3BJUktlMDhHSW9ZWEdTT0xGWmhMNDMtRXVHc213UW5sX9IByAFBVV95cUxNSmRPWHBxUGlKY1RSTXpzUnljYlFMbXVnbXZOWHNGRDV3bmxDWlBBT1d5UGxCU2FHLU40UTdwSW1OemZrV1RWdGJIejBsbzVaRk8xOWNROXNvSVd4aTNTVWw3T3E5WW5jR3NsZ3VxMk16WkFrWk5DTlp2VW91VmxGNjAwaERiM3RPRkk0eDNxMk1KY3JfX3FlY09kMjZ1RktiTjJKTmRBZ3BJUktlMDhHSW9ZWEdTT0xGWmhMNDMtRXVHc213UW5sXw?oc=5",
         "when": "4 अगस्त, दोपहर 4:41 बजे"
       },
       {
         "outlet": "न्यूज़18 हिंदी",
-        "summary": "वाटर कैनन से हुई मौत और मकराना की चेतावनी।",
+        "summary": "वॉटर कैनन से युवक की मौत का विवरण।",
         "title": "श्री करणी सेना के प्रदर्शन में शामिल होने जयपुर आए युवक की वाटर कैनन से हुई मौत, महिपाल मकराना ने दी चेतावनी...",
         "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNZ2szNzVoU2xzd2VRSW5mby0wa3ZnbTM5RUloQVBSQ0hlZHRvbWpnMzFEQUstUlJod3Z0eVFMMmp3Qk1VOTVqUlJCRlpsYXJnMXpYSl9oLU1aQ255MG03UmJFaDJfWjg5MDFTSzNXdE9Xenl2ZVJEV3M0c1ZyZ2xnNXlhOHEtQnlCU3diYjAyYlhrUFl4Qi14UGlZazFnUFFHUWRvM1VYS3ptZ2xFSEdaYlloMllOQmFPRlZtSzI3VlE5V2dYUVVpU3Itd3k4OFRIS3MxMkdYQ0k3VHNubDZIdVdMeXBHalRDNEJwZXFTcF9GWl92MTY0ZFFESWh4T1Q1SV9YREt6b2hRdWd0c0luMEREeGx4UGNqTjljTEd6cURWZFlaM1dEZWlVNS04d9IBrgJBVV95cUxNZ2szNzVoU2xzd2VRSW5mby0wa3ZnbTM5RUloQVBSQ0hlZHRvbWpnMzFEQUstUlJod3Z0eVFMMmp3Qk1VOTVqUlJCRlpsYXJnMXpYSl9oLU1aQ255MG03UmJFaDJfWjg5MDFTSzNXdE9Xenl2ZVJEV3M0c1ZyZ2xnNXlhOHEtQnlCU3diYjAyYlhrUFl4Qi14UGlZazFnUFFHUWRvM1VYS3ptZ2xFSEdaYlloMllOQmFPRlZtSzI3VlE5V2dYUVVpU3Itd3k4OFRIS3MxMkdYQ0k3VHNubDZIdVdMeXBHalRDNEJwZXFTcF9GWl92MTY0ZFFESWh4T1Q1SV9YREt6b2hRdWd0c0luMEREeGx4UGNqTjljTEd6cURWZFlaM1dEZWlVNS04dw?oc=5",
         "when": "4 अगस्त, दोपहर 4:03 बजे"
-      },
-      {
-        "outlet": "ईटीवी भारत",
-        "summary": "पुलिस ने लाठीचार्ज जारी रखने का कारण बताया।",
-        "title": "करणी सेना के प्रदर्शन में पुलिस लाठीचार्ज और वॉटर कैनन से घायल देवराज की मौत, गहलोत–जूली ने किया सवाल",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMUNrTEYwNW5XbVlQbXVSYkhsTnptUGR4RnlVNzlFdjZITnVvNzdQQmlpR1JHZlh3R0VyeHZ2ZmZnaEhnaGNhQmhhX29aR3UzbnRKaHloRHBaNFRUZ0FYcW45dTBuOFV0MWJGSU5SSllWbTdjTmhJalRzYUprSmRibkhFblA2Vy1MY28wZkVfdjlvX08xYVpyZTd0SDFxRjZsc1FUUWp2WktfTE5QZk9DcGJyVzRRcnVa0gG-AUFVX3lxTE11d3hTaWJYN3B3a0hRalA2MW1rREtESTk4NTFQMnltazZmaTFsV0lQdEJVTzlNVHNMR2Vvb1BQdWdjbFAyZm5kUTkyWnpYNVktamRHU0hJWGV1eUFkcm0wazNNdDY5ZVE5R3p6LVZGZTV6VmpQX0R0ei04T1cybjRRbC1LY3lSbEh5dXd5RmNsNUZnT3RjM1hsVVUxVlRQUmprQmlLUUJrdzIyc0d5aVdQMjFMVHVoclBoam5ONVE?oc=5",
-        "when": "4 अगस्त, दोपहर 2:58 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "डिजिटल फुटेज की जांच की घोषणा।",
-        "title": "राजस्थान में करणी सेना का शक्ति प्रदर्शन, सरकार को दी आंदोलन तेज़ करने की चेतावनी",
-        "url": "https://www.amarujala.com/video/rajasthan/karni-sena-s-show-of-strength-in-rajasthan-warns-government-of-intensifying-the-agitation-2026-08-05",
-        "when": "5 अगस्त, रात 1:05 बजे"
       }
     ],
     "started_at": "2026-08-05T03:29:15.836612+00:00",
-    "what_next": "फोरेंसिक रिपोर्ट के जारी होने की तिथि और सरकार की मुआवजा मांग पर प्रतिक्रिया पर नज़र रखें।",
+    "what_next": "आगामी दो हफ्तों में मुआवजा मांग पर सरकार की औपचारिक प्रतिक्रिया और पुलिस आयुक्तालय की जांच रिपोर्ट पर नज़र रखें।",
     "words": [
       "अपील",
       "आंदोलन",
@@ -478,7 +479,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-08-05T21:31:03.991818+00:00",
+    "fetched_at": "2026-08-05T23:17:02.428503+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -500,44 +501,44 @@
   "other_stories": [
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "करणी सेना के कार्यकर्ता लाठीचार्ज के खिलाफ विरोध प्रदर्शन में जुटे।",
+      "summary": "करणी सेना के कार्यकर्ताओं ने लाठीचार्ज के खिलाफ विरोध प्रदर्शन किया।",
       "title": "जयपुर में लाठीचार्ज का विरोध, करणी सेना के कार्यकर्ताओं ने प्रदर्शन किया",
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNWDJFYjJTdlJoNVhsakJ2Ylk2ZktDM0JNM2pGUmhqR0xOZjhPUWVmR3cwMFJFcURFRnNOTFVBTnBlejdpTnpYQlhDOU9UQjN6VDB4UnoyYWVDSG5sSWhsVk1IZi1LSXVhYnUxV1BqUVV2dVdyTXFyNk5aTjNWRXd2OVRzeDFXRFl5RjA4R3hKNXIyb0VBYVY3aVVfc2YxMFV4YUtROFVLeTBHeXVFQnhpcUF3Y0E4eXdlZFdnZFJndFRmOTZLdXV2QzdOcnRBU2hybUtwZHlMR2hFRE3SAeABQVVfeXFMT3o2enBqYnQ0dU1OWFJleTI4cmNYc2tlSkU3SmhUMG9XMGJUZ0tJcnZmblk5YWpWVjZDV25udUprbGhXcjhWamJfem9ZaEE4d0NtV1JTaG1zTVN1OTRLT2UwbU4xRklDOU9kbjVzWUkySDE0OE5adFJUTkhsOUJCamx1cHk5MHUyX1I2eEZyOUpmME1rUTZBZlB1aFFCSDZENVJ6T2d0ci0tYzczNC1Fd2dQZ2c2VFBMbkxubkc5bFV6VjM0cnBTU1ltMGpvOUhkM0gyMk9QWDN0MnY4azI3VzM?oc=5",
       "when": ""
     },
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "अधिवक्ताओं ने कोर्ट के आदेशों के विरोध में हड़ताल की, लेकिन वार्ता के बाद भी आंदोलन जारी रहा।",
-      "title": "सांगानेर कोर्ट अधिवक्ताओं की हड़ताल, 3 घंटे टोंक रोड जाम",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOc1Bfd3FESEpZc3pKb3liS29ibHlxclhtOXpjY0J0OGNvWHFPUEI5UG56elFNMkRqLS1aaEFlcF8xcUhNeE02Q01ZWElvRnVCU2hIRkdueGY0b2lWR3E4NEMzY1dBWjFUejVLTk5xX3NrX3pLaVdVWUdlUmtPcjh0RS15ZHNhR1hNU3UtMU5WUFRlclN0aThGaGlZUWRQNGY2eldpZlNVRE45c3hRbDdubXJZbXJsRVhJcEZUREFReDJXa3lGR0ZwVnEtal9Vbnd1bWfSAdcBQVVfeXFMTlhOemZiUlFIc3o1YjRRZ1o5VHgwTExnajVEcDc1Tl9RdVh1OXBvMmx2SnFjM24xTkJmdWJ0NjJQZzFqVkRzb1VsYjZnUFVudmpWNWRfX3I4Q0k0bTF3dE1iOUtxUnE1RHFlbkQzVUx2TUtoczlhM0ROSzBDclBSX3BMNEFVbmVpbUpyWWI1OEhFYllkOTJiUjNoOVJlV1pYNTlhTy1JcmRDUFluWXlIMEZjMTVvNmo1MlBkcGRHbi04Zmg1YnJTYzBMT3FMSmRaU2lDMDRYeDg?oc=5",
+      "outlet": "",
+      "summary": "",
+      "title": "छात्रों और पुलिस के बीच यूनियन चुनावों को लेकर टकराव हुआ।",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPeUwzZVF2TFRWYTZfYUFUS0pmUUFaMnJIVmNNUjJFQXlONk9mdDdiRW9GVjVHdVZ4SnY3eHlzZHNFTEk0dTNmR0xDNFFSWGRXMHdVZU8wMDktS3BGdk14VFRGR3l5MTY0ZjJDTVZJVjVHd3VBaGEza01QdFZFY2p3SC1jR2hSeEx5RnJIakJVbWNGdTcwM3JYQjNHRGdhUFEwaDVCZmJKekpPSjVGbG53Rm8ybHZHbnfSAbcBQVVfeXFMT3lMM2VRdkxUVmE2X2FBVEtKZlFBWjJySFZjTVIyRUF5TjZPZnQ3YkVvRlY1R3VWeEp2N3h5c2RzRUxJNHUzZkdMQzRRUlhkVzB3VWVPMDA5LUtwRnZNeFRURkd5eTE2NGYyQ01WSVY1R3d1QWhhM2tNUHRWRWNqd0gtY0doUnhMeUZySGpCVW1jRnU3MDNyWEIzR0RnYVBRMGg1QmZiSnpKT0o1Rmxud0ZvMmx2R253?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "शिक्षा मंत्री से मुलाकात के बाद भी शिक्षक आंदोलन जारी रहा।",
-      "title": "हजारों थर्ड ग्रेड टीचर ट्रांसफर की मांग के लिए जयपुर में जुटे",
+      "summary": "शिक्षा मंत्री से मुलाकात के बाद भी शिक्षक ट्रांसफर की मांग जारी।",
+      "title": "हजारों थर्ड ग्रेड टीचर ट्रांसफर की मांग के लिए जयपुर में जुटे, शिक्षा मंत्री से मुलाकात के बाद भी धरना जारी",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZ0ZkRThVLWNTWG41QnZTM1A0dW1lTXZpQkJ5S1Z0cWUwTVUzZGZ2dmlwWTdPdk9ra1BPWnItTW1tdFkzcUZtT3c3VFkzT2YxUG16NGIwbkctMk5EZ2tZWk1UanFocVdUcmo1cDNaY0MtSHc1SFNEVGVoTnFHVHAwRDkzN1dtc21NakVjMXY5R3FsNVJjdlZrZXk4RzdPN2UtYUgyS2Z4UHpTcjVld1NpZTBoUklld2ljUzNRWVJ4eXZUWDJEV3hJWVdSSdIB0wFBVV95cUxPYm0wNDB3QTFnVENudVJ4WGY4SU5mQmZnVDdNd2VqTGZZT21wekM5RW1xSkZlOEtTaUpRM1NJZnhRa0dsWS1NNVdIM0lERTc3dFNsbVV3VWt1Tk1iWkhUMk9mX1pEaHJoMWo4Wl92aE5QYmlMcnVFNG50YlpfSEcwcFhJTVB0SDdfX3NZY3REVnpuUENZaU5PT0JRMjdTSVFzckdieUlJTE90aURXRm01a2RDZ2V6cDN6SzQ4a0l6RWczdmtBWnlrMF9oOGJqcjRVRU1j?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "स्कूल के प्रिंसिपल पर गहरी जांच का आदेश दिया गया।",
-      "title": "जयपुर में मूक-बधिर छात्रों के प्रदर्शन के बाद सरकार का एक्शन",
+      "summary": "मूक-बधिर छात्रों के प्रदर्शन के बाद सरकार ने कार्रवाई की।",
+      "title": "जयपुर में मूक-बधिर छात्रों के प्रदर्शन के बाद सरकार का एक्शन, स्कूल के प्रिंसिपल पर गिरी गाज",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPLUxVTWtNdEZoU00zZXRfbjlLWDljWGl2bEo1R1dEeWJxSjhhS2VWZGFTQVpSdXlMNGNiVkJZSjVidFIzS0NyMkp1Tkd3VmszOVNoZnV3Z3RPa254U3pObzg2WlF2Y1hjd2dQbEVrUWo5dkZFdElnZ0V6NmF1aEpoNXFSemJiQ3YyM2NFanFGYXBfclVlRU9yREx0c3lLTUZzc1hIeTZ5VUZDck5neXRNRHc2b28yazVIa1lnZEU5VlJZQlVkSmfSAc4BQVVfeXFMUGIydDVSYmcyWmtjRlJDcll5MktWd2ZtZDNMc1hVaGc4Q003V1NJcHlIVGt1T2tCWHh6SEZBamRnU1phb2t6Y0FieHFiNWVtT2QyWHI1VndOZV9XbE5uNXczaUJNYVowaDN6YmRrTzBUdTVpXzhTSkM4djJRQVBPcWl1TEJSRW5wVnBQWDZ5NklEcVhSZlJ2WW5JcEJfazNNcTVHWF9jaXJqV29XN1dLMEJqeXVfdk4yVXAxWWdSb284X0hMcGwwWktBbmJBSVE?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "यूजीसी नियमों में बदलाव और अन्य मांगें सरकार ने स्वीकार कीं।",
+      "title": "राजस्थान सरकार ने करणी सेना की दो मांगें स्वीकार कीं।",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcTB2VVptSXZmUExVTVhHRXBXejE5dnpFaHZUNjlxYlFweGlRU0lkOElEaGR5cTZVTlFqc2xXUEg1SGtJd09RNkZtUG9QTjU0MFlNUlZvQk1VUVRFZkJqZUZPR0dRb0lmMjRRbnpSWE02MVZDU05Eek9UX2tzNEZmYkxjMjNKbnhHS3Z6TUFLSXdlNHV0Y3RmT2FtNnFJQ3hUWksyQ3BBR1BmMm81X3JJMtIBsAFBVV95cUxOcUV4bWJaNXhhQzc0UmJ0QnRLNEZyZDZSUjBmbHpnX1JCM19kX3lPOHZIUUtCcnVHWFNmZktvS0U4RlBhc1VtTl80VkJpNFNFamw1S0JCYlJnMHNnRGFLaTMzR01FNEw0akNFWWdFNjRTaE5USVNETmlIRlREeFhfaVR3Vm5FQkYzZm5WNl9ETVhHUC1SdTViNmJOVWJudDVxejJUNXR5bl9tNER4RnlaRA?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "प्रधानमंत्री को एडीएम को सौंपा ज्ञापन, प्रदर्शन जारी रहा।",
-      "title": "नए कृषि कानूनों के विरोध में भारतीय किसान संघ का प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQa1R0VXk4ZVg1ZGZYTFh0bzJpeHJzdVpTVXZodTBUVWJYcDB2R2EtM2dhSF9waVd2RUxOTW1aU19ndFpUdG9LNkExdkIwbk96aWtieFNKS0U5ZGFzV280UVBYc2ZkVkRCcGMtX094Smx2VTlwZkNqcHV1eVlPQkZWWW1YLUpXbldmOXJYZnRRdE54Vjdvdlow0gGXAUFVX3lxTFBrVHRVeThlWDVkZlhMWHRvMml4cnN1WlNVdmh1MFRVYlhwMHZHYS0zZ2FIX3BpV3ZFTE5NbVpTX2d0WlR0b0s2QTF2QjBuT3ppa2J4U0pLRTlkYXNXbzRRUFhzZmRWREJwYy1fT3hKbHZVOXBmQ2pwdXV5WU9CRlZZbVgtSlduV2Y5clhmdFF0TnhWN292WjA?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "बड़ागांव के युवा यूजीसी रोलबैक आंदोलन में शामिल हुए।",
+      "title": "यूजीसी रोलबैक आंदोलन में जयपुर प्रदर्शन में पहुंचे बड़ागांव के युवा",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQSjVQNi1EUXk1YnhwQVFTSktxOXgtSy01MGRIYnN0bzRjVHpzS1JJczc3TllHSk9fOXNvalpsSjhaX19pdzdvX05rS0I1MkhLY2tyb0ZEejlnU3FwMGJOX0o3dGFCT1piTzF5US1yZ2FLSWRpcDBoY0psUEhFTTdPSWJpQURzekZTUmdLYjZhZE44Xzk5M1BZbjZlaHpCU3cwODNHMWZZUUdLamUydHhSdGh2MUxvR2k0TE1BUEhieXRkeTdoOFZ0N1JyZmJBaFo1NU5MeXgzZFZJOVhONnVwdFJzRjZYQjhlS00wb2ZMWdIB9AFBVV95cUxQd1dnQmtNdDU3MkpvcmZ3STRmS1hESnkyc21lNWxWanNqNEhkZ2dhQms1Y0l1MnVCUnYxZ0twc1duQXFHMUdLb2lEcmhSaF83YjcyalRiXzJVZXJUVWlMeWloS0pNNEZ0Rl8zYVpfSFhWWWNsNTZ4WFNTd2YxVW8zODZocEVqdXdfMWtRVi1JaWlBaTZvNEd1dUx5NGVzSjRJWGZ5WjFoemQxWlZOYzR3Q1BxcDhsS1VsVG5keXBiUUMxaFFOVUp0UVNZTEpha0xLZnR3b2RtdlBZQlVfZkY1T3VNTVpTcGk2RTdzUjhUYkc3bTdq?oc=5",
       "when": ""
     }
   ],
@@ -557,6 +558,7 @@
     "019ccea539aa": "2026-08-03T15:04:58.239423+00:00",
     "021eab87aa8b": "2026-08-03T17:18:04.750515+00:00",
     "023b54184778": "2026-08-04T03:33:32.502844+00:00",
+    "0308c49535cd": "2026-08-05T23:17:02.428503+00:00",
     "030dba7490ed": "2026-08-04T06:38:42.529488+00:00",
     "033c41c78fff": "2026-08-04T03:33:32.502844+00:00",
     "0357099f89fe": "2026-08-03T23:17:37.651997+00:00",
@@ -726,6 +728,7 @@
     "20c0a3d0c03a": "2026-08-04T03:33:32.502844+00:00",
     "20ca633336b3": "2026-08-03T15:04:58.239423+00:00",
     "20e4067f9f5a": "2026-08-05T12:13:54.605222+00:00",
+    "21348c7970e7": "2026-08-05T23:17:02.428503+00:00",
     "2146c801efda": "2026-08-04T15:33:44.880144+00:00",
     "215563aa77bc": "2026-08-04T09:49:22.330885+00:00",
     "217564bff1dc": "2026-08-05T15:25:00.579125+00:00",
@@ -866,6 +869,7 @@
     "35dc73cbd997": "2026-08-05T15:25:00.579125+00:00",
     "3628900f6fa8": "2026-08-04T18:02:09.536464+00:00",
     "36495059572b": "2026-08-03T21:19:19.188883+00:00",
+    "36a8be947e33": "2026-08-05T23:17:02.428503+00:00",
     "36c599217cbd": "2026-08-05T12:13:54.605222+00:00",
     "36fe4b84b507": "2026-08-03T19:54:20.088487+00:00",
     "370a2461df43": "2026-08-03T15:04:58.239423+00:00",
@@ -997,6 +1001,7 @@
     "4cc1fbe4cdc2": "2026-08-04T19:53:45.227978+00:00",
     "4cdebe5c4139": "2026-08-04T09:01:01.470610+00:00",
     "4ce73dd08f97": "2026-08-04T12:16:47.969162+00:00",
+    "4cfba0e3bf45": "2026-08-05T23:17:02.428503+00:00",
     "4d34fd881995": "2026-08-03T15:04:58.239423+00:00",
     "4e28c17bcf3c": "2026-08-03T18:58:44.929143+00:00",
     "4e7f8f3526f5": "2026-08-03T15:04:58.239423+00:00",
@@ -1144,6 +1149,7 @@
     "66e251b99260": "2026-08-04T09:49:22.330885+00:00",
     "66e9787bb27a": "2026-08-05T12:13:54.605222+00:00",
     "66f949c864e3": "2026-08-03T15:04:58.239423+00:00",
+    "67067d1b6e15": "2026-08-05T23:17:02.428503+00:00",
     "677ad8a68b60": "2026-08-05T17:52:51.686461+00:00",
     "681f7da8ebcb": "2026-08-03T15:04:58.239423+00:00",
     "68296f89026c": "2026-08-05T17:52:51.686461+00:00",
@@ -1184,6 +1190,7 @@
     "6df246d971c4": "2026-08-03T15:04:58.239423+00:00",
     "6e60e3076c95": "2026-08-03T15:04:58.239423+00:00",
     "6e8a1a2a3045": "2026-08-04T03:33:32.502844+00:00",
+    "6e99e9043048": "2026-08-05T23:17:02.428503+00:00",
     "6e9dd80c8519": "2026-08-04T18:02:09.536464+00:00",
     "6eb4cf7aeec5": "2026-08-03T15:04:58.239423+00:00",
     "6ecff8ea9855": "2026-08-03T15:04:58.239423+00:00",
@@ -1464,6 +1471,7 @@
     "9e0e5d9e63cd": "2026-08-04T15:33:44.880144+00:00",
     "9e35a284e577": "2026-08-03T15:04:58.239423+00:00",
     "9e8449c76377": "2026-08-04T18:02:09.536464+00:00",
+    "9ec26c32f179": "2026-08-05T23:17:02.428503+00:00",
     "9ec316dfccf3": "2026-08-03T15:04:58.239423+00:00",
     "9ee79afb476e": "2026-08-03T15:04:58.239423+00:00",
     "9f3c314b6121": "2026-08-05T12:13:54.605222+00:00",
@@ -1846,6 +1854,7 @@
     "dfde489310cc": "2026-08-04T19:53:45.227978+00:00",
     "e032c33400da": "2026-08-03T15:04:58.239423+00:00",
     "e09174415063": "2026-08-05T06:39:48.152219+00:00",
+    "e0e457a24d47": "2026-08-05T23:17:02.428503+00:00",
     "e0f0d66fe60d": "2026-08-04T15:33:44.880144+00:00",
     "e1060698b970": "2026-08-04T18:02:09.536464+00:00",
     "e10fef4e6aa8": "2026-08-03T18:58:44.929143+00:00",

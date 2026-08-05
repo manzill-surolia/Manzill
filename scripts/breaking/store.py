@@ -22,6 +22,7 @@ import json
 from datetime import datetime, timedelta
 
 from . import config
+from .hindi import fold_words, is_devanagari
 from .util import iso, jaccard, normalize, now_utc, parse_iso, sha
 
 SCHEMA = 1
@@ -149,6 +150,10 @@ def _downsample(points: list[dict], cap: int) -> list[dict]:
 # --------------------------------------------------------------------------- #
 # Rollover
 # --------------------------------------------------------------------------- #
+def _mostly_devanagari(words: set[str]) -> bool:
+    return sum(1 for w in words if is_devanagari(w)) * 2 > len(words)
+
+
 def is_continuation(lead: dict | None, new_words) -> bool:
     """True when `new_words` is the same running story as `lead`, by content.
 
@@ -156,6 +161,14 @@ def is_continuation(lead: dict | None, new_words) -> bool:
     the vocabulary shifts) so it is decided by distinctive-word overlap: a
     Jaccard at/above the threshold, or a large absolute overlap for the case
     where one day's report is much wordier than the other.
+
+    Raw overlap is blind across scripts, and this page reads both: the hour an
+    English outlet's report wins the cluster, a story that has been led in Hindi
+    all day shares literally no word with its own stored vocabulary. That is not
+    a new story, but it used to read as one — and taking it as one threw away the
+    accumulated timeline. So when (and only when) the two vocabularies are in
+    different scripts and share no raw word, they are compared again as phonetic
+    skeletons. A same-script comparison never reaches that branch.
     """
     stored = set(lead.get("words") or []) if lead else set()
     fresh = set(new_words or [])
@@ -163,12 +176,18 @@ def is_continuation(lead: dict | None, new_words) -> bool:
         return False
     if jaccard(stored, fresh) >= config.CONTINUATION_SIM:
         return True
-    return len(stored & fresh) >= config.CONTINUATION_OVERLAP
+    if len(stored & fresh) >= config.CONTINUATION_OVERLAP:
+        return True
+    if stored & fresh or _mostly_devanagari(stored) == _mostly_devanagari(fresh):
+        return False
+    return (len(fold_words(stored) & fold_words(fresh))
+            >= config.CONTINUATION_CROSS_OVERLAP)
 
 
 def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
                     now: datetime | None = None,
-                    new_words=None, new_general: bool = False) -> tuple[bool, str]:
+                    new_words=None, new_general: bool = False,
+                    declared_continuation: bool | None = None) -> tuple[bool, str]:
     """Decide whether `new_id` takes over the front page.
 
     `new_words` is the candidate cluster's distinctive vocabulary; when it names
@@ -178,6 +197,12 @@ def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
     for a candidate the caller has already confirmed is *current* (see
     pipeline.choose's freshness filter), so a genuinely dead story cannot ride
     the continuation path.
+
+    `declared_continuation` is the editor pass's own answer to "is this the story
+    the page is already on?". It is the more reliable signal of the two — the
+    editor reads the headlines, so it recognises a story across a language switch
+    that no amount of token comparison can — but it is only advisory here: it can
+    hold a lead that is continuing, never make a filler lead sticky.
     """
     if not lead:
         return True, "no current lead"
@@ -194,6 +219,8 @@ def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
 
     if lead.get("id") == new_id:
         return False, "same story"
+    if declared_continuation:
+        return False, "continuation of the same story — the editor said so"
     if is_continuation(lead, new_words):
         return False, "continuation of the same story"
 
@@ -228,8 +255,37 @@ def retire_lead(state: dict, now: datetime | None = None) -> None:
         "severity": lead.get("severity"),
         "led_from": lead.get("started_at"),
         "led_to": iso(now),
+        # Kept so a rollover is recoverable. Deciding that a story has ended is a
+        # judgement made on one hour's feeds, and it is sometimes wrong; when the
+        # same story comes back an hour later, `recover_developments` hands its
+        # timeline back rather than restarting the arc from this morning.
+        "developments": copy.deepcopy(lead.get("developments") or []),
+        "words": list(lead.get("words") or []),
     })
     prune_story_log(state, now)
+
+
+def recover_developments(state: dict, *, new_id: str, new_words=None,
+                         now: datetime | None = None) -> list[dict]:
+    """The retired timeline of `new_id`'s story, when it is one we just retired.
+
+    Returns [] for a genuinely new story, which is the old behaviour. Nothing
+    downstream needs to trust this: `merge_developments` dedups by key,
+    `_drop_outliers` discards anything that is not part of this arc, and the cap
+    still applies — so a wrong guess costs a stale row, not a wrong page.
+    """
+    now = now or now_utc()
+    cutoff = now - timedelta(days=config.ARC_SPAN_DAYS)
+    for entry in state.get("story_log") or []:
+        points = entry.get("developments")
+        if not points:
+            continue
+        led_to = parse_iso(entry.get("led_to"))
+        if led_to and led_to < cutoff:
+            continue
+        if entry.get("id") == new_id or is_continuation(entry, new_words):
+            return copy.deepcopy(points)
+    return []
 
 
 # --------------------------------------------------------------------------- #
@@ -245,12 +301,26 @@ def prune_seen(state: dict, now: datetime | None = None) -> None:
 
 
 def prune_story_log(state: dict, now: datetime | None = None) -> None:
+    """Age out the log, and strip the recovery payload off all but the newest few.
+
+    `state.json` is committed on every hourly run, so the log has to stay cheap:
+    a 30-day headline history is nearly free, fourteen timeline steps per entry
+    is not. Only stories that could still plausibly come back — inside the arc
+    window, and recent enough to be near the top of the log — keep theirs.
+    """
     now = now or now_utc()
     cutoff = now - timedelta(days=config.STORY_LOG_DAYS)
-    state["story_log"] = [
-        entry for entry in (state.get("story_log") or [])
-        if (parse_iso(entry.get("led_to")) or now) >= cutoff
-    ][:120]
+    recoverable = now - timedelta(days=config.ARC_SPAN_DAYS)
+    log = [entry for entry in (state.get("story_log") or [])
+           if (parse_iso(entry.get("led_to")) or now) >= cutoff][:120]
+    for position, entry in enumerate(log):
+        led_to = parse_iso(entry.get("led_to"))
+        if position < config.RECOVERABLE_ARCS and (led_to is None
+                                                   or led_to >= recoverable):
+            continue
+        entry.pop("developments", None)
+        entry.pop("words", None)
+    state["story_log"] = log
 
 
 def mark_seen(state: dict, items, now: datetime | None = None) -> int:

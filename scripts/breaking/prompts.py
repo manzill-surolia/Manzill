@@ -84,12 +84,20 @@ the same incident belong together even when one is Hindi and the other English,
 or when they use different numbers. A candidate that stands alone gets its own
 single-element group.
 
+CONTINUATION: when a CURRENT LEAD is shown above the candidates, say in
+continues_lead whether the story you chose is the SAME real-world event still
+developing — a later report on it, a reaction to it, an inquiry into it. Judge the
+event, not the wording: the same story reported in the other language, or with a
+new detail in the headline, is still continues_lead true. A different incident,
+even one about the same organisation or the same department, is false. This is
+how the page keeps a running story's timeline instead of restarting it.
+
 Reply with JSON only."""
 
 EDITOR_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["index", "beat", "severity", "why", "groups"],
+    "required": ["index", "beat", "severity", "why", "groups", "continues_lead"],
     "properties": {
         "index": {"type": "integer",
                   "description": "candidate index to lead with, or -1 for none"},
@@ -100,13 +108,28 @@ EDITOR_SCHEMA = {
                 "description": "one short English clause naming who failed"},
         "groups": {"type": "array",
                    "items": {"type": "array", "items": {"type": "integer"}}},
+        "continues_lead": {
+            "type": "boolean",
+            "description": "true when the chosen story is the CURRENT LEAD still "
+                           "developing, in any language; false otherwise and "
+                           "whenever no current lead was shown",
+        },
     },
 }
 
 
-def editor_user(candidates) -> str:
-    """`candidates` is a list of (cluster, signals) pairs, already ranked."""
-    lines = ["CANDIDATES (index | headline | outlets | signals):", ""]
+def editor_user(candidates, current_headline: str = "") -> str:
+    """`candidates` is a list of (cluster, signals) pairs, already ranked.
+
+    `current_headline` is the story the page is on right now. It is shown so the
+    editor can answer continues_lead — the only continuation signal that can see
+    across a language switch.
+    """
+    lines: list[str] = []
+    if current_headline:
+        lines += [f"CURRENT LEAD (the story the page is on now):\n"
+                  f"    {truncate(current_headline, 190)}", ""]
+    lines += ["CANDIDATES (index | headline | outlets | signals):", ""]
     for index, (cluster, sig) in enumerate(candidates):
         lead = cluster.lead
         outlets = ", ".join(cluster.outlets[:3]) or "—"
@@ -116,11 +139,12 @@ def editor_user(candidates) -> str:
             f"     signals: age={sig['age_h']}h new_6h={sig['new_6h']} "
             f"local={sig['local']} background_only={sig['archival']}"
         )
-    lines += [
-        "",
-        "Choose the lead index under the beat gate, then partition every index "
-        "above into events.",
-    ]
+    tail = ("Choose the lead index under the beat gate, then partition every "
+            "index above into events.")
+    if current_headline:
+        tail += (" Then set continues_lead: is the story you chose the CURRENT "
+                 "LEAD still developing?")
+    lines += ["", tail]
     return "\n".join(lines)
 
 

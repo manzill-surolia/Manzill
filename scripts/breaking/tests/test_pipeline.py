@@ -9,8 +9,8 @@ import unittest
 from datetime import timedelta
 from pathlib import Path
 
-from breaking import feeds, pipeline, store
-from breaking.util import keywords, now_utc
+from breaking import feeds, pipeline, prompts, store
+from breaking.util import iso, keywords, now_utc
 
 from . import support
 
@@ -96,6 +96,40 @@ class BuildLeadTest(unittest.TestCase):
         lead = self.build()
         self.assertEqual(lead["words"], ["acb", "jda", "rishwat"])
 
+    def test_a_rollover_back_onto_a_retired_story_restores_its_timeline(self):
+        """The घटनाक्रम is the page. Losing it to a rollover that turns out to
+        have been wrong is the failure this recovers from."""
+        self.runner.state["lead"] = {
+            "id": "c1", "words": ["acb", "jda", "rishwat"],
+            "started_at": iso(now_utc() - timedelta(hours=8)),
+            "developments": [
+                {"key": f"old{i}", "date_label": "जाँच के दौरान",
+                 "text": f"पहले का अपडेट {i}", "source_hi": "पत्रिका",
+                 "at": iso(now_utc() - timedelta(hours=i + 2))}
+                for i in range(9)],
+        }
+        store.retire_lead(self.runner.state, now_utc())
+
+        lead = self.build(developments=[
+            {"text": "एसीबी ने दोनों को हिरासत में लिया", "evidence_ids": [0]}])
+        keys = [d["key"] for d in lead["developments"]]
+        self.assertEqual(len(keys), 10)                    # 9 recovered + 1 new
+        self.assertTrue([k for k in keys if k.startswith("old")])
+
+    def test_a_rollover_onto_a_different_story_starts_a_fresh_timeline(self):
+        self.runner.state["lead"] = {
+            "id": "unrelated", "words": ["cricket", "trophy", "stadium"],
+            "started_at": iso(now_utc() - timedelta(hours=8)),
+            "developments": [
+                {"key": "old0", "date_label": "जाँच के दौरान", "text": "मैच",
+                 "source_hi": "", "at": iso(now_utc() - timedelta(hours=3))}],
+        }
+        store.retire_lead(self.runner.state, now_utc())
+
+        lead = self.build(developments=[
+            {"text": "एसीबी ने दोनों को हिरासत में लिया", "evidence_ids": [0]}])
+        self.assertEqual(len(lead["developments"]), 1)
+
 
 class SelectionTest(unittest.TestCase):
     """Only *current* stories may lead; a concluded one yields to fresh news,
@@ -128,7 +162,7 @@ class SelectionTest(unittest.TestCase):
         rally, corr = self._stale_rally(), self._fresh_corruption()
         chosen = r.choose(rally + corr, new_keys={i.key for i in corr})
         self.assertIsNotNone(chosen)
-        lead, _others, _beat, _sev, _why, general = chosen
+        lead, _others, _beat, _sev, _why, general, _continues = chosen
         self.assertFalse(general, "a fresh accountability story should lead")
         self.assertTrue(any(w in lead.lead.title
                             for w in ("भ्रष्टाचार", "रिश्वत", "घोटाला")),
@@ -150,7 +184,7 @@ class SelectionTest(unittest.TestCase):
         ]
         chosen = r.choose(filler, new_keys={i.key for i in filler})
         self.assertIsNotNone(chosen)
-        lead, _others, beat, _sev, _why, general = chosen
+        lead, _others, beat, _sev, _why, general, _continues = chosen
         self.assertTrue(general)
         self.assertEqual(beat, "breaking")
 
@@ -160,6 +194,75 @@ class SelectionTest(unittest.TestCase):
                      "पत्रिका", None, url="https://ex/u1")]   # undated
         chosen = r.choose(corr, new_keys={i.key for i in corr})
         self.assertIsNotNone(chosen)          # undated-but-new counts as current
+
+
+class EditorPromptTest(unittest.TestCase):
+    """The editor is the only reader of the candidate list that can recognise a
+    story across a language switch, so it is the one asked whether the page is
+    still on the same story."""
+
+    def pairs(self):
+        from breaking import cluster, score
+        clusters = cluster.build([
+            item("करणी सेना प्रदर्शन पर पुलिस की जलधारा, एक की मौत", "पत्रिका", 1)])
+        return [(c, score.signals(c)) for c in clusters]
+
+    def test_the_current_lead_is_shown_and_asked_about(self):
+        text = prompts.editor_user(self.pairs(), "करणी सेना प्रदर्शन में मौत")
+        self.assertIn("CURRENT LEAD", text)
+        self.assertIn("करणी सेना प्रदर्शन में मौत", text)
+        self.assertIn("continues_lead", text)
+
+    def test_no_current_lead_means_no_continuation_question(self):
+        text = prompts.editor_user(self.pairs())
+        self.assertNotIn("CURRENT LEAD", text)
+        self.assertNotIn("continues_lead", text)
+
+    def test_the_schema_requires_an_answer(self):
+        self.assertIn("continues_lead", prompts.EDITOR_SCHEMA["required"])
+        self.assertEqual(
+            prompts.EDITOR_SCHEMA["properties"]["continues_lead"]["type"], "boolean")
+
+    def _answering(self, answer: dict, *, headline: str):
+        """A runner whose editor returns `answer`, and the prompt it was sent."""
+        sent = {}
+        runner = pipeline.Runner()
+        runner.state = store.empty_state()
+        if headline:
+            runner.state["lead"] = {"id": "old01", "headline": headline,
+                                    "words": ["करणी", "सेना", "पुलिस"]}
+        runner.groq.resolve_model = lambda *a, **k: "test-model"
+
+        def chat(**kwargs):
+            sent.update(kwargs)
+            return answer
+
+        runner.groq.chat = chat
+        return runner, sent
+
+    def test_the_editors_answer_reaches_the_rollover_decision(self):
+        answer = {"index": 0, "beat": "state_excess", "severity": 8,
+                  "why": "police water cannon killed a protester",
+                  "groups": [[0]], "continues_lead": True}
+        runner, sent = self._answering(answer, headline="करणी सेना प्रदर्शन में मौत")
+        items = [item("Karni Sena bandh threatens strike after protester death",
+                      "इंडियन एक्सप्रेस", 1, url="https://ex/e1")]
+
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        self.assertIsNotNone(chosen)
+        self.assertTrue(chosen[6])
+        self.assertIn("करणी सेना प्रदर्शन में मौत", sent["user"])
+
+    def test_the_flag_is_ignored_when_there_was_no_lead_to_continue(self):
+        answer = {"index": 0, "beat": "state_excess", "severity": 8,
+                  "why": "police water cannon killed a protester",
+                  "groups": [[0]], "continues_lead": True}
+        runner, _ = self._answering(answer, headline="")
+        items = [item("पुलिस की जलधारा से प्रदर्शनकारी की मौत, जांच की मांग",
+                      "पत्रिका", 1, url="https://ex/e2")]
+
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        self.assertIsNone(chosen[6])
 
 
 class PublishGuardTest(unittest.TestCase):

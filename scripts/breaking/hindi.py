@@ -151,6 +151,117 @@ def hindi_source(name: str | None) -> str:
     return _COMPACT_SOURCE.get(compact) or name
 
 
+# --------------------------------------------------------------------------- #
+# Cross-script folding
+# --------------------------------------------------------------------------- #
+# Devanagari -> Latin, one syllable at a time. This is deliberately NOT a
+# faithful transliteration — nothing here is ever shown to a reader. It exists
+# so that a Hindi token and its English twin land on the same string, which is
+# what tells the rollover check that "करणी सेना" and "Karni Sena" are one story.
+_DEV_CONSONANTS = {
+    "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "n",
+    "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
+    "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh", "ण": "n",
+    "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n",
+    "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m",
+    "य": "y", "र": "r", "ल": "l", "ळ": "l", "व": "v",
+    "श": "sh", "ष": "sh", "स": "s", "ह": "h",
+    "क़": "k", "ख़": "kh", "ग़": "g", "ज़": "z", "ड़": "r", "ढ़": "rh",
+    "फ़": "f", "य़": "y",
+}
+
+_DEV_VOWELS = {
+    "अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u", "ऋ": "ri",
+    "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o",
+}
+
+# Dependent signs. The nukta maps to "" so a decomposed ज़ (ज + ़) folds like the
+# precomposed form instead of picking up an inherent vowel between the two.
+_DEV_SIGNS = {
+    "ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u", "ृ": "ri",
+    "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "o", "ॅ": "e",
+    "ं": "n", "ँ": "n", "ः": "h", "़": "",
+}
+
+_VIRAMA = "्"
+
+# Latin for the acronyms that are written out in Devanagari in Hindi copy. Folding
+# यूजीसी through the transliterator gives "yujisi", which no rule can bring back
+# to "ugc" — the map already in this file is the only thing that can.
+_ACRONYM_LATIN = {value: key.lower() for key, value in ACRONYMS.items()}
+
+_NON_ALPHA_RE = re.compile(r"[^a-z]")
+_SOFT_C_RE = re.compile(r"c(?=[eiy])")
+_REPEAT_RE = re.compile(r"(.)\1+")
+
+
+def _transliterate(word: str) -> str:
+    """Devanagari to a rough Latin reading, inherent vowels included."""
+    chars = list(word)
+    out: list[str] = []
+    for index, char in enumerate(chars):
+        if char in _DEV_CONSONANTS:
+            out.append(_DEV_CONSONANTS[char])
+            following = chars[index + 1] if index + 1 < len(chars) else ""
+            # The inherent 'a' is only there when no sign takes its place.
+            if following != _VIRAMA and following not in _DEV_SIGNS:
+                out.append("a")
+        elif char in _DEV_SIGNS:
+            out.append(_DEV_SIGNS[char])
+        elif char in _DEV_VOWELS:
+            out.append(_DEV_VOWELS[char])
+        elif char == _VIRAMA:
+            continue
+        else:
+            out.append(char)
+    return "".join(out)
+
+
+def _skeleton(latin: str) -> str:
+    """A spelling-insensitive consonant skeleton, applied to both scripts alike.
+
+    Vowels and aspiration carry almost no identity and transliterate
+    inconsistently ("Singh"/"सिंह", "Karni"/"करणी"), so they are dropped rather
+    than reconciled. What survives is the consonant frame, which is stable.
+    """
+    text = _NON_ALPHA_RE.sub("", (latin or "").lower())
+    text = text.replace("ph", "f")
+    text = _SOFT_C_RE.sub("s", text)          # police -> polise, before c -> k
+    text = (text.replace("c", "k").replace("q", "k").replace("x", "ks")
+                .replace("w", "v").replace("z", "j"))
+    text = re.sub(r"[aeiouh]", "", text)
+    return _REPEAT_RE.sub(r"\1", text)
+
+
+def fold_token(word: str) -> str:
+    """Script-independent identity of one keyword, or "" when it has none.
+
+    "करणी" and "karni" both fold to "krn"; "सेना" and "sena" to "sn". A token
+    too short to leave a skeleton behind folds to "" and is simply not counted —
+    a one-letter frame matches far too much to be evidence of anything.
+    """
+    word = (word or "").strip().lower()
+    # A known acronym folds on either side of the script line ("यूजीसी"/"ugc")
+    # and is exempt from the length floor, which it would otherwise fail.
+    known = _ACRONYM_LATIN.get(word) or (word if word.upper() in ACRONYMS else "")
+    if not known and len(word) < 4:
+        # Below this a token is mostly frame-free ("मौत", "led") and folding it
+        # invents matches between unrelated stories.
+        return ""
+    latin = known or _transliterate(word)
+    skeleton = _skeleton(latin)
+    return skeleton if len(skeleton) >= 2 else ""
+
+
+def fold_words(words) -> set[str]:
+    """The folded skeletons of a vocabulary, empties dropped."""
+    return {folded for folded in (fold_token(w) for w in (words or [])) if folded}
+
+
+def is_devanagari(text: str) -> bool:
+    return bool(re.search(r"[ऀ-ॿ]", text or ""))
+
+
 def enforce_hindi(text: str) -> str:
     """Devanagari-only rendering as far as a fixed dictionary can take it.
 

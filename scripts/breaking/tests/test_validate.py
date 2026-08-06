@@ -87,6 +87,48 @@ class HallucinationTest(ValidationBaseTest):
         self.assertEqual(kept, [])
 
 
+class NumberScopeTest(unittest.TestCase):
+    """The failure that froze the live page for fourteen hours: one ordinary
+    digit in one sentence discarded an otherwise correct run."""
+
+    SOURCE = "एसीबी ने जेडीए के दो अधिकारियों को 50 हजार रुपये की रिश्वत लेते पकड़ा"
+
+    def test_a_bare_zero_is_ordinary_prose(self):
+        # util.digits splits on digit runs, so "10.0" and "5:00" both yield a
+        # bare "0" that no source contains verbatim.
+        self.assertIsNone(validate.unsupported_claim(
+            "कार्रवाई सुबह 10 बजे शुरू हुई और 0 गिरफ़्तारी हुई", self.SOURCE))
+
+    def test_an_amount_word_only_hardens_its_own_sentence(self):
+        # "लाख" makes its own sentence strict; a date two sentences later is
+        # still ordinary prose and must not be dragged into strict mode.
+        text = ("अधिकारियों के अनुसार जाँच जारी है। "
+                "शिकायत में 50 हजार रुपये मांगे जाने की बात कही गई। "
+                "रिपोर्ट 3 दिन में आएगी।")
+        self.assertIsNone(validate.unsupported_claim(text, self.SOURCE))
+
+    def test_an_invented_amount_is_still_caught_in_its_own_sentence(self):
+        text = ("अधिकारियों के अनुसार जाँच जारी है। "
+                "मामले में 12 करोड़ रुपये की हेराफेरी सामने आई।")
+        self.assertEqual(validate.unsupported_claim(text, self.SOURCE), "12")
+
+    def test_only_the_offending_sentence_is_dropped(self):
+        text = ("अधिकारियों के अनुसार जाँच के आदेश दिए गए। "
+                "मामले में 12 करोड़ रुपये की हेराफेरी सामने आई। "
+                "रिपोर्ट मांगी गई है।")
+        kept, dropped = validate.drop_unsupported_sentences(text, self.SOURCE)
+        self.assertEqual(dropped, ["12"])
+        self.assertNotIn("12 करोड़", kept)
+        self.assertIn("जाँच के आदेश दिए गए", kept)
+        self.assertIn("रिपोर्ट मांगी गई है", kept)
+
+    def test_the_danda_survives_the_round_trip(self):
+        text = "पहला वाक्य पूरा हुआ। दूसरा वाक्य भी पूरा हुआ।"
+        kept, dropped = validate.drop_unsupported_sentences(text, self.SOURCE)
+        self.assertEqual(dropped, [])
+        self.assertEqual(kept, text)
+
+
 class CardHindiTest(unittest.TestCase):
     """A card is Hindi-only, and its link is kept whenever any Hindi text exists.
 

@@ -153,6 +153,32 @@ CONTINUATION_OVERLAP = 5
 # comparison behaves exactly as it always has.
 CONTINUATION_CROSS_OVERLAP = 3
 
+# Restatement folding. `development_key` hashes the first 64 normalised
+# characters, so the same fact told again in different words survives as a new
+# step: on 5 अगस्त the timeline carried "पुलिस ने जलधारा के बाद भी लाठीचार्ज जारी
+# रखने का कारण ... बताया" four times over and the UGC rallies three times, 14 rows
+# for 9 facts. Two rows are the same development when the smaller one's
+# distinctive vocabulary is this far contained in the larger one's.
+#
+# CONTAINMENT, not Jaccard, and measured on this page's own timeline: Jaccard
+# cannot separate these at all (the loosest true restatement scored 0.31, below
+# the closest distinct pair at 0.33) because it penalises the length gap between
+# a terse first report and a fuller retelling. On containment the true
+# restatements chain together from 0.55 up while distinct rows never exceed 0.50.
+# The value sits mid-band — above 0.50, below the 0.67 where the chains break.
+#
+# Deliberately conservative, for the reason store.py already records about the
+# old ordinal-label cap: losing a sourced development is strictly worse than a
+# repetitive-looking page, so this under-merges rather than over-merges.
+DEVELOPMENT_SIM = 0.6
+
+# ...and both rows must carry at least this many distinctive words before that
+# containment means anything. A two-word row is "contained" in everything that
+# shares those two words, so without a floor the shortest step on the page folds
+# into whichever longer one happens to overlap it. Real developments on this page
+# carry 5-10 distinctive words; only degenerate text falls below.
+DEVELOPMENT_MIN_TERMS = 4
+
 ARC_SPAN_DAYS = 7          # timeline points older than this are not this story
 RECOVERABLE_ARCS = 3       # retired stories whose timeline is kept for recovery
 ENRICH_MAX_AGE_DAYS = 3    # an item older than this cannot join a live story

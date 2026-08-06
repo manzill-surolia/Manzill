@@ -37,7 +37,12 @@ _SENTENCE_SPLIT = re.compile(r"(?<=[।?!])\s+|\n+")
 
 # Small numbers are ambiguous ("दो-तीन दिन", "एक साल") and appear in ordinary
 # prose without being claims. Guarding them produces false drops.
-_TRIVIAL_NUMBERS = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+#
+# "0" belongs here for the same reason and was missing, which was not harmless:
+# util.digits splits on digit runs, so a decimal or a clock time ("10.0 लाख",
+# "5:00 बजे") yields a bare "0" that no source contains verbatim, and the page
+# stopped publishing for fourteen hours on exactly that.
+_TRIVIAL_NUMBERS = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
                     "11", "12", "20", "24", "100"}
 
 _AMOUNT_RE = re.compile(r"₹|रुपये|रुपए|करोड़|लाख|हज़ार|हजार|प्रतिशत|फ़ीसदी|फीसदी|%")
@@ -112,6 +117,10 @@ def _numbers_supported(text: str, source: str, *, strict: bool = False) -> str |
     return None
 
 
+def _sentences(text: str) -> list[str]:
+    return [s.strip() for s in _SENTENCE_SPLIT.split(text or "") if s.strip()]
+
+
 def unsupported_claim(text: str, source: str) -> str | None:
     """First number in `text` that its cited sources do not support.
 
@@ -120,8 +129,38 @@ def unsupported_claim(text: str, source: str) -> str | None:
     allowance that keeps "दो-तीन दिन" from being flagged must not apply once a
     currency or scale word is in the sentence. Getting this wrong is how an
     invented embezzlement figure reaches the page.
+
+    Strictness is decided **per sentence**. Deciding it for the whole passage let
+    one "लाख" in a single sentence harden every digit in every other sentence, so
+    an ordinary date or clock time paragraphs away failed the check — and because
+    the write-up's verdict is all-or-nothing, that cost the entire run.
     """
-    return _numbers_supported(text, source, strict=bool(_AMOUNT_RE.search(text)))
+    for sentence in _sentences(text) or [text or ""]:
+        bad = _numbers_supported(sentence, source,
+                                 strict=bool(_AMOUNT_RE.search(sentence)))
+        if bad is not None:
+            return bad
+    return None
+
+
+def drop_unsupported_sentences(text: str, source: str) -> tuple[str, list[str]]:
+    """`text` without the sentences that assert an uncited number.
+
+    A fabricated figure has to not reach the page, but it is one sentence's
+    problem: dropping the whole write-up over it throws away a correct story and
+    leaves the page frozen on yesterday's news, which is the more visible failure.
+    Developments have always been handled this way (see `clean_items`); this
+    gives the analysis the same treatment.
+    """
+    kept, dropped = [], []
+    for sentence in _sentences(text):
+        bad = _numbers_supported(sentence, source,
+                                 strict=bool(_AMOUNT_RE.search(sentence)))
+        if bad is None:
+            kept.append(sentence)
+        else:
+            dropped.append(bad)
+    return " ".join(kept), dropped
 
 
 def has_attribution(sentence: str) -> bool:
@@ -288,9 +327,14 @@ def validate_story(payload: dict, evidence, others, *,
     if bad is not None:
         report.fatal = f"headline asserts an uncited number ({bad})"
         return None, report
-    bad = unsupported_claim(analysis, whole)
-    if bad is not None:
-        report.fatal = f"write-up asserts an uncited number ({bad})"
+    # The write-up is many sentences, so an uncited number costs the sentence
+    # that carries it rather than the run. Only if too little survives is there
+    # nothing left to publish.
+    analysis, dropped_numbers = drop_unsupported_sentences(analysis, whole)
+    for bad in dropped_numbers:
+        report.drop(f"analysis: uncited number {bad}")
+    if len(analysis) < 80:
+        report.fatal = "write-up too short once uncited numbers were removed"
         return None, report
 
     unattributed = check_attribution(analysis)

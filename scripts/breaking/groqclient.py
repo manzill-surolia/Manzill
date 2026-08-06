@@ -228,10 +228,23 @@ class GroqClient:
                 self.log(f"  {name}: model rejects reasoning_effort — retrying without it")
                 key.cooldown_until = 0
                 return "retry"
-            if ("json_schema" in low or "response_format" in low) and \
+            # Two different failures land here. Either the model cannot accept a
+            # json_schema request at all, or it accepted one and its *output*
+            # failed validation — and Groq words the second as "Generated JSON
+            # does not match the expected schema ... jsonschema: '/groups/0/0'".
+            # That wording has no underscore and never mentions response_format,
+            # so the first two markers miss it and the editor pass fell through
+            # to its heuristic fallback on every run for hours without the beat
+            # gate ever being applied. Both are answerable the same way: ask
+            # again without the strict schema and validate the reply ourselves,
+            # which every caller already does.
+            schema_rejected = ("json_schema" in low or "response_format" in low
+                               or "does not match the expected schema" in low
+                               or "failed_generation" in low)
+            if schema_rejected and \
                     payload.get("response_format", {}).get("type") == "json_schema":
                 payload["response_format"] = {"type": "json_object"}
-                self.log(f"  {name}: model rejects json_schema — retrying in json_object mode")
+                self.log(f"  {name}: schema rejected — retrying in json_object mode")
                 key.cooldown_until = 0
                 return "retry"
             if "model_decommissioned" in low or "model_not_found" in low or \

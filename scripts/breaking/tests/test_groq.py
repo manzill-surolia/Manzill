@@ -135,6 +135,23 @@ class ChatTest(unittest.TestCase):
         self.assertEqual([c[2] for c in transport.calls],
                          ["json_schema", "json_object"])
 
+    def test_a_generated_json_schema_rejection_also_falls_back(self):
+        """The editor pass 400'd on this every run for hours. Groq words an
+        output-side schema failure as 'jsonschema:' with no underscore and never
+        names response_format, so the markers above missed it and the whole
+        editorial pass silently degraded to its heuristic fallback."""
+        body = ('{"error":{"message":"Generated JSON does not match the expected '
+                "schema. Please adjust your prompt. See 'failed_generation' for "
+                'more details. Error: jsonschema: \'/groups/0/0\' does not validate"}}')
+        client, transport = self.client([
+            {"raise": HttpError(400, body)},
+            {"ok": {"index": 0, "groups": [[0]]}},
+        ])
+        self.assertEqual(self.call(client, schema={"type": "object"}),
+                         {"index": 0, "groups": [[0]]})
+        self.assertEqual([c[2] for c in transport.calls],
+                         ["json_schema", "json_object"])
+
     def test_a_model_that_rejects_reasoning_effort_retries_without_it(self):
         client, transport = self.client([
             {"raise": HttpError(400, "reasoning_effort is not supported with this model")},

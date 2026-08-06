@@ -74,6 +74,52 @@ class TimelineTest(unittest.TestCase):
         points = store.merge_developments([], fresh)
         self.assertEqual(len(points), 5)
 
+    def test_a_refolded_restatement_does_not_earn_its_own_row(self):
+        """The four tellings of one police statement that shared the 5 अगस्त
+        timeline, verbatim from state.json. They are one development."""
+        tellings = [
+            "पुलिस ने जलधारा के बाद भी लाठीचार्ज जारी रखने का कारण प्रदर्शनकारियों की बाधा बताया।",
+            "पुलिस ने जलधारा के बाद भी लाठीचार्ज जारी रखने का कारण बताया कि प्रदर्शनकारियों ने बाधा उत्पन्न की",
+            "पुलिस ने जलधारा चलाने के बाद भी लाठीचार्ज जारी रखा",
+            "सच कहूँ हिंदी के अनुसार, पुलिस ने जलधारा चलाने के बाद भी लाठीचार्ज जारी रखा।",
+        ]
+        points = store.merge_developments(
+            [], [dev(f"t{i}", text, (len(tellings) - i) * 6)
+                 for i, text in enumerate(tellings)])
+        self.assertEqual(len(points), 1, [p["text"] for p in points])
+
+    def test_the_earliest_telling_keeps_the_row(self):
+        """Its timestamp is the honest answer to when this was first reported."""
+        early = dev("early", "पुलिस ने जलधारा चलाने के बाद भी लाठीचार्ज जारी रखा", 30)
+        late = dev("late",
+                   "पुलिस ने जलधारा के बाद भी लाठीचार्ज जारी रखने का कारण "
+                   "प्रदर्शनकारियों की बाधा बताया।", 1, source="पत्रिका")
+        points = store.merge_developments([], [late, early])
+        self.assertEqual(len(points), 1)
+        self.assertEqual(points[0]["at"], early["at"])
+        # ...but it inherits a source line it did not have.
+        self.assertEqual(points[0]["source_hi"], "पत्रिका")
+
+    def test_distinct_developments_about_the_same_actors_both_survive(self):
+        """Every row on this page shares its vocabulary — करणी सेना, पुलिस,
+        लाठीचार्ज. Overlap alone must not be read as repetition."""
+        distinct = [
+            "प्रदर्शनकारियों ने बैरिकेड तोड़कर सड़कों में प्रवेश किया",
+            "पुलिस ने कई जगहों पर लाठीचार्ज किया और वॉटर कैनन चलाया",
+            "करणी सेना ने पुलिस पर दबाव बढ़ाते हुए राज्य सरकार को जवाबदेही की मांग की।",
+            "करणी सेना ने मेगा हाईवे पर जाम करके लाठीचार्ज के खिलाफ चेतावनी दी",
+        ]
+        points = store.merge_developments(
+            [], [dev(f"d{i}", text, i + 1) for i, text in enumerate(distinct)])
+        self.assertEqual(len(points), len(distinct), [p["text"] for p in points])
+
+    def test_a_thin_vocabulary_is_never_folded(self):
+        """Containment over two words is not evidence — and a short step is
+        still a sourced step."""
+        points = store.merge_developments(
+            [], [dev(f"s{i}", f"अपडेट {i}", i + 1) for i in range(4)])
+        self.assertEqual(len(points), 4)
+
     def test_undated_points_sort_to_the_bottom(self):
         undated = {"key": "u", "date_label": "पृष्ठभूमि", "text": "पृष्ठभूमि",
                    "source_hi": "", "at": None}

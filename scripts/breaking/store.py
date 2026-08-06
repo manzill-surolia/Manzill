@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 
 from . import config
 from .hindi import fold_words, is_devanagari
-from .util import iso, jaccard, normalize, now_utc, parse_iso, sha
+from .util import iso, jaccard, keywords, normalize, now_utc, parse_iso, sha
 
 SCHEMA = 1
 
@@ -98,7 +98,72 @@ def merge_developments(stored: list[dict], fresh: list[dict], *,
         tzinfo=now_utc().tzinfo), reverse=True)
 
     points = _drop_outliers(points)
+    points = _collapse_restatements(points)
     return _downsample(points, cap)
+
+
+def _contained(a: set[str], b: set[str]) -> float:
+    """Overlap as a fraction of the smaller vocabulary, or 0 when too thin to say.
+
+    Containment over a handful of words is not evidence of anything: a two-word
+    step is fully "contained" in every longer step that happens to use both, so
+    without the floor the shortest row on the page folds into a neighbour.
+    """
+    if min(len(a), len(b)) < config.DEVELOPMENT_MIN_TERMS:
+        return 0.0
+    return len(a & b) / min(len(a), len(b))
+
+
+def _collapse_restatements(points: list[dict]) -> list[dict]:
+    """Fold re-worded tellings of one development into a single step.
+
+    `development_key` only catches an exact restatement, so the same fact
+    reported again in fresh words accumulated as a separate row — four versions
+    of one police statement in a fourteen-row timeline.
+
+    Matching is transitive on purpose. A terse first report and a much fuller
+    later one often do not resemble each other directly, but both resemble the
+    middle telling, so a chain links them where a single comparison would not.
+
+    The **earliest** dated telling wins the row. Its timestamp is the honest
+    answer to "when was this first reported", and it is the one the rest of the
+    page has already settled around; a later row only donates a source line the
+    winner was missing.
+    """
+    if len(points) < 2:
+        return points
+
+    vocab = [keywords(p.get("text", "")) for p in points]
+    parent = list(range(len(points)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i in range(len(points)):
+        for j in range(i + 1, len(points)):
+            if _contained(vocab[i], vocab[j]) >= config.DEVELOPMENT_SIM:
+                parent[find(i)] = find(j)
+
+    groups: dict[int, list[int]] = {}
+    for index in range(len(points)):
+        groups.setdefault(find(index), []).append(index)
+
+    keep: list[int] = []
+    for members in groups.values():
+        # `points` is newest-first, so the last member is the earliest telling —
+        # but an undated point sorts to the bottom without being old, so prefer a
+        # real timestamp over position.
+        dated = [i for i in members if parse_iso(points[i].get("at"))]
+        winner = (min(dated, key=lambda i: parse_iso(points[i]["at"]))
+                  if dated else members[-1])
+        for index in members:
+            if not points[winner].get("source_hi") and points[index].get("source_hi"):
+                points[winner]["source_hi"] = points[index]["source_hi"]
+        keep.append(winner)
+    return [points[index] for index in sorted(keep)]
 
 
 def _drop_outliers(points: list[dict]) -> list[dict]:

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-08-12T17:09:33.157948+00:00",
+  "checked_at": "2026-08-12T18:06:30.308846+00:00",
   "feed_hash": "c8d69baaecab0d43",
   "feed_health": {
     "amarujala-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 1,
+      "fail": 2,
       "last_ok": "2026-08-12T17:09:33.158412+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 106,
-      "streak": 0
+      "streak": 1
     },
     "hi-court": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 1,
+      "fail": 2,
       "last_ok": "2026-08-12T17:09:33.158412+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 106,
-      "streak": 0
+      "streak": 1
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -156,19 +156,19 @@
     },
     "hi-police": {
       "disabled_until": null,
-      "fail": 1,
+      "fail": 2,
       "last_ok": "2026-08-12T17:09:33.158412+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 106,
-      "streak": 0
+      "streak": 1
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 1,
+      "fail": 2,
       "last_ok": "2026-08-12T17:09:33.158412+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 106,
-      "streak": 0
+      "streak": 1
     },
     "hi-rajasthan": {
       "disabled_until": null,
@@ -188,11 +188,11 @@
     },
     "hi-tender": {
       "disabled_until": null,
-      "fail": 1,
+      "fail": 2,
       "last_ok": "2026-08-12T17:09:33.158412+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 106,
-      "streak": 0
+      "streak": 1
     },
     "news18-raj": {
       "disabled_until": "2026-08-13T13:42:28.094787+00:00",

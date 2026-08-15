@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-08-15T21:33:24.626471+00:00",
-  "feed_hash": "41bd4b9fb560df45",
+  "checked_at": "2026-08-15T22:35:57.543608+00:00",
+  "feed_hash": "26728c24e084bd37",
   "feed_health": {
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -21,57 +21,57 @@
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "etv-raj": {
@@ -93,106 +93,106 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
-      "note": "HTTP 503",
-      "ok": 160,
-      "streak": 1
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
+      "note": "",
+      "ok": 161,
+      "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
-      "note": "HTTP 503",
-      "ok": 160,
-      "streak": 1
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
+      "note": "",
+      "ok": 161,
+      "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
-      "note": "HTTP 503",
-      "ok": 160,
-      "streak": 1
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
+      "note": "",
+      "ok": 161,
+      "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
-      "note": "HTTP 503",
-      "ok": 160,
-      "streak": 1
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
+      "note": "",
+      "ok": 161,
+      "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
-      "note": "HTTP 503",
-      "ok": 160,
-      "streak": 1
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
+      "note": "",
+      "ok": 161,
+      "streak": 0
     },
     "news18-raj": {
       "disabled_until": "2026-08-16T15:33:12.386698+00:00",
@@ -213,9 +213,9 @@
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-15T20:36:33.659908+00:00",
+      "last_ok": "2026-08-15T22:35:57.543936+00:00",
       "note": "",
-      "ok": 160,
+      "ok": 161,
       "streak": 0
     },
     "zee-raj": {
@@ -2968,6 +2968,7 @@
     "eb8d37b64551": "2026-08-11T07:33:54.174116+00:00",
     "ebbfe6b60ac2": "2026-08-12T17:09:33.157948+00:00",
     "ebd149392fe0": "2026-08-12T02:41:05.658059+00:00",
+    "ebe64f0b52f7": "2026-08-15T22:35:57.543608+00:00",
     "ebeb7759fa5c": "2026-08-10T13:40:31.228314+00:00",
     "ebf953052a6a": "2026-08-11T19:17:39.675751+00:00",
     "ec1eae9a8d3b": "2026-08-11T11:54:26.602788+00:00",

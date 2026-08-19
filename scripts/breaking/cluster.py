@@ -8,6 +8,7 @@ token overlap cannot), and `apply_partition` folds that answer back in.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from . import config
@@ -149,8 +150,29 @@ def _as_index(value) -> int | None:
     return None
 
 
-def apply_partition(clusters: list[Cluster], groups: list[list[int]]) -> list[Cluster]:
-    """Re-partition `clusters` per the editor's `groups`, e.g. [[0,3],[1],[2,9]].
+def _group_members(group) -> list:
+    """The raw members of one editor group: a nested array, or a string of them.
+
+    The schema asks for a nested array and `_as_index` already coerces the
+    numeric strings a loose schema lets through. What it could not read was a
+    whole group arriving as ONE string — `"0,3"` instead of `[0, 3]` — which is
+    a shape models reach for once the editor pass has fallen back to plain
+    json_object mode and no schema is constraining the answer at all. Silently
+    dropping the group cost the regrouping for that run.
+
+    Digit runs are extracted rather than split on a separator, so `"[0, 3]"` and
+    `"0 and 3"` read the same as `"0,3"`. Candidate indices are never negative,
+    so nothing is lost by ignoring everything that is not a digit.
+    """
+    if isinstance(group, str):
+        return re.findall(r"\d+", group)
+    if isinstance(group, list):
+        return group
+    return []
+
+
+def apply_partition(clusters: list[Cluster], groups: list) -> list[Cluster]:
+    """Re-partition `clusters` per the editor's `groups`, e.g. ["0,3", "1", "2,9"].
 
     Malformed input is ignored rather than fatal — an editor that returns
     nonsense should cost us the regrouping, not the run. Any index the editor
@@ -165,7 +187,7 @@ def apply_partition(clusters: list[Cluster], groups: list[list[int]]) -> list[Cl
         # answers [[0,0,0]] must not clone cluster 0 three times into the same
         # event, which would triple its evidence and its apparent corroboration.
         wanted: list[int] = []
-        for raw in group if isinstance(group, list) else []:
+        for raw in _group_members(group):
             i = _as_index(raw)
             if i is None:
                 continue

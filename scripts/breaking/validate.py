@@ -50,6 +50,11 @@ class Report:
     dropped: int = 0
     reasons: list[str] = field(default_factory=list)
     fatal: str = ""
+    # The offending sentence in FULL, when `fatal` came from the attribution
+    # guard. `fatal` truncates it to 120 chars for the one-line log, which cuts
+    # off exactly the verb that decides whether _attributed_by_subject matches —
+    # so the untruncated text is kept here for the retry prompt and the log.
+    unattributed: str = ""
 
     def drop(self, reason: str) -> None:
         self.dropped += 1
@@ -158,13 +163,20 @@ def is_allegation(sentence: str) -> bool:
 
 
 def check_attribution(text: str) -> str | None:
-    """First unattributed allegation sentence, or None."""
+    """First unattributed allegation sentence IN FULL, or None.
+
+    Returned whole, not truncated: the caller shortens it for the log line, and
+    the retry pass has to quote the sentence back to the model verbatim. It is
+    also the tail of the sentence — the verb — that decides whether
+    _attributed_by_subject matches, so a clipped copy is the one thing that
+    cannot be diagnosed from a run log.
+    """
     for sentence in _SENTENCE_SPLIT.split(text or ""):
         sentence = sentence.strip()
         if len(sentence) < 12:
             continue
         if is_allegation(sentence) and not has_attribution(sentence):
-            return truncate(sentence, 120)
+            return sentence
     return None
 
 
@@ -329,7 +341,8 @@ def validate_story(payload: dict, evidence, others, *,
 
     unattributed = check_attribution(analysis)
     if unattributed:
-        report.fatal = f"unattributed allegation — “{unattributed}”"
+        report.unattributed = unattributed
+        report.fatal = f"unattributed allegation — “{truncate(unattributed, 120)}”"
         return None, report
 
     facts = clean_items(payload.get("key_facts"), evidence, report, kind="fact")

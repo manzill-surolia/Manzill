@@ -256,6 +256,28 @@ class Runner:
         story, report = validate.validate_story(answer, evidence, others,
                                                 general=general)
         self.log(f"  validation: {report.summary()}")
+
+        # One unattributed allegation rejects the WHOLE response, and the page
+        # then sits on the previous story for another hour — an ACB arrest froze
+        # /breaking for about 36 of them. That is worth exactly one more call:
+        # the defamation guard keeps its full strictness, the model is simply
+        # shown the sentence it got wrong and asked to attribute or drop it.
+        # The sentence is logged in full because `fatal` clips it at 120 chars,
+        # which is short of the verb that decides the guard.
+        if story is None and report.unattributed:
+            self.log(f"  writer: unattributed — “{report.unattributed}”")
+            self.log("  writer: retrying once with that sentence quoted back")
+            retry = self.groq.chat(
+                name="writer-retry", model=model, system=system,
+                user=prompts.attribution_retry_user(user, report.unattributed),
+                schema=prompts.WRITER_SCHEMA,
+                max_tokens=config.WRITER_MAX_TOKENS,
+                temperature=config.WRITER_TEMPERATURE)
+            if retry is not None:
+                story, report = validate.validate_story(retry, evidence, others,
+                                                        general=general)
+                self.log(f"  validation (retry): {report.summary()}")
+
         if story is None:
             return None, report.fatal, evidence, others
 

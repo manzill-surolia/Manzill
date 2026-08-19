@@ -9,7 +9,8 @@ import unittest
 from datetime import timedelta
 from pathlib import Path
 
-from breaking import config, feeds, pipeline, prompts, store
+from breaking import (cluster as clustering, config, feeds, pipeline,
+                      prompts, store)
 from breaking.util import iso, keywords, now_utc
 
 from . import support
@@ -379,3 +380,137 @@ class HeuristicFallbackBeatTest(unittest.TestCase):
         _lead, beat, _sev, general = self.choose(items)
         self.assertTrue(general, "a private dispute must not lead as accountability")
         self.assertEqual(beat, config.FALLBACK_BEAT)
+
+
+def payload(**overrides) -> dict:
+    """A raw writer response — the shape validate_story consumes.
+
+    Deliberately digit-free: the number guard is not what these tests are about,
+    and a stray figure would reject the response for the wrong reason.
+    """
+    base = {
+        "lead_headline": "जेडीए के दो अधिकारियों पर रिश्वत का आरोप",
+        "analysis": "अधिकारियों के अनुसार जाँच के आदेश दिए गए हैं। " * 4,
+        "key_facts": [
+            {"text": "जाँच के आदेश दिए गए हैं", "evidence_ids": [0]},
+            {"text": "फ़ाइल अब आयुक्त के पास भेजी गई", "evidence_ids": [0]},
+            {"text": "शिकायत दर्ज कराई गई थी", "evidence_ids": [0]},
+        ],
+        "developments": [
+            {"date_label": "अब तक", "text": "मामले की फ़ाइल आगे बढ़ी",
+             "evidence_ids": [0]},
+            {"date_label": "पृष्ठभूमि", "text": "शिकायत मिलने पर जाँच बैठी",
+             "evidence_ids": [0]},
+        ],
+        "accountability_questions": ["जाँच रिपोर्ट कब आएगी?",
+                                     "अब तक किसे निलंबित किया गया?"],
+        "what_next": "आगे की कार्रवाई पर नज़र रहेगी।",
+        "sources_hi": [{"id": 0, "title": "हिंदी शीर्षक एक", "summary": "सार"}],
+        "other_stories": [],
+    }
+    base.update(overrides)
+    return base
+
+
+# An allegation with no relay phrase and no public body acting: "जेडीए" is named
+# but nothing follows it as "ने … <action>", which is exactly the shape
+# _attributed_by_subject is not allowed to bless.
+UNATTRIBUTED = ("शहर के लोग परेशान हैं और सड़कें टूटी पड़ी हैं। "
+                "जेडीए में भ्रष्टाचार हुआ है और काम अटका पड़ा है। "
+                "लोग अब इसका जवाब चाहते हैं और फ़ाइल कहीं दबी पड़ी है।")
+
+
+class AttributionRetryTest(unittest.TestCase):
+    """One unattributed sentence used to cost the whole hour: validate_story
+    rejects the response, compose gives up, and run_live keeps the previous page.
+    A single retry that quotes the sentence back recovers the run instead."""
+
+    def _runner(self, answers: list):
+        """A runner whose writer returns `answers` in order, and the calls made."""
+        calls: list[dict] = []
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS))
+        runner.state = store.empty_state()
+        runner.groq.resolve_model = lambda *a, **k: "test-model"
+
+        def chat(**kwargs):
+            calls.append(kwargs)
+            return answers[len(calls) - 1] if len(calls) <= len(answers) else None
+
+        runner.groq.chat = chat
+        return runner, calls
+
+    def _cluster(self):
+        return clustering.Cluster(items=[
+            item("जेडीए अधिकारियों पर रिश्वत का आरोप, जाँच शुरू",
+                 "राजस्थान पत्रिका", 2, url="https://ex/r1")])
+
+    def _compose(self, runner):
+        return runner.compose(self._cluster(), [], "corruption", "jda bribery")
+
+    def test_an_unattributed_analysis_is_retried_once_and_can_succeed(self):
+        runner, calls = self._runner([payload(analysis=UNATTRIBUTED), payload()])
+        story, failure, _, _ = self._compose(runner)
+
+        self.assertIsNotNone(story, f"retry should have recovered: {failure}")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[1]["name"], "writer-retry")
+
+    def test_the_retry_prompt_quotes_the_offending_sentence(self):
+        runner, calls = self._runner([payload(analysis=UNATTRIBUTED), payload()])
+        self._compose(runner)
+
+        self.assertIn("जेडीए में भ्रष्टाचार हुआ है", calls[1]["user"])
+        # The original evidence has to still be in front of the model, or the
+        # rewrite is unsourced by construction.
+        self.assertIn("EVIDENCE", calls[1]["user"])
+
+    def test_a_clean_response_is_never_retried(self):
+        runner, calls = self._runner([payload()])
+        story, _, _, _ = self._compose(runner)
+
+        self.assertIsNotNone(story)
+        self.assertEqual([c["name"] for c in calls], ["writer"])
+
+    def test_the_retry_is_attempted_only_once(self):
+        runner, calls = self._runner([payload(analysis=UNATTRIBUTED),
+                                      payload(analysis=UNATTRIBUTED)])
+        story, failure, _, _ = self._compose(runner)
+
+        self.assertIsNone(story)
+        self.assertIn("unattributed allegation", failure)
+        self.assertEqual(len(calls), 2)
+
+    def test_a_rejection_that_is_not_about_attribution_is_not_retried(self):
+        # No usable headline is a different fatal, and re-asking will not fix it.
+        runner, calls = self._runner([payload(lead_headline="छोटा")])
+        story, failure, _, _ = self._compose(runner)
+
+        self.assertIsNone(story)
+        self.assertIn("headline", failure)
+        self.assertEqual(len(calls), 1)
+
+
+class EditorGroupsShapeTest(unittest.TestCase):
+    """Once the editor pass drops to json_object mode nothing constrains the
+    answer, and a whole group can arrive as one string instead of an array."""
+
+    def test_a_comma_separated_group_merges_the_same_clusters_as_a_list(self):
+        clusters = [clustering.Cluster(items=[item(f"शीर्षक {n}", "पत्रिका", 1,
+                                                  url=f"https://ex/g{n}")])
+                    for n in range(4)]
+        as_strings = clustering.apply_partition(clusters, ["0,2", "1", "3"])
+        as_lists = clustering.apply_partition(clusters, [[0, 2], [1], [3]])
+
+        self.assertEqual(len(as_strings), 3)
+        self.assertEqual([len(c.items) for c in as_strings],
+                         [len(c.items) for c in as_lists])
+
+    def test_stray_punctuation_and_junk_in_a_group_string_are_ignored(self):
+        clusters = [clustering.Cluster(items=[item(f"शीर्षक {n}", "पत्रिका", 1,
+                                                  url=f"https://ex/j{n}")])
+                    for n in range(3)]
+        # A model that answers with brackets, prose or an out-of-range index
+        # should cost the regrouping at most, never the run.
+        merged = clustering.apply_partition(clusters, ["[0, 1]", "two", "99"])
+        self.assertEqual(len(merged), 2)      # {0,1} merged, 2 kept as its own
+        self.assertEqual(sorted(len(c.items) for c in merged), [1, 2])

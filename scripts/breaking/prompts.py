@@ -313,6 +313,31 @@ def writer_user(evidence, others, *, history=None, beat: str = "",
     return "".join(parts)
 
 
+def attribution_retry_user(original_user: str, sentence: str) -> str:
+    """The writer prompt again, plus the one sentence that failed the guard.
+
+    A single unattributed allegation rejects the WHOLE response
+    (validate.check_attribution), and the page then holds its previous story for
+    another hour — the ACB arrest that froze /breaking for a day and a half was
+    exactly this. Quoting the offending sentence back and asking for it to be
+    attributed or dropped recovers the run for one extra call, without loosening
+    the guard by a millimetre.
+    """
+    return (
+        original_user
+        + "\n\nध्यान दें: आपका पिछला उत्तर अस्वीकार कर दिया गया था। नीचे दिया गया "
+          "वाक्य आरोप लगाता है, लेकिन उसमें स्रोत नहीं बताया गया:\n\n"
+        + f"    “{sentence}”\n\n"
+        + "इसे ठीक कीजिए — दो में से कोई एक तरीक़ा अपनाइए:\n"
+          "  1. उसी वाक्य में स्रोत जोड़िए — “पुलिस के अनुसार”, “रिपोर्ट के मुताबिक”, "
+          "“याचिका में कहा गया”, “प्रदर्शनकारियों ने आरोप लगाया” — अथवा उस सरकारी संस्था "
+          "को वाक्य का कर्ता बनाइए जिसने कार्रवाई की (“एसीबी ने … रिश्वत लेते गिरफ्तार "
+          "किया”)।\n"
+          "  2. या वह वाक्य पूरी तरह हटा दीजिए।\n\n"
+          "बाक़ी पेज पहले की तरह ही लिखिए, उन्हीं EVIDENCE के आधार पर। हर दूसरे वाक्य की "
+          "भी जाँच कर लीजिए कि जहाँ आरोप है वहाँ स्रोत मौजूद है। सिर्फ़ JSON लौटाइए।")
+
+
 # --------------------------------------------------------------------------- #
 # General (filler) writer — used only when nothing clears the accountability bar
 # --------------------------------------------------------------------------- #

@@ -5,8 +5,10 @@ the browser-discovery logic — including its preference for chrome-headless-she
 which maps --window-size to the capture exactly where full Chromium's
 --headless=new crops the bottom of the frame.
 
-Devanagari needs a font with the glyphs. CI installs fonts-noto-devanagari; the
-card template also links the webfont as a second chance. If neither is present
+Devanagari needs a font with the glyphs. CI installs fonts-noto-core — it asked
+for fonts-noto-devanagari for months, which is not a real package in any Ubuntu
+release, so the runner skipped every card; the card template also links the
+webfont as a second chance. If neither is present
 the render is skipped rather than committing a card full of tofu boxes: no card
 is better than a broken one, and nothing else on the page depends on it.
 """

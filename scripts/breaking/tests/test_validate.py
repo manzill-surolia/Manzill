@@ -157,6 +157,37 @@ class AttributionTest(ValidationBaseTest):
     def test_prose_without_allegations_needs_no_attribution(self):
         self.assertIsNone(validate.check_attribution(
             "सड़क पर जलभराव के कारण यातायात प्रभावित रहा।"))
+    def test_the_full_sentence_is_kept_for_the_retry_pass(self):
+        # `fatal` is clipped to 120 chars for the log line, and the clip lands
+        # squarely on the verb that decides _attributed_by_subject — so the
+        # untruncated sentence has to survive somewhere or neither the retry
+        # prompt nor a human reading the run log can see what actually failed.
+        long_sentence = ("जयपुर विकास प्राधिकरण के अनुभाग में तैनात बाबू और उनके सहयोगी "
+                         "कर्मचारियों को लेकर शिकायत सामने आई है जिसमें बताया गया कि "
+                         "पट्टा जारी करने के बदले भ्रष्टाचार किया गया।")
+        self.assertGreater(len(long_sentence), 120)
+        story, report = validate.validate_story(
+            {**support.groq_fixture("writer"), "analysis": long_sentence},
+            self.evidence, self.others)
+
+        self.assertIsNone(story)
+        self.assertEqual(report.unattributed, long_sentence)
+        self.assertLess(len(report.fatal), len(long_sentence))
+
+    def test_check_attribution_does_not_truncate(self):
+        sentence = ("नगर निगम के ठेके में अनियमितता हुई और भुगतान रोक दिया गया, "
+                    "जिसकी जानकारी अब तक किसी को औपचारिक रूप से नहीं दी गई है यह "
+                    "बात अपने आप में गंभीर मानी जा रही है।")
+        self.assertGreater(len(sentence), 120)
+        self.assertEqual(validate.check_attribution(sentence), sentence)
+
+    def test_unattributed_is_empty_when_the_rejection_is_something_else(self):
+        story, report = validate.validate_story(
+            {**support.groq_fixture("writer"), "lead_headline": "छोटा"},
+            self.evidence, self.others)
+        self.assertIsNone(story)
+        self.assertEqual(report.unattributed, "")
+
 
 
 class QuestionTest(ValidationBaseTest):

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import (cluster as clustering, config, contract, feeds, groqclient,
@@ -76,6 +76,17 @@ class Runner:
                                      lang="hi", outlet="")
             items.extend(parsed)
             rows.append((path.stem, "core", "ok", len(parsed)))
+        # Fixture pubDates are fixed points in time, but every currency window
+        # is relative to now, so left alone the whole set ages out and the
+        # offline build quietly stops exercising the publish path — it takes the
+        # keep-last-page branch and writes nothing. Slide the set forward,
+        # keeping the spacing between items.
+        newest = max((i.published for i in items if i.published), default=None)
+        if newest:
+            shift = self.now - timedelta(minutes=30) - newest
+            for entry in items:
+                if entry.published:
+                    entry.published += shift
         self.log(f"  feeds: offline — {len(rows)} fixture file(s), {len(items)} items")
         return items, {"core_ok": len(rows), "core_fail": 0, "outlet_ok": 0,
                        "outlet_fail": 0, "skipped": 0, "rows": rows}

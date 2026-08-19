@@ -9,7 +9,7 @@ import unittest
 from datetime import timedelta
 from pathlib import Path
 
-from breaking import feeds, pipeline, prompts, store
+from breaking import config, feeds, pipeline, prompts, store
 from breaking.util import iso, keywords, now_utc
 
 from . import support
@@ -274,6 +274,27 @@ class EditorPromptTest(unittest.TestCase):
 
         chosen = runner.choose(items, new_keys={i.key for i in items})
         self.assertIsNone(chosen[6])
+
+
+class OfflineFixtureAgeTest(unittest.TestCase):
+    """The fixtures carry fixed pubDates but every currency window is relative
+    to now. Without the shift in _offline they age out, and the offline
+    end-to-end build silently stops exercising the publish path."""
+
+    def test_offline_items_are_current_whenever_the_suite_runs(self):
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS))
+        items, _ = runner.gather()
+        dated = [i.published for i in items if i.published]
+        self.assertTrue(dated)
+        age = (runner.now - max(dated)).total_seconds() / 3600
+        self.assertLess(age, config.MAX_STALE_HOURS,
+                        "offline fixtures have aged out of the currency window")
+
+    def test_the_spacing_between_fixture_items_is_preserved(self):
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS))
+        items, _ = runner.gather()
+        dated = sorted(i.published for i in items if i.published)
+        self.assertGreater((dated[-1] - dated[0]).total_seconds(), 3600)
 
 
 class PublishGuardTest(unittest.TestCase):

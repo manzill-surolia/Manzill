@@ -74,6 +74,7 @@ HINDI_SOURCE = {
     "outlook india": "आउटलुक इंडिया",
     "india today": "इंडिया टुडे",
     "jantaserishta.com": "जनता से रिश्ता",
+    "ommcom news": "ओमकॉम न्यूज़",
     "lallantop": "द लल्लनटॉप",
     "the lallantop": "द लल्लनटॉप",
     # Bare domains: Google News sometimes reports the outlet as a hostname

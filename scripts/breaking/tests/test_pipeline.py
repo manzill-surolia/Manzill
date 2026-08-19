@@ -85,6 +85,17 @@ class BuildLeadTest(unittest.TestCase):
         self.assertEqual(len(lead["sources"]), 1)
         self.assertEqual(lead["sources"][0]["outlet"], "")  # randomblog.xyz hidden
 
+    def test_a_development_quoting_a_latin_outlet_is_left_out_of_the_timeline(self):
+        # Validation drops these first; this is the second gate, for a step
+        # recovered from an arc retired before that gate existed (issue #99).
+        latin = "Kotputli Herald ने बताया कि स्थानांतरण आदेश जारी हुए"
+        lead = self.build(developments=[
+            {"text": latin, "evidence_ids": [0]},
+            {"text": "एसीबी ने दोनों को हिरासत में लिया", "evidence_ids": [0]}])
+        texts = [d["text"] for d in lead["developments"]]
+        self.assertNotIn(latin, texts)
+        self.assertIn("एसीबी ने दोनों को हिरासत में लिया", texts)
+
     def test_english_other_stories_are_dropped(self):
         self.build(other_stories=[
             {"index": 0, "title": "अन्य हिंदी खबर", "summary": ""},
@@ -276,6 +287,13 @@ class PublishGuardTest(unittest.TestCase):
             # Nothing was written — the previous page is never replaced by one
             # that leaks English.
             self.assertFalse((Path(tmp) / "breaking" / "index.html").exists())
+
+    def test_publish_writes_a_clean_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = pipeline.Runner(out_root=tmp)
+            runner.state = support.sample_state()
+            runner.publish(regenerate_og=False)
+            self.assertTrue((Path(tmp) / "breaking" / "index.html").exists())
 
 
 if __name__ == "__main__":

@@ -159,6 +159,15 @@ def clean_items(raw, evidence, report: Report, *, kind: str) -> list[dict]:
             report.drop(f"{kind}: too short")
             continue
 
+        # A Latin run the harness could not convert — an outlet outside
+        # HINDI_SOURCE, typically — is dropped here on the same terms as a card.
+        # Left in, it reaches the timeline, where the publish-time guard turns it
+        # into a hard failure and the page freezes for an hour.
+        if not is_hindi_only(text):
+            report.drop(f"{kind}: Latin survived the Hindi harness — "
+                        f"{truncate(text, 60)}")
+            continue
+
         fingerprint = normalize(text)[:70]
         if fingerprint in seen:
             report.drop(f"{kind}: duplicate")

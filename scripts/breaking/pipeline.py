@@ -273,6 +273,10 @@ class Runner:
 
         fresh = []
         for entry in story["developments"]:
+            # Validation already drops these; belt and braces for a step that
+            # arrives from a retired arc written before that gate existed.
+            if not is_hindi_only(entry["text"]):
+                continue
             cited = [evidence[i] for i in entry["evidence_ids"]
                      if 0 <= i < len(evidence)]
             stamps = [i.published for i in cited if i.published]

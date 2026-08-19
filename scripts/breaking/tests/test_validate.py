@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import unittest
 
-from breaking import config, validate
+from breaking import config, hindi, validate
 
 from . import support
 
@@ -222,6 +222,50 @@ class MalformedTest(ValidationBaseTest):
         story, report = validate.validate_story(payload, self.evidence, self.others)
         self.assertIsNone(story)
         self.assertIn("too short", report.fatal)
+
+
+class HindiOnlyItemTest(ValidationBaseTest):
+    """An outlet the Hindi harness cannot convert must cost one item, never the
+    whole run — the defect behind issue #99, where such a step reached the
+    timeline and the publish-time guard raised."""
+
+    # Deliberately absent from HINDI_SOURCE: the point is an outlet the harness
+    # cannot convert. Asserted below, so adding it to the map cannot quietly
+    # turn these tests into no-ops.
+    OUTLET = "Kotputli Herald"
+    LATIN = f"{OUTLET} ने बताया कि स्थानांतरण आदेश जारी हुए"
+
+    def test_the_fixture_outlet_really_is_unknown(self):
+        self.assertNotIn(self.OUTLET.lower(), hindi.HINDI_SOURCE)
+        self.assertFalse(hindi.is_hindi_only(hindi.enforce_hindi(self.LATIN)))
+
+    def test_a_development_quoting_an_unknown_latin_outlet_is_dropped(self):
+        report = validate.Report()
+        kept = validate.clean_items([{"text": self.LATIN, "evidence_ids": [0]}],
+                                    self.evidence, report, kind="development")
+        self.assertEqual(kept, [])
+        self.assertTrue(any("Latin" in r for r in report.reasons), report.reasons)
+
+    def test_a_key_fact_in_latin_is_dropped_too(self):
+        report = validate.Report()
+        kept = validate.clean_items([{"text": self.LATIN, "evidence_ids": [0]}],
+                                    self.evidence, report, kind="fact")
+        self.assertEqual(kept, [])
+
+    def test_a_clean_hindi_development_still_survives(self):
+        report = validate.Report()
+        kept = validate.clean_items(
+            [{"text": "एसीबी ने दोनों को हिरासत में लिया", "evidence_ids": [0]}],
+            self.evidence, report, kind="development")
+        self.assertEqual(len(kept), 1)
+
+    def test_an_all_latin_response_is_rejected_rather_than_raising(self):
+        # The run keeps the last page and exits 0; it does not fail the workflow.
+        payload = dict(support.groq_fixture("writer"),
+                       developments=[{"text": self.LATIN, "evidence_ids": [0]}])
+        story, report = validate.validate_story(payload, self.evidence, self.others)
+        self.assertIsNone(story)
+        self.assertTrue(report.fatal)
 
 
 if __name__ == "__main__":

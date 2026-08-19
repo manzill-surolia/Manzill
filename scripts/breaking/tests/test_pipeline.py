@@ -9,7 +9,7 @@ import unittest
 from datetime import timedelta
 from pathlib import Path
 
-from breaking import feeds, pipeline, prompts, store
+from breaking import config, feeds, pipeline, prompts, store
 from breaking.util import iso, keywords, now_utc
 
 from . import support
@@ -84,6 +84,17 @@ class BuildLeadTest(unittest.TestCase):
             {"index": 1, "title": "हिंदी शीर्षक, लैटिन आउटलेट", "summary": ""}])
         self.assertEqual(len(lead["sources"]), 1)
         self.assertEqual(lead["sources"][0]["outlet"], "")  # randomblog.xyz hidden
+
+    def test_a_development_quoting_a_latin_outlet_is_left_out_of_the_timeline(self):
+        # Validation drops these first; this is the second gate, for a step
+        # recovered from an arc retired before that gate existed (issue #99).
+        latin = "Kotputli Herald ने बताया कि स्थानांतरण आदेश जारी हुए"
+        lead = self.build(developments=[
+            {"text": latin, "evidence_ids": [0]},
+            {"text": "एसीबी ने दोनों को हिरासत में लिया", "evidence_ids": [0]}])
+        texts = [d["text"] for d in lead["developments"]]
+        self.assertNotIn(latin, texts)
+        self.assertIn("एसीबी ने दोनों को हिरासत में लिया", texts)
 
     def test_english_other_stories_are_dropped(self):
         self.build(other_stories=[
@@ -265,6 +276,27 @@ class EditorPromptTest(unittest.TestCase):
         self.assertIsNone(chosen[6])
 
 
+class OfflineFixtureAgeTest(unittest.TestCase):
+    """The fixtures carry fixed pubDates but every currency window is relative
+    to now. Without the shift in _offline they age out, and the offline
+    end-to-end build silently stops exercising the publish path."""
+
+    def test_offline_items_are_current_whenever_the_suite_runs(self):
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS))
+        items, _ = runner.gather()
+        dated = [i.published for i in items if i.published]
+        self.assertTrue(dated)
+        age = (runner.now - max(dated)).total_seconds() / 3600
+        self.assertLess(age, config.MAX_STALE_HOURS,
+                        "offline fixtures have aged out of the currency window")
+
+    def test_the_spacing_between_fixture_items_is_preserved(self):
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS))
+        items, _ = runner.gather()
+        dated = sorted(i.published for i in items if i.published)
+        self.assertGreater((dated[-1] - dated[0]).total_seconds(), 3600)
+
+
 class PublishGuardTest(unittest.TestCase):
     def test_publish_refuses_a_page_with_latin_in_a_card(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -276,6 +308,13 @@ class PublishGuardTest(unittest.TestCase):
             # Nothing was written — the previous page is never replaced by one
             # that leaks English.
             self.assertFalse((Path(tmp) / "breaking" / "index.html").exists())
+
+    def test_publish_writes_a_clean_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = pipeline.Runner(out_root=tmp)
+            runner.state = support.sample_state()
+            runner.publish(regenerate_og=False)
+            self.assertTrue((Path(tmp) / "breaking" / "index.html").exists())
 
 
 if __name__ == "__main__":

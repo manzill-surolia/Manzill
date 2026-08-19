@@ -10,7 +10,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from breaking import config, contract, feeds, render
-from breaking.util import iso, now_utc, parse_iso
+from breaking.util import esc, iso, now_utc, parse_iso
 
 from . import support
 
@@ -209,6 +209,25 @@ class ContractTest(unittest.TestCase):
         html = render.render_page(support.sample_state(), mode="live")
         self.assertIn("X.com/Manzill", html)
         self.assertEqual(contract.latin_leaks(html), [])
+
+    def test_an_escaped_ampersand_is_not_a_leak(self):
+        # esc() renders & " ' as &amp; &quot; &#x27;. Those entity names are
+        # Latin letters no reader ever sees, and counting them as English froze
+        # the hourly run (issue #99).
+        card = "<h3>" + esc("जयपुर में बारिश & जलभराव से मुश्किलें") + "</h3>"
+        self.assertEqual(contract.latin_leaks(card), [])
+
+    def test_an_escaped_quote_is_not_a_leak(self):
+        quoted = esc("अधिकारी ने कहा " + chr(34) + "जाँच जारी है" + chr(34))
+        self.assertEqual(contract.latin_leaks("<h3>" + quoted + "</h3>"), [])
+
+    def test_an_escaped_apostrophe_is_not_a_leak(self):
+        card = '<p class="desc">' + esc("जयपुर'स सड़कें") + "</p>"
+        self.assertEqual(contract.latin_leaks(card), [])
+
+    def test_real_latin_beside_an_entity_is_still_caught(self):
+        card = "<h3>" + esc("Jaipur roads & drains") + "</h3>"
+        self.assertTrue(contract.latin_leaks(card))
 
     # The frozen pages predate this generator and do not satisfy today's full
     # contract — verified by inspecting all thirteen:

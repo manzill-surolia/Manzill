@@ -14,6 +14,7 @@ that blocks publication is worse than the wart it was meant to catch.
 from __future__ import annotations
 
 import re
+from html import unescape
 
 from . import config
 
@@ -72,7 +73,10 @@ def latin_leaks(html: str) -> list[str]:
     leaks: list[str] = []
     for pattern in _HINDI_SLOT_RES:
         for fragment in pattern.findall(html):
-            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment)).strip()
+            # Unescape first: esc() renders " ' & as &quot; &#x27; &amp;, and
+            # those entity names are Latin letters no reader ever sees.
+            text = unescape(re.sub(r"<[^>]+>", " ", fragment))
+            text = re.sub(r"\s+", " ", text).strip()
             if _LATIN_RE.search(text):
                 leaks.append(text)
     return leaks

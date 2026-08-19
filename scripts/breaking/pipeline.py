@@ -199,16 +199,26 @@ class Runner:
         # No editor answer: the heuristic score is a usable stand-in. A strong
         # accountability score leads on the beat; anything weaker becomes filler
         # so the page still reflects what is current.
+        #
+        # This is the only thing applying the editorial rule during a Groq
+        # outage, so it enforces the two halves of the gate in code: the story
+        # has to score, and it has to name a public body. Accountability
+        # vocabulary with nobody to hold to account is a private dispute.
         lead = ranked[0]
         heuristic = score.score_cluster(lead)
-        if heuristic < 30:
+        beat = score.cluster_beat(lead)
+        if heuristic < 30 or beat not in config.BEATS:
             self.log(f"  editor unavailable and the best heuristic score is "
                      f"{heuristic} — leading with current filler")
             return self._filler_pick(current, "संपादक अनुपलब्ध")
+        if not score.has_institution(lead):
+            self.log("  editor unavailable and the best candidate names no public "
+                     "body — leading with current filler")
+            return self._filler_pick(current, "संपादक अनुपलब्ध")
         severity = max(config.MIN_SEVERITY, min(10, heuristic // 10))
         self.log(f"  editor unavailable — falling back to the heuristic pick "
-                 f"(score {heuristic})")
-        return (lead, ranked[1:], "negligence", severity, "heuristic selection",
+                 f"[{beat}/{severity}] (score {heuristic})")
+        return (lead, ranked[1:], beat, severity, "heuristic selection",
                 False, None)
 
     # ------------------------------------------------------------------ write

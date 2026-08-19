@@ -126,12 +126,38 @@ def url_for(slug: str) -> str:
     return SITE + "/" if slug == "" else f"{SITE}/{slug}"
 
 
+def _is_uncommitted(index_path: Path) -> bool:
+    """True when the path has staged or unstaged changes, or is untracked."""
+    try:
+        out = subprocess.run(
+            ["git", "status", "--porcelain", "--", str(index_path)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return bool(out)
+    except Exception:
+        return False
+
+
 def git_lastmod(index_path: Path, fallback: str) -> str:
     """Last git commit date (YYYY-MM-DD) of a page's index.html.
 
     Requires full git history (checkout with fetch-depth: 0 in CI). Falls back to
     `fallback` for untracked pages or when git is unavailable.
+
+    A page with uncommitted changes is dated `fallback` (today) rather than by its
+    previous commit, because today is the date it is about to be committed. The
+    daily snapshot workflow writes breaking/archive/index.html, runs this, and then
+    commits both in one go — so consulting git here reported the *previous*
+    snapshot's date and left sitemap.xml permanently one day behind the page it
+    describes, failing the determinism check on every later pull request. A clean
+    tree — every CI run, and any working copy with nothing pending — never takes
+    this branch and resolves dates from git exactly as before.
     """
+    if _is_uncommitted(index_path):
+        return fallback
     try:
         out = subprocess.run(
             ["git", "log", "-1", "--format=%cs", "--", str(index_path)],

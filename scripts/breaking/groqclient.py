@@ -27,6 +27,23 @@ from . import config
 from .util import HttpError, estimate_tokens, http_get, now_utc, post_json
 
 
+# Substrings that mean "this request cannot succeed in json_schema mode".
+# "json_schema"/"response_format" are the parameter refusals; the rest are Groq's
+# wording for a generation that missed the schema (note "jsonschema", no
+# underscore — matching only the underscored spelling is what let a schema the
+# model could not satisfy silently disable a whole pass).
+_SCHEMA_TROUBLE = (
+    "json_schema", "response_format", "jsonschema",
+    "does not match the expected schema", "failed_generation",
+)
+
+
+def _schema_reason(body: str) -> str:
+    """Which of the two 400s this was, for the log line."""
+    return ("parameter refused" if "json_schema" in body or "response_format" in body
+            else "generation failed validation")
+
+
 class GroqUnavailable(RuntimeError):
     """Every key and model was exhausted for this request."""
 
@@ -228,10 +245,19 @@ class GroqClient:
                 self.log(f"  {name}: model rejects reasoning_effort — retrying without it")
                 key.cooldown_until = 0
                 return "retry"
-            if ("json_schema" in low or "response_format" in low) and \
+            # Two different 400s land here: the model refusing json_schema as a
+            # parameter, and the model accepting it but generating something the
+            # schema rejects. Both are answered the same way — drop to
+            # json_object and let the parser cope — because a strict schema the
+            # model cannot satisfy disables the pass permanently otherwise.
+            # Groq words the second one "jsonschema:" with no underscore, which
+            # is why matching only "json_schema" left the editor pass dead for
+            # 30 hours while every run reported success.
+            if any(mark in low for mark in _SCHEMA_TROUBLE) and \
                     payload.get("response_format", {}).get("type") == "json_schema":
                 payload["response_format"] = {"type": "json_object"}
-                self.log(f"  {name}: model rejects json_schema — retrying in json_object mode")
+                self.log(f"  {name}: schema rejected ({_schema_reason(low)}) — "
+                         "retrying in json_object mode")
                 key.cooldown_until = 0
                 return "retry"
             if "model_decommissioned" in low or "model_not_found" in low or \

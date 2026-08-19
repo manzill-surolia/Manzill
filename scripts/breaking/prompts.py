@@ -43,7 +43,10 @@ account. Concretely, one of:
                     collapses, deaths in public facilities, unsafe public works
   state_excess    — police or administrative excess: custodial harm, lathicharge,
                     illegal detention, refusal to register a complaint, demolition
-                    without process
+                    without process; ALSO a citizen killed or injured by a
+                    government vehicle, by an on-duty official, or inside a public
+                    facility — the state causing the harm is what makes it this
+                    beat, whether or not anyone calls it an accident
   service_failure — the state failing to deliver: water, power, sewage, roads,
                     hospitals, schools, transport
   citizen_demand  — organised public pressure ON the state: protest, dharna,
@@ -60,7 +63,8 @@ DISQUALIFIED, no matter how prominent or how recent:
   * government announcements, schemes and achievements reported approvingly
   * party organisational news, internal politics, election strategy meetings
   * crime with no state failure in it (a private assault, a family dispute,
-    a road accident with no negligence angle)
+    a road accident between private vehicles). A collision involving a government
+    vehicle or an on-duty official is NOT disqualified — that is state_excess.
   * demands aimed at private individuals, celebrities or other citizens rather
     than at the state
   * sport, entertainment, astrology, weather, markets
@@ -97,7 +101,10 @@ Reply with JSON only."""
 EDITOR_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["index", "beat", "severity", "why", "groups", "continues_lead"],
+    # `groups` is deliberately not required. Partitioning is an enhancement —
+    # it merges a Hindi headline with its English twin — and a model that cannot
+    # produce a nested integer array must still be able to hand back a lead pick.
+    "required": ["index", "beat", "severity", "why", "continues_lead"],
     "properties": {
         "index": {"type": "integer",
                   "description": "candidate index to lead with, or -1 for none"},
@@ -106,8 +113,10 @@ EDITOR_SCHEMA = {
         "severity": {"type": "integer", "minimum": 0, "maximum": 10},
         "why": {"type": "string",
                 "description": "one short English clause naming who failed"},
-        "groups": {"type": "array",
-                   "items": {"type": "array", "items": {"type": "integer"}}},
+        # Loosely typed on purpose: under "strict" a nested array-of-integer is
+        # the one shape models reliably miss, and a rejected generation costs the
+        # whole pass. apply_partition validates and coerces what arrives.
+        "groups": {"type": "array", "items": {}},
         "continues_lead": {
             "type": "boolean",
             "description": "true when the chosen story is the CURRENT LEAD still "

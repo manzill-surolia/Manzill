@@ -270,3 +270,50 @@ class HindiOnlyItemTest(ValidationBaseTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AttributionBySubjectTest(unittest.TestCase):
+    """A named public body performing an official act IS the attribution.
+
+    The guard exists to stop the page asserting wrongdoing on its own authority.
+    It was reading "एसीबी ने … गिरफ्तार किया" as exactly that, because the
+    sentence carries an offence word and no relay phrase — so the stories the
+    page exists to publish were the ones it threw away.
+    """
+
+    ATTRIBUTED = [
+        "राजस्थान एंटी-करप्शन ब्यूरो ने चार पुलिसकर्मियों को रिश्वत लेते गिरफ्तार किया।",
+        "एसीबी ने ट्रैप कार्रवाई कर आरोपी को रिश्वत लेते पकड़ा।",
+        "श्रम विभाग ने लापरवाही की जांच के आदेश दिए।",
+        "नगर निगम ने ठेकेदार के खिलाफ अनियमितता पर मामला दर्ज कराया।",
+        "कलेक्टर ने लापरवाही पर दो अधिकारियों को निलंबित किया।",
+        "पुलिस ने भ्रष्टाचार के आरोप में एफआईआर दर्ज की।",
+    ]
+
+    UNATTRIBUTED = [
+        # No actor and no source: the newsroom asserting wrongdoing itself.
+        "ठेकेदार ने रिश्वत ली।",
+        "अधिकारियों की मिलीभगत से घोटाला हुआ।",
+        # A private party, using the same offence vocabulary.
+        "दुकानदार ने ग्राहक से धोखाधड़ी की।",
+    ]
+
+    def test_an_agency_acting_counts_as_attributed(self):
+        for sentence in self.ATTRIBUTED:
+            with self.subTest(sentence=sentence[:48]):
+                self.assertIsNone(validate.check_attribution(sentence))
+
+    def test_an_actorless_allegation_is_still_rejected(self):
+        for sentence in self.UNATTRIBUTED:
+            with self.subTest(sentence=sentence[:48]):
+                self.assertIsNotNone(validate.check_attribution(sentence))
+
+    def test_relayed_attribution_still_works(self):
+        self.assertIsNone(validate.check_attribution(
+            "एसीबी के अनुसार, आरोपी को रिश्वत लेते पकड़ा गया।"))
+
+    def test_an_institution_without_an_official_act_is_not_attribution(self):
+        """Naming a department is not sourcing. The act is what makes it a
+        report rather than a claim."""
+        self.assertIsNotNone(validate.check_attribution(
+            "नगर निगम में बड़े पैमाने पर भ्रष्टाचार फैला हुआ है।"))

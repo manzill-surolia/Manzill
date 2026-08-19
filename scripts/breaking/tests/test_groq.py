@@ -148,6 +148,24 @@ class ChatTest(unittest.TestCase):
         self.call(client, model="llama-3.3-70b-versatile")
         self.assertFalse(transport.calls[0][3])
 
+    def test_a_schema_validation_failure_falls_back_to_json_object(self):
+        """Groq's own wording for a generation that missed the schema. It says
+        "jsonschema", not "json_schema", so a substring test for the latter
+        never fires — which silently disabled the editor pass entirely."""
+        body = ('{"error":{"message":"Generated JSON does not match the expected '
+                'schema. Please adjust your prompt. See \'failed_generation\' for '
+                'more details. Error: jsonschema: \'/groups/0/0\' does not '
+                'validate with /properties/groups/items/items/type",'
+                '"code":"json_validate_failed"}}')
+        client, transport = self.client([
+            {"raise": HttpError(400, body)},
+            {"ok": {"headline": "ठीक"}},
+        ])
+        self.assertEqual(self.call(client, schema={"type": "object"}),
+                         {"headline": "ठीक"})
+        self.assertEqual([c[2] for c in transport.calls],
+                         ["json_schema", "json_object"])
+
     def test_a_failed_generation_does_not_burn_another_key_immediately(self):
         """400 json_validate_failed means the model ran and the window is
         spent; retrying at once just earns a 429."""

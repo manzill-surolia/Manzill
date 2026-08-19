@@ -168,6 +168,30 @@ MAX_STALE_HOURS = 3
 DATE_LABELS = ("पृष्ठभूमि", "घटना के बाद", "जाँच के दौरान",
                "अब तक", "ताज़ा स्थिति", "आगे")
 
+# Public bodies. Shared by the scorer (a story only counts as accountability
+# journalism when the *state* is the subject) and by the defamation guard below,
+# which needs the same notion of "a named official actor". One definition, so the
+# two can never disagree about what the state is.
+INSTITUTIONS = (
+    "सरकार", "प्रशासन", "नगर निगम", "जेडीए", "जलदाय", "डिस्कॉम", "विद्युत निगम",
+    "पुलिस", "थाना", "कलेक्टर", "मंत्री", "विधायक", "सांसद", "महापौर", "आयुक्त",
+    "तहसील", "पंचायत", "बोर्ड", "निगम", "विभाग", "सरकारी", "मंत्रालय", "अधिकारी",
+    "ठेकेदार", "हाईकोर्ट", "उच्च न्यायालय", "नगर पालिका", "आरटीओ", "रीको",
+    "government", "administration", "municipal", "corporation", "jda", "police",
+    "collector", "minister", "mla", "mp ", "mayor", "commissioner", "department",
+    "official", "contractor", "high court", "state", "civic", "phed", "discom",
+)
+
+# Enforcement and oversight agencies. Kept separate from INSTITUTIONS on purpose:
+# the scorer already credits these through its own keyword table, so folding them
+# in would double-count them and move every existing score. The defamation guard
+# uses INSTITUTIONS + AGENCIES, because for attribution what matters is only
+# whether a real public body is named as the actor.
+AGENCIES = ("एसीबी", "ब्यूरो", "सीबीआई", "ईडी", "एसओजी", "एटीएस", "विजिलेंस",
+            "लोकायुक्त", "निगरानी", "acb", "cbi", "ed ", "sog", "ats")
+
+ATTRIBUTING_BODIES = INSTITUTIONS + AGENCIES
+
 # An allegation needs an attribution marker in the same sentence, or the whole
 # response is rejected. This is the defamation guard.
 ALLEGATION_TOKENS = ("आरोप", "भ्रष्टाचार", "घोटाला", "रिश्वत", "घूस", "लापरवाही",
@@ -175,6 +199,20 @@ ALLEGATION_TOKENS = ("आरोप", "भ्रष्टाचार", "घो�
 ATTRIBUTION_MARKERS = ("के अनुसार", "ने कहा", "ने आरोप", "के हवाले", "ने बताया",
                        "के मुताबिक", "रिपोर्ट में", "ने दावा", "के अनुसार,",
                        "ने माँग", "ने मांग", "के अनुसार।")
+
+# The second admissible form of attribution. A sentence like "एसीबी ने … रिश्वत
+# लेते गिरफ्तार किया" reports an official act; the agency IS the source, so it
+# carries no "के अनुसार" and never will. Requiring a relay phrase there rejected
+# precisely the stories this page exists to publish — an ACB arrest, a department
+# ordering an inquiry — and one rejection discards the whole run. So a named
+# public body followed by "ने" and one of these acts attributes the sentence to
+# that body. Naming a department without an act does NOT: that is still the page
+# asserting wrongdoing on its own authority, which is what the guard is for.
+ACTION_MARKERS = ("गिरफ्तार", "पकड़ा", "ट्रैप", "मामला दर्ज", "मुकदमा दर्ज",
+                  "एफआईआर", "प्राथमिकी", "कार्रवाई", "जांच के आदेश",
+                  "जाँच के आदेश", "जांच शुरू", "जाँच शुरू", "निलंबित",
+                  "बर्खास्त", "मुअत्तल", "आरोप पत्र", "चालान पेश", "नोटिस जारी",
+                  "नोटिस", "सील", "जब्त", "बरामद", "छापा", "सस्पेंड")
 
 MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 

@@ -124,8 +124,33 @@ def unsupported_claim(text: str, source: str) -> str | None:
     return _numbers_supported(text, source, strict=bool(_AMOUNT_RE.search(text)))
 
 
+def _attributed_by_subject(sentence: str) -> bool:
+    """True when a named public body is the actor of an official act.
+
+    "एसीबी ने … रिश्वत लेते गिरफ्तार किया" reports what an agency did. The agency
+    is the source, so the sentence carries no relay phrase and never will — yet it
+    contains an offence word, which is what made the guard reject it. Order is
+    checked, not just co-occurrence: the body has to come before the "ने" that
+    governs the act, so it is the one acting rather than the one being acted upon.
+    """
+    for body in config.ATTRIBUTING_BODIES:
+        start = sentence.find(body)
+        if start < 0:
+            continue
+        agent = sentence.find("ने", start + len(body))
+        if agent < 0:
+            continue
+        if any(act in sentence[agent:] for act in config.ACTION_MARKERS):
+            return True
+    return False
+
+
 def has_attribution(sentence: str) -> bool:
-    return any(marker in sentence for marker in config.ATTRIBUTION_MARKERS)
+    """Either form: the claim is relayed from a source, or a named public body is
+    reported doing something. Anything else asserting wrongdoing is the page
+    speaking in its own voice, which is the case this guard exists to stop."""
+    return (any(marker in sentence for marker in config.ATTRIBUTION_MARKERS)
+            or _attributed_by_subject(sentence))
 
 
 def is_allegation(sentence: str) -> bool:

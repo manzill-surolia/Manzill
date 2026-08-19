@@ -319,3 +319,63 @@ class PublishGuardTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeuristicFallbackBeatTest(unittest.TestCase):
+    """When Groq is down the fallback is the only thing applying the rule.
+
+    It used to label every story it picked "negligence" regardless of what the
+    story was, and that label is passed straight into the writer prompt — so a
+    corruption story got written up as a negligence story. The beat has to come
+    from the vocabulary that actually matched.
+    """
+
+    def runner(self):
+        r = pipeline.Runner()          # no keys in the environment -> no editor
+        r.state = store.empty_state()
+        return r
+
+    def choose(self, items):
+        chosen = self.runner().choose(items, new_keys={i.key for i in items})
+        self.assertIsNotNone(chosen)
+        lead, _others, beat, severity, _why, general, _cont = chosen
+        return lead, beat, severity, general
+
+    def test_a_corruption_story_is_not_labelled_negligence(self):
+        items = [
+            item("नगर निगम के ठेके में भ्रष्टाचार, रिश्वत मांगने का आरोप उजागर",
+                 "पत्रिका", 1, url="https://ex/b1"),
+            item("नगर निगम ठेका घोटाला: रिश्वत के आरोप, अनियमितता की जांच शुरू",
+                 "भास्कर", 1, url="https://ex/b2"),
+        ]
+        _lead, beat, _sev, general = self.choose(items)
+        self.assertFalse(general)
+        self.assertEqual(beat, "corruption")
+
+    def test_a_state_harm_story_leads_on_state_excess(self):
+        items = [
+            item("पुलिस जीप ने स्कूटी सवार दो युवतियों को मारी टक्कर, जयपुर रेफर",
+                 "भास्कर", 1, url="https://ex/h1"),
+        ]
+        _lead, beat, _sev, general = self.choose(items)
+        self.assertFalse(general, "state-inflicted harm should not be filler")
+        self.assertEqual(beat, "state_excess")
+
+    def test_the_fallback_beat_is_always_one_the_gate_accepts(self):
+        items = [
+            item("जयपुर में जलभराव और सीवर जाम, नगर निगम की अनदेखी से लोग परेशान",
+                 "पत्रिका", 1, url="https://ex/s1"),
+        ]
+        _lead, beat, _sev, general = self.choose(items)
+        self.assertFalse(general)
+        self.assertIn(beat, config.BEATS)
+
+    def test_accountability_words_with_no_public_body_do_not_lead(self):
+        """Filler, not a false accountability lead — and never a dead page."""
+        items = [
+            item("दुकानदार पर धोखाधड़ी का आरोप, ग्राहक ने की शिकायत",
+                 "भास्कर", 1, url="https://ex/p1"),
+        ]
+        _lead, beat, _sev, general = self.choose(items)
+        self.assertTrue(general, "a private dispute must not lead as accountability")
+        self.assertEqual(beat, config.FALLBACK_BEAT)

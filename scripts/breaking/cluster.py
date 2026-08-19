@@ -133,6 +133,22 @@ def rank(clusters: list[Cluster], scorer) -> list[Cluster]:
     return sorted(clusters, key=key, reverse=True)
 
 
+def _as_index(value) -> int | None:
+    """A candidate index, or None. Accepts the numeric strings a loosely typed
+    schema lets through ("3"), rejects bools (which are ints in Python) and
+    anything else."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        try:
+            return int(value.strip())
+        except ValueError:
+            return None
+    return None
+
+
 def apply_partition(clusters: list[Cluster], groups: list[list[int]]) -> list[Cluster]:
     """Re-partition `clusters` per the editor's `groups`, e.g. [[0,3],[1],[2,9]].
 
@@ -149,8 +165,9 @@ def apply_partition(clusters: list[Cluster], groups: list[list[int]]) -> list[Cl
         # answers [[0,0,0]] must not clone cluster 0 three times into the same
         # event, which would triple its evidence and its apparent corroboration.
         wanted: list[int] = []
-        for i in group:
-            if isinstance(i, bool) or not isinstance(i, int):
+        for raw in group if isinstance(group, list) else []:
+            i = _as_index(raw)
+            if i is None:
                 continue
             if 0 <= i < len(clusters) and i not in claimed and i not in wanted:
                 wanted.append(i)

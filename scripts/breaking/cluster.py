@@ -126,11 +126,45 @@ def build(items: list[Item]) -> list[Cluster]:
 
 
 def rank(clusters: list[Cluster], scorer) -> list[Cluster]:
-    """Order clusters by accountability score, then corroboration, then recency."""
+    """Order clusters by accountability score, then corroboration, then recency.
+
+    Used where the *score* is the point: the heuristic pick during a Groq
+    outage, and ordering an already-qualified set. It is NOT how the editor's
+    slate is built — see rank_for_slate.
+    """
     def key(cluster: Cluster):
         return (scorer(cluster),
                 len(cluster.outlets),
                 cluster.newest or now_utc().replace(year=1970))
+    return sorted(clusters, key=key, reverse=True)
+
+
+def rank_for_slate(clusters: list[Cluster], *, ref=None) -> list[Cluster]:
+    """Order clusters as "today's local news", for the editor pass to read.
+
+    Ranking the slate by accountability score — which is what building it with
+    `rank` did — meant the keyword table decided what the model was allowed to
+    consider. A protest march whose headline used "हल्लाबोल" and "पैदल मार्च",
+    neither of which the table knew, scored 0 out of ~575 items and never
+    appeared in the top 40. The editorial judgement was the scorer's, not the
+    editor's, and nothing in the log said so.
+
+    So the slate is built for COVERAGE instead: local first, then whatever is
+    most actively being reported right now. The accountability score still
+    travels alongside each candidate as a signal (score.signals), and the model
+    is free to weigh it — but it no longer decides who is on the ballot.
+    """
+    from .score import is_local              # local: score imports this module
+    ref = ref or now_utc()
+    floor = ref.replace(year=1970)
+
+    def key(cluster: Cluster):
+        local = any(is_local(f"{i.title} {i.summary}") for i in cluster.items)
+        return (local,
+                not cluster.archival_only,   # background never outranks live news
+                cluster.fresh_count(6, ref),
+                len(cluster.outlets),
+                cluster.newest or floor)
     return sorted(clusters, key=key, reverse=True)
 
 

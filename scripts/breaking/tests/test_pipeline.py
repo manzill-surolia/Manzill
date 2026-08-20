@@ -144,9 +144,11 @@ class BuildLeadTest(unittest.TestCase):
 
 
 class SelectionTest(unittest.TestCase):
-    """Only *current* stories may lead; a concluded one yields to fresh news,
-    and filler covers the gap when nothing is accountability-worthy. The editor
-    is unavailable here (no keys), so choose uses its heuristic path."""
+    """Only *current* stories may lead, and only stories against the state.
+
+    A concluded story yields to fresh news; a run with nothing adversarial in it
+    puts nothing on the page. The editor is unavailable here (no keys), so
+    choose falls to its heuristic path."""
 
     def runner(self):
         r = pipeline.Runner()
@@ -174,8 +176,7 @@ class SelectionTest(unittest.TestCase):
         rally, corr = self._stale_rally(), self._fresh_corruption()
         chosen = r.choose(rally + corr, new_keys={i.key for i in corr})
         self.assertIsNotNone(chosen)
-        lead, _others, _beat, _sev, _why, general, _continues = chosen
-        self.assertFalse(general, "a fresh accountability story should lead")
+        lead, _others, _beat, _sev, _why, _continues = chosen
         self.assertTrue(any(w in lead.lead.title
                             for w in ("भ्रष्टाचार", "रिश्वत", "घोटाला")),
                         lead.lead.title)
@@ -186,19 +187,23 @@ class SelectionTest(unittest.TestCase):
         # All 20h old and none new this run -> nothing is being reported.
         self.assertIsNone(r.choose(self._stale_rally(), new_keys=set()))
 
-    def test_filler_leads_when_no_accountability_story_is_current(self):
+    def test_nothing_against_the_state_puts_nothing_on_the_page(self):
+        """The page used to fill this hour with the most-syndicated story going.
+
+        Weather and cricket are not this page's beat, and leading with them
+        because they are what is current is how a government press release
+        reached the front page — press releases are the best-syndicated copy on
+        any wire. choose returns None and run_live keeps developing whatever the
+        page is already running.
+        """
         r = self.runner()
-        filler = [
+        soft = [
             item("जयपुर में आज हल्की बारिश, मौसम सुहावना बना", "पत्रिका", 1,
                  url="https://ex/w1"),
             item("राजस्थान क्रिकेट टीम ने रोमांचक मुकाबला जीता", "भास्कर", 1,
                  url="https://ex/w2"),
         ]
-        chosen = r.choose(filler, new_keys={i.key for i in filler})
-        self.assertIsNotNone(chosen)
-        lead, _others, beat, _sev, _why, general, _continues = chosen
-        self.assertTrue(general)
-        self.assertEqual(beat, "breaking")
+        self.assertIsNone(r.choose(soft, new_keys={i.key for i in soft}))
 
     def test_undated_but_new_items_are_current(self):
         r = self.runner()
@@ -262,7 +267,7 @@ class EditorPromptTest(unittest.TestCase):
 
         chosen = runner.choose(items, new_keys={i.key for i in items})
         self.assertIsNotNone(chosen)
-        self.assertTrue(chosen[6])
+        self.assertTrue(chosen[5])
         self.assertIn("करणी सेना प्रदर्शन में मौत", sent["user"])
 
     def test_the_flag_is_ignored_when_there_was_no_lead_to_continue(self):
@@ -274,7 +279,7 @@ class EditorPromptTest(unittest.TestCase):
                       "पत्रिका", 1, url="https://ex/e2")]
 
         chosen = runner.choose(items, new_keys={i.key for i in items})
-        self.assertIsNone(chosen[6])
+        self.assertIsNone(chosen[5])
 
 
 class OfflineFixtureAgeTest(unittest.TestCase):
@@ -339,8 +344,8 @@ class HeuristicFallbackBeatTest(unittest.TestCase):
     def choose(self, items):
         chosen = self.runner().choose(items, new_keys={i.key for i in items})
         self.assertIsNotNone(chosen)
-        lead, _others, beat, severity, _why, general, _cont = chosen
-        return lead, beat, severity, general
+        lead, _others, beat, severity, _why, _cont = chosen
+        return lead, beat, severity
 
     def test_a_corruption_story_is_not_labelled_negligence(self):
         items = [
@@ -349,8 +354,7 @@ class HeuristicFallbackBeatTest(unittest.TestCase):
             item("नगर निगम ठेका घोटाला: रिश्वत के आरोप, अनियमितता की जांच शुरू",
                  "भास्कर", 1, url="https://ex/b2"),
         ]
-        _lead, beat, _sev, general = self.choose(items)
-        self.assertFalse(general)
+        _lead, beat, _sev = self.choose(items)
         self.assertEqual(beat, "corruption")
 
     def test_a_state_harm_story_leads_on_state_excess(self):
@@ -358,8 +362,7 @@ class HeuristicFallbackBeatTest(unittest.TestCase):
             item("पुलिस जीप ने स्कूटी सवार दो युवतियों को मारी टक्कर, जयपुर रेफर",
                  "भास्कर", 1, url="https://ex/h1"),
         ]
-        _lead, beat, _sev, general = self.choose(items)
-        self.assertFalse(general, "state-inflicted harm should not be filler")
+        _lead, beat, _sev = self.choose(items)
         self.assertEqual(beat, "state_excess")
 
     def test_the_fallback_beat_is_always_one_the_gate_accepts(self):
@@ -367,19 +370,18 @@ class HeuristicFallbackBeatTest(unittest.TestCase):
             item("जयपुर में जलभराव और सीवर जाम, नगर निगम की अनदेखी से लोग परेशान",
                  "पत्रिका", 1, url="https://ex/s1"),
         ]
-        _lead, beat, _sev, general = self.choose(items)
-        self.assertFalse(general)
+        _lead, beat, _sev = self.choose(items)
         self.assertIn(beat, config.BEATS)
 
     def test_accountability_words_with_no_public_body_do_not_lead(self):
-        """Filler, not a false accountability lead — and never a dead page."""
+        """A private dispute is not this page's beat, and there is no softer
+        slot to put it in — the run simply chooses nothing."""
         items = [
             item("दुकानदार पर धोखाधड़ी का आरोप, ग्राहक ने की शिकायत",
                  "भास्कर", 1, url="https://ex/p1"),
         ]
-        _lead, beat, _sev, general = self.choose(items)
-        self.assertTrue(general, "a private dispute must not lead as accountability")
-        self.assertEqual(beat, config.FALLBACK_BEAT)
+        r = self.runner()
+        self.assertIsNone(r.choose(items, new_keys={i.key for i in items}))
 
 
 def payload(**overrides) -> dict:
@@ -514,3 +516,276 @@ class EditorGroupsShapeTest(unittest.TestCase):
         merged = clustering.apply_partition(clusters, ["[0, 1]", "two", "99"])
         self.assertEqual(len(merged), 2)      # {0,1} merged, 2 kept as its own
         self.assertEqual(sorted(len(c.items) for c in merged), [1, 2])
+
+
+class _StubEditor:
+    """A Groq stub that answers each pass by name, in call order.
+
+    Real GroqClient.chat applies the `valid=` predicate before returning, so the
+    stub applies it too — otherwise a test could "pass" on an answer the live
+    client would have thrown away.
+    """
+
+    def __init__(self, answers: dict):
+        self.answers = answers
+        self.calls: list[tuple[str, str]] = []
+
+    def install(self, runner):
+        runner.groq.resolve_model = lambda *a, **k: "test-model"
+
+        def chat(*, name, user, valid=None, **kwargs):
+            self.calls.append((name, user))
+            answer = self.answers.get(name)
+            if answer is not None and valid is not None and not valid(answer):
+                return None
+            return answer
+
+        runner.groq.chat = chat
+        return runner
+
+
+def _runner(state=None):
+    r = pipeline.Runner()
+    r.state = state if state is not None else store.empty_state()
+    return r
+
+
+class PromotionalLeadBarTest(unittest.TestCase):
+    """The exact failure this whole change exists for.
+
+    On 20 Aug 2026 /breaking led with "2nd BRICS 2026 Tourism Working Group
+    Meeting Held in Jaipur" — a press release carried by three aggregators —
+    while a single-outlet report of a Congress march on the Vidhan Sabha sat in
+    "यह भी ब्रेकिंग". Syndication count was the tiebreak, and government events
+    are the best-syndicated copy on any wire.
+    """
+
+    def corpus(self):
+        return [
+            # The press release: three outlets.
+            item("जयपुर में द्वितीय ब्रिक्स 2026 पर्यटन कार्यसमूह की बैठक आयोजित",
+                 "जीके टुडे", 1, url="https://ex/brics1"),
+            item("ब्रिक्स 2026 पर्यटन कार्यसमूह की बैठक जयपुर में आयोजित हुई",
+                 "सीएसआर जर्नल", 1, url="https://ex/brics2"),
+            item("जयपुर में ब्रिक्स पर्यटन कार्यसमूह की बैठक, प्रतिनिधि पहुंचे",
+                 "न्यूज़ मिल", 1, url="https://ex/brics3"),
+            # The story: one outlet.
+            item("स्कूलों में मीडिया बैन पर कांग्रेस का हल्लाबोल, पोद्दार स्कूल से "
+                 "विधानसभा तक निकला पैदल मार्च", "न्यूज़18 हिंदी", 1,
+                 url="https://ex/march"),
+        ]
+
+    def test_the_march_leads_over_the_better_syndicated_press_release(self):
+        items = self.corpus()
+        chosen = _runner().choose(items, new_keys={i.key for i in items})
+        self.assertIsNotNone(chosen)
+        lead = chosen[0]
+        self.assertIn("मार्च", lead.lead.title)
+        self.assertNotIn("ब्रिक्स", lead.lead.title)
+
+    def test_a_press_release_is_rejected_even_when_the_editor_picks_it(self):
+        """The model is asked to find the story against the state; it is not
+        trusted about what counts as one."""
+        items = self.corpus()
+        runner = _runner()
+        # Index 0 of the slate is whatever rank_for_slate put first; point the
+        # editor at the BRICS cluster explicitly by matching on the headline.
+        slate = clustering.rank_for_slate(
+            clustering.build(items), ref=runner.now)[:config.MAX_CANDIDATES]
+        brics = next(n for n, c in enumerate(slate) if "ब्रिक्स" in c.lead.title)
+        stub = _StubEditor({
+            "editor": {"index": brics, "beat": "oversight", "severity": 7,
+                       "why": "international delegation", "continues_lead": False},
+            "recheck": None,
+        })
+        stub.install(runner)
+
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        # Rejected as PR -> treated as a decline -> the recheck pass runs.
+        self.assertIn("recheck", [name for name, _ in stub.calls])
+        if chosen is not None:
+            self.assertNotIn("ब्रिक्स", chosen[0].lead.title)
+
+
+class RecheckPassTest(unittest.TestCase):
+    """"There is nothing against the government in Jaipur today" is a strong
+    claim for a state capital, so it is checked once — against the stories the
+    first slate did not include, because re-reading the same list is a re-roll,
+    not a check."""
+
+    # Clustering merges on shared vocabulary, so a corpus of plausible Jaipur
+    # headlines collapses into a handful of clusters however many items it has —
+    # they all share "जयपुर", "में" and a subject word. To get a slate that
+    # actually overflows MAX_CANDIDATES, each story here is built from words no
+    # other story uses.
+    _SYL = "कखगघचछजझटठडढतथदधनपफबभमयरलवशषसह"
+
+    @classmethod
+    def _word(cls, n: int) -> str:
+        return cls._SYL[n % 28] + cls._SYL[(n // 28) % 28] + "ार"
+
+    def corpus(self, n_soft: int):
+        items = []
+        for i in range(n_soft):
+            title = " ".join(self._word(i * 6 + k) for k in range(5))
+            items.append(item(title, f"आउटलेट{i}", 1, url=f"https://ex/soft{i}"))
+        items.append(item("जेडीए के ठेके में रिश्वत का आरोप, एसीबी ने जांच शुरू की",
+                          "पत्रिका", 1, url="https://ex/acb"))
+        return items
+
+    def test_a_decline_triggers_a_second_pass_over_unseen_stories(self):
+        items = self.corpus(config.MAX_CANDIDATES + 5)
+        runner = _runner()
+        stub = _StubEditor({
+            "editor": {"index": -1, "beat": "none", "severity": 0,
+                       "why": "nothing qualifies", "continues_lead": False},
+            "recheck": {"index": 0, "beat": "corruption", "severity": 6,
+                        "why": "ACB opened an inquiry into a JDA contract"},
+        })
+        stub.install(runner)
+
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        names = [name for name, _ in stub.calls]
+        self.assertEqual(names, ["editor", "recheck"])
+        self.assertIsNotNone(chosen)
+        self.assertEqual(chosen[2], "corruption")
+
+    def test_the_recheck_starts_with_stories_the_editor_was_not_shown(self):
+        """New material is what makes it a check rather than a re-roll, so the
+        overflow the first slate could not fit is what it leads with."""
+        items = self.corpus(config.MAX_CANDIDATES + 12)
+        runner = _runner()
+        stub = _StubEditor({
+            "editor": {"index": -1, "beat": "none", "severity": 0, "why": "x",
+                       "continues_lead": False},
+            "recheck": {"index": 0, "beat": "corruption", "severity": 6, "why": "y"},
+        })
+        stub.install(runner)
+        runner.choose(items, new_keys={i.key for i in items})
+        sent = dict(stub.calls)
+
+        def titles(text):
+            return [ln.split(" ", 1)[1] for ln in text.splitlines()
+                    if ln.startswith("[")]
+
+        seen = set(titles(sent["editor"]))
+        first = titles(sent["recheck"])[:5]
+        self.assertTrue(first)
+        self.assertFalse([t for t in first if t in seen],
+                         "the recheck should lead with what the editor never saw")
+
+    def test_the_recheck_runs_even_when_the_editor_saw_everything(self):
+        """The common case: the whole day fits in one slate. "There is nothing
+        against the government in Jaipur today" still gets asked twice, and the
+        second ask is a different one — a lower bar, not the same prompt."""
+        items = self.corpus(3)
+        runner = _runner()
+        stub = _StubEditor({
+            "editor": {"index": -1, "beat": "none", "severity": 0, "why": "x",
+                       "continues_lead": False},
+            "recheck": {"index": 0, "beat": "corruption", "severity": 4, "why": "y"},
+        })
+        stub.install(runner)
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        self.assertEqual([name for name, _ in stub.calls], ["editor", "recheck"])
+        self.assertIsNotNone(chosen)
+
+    def test_both_passes_declining_puts_nothing_on_the_page(self):
+        items = self.corpus(config.MAX_CANDIDATES + 5)
+        runner = _runner()
+        decline = {"index": -1, "beat": "none", "severity": 0, "why": "x",
+                   "continues_lead": False}
+        stub = _StubEditor({"editor": decline, "recheck": decline})
+        stub.install(runner)
+        self.assertIsNone(runner.choose(items, new_keys={i.key for i in items}))
+
+    def test_a_malformed_answer_is_not_a_decline(self):
+        """Groq refuses json_schema for some models and the client retries
+        unconstrained; what comes back is JSON and wrong. Read as a verdict, one
+        400 on a parameter becomes "no story qualifies" — which is how the page
+        spent 21 runs on a press release. It must route to the heuristic pick
+        instead, and must not spend a recheck call.
+        """
+        items = self.corpus(2)
+        runner = _runner()
+        stub = _StubEditor({"editor": {"why": "corruption"}, "recheck": None})
+        stub.install(runner)
+
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        self.assertEqual([name for name, _ in stub.calls], ["editor"])
+        self.assertIsNotNone(chosen, "the heuristic pick should have caught this")
+        self.assertEqual(chosen[2], "corruption")
+        self.assertEqual(chosen[4], "heuristic selection")
+
+
+class ContinueLeadTest(unittest.TestCase):
+    """When nothing new is against the state, the honest answer is not a softer
+    story — it is the story the page is already running, moved forward."""
+
+    def state_on(self, headline: str, words: list[str], *, hours_ago: float):
+        state = support.sample_state()
+        state["lead"]["headline"] = headline
+        state["lead"]["words"] = sorted(words)
+        state["lead"]["newest_evidence_at"] = iso(now_utc() - timedelta(hours=hours_ago))
+        return state
+
+    def test_new_reporting_on_the_running_story_is_found(self):
+        words = list(keywords("जेडीए ठेके में रिश्वत एसीबी जांच अधिकारी निलंबित"))
+        runner = _runner(self.state_on("जेडीए ठेके में रिश्वत", words, hours_ago=6))
+        fresh = [item("जेडीए ठेके में रिश्वत मामले में एसीबी जांच, अधिकारी निलंबित",
+                      "पत्रिका", 1, url="https://ex/n1")]
+        self.assertIsNotNone(runner.running_cluster(fresh, runner.state["lead"]))
+
+    def test_evidence_the_page_already_published_is_not_new_reporting(self):
+        """Rewriting the page with what it already printed churns the timeline
+        for nothing."""
+        words = list(keywords("जेडीए ठेके में रिश्वत एसीबी जांच अधिकारी निलंबित"))
+        runner = _runner(self.state_on("जेडीए ठेके में रिश्वत", words, hours_ago=0.5))
+        old = [item("जेडीए ठेके में रिश्वत मामले में एसीबी जांच, अधिकारी निलंबित",
+                    "पत्रिका", 2, url="https://ex/n2")]
+        self.assertIsNone(runner.running_cluster(old, runner.state["lead"]))
+
+    def test_an_unrelated_story_is_not_the_running_one(self):
+        words = list(keywords("जेडीए ठेके में रिश्वत एसीबी जांच"))
+        runner = _runner(self.state_on("जेडीए ठेके में रिश्वत", words, hours_ago=6))
+        other = [item("जयपुर में क्रिकेट टूर्नामेंट का फाइनल मुकाबला खेला गया",
+                      "भास्कर", 1, url="https://ex/n3")]
+        self.assertIsNone(runner.running_cluster(other, runner.state["lead"]))
+
+    def test_a_legacy_filler_lead_is_held_not_developed(self):
+        """State written before the filler path was removed. Filler is not this
+        page's beat, so it is held until a real story displaces it."""
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = pipeline.Runner(out_root=tmp)
+            runner.state = support.sample_state()
+            runner.state["lead"]["general"] = True
+            runner.state["lead"]["beat"] = "breaking"
+            outcome = runner.continue_lead([])
+            self.assertFalse(outcome.published)
+            self.assertIn("holding the page", outcome.reason)
+
+    def test_no_new_reporting_keeps_the_last_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = pipeline.Runner(out_root=tmp)
+            runner.state = support.sample_state()
+            outcome = runner.continue_lead([
+                item("जयपुर में क्रिकेट का फाइनल", "भास्कर", 1, url="https://ex/n4")])
+            self.assertFalse(outcome.published)
+            self.assertIn("no new reporting", outcome.reason)
+
+
+class NoFillerPathTest(unittest.TestCase):
+    """The filler lead and its neutral write-up mode are gone, not disabled."""
+
+    def test_the_filler_picker_is_gone(self):
+        self.assertFalse(hasattr(pipeline.Runner, "_filler_pick"))
+
+    def test_there_is_no_fallback_beat_to_publish_under(self):
+        self.assertFalse(hasattr(config, "FALLBACK_BEAT"))
+
+    def test_there_is_no_neutral_write_up_prompt(self):
+        self.assertFalse(hasattr(prompts, "GENERAL_SYSTEM"))
+        self.assertFalse(hasattr(prompts, "general_user"))
+
+    def test_every_beat_the_gate_accepts_is_adversarial(self):
+        self.assertNotIn("breaking", config.BEATS)

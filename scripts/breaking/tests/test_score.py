@@ -93,3 +93,82 @@ class RegressionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StatePoliticsTest(unittest.TestCase):
+    """Organised pressure on the state, in the words Jaipur newsrooms use.
+
+    Every headline here is real, and every one of them scored at or near zero
+    against the lexicon this replaces — which is how a Congress march on the
+    Vidhan Sabha against a media ban in schools was never shown to the editor
+    pass at all, while a BRICS tourism working-group press release led the page.
+    """
+
+    MARCH = ("स्कूलों में मीडिया बैन पर कांग्रेस का हल्लाबोल, पोद्दार स्कूल से "
+             "विधानसभा तक निकला पैदल मार्च")
+    ASSEMBLY = ("राजस्थान विधानसभा के बाहर कांग्रेस का प्रदर्शन; बैरिकेड्स पर चढ़े "
+                "विधायक, 21 मिनट में सदन स्थगित")
+
+    def test_a_march_on_the_assembly_clears_the_lead_bar(self):
+        self.assertGreaterEqual(score.score_text(self.MARCH), 30)
+
+    def test_a_march_on_the_assembly_is_citizen_demand(self):
+        self.assertEqual(score.beat_for(self.MARCH), "citizen_demand")
+
+    def test_a_protest_outside_the_house_is_on_a_beat_the_gate_accepts(self):
+        self.assertGreaterEqual(score.score_text(self.ASSEMBLY), 30)
+        self.assertIn(score.beat_for(self.ASSEMBLY), config.BEATS)
+
+    def test_the_assembly_counts_as_a_public_body(self):
+        """Without this the no-institution branch halves every House story."""
+        self.assertIn("विधानसभा", config.INSTITUTIONS)
+        self.assertIn("सदन", config.INSTITUTIONS)
+
+    def test_a_venue_dateline_is_not_treated_as_out_of_area(self):
+        """"पोद्दार स्कूल से विधानसभा तक" names neither जयपुर nor राजस्थान and is
+        unmistakably Jaipur. It used to take the −12 out-of-area penalty."""
+        self.assertTrue(score.is_local(self.MARCH))
+
+
+class GovernmentPRTest(unittest.TestCase):
+    """A ministry doing its job in public is not news against the state."""
+
+    BRICS = ("जयपुर में द्वितीय ब्रिक्स 2026 पर्यटन कार्यसमूह की बैठक आयोजित, "
+             "अंतरराष्ट्रीय प्रतिनिधियों ने सहयोग की पुष्टि की")
+
+    def cluster_of(self, *titles):
+        from breaking import cluster as clustering
+        from breaking.feeds import Item
+        from breaking.util import now_utc
+        return clustering.Cluster(items=[
+            Item(title=t, url=f"https://ex/{n}", summary="", published=now_utc(),
+                 outlet=f"आउटलेट{n}", lang="hi", feed_id="f")
+            for n, t in enumerate(titles)])
+
+    def test_an_official_meeting_is_promotional(self):
+        self.assertTrue(score.is_promotional(self.cluster_of(self.BRICS)))
+
+    def test_it_is_promotional_however_many_outlets_carry_it(self):
+        """Syndication is what made this outrank a single-outlet protest."""
+        wide = self.cluster_of(self.BRICS,
+                               "ब्रिक्स पर्यटन कार्यसमूह की बैठक जयपुर में हुई",
+                               "जयपुर में ब्रिक्स कार्यसमूह की बैठक संपन्न")
+        self.assertTrue(score.is_promotional(wide))
+
+    def test_a_neutrally_worded_report_in_the_cluster_does_not_launder_it(self):
+        """is_promotional used to read only the freshest headline, so one plain
+        report was enough to smuggle the whole event past the check."""
+        mixed = self.cluster_of("जयपुर में अंतरराष्ट्रीय प्रतिनिधि पहुंचे",
+                                self.BRICS)
+        self.assertTrue(score.is_promotional(mixed))
+
+    def test_an_event_that_became_a_confrontation_is_not_promotional(self):
+        """The bar is on PR, not on the word "बैठक". A meeting people erupted at
+        is the state being confronted, and that is this page's beat."""
+        angry = self.cluster_of(
+            "जलदाय विभाग की बैठक में भड़के लोग, पेयजल संकट पर हंगामा")
+        self.assertFalse(score.is_promotional(angry))
+
+    def test_a_protest_march_is_never_promotional(self):
+        self.assertFalse(score.is_promotional(
+            self.cluster_of(StatePoliticsTest.MARCH)))

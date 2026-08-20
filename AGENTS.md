@@ -39,6 +39,13 @@ back into the repo, which Pages then serves) — everything else is hand-authore
     `breaking/index.html` + `rss.xml` + `news-sitemap.xml` + `og.png` + `state.json`.
     A run that finds nothing usable is a success: it refreshes the `अंतिम जाँच` stamp and leaves
     the published story alone.
+    **The lead is adversarial or there is no new lead.** The run tries, in order: the editor
+    pass over ~44 current local stories; a *recheck* pass over the stories the first slate did
+    not include, run only when a working model says nothing qualifies; continuing the running
+    story's घटनाक्रम timeline from this hour's reporting; and finally keeping the last page.
+    There is deliberately no "lead with general news" step — there was one, ranked by outlet
+    count, and it put a BRICS tourism working-group press release on the front page for 21
+    consecutive runs while a protest march sat in `यह भी ब्रेकिंग`.
   - `scripts/build_breaking_archive.py` → `.github/workflows/breaking-archive.yml`
     (`30 6 * * *` = **12:00 IST**). Freezes the live page as `breaking/YYYY/MM/DD/index.html`,
     rebuilds `breaking/archive/`, the feeds and the root sitemap. It runs `build_sitemap.py`
@@ -103,6 +110,20 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 - The `/breaking` page is **fully-Hindi** (Devanagari only) — keep all copy in Devanagari.
   Outlet names are the deliberate exception: an unrecognised outlet keeps its Latin name rather
   than being mangled by a character-level transliteration.
+- **The scorer does not decide what leads; the editor pass does.** `cluster.rank_for_slate`
+  builds the candidate slate by locality and by how actively each story is being reported, not
+  by `score.py`'s keyword score. Ranking the slate by score meant the keyword table silently
+  decided what the model was allowed to consider — a protest march using `हल्लाबोल` and
+  `पैदल मार्च`, neither of which the table knew, scored 0 out of ~575 items and was never on the
+  ballot. The score still travels to the model as a signal (`score.signals`) and is still the
+  whole editorial line during a Groq outage (`pipeline._heuristic`), but it no longer gatekeeps.
+- **Two things about the lead are enforced in code regardless of the model's answer**:
+  `score.is_promotional` rejects government self-promotion (a meeting, summit, MoU, delegation
+  or inauguration with no accountability vocabulary of its own), and `prompts.valid_editor_answer`
+  rejects a malformed editor response so it cannot be read as a considered "nothing qualifies".
+  Groq refuses `response_format: json_schema` for some models and the client then retries
+  unconstrained; without that check, one 400 on a parameter is indistinguishable from an
+  editorial verdict.
 - **The editorial line is enforced in code, not in the prompt.** `scripts/breaking/validate.py`
   drops any claim whose numbers are not in its cited sources, drops any fact with no citation,
   and **rejects the whole response** if an allegation appears without an attributing phrase.

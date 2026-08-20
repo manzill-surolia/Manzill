@@ -14,6 +14,14 @@ Design notes worth keeping in mind when editing:
   without that parameter) and for a generation that failed validation (the model
   did run, the window is spent, retrying immediately just earns a 429). So the
   retry decision reads the error body, not the status code.
+* **Dropping to json_object drops the contract too.** When Groq refuses
+  `json_schema` for a model, the retry has nothing enforcing the answer's shape,
+  and small models return something JSON-shaped but wrong — an editor pass once
+  answered with the bare word "corruption" in the field meant for a sentence.
+  Callers therefore pass `valid=`, a predicate for "this answer is usable at
+  all". A response that fails it comes back as None, exactly like no response,
+  because the alternative is a caller reading garbage as a considered answer.
+  `/breaking` spent 21 consecutive runs leading with a press release that way.
 """
 
 from __future__ import annotations
@@ -161,8 +169,14 @@ class GroqClient:
     # ------------------------------------------------------------------ chat
     def chat(self, *, name: str, model: str, system: str, user: str,
              schema: dict | None = None, max_tokens: int = 2048,
-             temperature: float = 0.3) -> dict | None:
-        """One JSON-returning completion. Returns None when it cannot be had."""
+             temperature: float = 0.3, valid=None) -> dict | None:
+        """One JSON-returning completion. Returns None when it cannot be had.
+
+        `valid` is an optional predicate applied to the parsed answer. An answer
+        it rejects is treated as no answer — see the module docstring. A caller
+        that omits it accepts whatever parses, which is right for passes whose
+        own validator runs downstream (the writer's does).
+        """
         if self.fixtures:
             return self._fixture(name)
         if not self.keys:
@@ -200,7 +214,13 @@ class GroqClient:
                 self.calls += 1
                 response = post_json(f"{config.GROQ_BASE}/chat/completions",
                                      payload, api_key=key.value)
-                return self._parse(name, response)
+                answer = self._parse(name, response)
+                if answer is not None and valid is not None and not valid(answer):
+                    # Logged in full: the whole point is that this used to be
+                    # indistinguishable from a considered editorial answer.
+                    self.log(f"  {name}: unusable answer — {json.dumps(answer, ensure_ascii=False)[:220]}")
+                    return None
+                return answer
             except HttpError as exc:
                 action = self._triage(name, exc, payload, key)
                 if action == "give-up":

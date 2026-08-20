@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from breaking import config, groqclient
+from breaking import config, groqclient, prompts
 from breaking.util import HttpError
 
 
@@ -250,3 +250,59 @@ class FixtureModeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnusableAnswerTest(ChatTest):
+    """A JSON-shaped answer that is wrong is not an answer.
+
+    Groq refuses `response_format: json_schema` for some models — a 400 saying
+    "parameter refused" — and the client retries in plain json_object mode where
+    nothing constrains the shape. Small models then return something that parses
+    and means nothing: an editor pass once answered `{"why": "corruption"}` with
+    no index and no beat. The caller read it as a considered "no story
+    qualifies" and /breaking led with a press release for 21 consecutive runs.
+
+    So `valid=` is applied before the answer is handed back, and anything it
+    rejects comes back as None — the same as an outage, which is what it is.
+    """
+
+    def test_an_answer_the_predicate_rejects_comes_back_as_none(self):
+        client, transport = self.client([{"ok": {"why": "corruption"}}])
+        self.assertIsNone(self.call(client, valid=prompts.valid_editor_answer))
+        self.assertEqual(len(transport.calls), 1, "and it is not retried")
+
+    def test_a_well_formed_decline_survives_the_predicate(self):
+        """-1 is a real editorial answer and must reach the caller intact."""
+        answer = {"index": -1, "beat": "none", "severity": 0,
+                  "why": "nothing against the state today", "continues_lead": False}
+        client, _ = self.client([{"ok": answer}])
+        self.assertEqual(self.call(client, valid=prompts.valid_editor_answer),
+                         answer)
+
+    def test_an_off_beat_pick_is_an_answer_the_gate_can_reject(self):
+        """A beat the enum does not contain is the model answering and landing
+        off-beat, not a broken response. It survives to the gate, which rejects
+        it as a decline — and a decline earns a second look from the recheck
+        pass. Only a shape that answers nothing at all is unusable here."""
+        answer = {"index": 0, "beat": "breaking", "severity": 5, "why": "x"}
+        client, _ = self.client([{"ok": answer}])
+        self.assertEqual(self.call(client, valid=prompts.valid_editor_answer),
+                         answer)
+
+    def test_an_answer_with_no_index_at_all_is_unusable(self):
+        client, _ = self.client([{"ok": {"beat": "corruption", "severity": 6}}])
+        self.assertIsNone(self.call(client, valid=prompts.valid_editor_answer))
+
+    def test_a_numeric_string_index_is_still_usable(self):
+        """json_object mode makes models quote their numbers; that is sloppy,
+        not meaningless, and rejecting it would throw away a good pick."""
+        answer = {"index": "3", "beat": "corruption", "severity": "7",
+                  "why": "ACB trap on a JDA official"}
+        client, _ = self.client([{"ok": answer}])
+        self.assertEqual(self.call(client, valid=prompts.valid_editor_answer),
+                         answer)
+
+    def test_no_predicate_means_whatever_parses_is_accepted(self):
+        """The writer pass has its own validator downstream."""
+        client, _ = self.client([{"ok": {"why": "corruption"}}])
+        self.assertEqual(self.call(client), {"why": "corruption"})

@@ -26,6 +26,18 @@ class Outcome:
     wrote: list[str]
 
 
+@dataclass
+class Verdict:
+    """What one editorial pass concluded.
+
+    `outcome` is "picked", "declined" (a working model looked and said nothing
+    here is against the state) or "unavailable" (no usable answer came back).
+    `pick` is set only for "picked".
+    """
+    outcome: str
+    pick: tuple | None = None
+
+
 class Runner:
     def __init__(self, *, out_root: Path | None = None, offline_dir: str | None = None,
                  groq_fixtures: str | None = None, log=print):
@@ -115,32 +127,149 @@ class Runner:
         return 0
 
     # ----------------------------------------------------------------- select
-    def _filler_pick(self, current: list, why: str):
-        """Last resort: the most prominent CURRENT breaking story, gate relaxed.
+    def _pairs(self, slate):
+        return [(c, score.signals(c)) for c in slate]
 
-        Only reached when nothing clears the accountability bar. Filler keeps the
-        page current between real events; it is never sticky (store.should_rollover
-        and store.is_quiet make any accountability story reclaim the lead).
+    def _decide(self, *, name: str, system: str, user: str, slate,
+                current_headline: str = "") -> Verdict:
+        """Run one editorial pass over `slate` and read its answer.
+
+        Three outcomes, and keeping them apart is the whole point of this
+        method. "unavailable" means Groq gave us nothing usable — an outage, a
+        rate limit, or an answer malformed enough that prompts.valid_editor_answer
+        rejected it. "declined" means a model that was working looked at these
+        stories and said none of them is against the state. They used to be the
+        same code path, so a 400 on the response_format parameter read as an
+        editorial verdict and the page led with a press release for 21 runs.
         """
-        pool = [c for c in current if not score.is_promotional(c)] or current
-        old = now_utc().replace(year=1970)
-        lead = max(pool, key=lambda c: (len(c.outlets), c.newest or old))
-        others = [c for c in current if c is not lead]
-        severity = max(1, min(10, score.score_cluster(lead) // 10))
-        self.log(f"  filler: no accountability story is current — leading with "
-                 f"“{lead.lead.title[:70]}”")
-        return lead, others, config.FALLBACK_BEAT, severity, why, True, None
+        model = self.groq.resolve_model(config.EDITOR_MODELS,
+                                        cached=self.state.get("models"))
+        answer = self.groq.chat(
+            name=name, model=model, system=system, user=user,
+            schema=prompts.EDITOR_SCHEMA, max_tokens=config.EDITOR_MAX_TOKENS,
+            temperature=config.EDITOR_TEMPERATURE,
+            valid=prompts.valid_editor_answer)
+        if answer is None:
+            return Verdict("unavailable")
+
+        # valid_editor_answer has already guaranteed these coerce.
+        index = int(str(answer.get("index")).strip())
+        beat = str(answer.get("beat") or "none")
+        severity = int(float(str(answer.get("severity") or 0).strip() or 0))
+        why = truncate(str(answer.get("why") or ""), 160)
+
+        if beat == "none" or beat not in config.BEATS or index == -1 \
+                or severity < config.MIN_SEVERITY:
+            self.log(f"  {name}: nothing here is against the state "
+                     f"[{beat}/{severity}] {why}")
+            return Verdict("declined")
+
+        regrouped = clustering.apply_partition(slate, answer.get("groups") or [])
+        if not 0 <= index < len(slate):
+            self.log(f"  {name}: index {index} is out of range — taking the "
+                     "top-ranked story instead")
+            lead = regrouped[0]
+        else:
+            # The partition may have merged the chosen cluster into another, so
+            # find whichever group now contains that headline.
+            wanted = slate[index].lead.key
+            lead = next((c for c in regrouped
+                         if any(i.key == wanted for i in c.items)), regrouped[0])
+
+        # The hard bar. A government meeting, summit or MoU is the state
+        # advertising itself, and it does not lead this page whatever the model
+        # decided — the model is being asked to find the story against the
+        # state, not to be trusted about what counts as one. Treated as a
+        # decline so the run goes on to look again rather than giving up.
+        if score.is_promotional(lead):
+            self.log(f"  {name}: picked government PR — rejecting "
+                     f"“{truncate(lead.lead.title, 70)}”")
+            return Verdict("declined")
+
+        continues = (bool(answer.get("continues_lead"))
+                     if current_headline else None)
+        self.log(f"  {name}: #{index} [{beat}/{severity}] {why}"
+                 f"{' — continues the current lead' if continues else ''}")
+        others = [c for c in regrouped if c is not lead]
+        return Verdict("picked", (lead, others, beat, severity, why, continues))
+
+    def _recheck(self, current: list, seen: list):
+        """The double-check. Run only when a working editor said "nothing here".
+
+        A full day of news in a state capital with nothing against the
+        government in it is a strong claim, so it is tested once before the page
+        acts on it — and tested against the stories the first pass was NOT
+        shown, because re-reading the same slate is a re-roll, not a check.
+        """
+        seen_ids = {id(c) for c in seen}
+        ranked = clustering.rank_for_slate(current, ref=self.now)
+        unseen = [c for c in ranked if id(c) not in seen_ids]
+        # Unseen stories first, because new material is what makes this a check
+        # rather than a re-roll. But the pass runs either way: on a normal day
+        # the whole current set fits in one slate, and "the editor already read
+        # these" is not a reason to accept "there is nothing against the
+        # government in Jaipur today" without asking twice. The second ask is
+        # not the same ask — RECHECK_SYSTEM lowers the bar to the quiet forms a
+        # pass holding out for a scandal scrolls past.
+        slate = (unseen + [c for c in ranked if id(c) in seen_ids]
+                 )[:config.RECHECK_CANDIDATES]
+        if not slate:
+            return None
+        self.log(f"  recheck: looking again at {len(slate)} storie(s) "
+                 f"({len(unseen[:config.RECHECK_CANDIDATES])} the editor pass "
+                 "never saw)")
+        verdict = self._decide(name="recheck", system=prompts.RECHECK_SYSTEM,
+                               user=prompts.recheck_user(self._pairs(slate)),
+                               slate=slate)
+        return verdict.pick
+
+    def _heuristic(self, current: list):
+        """The editorial line during a Groq outage, expressed as arithmetic.
+
+        This is the only thing holding the line when no model answers, so it
+        enforces the gate in code: the story has to score, it has to be on a
+        beat, it has to name a public body — accountability vocabulary with
+        nobody to hold to account is a private dispute — and it must not be a
+        press release. Failing any of those, the page keeps its current story
+        rather than reaching for a softer one.
+        """
+        ranked = clustering.rank(current, score.score_cluster)
+        lead = ranked[0]
+        heuristic = score.score_cluster(lead)
+        beat = score.cluster_beat(lead)
+        if heuristic < config.HEURISTIC_FLOOR or beat not in config.BEATS:
+            self.log(f"  no editor answer and the best heuristic score is "
+                     f"{heuristic} — keeping the current story")
+            return None
+        if not score.has_institution(lead):
+            self.log("  no editor answer and the best candidate names no public "
+                     "body — keeping the current story")
+            return None
+        if score.is_promotional(lead):
+            self.log("  no editor answer and the best candidate is government "
+                     "PR — keeping the current story")
+            return None
+        severity = max(config.MIN_SEVERITY, min(10, heuristic // 10))
+        self.log(f"  no editor answer — falling back to the heuristic pick "
+                 f"[{beat}/{severity}] (score {heuristic})")
+        return lead, ranked[1:], beat, severity, "heuristic selection", None
 
     def choose(self, items: list[feeds.Item], *, new_keys=None):
-        """Returns (lead, others, beat, severity, why, general, continues) or None.
+        """Returns (lead, others, beat, severity, why, continues) or None.
 
         `continues` is the editor's own answer to "is this the story the page is
         already on?", or None when no editor answer was available.
 
         Only *current* clusters — ones still being reported (a fresh item, or one
-        first seen this run) — are eligible to lead, so a concluded story drops
-        out on its own. The editor picks the accountability story among them; if
-        none qualifies, `_filler_pick` keeps the page current.
+        first seen this run) — can lead, so a concluded story drops out on its
+        own. What the model is shown is that set ordered by locality and by how
+        actively each story is being reported (clustering.rank_for_slate), NOT
+        by accountability score: ranking the slate by score meant the keyword
+        table decided what the model was allowed to consider, and a protest
+        march it had no words for scored 0 and was never on the ballot.
+
+        Returning None means nothing new goes on the page this run. It never
+        means "lead with something softer" — there is no such path any more.
         """
         clusters = clustering.build(items)
         current = [c for c in clusters
@@ -148,82 +277,29 @@ class Runner:
         if not current:
             self.log("  select: nothing is currently being reported")
             return None
-        ranked = clustering.rank(current, score.score_cluster)[:config.MAX_CANDIDATES]
-        pairs = [(c, score.signals(c)) for c in ranked]
 
-        model = self.groq.resolve_model(config.EDITOR_MODELS,
-                                        cached=self.state.get("models"))
+        slate = clustering.rank_for_slate(
+            current, ref=self.now)[:config.MAX_CANDIDATES]
         current_headline = (self.state.get("lead") or {}).get("headline") or ""
-        answer = self.groq.chat(
-            name="editor", model=model,
-            system=prompts.EDITOR_SYSTEM,
-            user=prompts.editor_user(pairs, current_headline),
-            schema=prompts.EDITOR_SCHEMA, max_tokens=config.EDITOR_MAX_TOKENS,
-            temperature=config.EDITOR_TEMPERATURE)
 
-        if isinstance(answer, dict):
-            regrouped = clustering.apply_partition(
-                ranked, answer.get("groups") or [])
-            index = answer.get("index")
-            beat = str(answer.get("beat") or "none")
-            severity = int(answer.get("severity") or 0)
-            why = truncate(str(answer.get("why") or ""), 160)
+        verdict = self._decide(
+            name="editor", system=prompts.EDITOR_SYSTEM,
+            user=prompts.editor_user(self._pairs(slate), current_headline),
+            slate=slate, current_headline=current_headline)
 
-            # No story clears the accountability bar → filler keeps the page
-            # current rather than leaving it on a dead story. (Gate failures all
-            # route here: "none", an out-of-set beat, or sub-threshold severity.)
-            if (beat == "none" or index == -1 or beat not in config.BEATS
-                    or severity < config.MIN_SEVERITY):
-                self.log("  editor: no story clears the accountability bar "
-                         f"({why or beat})")
-                return self._filler_pick(current, why or "कोई जवाबदेही खबर नहीं")
-            if not isinstance(index, int) or not 0 <= index < len(ranked):
-                self.log(f"  editor: index {index!r} out of range — using the "
-                         "heuristic pick")
-                lead = regrouped[0]
-            else:
-                # The partition may have merged the chosen cluster into another,
-                # so find whichever group now contains that headline.
-                wanted = ranked[index].lead.key
-                lead = next((c for c in regrouped
-                             if any(i.key == wanted for i in c.items)), regrouped[0])
-            # Only meaningful when the editor was actually shown a current lead;
-            # without one the field is a guess about nothing.
-            continues = (bool(answer.get("continues_lead"))
-                         if current_headline else None)
-            self.log(f"  editor: #{index} [{beat}/{severity}] {why}"
-                     f"{' — continues the current lead' if continues else ''}")
-            others = [c for c in regrouped if c is not lead]
-            return lead, others, beat, severity, why, False, continues
-
-        # No editor answer: the heuristic score is a usable stand-in. A strong
-        # accountability score leads on the beat; anything weaker becomes filler
-        # so the page still reflects what is current.
-        #
-        # This is the only thing applying the editorial rule during a Groq
-        # outage, so it enforces the two halves of the gate in code: the story
-        # has to score, and it has to name a public body. Accountability
-        # vocabulary with nobody to hold to account is a private dispute.
-        lead = ranked[0]
-        heuristic = score.score_cluster(lead)
-        beat = score.cluster_beat(lead)
-        if heuristic < 30 or beat not in config.BEATS:
-            self.log(f"  editor unavailable and the best heuristic score is "
-                     f"{heuristic} — leading with current filler")
-            return self._filler_pick(current, "संपादक अनुपलब्ध")
-        if not score.has_institution(lead):
-            self.log("  editor unavailable and the best candidate names no public "
-                     "body — leading with current filler")
-            return self._filler_pick(current, "संपादक अनुपलब्ध")
-        severity = max(config.MIN_SEVERITY, min(10, heuristic // 10))
-        self.log(f"  editor unavailable — falling back to the heuristic pick "
-                 f"[{beat}/{severity}] (score {heuristic})")
-        return (lead, ranked[1:], beat, severity, "heuristic selection",
-                False, None)
+        if verdict.outcome == "picked":
+            return verdict.pick
+        if verdict.outcome == "declined":
+            second = self._recheck(current, slate)
+            if second is not None:
+                return second
+            self.log("  select: nothing against the state in either pass — the "
+                     "page stays on the story it is running")
+            return None
+        return self._heuristic(current)
 
     # ------------------------------------------------------------------ write
-    def compose(self, lead_cluster, other_clusters, beat: str, why: str,
-                *, general: bool = False):
+    def compose(self, lead_cluster, other_clusters, beat: str, why: str):
         evidence = clustering.evidence_for(lead_cluster)
         others: list[feeds.Item] = []
         for other in other_clusters:
@@ -237,15 +313,9 @@ class Runner:
         current = (self.state.get("lead") or {}).get("developments") or []
         model = self.groq.resolve_model(config.WRITER_MODELS,
                                         cached=self.state.get("models"))
-        if general:
-            # Filler is a plain factual breaking-news write-up, not an
-            # accountability piece: neutral summary, no forced जवाबदेही section.
-            user = prompts.general_user(evidence, others)
-            system = prompts.GENERAL_SYSTEM
-        else:
-            user = prompts.writer_user(evidence, others, history=current,
-                                       beat=beat, why=why)
-            system = prompts.WRITER_SYSTEM
+        user = prompts.writer_user(evidence, others, history=current,
+                                   beat=beat, why=why)
+        system = prompts.WRITER_SYSTEM
         answer = self.groq.chat(
             name="writer", model=model, system=system, user=user,
             schema=prompts.WRITER_SCHEMA, max_tokens=config.WRITER_MAX_TOKENS,
@@ -253,8 +323,7 @@ class Runner:
         if answer is None:
             return None, "no response from the writer pass", evidence, others
 
-        story, report = validate.validate_story(answer, evidence, others,
-                                                general=general)
+        story, report = validate.validate_story(answer, evidence, others)
         self.log(f"  validation: {report.summary()}")
 
         # One unattributed allegation rejects the WHOLE response, and the page
@@ -274,17 +343,15 @@ class Runner:
                 max_tokens=config.WRITER_MAX_TOKENS,
                 temperature=config.WRITER_TEMPERATURE)
             if retry is not None:
-                story, report = validate.validate_story(retry, evidence, others,
-                                                        general=general)
+                story, report = validate.validate_story(retry, evidence, others)
                 self.log(f"  validation (retry): {report.summary()}")
 
         if story is None:
             return None, report.fatal, evidence, others
 
         # A truncated generation loses its tail. One small extra call restores
-        # the two sections that carry the page's editorial point. Filler has no
-        # accountability tail to restore, so it skips this.
-        if not general and validate.needs_tail(story):
+        # the two sections that carry the page's editorial point.
+        if validate.needs_tail(story):
             self.log("  writer: response was short — running the tail pass")
             tail = self.groq.chat(
                 name="tail", model=model, system=prompts.WRITER_SYSTEM,
@@ -298,8 +365,7 @@ class Runner:
         return story, "", evidence, others
 
     def build_lead(self, story: dict, evidence, others, *, cluster_id: str,
-                   beat: str, severity: int, rolled: bool, words=None,
-                   general: bool = False) -> dict:
+                   beat: str, severity: int, rolled: bool, words=None) -> dict:
         previous = self.state.get("lead") or {}
         if rolled:
             # A rollover is not the same thing as a story ending. When the page
@@ -395,10 +461,11 @@ class Runner:
             # The cluster vocabulary, so the next run can recognise this story
             # continuing even after its cluster id drifts (see should_rollover).
             "words": sorted(words or []),
-            # Filler flag: read by store.is_quiet (re-check every run) and
-            # store.should_rollover (never sticky) so an accountability story
-            # reclaims the lead the moment it surfaces.
-            "general": general,
+            # Vestigial: no lead is filler any more. Written as False so that
+            # stored state from before the filler path was removed still loads,
+            # and so store.should_rollover keeps recognising an old filler lead
+            # as something any real story displaces.
+            "general": False,
         }
 
     # ------------------------------------------------------------------- emit
@@ -438,6 +505,91 @@ class Runner:
         self.write("breaking/news-sitemap.xml",
                    syndicate.render_news_sitemap(self.state, days, now=self.now),
                    wrote)
+
+    def continue_lead(self, items: list[feeds.Item]) -> Outcome:
+        """Nothing new is against the state — so develop the story already running.
+
+        This is what replaced the filler lead. The page used to fill a quiet
+        hour by leading with "the most prominent CURRENT breaking story", ranked
+        by how many outlets carried it, which is a press-release detector:
+        government events are the most syndicated copy on the wire, and that is
+        how a BRICS tourism working-group meeting reached the front page.
+
+        The honest answer to "nothing new indicts anyone this hour" is not a
+        softer story. It is the story this page is already on, moved forward:
+        if any of this run's reporting belongs to the running story, its
+        घटनाक्रम timeline gets the new steps and the page republishes. Only when
+        there is nothing new to say about it either does the page hold still.
+        """
+        lead = self.state.get("lead") or {}
+        if not lead.get("headline"):
+            return self.keep_last_page(
+                "nothing against the state, and no story to continue")
+        if lead.get("general") or lead.get("beat") not in config.BEATS:
+            # A filler lead stored before this path existed. It is not this
+            # page's beat, so it is held rather than developed further; the next
+            # real story displaces it (store.should_rollover treats filler as
+            # never sticky).
+            return self.keep_last_page(
+                "nothing against the state — holding the page")
+
+        running = self.running_cluster(items, lead)
+        if running is None:
+            return self.keep_last_page(
+                "nothing against the state, and no new reporting on the "
+                "current story")
+
+        self.log(f"  continuing: {len(running.items)} report(s) on the running "
+                 f"story — extending its timeline")
+        others = [c for c in clustering.rank_for_slate(
+            clustering.build(items), ref=self.now) if c is not running]
+        beat = lead["beat"]
+        severity = int(lead.get("severity") or config.MIN_SEVERITY)
+        story, failure, evidence, other_items = self.compose(
+            running, others, beat, "जारी खबर — नया घटनाक्रम")
+        if story is None:
+            return self.keep_last_page(
+                failure or "the writer pass produced nothing")
+
+        previous_headline = lead.get("headline")
+        # rolled=False on purpose: this IS the same story, so build_lead keeps
+        # started_at and merges the new steps into the existing timeline instead
+        # of starting a fresh arc.
+        self.state["lead"] = self.build_lead(
+            story, evidence, other_items, cluster_id=running.id, beat=beat,
+            severity=severity, rolled=False, words=running.words)
+        self.state["generated_at"] = iso(self.now)
+        self.state["checked_at"] = iso(self.now)
+        self.state["render_version"] = config.RENDER_VERSION
+        store.prune_seen(self.state, self.now)
+        wrote = self.publish(
+            regenerate_og=self.state["lead"]["headline"] != previous_headline
+            or not self.path("breaking", "og.png").exists())
+        store.save(self.state, self.state_path)
+        self.log(f"  continued: {self.state['lead']['headline']}")
+        return Outcome(True, "continued the running story", wrote)
+
+    def running_cluster(self, items: list[feeds.Item], lead: dict):
+        """The cluster that is this run's reporting on the stored lead, if any.
+
+        Identity comes from store.is_continuation — the same distinctive-word
+        overlap (and cross-script fold) that decides rollover — so "the same
+        story" means one thing across the whole module. A match whose newest
+        report the page has already seen is not new reporting, and returns None:
+        rewriting the page with the evidence it already published would churn
+        the timeline for nothing.
+        """
+        matches = [c for c in clustering.build(items)
+                   if store.is_continuation(lead, c.words)]
+        if not matches:
+            return None
+        running = max(matches, key=lambda c: (len(c.items),
+                                              c.newest or self.now))
+        newest = running.newest
+        known = parse_iso(lead.get("newest_evidence_at"))
+        if newest is None or (known is not None and newest <= known):
+            return None
+        return running
 
     def keep_last_page(self, reason: str) -> Outcome:
         """Refresh only the checked stamp on the page that is already live."""
@@ -488,19 +640,19 @@ class Runner:
         chosen = self.choose(items, new_keys=new_keys)
         if chosen is None:
             self.state["feed_hash"] = store.feed_hash(items)
-            return self.keep_last_page("nothing is currently being reported")
+            return self.continue_lead(items)
 
-        lead_cluster, other_clusters, beat, severity, why, general, continues = chosen
+        lead_cluster, other_clusters, beat, severity, why, continues = chosen
         rolled, decision = store.should_rollover(
             self.state.get("lead"), lead_cluster.id, severity, now=self.now,
-            new_words=lead_cluster.words, new_general=general,
+            new_words=lead_cluster.words,
             declared_continuation=continues)
         self.log(f"  rollover: {'yes' if rolled else 'no'} — {decision}")
         if rolled:
             store.retire_lead(self.state, self.now)
 
         story, failure, evidence, others = self.compose(
-            lead_cluster, other_clusters, beat, why, general=general)
+            lead_cluster, other_clusters, beat, why)
         if story is None:
             self.state["feed_hash"] = store.feed_hash(items)
             return self.keep_last_page(failure or "the writer pass produced nothing")
@@ -508,8 +660,7 @@ class Runner:
         previous_headline = (self.state.get("lead") or {}).get("headline")
         self.state["lead"] = self.build_lead(
             story, evidence, others, cluster_id=lead_cluster.id, beat=beat,
-            severity=severity, rolled=rolled, words=lead_cluster.words,
-            general=general)
+            severity=severity, rolled=rolled, words=lead_cluster.words)
         self.state["generated_at"] = iso(self.now)
         self.state["checked_at"] = iso(self.now)
         self.state["feed_hash"] = store.feed_hash(items)

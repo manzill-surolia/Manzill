@@ -10,6 +10,12 @@
     "tier 'direct'— verified outlet feed.",
     "",
     "'archival' feeds may contribute background to a timeline but can never lead.",
+    "",
+    "The protest/assembly/opposition queries exist because organised pressure on",
+    "the state reaches the wire under many words: a march is मार्च or पैदल मार्च or",
+    "रैली, an eruption in the House is हंगामा or वॉकआउट, a party mobilisation is",
+    "हल्लाबोल. A query list built only around प्रदर्शन/धरना misses most of them, and",
+    "the editor pass can only choose from what these feeds return.",
     "A feed that fails 5 runs in a row is parked for 24h automatically (see state.feed_health)."
   ],
 
@@ -22,7 +28,9 @@
   "queries_hi": [
     {"id": "hi-corruption",  "q": "जयपुर (भ्रष्टाचार OR रिश्वत OR घूस OR घोटाला OR एसीबी OR ट्रैप OR गबन) when:2d"},
     {"id": "hi-negligence",  "q": "जयपुर (लापरवाही OR अनियमितता OR गड़बड़ी OR निलंबित OR बर्खास्त OR \"जांच के आदेश\") when:2d"},
-    {"id": "hi-protest",     "q": "जयपुर (प्रदर्शन OR धरना OR घेराव OR हड़ताल OR आंदोलन OR चक्काजाम OR \"भूख हड़ताल\") when:2d"},
+    {"id": "hi-protest",     "q": "जयपुर (प्रदर्शन OR धरना OR घेराव OR हड़ताल OR आंदोलन OR चक्काजाम OR \"भूख हड़ताल\" OR मार्च OR रैली OR हल्लाबोल OR नारेबाजी OR बहिष्कार) when:2d"},
+    {"id": "hi-assembly",    "q": "जयपुर (विधानसभा OR सदन) (हंगामा OR स्थगित OR प्रदर्शन OR वॉकआउट OR विपक्ष OR \"स्थगन प्रस्ताव\") when:2d"},
+    {"id": "hi-opposition",  "q": "राजस्थान (विपक्ष OR कांग्रेस OR भाजपा) (सरकार OR प्रशासन) (विरोध OR आरोप OR घेराव OR मार्च OR प्रदर्शन) when:2d"},
     {"id": "hi-police",      "q": "जयपुर (हिरासत OR लॉकअप OR लाठीचार्ज OR \"पुलिस ज्यादती\" OR \"मुकदमा दर्ज नहीं\") when:3d"},
     {"id": "hi-tender",      "q": "जयपुर (टेंडर OR ठेका OR निविदा OR कमीशन OR \"अवैध वसूली\" OR \"फर्जी बिल\") when:3d"},
     {"id": "hi-civicbody",   "q": "जयपुर (जेडीए OR \"नगर निगम\" OR जलदाय OR डिस्कॉम) (शिकायत OR विरोध OR विफल OR ठप OR नाराज) when:3d"},
@@ -37,7 +45,8 @@
   "queries_en": [
     {"id": "en-corruption", "q": "Jaipur (corruption OR bribe OR ACB OR trap OR scam OR embezzlement OR tender) when:2d"},
     {"id": "en-police",     "q": "Jaipur (negligence OR custodial OR lockup OR lathicharge OR \"police excess\") when:3d"},
-    {"id": "en-protest",    "q": "Jaipur (protest OR dharna OR gherao OR strike OR agitation) when:2d"},
+    {"id": "en-protest",    "q": "Jaipur (protest OR dharna OR gherao OR strike OR agitation OR march OR rally OR walkout) when:2d"},
+    {"id": "en-assembly",   "q": "Rajasthan Assembly (opposition OR walkout OR adjourned OR uproar OR protest) when:2d"},
     {"id": "en-civicbody",  "q": "Jaipur (JDA OR \"Nagar Nigam\" OR \"municipal corporation\" OR PHED OR discom) (failure OR complaint OR protest OR probe) when:3d"},
     {"id": "en-court",      "q": "Jaipur \"High Court\" (raps OR contempt OR notice OR directs OR \"suo motu\") when:3d"},
     {"id": "en-oversight",  "q": "Jaipur (audit OR CAG OR Lokayukta OR \"human rights commission\" OR RTI) when:7d", "archival": true},

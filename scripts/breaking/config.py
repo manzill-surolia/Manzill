@@ -67,11 +67,21 @@ GROQ_KEY_ENV = ("GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3")
 # guarantees: the client intersects them with a live GET /models before use.
 WRITER_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b",
                  "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
-EDITOR_MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b",
+# The editor must go first to a model that accepts `response_format:
+# json_schema`. Groq answers 400 "parameter refused" for gpt-oss-20b, and the
+# client then drops to unconstrained json_object mode — where a 20b model
+# returns answers malformed enough that the gate reads them as "nothing
+# qualifies" and the page leads with a press release. 120b takes the schema; it
+# is what the writer has been using successfully all along.
+EDITOR_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b",
                  "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
 MODEL_EXCLUDE = ("whisper", "embed", "tts", "guard", "vision", "distil")
 
-EDITOR_MAX_TOKENS = 2500
+# The editor's answer is small — an index, a beat, a severity, a clause, and a
+# partition of the slate. 2500 was headroom nobody used, and it was headroom
+# charged against the same 7000 TPM the candidate list has to fit inside. Spent
+# on candidates instead: see MAX_CANDIDATES.
+EDITOR_MAX_TOKENS = 1600
 WRITER_MAX_TOKENS = 4500
 TAIL_MAX_TOKENS = 2000
 EDITOR_TEMPERATURE = 0.2
@@ -86,15 +96,35 @@ TPM_BUDGET = 7000
 # Editorial policy
 # --------------------------------------------------------------------------- #
 # The beat is a GATE, not a tiebreak. A pick whose beat is outside this set is
-# rejected in code regardless of how convincing the model's prose was.
+# rejected in code regardless of how convincing the model's prose was. Every
+# member is a way of being against the state; there is deliberately no member
+# meaning "general news", because general news does not lead this page.
 BEATS = ("corruption", "negligence", "state_excess",
          "service_failure", "citizen_demand", "oversight")
 
-# Below this the story does not indict anyone badly enough to lead an
-# accountability page, and the run takes the keep-last-page path.
-MIN_SEVERITY = 4
+# Below this nothing at all is being alleged against anyone. Kept low on
+# purpose: the gate above is what decides whether a story is adversarial, and a
+# small, local, single-outlet failure is still this page's beat. A high floor
+# here only rejects the quiet stories the recheck pass exists to find.
+MIN_SEVERITY = 3
 
-MAX_CANDIDATES = 40        # cluster headlines shown to the editor pass
+# The heuristic pick's floor, used only when Groq gave no usable answer at all.
+# It was 30, tuned against a keyword table that could not see a protest march;
+# with the vocabulary score.py now carries, a real Jaipur protest scores in the
+# 30s-60s and a genuinely empty day still lands under this.
+HEURISTIC_FLOOR = 22
+
+# The slate shown to the editor pass. Bigger than it looks like it needs to be
+# because the slate is now ordered by *locality and activity*, not by keyword
+# score (see cluster.rank_for_slate): the model is meant to read today's Jaipur
+# news and decide for itself, so coverage matters more than depth per item.
+# Sized against the free tier, not chosen round: EDITOR_SYSTEM (~1750 tokens)
+# + EDITOR_MAX_TOKENS (1600) + ~73 tokens per compact candidate line has to stay
+# under TPM_BUDGET. 44 lands near 6550 by util.estimate_tokens, which is
+# deliberately pessimistic about Devanagari. Raising this means shortening the
+# prompt or the per-candidate line first — check with estimate_tokens.
+MAX_CANDIDATES = 44        # cluster headlines shown to the editor pass
+RECHECK_CANDIDATES = 30    # the second, unseen slate handed to the recheck pass
 MAX_EVIDENCE = 12          # source items handed to the writer pass
 TIMELINE_MAX = 14
 TIMELINE_RECENT = 8        # newest N kept in full before older ones are thinned
@@ -119,14 +149,17 @@ SEVERITY_JUMP = 2          # a materially worse indictment wins immediately
 # fresh enough to lead" are the same line.
 LEAD_FRESH_HOURS = LEAD_STALE_HOURS
 
-# Last resort ("filler"): when nothing currently clears the accountability gate,
-# the page still leads with the most prominent CURRENT breaking story rather than
-# sitting on a dead one. Filler is never sticky — any accountability story that
-# surfaces reclaims the lead. FALLBACK_BEAT is outside BEATS on purpose (it is not
-# an accountability verdict) and FALLBACK_MIN_QUESTIONS drops the accountability-
-# questions floor for a general write-up.
-FALLBACK_BEAT = "breaking"
-FALLBACK_MIN_QUESTIONS = 0
+# There is no filler. The page previously kept itself current between
+# accountability events by leading with "the most prominent CURRENT breaking
+# story", ranked by outlet count — which is a press-release detector, because
+# government events are the most syndicated copy on the wire. That path put a
+# BRICS tourism working-group meeting on the front page for an hour while a
+# protest march sat below it, and 21 consecutive runs never left it.
+#
+# The order now is: editor pass -> recheck pass -> continue the running story's
+# timeline -> keep the last page. A story that is not against the state does not
+# lead, on any path. `lead["general"]` survives only so stored state and the
+# frozen archive keep loading; it is never set true again.
 
 # Continuation: the same news reported the next day must keep leading and keep
 # its accumulated timeline instead of resetting to a fresh one-day page. The
@@ -177,9 +210,18 @@ INSTITUTIONS = (
     "पुलिस", "थाना", "कलेक्टर", "मंत्री", "विधायक", "सांसद", "महापौर", "आयुक्त",
     "तहसील", "पंचायत", "बोर्ड", "निगम", "विभाग", "सरकारी", "मंत्रालय", "अधिकारी",
     "ठेकेदार", "हाईकोर्ट", "उच्च न्यायालय", "नगर पालिका", "आरटीओ", "रीको",
+    # The political layer of the state. Leaving these out meant a story about
+    # the legislature named no "public body" as far as score_text could tell, so
+    # every assembly story was HALVED by the no-institution branch — which is
+    # most of how a protest march from Poddar School to the Vidhan Sabha scored
+    # zero and was never shown to the editor pass at all.
+    "विधानसभा", "सदन", "विपक्ष", "मुख्यमंत्री", "सीएम", "स्पीकर", "राज्यपाल",
+    "सचिवालय", "शिक्षा विभाग", "जनप्रतिनिधि", "सत्तापक्ष",
     "government", "administration", "municipal", "corporation", "jda", "police",
     "collector", "minister", "mla", "mp ", "mayor", "commissioner", "department",
     "official", "contractor", "high court", "state", "civic", "phed", "discom",
+    "assembly", "opposition", "chief minister", "speaker", "governor",
+    "secretariat",
 )
 
 # Enforcement and oversight agencies. Kept separate from INSTITUTIONS on purpose:

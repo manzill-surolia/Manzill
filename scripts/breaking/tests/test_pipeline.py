@@ -10,7 +10,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from breaking import (cluster as clustering, config, feeds, pipeline,
-                      prompts, store)
+                      prompts, score, store)
 from breaking.util import iso, keywords, now_utc
 
 from . import support
@@ -258,7 +258,7 @@ class EditorPromptTest(unittest.TestCase):
         return runner, sent
 
     def test_the_editors_answer_reaches_the_rollover_decision(self):
-        answer = {"index": 0, "beat": "state_excess", "severity": 8,
+        answer = {"index": 0, "against_state": True, "beat": "state_excess", "severity": 8,
                   "why": "police water cannon killed a protester",
                   "groups": [[0]], "continues_lead": True}
         runner, sent = self._answering(answer, headline="करणी सेना प्रदर्शन में मौत")
@@ -270,8 +270,37 @@ class EditorPromptTest(unittest.TestCase):
         self.assertTrue(chosen[5])
         self.assertIn("करणी सेना प्रदर्शन में मौत", sent["user"])
 
+    def test_a_free_text_beat_no_longer_blocks_a_pick(self):
+        """The gate was membership of a six-name enum, and the editor prompt had
+        to define all six for the model to answer in them. It no longer does, so
+        the beat is whatever the editor calls it — "spa raid", "school roof" —
+        and only against_state decides."""
+        answer = {"index": 0, "against_state": True, "beat": "school roof",
+                  "severity": 6, "why": "government school roof collapsed",
+                  "groups": [[0]], "continues_lead": False}
+        runner, _ = self._answering(answer, headline="")
+        items = [item("सरकारी स्कूल की छत गिरी, विभाग की लापरवाही का आरोप",
+                      "पत्रिका", 1, url="https://ex/e3")]
+
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        self.assertIsNotNone(chosen)
+        self.assertEqual(chosen[2], "school roof")
+
+    def test_a_declined_verdict_stops_a_pick_however_good_it_looks(self):
+        """The other direction: a plausible beat and a high severity are not a
+        verdict. A police raid that detains eleven people used to clear the gate
+        by matching the shape of "state_excess"; now the editor has to say so."""
+        answer = {"index": 0, "against_state": False, "beat": "state_excess",
+                  "severity": 8, "why": "police raided two private spas",
+                  "groups": [[0]], "continues_lead": False}
+        runner, _ = self._answering(answer, headline="")
+        items = [item("जयपुर के 2 स्पा सेंटर पर पुलिस की कार्रवाई, 11 हिरासत में",
+                      "पत्रिका", 1, url="https://ex/e4")]
+
+        self.assertIsNone(runner.choose(items, new_keys={i.key for i in items}))
+
     def test_the_flag_is_ignored_when_there_was_no_lead_to_continue(self):
-        answer = {"index": 0, "beat": "state_excess", "severity": 8,
+        answer = {"index": 0, "against_state": True, "beat": "state_excess", "severity": 8,
                   "why": "police water cannon killed a protester",
                   "groups": [[0]], "continues_lead": True}
         runner, _ = self._answering(answer, headline="")
@@ -365,13 +394,13 @@ class HeuristicFallbackBeatTest(unittest.TestCase):
         _lead, beat, _sev = self.choose(items)
         self.assertEqual(beat, "state_excess")
 
-    def test_the_fallback_beat_is_always_one_the_gate_accepts(self):
+    def test_the_fallback_beat_is_always_one_the_writer_can_use(self):
         items = [
             item("जयपुर में जलभराव और सीवर जाम, नगर निगम की अनदेखी से लोग परेशान",
                  "पत्रिका", 1, url="https://ex/s1"),
         ]
         _lead, beat, _sev = self.choose(items)
-        self.assertIn(beat, config.BEATS)
+        self.assertIn(beat, score._BY_BEAT)
 
     def test_accountability_words_with_no_public_body_do_not_lead(self):
         """A private dispute is not this page's beat, and there is no softer
@@ -594,7 +623,7 @@ class PromotionalLeadBarTest(unittest.TestCase):
             clustering.build(items), ref=runner.now)[:config.MAX_CANDIDATES]
         brics = next(n for n, c in enumerate(slate) if "ब्रिक्स" in c.lead.title)
         stub = _StubEditor({
-            "editor": {"index": brics, "beat": "oversight", "severity": 7,
+            "editor": {"index": brics, "against_state": True, "beat": "oversight", "severity": 7,
                        "why": "international delegation", "continues_lead": False},
             "recheck": None,
         })
@@ -637,9 +666,9 @@ class RecheckPassTest(unittest.TestCase):
         items = self.corpus(config.MAX_CANDIDATES + 5)
         runner = _runner()
         stub = _StubEditor({
-            "editor": {"index": -1, "beat": "none", "severity": 0,
+            "editor": {"index": -1, "against_state": False, "beat": "none", "severity": 0,
                        "why": "nothing qualifies", "continues_lead": False},
-            "recheck": {"index": 0, "beat": "corruption", "severity": 6,
+            "recheck": {"index": 0, "against_state": True, "beat": "corruption", "severity": 6,
                         "why": "ACB opened an inquiry into a JDA contract"},
         })
         stub.install(runner)
@@ -656,9 +685,9 @@ class RecheckPassTest(unittest.TestCase):
         items = self.corpus(config.MAX_CANDIDATES + 12)
         runner = _runner()
         stub = _StubEditor({
-            "editor": {"index": -1, "beat": "none", "severity": 0, "why": "x",
+            "editor": {"index": -1, "against_state": False, "beat": "none", "severity": 0, "why": "x",
                        "continues_lead": False},
-            "recheck": {"index": 0, "beat": "corruption", "severity": 6, "why": "y"},
+            "recheck": {"index": 0, "against_state": True, "beat": "corruption", "severity": 6, "why": "y"},
         })
         stub.install(runner)
         runner.choose(items, new_keys={i.key for i in items})
@@ -681,9 +710,9 @@ class RecheckPassTest(unittest.TestCase):
         items = self.corpus(3)
         runner = _runner()
         stub = _StubEditor({
-            "editor": {"index": -1, "beat": "none", "severity": 0, "why": "x",
+            "editor": {"index": -1, "against_state": False, "beat": "none", "severity": 0, "why": "x",
                        "continues_lead": False},
-            "recheck": {"index": 0, "beat": "corruption", "severity": 4, "why": "y"},
+            "recheck": {"index": 0, "against_state": True, "beat": "corruption", "severity": 4, "why": "y"},
         })
         stub.install(runner)
         chosen = runner.choose(items, new_keys={i.key for i in items})
@@ -693,7 +722,7 @@ class RecheckPassTest(unittest.TestCase):
     def test_both_passes_declining_puts_nothing_on_the_page(self):
         items = self.corpus(config.MAX_CANDIDATES + 5)
         runner = _runner()
-        decline = {"index": -1, "beat": "none", "severity": 0, "why": "x",
+        decline = {"index": -1, "against_state": False, "beat": "none", "severity": 0, "why": "x",
                    "continues_lead": False}
         stub = _StubEditor({"editor": decline, "recheck": decline})
         stub.install(runner)
@@ -787,5 +816,10 @@ class NoFillerPathTest(unittest.TestCase):
         self.assertFalse(hasattr(prompts, "GENERAL_SYSTEM"))
         self.assertFalse(hasattr(prompts, "general_user"))
 
-    def test_every_beat_the_gate_accepts_is_adversarial(self):
-        self.assertNotIn("breaking", config.BEATS)
+    def test_there_is_no_beat_enum_to_smuggle_a_soft_story_through(self):
+        """The gate is the editor's own verdict now, not membership of a tuple.
+        A beat is free text and decides nothing, so there is no list to add
+        "breaking" to."""
+        self.assertFalse(hasattr(config, "BEATS"))
+        self.assertIn("against_state", prompts.EDITOR_SCHEMA["required"])
+        self.assertNotIn("enum", prompts.EDITOR_SCHEMA["properties"]["beat"])

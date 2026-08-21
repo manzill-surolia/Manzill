@@ -252,6 +252,7 @@ def retire_lead(state: dict, now: datetime | None = None) -> None:
         "id": lead.get("id"),
         "headline": lead.get("headline"),
         "beat": lead.get("beat"),
+        "against_state": lead.get("against_state", True),
         "severity": lead.get("severity"),
         "led_from": lead.get("started_at"),
         "led_to": iso(now),

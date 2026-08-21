@@ -63,7 +63,7 @@ class BeatDerivationTest(unittest.TestCase):
                          "पुलिस जीप ने राहगीर को मारी टक्कर",
                          "बिजली कटौती और पेयजल संकट से जनता परेशान"):
             with self.subTest(headline=headline):
-                self.assertIn(score.beat_for(headline), config.BEATS)
+                self.assertIn(score.beat_for(headline), score._BY_BEAT)
 
     def test_a_story_with_no_accountability_vocabulary_has_no_beat(self):
         self.assertIsNone(score.beat_for("जयपुर में आज हल्की बारिश, मौसम सुहावना"))
@@ -117,7 +117,7 @@ class StatePoliticsTest(unittest.TestCase):
 
     def test_a_protest_outside_the_house_is_on_a_beat_the_gate_accepts(self):
         self.assertGreaterEqual(score.score_text(self.ASSEMBLY), 30)
-        self.assertIn(score.beat_for(self.ASSEMBLY), config.BEATS)
+        self.assertIn(score.beat_for(self.ASSEMBLY), score._BY_BEAT)
 
     def test_the_assembly_counts_as_a_public_body(self):
         """Without this the no-institution branch halves every House story."""

@@ -348,3 +348,31 @@ class AttributionBySubjectTest(unittest.TestCase):
         report rather than a claim."""
         self.assertIsNotNone(validate.check_attribution(
             "नगर निगम में बड़े पैमाने पर भ्रष्टाचार फैला हुआ है।"))
+
+class UncitedNumberIsDiagnosableTest(unittest.TestCase):
+    """Two runs died on "uncited number" in one morning and neither could be
+    diagnosed, because the log named the figure and not the sentence. Without
+    the sentence there is no telling a fabricated amount from a real one the
+    matcher could not find."""
+
+    def test_the_offending_sentence_is_captured(self):
+        report = validate.Report()
+        analysis = ("नगर निगम ने सफाई का काम शुरू किया। "
+                    "रिपोर्ट के अनुसार ठेके में 25 लाख रुपये की अनियमितता मिली। "
+                    "जांच के आदेश दिए गए।")
+        bad = validate.unsupported_claim(analysis, "नगर निगम सफाई ठेका जांच")
+        self.assertIsNotNone(bad, "25 is not in the source")
+        report.uncited = validate._sentence_with(analysis, bad) or analysis
+        self.assertIn("25 लाख", report.uncited)
+        self.assertNotIn("सफाई का काम शुरू", report.uncited,
+                         "only the offending sentence, not the whole write-up")
+
+    def test_a_sentence_split_on_the_danda(self):
+        """The writer ends sentences with ।, not a full stop."""
+        self.assertEqual(
+            validate._sentence_with("पहला वाक्य। दूसरे में 25 है।", "25"),
+            "दूसरे में 25 है।")
+
+    def test_no_match_falls_back_rather_than_losing_the_evidence(self):
+        self.assertEqual(validate._sentence_with("कोई अंक नहीं।", "25"), "")
+

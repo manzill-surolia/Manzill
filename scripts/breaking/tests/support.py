@@ -50,6 +50,7 @@ def sample_state(*, hours_ago: float = 0.5, checked_hours_ago: float = 0.0) -> d
     state["lead"] = {
         "id": "seedstory01",
         "beat": "corruption",
+        "against_state": True,
         "severity": 7,
         "started_at": iso(now - timedelta(hours=hours_ago + 2)),
         "newest_evidence_at": iso(now - timedelta(hours=hours_ago)),

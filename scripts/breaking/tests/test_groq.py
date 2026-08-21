@@ -273,31 +273,43 @@ class UnusableAnswerTest(ChatTest):
 
     def test_a_well_formed_decline_survives_the_predicate(self):
         """-1 is a real editorial answer and must reach the caller intact."""
-        answer = {"index": -1, "beat": "none", "severity": 0,
-                  "why": "nothing against the state today", "continues_lead": False}
+        answer = {"index": -1, "against_state": False, "beat": "none",
+                  "severity": 0, "why": "nothing against the state today",
+                  "continues_lead": False}
         client, _ = self.client([{"ok": answer}])
         self.assertEqual(self.call(client, valid=prompts.valid_editor_answer),
                          answer)
 
     def test_an_off_beat_pick_is_an_answer_the_gate_can_reject(self):
-        """A beat the enum does not contain is the model answering and landing
-        off-beat, not a broken response. It survives to the gate, which rejects
-        it as a decline — and a decline earns a second look from the recheck
-        pass. Only a shape that answers nothing at all is unusable here."""
-        answer = {"index": 0, "beat": "breaking", "severity": 5, "why": "x"}
+        """`beat` is free text and gates nothing, so an odd one is the model
+        answering, not a broken response. It survives to the gate, which reads
+        against_state and rejects it as a decline — and a decline earns a second
+        look from the recheck pass. Only a shape that answers nothing at all is
+        unusable here."""
+        answer = {"index": 0, "against_state": False, "beat": "breaking",
+                  "severity": 5, "why": "x"}
         client, _ = self.client([{"ok": answer}])
         self.assertEqual(self.call(client, valid=prompts.valid_editor_answer),
                          answer)
 
     def test_an_answer_with_no_index_at_all_is_unusable(self):
-        client, _ = self.client([{"ok": {"beat": "corruption", "severity": 6}}])
+        client, _ = self.client([{"ok": {"against_state": True,
+                                         "beat": "corruption", "severity": 6}}])
+        self.assertIsNone(self.call(client, valid=prompts.valid_editor_answer))
+
+    def test_an_answer_that_never_states_the_verdict_is_unusable(self):
+        """A missing against_state is a response that did not answer the
+        question. Read as `false` it would be a fabricated decline, which is how
+        /breaking once spent 21 runs leading with a press release."""
+        client, _ = self.client([{"ok": {"index": 0, "beat": "corruption",
+                                         "severity": 6, "why": "x"}}])
         self.assertIsNone(self.call(client, valid=prompts.valid_editor_answer))
 
     def test_a_numeric_string_index_is_still_usable(self):
         """json_object mode makes models quote their numbers; that is sloppy,
         not meaningless, and rejecting it would throw away a good pick."""
-        answer = {"index": "3", "beat": "corruption", "severity": "7",
-                  "why": "ACB trap on a JDA official"}
+        answer = {"index": "3", "against_state": True, "beat": "corruption",
+                  "severity": "7", "why": "ACB trap on a JDA official"}
         client, _ = self.client([{"ok": answer}])
         self.assertEqual(self.call(client, valid=prompts.valid_editor_answer),
                          answer)

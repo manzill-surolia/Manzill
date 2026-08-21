@@ -95,12 +95,13 @@ TPM_BUDGET = 7000
 # --------------------------------------------------------------------------- #
 # Editorial policy
 # --------------------------------------------------------------------------- #
-# The beat is a GATE, not a tiebreak. A pick whose beat is outside this set is
-# rejected in code regardless of how convincing the model's prose was. Every
-# member is a way of being against the state; there is deliberately no member
-# meaning "general news", because general news does not lead this page.
-BEATS = ("corruption", "negligence", "state_excess",
-         "service_failure", "citizen_demand", "oversight")
+# There is no beat enum. The gate used to be membership of a six-name tuple, and
+# the editor prompt had to define all six for the model to answer in them —
+# which is how a police raid led the page: "state_excess" was defined as
+# "custodial harm, lathicharge, illegal detention", and a raid that detains
+# eleven people matches that shape without being that thing. The gate is now the
+# editor's own answer to one question (`against_state` in EDITOR_SCHEMA), and
+# `beat` is free text kept for the writer's direction line and the story log.
 
 # Below this nothing at all is being alleged against anyone. Kept low on
 # purpose: the gate above is what decides whether a story is adversarial, and a

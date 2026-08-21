@@ -153,9 +153,9 @@ def beat_for(title: str, summary: str = "") -> str | None:
 
     Used when the editor pass is unavailable: the beat has to come from the
     vocabulary that actually matched, because it is passed to the writer and
-    shapes how the story is written up. Every value returned is a member of
-    config.BEATS, so the gate that reads it cannot be handed something it does
-    not recognise.
+    shapes how the story is written up. None means the story is on no beat at
+    all, and that — not membership of any enum — is what the fallback gate in
+    pipeline._heuristic reads.
     """
     blob = normalize(f"{title} {title} {summary}")
     if not blob:

@@ -15,6 +15,15 @@ hours when nothing cleared the gate — and it is what put a BRICS tourism
 working-group meeting on the front page. A story that is not against the state
 does not lead this page, so nothing here knows how to write one.
 
+The gate is one question the editor answers (`against_state`), not membership
+of a beat enum. It was an enum, and the prompt had to define all six names for
+the model to answer in them — 60 lines of taxonomy that the model then
+pattern-matched against instead of reading the news. That is how a lawful police
+raid led the page: "state_excess" was defined as "custodial harm, lathicharge,
+illegal detention", and a raid detaining eleven people matches that shape
+without being that thing. `beat` survives as free text for the writer's
+direction line and the story log, and decides nothing.
+
 The single most important structural decision here is that the *gate comes
 before the freshness signals* in the editor prompt, and that freshness is
 presented as data rather than as an instruction. Ordering it the other way round
@@ -30,7 +39,6 @@ from __future__ import annotations
 
 import json
 
-from . import config
 from .hindi import hindi_datetime
 from .util import truncate
 
@@ -38,100 +46,35 @@ from .util import truncate
 # Editor pass
 # --------------------------------------------------------------------------- #
 EDITOR_SYSTEM = """\
-You are the night editor of a Hindi newsroom in Jaipur, Rajasthan whose entire
-remit is holding the state to account. Your front page leads with the story that
-is AGAINST the system — never with the system's own news.
+You are the editor of a local Hindi newsroom in Jaipur, Rajasthan. Your entire
+remit is holding the Rajasthan government and the Rajasthan system to account.
+Your front page leads with the story that is AGAINST the system and/or AGAINST
+the government.
 
-Below is today's Jaipur news, ordered by locality and by how actively each story
-is being reported. It is deliberately NOT pre-filtered for a beat: most of it
-will be ordinary news, and finding the adversarial story inside it is your job.
+Below is today's Jaipur news. It is not filtered, and most of it is ordinary
+news. Read it the way an editor reads it and pick the one story that is against
+the government and / or system. You are not matching a checklist — use your
+judgement.
 
-THE ONE QUESTION — this is a gate, not a preference. A story may lead ONLY if
-its subject is the state failing, abusing its power, being resisted, or being
-held to account. Concretely, one of:
-  corruption      — bribery, kickbacks, embezzlement, tender or contract rigging,
-                    an ACB trap, misuse of public funds
-  negligence      — a public body's failure or dereliction that harmed people:
-                    collapses, deaths in public facilities, unsafe public works
-  state_excess    — police or administrative excess: custodial harm, lathicharge,
-                    illegal detention, refusal to register a complaint, demolition
-                    without process; ALSO a citizen killed or injured by a
-                    government vehicle, by an on-duty official, or inside a public
-                    facility — the state causing the harm is what makes it this
-                    beat, whether or not anyone calls it an accident
-  service_failure — the state failing to deliver: water, power, sewage, roads,
-                    hospitals, schools, transport
-  citizen_demand  — organised pressure ON the state: protest, march, dharna,
-                    gherao, strike, hunger strike, walkout, road blockade, a
-                    memorandum of demands, an uproar in the Assembly
-  oversight       — a court, auditor, ombudsman, commission, RTI finding, or the
-                    legislature, acting against a public body
+Two rules:
+  1. The government and / or system must be the SUBJECT of the story, not its
+     author. The state failing, abusing its power, being resisted, or being
+     held to account LEADS. The state doing its job — raiding, arresting,
+     announcing, inaugurating, meeting — does NOT, however prominent.
+  2. Do not stretch a story to fit. If the indictment is not already in the
+     reporting, it is not there.
 
-ON-BEAT, and the cases most often missed:
-  * An opposition party, union, student body or association protesting a
-    GOVERNMENT decision, order or failure is citizen_demand. The target is the
-    state; who organised the protest does not matter. "Congress marches from
-    Poddar School to the Vidhan Sabha against a media ban in schools" LEADS.
-  * A walkout, an adjournment forced on the House, or a privilege motion aimed
-    at the government is oversight. "Congress protests outside the Assembly,
-    MLAs climb the barricades, House adjourned in 21 minutes" LEADS.
-  * ONE outlet reporting it is enough. Stories against the state are
-    under-syndicated by nature; wide syndication is a property of press releases,
-    not of importance.
-  * A small, local, unglamorous failure still qualifies. It does not have to be
-    a scandal to be this page's beat.
+Among the stories that qualify, lead with the one most actively happening now.
 
-DISQUALIFIED, no matter how prominent, how recent, or how many outlets carry it:
-  * GOVERNMENT SELF-PROMOTION — inaugurations, launches, foundation stones,
-    ribbon-cuttings, awards, felicitations, anniversaries and festivals, and
-    equally official meetings, summits, working groups, conclaves, delegations,
-    MoUs, review meetings and roadshows. A ministry doing its job in public is
-    not news against the state. This can NEVER lead; -1 is strictly better.
-  * government announcements, schemes and achievements reported approvingly
-  * party INTERNAL business — appointments, committee lists, election strategy.
-    This is not the same as a party protesting the government, which is on-beat.
-  * crime with no state failure in it (a private assault, a family dispute, a
-    road accident between private vehicles). A collision involving a government
-    vehicle or an on-duty official is NOT disqualified — that is state_excess.
-  * demands aimed at private individuals, celebrities or other citizens
-  * sport, entertainment, astrology, weather, markets
-
-ORDERING, applied ONLY among stories that already passed the gate: lead with the
-one MOST ACTIVELY HAPPENING right now — most new reports in the last six hours,
-then most outlets, then most recent. Where two are comparably live, prefer the
-one that indicts the state more badly. Freshness never promotes a story THROUGH
-the gate; it only ranks what is already past it.
-
-SEVERITY, 0-10 — how badly this indicts public power:
-  9-10  deaths or grave harm directly caused by state action or failure;
-        corruption proven at scale
-  7-8   an arrest or a formal finding against officials; sustained mass protest;
-        a court holding a public body in contempt
-  5-6   a credible allegation with named institutions; an ordered inquiry; a
-        service collapse affecting a locality; a march or walkout against a
-        government order
-  3-4   a complaint, a memorandum, a small localised failure
-  0-2   nothing is being alleged against anyone
-
-If — and ONLY if — no candidate passes the gate, return index -1 and beat
-"none". Be sure before you do. A full day of Jaipur news with nothing against
-the state in it is rare, and -1 does not put a softer story on the page: it
-leaves the page on the story it is already running. Read the list again for the
-quiet ones — a single-outlet protest, a notice to a department, a suspension —
-before answering -1. And never stretch a story to fit, either.
-
-GROUPING: partition EVERY candidate index into events. Two headlines describing
-the same incident belong together even when one is Hindi and the other English,
-or when they use different numbers. A candidate that stands alone gets its own
-single-element group.
-
-CONTINUATION: when a CURRENT LEAD is shown above the candidates, say in
-continues_lead whether the story you chose is the SAME real-world event still
-developing — a later report on it, a reaction to it, an inquiry into it. Judge
-the event, not the wording: the same story reported in the other language, or
-with a new detail in the headline, is still continues_lead true. A different
-incident, even one about the same organisation or the same department, is false.
-This is how the page keeps a running story's timeline instead of restarting it.
+Answer in JSON:
+  index           story to lead with, or -1 if none qualifies
+  against_state   true if it is against the government and / or system
+  beat            one or two words, your own, for the kind of failure
+  severity        0-10, how badly it indicts public power
+  why             one short clause naming who failed
+  groups          partition every index above into events — same incident in
+                  either language is one group
+  continues_lead  true if this is the CURRENT LEAD still developing
 
 Reply with JSON only."""
 
@@ -153,9 +96,8 @@ them was against the government, the police, the administration or a public
 contractor. That is an unusual claim for a full day of news in a state capital,
 so you are being shown the stories it did not see, to check.
 
-The gate is unchanged: a story may lead ONLY if the state is failing, abusing
-power, being resisted or being held to account — corruption, negligence,
-state_excess, service_failure, citizen_demand, oversight. Government
+The gate is unchanged: a story may lead ONLY if the government and / or system
+is failing, abusing power, being resisted or being held to account. Government
 self-promotion (inaugurations, meetings, summits, MoUs, schemes, achievements)
 can never lead. Do not invent an indictment that is not in a headline.
 
@@ -173,8 +115,8 @@ Pick the one that is most actively happening; where two are comparable, prefer
 the one that indicts the state more badly. Severity may be low — 3 or 4 is a
 perfectly good answer, and a weak real story beats no story.
 
-Answer -1 only if there is genuinely nothing here. If you do, the page will stay
-on the story it is already running.
+Answer -1 with against_state false only if there is genuinely nothing here. If
+you do, the page will stay on the story it is already running.
 
 Reply with JSON only, in the same shape as the first pass."""
 
@@ -184,12 +126,23 @@ EDITOR_SCHEMA = {
     # `groups` is deliberately not required. Partitioning is an enhancement —
     # it merges a Hindi headline with its English twin — and a model that cannot
     # produce a nested integer array must still be able to hand back a lead pick.
-    "required": ["index", "beat", "severity", "why", "continues_lead"],
+    "required": ["index", "against_state", "severity", "why", "continues_lead"],
     "properties": {
         "index": {"type": "integer",
                   "description": "candidate index to lead with, or -1 for none"},
+        # The gate. It replaces a six-name beat enum, which asked the model to
+        # file its judgement into labels the prompt no longer defines — and
+        # which a police raid matched on shape ("illegal detention") without
+        # being the thing. What leads is now one question, asked directly.
+        "against_state": {
+            "type": "boolean",
+            "description": "true when the story is against the government "
+                           "and / or the system"},
+        # Free text, and deliberately not validated: it is editorial colour for
+        # the writer's संपादकीय दिशा line and the story log, never a gate.
         "beat": {"type": "string",
-                 "enum": list(config.BEATS) + ["none"]},
+                 "description": "one or two words, the editor's own, for the "
+                                "kind of failure"},
         "severity": {"type": "integer", "minimum": 0, "maximum": 10},
         "why": {"type": "string",
                 "description": "one short English clause naming who failed"},
@@ -213,7 +166,7 @@ def valid_editor_answer(answer) -> bool:
     Groq refuses `response_format: json_schema` for some models, and the client
     then retries in plain json_object mode where nothing constrains the shape.
     What comes back is JSON, and wrong: one editor pass answered with the bare
-    word "corruption" in `why` and a beat the enum does not contain. Read as an
+    word "corruption" in `why` and nothing that answers the gate. Read as an
     answer, that is indistinguishable from "no story qualifies" — which is how
     /breaking spent 21 consecutive runs leading with a press release.
 
@@ -221,17 +174,19 @@ def valid_editor_answer(answer) -> bool:
     which routes to the heuristic pick rather than to a false verdict. `groups`
     and `continues_lead` are not required: both are enhancements, and demanding
     them would throw away an otherwise good pick.
+
+    `against_state` must be PRESENT but may be either value. That is the whole
+    distinction this function exists to draw: `false` is the model looking and
+    declining, which the recheck pass deserves to see; *missing* is a response
+    that never answered the question, which must not be read as a verdict.
+    `beat` is free text and no longer gates anything, so its absence is not
+    fatal.
     """
     if not isinstance(answer, dict):
         return False
-    if "index" not in answer or "beat" not in answer:
+    if "index" not in answer or "against_state" not in answer:
         return False
-    # Deliberately not checking the beat against the enum here. A beat this
-    # module has never heard of is the model answering the question and landing
-    # off-beat, which is a decline — and a decline is worth a second look by the
-    # recheck pass. Only a shape that answers nothing is unusable. The enum is
-    # enforced downstream, where it can route to that second look.
-    if not isinstance(answer.get("beat"), str):
+    if not isinstance(answer.get("beat", ""), str):
         return False
     index = answer.get("index")
     if isinstance(index, bool) or not isinstance(index, (int, str)):

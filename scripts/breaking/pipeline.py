@@ -154,14 +154,17 @@ class Runner:
 
         # valid_editor_answer has already guaranteed these coerce.
         index = int(str(answer.get("index")).strip())
-        beat = str(answer.get("beat") or "none")
+        beat = str(answer.get("beat") or "").strip() or "—"
         severity = int(float(str(answer.get("severity") or 0).strip() or 0))
         why = truncate(str(answer.get("why") or ""), 160)
 
-        if beat == "none" or beat not in config.BEATS or index == -1 \
+        # The gate is the editor's own answer, not a label lookup. `beat` is
+        # free text now and decides nothing; a model that picks a story and
+        # calls the beat "spa raid" is still answering the question.
+        if not answer.get("against_state") or index == -1 \
                 or severity < config.MIN_SEVERITY:
-            self.log(f"  {name}: nothing here is against the state "
-                     f"[{beat}/{severity}] {why}")
+            self.log(f"  {name}: nothing here is against the government "
+                     f"and / or system [{beat}/{severity}] {why}")
             return Verdict("declined")
 
         regrouped = clustering.apply_partition(slate, answer.get("groups") or [])
@@ -237,7 +240,7 @@ class Runner:
         lead = ranked[0]
         heuristic = score.score_cluster(lead)
         beat = score.cluster_beat(lead)
-        if heuristic < config.HEURISTIC_FLOOR or beat not in config.BEATS:
+        if heuristic < config.HEURISTIC_FLOOR or beat is None:
             self.log(f"  no editor answer and the best heuristic score is "
                      f"{heuristic} — keeping the current story")
             return None
@@ -448,6 +451,10 @@ class Runner:
         return {
             "id": cluster_id,
             "beat": beat,
+            # Anything reaching build_lead has already passed the gate — the
+            # editor said so, or the heuristic did. Stored so `continue_lead`
+            # can tell a real lead from filler written before that path existed.
+            "against_state": True,
             "severity": severity,
             "started_at": started or iso(self.now),
             "newest_evidence_at": iso(newest),
@@ -525,7 +532,8 @@ class Runner:
         if not lead.get("headline"):
             return self.keep_last_page(
                 "nothing against the state, and no story to continue")
-        if lead.get("general") or lead.get("beat") not in config.BEATS:
+        if lead.get("general") or not lead.get(
+                "against_state", lead.get("beat") not in ("", "general", None)):
             # A filler lead stored before this path existed. It is not this
             # page's beat, so it is held rather than developed further; the next
             # real story displaces it (store.should_rollover treats filler as

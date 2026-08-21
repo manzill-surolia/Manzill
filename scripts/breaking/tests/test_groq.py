@@ -233,6 +233,59 @@ class ModelResolutionTest(unittest.TestCase):
         self.assertEqual(client.available_models(cached), ["openai/gpt-oss-20b"])
 
 
+class TpmPacingTest(unittest.TestCase):
+    """The editor and the writer cannot both fit in one TPM window.
+
+    Before `_reserve`, the run discovered that by burning all three keys on the
+    writer and then finding the single reactive wait already spent by the
+    editor's retries. /breaking published nothing for ten consecutive runs that
+    way, every one of them reporting success.
+    """
+
+    def setUp(self):
+        self.slept = []
+        self._real_sleep = groqclient.time.sleep
+        groqclient.time.sleep = self.slept.append
+        self.addCleanup(setattr, groqclient.time, "sleep", self._real_sleep)
+        self.client = groqclient.GroqClient(log=lambda *a: None)
+
+    def test_a_call_that_fits_the_window_never_sleeps(self):
+        self.client._reserve("editor", 4800)
+        self.assertEqual(self.slept, [], "a first call has a whole window to itself")
+        self.client._reserve("tail", 1000)
+        self.assertEqual(self.slept, [], "4800 + 1000 is inside the 7000 budget")
+
+    def test_the_writer_waits_out_the_editors_window(self):
+        self.client._reserve("editor", 4805)
+        self.client._reserve("writer", 6135)
+        self.assertEqual(len(self.slept), 1, "the writer must wait, not 429")
+        self.assertGreater(self.slept[0], 0)
+        self.assertLessEqual(self.slept[0], 60)
+
+    def test_the_window_reopens_after_it_has_elapsed(self):
+        self.client._reserve("editor", 4805)
+        self.client._window_start -= 61          # the minute has rolled over
+        self.client._reserve("writer", 6135)
+        self.assertEqual(self.slept, [], "a fresh minute owes nothing to the last")
+
+    def test_the_reservation_resets_after_waiting(self):
+        self.client._reserve("editor", 4805)
+        self.client._reserve("writer", 6135)
+        self.assertEqual(self.client._window_tokens, 6135,
+                         "the new window carries only the call that opened it")
+
+    def test_fixture_mode_never_paces(self):
+        """The offline build must stay fast — fixtures short-circuit before
+        anything is reserved."""
+        from . import support
+        client = groqclient.GroqClient(fixtures=str(support.GROQ),
+                                       log=lambda *a: None)
+        for _ in range(3):
+            client.chat(name="editor", model="x", system="s" * 20000,
+                        user="u" * 20000, max_tokens=4500)
+        self.assertEqual(self.slept, [])
+
+
 class FixtureModeTest(unittest.TestCase):
     def test_fixtures_bypass_the_network_entirely(self):
         from . import support

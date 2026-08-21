@@ -6,9 +6,21 @@ Design notes worth keeping in mind when editing:
   share a rate limit, so spreading load across them buys nothing and makes
   failures non-deterministic. Trying them in order does buy something: the third
   key is held in reserve so a rate-limited hour can still publish.
-* **Pace reactively.** Sleeping between passes on principle would triple the
-  wall-clock cost of every run for the benefit of the rare busy one. We only
-  wait after an actual 429/413, and never more than once per run.
+* **Pace on the estimate, not on principle.** A blanket sleep between passes
+  would triple every run's wall clock for the benefit of the rare busy one, so
+  we do not do that. But the busy run is not rare here — it is every run: the
+  editor (~4.8k tokens) and the writer (~6.1k) always exceed TPM_BUDGET back to
+  back, and `chat` already computes that before it sends. So `_reserve` waits
+  out the remainder of the minute only when the estimate says this call cannot
+  fit alongside what the run has already spent. A call that fits never sleeps.
+  The reactive wait in `_acquire` stays as the backstop for when the estimate
+  was wrong, and still fires at most once per run.
+
+  Without this the editor would spend the window, the writer would 429 on all
+  three keys, and the one reactive wait was often already consumed by the
+  editor's own retries — leaving the writer nothing. That is how /breaking sat
+  on one story from 04:51 to past 13:57 on 21 Aug 2026, publishing nothing while
+  every run reported success.
 * **A 400 is two different failures.** Groq returns 400 both for a parameter it
   refuses (the model never ran, the tokens are unspent, retry immediately
   without that parameter) and for a generation that failed validation (the model
@@ -112,6 +124,9 @@ class GroqClient:
         self.fixtures = fixtures or os.environ.get("GROQ_FIXTURES") or None
         self._models: list[str] | None = None
         self._paced = False
+        # Rolling TPM window: when it opened, and what we have promised into it.
+        self._window_start: float | None = None
+        self._window_tokens = 0
         self.calls = 0
 
     # ---------------------------------------------------------------- models
@@ -204,6 +219,7 @@ class GroqClient:
         estimate = estimate_tokens(system) + estimate_tokens(user) + max_tokens
         self.log(f"  {name}: model={model} est_tokens≈{estimate} "
                  f"(budget {config.TPM_BUDGET})")
+        self._reserve(name, estimate)
 
         for attempt in range(4):
             key = self._acquire(last_resort=attempt >= 2)
@@ -232,6 +248,29 @@ class GroqClient:
         return None
 
     # ------------------------------------------------------------- internals
+    def _reserve(self, name: str, estimate: int) -> None:
+        """Wait out the current minute if this call cannot fit inside it.
+
+        Reserved once per `chat`, not per retry: a 400 parameter refusal and a
+        429 both leave the tokens unspent, so counting attempts would over-wait.
+        Over-counting only costs wall clock; under-counting costs the run, which
+        is the failure this exists to prevent.
+        """
+        now = time.monotonic()
+        if self._window_start is None or now - self._window_start >= 60:
+            self._window_start, self._window_tokens = now, estimate
+            return
+        if self._window_tokens + estimate <= config.TPM_BUDGET:
+            self._window_tokens += estimate
+            return
+        delay = 60 - (now - self._window_start)
+        if delay > 0:
+            self.log(f"  {name}: {self._window_tokens} + {estimate} tokens "
+                     f"exceeds the {config.TPM_BUDGET}/min budget — "
+                     f"waiting {delay:.0f}s before sending")
+            time.sleep(delay)
+        self._window_start, self._window_tokens = time.monotonic(), estimate
+
     def _acquire(self, *, last_resort: bool):
         candidates = self.keys.candidates(allow_reserve=last_resort)
         if candidates:

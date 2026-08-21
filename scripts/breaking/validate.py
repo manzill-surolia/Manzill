@@ -55,6 +55,13 @@ class Report:
     # off exactly the verb that decides whether _attributed_by_subject matches —
     # so the untruncated text is kept here for the retry prompt and the log.
     unattributed: str = ""
+    # Same idea for the number guard. "uncited number (3)" on its own cannot
+    # distinguish a writer inventing a figure from a real one the matcher could
+    # not find in the source — 3 is even on the trivial-number allowlist, so it
+    # can only have been rejected under the strict amount rule. Two rejections
+    # in one morning were undiagnosable for exactly this reason: the sentence
+    # was never logged.
+    uncited: str = ""
 
     def drop(self, reason: str) -> None:
         self.dropped += 1
@@ -115,6 +122,19 @@ def _numbers_supported(text: str, source: str, *, strict: bool = False) -> str |
             continue
         return number
     return None
+
+
+def _sentence_with(text: str, number: str) -> str:
+    """The one sentence of `text` carrying `number`.
+
+    The write-up is 120-180 words; logging all of it to show one bad figure
+    buries the finding. Splitting on Devanagari danda as well as the full stop,
+    because the writer uses both.
+    """
+    for sentence in re.split(r"(?<=[।.?])\s+", text):
+        if number in sentence:
+            return sentence.strip()
+    return ""
 
 
 def unsupported_claim(text: str, source: str) -> str | None:
@@ -332,10 +352,12 @@ def validate_story(payload: dict, evidence, others, *,
     whole = _evidence_text(range(len(evidence)), evidence)
     bad = unsupported_claim(headline, whole)
     if bad is not None:
+        report.uncited = headline
         report.fatal = f"headline asserts an uncited number ({bad})"
         return None, report
     bad = unsupported_claim(analysis, whole)
     if bad is not None:
+        report.uncited = _sentence_with(analysis, bad) or analysis
         report.fatal = f"write-up asserts an uncited number ({bad})"
         return None, report
 

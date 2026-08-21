@@ -6,9 +6,25 @@ Design notes worth keeping in mind when editing:
   share a rate limit, so spreading load across them buys nothing and makes
   failures non-deterministic. Trying them in order does buy something: the third
   key is held in reserve so a rate-limited hour can still publish.
-* **Pace reactively.** Sleeping between passes on principle would triple the
-  wall-clock cost of every run for the benefit of the rare busy one. We only
-  wait after an actual 429/413, and never more than once per run.
+* **Space out the calls that spend tokens.** The editor (~4.8k tokens) and the
+  writer (~6.1k) cannot share a Groq minute under TPM_BUDGET, so `_wait_for_gap`
+  holds MIN_CALL_GAP_SECONDS between any two calls that actually consumed
+  tokens, before sending rather than after failing.
+
+  Only *spending* calls start that clock. A 400 parameter refusal and a 429 both
+  leave the tokens unspent (see `_triage`), so a run that has burned three keys
+  without the model ever running owes no wait — sleeping there would spend the
+  job's twelve-minute cap on nothing.
+
+  Deliberately a flat floor, not arithmetic over `estimate_tokens`: that helper
+  is pessimistic about Devanagari by design, and Groq meters what was really
+  consumed. A floor does not care whether the estimate was right.
+
+  Without this the editor spent the window, the writer 429'd on all three keys,
+  and the single reactive wait in `_acquire` had often already been consumed by
+  the editor's own retries — leaving the writer nothing. That is how /breaking
+  sat on one story from 04:51 past 13:57 on 21 Aug 2026, publishing nothing
+  while every run reported success. `_acquire`'s wait stays as the backstop.
 * **A 400 is two different failures.** Groq returns 400 both for a parameter it
   refuses (the model never ran, the tokens are unspent, retry immediately
   without that parameter) and for a generation that failed validation (the model
@@ -112,6 +128,9 @@ class GroqClient:
         self.fixtures = fixtures or os.environ.get("GROQ_FIXTURES") or None
         self._models: list[str] | None = None
         self._paced = False
+        # Monotonic time of the last call that actually spent tokens, or None
+        # when this run has not spent any yet.
+        self._last_spend: float | None = None
         self.calls = 0
 
     # ---------------------------------------------------------------- models
@@ -204,6 +223,7 @@ class GroqClient:
         estimate = estimate_tokens(system) + estimate_tokens(user) + max_tokens
         self.log(f"  {name}: model={model} est_tokens≈{estimate} "
                  f"(budget {config.TPM_BUDGET})")
+        self._wait_for_gap(name)
 
         for attempt in range(4):
             key = self._acquire(last_resort=attempt >= 2)
@@ -214,6 +234,7 @@ class GroqClient:
                 self.calls += 1
                 response = post_json(f"{config.GROQ_BASE}/chat/completions",
                                      payload, api_key=key.value)
+                self._mark_spent()
                 answer = self._parse(name, response)
                 if answer is not None and valid is not None and not valid(answer):
                     # Logged in full: the whole point is that this used to be
@@ -232,6 +253,26 @@ class GroqClient:
         return None
 
     # ------------------------------------------------------------- internals
+    def _wait_for_gap(self, name: str) -> None:
+        """Hold MIN_CALL_GAP_SECONDS since the last call that spent tokens."""
+        if self._last_spend is None:
+            return
+        delay = config.MIN_CALL_GAP_SECONDS - (time.monotonic() - self._last_spend)
+        if delay <= 0:
+            return
+        self.log(f"  {name}: {delay:.0f}s since the last completion — waiting "
+                 f"for the rate-limit window before sending")
+        time.sleep(delay)
+
+    def _mark_spent(self) -> None:
+        """The model ran, so this minute's tokens are gone.
+
+        Called for a completion and for the 400 that means the model generated
+        something unusable — both consume the window. NOT called for a parameter
+        refusal or a 429, where nothing was spent and a wait would be dead time.
+        """
+        self._last_spend = time.monotonic()
+
     def _acquire(self, *, last_resort: bool):
         candidates = self.keys.candidates(allow_reserve=last_resort)
         if candidates:
@@ -291,7 +332,9 @@ class GroqClient:
                     key.cooldown_until = 0
                     return "retry"
             # Anything else 400 means the model ran and produced junk. Retrying
-            # right now buys a 429, so stop.
+            # right now buys a 429, so stop — and the tokens are gone, so the
+            # next pass owes the gap even though this call returned nothing.
+            self._mark_spent()
             self.log(f"  {name}: 400 from Groq — {body[:200]}")
             return "give-up"
 

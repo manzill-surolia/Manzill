@@ -329,6 +329,13 @@ class Runner:
         story, report = validate.validate_story(answer, evidence, others)
         self.log(f"  validation: {report.summary()}")
 
+        # The number guard names the figure but not where it came from, and
+        # "uncited number (3)" is not enough to tell a fabricated amount from a
+        # real one the matcher missed. Log the sentence so the next rejection is
+        # diagnosable from the run alone.
+        if story is None and report.uncited:
+            self.log(f"  writer: uncited number in — “{report.uncited}”")
+
         # One unattributed allegation rejects the WHOLE response, and the page
         # then sits on the previous story for another hour — an ACB arrest froze
         # /breaking for about 36 of them. That is worth exactly one more call:

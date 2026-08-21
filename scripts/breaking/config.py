@@ -88,9 +88,20 @@ EDITOR_TEMPERATURE = 0.2
 WRITER_TEMPERATURE = 0.35
 
 # Free-tier tokens-per-minute headroom. The editor and writer passes each fit
-# under this on their own but not back to back, so the client paces reactively:
-# it only waits after an actual 429/413, never speculatively.
+# under this on their own but not back to back, which is what
+# MIN_CALL_GAP_SECONDS below exists to space out. Still used to size the editor
+# slate (see MAX_CANDIDATES).
 TPM_BUDGET = 7000
+
+# Hard floor between two calls that actually SPENT tokens. The editor (~4.8k) and
+# the writer (~6.1k) cannot share a minute under TPM_BUDGET, and pacing off
+# util.estimate_tokens instead would be pacing off a guess — that helper is
+# deliberately pessimistic about Devanagari, while Groq meters real consumption.
+# A flat floor does not care whether the estimate was right.
+#
+# 65 rather than 60: the window is Groq's to define and its clock is not ours,
+# so the extra five seconds is the margin that stops a boundary run 429ing.
+MIN_CALL_GAP_SECONDS = 65
 
 # --------------------------------------------------------------------------- #
 # Editorial policy

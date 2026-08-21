@@ -233,6 +233,79 @@ class ModelResolutionTest(unittest.TestCase):
         self.assertEqual(client.available_models(cached), ["openai/gpt-oss-20b"])
 
 
+class CallGapPacingTest(unittest.TestCase):
+    """The editor and the writer cannot share a Groq minute.
+
+    Before this, the run discovered that by 429ing the writer on all three keys
+    and then finding the single reactive wait already spent by the editor's own
+    retries. /breaking published nothing for ten consecutive runs that way, every
+    one of them reporting success.
+    """
+
+    def setUp(self):
+        self.slept = []
+        real = groqclient.time.sleep
+        groqclient.time.sleep = self.slept.append
+        self.addCleanup(setattr, groqclient.time, "sleep", real)
+        self.client = groqclient.GroqClient(log=lambda *a: None)
+
+    def test_the_first_call_of_a_run_never_waits(self):
+        self.client._wait_for_gap("editor")
+        self.assertEqual(self.slept, [])
+
+    def test_a_second_spending_call_waits_out_the_gap(self):
+        self.client._mark_spent()
+        self.client._wait_for_gap("writer")
+        self.assertEqual(len(self.slept), 1, "the writer must wait, not 429")
+        self.assertGreater(self.slept[0], config.MIN_CALL_GAP_SECONDS - 1)
+        self.assertLessEqual(self.slept[0], config.MIN_CALL_GAP_SECONDS)
+
+    def test_no_wait_once_the_gap_has_already_elapsed(self):
+        self.client._mark_spent()
+        self.client._last_spend -= config.MIN_CALL_GAP_SECONDS + 1
+        self.client._wait_for_gap("writer")
+        self.assertEqual(self.slept, [], "the window has already passed")
+
+    def test_a_parameter_refusal_does_not_start_the_clock(self):
+        """A 400 the model never ran for spends nothing. Waiting after it would
+        burn the job's twelve-minute cap for no reason — and the schema refusal
+        that fires on gpt-oss-120b happens on EVERY run."""
+        client = groqclient.GroqClient(log=lambda *a: None)
+        payload = {"response_format": {"type": "json_schema"}, "model": "m"}
+        key = groqclient._Key("GROQ_API_KEY", "k", "working")
+        exc = HttpError(400, "response_format json_schema not supported")
+        self.assertEqual(client._triage("editor", exc, payload, key), "retry")
+        self.assertIsNone(client._last_spend, "no tokens were spent")
+        client._wait_for_gap("editor")
+        self.assertEqual(self.slept, [])
+
+    def test_a_rate_limit_does_not_start_the_clock(self):
+        client = groqclient.GroqClient(log=lambda *a: None)
+        key = groqclient._Key("GROQ_API_KEY", "k", "working")
+        exc = HttpError(429, "rate limit reached")
+        self.assertEqual(client._triage("writer", exc, {}, key), "retry")
+        self.assertIsNone(client._last_spend, "a 429 consumes nothing")
+
+    def test_a_failed_generation_does_start_the_clock(self):
+        """400 for a generation the model DID run: the tokens are gone even
+        though the call returned nothing usable, so the next pass owes the gap."""
+        client = groqclient.GroqClient(log=lambda *a: None)
+        key = groqclient._Key("GROQ_API_KEY", "k", "working")
+        exc = HttpError(400, "something else entirely went wrong")
+        self.assertEqual(client._triage("editor", exc, {}, key), "give-up")
+        self.assertIsNotNone(client._last_spend)
+
+    def test_fixture_mode_never_paces(self):
+        """The offline build must stay fast — fixtures short-circuit first."""
+        from . import support
+        client = groqclient.GroqClient(fixtures=str(support.GROQ),
+                                       log=lambda *a: None)
+        for _ in range(3):
+            client.chat(name="editor", model="x", system="s" * 20000,
+                        user="u" * 20000, max_tokens=4500)
+        self.assertEqual(self.slept, [])
+
+
 class FixtureModeTest(unittest.TestCase):
     def test_fixtures_bypass_the_network_entirely(self):
         from . import support

@@ -77,6 +77,8 @@ HINDI_SOURCE = {
     "ommcom news": "ओमकॉम न्यूज़",
     "lallantop": "द लल्लनटॉप",
     "the lallantop": "द लल्लनटॉप",
+    "livelaw": "लाइव लॉ",
+    "live law": "लाइव लॉ",
     # Bare domains: Google News sometimes reports the outlet as a hostname
     # rather than a display name, and those must not surface as Latin either.
     "firstindia.co.in": "फ़र्स्ट इंडिया",
@@ -90,6 +92,8 @@ HINDI_SOURCE = {
     "amarujala.com": "अमर उजाला",
     "bhaskar.com": "दैनिक भास्कर",
     "ndtv.com": "एनडीटीवी",
+    "livelaw.in": "लाइव लॉ",
+    "indianexpress.com": "इंडियन एक्सप्रेस",
 }
 
 # Devanagari for the acronyms and organisation short-forms that ride into

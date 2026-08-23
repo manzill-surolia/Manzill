@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-08-23T21:34:06.450178+00:00",
-  "feed_hash": "0b9a05598658c51e",
+  "checked_at": "2026-08-23T22:35:39.678568+00:00",
+  "feed_hash": "058b00f6db26f439",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 79,
+      "ok": 80,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 2,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 79,
+      "ok": 80,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 2,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 79,
+      "ok": 80,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 22,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 22,
+      "ok": 23,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 25,
+      "ok": 26,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-23T21:34:06.450638+00:00",
+      "last_ok": "2026-08-23T22:35:39.679062+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "zee-raj": {
@@ -283,17 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-08-23T20:36:41.863306+00:00",
+  "generated_at": "2026-08-23T22:35:39.678568+00:00",
   "last_snapshot_date": "2026-08-23",
   "lead": {
     "accountability_questions": [
-      "क्या राजस्थान सरकार स्कूलों की वास्तविक स्थिति की सार्वजनिक रिपोर्ट जारी करने से इनकार कर रही है?",
-      "वित्त विभाग ने आर्थिक प्रभाव का आकलन तो किया, पर स्कूलों की स्थिति पर विस्तृत डेटा क्यों नहीं दिया?",
-      "विभागीय आंतरिक नोटिसों को सार्वजनिक करने में देरी का कारण क्या है?",
-      "क्या संबंधित विभागों को इस छुपाव के लिए उत्तरदायी ठहराया जाएगा?"
+      "क्या राज्य शिक्षा विभाग इस छूट के तहत स्कूलों की वास्तविक स्थिति की विस्तृत रिपोर्ट जारी करने के लिये बाध्य है?",
+      "क्या वित्त विभाग को छूट के आर्थिक प्रभाव के साथ-साथ बुनियादी ढाँचे की गिरावट की जानकारी सार्वजनिक करनी चाहिए?",
+      "क्या संबंधित विभागों को आंतरिक नोटिस के बजाय सार्वजनिक सूचना देना अनिवार्य है?"
     ],
     "against_state": true,
-    "analysis": "द प्रिंट के लेख के अनुसार, राजस्थान सरकार ने स्कूलों की खराब स्थिति को छुपाने के प्रयास किए हैं। वित्त विभाग ने छूट के आर्थिक प्रभाव का प्रारम्भिक आकलन जारी किया, पर स्कूलों की वास्तविक स्थिति पर कोई विस्तृत रिपोर्ट नहीं दी। विभिन्न विभागों ने आंतरिक नोटिस जारी किए, लेकिन सार्वजनिक रूप से जानकारी नहीं दी। अब तक प्रभावित संस्थानों ने कोई औपचारिक जवाब नहीं दिया, जिससे जवाबदेही की कमी स्पष्ट होती है।",
+    "analysis": "द प्रिंट के लेख (23 अगस्त 2026) के अनुसार, राजस्थान सरकार ने स्कूलों की बुनियादी ढाँचे की गिरावट को छुपाने के लिये वित्तीय छूट की घोषणा की, परन्तु वास्तविक स्थिति पर कोई विस्तृत रिपोर्ट नहीं दी। वित्त विभाग ने आर्थिक प्रभाव का प्रारम्भिक आकलन जारी किया, जबकि विभिन्न विभागों ने आंतरिक नोटिस जारी कर जानकारी को सीमित रखा। प्रभावित शैक्षणिक संस्थानों ने अभी तक कोई औपचारिक जवाब नहीं दिया, जिससे प्रशासनिक पारदर्शिता पर गंभीर प्रश्न उठते हैं। अब यह देखना बाकी है कि क्या सरकार इस छुपाव को जारी रखेगी या सार्वजनिक जांच को अनुमति देगी।",
     "beat": "cover‑up",
     "developments": [
       {
@@ -301,7 +300,7 @@
         "date_label": "23 अगस्त, शाम 8:18 बजे",
         "key": "81961d0c23bf",
         "source_hi": "द प्रिंट",
-        "text": "वित्त विभाग ने छूट के आर्थिक प्रभाव का प्रारम्भिक आकलन जारी किया।"
+        "text": "वित्त विभाग ने छूट के आर्थिक प्रभाव का प्रारम्भिक आकलन जारी किया, पर स्कूलों की वास्तविक स्थिति पर कोई विस्तृत रिपोर्ट नहीं दी।"
       },
       {
         "at": "2026-08-23T14:48:25+00:00",
@@ -315,7 +314,7 @@
         "date_label": "23 अगस्त, शाम 8:18 बजे",
         "key": "a9d9b10bbd04",
         "source_hi": "द प्रिंट",
-        "text": "प्रभावित संस्थानों ने अभी तक कोई औपचारिक जवाब नहीं दिया"
+        "text": "प्रभावित संस्थानों ने अभी तक कोई औपचारिक जवाब नहीं दिया।"
       },
       {
         "at": "2026-08-23T14:48:25+00:00",
@@ -329,7 +328,7 @@
         "date_label": "23 अगस्त, शाम 8:18 बजे",
         "key": "bf9ae861fc2f",
         "source_hi": "द प्रिंट",
-        "text": "विभिन्न विभागों ने छूट के विवरण के लिए आंतरिक नोटिस जारी किए, लेकिन सार्वजनिक रूप से कोई जानकारी नहीं दी"
+        "text": "विभिन्न विभागों ने छूट के विवरण के लिए आंतरिक नोटिस जारी किए, लेकिन सार्वजनिक रूप से कोई जानकारी नहीं दी।"
       },
       {
         "at": "2026-08-23T14:48:25+00:00",
@@ -340,32 +339,32 @@
       }
     ],
     "general": false,
-    "headline": "राजस्थान सरकार स्कूलों की खराब स्थिति को छुपाने के प्रयास पर सवाल उठे",
+    "headline": "राजस्थान सरकार स्कूलों की खराब स्थिति को छुपाने के प्रयासों पर सवाल उठे",
     "id": "ca6bfb6f8637",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "राजस्थान सरकार स्कूलों की खराब स्थिति को छुपाने की कोशिश कर रही है"
+        "text": "राजस्थान सरकार ने स्कूलों की बुनियादी ढाँचे की खराब स्थिति को छुपाने के लिये वित्तीय छूट की घोषणा की।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "वित्त विभाग ने छूट के आर्थिक प्रभाव का प्रारम्भिक आकलन जारी किया"
+        "text": "वित्त विभाग ने छूट के आर्थिक प्रभाव का प्रारम्भिक आकलन जारी किया, पर स्कूलों की वास्तविक स्थिति पर कोई विस्तृत रिपोर्ट नहीं दी गई।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "विभिन्न विभागों ने छूट के विवरण के लिए आंतरिक नोटिस जारी किए"
+        "text": "विभिन्न विभागों ने छूट के विवरण के लिए आंतरिक नोटिस जारी किए, लेकिन सार्वजनिक रूप से कोई जानकारी नहीं दी।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "प्रभावित संस्थानों ने अभी तक कोई औपचारिक जवाब नहीं दिया"
+        "text": "प्रभावित शैक्षणिक संस्थानों ने अभी तक कोई औपचारिक जवाब नहीं दिया।"
       }
     ],
     "newest_evidence_at": "2026-08-23T14:48:25+00:00",
@@ -374,13 +373,13 @@
       {
         "outlet": "द प्रिंट",
         "summary": "",
-        "title": "द प्रिंट में बताया गया कि राजस्थान सरकार स्कूलों की खराब स्थिति को छुपाने के प्रयास कर रही है।",
+        "title": "द प्रिंट के लेख में बताया गया है कि राजस्थान सरकार स्कूलों की खराब स्थिति को छुपाने के लिये वित्तीय छूट का…",
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPc180SS1Da0tfVFBxa2R6WE4yWG9fU3RiWVNoendBMV9iYVYxMTAtUmMzekNpM0ljLXp2X3dhbmdMTmFILVFGY1hSS0hUVzdMdHNjVjhqY0tfWlVOSnVaZXctLVFCWDU4YjRfYXFHSHBhbTVNT2pseDFhMVVUbmE0WU5UeWRIQVlwN1dNQ01BVk5BeDVnYUM1ZGV5TFh0dGpBUU5QRGhtS0tuUknSAbABQVVfeXFMUGRtZ1VPVGJwNnF6d2hidlBzMlJOR0JRWTJhMXpqVExWa3lHSldBaFljazJMRHZoakQ3bUpUbW02ekRxazZ3NU1oelpRRHREZFRHeEEzR2FJVklHWVkwUkJCbFFMbmxUT25Zek5JTWhvSktkSTdQbjlpUktFZ2JzZ3MzWlFjdjM3WmJjNDN3enZ6OWFNX1czRXNCaDJrcjlaY1k4U0VsQ09RR3prSC1FeWw?oc=5",
         "when": "23 अगस्त, शाम 8:18 बजे"
       }
     ],
     "started_at": "2026-08-23T16:40:15.236527+00:00",
-    "what_next": "आगे के दिनों में वित्त विभाग की विस्तृत रिपोर्ट और स्कूलों की स्थिति पर स्वतंत्र जांच की रिपोर्ट पर नज़र रखें।",
+    "what_next": "आगे के दिनों में वित्त विभाग की विस्तृत रिपोर्ट और राज्य शिक्षा विभाग की प्रतिक्रिया पर नज़र रखें।",
     "words": [
       "conceal",
       "condition",
@@ -393,7 +392,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-08-23T20:36:41.863306+00:00",
+    "fetched_at": "2026-08-23T22:35:39.678568+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -412,38 +411,31 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "युवा शक्ति मंच ने सांस्कृतिक विरासत और पलायन मुद्दे पर रैली आयोजित की",
-      "title": "जयपुर की सांस्कृतिक विरासत और पलायन के मुद्दे पर युवा शक्ति मंच ने निकाली जन आक्रोश रैली",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTnpoanoyQUlCOTgxTzgyQkVNSjUwNlg3elRUOTZrRUltbWp4VU85M2JFUnlSZTdwZG9nbENQQW1BbzAxM0ZzV05SS2RvYU1uRDJwMndfaFJwbVBTTFM4UXo2ZnNRR0xQQlppZDBqWkVORzY2V18yYndKRWZieFV3NFFheG9TaW5peDJFSTZuUGVaMjBrYzNkY2FyZ2ZPeFFKdUhvUWZId1g3MzFUSUhHM3lHX0NTV3FscVJBZTJQVElRc1lxeDV1UHJn0gHPAUFVX3lxTE9xTk1nc3BNZ20waUctc1hvVG1aWmtKTG9uYTdxLUZHc21ZV25RYUhDX3NYNG8zZWszeFNLb2pVNEhQRmd4VmxrdzJDVnktMGZhaWlaZTlWNWZUX1B3dllGWk15N3Z2SVd1eTY4WWpyNkxReU92REIzR1M4SG1teVQyVFRoYjhsYVpKVFRXbjRxaWpTRk0xTDUwVUc5V0tJWGkzY3RIMG1ZZHN3V1gzRlBRVkdsblpNVW5ZeDQxVVAzNEhPSnFiUkpRT1ZFYVNvYw?oc=5",
+      "outlet": "जागरण",
+      "summary": "जागरण द्वारा रिपोर्ट किया गया जोधपुर में सीजेपी के कार्यक्रम में हुए हंगामे की खबर।",
+      "title": "राजस्थान: जोधपुर में सीजेपी के कार्यक्रम में हंगामा, हिरासत में दो लोग",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSGoySmZVYWI4ZnJaUU5NZ2tFcmxaNzJYSXVmMnR3NGFURGZmbmxLU2stRmFPbDBCWWxlWHRadDRlWG9uc3ZCRlU5OWhSZ2pDbDlqUjdLR2F1a1dfMHhiMEYwWDRhMWxJZWlUaV9rZlpULV9GZHMySkx2anJ0bU1fN0ZHanI2VFhmLW1JQzZfcGVsR1lDc3B2Zk1tZmVaTmpyYVpXSXJycGhYSnZQM2RwTVY3a29RSHRZ?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "2026 के मिस यूनिवर्स इंडिया प्रतियोगिता के 52 उम्मीदवार जयपुर में प्रतिस्पर्धा करेंगे",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOeFRQTWJOcjRsNlc0c3VyblJfN2liUGx3MEFhLVd1SnpDRE10VERsc2ZuRGQ1dkdpclFoWWM1cVRjSUUtMjZNbmtWSDk2MVB1SzQ5aTlSOGV2QmhDWElaazEwc2N5TWJoNG90cDJJclhySjg5ODBvbkQ5ZTIxYlpXTVp6a2Q?oc=5",
+      "title": "जयपुर की सांस्कृतिक विरासत और पलायन के मुद्दे पर युवा शक्ति मंच ने निकाली जन आक्रोश रैली",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTnpoanoyQUlCOTgxTzgyQkVNSjUwNlg3elRUOTZrRUltbWp4VU85M2JFUnlSZTdwZG9nbENQQW1BbzAxM0ZzV05SS2RvYU1uRDJwMndfaFJwbVBTTFM4UXo2ZnNRR0xQQlppZDBqWkVORzY2V18yYndKRWZieFV3NFFheG9TaW5peDJFSTZuUGVaMjBrYzNkY2FyZ2ZPeFFKdUhvUWZId1g3MzFUSUhHM3lHX0NTV3FscVJBZTJQVElRc1lxeDV1UHJn0gHPAUFVX3lxTE9xTk1nc3BNZ20waUctc1hvVG1aWmtKTG9uYTdxLUZHc21ZV25RYUhDX3NYNG8zZWszeFNLb2pVNEhQRmd4VmxrdzJDVnktMGZhaWlaZTlWNWZUX1B3dllGWk15N3Z2SVd1eTY4WWpyNkxReU92REIzR1M4SG1teVQyVFRoYjhsYVpKVFRXbjRxaWpTRk0xTDUwVUc5V0tJWGkzY3RIMG1ZZHN3V1gzRlBRVkdsblpNVW5ZeDQxVVAzNEhPSnFiUkpRT1ZFYVNvYw?oc=5",
       "when": ""
     },
     {
-      "outlet": "ईटीवी भारत",
-      "summary": "कानपुर में विधानसभा अध्यक्ष के खिलाफ कांग्रेस कार्यकर्ताओं ने प्रदर्शन किया",
-      "title": "कानपुर में विधानसभा अध्यक्ष के खिलाफ प्रदर्शन, कांग्रेस कार्यकर्ताओं ने की नारेबाजी",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMWhRWE5XY090SWRLZVB6TGM0b3U4MkFpODdaU1JQeGZTbmtIS0dfNE1pWmV1SHdRbmQwOGxnOHRIU2JVZFpOMUplS3A2Y1V3Wm9NbGVEMzFld3pLS2VsYWVpazd4QTFKSnN2VTlBMnRaMDIycmNmdWxhejdOZUFxNWswS1VQTFRmdUl3NnVmc3k0QXNQdXVrSXlVdzNDV2l4SHY4cUliTzhoV3A1eGfSAbMBQVVfeXFMUFJOTDhFcXBlZTZ6QV9HVjF2VmM5dGJ4YklEYzZSWEN0eDJZbmw1aV8tZGdKVklaMDlQbHczbGxsU3MtZmtTU05GcjhDRG9LdWhmNnQxWmFhb1dPSjFtVnlsWE9PbXVNaWlGX3hiQ3pIbUduUElRMm9qT3FtUEl1NC1zYU54SGRIUHhJV2F4NzhMcEdhU1VhUFFMVGk4MlhUc0doZHVqMjRvT0laQzB5SVQ2eVE?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "ईटीवी भारत",
-      "summary": "जयपुर नगर निगम चुनाव में नामांकन पत्र दाखिल करने के लिए 15 स्थलों का निर्धारण किया गया",
-      "title": "जयपुर नगर निगम चुनाव: नामांकन पत्र दाखिल करने के लिए 15 स्थलों का निर्धारण",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNT01ZLURmaTdJTkgwd2ZFZXdqa2piUVNaUDZTNkY4Rk9TX01hdHJrUmRWSHBmSGQ4ajk1OXRzd1AyZ25JRURudkY3UlhDT3BxWUo3TzM2U3FKNEJpcHI1UmY2UzhvcXY1Q2wzTExTZk91RWYxSE81YmR2aWcwazcxbEFmRlp0MlptZ0wwS2JHczlUQnU1OV91SWY2RlRsR196MlRrWkhuWFMzaHljc0JlWWZxWlBNdzlSaWtlbmhDV1JDd01Nb1N3bnNTZ0pWSUp2OGFDeUNzMEjSAd4BQVVfeXFMUFNacVFTSVRZR3h4SFVHMjlRWVJoMUVVdWRQWF9kTVBiSGV5NVpuR0dGd1lROHQ1TUpLN3hydTJCVjRHQ09JWlhUVjB6eG54b0M0d2V6T0g1THJZeF9LeFNwd1dNdDc3cDJ5eVVkNmJNdEFIM2J1WHZ2UThDQmlMelJLT3pnY2dHMnpnQklEdXRDSGFNczZHMkF2LXZKVG9ibzI0bDNhUEdFR3VpS1VWRnVxaG0xUzZVV09pUVliSEtqTkNTTktDZUYzeGs0c1pkeXpEWmNXVlBjbllJaWJR?oc=5",
+      "outlet": "जागरण",
+      "summary": "जागरण द्वारा परकोटे में आयोजित जन आक्रोश रैली की खबर।",
+      "title": "राजस्थान: जयपुर के परकोटे में हिंदुओं के पलायन के खिलाफ विशाल जन आक्रोश रैली",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZlVGTDA3WkZNWXM1MFc0UUZCWEZoeXhKNmtRdC16UzRpVnF6VzB5OTlMSnktd0F0Z3l5LXA1akdVV3VZLVlnRHJ3XzZNNXZZSWExei1qTXloNFdkdklZMjdFN2ZpZFd2T1VlcHRSU2xlbXUwclQ2SFowLS12c2syZTltaHpXb3lhSGFMSGFaOXZ5RGpaZFUwRVVjbEVBUllQVklyS3VVcjVYdjgwSUFXRXJn?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "हर 10 वार्ड पर एक नामांकन ऑफिस खुलेगा, जिससे प्रत्याशी फॉर्म जमा कर सकेंगे",
-      "title": "जयपुर निगम चुनाव-हर 10 वार्ड पर एक नामांकन ऑफिस खुलेगा",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSVF0bjVlNG9EXzRuc0hZdHQwajRVZXVOc0htRFIyWnpMbnFUMl9aVzJycDZxU2I4T21tUXFvblY2elEyQ0NkSTJHSjd1WlZ4XzVMTXBTaXd0RzdFamRNNF9HeHZNcWJWS1YyX3FmMF8zUmV3QjhfU3ViaU1qc0pRVk1UcERJS1Q3WFltamhfSFF3Sjh1NTBIdUJlOGpxdVd2TVVDeHBtUGt5dVloSGFpdF82d1F3elFHUWo3bndWRWpqYjNDNDZ3c2F30gHPAUFVX3lxTFBPOGk1SVdaM3lET1c0blRNcUo5UzRHZ0FDaFIxMllFSjREOEdiZG4xOTZUdFZNX2FEdVJ5TmxqaGlVODBmRUd0SDFCZ3Fkck91WHQyQm85bFhRUWNYMm9rQWtOLVljVVBSTDgxOWZIalM1aU5yWE9hY3dKYkF5cVdrYkc0emcweDFpNnFINkRwODlDVmVNYkg2R045MlpZSWRybDZjcWxLTUNjUC1YcGpIaUo4WFhnbEthZl9hNTZoMlZxeHlRQU1MZmJ6eXJ4aw?oc=5",
+      "summary": "दैनिक भास्कर द्वारा राजस्थान एसीबी की कार से जुड़े भ्रष्टाचार की खबर।",
+      "title": "यूपी के पुलिसवालों की गाड़ी में मिली नोटों की गडि्डयां: राजस्थान एसीबी की कार को टक्कर मारी, रिश्वत का पैकेट फ...",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZld6MTZvVUF4b1didHFhajZtM2R2blhPNFJpQ29vNUhaVW9MclgzRVp5QW85N1ZQWHBCVV9yZ01EM3VrWTRGWjlLWjQ2OGh6alBoVnZGNk1NYTd5ZU94SnVlSG1Qc1ZCenRJS1RIOVZZUEZ4UUZRbzR0Wm5sbWVYYVUwNC1vZGQyR3lXZmw1cFM0TFJnM3JGY1l3d2szcVJoZTl1T1JSNC1KeFlYQ0FCb2NWTdIBuAFBVV95cUxNZTdtZVZKYlFMNW13M18wczAwQm9OY3pMWXZINEZTc1hleHFyV2Y5UU1oN3VCT01yQkk2V2JJRkJRXzhsN2wyOWVpQ2hFak5FTl9tSEVPRDMzZGhjTUtaRlZlTGxMeGdiWFJhSmlQUHdzXzNPdW03VTdSYUc0eVJtY05oeEZzdFhvaVRlNjgyc08zRF9XSnZDaFVzdWxrbjRZc2pYQ0s2YlAzZm5kb1VnUmZyblJNT1p1?oc=5",
       "when": ""
     }
   ],
@@ -796,7 +788,6 @@
     "1849735cbb56": "2026-08-22T01:47:50.714842+00:00",
     "18528f907456": "2026-08-18T11:37:08.720926+00:00",
     "1859d0edf059": "2026-08-20T18:56:46.556561+00:00",
-    "188f990f49a4": "2026-08-16T21:33:00.717280+00:00",
     "1892a33e8d30": "2026-08-19T13:55:17.397678+00:00",
     "18a581098e12": "2026-08-22T12:58:19.632575+00:00",
     "18c37d860f95": "2026-08-18T01:48:16.798498+00:00",
@@ -933,6 +924,7 @@
     "2223e30b0d6f": "2026-08-17T11:37:28.306148+00:00",
     "222e98680f48": "2026-08-18T13:54:47.293391+00:00",
     "222eef1defe3": "2026-08-19T10:44:04.355832+00:00",
+    "224fdf6e30af": "2026-08-23T22:35:39.678568+00:00",
     "22545ac79c6f": "2026-08-17T10:46:30.042869+00:00",
     "22b794a4ae99": "2026-08-23T01:57:48.428434+00:00",
     "22c056a77769": "2026-08-21T17:42:21.451068+00:00",
@@ -1049,12 +1041,12 @@
     "2a75c2369da4": "2026-08-21T07:54:43.760117+00:00",
     "2a834f0be508": "2026-08-18T13:05:29.933086+00:00",
     "2a9db1923e74": "2026-08-21T08:55:26.994573+00:00",
+    "2aa167c49710": "2026-08-23T22:35:39.678568+00:00",
     "2ac55da7be4a": "2026-08-20T10:50:33.213258+00:00",
     "2af93fd7f98e": "2026-08-19T01:50:49.860991+00:00",
     "2afde9be50f1": "2026-08-21T10:44:33.374441+00:00",
     "2b0415cfdb45": "2026-08-21T08:55:26.994573+00:00",
     "2b2f71ec2872": "2026-08-21T15:46:13.327377+00:00",
-    "2b4a6fe5f63b": "2026-08-16T22:34:31.098110+00:00",
     "2b4bff6032da": "2026-08-19T18:51:27.941095+00:00",
     "2b557cddfcbe": "2026-08-17T16:42:57.654266+00:00",
     "2b6fbbb665e1": "2026-08-17T18:55:42.803197+00:00",
@@ -1316,6 +1308,7 @@
     "3e6ecf6e8969": "2026-08-21T15:46:13.327377+00:00",
     "3e782384a0d4": "2026-08-23T15:34:26.115356+00:00",
     "3e7cc5a5bf68": "2026-08-21T01:55:41.272823+00:00",
+    "3e9253e5a70d": "2026-08-23T22:35:39.678568+00:00",
     "3e96cd533cae": "2026-08-17T16:42:57.654266+00:00",
     "3ea386a6a6e9": "2026-08-23T12:59:39.719298+00:00",
     "3ec85bff3393": "2026-08-20T13:58:07.170065+00:00",
@@ -1458,6 +1451,7 @@
     "48c2308980dd": "2026-08-22T17:33:51.589330+00:00",
     "48d019a0bc2d": "2026-08-20T10:45:02.447628+00:00",
     "48f8b2963a6e": "2026-08-22T04:46:22.677016+00:00",
+    "48ff2327ce79": "2026-08-23T22:35:39.678568+00:00",
     "48ffb92c83c1": "2026-08-20T23:37:12.894835+00:00",
     "490d4f948817": "2026-08-21T17:42:21.451068+00:00",
     "49158a490631": "2026-08-18T13:05:29.933086+00:00",
@@ -1499,7 +1493,6 @@
     "4bbe281b0f46": "2026-08-18T05:42:19.485509+00:00",
     "4bc7dbda6d8f": "2026-08-21T07:05:06.241652+00:00",
     "4bde41780d9c": "2026-08-19T03:58:12.112446+00:00",
-    "4bf867cf29d0": "2026-08-16T21:33:00.717280+00:00",
     "4bf9fa7b9dba": "2026-08-17T10:46:30.042869+00:00",
     "4c2edbcb7165": "2026-08-20T16:49:04.475545+00:00",
     "4c308509905f": "2026-08-21T12:57:30.245421+00:00",
@@ -1755,7 +1748,6 @@
     "5f6b9db85653": "2026-08-18T18:54:19.737054+00:00",
     "5f8c4c650cc6": "2026-08-22T01:47:50.714842+00:00",
     "5f8fc0b7696d": "2026-08-17T01:52:58.424352+00:00",
-    "5f8fc6c09e6e": "2026-08-16T21:33:00.717280+00:00",
     "5f96be2eb3f5": "2026-08-17T14:41:36.992633+00:00",
     "5fc00b41976d": "2026-08-20T10:50:33.213258+00:00",
     "5fcaf1f1f3e6": "2026-08-23T16:40:15.236527+00:00",
@@ -2028,7 +2020,6 @@
     "7577cc98c5d2": "2026-08-19T07:51:21.120954+00:00",
     "7578e6cdb77e": "2026-08-23T07:45:19.706426+00:00",
     "7592fe202fa4": "2026-08-17T21:37:17.636191+00:00",
-    "75946fbd98f5": "2026-08-16T22:34:31.098110+00:00",
     "759b7e459603": "2026-08-18T10:44:46.228634+00:00",
     "75a12f759b50": "2026-08-23T04:50:08.636722+00:00",
     "75a6c98e029b": "2026-08-20T15:46:59.664800+00:00",
@@ -2222,7 +2213,6 @@
     "833eab41d9b0": "2026-08-21T15:46:13.327377+00:00",
     "83659b702e9f": "2026-08-18T21:36:04.991130+00:00",
     "836f2c52d946": "2026-08-17T11:37:28.306148+00:00",
-    "83779dc9a9d5": "2026-08-16T22:34:31.098110+00:00",
     "837cd9ba4416": "2026-08-22T08:45:24.482925+00:00",
     "837ddf07f403": "2026-08-23T01:57:48.428434+00:00",
     "838023498c22": "2026-08-22T05:39:22.742378+00:00",
@@ -2245,7 +2235,6 @@
     "848af89ab05f": "2026-08-22T11:32:53.318116+00:00",
     "8496d2738ea7": "2026-08-22T17:33:51.589330+00:00",
     "849d213fae84": "2026-08-17T11:37:28.306148+00:00",
-    "84ba975387cd": "2026-08-16T22:34:31.098110+00:00",
     "84c5873c2da3": "2026-08-21T13:57:32.864210+00:00",
     "84c9f710ffed": "2026-08-23T08:45:43.753768+00:00",
     "84d847e10156": "2026-08-17T03:11:09.735208+00:00",
@@ -2274,6 +2263,7 @@
     "85ecbc8d3fc1": "2026-08-17T10:46:30.042869+00:00",
     "86042a15a254": "2026-08-22T18:47:09.999417+00:00",
     "860ea8e10671": "2026-08-21T09:50:27.636740+00:00",
+    "8610e4825df0": "2026-08-23T22:35:39.678568+00:00",
     "861bd525d90b": "2026-08-18T13:05:29.933086+00:00",
     "863299fa4dea": "2026-08-17T11:37:28.306148+00:00",
     "865172805cab": "2026-08-21T07:54:43.760117+00:00",
@@ -2845,7 +2835,6 @@
     "afc76d99c358": "2026-08-21T16:49:15.660316+00:00",
     "afe67a9fd7e5": "2026-08-19T16:46:35.249101+00:00",
     "afe9d529d8b9": "2026-08-23T07:45:19.706426+00:00",
-    "afeca16e9de0": "2026-08-16T21:33:00.717280+00:00",
     "afef78ba6a57": "2026-08-23T17:32:16.214310+00:00",
     "aff330396a91": "2026-08-19T11:14:22.293681+00:00",
     "b00f55a6892e": "2026-08-17T10:46:30.042869+00:00",
@@ -2976,7 +2965,6 @@
     "b9adfc187872": "2026-08-23T17:32:16.214310+00:00",
     "b9be5b31ebe8": "2026-08-17T05:47:35.873510+00:00",
     "b9c8595c4592": "2026-08-22T12:58:19.632575+00:00",
-    "b9eb39e2010f": "2026-08-16T21:33:00.717280+00:00",
     "b9f468d743ed": "2026-08-21T19:35:07.229991+00:00",
     "ba017ae02ba4": "2026-08-23T07:45:19.706426+00:00",
     "ba0f765bd564": "2026-08-20T15:46:59.664800+00:00",
@@ -3463,6 +3451,7 @@
     "dbd044e067a3": "2026-08-18T08:51:18.159139+00:00",
     "dbd8cbe7fb52": "2026-08-19T13:55:17.397678+00:00",
     "dc3671a6f0db": "2026-08-21T05:46:29.873838+00:00",
+    "dc64ea11feb1": "2026-08-23T22:35:39.678568+00:00",
     "dc68c2c70bb6": "2026-08-20T13:09:01.107731+00:00",
     "dc706122d0f0": "2026-08-17T18:55:42.803197+00:00",
     "dc7dacf6854f": "2026-08-20T18:56:46.556561+00:00",
@@ -3742,6 +3731,7 @@
     "f126f94e0d7b": "2026-08-23T07:45:19.706426+00:00",
     "f12e3e0994a6": "2026-08-18T18:54:19.737054+00:00",
     "f13210bc547d": "2026-08-21T14:39:08.497337+00:00",
+    "f13e0a4ebc96": "2026-08-23T22:35:39.678568+00:00",
     "f1509d1ba08c": "2026-08-23T09:39:46.520138+00:00",
     "f15aeb5dde4a": "2026-08-23T15:34:26.115356+00:00",
     "f16164c052c2": "2026-08-21T07:05:06.241652+00:00",
@@ -3904,7 +3894,6 @@
     "fc8e1c0bb3be": "2026-08-23T12:59:39.719298+00:00",
     "fc8fd0c52521": "2026-08-19T14:53:19.640232+00:00",
     "fc9f583badc3": "2026-08-21T12:57:30.245421+00:00",
-    "fcb02af642d7": "2026-08-16T21:33:00.717280+00:00",
     "fcb1a437aad3": "2026-08-18T19:37:52.643807+00:00",
     "fcf1fcce65a9": "2026-08-18T13:05:29.933086+00:00",
     "fd3cfc979cf4": "2026-08-22T05:39:22.742378+00:00",

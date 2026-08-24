@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-08-24T21:41:59.306127+00:00",
-  "feed_hash": "e44f3755addaee3e",
+  "checked_at": "2026-08-24T22:41:16.409321+00:00",
+  "feed_hash": "e6798ae8a400f3ff",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 46,
+      "ok": 47,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 100,
+      "ok": 101,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 2,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 100,
+      "ok": 101,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 2,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 100,
+      "ok": 101,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 46,
+      "ok": 47,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 22,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 43,
+      "ok": 44,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 46,
+      "ok": 47,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-24T21:41:59.306578+00:00",
+      "last_ok": "2026-08-24T22:41:16.409853+00:00",
       "note": "",
-      "ok": 351,
+      "ok": 352,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-08-24T21:41:59.306127+00:00",
+  "generated_at": "2026-08-24T22:41:16.409321+00:00",
   "last_snapshot_date": "2026-08-24",
   "lead": {
     "accountability_questions": [
-      "राज्य सरकार ने इस बड़े वित्तीय धोखाधड़ी की जांच में कौन‑से विभाग को मुख्य जिम्मेदारी दी है?",
-      "जांच के दायरे में आए आईपीएस और आईएएस अधिकारियों के खिलाफ कौन‑सी अनुशासनात्मक कार्रवाई की जा सकती है?",
-      "क्या इस मामले में सोलर कंपनियों के साथ जुड़े अनुबंधों की वैधता की जाँच भी की जाएगी?"
+      "क्या राज्य सरकार इस मामले में शामिल आईएएस‑आईपीएस अधिकारियों को उनके पद से हटाने का आदेश देगी?",
+      "जांच एजेंसी को इस अवैध वसूली के स्रोतों और लाभार्थियों की पूरी सूची प्रस्तुत करने का समय‑सीमा क्या होगी?",
+      "क्या पुलिस आयुक्तालय इस मामले में सभी संबंधित अधिकारियों के खिलाफ आपराधिक कारवाई की सिफारिश करेगा?"
     ],
     "against_state": true,
-    "analysis": "जागरण (24 अगस्त) और न्यूज़18 हिंदी (23 अगस्त) के अनुसार, दो अलग‑अलग रिपोर्टों में बताया गया है कि सोलर कंपनियों से करोड़ों की अवैध वसूली के मामले में कई उच्च‑पदस्थ अधिकारी, जिनमें दो आईपीएस और एक आईएएस शामिल हैं, जांच के दायरे में हैं। दोनों स्रोतों में कहा गया है कि कुल वसूली राशि लगभग दो सौ करोड़ रुपये है और इस मामले में कुल सात अधिकारी शामिल हैं। अब तक कोई आधिकारिक बयानों या कार्रवाई की विस्तृत जानकारी नहीं मिली है, जिससे जांच की दिशा और संभावित दायित्व स्पष्ट नहीं हो पाए हैं।",
+    "analysis": "जागरण (24 अगस्त) और न्यूज़18 हिंदी (23 अगस्त) दोनों ने बताया कि सोलर कंपनियों से जुड़ी 200 करोड़ रुपये की अवैध वसूली में दो आईपीएस, एक आईएएस और पाँच अन्य अफसर शामिल हैं। दोनों रिपोर्टों में कहा गया है कि जांच के बाद भी कई अधिकारी अपने पद पर बने हुए हैं, जिससे जवाबदेही पर सवाल उठता है। अब तक की जानकारी से पता चलता है कि इस मामले में कई उच्च‑स्तरीय प्रशासनिक अधिकारी शामिल हैं, परंतु जांच की प्रगति और संभावित कार्रवाई अभी स्पष्ट नहीं है।",
     "beat": "corruption",
     "developments": [
       {
@@ -310,41 +310,62 @@
         "text": "दोनों रिपोर्टों में कहा गया है कि कुल वसूली राशि लगभग दो सौ करोड़ रुपये है"
       },
       {
+        "at": "2026-08-24T17:12:00+00:00",
+        "date_label": "24 अगस्त, रात 10:42 बजे",
+        "key": "7adbb4b7083f",
+        "source_hi": "जागरण",
+        "text": "जागरण ने बताया कि जांच के तहत कई अधिकारी अभी भी अपने पद पर बने हैं"
+      },
+      {
+        "at": "2026-08-24T17:12:00+00:00",
+        "date_label": "24 अगस्त, रात 10:42 बजे",
+        "key": "907c0514c1b4",
+        "source_hi": "जागरण",
+        "text": "दोनों रिपोर्टों में कुल वसूली राशि लगभग दो सौ करोड़ रुपये बताई गई है"
+      },
+      {
         "at": "2026-08-23T02:56:40+00:00",
         "date_label": "23 अगस्त, सुबह 8:26 बजे",
         "key": "3667ae1f2aeb",
         "source_hi": "न्यूज़18 हिंदी",
         "text": "न्यूज़18 हिंदी ने 23 अगस्त को रिपोर्ट किया कि सोलर कंपनियों से जुड़ी वसूली के खेल में 2 आईपीएस, 1 आईएएस और पाँच अन्य अफसर शामिल हैं"
+      },
+      {
+        "at": "2026-08-23T02:56:40+00:00",
+        "date_label": "23 अगस्त, सुबह 8:26 बजे",
+        "key": "720ee0c989ca",
+        "source_hi": "न्यूज़18 हिंदी",
+        "text": "न्यूज़18 हिंदी ने रिपोर्ट किया कि सोलर कंपनियों से जुड़ी वसूली में 2 आईपीएस, 1 आईएएस और पाँच अन्य अफसर शामिल हैं"
       }
     ],
     "general": false,
-    "headline": "राजस्थान में 200 करोड़ की अवैध वसूली में आईएएस‑आईपीएस सहित कई अधिकारियों को जांच का घेरा",
+    "headline": "राजस्थान में 200 करोड़ की अवैध वसूली में कई आईएएस‑आईपीएस अधिकारी जांच के घेरे में",
     "id": "1a506a680ec7",
     "key_facts": [
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "200 करोड़ रुपये की अवैध वसूली का मामला उजागर हुआ"
-      },
-      {
-        "evidence_ids": [
-          1
-        ],
-        "text": "जांच में दो आईपीएस और एक आईएएस सहित कुल सात अधिकारी शामिल"
-      },
-      {
-        "evidence_ids": [
-          1
-        ],
-        "text": "वसूली का स्रोत सोलर कंपनियों से जुड़ा बताया गया"
-      },
       {
         "evidence_ids": [
           0,
           1
         ],
-        "text": "जाँच के प्रारम्भिक चरण में कोई आधिकारिक प्रतिक्रिया नहीं मिली"
+        "text": "कुल वसूली राशि लगभग दो सौ करोड़ रुपये बताई गई है"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "जांच के तहत दो आईपीएस, एक आईएएस और पाँच अन्य अफसर शामिल हैं"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "जांच के बाद भी कई अधिकारी अभी भी अपने पद पर हैं"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "विषय सोलर कंपनियों से जुड़ा है"
       }
     ],
     "newest_evidence_at": "2026-08-24T17:12:00+00:00",
@@ -352,14 +373,14 @@
     "sources": [
       {
         "outlet": "जागरण",
-        "summary": "जागरण ने बताया कि दो सौ करोड़ रुपये की अवैध वसूली में कई उच्च अधिकारी शामिल हैं और जांच चल रही है।",
+        "summary": "जागरण ने बताया कि 200 करोड़ की अवैध वसूली में कई उच्च‑स्तरीय अधिकारी शामिल हैं और जांच के बाद भी वे पद पर बने हैं।",
         "title": "राजस्थान: 200 करोड़ की अवैध वसूली मामले में आईएएस-आईपीएस समेत कई अधिकारी जांच के घेरे में",
         "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaDVGQ1BBcXRBNGVSUFY4WHBfakFHaU9qOURxTmItMFBVMjlvN0hlNzhYcTRkb2xqZjBpUXYwUWx6eHoxaTRnekNhZmRfUEVpQWxZYWJPYUZXcjdHSE1BdUJSQ184MS1wWE93aURETW9LUlVuSndyMFFBcmlWOVAycGxCMm5CU0RJaUhlS085Mm1mVk9HQ3VJa0FPNzZSblJTVG9uU2xSUThjUnJNX2c?oc=5",
         "when": "24 अगस्त, रात 10:42 बजे"
       }
     ],
     "started_at": "2026-08-24T21:41:59.306127+00:00",
-    "what_next": "अगले दो हफ्तों में जांच रिपोर्ट का मसौदा जारी होने की संभावना है; हाईकोर्ट के आदेश के बाद न्यायिक समीक्षा पर नज़र रखें।",
+    "what_next": "अगले दो हफ्तों में जांच रिपोर्ट की प्रस्तुति और संभावित कार्यवाही पर नज़र रखें।",
     "words": [
       "bikaner",
       "ias",
@@ -380,7 +401,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-08-24T21:41:59.306127+00:00",
+    "fetched_at": "2026-08-24T22:41:16.409321+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -400,30 +421,44 @@
   "other_stories": [
     {
       "outlet": "",
-      "summary": "भास्करहिंदी ने बताया कि राज्य ने अवैध दवा विक्रेताओं के लाइसेंस रद्द कर दिए।",
-      "title": "राजस्थान सरकार ने दवा विक्रेताओं के खिलाफ कार्रवाई की, ड्रग लाइसेंस रद्द किया",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOek1ITkpweTUwSERFanhoZXY2NmdlWV90QUNuRmRfOHlYX0pGQkJaSXBTTGpOMUR1aXFQYnkzVWtFTTBocE9uLTRTV1ZhejVxOUtZVVFsYTZhdXl4S0RkaGNOM3lIbTA3ZGxiejRwRm95a080WmtUbEpKQS1PTkd5MzI3Zl9JNkpYMGRHMVBpNlQ5clRCUW1ZMElBdTR6enRVMFh6Y28wb3loNWw0U2pBYjQteXlKRk1oaF9RZTltN1JWWkZHTmhQV3hlYm1NRnRUVHBOT2o0ZkRyUWs?oc=5",
+      "summary": "",
+      "title": "एक अध्ययन में बताया गया कि नारायण सिंह सर्कल में ट्रेस‑मेटल प्रदूषण सबसे अधिक है।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/narayan-singh-circle-has-highest-trace-metal-pollution-finds-study/articleshow/133477727.cms",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "स्कूल ठीक करो अभियान से राजस्थान में सरकारी स्कूलों के कायाकल्प का बड़ा प्लान, ₹12,500 करोड़ खर्च",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOLTJUZk9jQnZSb0ZuVHViYmZ5bEkyYXREMXZMYmpNYmVhOC04N1lxaTItZTJwOWZDVWYtYTRKNjZjWmpCanRkYURhOHVyTnVsaDB2MWNUQzNMYnRQWFN1YXMtZFZwUFV2T2tjZW1UVWZoSTRXVXVGM01xdXVXR2J5dHNzbmphZWhWdktVX21fLXB0MEN0Um9EZThmSFB3ZjFGLUM4?oc=5",
+      "title": "राजस्थान के शराब ठेकेदार विभिन्न मांगों पर जयपुर में प्रदर्शन कर रहे हैं।",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTmV0eDdrLUVqR2VwSWlhWkFoN282WC1pZGFoNzdOQ1JoUC1QQmsycjBRWUlPUzdoci15U05fX0p6SWVnQW8tUVI3QzBMSnhBRnM2MmlfZk80M1IwcGNSbjBJa2dPbzdzRFhJVjlzMjNrdHZxbV9FdE1Uem9QeHRwaDBDU3BKaV82TXNBWjhKUzRMeDdkbWFxWFpjYXd2dWhnSVoyYnQzMWxQak5kTTlhX9IBsAFBVV95cUxQTmV0eDdrLUVqR2VwSWlhWkFoN282WC1pZGFoNzdOQ1JoUC1QQmsycjBRWUlPUzdoci15U05fX0p6SWVnQW8tUVI3QzBMSnhBRnM2MmlfZk80M1IwcGNSbjBJa2dPbzdzRFhJVjlzMjNrdHZxbV9FdE1Uem9QeHRwaDBDU3BKaV82TXNBWjhKUzRMeDdkbWFxWFpjYXd2dWhnSVoyYnQzMWxQak5kTTlhXw?oc=5",
       "when": ""
     },
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने हिमाचल विधानसभा में 'वंदे मातरम्' विवाद पर बीजेपी के बहिष्कार को रिपोर्ट किया।",
+      "title": "हिमाचल विधानसभा में 'वंदे मातरम्' विवाद के कारण भाजपा ने बहस में बहिष्कार जारी रखा।",
       "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOVWNhdUUxbFFDTWpqckhxZ2ZrV2YyYXl0MG4xUm1TV2hKSXBHMjlJZnl5YmRsVU5mNVRSY3Voa0FQY2NodDZhOFhqSkNUYWdsQVJ1Y1p4YnAyY252MkNlaTQyM2toYU9LQlA1TmZQYUptNWY2bU9HV0tRbVlveUNBdGhlMjhpUDZmdzZtdUtBWmZwWTFnbjhGNFF3OThqX2lIbVZDWnl2QkRhMi1MQ2lwRzg2MFg5UDR6TjIzVjNqeHdQQnNxanMzZVZ0cEtRQUpoRlBqT0U4MTQwWmNCRnV1bm1sbmxqaXo50gHuAUFVX3lxTE42SjVBZkRVU2duMkJRUnlUdWJjcWJpdG5lb2UxeVNSbURYUERLWGVaRUhfWGwtM19YOW1lM3hUY2hRRlU2MkRqMVB0MlJqOEdlMDd5MnhYTFlrU1RXSC1JOU5DRm5zN2JTQWpKSkNkSFduX3pTZW85YVhYWDQ3WFNGZjdLYzZYaVJPVThrYkI2dDNBajRwaUZSdlBfVzJwY1NFbWh3dERHZkZnb2wwR3Y4WXF4T1VlOUhfQndCQndjM0I0eW4tTHNIS1QzNndpb3hBQTc4SHFpcVRQbkNCQlVFSndXRUlrdkdZM2JxV3c?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "राजस्थान सरकार ने कुछ दवा विक्रेताओं के लाइसेंस रद्द कर कार्रवाई की।",
+      "title": "राजस्थान सरकार ने दवा विक्रेताओं के खिलाफ कार्रवाई की, ड्रग लाइसेंस रद्द किया",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOek1ITkpweTUwSERFanhoZXY2NmdlWV90QUNuRmRfOHlYX0pGQkJaSXBTTGpOMUR1aXFQYnkzVWtFTTBocE9uLTRTV1ZhejVxOUtZVVFsYTZhdXl4S0RkaGNOM3lIbTA3ZGxiejRwRm95a080WmtUbEpKQS1PTkd5MzI3Zl9JNkpYMGRHMVBpNlQ5clRCUW1ZMElBdTR6enRVMFh6Y28wb3loNWw0U2pBYjQteXlKRk1oaF9RZTltN1JWWkZHTmhQV3hlYm1NRnRUVHBOT2o0ZkRyUWs?oc=5",
       "when": ""
     },
     {
       "outlet": "राजस्थान पत्रिका",
       "summary": "",
-      "title": "राजस्थान पत्रिका ने चुनाव आयुक्त द्वारा अधिकारियों को चेतावनी देने की खबर दी।",
+      "title": "राजस्थान चुनाव आयुक्त ने शहरी स्थानीय निकाय चुनाव‑ड्यूटी में लापरवाही न करने की चेतावनी दी।",
       "url": "https://www.patrika.com/jaipur-news/ec-rajeshwar-singh-warned-officer-negligence-election-duty-not-be-tolerated-20857696",
+      "when": ""
+    },
+    {
+      "outlet": "ईटीवी भारत",
+      "summary": "",
+      "title": "जयपुर के चार्टर्ड अकाउंटेंट को 2,395 करोड़ रुपये की विदेशी रेमिटेंस धोखाधड़ी में बुक किया गया।",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPV2o2d3pzaWI3MmprVE5VQ2VCdEJOZzNDUnBrc0l0RUxpaTc1aFdmcmdBTWE5X1dCV29Ic1Q5OGNNS1FRWWtJUkE4SlBNRWg2RTJGSE51T3phOU9NUUdXVktjTjRHR2h2WGo2WE54emN5MGVLUldkNXNnb2hQUXNaQkhvY0RCTlpnMGhwVDVXcDdOT0RrMFY5WVBtSlp6dWJpMkZ3MWlKWVNTbFJy0gGyAUFVX3lxTE1Ta081SF8tVGVxXzJFOUlYaVY1b2hEWGpSb2N5cVlNZ08tbmNNSE1EU1l0VUNVNzRvOVd1TXJnZ3RaQWdld1MxWTdGYjFFVC0tNy16TktoQlZpZkxGVTFMcmZiaDY4a1ctdHUtVjlJdjdHOVJhb18yS2RqaUpnZ0NGSUpid3RHRmtIaTZmeGRidVJTWTF4Zzk3dE83R1NQQkYzamhJejM3aFJYUXRaNkRwRWc?oc=5",
       "when": ""
     }
   ],
@@ -793,6 +828,7 @@
     "18528f907456": "2026-08-18T11:37:08.720926+00:00",
     "1859d0edf059": "2026-08-20T18:56:46.556561+00:00",
     "185c546f8748": "2026-08-24T20:45:54.134459+00:00",
+    "1890f7e49198": "2026-08-24T22:41:16.409321+00:00",
     "1892a33e8d30": "2026-08-19T13:55:17.397678+00:00",
     "18a581098e12": "2026-08-22T12:58:19.632575+00:00",
     "18b5d8595586": "2026-08-24T10:50:39.261502+00:00",
@@ -953,8 +989,10 @@
     "238d25ef3d36": "2026-08-19T11:14:22.293681+00:00",
     "23a48afdb1ad": "2026-08-21T23:35:50.790671+00:00",
     "23bbdd3f19c5": "2026-08-24T15:53:36.076398+00:00",
+    "23c064028678": "2026-08-24T22:41:16.409321+00:00",
     "23dfa69682ab": "2026-08-22T12:58:19.632575+00:00",
     "23e0fa4b9a8f": "2026-08-22T03:05:16.736008+00:00",
+    "23f372107892": "2026-08-24T22:41:16.409321+00:00",
     "23f37663dbd1": "2026-08-23T12:59:39.719298+00:00",
     "240252cfb14e": "2026-08-18T19:37:52.643807+00:00",
     "24201c231b44": "2026-08-20T01:49:13.733469+00:00",
@@ -1629,7 +1667,6 @@
     "50144ce97d40": "2026-08-23T09:39:46.520138+00:00",
     "50433ced3e06": "2026-08-22T11:32:53.318116+00:00",
     "5058fdaecf4f": "2026-08-24T01:55:50.841113+00:00",
-    "50732b8a5a9a": "2026-08-17T22:37:42.618600+00:00",
     "509602d21e3a": "2026-08-19T11:14:22.293681+00:00",
     "50a7aa7057ce": "2026-08-22T09:38:32.726993+00:00",
     "50bd4cc37877": "2026-08-20T18:56:46.556561+00:00",
@@ -1910,6 +1947,7 @@
     "6409946d54f7": "2026-08-18T08:51:18.159139+00:00",
     "64115151b439": "2026-08-24T10:00:46.924819+00:00",
     "6432ece20fa0": "2026-08-24T14:57:29.996810+00:00",
+    "64359d2fb8d5": "2026-08-24T22:41:16.409321+00:00",
     "64396f9086ac": "2026-08-24T10:50:39.261502+00:00",
     "6460ecc817f8": "2026-08-18T15:44:44.229948+00:00",
     "64652a4e8b41": "2026-08-20T18:56:46.556561+00:00",
@@ -1959,7 +1997,6 @@
     "68cff4d104b8": "2026-08-23T09:39:46.520138+00:00",
     "68d8c047ed60": "2026-08-18T05:42:19.485509+00:00",
     "68f56880a53b": "2026-08-24T13:10:50.388244+00:00",
-    "68fe33a67c3a": "2026-08-17T22:37:42.618600+00:00",
     "68fe54f9bc4e": "2026-08-23T01:57:48.428434+00:00",
     "6903e1ed953c": "2026-08-24T07:18:01.888463+00:00",
     "691b6ac55044": "2026-08-21T18:53:14.387938+00:00",
@@ -1969,6 +2006,7 @@
     "6981c4262235": "2026-08-18T05:42:19.485509+00:00",
     "6986876917ee": "2026-08-24T05:50:51.564075+00:00",
     "69916ddb1c11": "2026-08-19T03:10:17.781110+00:00",
+    "699477b8732c": "2026-08-24T22:41:16.409321+00:00",
     "69b8dea3fb9b": "2026-08-20T01:49:13.733469+00:00",
     "69be03b46014": "2026-08-20T18:56:46.556561+00:00",
     "69bf7f01266f": "2026-08-24T01:55:50.841113+00:00",
@@ -2288,6 +2326,7 @@
     "80d8c3d6154a": "2026-08-19T18:51:27.941095+00:00",
     "80e3eaedeb07": "2026-08-21T03:14:28.373814+00:00",
     "80e824c2d201": "2026-08-20T16:49:04.475545+00:00",
+    "81180a583535": "2026-08-24T22:41:16.409321+00:00",
     "8119c55c0c05": "2026-08-19T17:37:42.915122+00:00",
     "812cc95891e4": "2026-08-20T10:50:33.213258+00:00",
     "8139c6674b13": "2026-08-21T09:50:27.636740+00:00",
@@ -2483,7 +2522,6 @@
     "8d88fcdae9a6": "2026-08-23T07:45:19.706426+00:00",
     "8d8f0e69b268": "2026-08-21T15:46:13.327377+00:00",
     "8d9512a42f80": "2026-08-23T17:32:16.214310+00:00",
-    "8d9ae3a83e17": "2026-08-17T22:37:42.618600+00:00",
     "8dd372b65018": "2026-08-20T11:38:55.362867+00:00",
     "8de8c510299a": "2026-08-22T10:37:17.106135+00:00",
     "8e0175c6c368": "2026-08-22T15:33:40.718089+00:00",
@@ -2694,6 +2732,7 @@
     "9ca35ec15583": "2026-08-19T01:50:49.860991+00:00",
     "9cb2f7c212d4": "2026-08-20T16:49:04.475545+00:00",
     "9cb37f9c3ec2": "2026-08-20T11:38:55.362867+00:00",
+    "9cdfb7d08972": "2026-08-24T22:41:16.409321+00:00",
     "9cf2ef688361": "2026-08-22T16:38:00.973375+00:00",
     "9d283a9b5182": "2026-08-23T12:59:39.719298+00:00",
     "9d32e0cbf567": "2026-08-20T14:52:45.131592+00:00",
@@ -2807,6 +2846,7 @@
     "a3770f3e193f": "2026-08-21T07:54:43.760117+00:00",
     "a38be8415137": "2026-08-19T18:51:27.941095+00:00",
     "a3d1f8e9d58c": "2026-08-24T05:50:51.564075+00:00",
+    "a3de5db0c152": "2026-08-24T22:41:16.409321+00:00",
     "a3df210ec1e7": "2026-08-24T01:55:50.841113+00:00",
     "a3e24b52ee54": "2026-08-24T03:14:38.255967+00:00",
     "a3ec746ecd00": "2026-08-21T13:57:32.864210+00:00",
@@ -3398,7 +3438,6 @@
     "cc6d153f086d": "2026-08-20T10:50:33.213258+00:00",
     "cc8dbe22eae9": "2026-08-21T11:37:57.306285+00:00",
     "ccb1cc51111b": "2026-08-23T15:34:26.115356+00:00",
-    "ccbe9de470c2": "2026-08-17T22:37:42.618600+00:00",
     "ccd1c20a0458": "2026-08-19T14:53:19.640232+00:00",
     "ccd7ce49988b": "2026-08-24T11:42:01.376321+00:00",
     "ccdcb8d26097": "2026-08-19T15:46:31.545112+00:00",
@@ -3740,6 +3779,7 @@
     "e382c2a6c6d5": "2026-08-21T21:36:33.944575+00:00",
     "e385df412927": "2026-08-20T20:43:54.917366+00:00",
     "e3c045e121e2": "2026-08-24T14:57:29.996810+00:00",
+    "e3c3fb1b3685": "2026-08-24T22:41:16.409321+00:00",
     "e3c657524dd0": "2026-08-23T07:45:19.706426+00:00",
     "e3c7fc08a0f5": "2026-08-22T17:33:51.589330+00:00",
     "e3dbd547b530": "2026-08-24T03:14:38.255967+00:00",
@@ -3773,6 +3813,7 @@
     "e5b36ef60ae7": "2026-08-22T06:57:14.556128+00:00",
     "e5b92cd5374b": "2026-08-22T20:37:06.571381+00:00",
     "e5bbbc3980f0": "2026-08-24T14:57:29.996810+00:00",
+    "e5bea8d36026": "2026-08-24T22:41:16.409321+00:00",
     "e5d872c71614": "2026-08-19T20:46:10.591691+00:00",
     "e5e28f547746": "2026-08-19T18:51:27.941095+00:00",
     "e5ee664ce54d": "2026-08-20T10:50:33.213258+00:00",

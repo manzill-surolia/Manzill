@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-08-25T04:00:07.103210+00:00",
-  "feed_hash": "430ad71dc3ca4370",
+  "checked_at": "2026-08-25T04:51:04.904535+00:00",
+  "feed_hash": "ee417c1cc72628ff",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 51,
+      "ok": 52,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 105,
+      "ok": 106,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 2,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 105,
+      "ok": 106,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 2,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 105,
+      "ok": 106,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 51,
+      "ok": 52,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 22,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 48,
+      "ok": 49,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 51,
+      "ok": 52,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-08-25T04:00:07.103989+00:00",
+      "last_ok": "2026-08-25T04:51:04.905341+00:00",
       "note": "",
-      "ok": 356,
+      "ok": 357,
       "streak": 0
     },
     "zee-raj": {
@@ -283,17 +283,18 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-08-25T04:00:07.103210+00:00",
+  "generated_at": "2026-08-25T04:51:04.904535+00:00",
   "last_snapshot_date": "2026-08-24",
   "lead": {
     "accountability_questions": [
-      "क्या राज्य स्वास्थ्य विभाग ने मिड‑डे मील की आपूर्ति श्रृंखला की पूरी जाँच का आदेश दिया है?",
-      "स्कूल प्रशासन को भोजन की गुणवत्ता प्रमाणपत्र प्रस्तुत करने का कब तक आदेश दिया गया है?",
-      "जांच टीम के सदस्य कौन‑से विभागों से होंगे और उनकी नियुक्ति कब तक सार्वजनिक की जाएगी?"
+      "राज्य स्वास्थ्य विभाग ने स्वतंत्र जांच टीम के सदस्यों की सूची कब जारी की जाएगी?",
+      "स्थानीय आपूर्ति केंद्र को भोजन की गुणवत्ता प्रमाणपत्र प्रदान करने में देरी क्यों हुई?",
+      "स्कूल प्रशासन ने भविष्य में भोजन की सफाई और भंडारण मानकों को कैसे सुनिश्चित किया जाएगा?",
+      "मंत्री के आदेश के बाद जांच के प्रारम्भिक परिणाम कब सार्वजनिक किए जाएंगे?"
     ],
     "against_state": true,
-    "analysis": "कोटा के पूनिया देवरिया सरकारी स्कूल में मिड‑डे मील के बाद 27 बच्चों को उल्टी, दस्त, पेट दर्द और चक्कर जैसी लक्षण दिखे, जिनमें से 14 को अस्पताल ले जाया गया और 4‑5 बच्चे भर्ती हुए। इस घटना पर राज्य के स्वास्थ्य एवं शिक्षा मंत्री ने तुरंत जांच का आदेश दिया। अब तक यह स्पष्ट नहीं हुआ है कि भोजन में कौन‑सी दूषित सामग्री या प्रक्रिया त्रुटि ने इस स्वास्थ्य आपदा को जन्म दिया, और जांच के परिणामों के बिना कोई ठोस कार्रवाई नहीं हुई है। इस बीच, स्थानीय प्रशासन और स्कूल प्रबंधन से मांगी जा रही है कि वे भोजन की तैयारी, भंडारण और वितरण के सभी चरणों की विस्तृत रिपोर्ट प्रस्तुत करें।",
-    "beat": "food safety",
+    "analysis": "कोटा के पूनिया देवरिया सरकारी स्कूल में मिड‑डे मील खाने के बाद 27 बच्चों को उल्टी, दस्त, पेट दर्द और चक्कर जैसी लक्षण दिखे। रिपोर्टों के अनुसार 14 बच्चों को अस्पताल ले जाया गया, जबकि 4‑5 बच्चे भर्ती हैं। स्कूल प्रशासन ने बताया कि भोजन स्थानीय आपूर्ति केंद्र से आया था, पर प्रमाणपत्र अभी उपलब्ध नहीं है। राज्य स्वास्थ्य विभाग ने प्राथमिक जांच के लिए स्वतंत्र टीम बनाने का प्रस्ताव रखा, पर टीम के सदस्यों की सूची अभी जारी नहीं हुई। अब जांच के दायरे, आपूर्ति केंद्र की गुणवत्ता प्रमाणन और स्कूल प्रशासन की जवाबदेही पर सवाल उठे हैं।",
+    "beat": "food safety lapse",
     "developments": [
       {
         "at": "2026-08-25T01:37:05+00:00",
@@ -308,6 +309,20 @@
         "key": "77f3b16f5465",
         "source_hi": "",
         "text": "राज्य स्वास्थ्य विभाग ने प्राथमिक जांच के लिए एक स्वतंत्र टीम गठित करने का प्रस्ताव रखा, लेकिन टीम के सदस्यों की सूची अभी जारी नहीं हुई।"
+      },
+      {
+        "at": "2026-08-25T01:17:37+00:00",
+        "date_label": "25 अगस्त, सुबह 6:47 बजे",
+        "key": "4e96a1d62710",
+        "source_hi": "",
+        "text": "राज्य स्वास्थ्य विभाग ने प्राथमिक जांच के लिए स्वतंत्र टीम गठित करने का प्रस्ताव रखा, लेकिन टीम के सदस्यों की सूची अभी जारी नहीं हुई।"
+      },
+      {
+        "at": "2026-08-25T01:17:37+00:00",
+        "date_label": "25 अगस्त, सुबह 6:47 बजे",
+        "key": "98f411741b51",
+        "source_hi": "",
+        "text": "मंत्री ने इस मामले की पूरी जांच का आदेश दिया।"
       },
       {
         "at": "2026-08-25T00:15:34+00:00",
@@ -335,11 +350,18 @@
         "date_label": "24 अगस्त, सुबह 6:26 बजे",
         "key": "d9894c6d38a0",
         "source_hi": "न्यूज डेस्क, अमर उजाला, कोटा",
-        "text": "पिता‑माता ने स्कूल को लिखित शिकायत दर्ज कराई, जिसमें भोजन की सफाई और भंडारण के मानकों पर सवाल उठाए गए।"
+        "text": "पिता‑माता ने स्कूल को लिखित शिकायत दर्ज कराई, जिसमें भोजन की सफाई और भंडारण मानकों पर सवाल उठाए गए।"
+      },
+      {
+        "at": "2026-08-24T00:56:11+00:00",
+        "date_label": "24 अगस्त, सुबह 6:26 बजे",
+        "key": "1edb9eedf62b",
+        "source_hi": "न्यूज डेस्क, अमर उजाला, कोटा",
+        "text": "स्कूल प्रशासन ने बताया कि मिड‑डे मील की सामग्री स्थानीय आपूर्ति केंद्र से प्राप्त हुई थी, पर प्रमाणपत्र अभी उपलब्ध नहीं।"
       }
     ],
     "general": false,
-    "headline": "राजस्थान में सरकारी स्कूल के मिड‑डे मील में खाद्य सुरक्षा की चूक, 27 बच्चों को हुआ स्वास्थ्य संकट",
+    "headline": "कोटा के सरकारी स्कूल में मिड‑डे मील से 27 बच्चों की तबीयत बिगड़ी, जांच का आदेश",
     "id": "044a7b7c3b0a",
     "key_facts": [
       {
@@ -352,34 +374,42 @@
         "evidence_ids": [
           1
         ],
-        "text": "बच्चों को उल्टी, दस्त, पेट दर्द और चक्कर की शिकायत हुई; 14 बच्चों को अस्पताल ले जाया गया, 4‑5 बच्चे भर्ती हुए।"
+        "text": "14 बच्चों को अस्पताल ले जाया गया, 4‑5 बच्चे भर्ती हैं।"
+      },
+      {
+        "evidence_ids": [
+          0,
+          1
+        ],
+        "text": "स्कूल प्रशासन ने कहा कि भोजन स्थानीय आपूर्ति केंद्र से आया, पर प्रमाणपत्र उपलब्ध नहीं।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "राज्य के मंत्री ने इस घटना की जांच का आदेश दिया।"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "जांच के आदेश के बाद भी अभी तक कोई आधिकारिक रिपोर्ट या कारण नहीं बताया गया।"
+        "text": "राज्य स्वास्थ्य विभाग ने प्राथमिक जांच के लिए स्वतंत्र टीम गठित करने का प्रस्ताव रखा, पर सदस्यों की सूची अभी जारी नहीं हुई।"
       }
     ],
     "newest_evidence_at": "2026-08-25T01:17:37+00:00",
-    "severity": 7,
+    "severity": 8,
     "sources": [
       {
         "outlet": "",
-        "summary": "",
+        "summary": "जंटा से रिश्ता ने बताया कि 27 बच्चों को मिड‑डे मील के बाद बीमारियों का सामना करना पड़ा और मंत्री ने जांच का आदेश दिया।",
         "title": "सरकारी स्कूल में मिड-डे मील खाने से 27 बच्चे बीमार, मंत्री ने जांच के आदेश दिए",
         "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPck9kUkp6aWVQXzg2cmFiVTZoME9XcTVJNldpZDIzcmYtUnQzSXQ3ZzdoajkxUXZBX2h4RW9jMEg5YVJSWnpzVHdsWW9lZnc3Tm1JVFpIc1VoRmQwUkx2MzBJN05jRExXSUxjamxfd2RqOXRZc2M3azZsdS1udkZJUTc4Y3llSzRELWg5ZlN3ZWtDSWd6MVFXWlhhRWxLS0hFWTdWVUMtMjVRcFA1M2VyUUVYNXZKek5RU1dKZllRWWVrSzI4TXFVZ0RrQ2oxUElrMGdOUGFJejTSAd4BQVVfeXFMTjdsc3NSbU4yLWc3OWVLbTUyUUZxckhJRkVWRjRKenN0ejAyRGljVEdiUkdDZV9VSi1MdE9IUnpkZFlLSTF2aDVLU05OaldmQ194MmZobXBRQWxfOEVtWnFBenhqdnhaOVZ2bWJ1SUx0cGdlRkEzdlAwLXpXOFMwdXp4YU9OVWJzbV83WDhqdXZ0VnVKTzVIaHVwSVVIcGYtMlpwS2dGNXI2enVZUFF4b1V1SkwwYjlIT0R1RXpXamlPdWtNREV0bm1WOXdIN3M2SjM1ZTlDTFkxelVaeG93?oc=5",
         "when": "25 अगस्त, सुबह 6:47 बजे"
+      },
+      {
+        "outlet": "न्यूज डेस्क, अमर उजाला, कोटा",
+        "summary": "",
+        "title": "अमर उजाला ने रिपोर्ट किया कि कोटा के सरकारी स्कूल में मिड‑डे मील के बाद 27 बच्चों को उल्टी, दस्त आदि लक्षण…",
+        "url": "https://www.amarujala.com/rajasthan/rajasthan-27-children-fell-ill-after-eating-the-mid-day-meal-in-kota-4-5-have-been-hospitalized-2026-08-24",
+        "when": "24 अगस्त, सुबह 6:26 बजे"
       }
     ],
     "started_at": "2026-08-25T01:49:56.580130+00:00",
-    "what_next": "आगामी दो हफ्तों में मंत्री द्वारा आदेशित जांच रिपोर्ट की प्रस्तुति और स्वतंत्र निरीक्षण टीम की नियुक्ति पर नज़र रखनी होगी।",
+    "what_next": "अगले दो हफ्तों में स्वतंत्र जांच टीम की रिपोर्ट और मंत्री द्वारा आदेशित विस्तृत जांच के निष्कर्षों पर नज़र रखें।",
     "words": [
       "अस्पताल",
       "आदेश",
@@ -413,7 +443,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-08-25T04:00:07.103210+00:00",
+    "fetched_at": "2026-08-25T04:51:04.904535+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -432,38 +462,31 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "हाईकोर्ट ने शिक्षा, स्वास्थ्य और सुरक्षा के क्षेत्र में नई नीतियों की घोषणा की।",
-      "title": "जेन-जी से जेन-बीटा तक: राजस्थान हाईकोर्ट ने शिक्षा, स्वास्थ्य और सुरक्षा के लिए कड़े कदम उठाए",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWml1dUI2ZWh3VXVyRjlmMXg4ajdCWVd5QkFvbU9qeUNFQl93NmhoQkU2emdZc3VQY2pTa1puanplVGJSTHhqNmU5TUlZaDZ3Q1F6V09nQVpsazZwaXlpUkN5cXM1M1JoN3c0X0dSOFhNNE9NbDd4UzhnV2lkT25NbnF1ZVRXQmNRX2Vzel9sUEZvdmRrY2N2RnkzdEhKTUtjZUxiYzZkcjhyUTA4QkpRQk91eXd2WnFEVTZpcUdsdw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "एबीपी न्यूज़",
+      "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
       "summary": "",
-      "title": "एक स्कूल में चोरी की घटना में चोरों को सीसीटीवी कैमरों ने पकड़ा।",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMGdBS1gtbUxfd3hSZU01YTJKVW84TENWWU9CaU44U1M5WXlZQThNejltRDlLQWZuRlFyeEVVVUxWQks0V01SWDlUaVFIQzlNVEZUa2ZSaGVBM3RDLVJVVTNsZmdBS0NPUjBXMWVhb0xpMVNMMllMOXRCZDhoQUpJb0hDWVIzaWlORmVPMjM2WUhyU1R0bnBNbE5qa1dsdlY0ZmxlOWc4NjhJR0gw0gGyAUFVX3lxTE02cmItV0Y5ZlhDTms1X1hCcGFGUU9JNWs0Q0EtQVhQZDJaZjF5VnF1dWNzS3JmSGM4RGZSVEZJLUhPakZCZHRNdF9iMHJBbm9KTHVpYU1mZS1pS3VHa29BaGhyT0x3S0d5Y29icHZXbGRKS2hZYVIwQmJ6dWVNSUFJNE5pS2FKcXZNUVpuUlhwUl9XZGcwZTQ2RGVrYUNmRWZfb1ZzY2NPNkdWTG1VR0xuUkE?oc=5",
+      "title": "हाईकोर्ट ने जयपुर में 22 गोदाम‑बी2 बाईपास तक के 310 अतिक्रमण हटाने का निर्देश दिया।",
+      "url": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-hc-orders-jda-to-remove-310-encroachments-along-6-km-road-in-jaipur-2026-08-25",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "कोटा और जयपुर में भारी बारिश और तापमान में गिरावट की सूचना।",
+      "title": "कोटा, जयपुर में सुबह से झमाझम बारिश, तापमान गिरा: आज 17 जिलों में अलर्ट; भरतपुर सहित कई जिलों में 4 इंच तक ...",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZmw2X0d3ekRxbk1VMVRNdG94V3ZpeWlqNWNfMnRORndwelR0dC1kbGx5X042dTlObXRUV2dqYXRpUzRtZW5BWm5Rd3Jud1JacDIwLVc5bjdPcmZrSHh2S2p6MDhBQjZJbkVoZEZFNThLeWxpeHpyMFNSNl9FM0Z2U3N2Rll6cjU2a1d1U1N5SmZPcnFlVVlxMXlib1pJbjA2azk2MEJqQndSeVludjhTb29PRzBOSmxwWFFva1hBanYtZDVfYXprQUc5Z9IB0AFBVV95cUxNWlhwaVVmaG9BUlM1S1lSWWExdjBjTWpGSjNndXU2RFRidTB1UDZLWW4xRDJJWTRBaTZLMEtYaHFoeXBHYl9lTVIyZnl3N0V6UnNnZnVmaTVQSFFuZUVGVHZYbGpSZU81NXZ4cmhJb1lScTFBcXZJOS1hRlBFa09LMHhCN1Y1R04yYnlfblNvVUV5WmpkWWo4d2M4aHBwNENZUVpnM0stcm80V1JpS1luMUpqTXRKMUx6ek1CbS1vSFd0emxpVnV5Y0Nsb0NjN3Ra?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "ड्रग विभाग ने जयपुर में दवा दुकानों के खिलाफ बड़ी कार्रवाई की।",
+      "summary": "ड्रग विभाग ने जयपुर में दवा दुकानों के खिलाफ कार्रवाई की।",
       "title": "जयपुर में दवा दुकानों पर ड्रग विभाग की बड़ी कार्रवाई, 1 का लाइसेंस रद्द, 4 मेडिकल स्टोर 30 दिन के लिए सस्पेंड",
       "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPS0U3WjFadlRCM3puX09hampneTI1MjYyTTZRNi1SMHN1eXJ0V212Mm1ORW1zSTdzb1BZbnN2N3hDWmlReFJMX0VnZmhISlI2VTFNNVcwLWlfYUFscHZWMDg5YkhCWWRTbklONkYxTTRRRm5OS2tEeTVNU1V4b1prb1NPVkZUZWtSSDNzZ3NqdFdVOGk4OV9wLVJ1WFoyYmhWMGZFMC0zN0pjU3ZybGZJekZ1bEN6d3RBOFEtR3NjczdxY2VpaUw1ZkN1SXVNZlRYMXVvdjJPWDRiRTZWM3VUbll0TjJCakhWS0pn0gHrAUFVX3lxTE9LRTdaMVp2VEIzem5fT2Fqamd5MjUyNjJNNlE2LVIwc3V5cnRXbXYybU5FbXNJN3NvUFluc3Y3eENaaVF4UkxfRWdmaEhKUjZVMU01VzAtaV9hQWxwdlYwODliSEJZZFNuSU42RjFNNFFGbk5La0R5NU1TVXhvWmtvU09WRlRla1JIM3Nnc2p0V1U4aTg5X3AtUnVYWjJiaFYwZkUwLTM3SmNTdnJsZkl6RnVsQ3p3dEE4US1Hc2NzN3FjZWlpTDVmQ3VJdU1mVFgxdW92Mk9YNGJFNlYzdVRuWXROMkJqSFZLSmc?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "महिलाओं ने सांस्कृतिक विरासत संरक्षण के लिए रैली आयोजित की।",
+      "summary": "सांस्कृतिक विरासत बचाने के लिए महिलाओं द्वारा आयोजित जन आक्रोश रैली।",
       "title": "सांस्कृतिक विरासत बचाने को जन आक्रोश रैली, महिलाएं नेतृत्व करेंगी",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcUY0VHEwazh1VXg2MGVKN0xEeFpZNXdnLUlXbjhPdWlXZlh3ZWlFV3JiS2twWjlfM3pCbUh2U3NLa05OellMaVZCVlA2NE02b0FHazM5V3dpQkh2NHFnYnN5aVF0RzBON19BcjZxQ091alhxREVKZ3ZPcDhuTHBDTGZpWW80bTVJbHZlTDNwNkpSSVdqRTl3Wm53YVVTRXJKR3hQbUJKZl96eWR6LW5mQ2g3dS1Mc0prbGNoRG9zd9IBxAFBVV95cUxNbzVzZVJubUo4dVZBOVdqTFBPSk1ldVFtQ2xBdldmbENqenozT2ZkN2VydFlJakZYUkZsMWx3VFdDQ0dLaXNSUlhkaU5ZSkR5S0JpeVh5emFsS0FhRUtXU05IU1g5TEFKX1JnT213RWhacElhSGQzdnVFaV8tU1lUMkVXUUlDZG9OTmdDN0VLdWZidGxTUUJnX2lybjZNeWR4U2YxRWpnRV9qYTVWQ0Jwd1VVcHhEX3I3azBaQUdydlV1RW9q?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "राजस्थान के कई हिस्सों में भारी बारिश और जलभराव की समस्या।",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdzlmLWt2aVFqczNPbWpJWnNCSEs2aF9SazRfRGZ5RTQxZG5QeWl4MWlua1RTZEV6UHBySVlLd2FfUE1CS19JdW8wV1d0NWd1ai1GcWx3ekFKQWF6MFU1QmlkeE92WEFVd1I5UkcxczBxVHhjVV94YnFkdnNXUVp1STZBcVp6LUpMQW9BZ0ZGV2N2bHc1MDZVOGZpQXk1NnZkSkJoenVrc091QU9KZXh5RHA2M23SAbQBQVVfeXFMTnc5Zi1rdmlRanMzT21qSVpzQkhLNmhfUms0X0RmeUU0MWRuUHlpeDFpbmtUU2RFelBwcklZS3dhX1BNQktfSXVvMFdXdDVndWotRnFsd3pBSkFhejBVNUJpZHhPdlhBVXdSOVJHMXMwcVR4Y1VfeGJxZHZzV1FadUk2QXFaei1KTEFvQWdGRldjdmx3NTA2VThmaUF5NTZ2ZEpCaHp1a3NPdUFPSmV4eURwNjNt?oc=5",
       "when": ""
     }
   ],
@@ -995,6 +1018,7 @@
     "23887df074fe": "2026-08-24T17:43:43.458114+00:00",
     "238d25ef3d36": "2026-08-19T11:14:22.293681+00:00",
     "23a48afdb1ad": "2026-08-21T23:35:50.790671+00:00",
+    "23a7b7dc1b8f": "2026-08-25T04:51:04.904535+00:00",
     "23bbdd3f19c5": "2026-08-24T15:53:36.076398+00:00",
     "23c064028678": "2026-08-24T22:41:16.409321+00:00",
     "23dfa69682ab": "2026-08-22T12:58:19.632575+00:00",
@@ -1069,6 +1093,7 @@
     "284c4f411a39": "2026-08-23T08:45:43.753768+00:00",
     "285d39868d8a": "2026-08-20T10:45:02.447628+00:00",
     "289a8d5a2adc": "2026-08-21T13:08:26.882882+00:00",
+    "28a59489ccb3": "2026-08-25T04:51:04.904535+00:00",
     "28caa1512e66": "2026-08-21T18:53:14.387938+00:00",
     "28e2501e0e98": "2026-08-24T11:42:01.376321+00:00",
     "28e61c33cdc6": "2026-08-24T15:53:36.076398+00:00",
@@ -1170,6 +1195,7 @@
     "2e54449968bb": "2026-08-21T09:50:27.636740+00:00",
     "2e74fc5c064b": "2026-08-19T07:51:21.120954+00:00",
     "2e7a6cd133f8": "2026-08-23T09:39:46.520138+00:00",
+    "2e80d6bd0e4c": "2026-08-25T04:51:04.904535+00:00",
     "2e8661d2ea80": "2026-08-21T10:44:33.374441+00:00",
     "2ea4cb8ba61e": "2026-08-24T19:40:54.093186+00:00",
     "2ea77d2516ef": "2026-08-21T01:55:41.272823+00:00",
@@ -1184,6 +1210,7 @@
     "2ef9b029dca2": "2026-08-21T09:50:27.636740+00:00",
     "2efc266ce82f": "2026-08-21T04:51:28.453316+00:00",
     "2f0381d90da6": "2026-08-21T14:39:08.497337+00:00",
+    "2f09aa6baa12": "2026-08-25T04:51:04.904535+00:00",
     "2f11bc4bd293": "2026-08-21T07:05:06.241652+00:00",
     "2f16769b9e1e": "2026-08-21T01:55:41.272823+00:00",
     "2f21ea5bee90": "2026-08-21T13:57:32.864210+00:00",
@@ -1210,6 +1237,7 @@
     "312c1402a6a2": "2026-08-25T04:00:07.103210+00:00",
     "313e076125ce": "2026-08-18T05:42:19.485509+00:00",
     "314b0e4544c6": "2026-08-19T21:40:31.973431+00:00",
+    "314d59d9915b": "2026-08-25T04:51:04.904535+00:00",
     "3152a0bc9143": "2026-08-24T11:42:01.376321+00:00",
     "315bd8817523": "2026-08-18T10:44:46.228634+00:00",
     "316086479e57": "2026-08-23T09:39:46.520138+00:00",
@@ -1604,6 +1632,7 @@
     "4afdc581b7e3": "2026-08-21T13:57:32.864210+00:00",
     "4b0d4abddd8c": "2026-08-18T10:44:46.228634+00:00",
     "4b2bb452d641": "2026-08-23T14:36:28.563740+00:00",
+    "4b3ebf5ff74a": "2026-08-25T04:51:04.904535+00:00",
     "4b5846998d2f": "2026-08-18T17:39:21.454129+00:00",
     "4b5f02eddb18": "2026-08-20T09:48:27.145050+00:00",
     "4b85485363fd": "2026-08-24T18:57:49.501844+00:00",
@@ -1725,6 +1754,7 @@
     "53375b9822a0": "2026-08-21T18:53:14.387938+00:00",
     "534ed8327844": "2026-08-24T09:02:03.092648+00:00",
     "53613dd0734e": "2026-08-22T17:33:51.589330+00:00",
+    "536792be3e75": "2026-08-25T04:51:04.904535+00:00",
     "5375e61e234a": "2026-08-24T10:50:39.261502+00:00",
     "538caaff2fbf": "2026-08-19T14:53:19.640232+00:00",
     "53a0de4b3a86": "2026-08-19T01:50:49.860991+00:00",
@@ -1753,6 +1783,7 @@
     "553f791c5c22": "2026-08-21T18:53:14.387938+00:00",
     "554414fb289b": "2026-08-23T20:36:41.863306+00:00",
     "5559d1746dc3": "2026-08-21T04:51:28.453316+00:00",
+    "55754101d465": "2026-08-25T04:51:04.904535+00:00",
     "558022ff83b3": "2026-08-21T05:46:29.873838+00:00",
     "5580406fd050": "2026-08-20T09:48:27.145050+00:00",
     "558c169130a5": "2026-08-22T13:42:08.974906+00:00",
@@ -1907,6 +1938,7 @@
     "60380aa68dc1": "2026-08-20T07:54:37.594671+00:00",
     "6039e979a4a6": "2026-08-25T04:00:07.103210+00:00",
     "6077063bd7b1": "2026-08-22T06:57:14.556128+00:00",
+    "608e518b5f2a": "2026-08-25T04:51:04.904535+00:00",
     "60b793f66da9": "2026-08-19T09:47:07.567137+00:00",
     "60bb005aa0f3": "2026-08-22T17:33:51.589330+00:00",
     "60bcd6a95820": "2026-08-18T13:05:29.933086+00:00",
@@ -2039,6 +2071,7 @@
     "69f7aacc2dd0": "2026-08-21T08:55:26.994573+00:00",
     "6a02840263f4": "2026-08-18T19:37:52.643807+00:00",
     "6a04e1bfc571": "2026-08-21T13:57:32.864210+00:00",
+    "6a0acb568267": "2026-08-25T04:51:04.904535+00:00",
     "6a19478eeafc": "2026-08-24T14:57:29.996810+00:00",
     "6a1eafcb0039": "2026-08-24T05:50:51.564075+00:00",
     "6a349ecf5b5e": "2026-08-18T13:05:29.933086+00:00",
@@ -2900,6 +2933,7 @@
     "a4446a14c49b": "2026-08-23T01:57:48.428434+00:00",
     "a44cd053ee6a": "2026-08-22T17:33:51.589330+00:00",
     "a458a6055ab2": "2026-08-21T16:49:15.660316+00:00",
+    "a4601e9cfa46": "2026-08-25T04:51:04.904535+00:00",
     "a47598e512cc": "2026-08-20T18:56:46.556561+00:00",
     "a475c8b2c9db": "2026-08-23T01:57:48.428434+00:00",
     "a485aff73e45": "2026-08-18T11:37:08.720926+00:00",
@@ -2929,6 +2963,7 @@
     "a626932c739e": "2026-08-20T13:58:07.170065+00:00",
     "a63410abb04d": "2026-08-18T07:01:22.347998+00:00",
     "a639cc2d1103": "2026-08-22T17:33:51.589330+00:00",
+    "a63a087677bb": "2026-08-25T04:51:04.904535+00:00",
     "a63cb341fdf2": "2026-08-19T14:53:19.640232+00:00",
     "a6476e2b1d13": "2026-08-18T13:54:47.293391+00:00",
     "a64f7b32bbd0": "2026-08-20T17:42:54.388060+00:00",
@@ -3004,6 +3039,7 @@
     "ab3912eeda4e": "2026-08-24T10:00:46.924819+00:00",
     "ab416accecf1": "2026-08-23T09:39:46.520138+00:00",
     "ab4e78f56b53": "2026-08-20T09:48:27.145050+00:00",
+    "ab5237143cd7": "2026-08-25T04:51:04.904535+00:00",
     "ab5313b5db47": "2026-08-22T17:33:51.589330+00:00",
     "ab58b8337688": "2026-08-25T04:00:07.103210+00:00",
     "ab6d40a4df58": "2026-08-19T07:51:21.120954+00:00",
@@ -3242,6 +3278,7 @@
     "bb90fa705b7e": "2026-08-23T11:33:04.723418+00:00",
     "bbd274f3656c": "2026-08-23T10:37:38.859889+00:00",
     "bbdf68b080fc": "2026-08-20T07:54:37.594671+00:00",
+    "bbe039d8ce49": "2026-08-25T04:51:04.904535+00:00",
     "bbed48d3acc7": "2026-08-18T07:01:22.347998+00:00",
     "bc02039511b8": "2026-08-19T03:58:12.112446+00:00",
     "bc095c0e0773": "2026-08-21T09:50:27.636740+00:00",
@@ -3972,6 +4009,7 @@
     "ecc5d26a9650": "2026-08-22T12:58:19.632575+00:00",
     "eccfbc84aada": "2026-08-19T20:46:10.591691+00:00",
     "ecf52bac4bc8": "2026-08-22T16:38:00.973375+00:00",
+    "ecf72e670f26": "2026-08-25T04:51:04.904535+00:00",
     "ed0ce512814f": "2026-08-21T03:14:28.373814+00:00",
     "ed0ce87001d9": "2026-08-24T13:10:50.388244+00:00",
     "ed0dd1ffd2f0": "2026-08-24T10:50:39.261502+00:00",

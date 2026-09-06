@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-09-06T21:19:11.540234+00:00",
-  "feed_hash": "63d6b95457a77db2",
+  "checked_at": "2026-09-06T23:50:34.725469+00:00",
+  "feed_hash": "f72db206b0ad74a3",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 141,
+      "ok": 142,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 195,
+      "ok": 196,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 195,
+      "ok": 196,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 195,
+      "ok": 196,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 141,
+      "ok": 142,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 137,
+      "ok": 138,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 141,
+      "ok": 142,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-06T21:19:11.540983+00:00",
+      "last_ok": "2026-09-06T23:50:34.725915+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "zee-raj": {
@@ -283,150 +283,105 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-09-06T21:19:11.540234+00:00",
+  "generated_at": "2026-09-06T23:50:34.725469+00:00",
   "last_snapshot_date": "2026-09-06",
   "lead": {
     "accountability_questions": [
-      "नगरपालिका की जल आपूर्ति विवाद पर कार्रवाई में देरी का कारण क्या है?",
-      "जेडीए को इस भूमि विवाद में किस हद तक हस्तक्षेप करना चाहिए?",
-      "पुलिस द्वारा मांगी गई 10‑दिन की समय सीमा को कैसे मान्य किया जाएगा?",
-      "क्या नागरिकों के विरोध को रोकने या समाधान करने के लिए कोई विशेष योजना तैयार की गई है?"
+      "राज्य विद्युत विभाग ने धनाऊ में अघोषित बिजली कटौती का कारण क्या बताया है?",
+      "क्या विभाग ने मोदरान में दो दिन से चल रही कटौती को समाप्त करने के लिए कोई समय‑सारिणी जारी की है?",
+      "विद्युत विभाग की नियमित सप्लाई सुनिश्चित करने की जिम्मेदारी किस विभागीय स्तर पर है?",
+      "कटौती के दौरान प्रभावित क्षेत्रों को वैकल्पिक ऊर्जा समाधान प्रदान करने की योजना क्या है?"
     ],
     "against_state": true,
-    "analysis": "6 सितंबर को जयपुर में चार महिलाएँ और दो पुरुष जल टंकी पर चढ़कर नगरपालिका की कार्रवाई न होने पर विरोध प्रदर्शन कर रहे थे। दैनिक भास्कर के अनुसार, प्रदर्शनकारियों ने जेडीए की निष्क्रियता और नगरपालिका की अकार्यक्षमता को जिम्मेदार ठहराया, जबकि पुलिस ने कार्रवाई के लिए 10 दिन का समय मांगा। इस घटना से यह स्पष्ट है कि जल आपूर्ति के विवाद पर प्रशासनिक जवाबदेही नहीं हो रही, जिससे नागरिकों को असहाय महसूस हो रहा है। अब यह सवाल उभरा है कि नगरपालिका और जेडीए कब तक इस मुद्दे को सुलझाएंगे और क्या पुलिस की 10‑दिन की समय सीमा को वैध माना जाएगा।",
-    "beat": "inaction",
+    "analysis": "दैनिक भास्कर की रिपोर्टों के अनुसार, धनाऊ क्षेत्र में गर्मी के मौसम में अघोषित बिजली कटौती ने घरों और दुकानों का काम ठप कर दिया है, जबकि मोदरान में दो दिन से ऐसी ही स्थिति जारी है। दोनों क्षेत्रों में नियमित सप्लाई की मांग की जा रही है, परंतु विभाग ने कोई स्पष्ट कारण या समाधान नहीं बताया। अब तक विभाग की ओर से कोई आधिकारिक बयान नहीं आया है, जिससे जनता का भरोसा टूट रहा है और प्रशासनिक जवाबदेही पर सवाल उठ रहे हैं।",
+    "beat": "powercuts",
     "developments": [
       {
-        "at": "2026-09-06T15:10:12+00:00",
-        "date_label": "6 सितंबर, शाम 8:40 बजे",
-        "key": "1466557a930f",
-        "source_hi": "भास्कर इंग्लिश",
-        "text": "जल टंकी पर विवाद भूमि अधिकारों से जुड़ा है, जिससे स्थानीय लोगों को पानी की कमी का सामना करना पड़ रहा है।"
+        "at": "2026-09-06T21:45:25+00:00",
+        "date_label": "7 सितंबर, रात 3:15 बजे",
+        "key": "1f250b43da4c",
+        "source_hi": "दैनिक भास्कर",
+        "text": "दैनिक भास्कर ने धनाऊ क्षेत्र में अघोषित बिजली कटौती की विस्तृत रिपोर्ट प्रकाशित की।"
       },
       {
-        "at": "2026-09-06T14:49:51+00:00",
-        "date_label": "6 सितंबर, शाम 8:19 बजे",
-        "key": "fc862d3fbfd8",
+        "at": "2026-09-05T00:00:00+00:00",
+        "date_label": "5 सितंबर, सुबह 5:30 बजे",
+        "key": "968ad21cbb64",
         "source_hi": "दैनिक भास्कर",
-        "text": "दैनिक भास्कर ने रिपोर्ट किया कि जलते हुए 4 महिला और 2 पुरुष ने नगरपालिका की कार्रवाई न होने पर विरोध किया।"
-      },
-      {
-        "at": "2026-09-06T14:49:51+00:00",
-        "date_label": "6 सितंबर, शाम 8:19 बजे",
-        "key": "3511446cb59a",
-        "source_hi": "दैनिक भास्कर",
-        "text": "स्रोत ने बताया कि जलते हुए समूह ने टीम को कार्रवाई न करने के लिए जिम्मेदार ठहराया।"
-      },
-      {
-        "at": "2026-09-06T14:49:51+00:00",
-        "date_label": "6 सितंबर, शाम 8:19 बजे",
-        "key": "95ddbb73e714",
-        "source_hi": "दैनिक भास्कर",
-        "text": "पुलिस ने 10‑दिन की समय सीमा के भीतर कोई ठोस कदम नहीं उठाया।"
-      },
-      {
-        "at": "2026-09-06T14:49:51+00:00",
-        "date_label": "6 सितंबर, शाम 8:19 बजे",
-        "key": "f7ed10bf9484",
-        "source_hi": "दैनिक भास्कर",
-        "text": "जेडीए ने अभी तक जल टंकी के विवाद पर कोई आधिकारिक बयान नहीं दिया।"
+        "text": "दैनिक भास्कर ने मोदरान क्षेत्र में दो दिन से चल रही अघोषित बिजली कटौती की सूचना दी।"
       }
     ],
     "general": false,
-    "headline": "जेडीए और नगरपालिका की कार्रवाई में देरी से जलते हुए टंकी पर चढ़े नागरिकों का विरोध",
-    "id": "df3dbd941ce7",
+    "headline": "राज्य विद्युत विभाग की अघोषित बिजली कटौती से धनाऊ और मोदरान में जनता असहाय",
+    "id": "e120ec06484a",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
+          0
+        ],
+        "text": "धनाऊ में अघोषित बिजली कटौती से घरों और दुकानों का काम ठप हो गया।"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "धनाऊ में लोग नियमित सप्लाई की मांग कर रहे हैं।"
+      },
+      {
+        "evidence_ids": [
           1
         ],
-        "text": "चार महिलाएँ और दो पुरुष जल टंकी पर चढ़कर विरोध किया।"
+        "text": "मोदरान में दो दिन से अघोषित बिजली कटौती जारी है।"
       },
       {
         "evidence_ids": [
-          1,
-          2
+          1
         ],
-        "text": "प्रदर्शनकारियों ने नगरपालिका की कार्रवाई न होने को मुख्य कारण बताया।"
-      },
-      {
-        "evidence_ids": [
-          1,
-          2
-        ],
-        "text": "पुलिस ने कार्रवाई के लिए 10 दिन का समय मांगा।"
-      },
-      {
-        "evidence_ids": [
-          1,
-          2
-        ],
-        "text": "जेडीए की कार्रवाई से प्रदर्शनकारियों में नाराजगी थी।"
+        "text": "मोदरान के ग्रामीणों ने भी नियमित सप्लाई की मांग की है।"
       }
     ],
-    "newest_evidence_at": "2026-09-06T15:10:12+00:00",
-    "severity": 7,
+    "newest_evidence_at": "2026-09-06T21:45:25+00:00",
+    "severity": 6,
     "sources": [
       {
-        "outlet": "भास्कर इंग्लिश",
-        "summary": "",
-        "title": "भास्कर इंग्लिश ने बताया कि जल टंकी पर चढ़े 4 महिलाएँ और 2 पुरुष नगरपालिका की निष्क्रियता के खिलाफ विरोध कर…",
-        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNERhTk1Bay12eHhMcUdudnJkLS1mdEhXU1RHYTF5aDhLUFNtNnhqWnF6Tk1kYm0xczBLd1RwYU5aZGNxQzZCNlFKdl9pd3Y4YVlrSXRncXhHV2UyQ0ZBdVhsZ19ObmZiUmVxZ3JDRmlPbEZrcnFLNi1nbDhGN2lfdktMV3ZWZEt2WE13clV0UVRWYlhkbk9yNHpEUUVSb21kZHhMRnNWYzdnUUp5bTU1bGNCRW4xVWh5cUh3VHVkZ2hPSWtJYmJaek5LQkHSAcwBQVVfeXFMTTREYU5NQWstdnh4THFHbnZyZC0tZnRIV1NUR2ExeWg4S1BTbTZ4alpxek5NZGJtMXMwS3dUcGFOWmRjcUM2QjZRSnZfaXd2OGFZa0l0Z3F4R1dlMkNGQXVYbGdfTm5mYlJlcWdyQ0ZpT2xGa3JxSzYtZ2w4RjdpX3ZLTFd2VmRLdlhNd3JVdFFUVmJYZG5PcjR6RFFFUm9tZGR4TEZzVmM3Z1FKeW01NWxjQkVuMVVoeXFId1R1ZGdoT0lrSWJiWnpOS0JB?oc=5",
-        "when": "6 सितंबर, शाम 8:40 बजे"
+        "outlet": "दैनिक भास्कर",
+        "summary": "दैनिक भास्कर ने 7 सितंबर को रिपोर्ट किया कि धनाऊ में अघोषित बिजली कटौती से जनता असहाय है और नियमित सप्लाई की मांग कर रही है।",
+        "title": "धनाऊ क्षेत्र में अघोषित बिजली कटौती से लोग परेशान: गर्मी में घरों और दुकानों का काम ठप, नियमित सप्लाई की मांग",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZ0psdEVFTlBzRGk3dXdCdnJubXgzQ1J1Ykt0SE1BTUhVdldWNURib3ZWdV9LaTllNE9MNklIejFTQXFkQXNTN1M4Ym4wTE1CWGgxYmI5Z1d4NTNHMWFjMEI0a2t0eUszSndmdHFVTDI2STBkZEpTelB3MHRjR1N4eVV2NTZ1NW1ZbXdPbFV3TnFQeGJ3MU4tQnd0OE9qVFdJNEVzRWNWWk5uUDJheGNlRUx1RE5yaGM4R3VFTnYyUS1KbTdicW1ienpn0gHPAUFVX3lxTFA4NTZGWUJHbjh4d1VGR0JYOWFncWpYbF9NOTJyUzFINVdzU3JUaHA4WWZDYlVSNnpwdXdpY05KTGg2WEdKVFdoenkzbC1BY3gwNk9LekplbmQ3cGFlQjVNTWl3bklCM2I1aUM4cHpnSGpNRV9lVlk0RkpsamZvYVh0M3lyZWd4bEFwak1wckktZXpWQ2J6Q3FsT05oR1VCZ0VQS0JKdlVxdWV2QUI5eTBFNGY2STQwY0VCS244WDNUUE9heEx4VHh3NGRQZFpFaw?oc=5",
+        "when": "7 सितंबर, रात 3:15 बजे"
       },
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने रिपोर्ट किया कि जेडीए की कार्रवाई न होने से प्रदर्शनकारियों में नाराजगी थी और पुलिस ने 10 दिन का समय मांगा।",
-        "title": "प्लॉट का पजेशन नही मिला, टंकी पर चढ़े लोग 6-लोग: 4 महिला, 2 पुरुष जेडीए की कार्रवाई से नाराज; पुलिस ने 10 दि...",
-        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPb1ZjQzNHdFNsR2JYc25VemJUb0ZaeDdDMjZOMlJuenp0UmpvTXRJSHlFZU5zYWtabkNuX1c1VkRkeHF5elJKQnA1OG1LbWlLV2FjbWJ4aVJzOVBMdUg5WkNTamJQMGwzVnJiQUY5N0dvZ2hYam5xOGVBVnpOUHhlTzJMX3E0aTNvclBGczZiZi13Y2RyMVMtUFVOLWYtakV4OHNzckpsaUV5NklGVGlfTHRoamlyRm9mQjZ6bWNBdGwxTTFybE1xdXN0NS3SAdIBQVVfeXFMTkFXMk5EaTEtZnRFTmM2VmRiM254bjhUZUt4VjFISm8teUxNMUkzYWxIR1ZaZnJRaHI4S0x5UVY1OUlPa0g4aHBDclljV3dZMUJNaVd5MEtodW5CVkFIZEswQXhmRVZJRHNUNXhGM3NpWE9jM2lkUklUWGw1NzJyaWRQLWp3eW9LaFl1QmVMOFBMSnQ1Xy1ZZXJpekxNSUdBQ1lobnBJQTVTelNRQ1BBUEo4cFZ0em9tb0dtdjBPR3pZcVVGOWh2Q3E2TGhCLTAwQ0tB?oc=5",
-        "when": "6 सितंबर, शाम 8:19 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने दोहराया कि जेडीए की निष्क्रियता और पुलिस की 10‑दिन की समय सीमा विवाद का मुख्य बिंदु है।",
-        "title": "4 महिला, 2 पुरुष जेडीए की कार्रवाई से नाराज; पुलिस ने 10 दिन का समय मांगा",
-        "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVk40YllGWmFqdnJvQ2FEWjVsLTZPbjlFeUFBaHoxVjY4OHpLek4xZE5jVTF0LVZSSXhMVG1LZ0tLRDFZcUJKaG5fV3hrek83Zk51a3RqNlJGcUVQaFF6aHJHZGY1bldOdUczTGlkUl9COTlVUF9jelJBU1djcjlKOTI4ZkhUYmFOSVVfMjRsdjVQM2dCbUg5SUJUV01GVGlLaTZLTWNiNXUxcWhvVk92UDZ2QlladVJ6OFB1aW1ScVUxUmRwOFVGdHNKdGUxUHdMZi14Q0RqWG9Mbm9X?oc=5",
-        "when": "6 सितंबर, शाम 8:19 बजे"
+        "summary": "दैनिक भास्कर ने 5 सितंबर को बताया कि मोदरान में दो दिन से अघोषित बिजली कटौती चल रही है, जिससे ग्रामीणों को कठिनाई हो रही है।",
+        "title": "मोदरान क्षेत्र में दो दिन से अघोषित बिजली कटौती, ग्रामीण परेशान",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNM2V0bVlWNGtwZEh0QlRpM3l6M3dPSHgyb09MN2JiaWZxdEFmdDFzRnEwOFR2cTZ0M05HQXlBT0RtZWlfeC1KNDlMY25MZjlMa0ZFdzU0RnN2M0kxMDJBbkVWM2x5UVNXd0hmSmFOOFJiR09manZSWGp6VVl3dV8yR3V2Rl85eWtuaGRSaGFPcDUxMGk0bEFoeXVXMFBCSjloRG5sR0cwc2FVbC10WHJWUHVuSUo4UWlVMEdTdklvdHptNU11RzR4d0NuZktXS3VHTXNr0gHYAUFVX3lxTFBOaDNEX2F6NDlpVjJsRDhKdU90UHZUelZrMnpRNTFRWVF4X3ZzT1dyS2h2R2FHU0JYYkZMRnR4Tk1JUkxGaFRlTmZnS1BGZVdCQVYySTJWZHl1VmRYNG5yaFRKS0FOUElhcWZKNGt6YmVVWk1tYlNGM080amRMdW4yQUJ3MG95b3JBZDJxRVRpZEo1bk12SEttc0VabktvdkdRZ2I4dzlhSmR0YTRZdW9YMG5zbEtoa2Z4U28tM1d2TThpT0ZCNlI2V1NQTTVkVmxCbXVqYVFnVw?oc=5",
+        "when": "5 सितंबर, सुबह 5:30 बजे"
       }
     ],
-    "started_at": "2026-09-06T16:59:37.719186+00:00",
-    "what_next": "आगे 20 सितंबर तक नगरपालिका और जेडीए की आधिकारिक प्रतिक्रिया तथा पुलिस की 10‑दिन की समय सीमा के भीतर की कार्रवाई पर नज़र रखें।",
+    "started_at": "2026-09-06T23:50:34.725469+00:00",
+    "what_next": "आगे 10 सितंबर तक राज्य विद्युत विभाग के आधिकारिक बयान और संभावित सुधारात्मक कदमों की जाँच करनी होगी।",
     "words": [
-      "action",
-      "climb",
-      "dispute",
-      "four",
-      "lack",
-      "land",
-      "men",
-      "protest",
-      "rescue",
-      "tank",
-      "team",
-      "two",
-      "water",
-      "women",
-      "कार्रवाई",
-      "चढ़े",
-      "जेडीए",
-      "टंकी",
+      "अघोषित",
+      "कटौती",
+      "काम",
+      "क्षेत्र",
+      "गर्मी",
+      "ग्रामीण",
+      "घरों",
       "दिन",
-      "नही",
-      "नाराज",
-      "पजेशन",
-      "पुरुष",
-      "पुलिस",
-      "प्लॉट",
-      "महिला",
-      "मांगा",
-      "मिला",
+      "दुकानों",
+      "धनाऊ",
+      "नियमित",
+      "परेशान",
+      "बिजली",
+      "मांग",
+      "मोदरान",
       "लोग",
-      "समय"
+      "सप्लाई"
     ]
   },
   "models": {
-    "fetched_at": "2026-09-06T21:19:11.540234+00:00",
+    "fetched_at": "2026-09-06T23:50:34.725469+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -447,37 +402,44 @@
   "other_stories": [
     {
       "outlet": "",
-      "summary": "खास खबर, चुनाव संबंधी बहिष्कार की घोषणा।",
+      "summary": "खास खबर",
       "title": "जयपुर निकाय चुनाव 2026 : टिकट न मिलने से भड़का माली-सैनी समाज, सिविल लाइंस व किशनपोल में चुनाव बहिष्कार का ऐलान",
       "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOQmZldXJSeGtMUGxVQWR6SzRXbnJobDhicWxZWEE2eS1iTTZuQkF2Uko4NDNxdE5naWRWc2hKSkl3cHdGMFFQMWZQa1ZKNUhRM3VjTU1zSjZ6NlF4YVFSRHR4dFppR3d5d29CTUotUks3LXlDNVhhVHlrdF9CYVM4a3hLa2NiOVZ3S1lJRERxSldpNmluWW9XVnJWRnF6QXpGaVV0U1F4STZxWGZfOUZyN1dXS2VWWkxYT2pSc2s0dFJFUEktaDF6ZEpsZndQZjdTR1QwYThVUDhXSHBZb3kzVGVLY0dfendCblhpMlVtX3VFcGtmNmJKbXh0cTYtNTA?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "राजनीतिक नेता ने बुनियादी सुविधाओं की कमी पर सरकार को आलोचना की।",
-      "title": "ओवैसी ने जयपुर में बुनियादी सुविधाओं की बदहाली को लेकर राजस्थान सरकार पर निशाना साधा",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNQ0RBRjNTZk1udXRKRGJjTlZwX0wyTzB4cHZVNWMxaTFXZWlOdHFTMG9zV2laR3I1Uk9SX0NPdVR5T3NDSTFnSEp0M1kyc0p1aTRVZmdsaVg2MzU3ZG0zWTZSR3JFUHJpSno0aU9OMWtvRE4yYjg4M0FDV28tZW9DQXEzaHRmMjFfM1JXc2tTNzFWNGxpbUZLcHRIa0hMUnY2c1d4SVVaaXloZDNCRVFHRzdyZHBJNlQ1QTkxMFB4a3gtU05FVUpWd25xY295QdIB0wFBVV95cUxQSG9RRGhUWmI4X2ZFUUlrcmQteDllVjNzRG5Va25LLUtHOElUNDdNRm9kY1BRQktJRHRWNVRPT3dFRmpWQ0pwNFhOdldQc2xwZlFVVThuNjlCRjZCWTFYTFFqb0F3MjhQaU1oQm1BRVNBOVRUb19iMVBRT2s1akhtUnR5REVUNS13TGxqX1JlU2o2N0lBejlvcG9MUjJkVkRfUElucDE5QVFwOXlwQ3FocW5zVnR6b0VWVm1PbHl1Wk1WSFA1WnZrWnFWMlQ2TlVfYlRB?oc=5",
+      "summary": "",
+      "title": "खास खबर",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcmFESVRmSnFsOGVDVlF0aUpJanJra1M4VXprUE5fYXFpbmk3eENKTldBc1hmMVFrZlFXMTRwYUdieHNqUkFSNVNrT1kwR3ZuR0VKcUR1bXRKU1JfaElNR1RLeU5iSDU5UVBxRzRiUVFweGc4YjBXZmc4MWsyT1JHZF85andsck05Ni1DWWxGNEo1SWlKSVRONUxkWGk3aEx0QXpOTTd1X0k?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "आज तक",
+      "summary": "खास खबर",
+      "title": "एक ही मंच पर ओवैसी और बेनीवाल, जयपुर निकाय चुनाव को लेकर बढ़ी हलचल",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQUWgycHFnWnFndjhGakdxc09EOXhQWmJOaDdrSVlfN3lQQUx6ajJ6TzFWZzJTLVFyWm5sMDZqUXdYaER4RDBTeWNPSFhuenQ3ZzdJTjhlWkdzWFhUYk9RWmFNcnJkNHZuQU5FMWRqYU1yOHdyYUt2TWV3WXBscWVsYUdpMGNoMjgzMEloeDRVYTJ4MUMwUnZ4b010Tjg2Z2VHbzQtOGRhZkd6VENuQUpuMWRwMWUycGx2LUZtWm9iX0sxNVdCWkwxemkzYlFOQXB2QjBOVndkSGkwUdIB3wFBVV95cUxPTW03SDhyOERwQVEzcFVDUTRiRVVTRFdlYllpZWtHX3U4UEw3YjZtZEk0Z084d3I2akNMOVFZRHVwbERUeWFsb0hFaXhfLWM2eHhqdTczaS1jcE5SY2xyTWNIQVBXNWtUcHJFZ0NIcXJ1UE5lYWhRMDJUOXd5MGxLQWE4dEkwekd6akx0NjV1RlRXNEFoT193NFU5Mk5MblhORHVvRHF0S29WQk9DSmlkWkRKVnZwZFhRR2U2YVhQSHdYZzlIbG5heXdaOGZPWkVaVXpzbUpEd01CZVVnbl9Z?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "खास खबर",
+      "title": "जयपुर के दौलतपुरा का मामला: आज से बोली शुरू, रिसोर्ट के लिए 80 हेक्टेयर पहाड़ी नीलाम कर रहा रीको",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZVlYNTBncVd0eDF4TVdsT1dzS3FOOVBSaWZHNGRiWkMtQ0VDSGJaM3lrTmVjUW9EWWJWRW1UUl90WmRDR1VVOWtLYktmZUdMMTdvSFBwVnZidmpCM0ZBWTdVZFRlUzBMd2t0Rmc4cEdtSUtYNkl5amRsWmt0b0c3Yks4VkRGRVVNVHhEbkdia1B3WDhwLUQ1MkFzdGl0ZVXSAaQBQVVfeXFMTWlsU0FxWk42bzRweDBoajhaVmktNk1JZEVoVmszMmgyTXhRRnlVTzRyVlUtRHdHdHdTYUNCckpfUjd1SkNXTzJwUXFGVVN1V1NKWlB1R2pvYnFDY3dtb1lockZkaEVOUHY0c3ZZazBESmVBODdXbzVkQUF3cFNmczJHMHdtVnNpZ1lMYXBYZHdLSzNLVUtEYmp4WUhTMk1ObEFjLS0?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "सिल्वर की कीमतों की दैनिक रिपोर्ट।",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVTHI1T0l2Q0tZckQ5bHBsWEhJaFhHV3VLY0dvZHJqbGhkRE1DNEk3eFpzX29ZVGp0RV8xRXRWOEpzOFNxU3o1VDBrTDN0eU8tU0FPalliLUs1NERJTXUzMGVlVl84RUdUS2JDSVUwb1k1QVpn?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "एक युवक ने निर्माणाधीन इमारत से कूदकर आत्महत्या की।",
-      "title": "जयपुर में निर्माणाधीन इमारत की 13वीं मंजिल से कूदकर युवक ने की आत्महत्या",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOb0dVRVEyLXRIbmxTN19EV250amlpU2tWUHZsYVpaMjctRGczYzFMWFQ3dGtCRkhWWEFZUVh2ejhrRkRLSmlfMndaNVM4aW9CQ2dqTG9aSjJlN3RnR0JhMHVnNTVpLUdsMG94T2kzV3hfRVNVX3ZmYldOR0hUck1rbzJlRGllVk1TSFNVaGdHM2lNMzZfZHBUYzZRdW12QlUwVFR1X1U1SzF4dFd3elU5UDNKeHYzX2ZTWG9Dem9SYTNaOFZHdHN2NGVMdEY5MzVwempyQjluNmZVYXZEY2FHejVJNNIB4wFBVV95cUxOb0dVRVEyLXRIbmxTN19EV250amlpU2tWUHZsYVpaMjctRGczYzFMWFQ3dGtCRkhWWEFZUVh2ejhrRkRLSmlfMndaNVM4aW9CQ2dqTG9aSjJlN3RnR0JhMHVnNTVpLUdsMG94T2kzV3hfRVNVX3ZmYldOR0hUck1rbzJlRGllVk1TSFNVaGdHM2lNMzZfZHBUYzZRdW12QlUwVFR1X1U1SzF4dFd3elU5UDNKeHYzX2ZTWG9Dem9SYTNaOFZHdHN2NGVMdEY5MzVwempyQjluNmZVYXZEY2FHejVJNA?oc=5",
+      "title": "खास खबर",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HdGVwdlU4LWhUUWQ4Wmh5V1J6WjRpXzRCLURsRkNHYWNzQ1U0UEw3RlVxdi1SSXpUOVEtakM5QzJySGZkRGRacm5hVU1RNnA1blJpMVpqdjRvM3pjNE15R3c5UVFYYVh6YTFmYW1WdWpWei00c3c?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दौलतपुरा में रिसोर्ट के लिए 80 हेक्टेयर जमीन की नीलामी शुरू।",
-      "title": "जयपुर के दौलतपुरा का मामला: आज से बोली शुरू, रिसोर्ट के लिए 80 हेक्टेयर पहाड़ी नीलाम कर रहा रीको",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZVlYNTBncVd0eDF4TVdsT1dzS3FOOVBSaWZHNGRiWkMtQ0VDSGJaM3lrTmVjUW9EWWJWRW1UUl90WmRDR1VVOWtLYktmZUdMMTdvSFBwVnZidmpCM0ZBWTdVZFRlUzBMd2t0Rmc4cEdtSUtYNkl5amRsWmt0b0c3Yks4VkRGRVVNVHhEbkdia1B3WDhwLUQ1MkFzdGl0ZVXSAaQBQVVfeXFMTWlsU0FxWk42bzRweDBoajhaVmktNk1JZEVoVmszMmgyTXhRRnlVTzRyVlUtRHdHdHdTYUNCckpfUjd1SkNXTzJwUXFGVVN1V1NKWlB1R2pvYnFDY3dtb1lockZkaEVOUHY0c3ZZazBESmVBODdXbzVkQUF3cFNmczJHMHdtVnNpZ1lMYXBYZHdLSzNLVUtEYmp4WUhTMk1ObEFjLS0?oc=5",
+      "summary": "खास खबर",
+      "title": "भाजपा जयपुर में चल रहा डेमेज कन्ट्रोल सीएम ने जताई नाराजगी",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVXkzR3VRRG9Pb04talY4R0FSYTRPMWRPeE5xa3gzMzlzMlptTVdGR012a3Z1QzFWY0pZWmVqU0RoTGs0aWxSSEpCWEhTNGk2Skp6X3h2SjBPanJYVmVPc3hna0U4T0dQY293RnZ6Yy03ejVrQ0k0c21jcTJHZFZSeTVLVXVYM0VHRTlMc2FVODRrdGxKb3hia3doTkp0WUQ0ZkRCVndYWUNYWjh1YjR5bmpXekxIeF9sMDRTcEJVckVEMUdfcnFfbDN6dU9ZMndkdERXN9IB2gFBVV95cUxPMC1QMHNNX05MTHBxWUo3eEF1THlQaldPR0VTMU1MSTRFSi1aSjByT1dPYVhBLVRFV3IwbV9hQlJqOFpuUEtwY1NnLWppT0VGOHhhcVpqMXVEelpuNlpfeDZCLW1pMWJQY0JPbXFWd3JLQzNic0lQWFBEeGFnQUNBX3JhWGFDWGN3LWJpdGJFbVMxQlpmd2Z5ZzV5LUJYcEhZUm1sWXNKd1JaOWNvc2k2dm9Yc0I5R3djWkJpS2FDbnZ1ZGJ6cUxTanNxbzl5NU1sb3hYbTRhMDlXdw?oc=5",
       "when": ""
     }
   ],
@@ -668,6 +630,7 @@
     "0c50455ca87f": "2026-09-01T18:27:27.700356+00:00",
     "0c5c94784a4c": "2026-09-06T13:40:05.984146+00:00",
     "0c6b065806a8": "2026-09-03T21:41:29.639779+00:00",
+    "0c6f768a1312": "2026-09-06T23:50:34.725469+00:00",
     "0c7beb4c3e31": "2026-09-04T09:35:36.757713+00:00",
     "0c9629ed032f": "2026-09-01T10:02:42.060523+00:00",
     "0c9bcca78219": "2026-08-31T13:40:14.129873+00:00",
@@ -781,7 +744,6 @@
     "13ff88880b68": "2026-09-05T00:01:12.803252+00:00",
     "144204faf06a": "2026-09-06T13:40:05.984146+00:00",
     "144c2721d68d": "2026-09-05T12:39:04.342317+00:00",
-    "1453183f0733": "2026-08-30T23:27:30.599666+00:00",
     "145fcb01d9ad": "2026-09-03T11:09:06.841850+00:00",
     "14a1fc59fbc3": "2026-08-31T13:40:14.129873+00:00",
     "14ac20530820": "2026-09-01T10:02:42.060523+00:00",
@@ -809,6 +771,7 @@
     "1605df646c90": "2026-09-06T13:40:05.984146+00:00",
     "161067f6c58e": "2026-09-06T09:23:38.285136+00:00",
     "1617a4416f49": "2026-09-02T09:33:57.541228+00:00",
+    "1642de24c9cc": "2026-09-06T23:50:34.725469+00:00",
     "16438f1fc4d7": "2026-09-02T18:38:54.385126+00:00",
     "1649e28ec025": "2026-09-04T18:21:45.043981+00:00",
     "165aea275de2": "2026-09-03T18:35:30.953944+00:00",
@@ -898,6 +861,7 @@
     "1ca75c86da10": "2026-09-03T11:09:06.841850+00:00",
     "1cc9055b4dae": "2026-08-31T20:00:48.064923+00:00",
     "1cc9ec11fd54": "2026-09-05T18:14:49.140799+00:00",
+    "1d0190b29ed8": "2026-09-06T23:50:34.725469+00:00",
     "1d41043a25ce": "2026-09-01T21:45:17.763650+00:00",
     "1d522cf778b0": "2026-09-04T14:19:12.426298+00:00",
     "1d5fe131f805": "2026-09-05T16:02:11.481540+00:00",
@@ -1309,6 +1273,7 @@
     "3d0f47e39c3e": "2026-09-04T14:19:12.426298+00:00",
     "3d11d044e0a5": "2026-09-02T14:26:37.386155+00:00",
     "3d1e50e8a120": "2026-08-31T13:40:14.129873+00:00",
+    "3d1fba0dadfc": "2026-09-06T23:50:34.725469+00:00",
     "3d2221c2848c": "2026-08-31T13:40:14.129873+00:00",
     "3d27119a7e61": "2026-08-31T13:40:14.129873+00:00",
     "3d4a8dcd96c6": "2026-09-01T05:02:11.360079+00:00",
@@ -1344,6 +1309,7 @@
     "3f4ce9d0447d": "2026-08-31T13:40:14.129873+00:00",
     "3f63c96525cf": "2026-08-31T13:40:14.129873+00:00",
     "3f72cc036fe9": "2026-08-31T13:40:14.129873+00:00",
+    "3faae8186a86": "2026-09-06T23:50:34.725469+00:00",
     "3fc2822729f5": "2026-09-05T18:14:49.140799+00:00",
     "3fce11950d95": "2026-09-06T19:07:45.618508+00:00",
     "3fda3432a0a0": "2026-09-02T04:29:18.292460+00:00",
@@ -1387,6 +1353,7 @@
     "42e5a7b2e6e2": "2026-09-04T18:21:45.043981+00:00",
     "432f429ca9c4": "2026-09-03T18:35:30.953944+00:00",
     "43336a1d78b5": "2026-09-01T05:02:11.360079+00:00",
+    "434225636ef7": "2026-09-06T23:50:34.725469+00:00",
     "436172339b46": "2026-09-05T16:02:11.481540+00:00",
     "438be5aa03da": "2026-08-31T20:00:48.064923+00:00",
     "43a46f9ec2a4": "2026-09-04T00:02:46.559264+00:00",
@@ -1465,7 +1432,6 @@
     "48dc90f9fa9a": "2026-09-02T14:26:37.386155+00:00",
     "48f405e75c70": "2026-08-31T13:40:14.129873+00:00",
     "48f92822fb8f": "2026-08-31T05:27:49.257854+00:00",
-    "4917431ab7d2": "2026-08-30T23:27:30.599666+00:00",
     "4918669ffb1b": "2026-09-01T18:27:27.700356+00:00",
     "4920a72e1586": "2026-09-05T21:11:51.804182+00:00",
     "492b1e9892d6": "2026-08-31T13:40:14.129873+00:00",
@@ -1653,7 +1619,6 @@
     "571e20375a87": "2026-09-01T21:45:17.763650+00:00",
     "57397662ddf0": "2026-09-04T09:35:36.757713+00:00",
     "573dad3c7b47": "2026-08-31T05:27:49.257854+00:00",
-    "573dc0126671": "2026-08-30T23:27:30.599666+00:00",
     "5752995beb35": "2026-09-04T18:21:45.043981+00:00",
     "575913315471": "2026-08-31T05:27:49.257854+00:00",
     "5761b052bb7a": "2026-08-31T20:00:48.064923+00:00",
@@ -1870,6 +1835,7 @@
     "6799aebbb57e": "2026-09-04T00:02:46.559264+00:00",
     "679e52805ed7": "2026-09-06T09:23:38.285136+00:00",
     "67ca28a4b8e4": "2026-09-02T18:38:54.385126+00:00",
+    "67cbefe5bdf2": "2026-09-06T23:50:34.725469+00:00",
     "67d6a29a6895": "2026-09-05T18:14:49.140799+00:00",
     "67f0dc5e5adc": "2026-08-31T13:40:14.129873+00:00",
     "6827b9870ca2": "2026-09-05T04:20:58.851358+00:00",
@@ -2130,7 +2096,6 @@
     "7cb64c82825a": "2026-09-04T09:35:36.757713+00:00",
     "7cc69fc58ee4": "2026-08-31T05:27:49.257854+00:00",
     "7ce2180d36e7": "2026-09-01T14:51:11.011758+00:00",
-    "7cf1680c7ffe": "2026-08-30T23:27:30.599666+00:00",
     "7d06e8a39b84": "2026-09-03T11:09:06.841850+00:00",
     "7d0bdb62fb19": "2026-09-02T09:33:57.541228+00:00",
     "7d0e892116b2": "2026-09-04T09:35:36.757713+00:00",
@@ -2147,7 +2112,6 @@
     "7dfbabf2fb98": "2026-09-01T18:27:27.700356+00:00",
     "7dff75409bfd": "2026-09-06T09:23:38.285136+00:00",
     "7e108e8f9e03": "2026-08-31T05:27:49.257854+00:00",
-    "7e16bff074f9": "2026-08-30T23:27:30.599666+00:00",
     "7e6787131065": "2026-09-02T09:33:57.541228+00:00",
     "7ea38c69c001": "2026-09-02T14:26:37.386155+00:00",
     "7eb20177c563": "2026-09-05T00:01:12.803252+00:00",
@@ -2227,6 +2191,7 @@
     "83b48e27dfc3": "2026-08-31T23:48:36.236983+00:00",
     "83bdf60172e5": "2026-08-31T20:00:48.064923+00:00",
     "83bf6353acdc": "2026-09-03T18:35:30.953944+00:00",
+    "83de929a85e7": "2026-09-06T23:50:34.725469+00:00",
     "83decebe652a": "2026-09-01T10:02:42.060523+00:00",
     "83e03b1bf03b": "2026-09-05T18:14:49.140799+00:00",
     "83e1a9cdc2d0": "2026-09-01T10:02:42.060523+00:00",
@@ -2343,7 +2308,6 @@
     "8c11692d56eb": "2026-09-05T04:20:58.851358+00:00",
     "8c20134d1e04": "2026-09-01T18:27:27.700356+00:00",
     "8c2b5e6f83b2": "2026-09-05T04:20:58.851358+00:00",
-    "8c39f017f5fe": "2026-08-30T23:27:30.599666+00:00",
     "8c45f5467ee8": "2026-09-04T09:35:36.757713+00:00",
     "8c4bd7aa85ee": "2026-09-04T18:21:45.043981+00:00",
     "8c7a4085a07d": "2026-09-02T18:38:54.385126+00:00",
@@ -2407,7 +2371,6 @@
     "90c053a42542": "2026-09-05T21:11:51.804182+00:00",
     "90c35ba7151b": "2026-09-02T09:33:57.541228+00:00",
     "90e191eecf22": "2026-09-04T14:19:12.426298+00:00",
-    "90e74e0460a2": "2026-08-30T23:27:30.599666+00:00",
     "91163573e681": "2026-09-02T09:33:57.541228+00:00",
     "911e213fbe45": "2026-09-02T04:29:18.292460+00:00",
     "9137e016fd01": "2026-09-06T19:07:45.618508+00:00",
@@ -2615,6 +2578,7 @@
     "9fe64426f689": "2026-09-05T21:11:51.804182+00:00",
     "9fe9e442a444": "2026-09-01T18:27:27.700356+00:00",
     "9fec739b14da": "2026-08-31T13:40:14.129873+00:00",
+    "a028d95b598f": "2026-09-06T23:50:34.725469+00:00",
     "a056820d1b7c": "2026-09-05T16:02:11.481540+00:00",
     "a05db8dc544b": "2026-09-04T18:21:45.043981+00:00",
     "a062ad4d840d": "2026-09-01T18:27:27.700356+00:00",
@@ -2994,7 +2958,6 @@
     "bc172f6b93b0": "2026-09-05T16:02:11.481540+00:00",
     "bc34957ce45b": "2026-09-03T11:09:06.841850+00:00",
     "bc4a8bfa5aea": "2026-09-02T14:26:37.386155+00:00",
-    "bc5255cda26b": "2026-08-30T23:27:30.599666+00:00",
     "bc73a5eee1f6": "2026-09-03T05:45:22.375004+00:00",
     "bc827f345071": "2026-09-02T09:33:57.541228+00:00",
     "bc85178710af": "2026-09-02T14:26:37.386155+00:00",
@@ -3009,6 +2972,7 @@
     "bd270cedc22f": "2026-09-04T09:35:36.757713+00:00",
     "bd3cf1290ee9": "2026-09-04T04:25:37.735120+00:00",
     "bd460835d0c6": "2026-08-31T20:00:48.064923+00:00",
+    "bd56888dc3bd": "2026-09-06T23:50:34.725469+00:00",
     "bd5725f4e6c5": "2026-08-31T20:00:48.064923+00:00",
     "bd57fd09b4ce": "2026-09-04T14:19:12.426298+00:00",
     "bd75ff82f91d": "2026-09-02T18:38:54.385126+00:00",
@@ -3933,6 +3897,84 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "inaction",
+      "developments": [
+        {
+          "at": "2026-09-06T15:10:12+00:00",
+          "date_label": "6 सितंबर, शाम 8:40 बजे",
+          "key": "1466557a930f",
+          "source_hi": "भास्कर इंग्लिश",
+          "text": "जल टंकी पर विवाद भूमि अधिकारों से जुड़ा है, जिससे स्थानीय लोगों को पानी की कमी का सामना करना पड़ रहा है।"
+        },
+        {
+          "at": "2026-09-06T14:49:51+00:00",
+          "date_label": "6 सितंबर, शाम 8:19 बजे",
+          "key": "fc862d3fbfd8",
+          "source_hi": "दैनिक भास्कर",
+          "text": "दैनिक भास्कर ने रिपोर्ट किया कि जलते हुए 4 महिला और 2 पुरुष ने नगरपालिका की कार्रवाई न होने पर विरोध किया।"
+        },
+        {
+          "at": "2026-09-06T14:49:51+00:00",
+          "date_label": "6 सितंबर, शाम 8:19 बजे",
+          "key": "3511446cb59a",
+          "source_hi": "दैनिक भास्कर",
+          "text": "स्रोत ने बताया कि जलते हुए समूह ने टीम को कार्रवाई न करने के लिए जिम्मेदार ठहराया।"
+        },
+        {
+          "at": "2026-09-06T14:49:51+00:00",
+          "date_label": "6 सितंबर, शाम 8:19 बजे",
+          "key": "95ddbb73e714",
+          "source_hi": "दैनिक भास्कर",
+          "text": "पुलिस ने 10‑दिन की समय सीमा के भीतर कोई ठोस कदम नहीं उठाया।"
+        },
+        {
+          "at": "2026-09-06T14:49:51+00:00",
+          "date_label": "6 सितंबर, शाम 8:19 बजे",
+          "key": "f7ed10bf9484",
+          "source_hi": "दैनिक भास्कर",
+          "text": "जेडीए ने अभी तक जल टंकी के विवाद पर कोई आधिकारिक बयान नहीं दिया।"
+        }
+      ],
+      "headline": "जेडीए और नगरपालिका की कार्रवाई में देरी से जलते हुए टंकी पर चढ़े नागरिकों का विरोध",
+      "id": "df3dbd941ce7",
+      "led_from": "2026-09-06T16:59:37.719186+00:00",
+      "led_to": "2026-09-06T23:50:34.725469+00:00",
+      "severity": 7,
+      "words": [
+        "action",
+        "climb",
+        "dispute",
+        "four",
+        "lack",
+        "land",
+        "men",
+        "protest",
+        "rescue",
+        "tank",
+        "team",
+        "two",
+        "water",
+        "women",
+        "कार्रवाई",
+        "चढ़े",
+        "जेडीए",
+        "टंकी",
+        "दिन",
+        "नही",
+        "नाराज",
+        "पजेशन",
+        "पुरुष",
+        "पुलिस",
+        "प्लॉट",
+        "महिला",
+        "मांगा",
+        "मिला",
+        "लोग",
+        "समय"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "corruption",
       "developments": [
         {
@@ -4073,50 +4115,11 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-09-05T19:23:07+00:00",
-          "date_label": "6 सितंबर, रात 12:53 बजे",
-          "key": "418fbc44d614",
-          "source_hi": "",
-          "text": "ट्रिब्यूनल ने फंड के उपयोग पर विस्तृत ऑडिट का आदेश दिया।"
-        },
-        {
-          "at": "2026-09-05T19:23:07+00:00",
-          "date_label": "6 सितंबर, रात 12:53 बजे",
-          "key": "6f4f653bddd7",
-          "source_hi": "",
-          "text": "राज्य सरकार ने ऑडिट रिपोर्ट के जारी होने तक कोई उत्तर नहीं दिया।"
-        },
-        {
-          "at": "2026-09-05T19:23:07+00:00",
-          "date_label": "6 सितंबर, रात 12:53 बजे",
-          "key": "d513903adf4d",
-          "source_hi": "",
-          "text": "पर्यावरण विभाग ने फंड की वर्तमान स्थिति पर प्रारंभिक विवरण प्रस्तुत किया, लेकिन विस्तृत आंकड़े अभी उपलब्ध नहीं हैं।"
-        }
-      ],
       "headline": "राज्य सरकार पर हरित कर फंड के दुरुपयोग की जांच में उत्तर न देने का आरोप",
       "id": "6cbf3938d2e6",
       "led_from": "2026-09-05T21:11:51.804182+00:00",
       "led_to": "2026-09-06T04:32:13.282053+00:00",
-      "severity": 8,
-      "words": [
-        "curb",
-        "funds",
-        "govt",
-        "green",
-        "measures",
-        "misuse",
-        "ngt",
-        "orders",
-        "pollution",
-        "raj",
-        "shocking",
-        "surprising",
-        "tax",
-        "tribunal"
-      ]
+      "severity": 8
     },
     {
       "against_state": true,
@@ -5124,14 +5127,6 @@
       "id": "71b0fde6f2bc",
       "led_from": "2026-08-19T13:06:18.450880+00:00",
       "led_to": "2026-08-19T19:39:15.161059+00:00",
-      "severity": 7
-    },
-    {
-      "beat": "breaking",
-      "headline": "अयोध्या पुलिस के चार अधिकारी और एक SI पर 2.80 लाख रुपये की रिश्वत लेने का मामला उजागर, सभी को गिरफ्तार और SSP ने निलंबित किया",
-      "id": "71b0fde6f2bc",
-      "led_from": "2026-08-19T13:06:18.450880+00:00",
-      "led_to": "2026-08-19T18:51:27.941095+00:00",
       "severity": 7
     }
   ]

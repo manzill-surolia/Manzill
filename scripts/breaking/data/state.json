@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-09-07T20:33:10.734587+00:00",
-  "feed_hash": "9eacfb4a3121b30b",
+  "checked_at": "2026-09-07T23:28:31.311178+00:00",
+  "feed_hash": "cb4b7ce6a805df64",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 146,
+      "ok": 147,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 200,
+      "ok": 201,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 200,
+      "ok": 201,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 200,
+      "ok": 201,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 146,
+      "ok": 147,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 142,
+      "ok": 143,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 146,
+      "ok": 147,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-07T20:33:10.735125+00:00",
+      "last_ok": "2026-09-07T23:28:31.311647+00:00",
       "note": "",
-      "ok": 451,
+      "ok": 452,
       "streak": 0
     },
     "zee-raj": {
@@ -283,18 +283,25 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-09-07T20:33:10.734587+00:00",
+  "generated_at": "2026-09-07T23:28:31.311178+00:00",
   "last_snapshot_date": "2026-09-07",
   "lead": {
     "accountability_questions": [
-      "क्या उत्तर प्रदेश पुलिस एन्काउंटर की वास्तविकता पर स्पष्ट स्पष्टीकरण देगी?",
-      "राजस्थान पुलिस द्वारा प्रस्तुत रिपोर्ट में विरोधाभास को कैसे समझाया जाएगा?",
-      "हाई कोर्ट की रिपोर्ट मांग के बाद कौन-से विभाग आगे की जांच करेंगे?"
+      "हाईकोर्ट की रिपोर्ट मांग के बाद उत्तर प्रदेश पुलिस को किस समय सीमा में विस्तृत विवरण प्रस्तुत करना होगा?",
+      "राजस्थान पुलिस के कौन से विभाग को इस फर्जी एनकाउंटर के संबंध में स्पष्टता प्रदान करने की जिम्मेदारी दी गई है?",
+      "क्या हाईकोर्ट ने इन रिपोर्टों की समीक्षा के बाद किसी विशेष पुलिस अधिकारी के खिलाफ अनुशासनात्मक कार्रवाई का आदेश दिया है?"
     ],
     "against_state": true,
-    "analysis": "अल्लाहाबाद हाई कोर्ट ने फर्जी एन्काउंटर मामले में उत्तर प्रदेश और राजस्थान पुलिस दोनों से विस्तृत रिपोर्ट की मांग की है। कोर्ट ने बताया कि दो अलग-अलग पुलिस रिपोर्टों में गिरफ्तारियों के विवरण में विरोधाभास है, जिससे जांच की विश्वसनीयता पर सवाल उठते हैं। अब तक पुलिस ने कोई स्पष्ट स्पष्टीकरण नहीं दिया है, और कोर्ट ने आगे की जाँच के लिए समय सीमा निर्धारित नहीं की है। यह मामला राज्य पुलिस की जवाबदेही और एन्काउंटर की वैधता पर केंद्रित है।",
-    "beat": "police misconduct",
+    "analysis": "इलाहाबाद हाईकोर्ट ने फर्जी एनकाउंटर के आरोपों के तहत उत्तर प्रदेश के वरिष्ठ पुलिस अधिकारियों और राजस्थान पुलिस से विस्तृत रिपोर्टें मांगी हैं (रिपोर्ट के मुताबिक)। कोर्ट ने दोनों राज्यों की पुलिस को बताया कि गिरफ़्तारी के स्थान और प्रक्रिया में विरोधाभास है, जिससे न्यायिक जाँच की आवश्यकता उत्पन्न हुई। अब हाईकोर्ट को प्रस्तुत किए जाने वाले दस्तावेज़ों की सामग्री और समयसीमा तय करनी है, जबकि पुलिस को अपने-अपने विभागीय रिकॉर्ड को स्पष्ट करना होगा।",
+    "beat": "police abuse",
     "developments": [
+      {
+        "at": "2026-09-07T18:15:56+00:00",
+        "date_label": "7 सितंबर, रात 11:45 बजे",
+        "key": "adc7503f86fd",
+        "source_hi": "",
+        "text": "हाईकोर्ट ने 7 सितंबर को दो रिपोर्टों की मांग की, जिसमें वरिष्ठ पुलिस अधिकारियों को विस्तृत विवरण देना अनिवार्य किया गया"
+      },
       {
         "at": "2026-09-07T17:42:00+00:00",
         "date_label": "7 सितंबर, रात 11:12 बजे",
@@ -308,54 +315,98 @@
         "key": "243e37381546",
         "source_hi": "टाइम्स ऑफ़ इंडिया",
         "text": "टाइम्स ऑफ़ इंडिया ने दो अलग-अलग पुलिस रिपोर्टों में विरोधाभास की सूचना दी।"
+      },
+      {
+        "at": "2026-09-07T17:42:00+00:00",
+        "date_label": "7 सितंबर, रात 11:12 बजे",
+        "key": "b5f4d9875de7",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "टाइम्स ऑफ़ इंडिया ने बताया कि दो अलग-अलग पुलिस रिपोर्टों में विरोधाभास है, जिससे जाँच में नई दिशा मिली"
+      },
+      {
+        "at": "2026-09-07T15:41:09+00:00",
+        "date_label": "7 सितंबर, रात 9:11 बजे",
+        "key": "27d6dcd0b4f9",
+        "source_hi": "जनचौक",
+        "text": "जनचौक ने उल्लेख किया कि हाईकोर्ट ने गिरफ़्तारी के स्थान के बारे में स्पष्टता की मांग की, क्योंकि पहले रिपोर्ट में जयपुर और फ़िरोज़ाबाद दोनों का उल्लेख था"
       }
     ],
     "general": false,
-    "headline": "उपभोक्ता न्यायालय ने यूपी और राजस्थान पुलिस से फर्जी एन्काउंटर रिपोर्ट मांगी",
-    "id": "9de873d07462",
+    "headline": "इलाहाबाद हाईकोर्ट ने यूपी व राजस्थान पुलिस से फर्जी एनकाउंटर रिपोर्टों की मांग की",
+    "id": "855362f781a0",
     "key_facts": [
       {
         "evidence_ids": [
           0,
-          1
+          1,
+          2
         ],
-        "text": "अल्लाहाबाद हाई कोर्ट ने फर्जी एन्काउंटर मामले में यूपी और राजस्थान पुलिस से रिपोर्ट मांगी।"
+        "text": "इलाहाबाद हाईकोर्ट ने वरिष्ठ यूपी और राजस्थान पुलिस से फर्जी एनकाउंटर संबंधी रिपोर्टें मांगी हैं"
       },
       {
         "evidence_ids": [
-          0,
-          1
+          1,
+          2
         ],
-        "text": "दो अलग-अलग पुलिस रिपोर्टों में गिरफ्तारियों के विवरण में विरोधाभास पाया गया।"
+        "text": "टाइम्स ऑफ़ इंडिया ने बताया कि दो अलग-अलग पुलिस रिपोर्टों में गिरफ़्तारी के स्थान के बारे में विरोधाभास है"
       },
       {
         "evidence_ids": [
-          0
+          3
         ],
-        "text": "टाइम्स ऑफ़ इंडिया ने बताया कि कोर्ट ने रिपोर्ट की मांग रात 11:12 बजे की।"
+        "text": "जनचौक ने रिपोर्ट किया कि हाईकोर्ट ने पूछताछ के लिए रिपोर्टों की मांग की, जिसमें गिरफ़्तारी या फ़िरोज़ाबाद में हुई थी, इस पर स्पष्टता चाहिए"
       }
     ],
-    "newest_evidence_at": "2026-09-07T17:42:00+00:00",
+    "newest_evidence_at": "2026-09-07T18:15:56+00:00",
     "severity": 7,
     "sources": [
       {
+        "outlet": "",
+        "summary": "",
+        "title": "हाईकोर्ट ने उत्तर प्रदेश और जयपुर पुलिस से फर्जी एनकाउंटर के संबंध में रिपोर्टें मांगी।",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRktwUWdCZWxSVU15bHphYlk3UzBVSmtIdUlFa0RWQjRaUHZZMVFCb3c4ZUp5amZHaFJqZ3BwUmx6UW9lZy12bHh4aHNDY0ZFcUJYQnFPTnVJaEc1NGpjMDJQVHNlNFVxOTg1cWdZUk00eU9odmwwQ0pUbFl4SFBsNWRxQWk0QXdVMEs2TExPR3BLRlJKbVh6QWUxUGZKTmt6SGc?oc=5",
+        "when": "7 सितंबर, रात 11:45 बजे"
+      },
+      {
         "outlet": "टाइम्स ऑफ़ इंडिया",
         "summary": "",
-        "title": "टाइम्स ऑफ़ इंडिया ने बताया कि हाई कोर्ट ने वरिष्ठ यूपी और राजस्थान पुलिस से फर्जी एन्काउंटर की रिपोर्ट मांगी।",
+        "title": "हाईकोर्ट ने वरिष्ठ यूपी और राजस्थान पुलिस से विस्तृत रिपोर्टों की मांग की।",
         "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTTE3a3pwUDl0UmdRX21kSUtSN1N3Vzlhai1Gbm91VDB0Z1dFYkhLS3JPTDFtSnFrWFFkME41ZkVsOXlJU1ZYTWVsX2ZUTFhtTXBwX0pqRkVOc2xiYlVrNXRxRXVRUC1qQkxlZ1BRSmlfaVFVXzVOV0QySWE4N3hYY2NMUHZrV1M0ZUFWaVZzWWtHdXlxZkx4QUlrTXBJYUxTSmlha3JKeFVzZEhzTXNia3VCVzcybUNWeUhxNzAyZmhCY1hyREJuSl9FLUJQOXpoRmfSAdIBQVVfeXFMUE0xN2t6cFA5dFJnUV9tZElLUjdTd1c5YWotRm5vdVQwdGdXRWJIS0tyT0wxbUpxa1hRZDBONWZFbDl5SVNWWE1lbF9mVExYbU1wcF9KakZFTnNsYmJVazV0cUV1UVAtakJMZWdQUUppX2lRVV81TldEMklhODd4WGNjTFB2a1dTNGVBVmlWc1lrR3V5cWZMeEFJa01wSWFMU0ppYWtySnhVc2RIc01zYmt1Qlc3Mm1DVnlIcTcwMmZoQmNYckRCbkpfRS1CUDl6aEZn?oc=5",
         "when": "7 सितंबर, रात 11:12 बजे"
       },
       {
         "outlet": "टाइम्स ऑफ़ इंडिया",
         "summary": "",
-        "title": "टाइम्स ऑफ़ इंडिया ने दो पुलिस रिपोर्टों में विरोधाभास की सूचना दी।",
+        "title": "दो अलग-अलग पुलिस रिपोर्टों में विरोधाभास के कारण हाईकोर्ट ने जांच को तेज किया।",
         "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNc0pBUXJjaGVkYzI4T3IyMXNQU1R5MndoMWEtRHp4TU5Oci1BZ2FSSUR3dmhlbzlKMXVNMjFRckMxWFEza05KRW5WdXRoWDN2RGYyN3Z0ZzZOWE43X2ROdlcxaWhCM3JtRHUzdXdQcVpnR051R2wzeTEtWkFDM3BJU2dIbjlSQnhxaGtxM2p2RWI2Vy1RaUgzZ2o2OFZxM3M3VW5qQ3lJUVNMa3dGS0hMdmFjUWh6Z05VX3VteWQ4S3o0Y2lnWGg4UXhNTDRwbVpGSUJoX1A4TXh5NFlYdEJOMlZWMG90R1g1MFRSZktYN0MyVlYwYy00Q1ZGRdIBgAJBVV95cUxQNlY0S1FDSzk3VENrVGV0VmE3Z2xSZ3hhQk4yQW1sWTFPQW5CTm9YRTlfVGtfLTdoYkJ4bzQyTnR4Z3JOLWtfa1dnY0JmQjBLSGdMbUtqRXdoUW5icmJEOWtEVE9YS0JBYXFBUFBPQmlPa2tsV3dWbmRRNElXcENVamxyZXFDb1lQcWV3UGFmcDFTZGp0SzNuWV9yZEV0dzZhcjNReGxPazkyX3RLVS1YZVo5ejRaVmtPWGZ0a19taktoUDdoY1JMNFk3el9uQ0NPSmZlNzBqLVZROGlMQ2Z0eVU2cUJoODZOcW9jX0JZNWp5RTMxUzduN1JRczNGOWx2?oc=5",
         "when": "7 सितंबर, रात 11:12 बजे"
+      },
+      {
+        "outlet": "जनचौक",
+        "summary": "हाईकोर्ट ने गिरफ़्तारी के स्थान को स्पष्ट करने के लिए रिपोर्टें मांगी।",
+        "title": "जयपुर में गिरफ़्तारी या फ़िरोज़ाबाद में? यूपी पुलिस पर ‘फ़र्ज़ी एनकाउंटर’ का आरोप, इलाहाबाद हाईकोर्ट ने मांगी रिपोर्ट",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ0lzUTZDam5vajludzB0MElUaXZpYXctWHpWemlTdGpNWVVtWUt2WllvWjZlakdXSUVtdVJQSml0WFBaQnJfcE11RlBmRVJRX09kQ1BzMTF6S0lfbXZzeDM5OTFyaEM4Mi1zeFVaX0FVdS1lZnVTRUpUYlY3UzlsNWcySlctenlKTmY2WkhmcWUwS2w5QWZUTVR6aFlpVUVhbkh6MTF4RmVVMXl4NG96T1RsRlNfLURFR2tMY0xn?oc=5",
+        "when": "7 सितंबर, रात 9:11 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "",
+        "title": "हाईकोर्ट ने फर्जी एनकाउंटर केस में रिपोर्टों की मांग को रेखांकित किया।",
+        "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQSURhNGRTTHNKY1ZuMDN5ZjdhenJnZ0tBZ3dqZDNsQngxOU4tdHZFYnVtUHZ5cXNtMjN3WkU3NlcyRU5nSTZ0UDVTQWpYbVJndVpDcFcxSFdjZmpuSHRpNmZRME5heGI3V1NQSHkwRzV5UmFiS1VWSzVJNFRYcnBMWE1fbXh5R2luOXhuSTMyWWVXVnJzTHhfaDdvS2tOazdBcFp1Q0pudFpOTHprQURxUUJFY3RQdjFIdkdpd3I1ZFlmNlJyVkk4ZHpocjBZb1I3MktUaWRNQmEwZklrODh0TmJ3aDBNVjBNWDdPQtIB7AFBVV95cUxQSURhNGRTTHNKY1ZuMDN5ZjdhenJnZ0tBZ3dqZDNsQngxOU4tdHZFYnVtUHZ5cXNtMjN3WkU3NlcyRU5nSTZ0UDVTQWpYbVJndVpDcFcxSFdjZmpuSHRpNmZRME5heGI3V1NQSHkwRzV5UmFiS1VWSzVJNFRYcnBMWE1fbXh5R2luOXhuSTMyWWVXVnJzTHhfaDdvS2tOazdBcFp1Q0pudFpOTHprQURxUUJFY3RQdjFIdkdpd3I1ZFlmNlJyVkk4ZHpocjBZb1I3MktUaWRNQmEwZklrODh0TmJ3aDBNVjBNWDdPQg?oc=5",
+        "when": "7 सितंबर, शाम 6:51 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "",
+        "title": "हाईकोर्ट ने फर्जी एनकाउंटर के आरोपों पर रिपोर्टों की मांग की।",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUldxaGdSMjVOd3d3NXhyTlUzZ2pxUkdsMGN5QjE2cjQ4TmFWRmNNM0xQQWszSDJWdUh5cW0zNGZ0T2N6RVpadmVCREhWZzUxX2Q2anJHaXNpbHdvcUFpLS1Qa1pQXzFvNE1NZTZMck5GaHhhdlVwblRWVC1jZjB2WG9sSUhLeWY3UjNzSm1IaGc5ak10ajNJZDA3SmRjRm5MV2xhZjRrZ05LOV9pR2tQWUxGR3R3UHhBM0ZiQ3ZOREM0UFBwU3p5Ri1B0gHPAUFVX3lxTE15MzVWUkw4Y0RzbEpaY091MmUwajlHTHVsbTVPWnhVZE9JZzBwQ1lGYTJMUTJhX3ZMclBCTGFDUENEMnlBLV9jODdxcjV1N0NYcy1EWHlDMFVoYW1SWnpSZTFJeWo5ajB0enpWelFlSmZGVUtSd0I0dlJMWl9zYS1XTXpDb2RzWEhEdFFhZDV1RWpNOENDYVFRUFZvUm1QVGZyME9NREd1amlpTlJpYlBuT0pjX2taOXlkWDNrNGVTd2xfMUFxVGhCWW5Nd1J4aw?oc=5",
+        "when": "6 सितंबर, शाम 8:45 बजे"
       }
     ],
     "started_at": "2026-09-07T20:33:10.734587+00:00",
-    "what_next": "अगले सप्ताह कोर्ट की रिपोर्ट प्राप्ति की तिथि पर नज़र रखें और किसी भी अतिरिक्त आदेश की रिपोर्टिंग करें।",
+    "what_next": "हाईकोर्ट की रिपोर्ट प्रस्तुत करने की अंतिम तिथि और आगे की सुनवाई की तिथि पर नज़र रखें।",
     "words": [
+      "accused",
       "allahabad",
       "arrest",
       "case",
@@ -366,17 +417,29 @@
       "fake",
       "firozabad",
       "high",
+      "orders",
       "police",
       "raj",
       "reports",
       "seek",
       "seeks",
       "senior",
-      "versions"
+      "versions",
+      "आरोप",
+      "इलाहाबाद",
+      "एनकाउंटर",
+      "गिरफ़्तारी",
+      "पुलिस",
+      "फ़र्ज़ी",
+      "फ़िरोज़ाबाद",
+      "मांगी",
+      "यूपी",
+      "रिपोर्ट",
+      "हाईकोर्ट"
     ]
   },
   "models": {
-    "fetched_at": "2026-09-07T20:33:10.734587+00:00",
+    "fetched_at": "2026-09-07T23:28:31.311178+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -396,44 +459,44 @@
   },
   "other_stories": [
     {
-      "outlet": "एबीपी न्यूज़",
-      "summary": "एबीपी न्यूज़ ने जयपुर बम ब्लास्ट केस में सुप्रीम कोर्ट के निर्णय की रिपोर्ट की।",
-      "title": "यह कोई साधारण..., जयपुर बम ब्लास्ट केस में सुप्रीम कोर्ट का बड़ा फैसला",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNYlNDZHZXaDlRUVVrdFhuR292NGVxVWIyb1Z6Y3hRWEJ3MEJzNTdTUHU4M19wNTh0RVplbjdsMm9Dclg4SDhNb1NQY2pud0lYZzZjWG85bU50cUt5aUJxdHF2RXdJWmdzcGhUX2NUaXFPTXBGR2dmRVEzSnE4SUpGTGZMWkNkTVlBVU1nMl93MWVUOVNNc3ZRdmpRZ0huOGdDc3Rfc2NKTGFpTXlzYUs4TGdxdVJEaGwwemJGeEpqWTdhNEdzaW5XXzNSMnd2ZXpCN0h6WjQ5M1BIcHFC0gHiAUFVX3lxTFA1THA0cHR4RlBTZzBCOW84THlyaE1DVkNNTWJ4bFdlbF9tTVBMdEhmUW1rMmdSSC1xc3Y4WHp0TkdlM3ByVlhCcFROcDVQMzlheU1hcG9pbVM1cExMMnN1WUFmbk82MVFTV3ViOW1vdWdsSVRWVnFOR0lCUzVuanpLek03N2JMd1Fad2pLc1B4VTJUX1pyMVJEd0VPWmlocUNhaEg5emN5aXpuMnFOS0xsQXZoRVBuMlhZN1o3a21mMkd5NDRTdnp4QThaQy1qcWEyLVc5aE9tNUFRUThqUW8tZVE?oc=5",
+      "outlet": "",
+      "summary": "पीजी मालिक और उनकी पत्नी को न्यायिक हिरासत में रखा गया।",
+      "title": "सत्य निकेतन इमारत हादसा : पीजी संचालक, पत्नी को न्यायिक हिरासत में भेजा गया",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMm9hZnlxbGJLdmlFR0tyM0J3aV90ZDZ5RkNxeTBXTW9ZTExjS3RTSmQtbWJ4R2FmcHVRbndUSHg2XzcxTGRFQzFFOFJ1RmhMN0Jud0dOM3liZG5nSVk0Q09hbTNqSlFTVk5IT2tVWnVhNFFqY3BYdHkzTFMzMXpyeTlkS2MtZzVlTFJzenozSXRFcDZSWWFQYVNPVWdMRi12OVQwUXlhWjVkcHNMQUZiQmpadTRhRnNvaFHSAboBQVVfeXFMUDJvYWZ5cWxiS3ZpRUdLcjNCd2lfdGQ2eUZDcXkwV01vWUxMY0t0U0pkLW1ieEdhZnB1UW53VEh4Nl83MUxkRUMxRThSdUZoTDdCbndHTjN5YmRuZ0lZNENPYW0zakpRU1ZOSE9rVVp1YTRRamNwWHR5M0xTMzF6cnk5ZEtjLWc1ZUxSc3p6M0l0RXA2UllhUGFTT1VnTEYtdjlUMFF5YVo1ZHBzTEFGYkJqWnU0YUZzb2hR?oc=5",
       "when": ""
     },
     {
-      "outlet": "अमर उजाला",
-      "summary": "अमर उजाला ने एयरपोर्ट सुविधाओं पर छात्रा के सवालों को कवर किया।",
-      "title": "ग्रेनो: जयपुर जा रही छात्रा ने एयरपोर्ट की सुविधाओं पर उठाए सवाल, वीडियो वायरल",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdTlkV0owV05Yb1Y4WVZ6R3U1Wmc1TnpzV1BkZHp6M08tRVEtbDFlcm91RDhldkw0WjRPTU9KRlAwWThHcUxrZFNlNEVrYkc1VHI3UlBLOUdxOWlwUGN4b0t5cndEYk9WUEhvdHB6U3A4bXE2NTBVbVgweEh3a3lqSDJ3NXZSTW5pUFNrVUx5S3c2NDZtNEF5N01NTE9TeDNaaWRLYmxHRU1ZWmZkTmhrNDVTT2x3TmVwSGlGQWU0cE1PMTNJODZZNzgzMXYyNW_SAdQBQVVfeXFMTVJwVzV2NHYtZEpDbzdtNkFPQy15UFFfOXY2eHlsZm5TVGc1Z0JPd3JsMVFSNkozRnBudFZYQ19RM2tGMkJKYmRzSHVkcVF2TDgzTUtBeldFMl96TFI2ZkpnenpmeVJjVUJ5NE45eGJlYWczYW5EaEF6akJWbGxROHc3VmJINGo3WjBvd0k3Nk9yLUphVnhkZ1hYZUJMeWpLQUhqcjB1SFhtZWNfdlNINFhpa2N6NnlRVVBRNVUyMEp1MFd3SlhwUmd2WUwtdkNZSUNvS0s?oc=5",
+      "outlet": "द हिन्दू",
+      "summary": "",
+      "title": "संजय कुमार अग्रवाल को राजस्थान हाईकोर्ट के मुख्य न्यायाधीश के रूप में शपथ दिलाई गई।",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNclc0TFFYdG0tWlA5NktPLURmSHJyQVNiYlJQUWtpdFhWWHdJVTFrQVVNVFVhV2swUFFSSVNYekFmN0FqSTg2M2NfS3Yxc0xpNldBSmE1V095SGVmd04zUXJTTHlJZVMtWXFOdVppMktTM1FfS00tZGxnX0NvNVJTZHk3WVAtak9Ba0pfMVBleFhPV3FGSzlTQUlMM1FueXVZdlVIeUJnX2w0X3JpbFNjb3lqanNnajJrd3hGZGRQMU9qdDVoLWow?oc=5",
       "when": ""
     },
     {
-      "outlet": "नवभारत टाइम्स",
-      "summary": "नवभारत टाइम्स ने सत्य निकेतन हादसे में गिरफ्तारियों की खबर दी।",
-      "title": "सत्य निकेतन हादसा: फरार मकान मालिक हरिराम गुप्ता भिवाड़ी से गिरफ्तार, पत्नी और बेटा भी हिरासत में",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPV3JFM29vRmQtMlBvVmU4Sm02cHJjeTVhR0tCRG9SSHVXaUhxaEJQcWlORktwX0FlcmZObTVVYWtZeE1HZ3BMN0UwdlpLVjNpbXRVTV9xSllURWtIbEloWFo4MVJIRzZSUU5EQ0UtY3R6d3gyVERqcGdJTlJsZVdDWlAyaHRPbEwyVTFPcW9ZZFN6V3EzM09VTjdMdXhXdFNHMHFjVGJ0N1FNV0h1MVl6T3ZRakxBUUh5bGl2bXBUYi1yUnliSlZRNEVsN1pvRnYyRlA1MjVFRTFlMG53X2xWNFk2THFNY1JBcGl5Zzc1b3NDSUtRNzJkeHR4Zlh2UTjSAYQCQVVfeXFMTWxyZ1Y3RDIzWkFlcnhwaUVndDB4ei13QVlrSFVETkxRcnJjM0RmcG12SUhnbUNpZWd3YkF2elQzRnRqazlyWTZCOVd1S2lPVk5LUkhvWFdiMFFQckUycnpsSURRYnd4X19sYl9VVWFFcm8wVEdkTXplZHc5WUVmSU85ay1TaE56Yl91dENfa19xRU05a0oxZUR1RkNNWS0wYzdHRm9UZmFHZ3JpXzk1dVpodHVhV29aRVc4THpSaU01UTIydm1UMlFGTzkxTmlZS2tUaEZtS3hMeDI5aF9Xa0gxTGFyUzBrRjdZVWhaRnZJUVEyWURLa0h3QU4yMlE5SlNxUTU?oc=5",
+      "outlet": "",
+      "summary": "सत्य निकेतन इमारत हादसे में शामिल बिल्डिंग मालिक को गिरफ्तार किया गया।",
+      "title": "सत्य निकेतन हादसा: राजस्थान से पकड़ा गया बिल्डिंग का मालिक हरिराम बंसल",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPREhfMUZId0Z1X3RaMWZrR2JIRzlNbGpnM0VYNVNzMHZDT25UcEI5NFhXTkh1eE5pcy1mM0ZjQzVmWS1LNnJTR0FqY3VZQ0xyRW9SVDZTOHVNOVByVUt2bXQ3emUzWjV0cFlPaVdaYm5iMDFTUFdZQXQxV0d2X2VNSl94Sm12OFZtVjktby1wR1ktTENtWFVyX0xmUEVHMW5JU2FnLWo3NUVldG8?oc=5",
       "when": ""
     },
     {
-      "outlet": "ईटीवी भारत",
-      "summary": "ईटीवी भारत ने निकाय चुनाव पर राजनीतिक टिप्पणी प्रकाशित की।",
-      "title": "पूर्व केंद्रीय मंत्री जितेंद्र सिंह बोले-निकाय चुनाव में जनता देगी भाजपा को जवाब, अलवर में सीएम का रोड शो फ्लॉप",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPM1c5dVp5clM5UVpKRkU4emhSMzhHajJKb3F5bHN6Sk5oTGktajZ0OGxpMExlQ1hpODEySDRJbWtyb2RiZzZUdmp6ZVV1cFFtQkUxZDIyWmhFZkhGeF9nTUpaRTkzM0g1bGgzeUpzcWxpNUxpWDF4SDJtdEU5WEdIbFpPbmQyM2J3T1dxdW1qa2xtSzN2SGotTXBtbW9VMHF5bnJBWi1TX1BOQ3B3U2xyYTBXai1NT2tsVHNpM29BbTlZejVTUlpxT3c1X0ttMWg1ak5EeUJtTjgtUFdTMDN3TlNIdGRHQzU5MzFtb3hlRdIB7wFBVV95cUxPM1c5dVp5clM5UVpKRkU4emhSMzhHajJKb3F5bHN6Sk5oTGktajZ0OGxpMExlQ1hpODEySDRJbWtyb2RiZzZUdmp6ZVV1cFFtQkUxZDIyWmhFZkhGeF9nTUpaRTkzM0g1bGgzeUpzcWxpNUxpWDF4SDJtdEU5WEdIbFpPbmQyM2J3T1dxdW1qa2xtSzN2SGotTXBtbW9VMHF5bnJBWi1TX1BOQ3B3U2xyYTBXai1NT2tsVHNpM29BbTlZejVTUlpxT3c1X0ttMWg1ak5EeUJtTjgtUFdTMDN3TlNIdGRHQzU5MzFtb3hlRQ?oc=5",
+      "outlet": "",
+      "summary": "",
+      "title": "हादसे में जिम्मेदारियों की चर्चा।",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaXpoTVctb2dQbXV6UmhseEFYME5EeGZCbEZ3Z1BjUVZmWWtIXzgtU2hQWjVMSjhIZEVra3JKaU82ZEdrNkp3SDZZMTRPa056MjAzZkpRLU9lT01yX0VsNXpjMUVpT0JDMDVjc29qbmNBR3Z1amdFVEQ3emNMQWZRVU1mbkpnZjZKdVJwOTg0SHZ0RjZwYjR0aV9zTVd0X2N1UVA2dEF0RWFpYUZBWUZNYlN2Nm02Ny1TdUE?oc=5",
       "when": ""
     },
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने जयपुर मॉल में स्कूल मालिक की आत्महत्या की खबर दी।",
+      "title": "जयपुर मॉल में स्कूल मालिक का आत्महत्या से निधन।",
       "url": "https://timesofindia.indiatimes.com/city/jaipur/school-owner-dies-by-suicide-at-jaipur-mall-amid-suspected-marital-discord/articleshow/133894819.cms",
       "when": ""
     },
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने आमेर किले में गाइड पर हमले की रिपोर्ट की।",
+      "title": "अमेर किले में वाहन प्रवेश विवाद के बाद गाइड पर हमला।",
       "url": "https://timesofindia.indiatimes.com/city/jaipur/amer-guide-attacked-with-knife-after-dispute-over-vehicle-entry-at-amer-fort/articleshow/133889027.cms",
       "when": ""
     }
@@ -670,6 +733,7 @@
     "0f106ade6748": "2026-09-06T19:07:45.618508+00:00",
     "0f1c245ced61": "2026-09-03T11:09:06.841850+00:00",
     "0f2e0532040b": "2026-09-03T05:45:22.375004+00:00",
+    "0f5a6ec990f5": "2026-09-07T23:28:31.311178+00:00",
     "0f747f92464a": "2026-09-07T10:13:04.930690+00:00",
     "0fb2a13b48f0": "2026-09-05T16:02:11.481540+00:00",
     "0fc57e597abe": "2026-09-03T11:09:06.841850+00:00",
@@ -688,6 +752,7 @@
     "10c0ef49b216": "2026-09-04T04:25:37.735120+00:00",
     "10de168cf607": "2026-09-06T04:32:13.282053+00:00",
     "10df0ffe1853": "2026-09-04T14:19:12.426298+00:00",
+    "10fb1eedd141": "2026-09-07T23:28:31.311178+00:00",
     "110dc80662da": "2026-09-03T11:09:06.841850+00:00",
     "110f4d03ae18": "2026-09-05T18:14:49.140799+00:00",
     "1117ad9b0b60": "2026-09-05T00:01:12.803252+00:00",
@@ -757,6 +822,7 @@
     "15edae588147": "2026-09-03T11:09:06.841850+00:00",
     "1605df646c90": "2026-09-06T13:40:05.984146+00:00",
     "161067f6c58e": "2026-09-06T09:23:38.285136+00:00",
+    "1614b16db590": "2026-09-07T23:28:31.311178+00:00",
     "1617a4416f49": "2026-09-02T09:33:57.541228+00:00",
     "164296eb0866": "2026-09-07T16:26:20.397380+00:00",
     "1642de24c9cc": "2026-09-06T23:50:34.725469+00:00",
@@ -813,6 +879,7 @@
     "19c7b57c83ea": "2026-09-07T16:26:20.397380+00:00",
     "19d57892a2d5": "2026-09-01T05:02:11.360079+00:00",
     "1a06275ad6bb": "2026-09-07T04:32:01.319594+00:00",
+    "1a0b3837d1c5": "2026-09-07T23:28:31.311178+00:00",
     "1a0ecff2ac80": "2026-09-03T11:09:06.841850+00:00",
     "1a14be3c49ab": "2026-09-07T16:26:20.397380+00:00",
     "1a14ecf6b348": "2026-09-02T21:47:23.916022+00:00",
@@ -832,6 +899,7 @@
     "1aaa938425d2": "2026-09-07T20:33:10.734587+00:00",
     "1af3d88d46b8": "2026-09-05T09:00:47.966921+00:00",
     "1af7815723c7": "2026-09-02T04:29:18.292460+00:00",
+    "1af99ef23eb1": "2026-09-07T23:28:31.311178+00:00",
     "1afe36b8ccb0": "2026-09-05T04:20:58.851358+00:00",
     "1b25165b3a87": "2026-09-02T09:33:57.541228+00:00",
     "1b2caa3a410a": "2026-09-02T18:38:54.385126+00:00",
@@ -1235,6 +1303,7 @@
     "39b3e0ddc250": "2026-09-06T09:23:38.285136+00:00",
     "39cca716c198": "2026-09-07T16:26:20.397380+00:00",
     "39def3b5b9df": "2026-09-03T18:35:30.953944+00:00",
+    "39e8c063df17": "2026-09-07T23:28:31.311178+00:00",
     "3a081e820dc2": "2026-09-07T04:32:01.319594+00:00",
     "3a12ef072383": "2026-09-02T21:47:23.916022+00:00",
     "3a1a01311a66": "2026-09-05T23:52:15.291970+00:00",
@@ -1799,6 +1868,7 @@
     "665756c0aebd": "2026-09-05T21:11:51.804182+00:00",
     "666459aa2a28": "2026-09-05T16:02:11.481540+00:00",
     "669e135ce165": "2026-09-01T21:45:17.763650+00:00",
+    "66c873fd2065": "2026-09-07T23:28:31.311178+00:00",
     "66ca8d4e9c44": "2026-09-02T09:33:57.541228+00:00",
     "66f04b716980": "2026-09-02T14:26:37.386155+00:00",
     "66f6a08d6757": "2026-09-05T16:02:11.481540+00:00",
@@ -1855,6 +1925,7 @@
     "6b075f011e7b": "2026-09-07T10:13:04.930690+00:00",
     "6b0780aae7e7": "2026-09-05T16:02:11.481540+00:00",
     "6b15c9ad0d62": "2026-09-05T21:11:51.804182+00:00",
+    "6b2e5edfa4a3": "2026-09-07T23:28:31.311178+00:00",
     "6b3893e4837a": "2026-09-02T04:29:18.292460+00:00",
     "6b5ed0748dba": "2026-09-04T09:35:36.757713+00:00",
     "6b65476cdc65": "2026-09-02T18:38:54.385126+00:00",
@@ -1963,6 +2034,7 @@
     "73470a21a939": "2026-09-03T11:09:06.841850+00:00",
     "734bdb1090c7": "2026-09-02T14:26:37.386155+00:00",
     "735edaffb3f9": "2026-09-01T10:02:42.060523+00:00",
+    "73740db10255": "2026-09-07T23:28:31.311178+00:00",
     "7381282574be": "2026-09-02T00:07:52.077542+00:00",
     "73ad95187254": "2026-09-03T21:41:29.639779+00:00",
     "73bcf4dea223": "2026-09-06T13:40:05.984146+00:00",
@@ -2094,6 +2166,7 @@
     "7dd8b1ca1306": "2026-09-01T21:45:17.763650+00:00",
     "7dfbabf2fb98": "2026-09-01T18:27:27.700356+00:00",
     "7dff75409bfd": "2026-09-06T09:23:38.285136+00:00",
+    "7e108e8f9e03": "2026-09-07T23:28:31.311178+00:00",
     "7e31a3e625f6": "2026-09-07T10:13:04.930690+00:00",
     "7e6787131065": "2026-09-02T09:33:57.541228+00:00",
     "7e6a83f66ab3": "2026-09-07T04:32:01.319594+00:00",
@@ -2259,6 +2332,7 @@
     "8aca130ec219": "2026-09-03T14:59:22.852251+00:00",
     "8adcc0a53602": "2026-09-07T10:13:04.930690+00:00",
     "8aea23fd55a6": "2026-09-04T14:19:12.426298+00:00",
+    "8aebceffd269": "2026-09-07T23:28:31.311178+00:00",
     "8aef56d65cf1": "2026-09-04T14:19:12.426298+00:00",
     "8af0ebb5d17e": "2026-09-04T09:35:36.757713+00:00",
     "8af5ac9ecfd5": "2026-09-01T10:02:42.060523+00:00",
@@ -2305,6 +2379,7 @@
     "8dcf2fac242e": "2026-09-02T14:26:37.386155+00:00",
     "8de88b821a21": "2026-09-01T05:02:11.360079+00:00",
     "8e2b06ff821d": "2026-09-05T16:02:11.481540+00:00",
+    "8e3636cdfcef": "2026-09-07T23:28:31.311178+00:00",
     "8e3dd2badad5": "2026-09-03T18:35:30.953944+00:00",
     "8e46ab1ddcb1": "2026-08-31T23:48:36.236983+00:00",
     "8e67feb768c9": "2026-09-05T12:39:04.342317+00:00",
@@ -2421,6 +2496,7 @@
     "96eebffc745b": "2026-09-02T21:47:23.916022+00:00",
     "96eff95dba58": "2026-09-02T09:33:57.541228+00:00",
     "96fcabb7b9df": "2026-09-04T18:21:45.043981+00:00",
+    "971ab8eea2d0": "2026-09-07T23:28:31.311178+00:00",
     "971ef76da999": "2026-09-03T11:09:06.841850+00:00",
     "975df711a045": "2026-09-01T14:51:11.011758+00:00",
     "9764c1f2d283": "2026-09-04T14:19:12.426298+00:00",
@@ -2446,6 +2522,7 @@
     "986b305abdfd": "2026-09-04T14:19:12.426298+00:00",
     "986c149eb5e8": "2026-09-06T19:07:45.618508+00:00",
     "986f2e1ef454": "2026-09-01T10:02:42.060523+00:00",
+    "9896640ed910": "2026-09-07T23:28:31.311178+00:00",
     "989d1ba20e8c": "2026-09-04T18:21:45.043981+00:00",
     "98a8259e730c": "2026-09-04T09:35:36.757713+00:00",
     "98b6826b8c4f": "2026-09-02T04:29:18.292460+00:00",
@@ -2875,6 +2952,7 @@
     "b7210db535b2": "2026-09-03T14:59:22.852251+00:00",
     "b72b158050d2": "2026-09-07T16:26:20.397380+00:00",
     "b741ff6a667f": "2026-09-02T04:29:18.292460+00:00",
+    "b74ade56e9a4": "2026-09-07T23:28:31.311178+00:00",
     "b752b0534fbe": "2026-09-01T18:27:27.700356+00:00",
     "b752ccf2133c": "2026-09-03T05:45:22.375004+00:00",
     "b7671b7d79e0": "2026-09-03T05:45:22.375004+00:00",
@@ -2889,6 +2967,7 @@
     "b7c6d879ffc7": "2026-09-02T09:33:57.541228+00:00",
     "b7c8b55ef688": "2026-09-06T19:07:45.618508+00:00",
     "b7cbfb92f2df": "2026-09-02T04:29:18.292460+00:00",
+    "b81963dd0650": "2026-09-07T23:28:31.311178+00:00",
     "b846a6b1aae1": "2026-09-03T00:11:39.033536+00:00",
     "b85f0f442d56": "2026-09-02T14:26:37.386155+00:00",
     "b860192100f4": "2026-09-05T12:39:04.342317+00:00",
@@ -3363,6 +3442,7 @@
     "dc4271c4424d": "2026-09-04T00:02:46.559264+00:00",
     "dc5185bda141": "2026-09-03T14:59:22.852251+00:00",
     "dc5339b3a615": "2026-09-07T10:13:04.930690+00:00",
+    "dc55c35b3e0d": "2026-09-07T23:28:31.311178+00:00",
     "dc593f3c0ce1": "2026-09-03T14:59:22.852251+00:00",
     "dc6d1c5f6517": "2026-09-07T16:26:20.397380+00:00",
     "dc9cf64be815": "2026-09-07T16:26:20.397380+00:00",
@@ -3576,6 +3656,7 @@
     "ec01df110cc9": "2026-09-02T14:26:37.386155+00:00",
     "ec02e73433d4": "2026-09-07T20:33:10.734587+00:00",
     "ec084eafe92d": "2026-09-07T16:26:20.397380+00:00",
+    "ec0de5599e4c": "2026-09-07T23:28:31.311178+00:00",
     "ec5ae4323efc": "2026-09-07T16:26:20.397380+00:00",
     "ec6314dda7c2": "2026-09-05T04:20:58.851358+00:00",
     "ec81acb32a43": "2026-09-04T09:35:36.757713+00:00",

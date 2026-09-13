@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-09-13T00:57:34.495002+00:00",
+  "checked_at": "2026-09-13T06:06:42.310568+00:00",
   "feed_hash": "91a2c1b5e77f3933",
   "feed_health": {
     "abp-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-assembly": {
       "disabled_until": null,
-      "fail": 3,
+      "fail": 4,
       "last_ok": "2026-09-13T00:57:34.495427+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 232,
-      "streak": 0
+      "streak": 1
     },
     "hi-broad": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 6,
+      "fail": 7,
       "last_ok": "2026-09-13T00:57:34.495427+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 483,
-      "streak": 0
+      "streak": 1
     },
     "hi-court": {
       "disabled_until": null,
@@ -164,19 +164,19 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 6,
+      "fail": 7,
       "last_ok": "2026-09-13T00:57:34.495427+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 483,
-      "streak": 0
+      "streak": 1
     },
     "hi-opposition": {
       "disabled_until": null,
-      "fail": 3,
+      "fail": 4,
       "last_ok": "2026-09-13T00:57:34.495427+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 232,
-      "streak": 0
+      "streak": 1
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -196,11 +196,11 @@
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 6,
+      "fail": 7,
       "last_ok": "2026-09-13T00:57:34.495427+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 483,
-      "streak": 0
+      "streak": 1
     },
     "hi-rajasthan": {
       "disabled_until": null,

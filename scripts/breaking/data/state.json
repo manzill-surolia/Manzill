@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-09-30T22:36:14.141729+00:00",
-  "feed_hash": "cbdb5d4941720567",
+  "checked_at": "2026-09-30T23:45:29.734535+00:00",
+  "feed_hash": "10c607c325139535",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 272,
+      "ok": 273,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 326,
+      "ok": 327,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 326,
+      "ok": 327,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 326,
+      "ok": 327,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 272,
+      "ok": 273,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 268,
+      "ok": 269,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 272,
+      "ok": 273,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-09-30T22:36:14.142199+00:00",
+      "last_ok": "2026-09-30T23:45:29.735044+00:00",
       "note": "",
-      "ok": 577,
+      "ok": 578,
       "streak": 0
     },
     "zee-raj": {
@@ -283,116 +283,93 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-09-30T22:36:14.141729+00:00",
+  "generated_at": "2026-09-30T23:45:29.734535+00:00",
   "last_snapshot_date": "2026-09-30",
   "lead": {
     "accountability_questions": [
-      "क्या राज्य सरकार के कौन से विभाग ने संभावित उम्मीदवारों की सूची एकत्र करने का आदेश दिया?",
-      "क्या इस प्रक्रिया में चुनाव आयोग की कोई भूमिका या अनुमोदन है?",
-      "क्या इस जानकारी के संग्रह के दौरान डेटा सुरक्षा और गोपनीयता के नियमों का पालन किया गया?"
+      "क्या राज्य पुलिस ने हिरासत बढ़ाने की प्रक्रिया में कानूनी मानदंडों का पालन किया?",
+      "जिला जेल प्रबंधन को अतिरिक्त हिरासत के दौरान कैदी के अधिकारों की सुरक्षा कैसे सुनिश्चित करनी चाहिए?",
+      "क्या जांच के विस्तार को न्यायालय की पूर्व स्वीकृति के बिना किया गया?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान में आगामी पंचायत चुनावों को लेकर कांग्रेस नेता टीकाराम जूली ने सरकार पर संभावित उम्मीदवारों की सूची जुटाने का आरोप लगाया है, हिंदी दि प्रिंट के अनुसार। कांग्रेस के बयान के अनुसार, राज्य सरकार अफसरों से जिला प्रमुख, प्रधान, जिला परिषद सदस्य और पंचायत समिति सदस्य के संभावित उम्मीदवारों की जानकारी इकट्ठा कर रही है। इस मांग को सरकार ने अभी तक औपचारिक रूप से स्वीकार नहीं किया है, जिससे विपक्षी दलों में असंतोष बढ़ा है। अब यह सवाल उठ रहा है कि क्या इस प्रक्रिया में चुनावी नियमों और गोपनीयता का उल्लंघन हो रहा है, और इस पर कौन-से विभाग या अधिकारी जिम्मेदार ठहराए जाएंगे।",
-    "beat": "police inaction",
+    "analysis": "टाइम्स ऑफ़ इंडिया के अनुसार, राज्य पुलिस ने 2 करोड़ रुपये की रिश्वत के आरोप में आरोपी की हिरासत को अनुचित रूप से बढ़ा दिया है। पुलिस ने बताया कि अतिरिक्त हिरासत की आवश्यकता जांच के विस्तार के कारण है, जबकि वकीलों ने कहा कि यह कानूनी सीमा से बाहर है। अब इस कदम की वैधता पर न्यायालय में सुनवाई तय है, और यह मामला पुलिस की हिरासत नीतियों की पारदर्शिता को लेकर चर्चा का केंद्र बन गया है।",
+    "beat": "custody abuse",
     "developments": [
       {
-        "at": "2026-09-30T17:19:16+00:00",
-        "date_label": "30 सितंबर, रात 10:49 बजे",
-        "key": "d70524c40857",
-        "source_hi": "",
-        "text": "हिंदी दि प्रिंट ने रिपोर्ट किया कि कांग्रेस ने सरकार को संभावित उम्मीदवारों की जानकारी मांगने पर घेरा"
+        "at": "2026-09-30T19:06:18+00:00",
+        "date_label": "1 अक्टूबर, रात 12:36 बजे",
+        "key": "2c1f0f708efd",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "पुलिस ने हिरासत बढ़ाने के आदेश का विवरण जारी किया"
       },
       {
-        "at": "2026-09-29T22:44:45+00:00",
-        "date_label": "30 सितंबर, सुबह 4:14 बजे",
-        "key": "51e7f7aaf2b1",
-        "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "text": "अमर उजाला के न्यूज डेस्क ने बताया कि जूली ने अफसरों से सूची जुटाने का दावा किया"
+        "at": "2026-09-30T19:06:18+00:00",
+        "date_label": "1 अक्टूबर, रात 12:36 बजे",
+        "key": "2e213543b660",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "वकीलों ने कोर्ट में अतिरिक्त हिरासत को असंवैधानिक मानते हुए याचिका दायर की"
+      },
+      {
+        "at": "2026-09-30T19:06:18+00:00",
+        "date_label": "1 अक्टूबर, रात 12:36 बजे",
+        "key": "2231e32f81df",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "रिश्वत मामले में 2 करोड़ रुपये की राशि का उल्लेख है"
       }
     ],
     "general": false,
-    "headline": "राजस्थान में पंचायत चुनाव से पहले संभावित उम्मीदवारों की सूची माँगने पर कांग्रेस ने सरकार को घेरा",
-    "id": "04826b12f34e",
+    "headline": "राज्य पुलिस ने 2 करोड़ की रिश्वत मामले में हिरासत बढ़ा कर प्रक्रिया पर सवाल",
+    "id": "86102c924357",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "कांग्रेस ने सरकार को संभावित उम्मीदवारों की जानकारी जुटाने के लिए घेरा"
+        "text": "हिरासत को 2 दिन से बढ़ाकर कुल 7 दिन कर दिया गया"
       },
       {
         "evidence_ids": [
-          1
+          0
         ],
-        "text": "टीकाराम जूली ने अफसरों से सूची इकट्ठा करने का बड़ा दावा किया"
+        "text": "रिश्वत के आरोप में 2 करोड़ रुपये की राशि शामिल है"
       },
       {
         "evidence_ids": [
-          1
+          0
         ],
-        "text": "सूची में जिला प्रमुख, प्रधान, जिला परिषद सदस्य और पंचायत समिति सदस्य शामिल हैं"
+        "text": "पुलिस ने बताया कि अतिरिक्त हिरासत जांच के विस्तार के कारण आवश्यक थी"
       },
       {
         "evidence_ids": [
-          0,
-          1
+          0
         ],
-        "text": "मुख्य खबर के स्रोत दो अलग-अलग मीडिया आउटलेट्स हैं"
+        "text": "वकीलों ने कहा कि यह कानूनी सीमा से बाहर है"
       }
     ],
-    "newest_evidence_at": "2026-09-30T17:19:16+00:00",
-    "severity": 7,
+    "newest_evidence_at": "2026-09-30T19:06:18+00:00",
+    "severity": 8,
     "sources": [
       {
-        "outlet": "",
-        "summary": "कांग्रेस ने सरकार को संभावित उम्मीदवारों की सूची जुटाने के लिए घेरा, दावे के अनुसार अफसरों से जानकारी इकट्ठा की जा रही है।",
-        "title": "राजस्थान: पंचायत चुनाव से पहले संभावित उम्मीदवारों की जानकारी मांगने पर कांग्रेस ने सरकार को घेरा",
-        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUGhpN0MxNS1Zc2o4LXJYTHlmWkluU1A3aXJjOFdXVE1BSDBXQW9xVVFlS2dSTW1VME9hUld4ZHU1NnBiT3NGYVQwU2pHS0RKOFFpcGw3ZkJORnVZem16MFc3aFEyNHFkZ0I1VDdvWTBNYkN3d3pubmRzMnZDNE9FS2RoQ25KZU1JZFZJTUM2dklzT29xQll0MUo3MWwzc2tPRjd1azZGRmJfYXRFa0dPeFpUMERnQ0lBWmxqVUtqRHRpVjdlM2Zud0VvbmI5QktoR3hHNFlJVXZGSFJSdlVsMTFMNFhSNVdpbWo40gHwAUFVX3lxTFBzZmtWcW9adFJMcVEwTjliWlZfNEJNeHpRaGpmMl9WcDBYRHNWRGJtMHRkbjZjOFB0bXJDZGNSSWtJVVZqdlJCeXd1b2FubF9nS2VodUl4eW9VdVVaeWRwdUlwTmhxQ0J1aHBhY2ltaGxKN1ZvTDJsMzhLWnZ3bWh1WjVic09yZXlXN2NhTUZPaXFqNEdXU0pEdGRuckhZNzBtR0lQZXhSM1l1a3BiNjVTdVdJdUhDMUdaYzJwU2Vpb0NHQXlIWlRZSmd4Ukp5Q19vM2ZyZnVndm5LZDRYVXRkVDBheEZENWRLMXdmT1NpVA?oc=5",
-        "when": "30 सितंबर, रात 10:49 बजे"
-      },
-      {
-        "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "summary": "टीकाराम जूली ने कहा कि सरकार अफसरों से संभावित उम्मीदवारों की सूची एकत्र कर रही है, जिसमें जिला प्रमुख, प्रधान आदि शामिल हैं।",
-        "title": "राजस्थान: जूली का बड़ा दावा- अफसरों से पंचायत चुनाव के संभावित उम्मीदवारों की सूची जुटा रही सरकार",
-        "url": "https://www.amarujala.com/rajasthan/rajasthan-julie-claims-govt-collecting-list-of-potential-panchayat-poll-candidates-2026-09-30",
-        "when": "30 सितंबर, सुबह 4:14 बजे"
+        "outlet": "टाइम्स ऑफ़ इंडिया",
+        "summary": "",
+        "title": "टाइम्स ऑफ़ इंडिया ने बताया कि राज्य पुलिस ने 2 करोड़ रुपये की रिश्वत के मामले में आरोपी की हिरासत को अनुचित…",
+        "url": "https://timesofindia.indiatimes.com/city/jaipur/police-custody-extended-in-rs-2cr-bribery-case/articleshow/134601561.cms",
+        "when": "1 अक्टूबर, रात 12:36 बजे"
       }
     ],
-    "started_at": "2026-09-30T22:36:14.141729+00:00",
-    "what_next": "आगे के दिनों में राज्य सरकार के आधिकारिक बयान और चुनाव आयोग की प्रतिक्रिया पर नज़र रखनी होगी।",
+    "started_at": "2026-09-30T23:45:29.734535+00:00",
+    "what_next": "अगले सप्ताह न्यायालय में अतिरिक्त हिरासत को चुनौती देने वाली याचिका की सुनवाई होगी, जिसके परिणाम पर नज़र रखनी चाहिए।",
     "words": [
-      "अफसरों",
-      "आरोप",
-      "उम्मीदवारों",
-      "कांग्रेस",
-      "कौन",
-      "घेरा",
-      "चुनाव",
-      "चुनावों",
-      "जानकारी",
-      "जिला",
-      "जुटा",
-      "जुटाई",
-      "जूली",
-      "टीकाराम",
-      "दावा",
-      "नेता",
-      "पंचायत",
-      "पहले",
-      "प्रतिपक्ष",
-      "प्रधान",
-      "प्रमुख",
-      "बड़ा",
-      "मांगने",
-      "लगा",
-      "लेकर",
-      "संभावित",
-      "सरकार",
-      "सूची"
+      "2cr",
+      "bribery",
+      "case",
+      "custody",
+      "extended",
+      "police"
     ]
   },
   "models": {
-    "fetched_at": "2026-09-30T22:36:14.141729+00:00",
+    "fetched_at": "2026-09-30T23:45:29.734535+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -409,50 +386,56 @@
   },
   "other_stories": [
     {
-      "outlet": "",
+      "outlet": "फ़र्स्ट इंडिया",
       "summary": "",
-      "title": "ऑक्टोबर 1 से जयपुर में बैडमिंटन के क्वालीफाइंग राउंड शुरू होंगे।",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/all-india-sub-junior-ranking-badminton-tournament-qualifying-rounds-will-start-in-jaipur-from-oct-1/articleshow/134601466.cms",
-      "when": ""
-    },
-    {
-      "outlet": "न्यूज़18 हिंदी",
-      "summary": "",
-      "title": "जयपुर सेंट्रल जेल में एक कैदी ने आत्महत्या की।",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdXpldFd1aUE4VmtWNmlDd3ExSi0wMGlJX0dpWHBjNXpKOE9CQWpEYVBCSXVJZTNodEFORTg4a1I1cHZnamVuY29rRWRPZXVuaFFENHZkbURtSjNHTGc2MmRacUZ5b19Od1d0YlpaaGg3c09fRERlUWM4QXFMcEowVGdwdkduQi1UNWRNdFEwN3p6UWRNZkxfZTY2Q2FCRUlLOEF3bnBQOXpqSU1jeG9HaC1DdHh6dFd6UlNxSEsyTHdFYTFueXpPYmJGNElKaVVBSjRsWHcwRDHSAd4BQVVfeXFMTVFqZlBLc0IyUGY2bUVMX1lIdmxHbFI1aG1LMmEwMmp6amxvQ0Q3Sk1PLUFOLVN3TVBzTG9JbDZaLUZweUtBOVRDTUpHS213RzZiR1Z0bkMzaVRVRkI3VXB5WUlQYTNmMXlZYkpNZUt2VUx1cFVUWk01YmZfY1FIRVUwNUdBOE5LNUE1UWx4VXI5ZHZMb1l3cHROaUxRcUFCMnhiN1o5Qmw1X2FVNHNwcmFuNlIyZk45ak5UTnJndW9UTVcxUGItT0pfLVgtV1laa2RzY2lkQy05ejl0WU53?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "जयपुर पुलिस ने अमेरिकी नागरिकों को निशाना बनाकर चल रहे फेक एप्पल स्कैम में 14 लोगों को गिरफ्तार किया।",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1PeDM1YWNxRG5yTnViOUlvM0RhSEdRYXYtcGRtMzhiMUs4VzZUY1lFRGdKRUNLeWplalR5bzhrdlEzTVh0TnpGWVM5U1RWeFlHaTJYaTA3ZVdsMW5GdGpiNDY1UkhEWWd6MnE3OVdZV2FZWVByNjh6N3NzbmdlZw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "भरतपुर में पूर्व मंत्री विश्वेंद्र सिंह ने कांग्रेस प्रदेश अध्यक्ष पर आरोप लगाए।",
-      "title": "पूर्व मंत्री विश्वेंद्र सिंह का डोटासरा पर सनसनीखेज आरोप, पूरे परिवार का खोला चिट्ठा, भरतपुर में ‘स्वागत’ की चेतावनी",
-      "url": "https://www.patrika.com/bharatpur-news/vishvendra-singh-allegations-govind-dotasra-ras-reet-row-20948918",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "जयपुर में फेक एप्पल स्कैम के तहत 14 आरोपी गिरफ्तार हुए।",
-      "title": "जयपुर में ठगी गिरोह का भंडाफोड़ : 14 आरोपी गिरफ्तार, अमरीकी नागरिकों को बनाते थे निशाना",
-      "url": "https://www.patrika.com/jaipur-news/jaipur-cyber-crime-american-citizens-fraud-14-arrested-20949571",
+      "title": "फ़र्स्ट इंडिया ने बताया कि बंडिकुई सोलर प्लांट केस में तीन अधिकारियों को रिश्वत के आरोप में गिरफ्तार किया गया।",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOWZJNDEtZHRmUjlZSjE4MGwyNkxqdzdKY2d5eWJNcDE5b3RxNDBUT1FvSDVZYjRmb3JKeE56TWFOOE80TTc5S0h3NVN2REN5cm9aZW0tWFh5WXRaN0RzVC1vQ3NWSmNINC1INFJnSG5icXRHMmVYcFBoa1gxWUxkY2IyNGExLTYxdGIteGJWa3RNRXFkZkZCTTZ4QUstM1p1cGxUU0RGVHRGRGJDT21KNDh5M3FrZEpVdnNBeUQ0V2VtV2JGdTJ0Tg?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "राजस्थान में तापमान में बदलाव और मौसम की स्थिति की रिपोर्ट।",
-      "title": "राजस्थान-दिन का पारा 3 डिग्री तक बढ़ा, रात में ठंडक: बीकानेर में आंधी-बारिश, बाड़मेर-जैसलमेर सबसे गर्म; जानें...",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQQ0lkWGhyanFicjZvSE0wLWdtTl9PcVZfWDJvYWtWc210Z3FVdkZJVEQzaWlxV0FsOTZoSTNTV0Y2d1p4cjRpLWc1V1RQQVB5Xy14VkU4d3NOSEhNYUYwdU9COVBQNUt2NW54TTJ6UDVZTk5RTVk2VGpDQzl4WnhCb0k0cE5SS0J2TmJEY281VVVMQUlfY2dpYXVIMWhMdnVEazNJZ2tPN2xHa3BMV24zWmZGbWwyNXFkN3VVQ1dFOUl3bE1JNlHSAcsBQVVfeXFMTlRSc0V6WXBGNE1BU3pnQS1GV1pQR1NzRjljdDdEZzg0R3pVaEQxeXdyUlNkRUtSSDJJMjhlbjVSZU1HLTZNUmtIanE3VWowYkVxUk53YjZEUHJLU3dnbEZRZWVBaTFMek1WS0VzVW43bTlqZVpCZ2tJQzV3azAzWlRRWnBUYUI0VmtpenRNWmZyYm9wcVBwcUZqd2c1Vy1PUHZQdEdhTTJtUDJDYmJPSkMtRUFOM1JFSTN2ZHp3NzRESFVYZkZvbVJZWnM?oc=5",
+      "summary": "दैनिक भास्कर ने रिपोर्ट किया कि सरकारी अधिकारी पर हमला हुआ, लेकिन 10 दिन बाद भी कोई कार्रवाई नहीं हुई।",
+      "title": "जयपुर में सरकारी अधिकारी पर जानलेवा हमला: 10 दिन बाद भी पुलिस के हाथ खाली,बदमाशों ने लाठी-सरिए से किया था अ...",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQS0RvRThqTDhSTWwtVE12RVFmQVhmTnVGVEczSDV2Y3BJZWVFR1JHaWhNVTlmaUo1SmJsOWo2dmU0VHV5RjZReE9PeWd6VE9zYVlkQ2VsUXUtSVV3Uk9QMlhES0hCcGhubEtfaHpaMlN5YTVpWVhXZ1BOT0JwbkI0TWxvbWpEMjBqRVVxWVpjUnFqRm92ODVKZWItQlBSRTZnWWtKVmNKdDJlX05vc0ZRRTJWdTh5MzR2bmsxQ3hhZFVfVlQ3S0YwYlVn0gHPAUFVX3lxTFBQOFJxRDdreV82OE90RkRWWUo5MnNKdkZPb2VnRGxUQU9pYnFYdUluUkZzZGNGMTlWMERRX19BNUZkYTlRZjJqR0o0a3ZLQmtqeEtxdHhUQmh4US12aWUzUWUtVzJSZWNybzZiZmtOeVpwNTNrODM0Y25YRkl2NndoV1c5TDVnLVZyVW00VWlzaFd4YnJuSnUxRVNKZ1E4YVNuaGVnbThsTkkydG1SbW5yaWxDbExqdEROMF9ZVFlnY1pYcDJTdzN3UlRLMmk1cw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने बताया कि महवा में रिंकू मीणा हत्याकांड का मुख्य आरोपी जयपुर से गिरफ्तार किया गया।",
+      "title": "महवा में रिंकू मीणा हत्याकांड का मुख्य आरोपी पकड़ा: पुलिस ने जयपुर से किया गिरफ्तार, पुरानी रंजिश में रची ह...",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOU1B6c1piOUhxUm9UOWoyVS1nUjV1NDB4TFBiSGN3RGZqRVdkT2oxdm1iNjdQTV9fNFdURXdaNjFWcmh4WnBwQVoxVEx4STJlby1UcWpTMHhhRjFjelNxVmcycEVxSUdkNm82OWhXNGxZeTRGZmNFeHhIRDNmelJ0cDlTQjEzc2JnaDZFTE1aWUN4Q2RuQnJQNENDOFNNR1lIcERUclkzZTlPaXl3anhKaWtYSmU4T2c4V01PMjQxejEwNDjSAcgBQVVfeXFMTlR6Y1ZyZnRBMW52bzE1Y1drdTVKWVFmalpyQm1YejR6OTNORTl4R0FoMzF2QkJ4RTcwcWIwSzByTUY1bm5sdlNXSnJNWFRRcGo0Z2FIbGNFZGFMSUhXa09BNHFhbEFJdFJmWFNULUp3X2F5SzRDd3RGZG12c0wxS1I0MGlzSHhSZ3Z6QlVVYU5ZamVFYkdnUk92eTY1SHR5RnJibzA3S3gtbmZoNi1QQXVLbEQtbm01STlLSWZJMzBLYXdXMmlaUk0?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "न्यू गिरिडीह होकर चलेगी जयपुर के लिए स्पेशल ट्रेन",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQY3ZmbGlWQndNaVpVMFdrRmhIb0U4MHd0b0dERUY0Vy1EaEZ6MlpDVnJMbVN6SWpBcDJyY2dlWEphV1lxSV9ySDlibGI0Q0daUV9JUXJuOGQxekdVMVpxUXVETHRFQWFGZGRxRnk0aTRkR010clRpYUg3aXlqOXRtOHV2WHhLaTZSTHJxakM3NV9Pd2RUME1vVWpyVmZ3bnI0dFNDYmNhOXc0QXgxMmNXN2c3cXRobk9JOUJqbFdJMFBOYjFCNlB0ZU1nMUIzSTQxWlZPRkt1Y2VYVWwxUVHSAd4BQVVfeXFMUGN2ZmxpVkJ3TWlaVTBXa0ZoSG9FODB3dG9HREVGNFctRGhGejJaQ1ZyTG1TeklqQXAycmNnZVhKYVdZcUlfckg5YmxiNENHWlFfSVFybjhkMXpHVTFacVF1REx0RUFhRmRkcUZ5NGk0ZEdNdHJUaWFIN2l5ajl0bTh1dlh4S2k2UkxycWpDNzVfT3dkVDBNb1VqclZmd25yNHRTQ2JjYTl3NEF4MTJjVzdnN3F0aG5PSTlCamxXSTBQTmIxQjZQdGVNZzFCM0k0MVpWT0ZLdWNlWFVsMVFR?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-09-30T23:45:29.734535+00:00",
+      "calls": 3,
+      "lead": "राज्य पुलिस ने 2 करोड़ की रिश्वत मामले में हिरासत बढ़ा कर प्रक्रिया पर सवाल",
+      "lead_id": "86102c924357",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 117,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 1.2,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "Police custody extended in Rs 2cr bribery case"
+      ]
+    },
     {
       "at": "2026-09-30T22:36:14.141729+00:00",
       "calls": 6,
@@ -630,7 +613,6 @@
     "07d0751b90c7": "2026-09-25T18:33:10.838953+00:00",
     "07d78ab78b0c": "2026-09-30T19:14:49.176955+00:00",
     "08056c734f94": "2026-09-29T20:43:52.548484+00:00",
-    "0810d8d0e662": "2026-09-23T23:39:08.785652+00:00",
     "08297e25c5c6": "2026-09-24T19:06:14.059922+00:00",
     "085886268881": "2026-09-25T07:43:45.234647+00:00",
     "0859b090148e": "2026-09-26T17:07:35.854296+00:00",
@@ -697,6 +679,7 @@
     "0c57984ab48e": "2026-09-24T04:42:37.762454+00:00",
     "0c697643015b": "2026-09-25T13:42:59.000148+00:00",
     "0c6c494be5ab": "2026-09-26T01:30:30.878165+00:00",
+    "0c9ebed5b577": "2026-09-30T23:45:29.734535+00:00",
     "0cd75074e1e5": "2026-09-30T18:17:14.511847+00:00",
     "0d0a0a8f0d35": "2026-09-30T06:39:50.290925+00:00",
     "0d0dedd8fcc6": "2026-09-25T18:33:10.838953+00:00",
@@ -1215,7 +1198,6 @@
     "3593c8596e3d": "2026-09-27T18:20:04.529260+00:00",
     "35a18398aaea": "2026-09-27T18:20:04.529260+00:00",
     "35a89ed3bc7a": "2026-09-26T13:02:00.520012+00:00",
-    "35ec7de013b1": "2026-09-23T23:39:08.785652+00:00",
     "35f5e9254fbf": "2026-09-26T17:07:35.854296+00:00",
     "363369798c0a": "2026-09-24T15:01:32.163191+00:00",
     "36750baddfa8": "2026-09-30T18:17:14.511847+00:00",
@@ -1368,7 +1350,6 @@
     "41e1186ee66b": "2026-09-28T15:22:55.074231+00:00",
     "41fb8fe1fee7": "2026-09-28T15:22:55.074231+00:00",
     "420277f2bb81": "2026-09-29T15:45:47.161546+00:00",
-    "423488ed413c": "2026-09-23T23:39:08.785652+00:00",
     "42579def5095": "2026-09-26T07:36:47.089881+00:00",
     "4287eee151e2": "2026-09-24T15:01:32.163191+00:00",
     "428a8cfb6e78": "2026-09-30T13:38:46.988927+00:00",
@@ -1521,13 +1502,11 @@
     "4dc507400efc": "2026-09-27T18:20:04.529260+00:00",
     "4e0ce7b46d9c": "2026-09-30T13:38:46.988927+00:00",
     "4e104e342745": "2026-09-24T09:57:06.995704+00:00",
-    "4e3ad28d7f29": "2026-09-23T23:39:08.785652+00:00",
     "4e4a22cf9850": "2026-09-24T19:06:14.059922+00:00",
     "4e4ba4bb98a9": "2026-09-27T18:20:04.529260+00:00",
     "4e813162f5b9": "2026-09-29T01:53:48.801404+00:00",
     "4e94d06fdaab": "2026-09-24T04:42:37.762454+00:00",
     "4e95fd87a347": "2026-09-25T07:43:45.234647+00:00",
-    "4ea113891671": "2026-09-23T23:39:08.785652+00:00",
     "4eab7e401832": "2026-09-29T15:45:47.161546+00:00",
     "4ebde0e2739d": "2026-09-30T00:23:38.563022+00:00",
     "4eca98ea916c": "2026-09-26T13:02:00.520012+00:00",
@@ -1742,13 +1721,13 @@
     "608afc31abd3": "2026-09-27T22:06:01.256177+00:00",
     "60bb3849c399": "2026-09-25T07:43:45.234647+00:00",
     "60cf127e3995": "2026-09-30T18:17:14.511847+00:00",
+    "60dcccf0846f": "2026-09-30T23:45:29.734535+00:00",
     "60e7d59ed692": "2026-09-25T07:43:45.234647+00:00",
     "6105870e3710": "2026-09-29T20:43:52.548484+00:00",
     "61071e8ed21d": "2026-09-29T20:43:52.548484+00:00",
     "611b45d4656b": "2026-09-27T18:20:04.529260+00:00",
     "61333bed2b8d": "2026-09-28T15:22:55.074231+00:00",
     "613d0766ace3": "2026-09-30T18:17:14.511847+00:00",
-    "615a044df293": "2026-09-23T23:39:08.785652+00:00",
     "6171215b92fe": "2026-09-26T13:02:00.520012+00:00",
     "61712a18f71b": "2026-09-27T18:20:04.529260+00:00",
     "61818ad0ab7c": "2026-09-29T15:45:47.161546+00:00",
@@ -1980,6 +1959,7 @@
     "723089e2dbb3": "2026-09-24T15:01:32.163191+00:00",
     "7235a2480f47": "2026-09-25T22:16:27.434715+00:00",
     "724299bae076": "2026-09-24T15:01:32.163191+00:00",
+    "7246fb765bdc": "2026-09-30T23:45:29.734535+00:00",
     "7261cdcabc01": "2026-09-26T17:07:35.854296+00:00",
     "72871c86c34d": "2026-09-27T01:23:35.003833+00:00",
     "729c330385fc": "2026-09-30T18:17:14.511847+00:00",
@@ -2179,6 +2159,7 @@
     "84f983311f86": "2026-09-24T04:42:37.762454+00:00",
     "850da60fb289": "2026-09-30T18:17:14.511847+00:00",
     "8521d8e3ecdb": "2026-09-26T13:02:00.520012+00:00",
+    "852c6c206f56": "2026-09-30T23:45:29.734535+00:00",
     "8541cd9690e0": "2026-09-24T19:06:14.059922+00:00",
     "8547feb8c2f8": "2026-09-28T06:48:22.138695+00:00",
     "85742a1f9f12": "2026-09-30T18:17:14.511847+00:00",
@@ -2688,7 +2669,6 @@
     "ac965c5ec095": "2026-09-25T13:42:59.000148+00:00",
     "acca3f88502d": "2026-09-26T17:07:35.854296+00:00",
     "ad084284fcac": "2026-09-27T22:06:01.256177+00:00",
-    "ad3da1d6c819": "2026-09-23T23:39:08.785652+00:00",
     "ad41112b0870": "2026-09-27T18:20:04.529260+00:00",
     "ad4a7bee5566": "2026-09-25T13:42:59.000148+00:00",
     "ad5db67e72cb": "2026-09-30T13:38:46.988927+00:00",
@@ -2872,7 +2852,6 @@
     "bceec9e8f7a7": "2026-09-25T18:33:10.838953+00:00",
     "bd1b03923cd5": "2026-09-28T15:22:55.074231+00:00",
     "bd33c6b28772": "2026-09-25T07:43:45.234647+00:00",
-    "bd40fd0a73d9": "2026-09-23T23:39:08.785652+00:00",
     "bd4bf16b412a": "2026-09-27T08:04:34.968981+00:00",
     "bd50e192affb": "2026-09-28T06:48:22.138695+00:00",
     "bd5eb14b4218": "2026-09-24T19:06:14.059922+00:00",
@@ -3130,7 +3109,6 @@
     "d0dc6f82ee71": "2026-09-30T13:38:46.988927+00:00",
     "d0e3291641ed": "2026-09-26T19:49:58.383949+00:00",
     "d0f4c2625a12": "2026-09-28T21:57:02.022710+00:00",
-    "d12b262f6e9f": "2026-09-23T23:39:08.785652+00:00",
     "d1317d57ea69": "2026-09-29T15:45:47.161546+00:00",
     "d14b722d23af": "2026-09-26T19:49:58.383949+00:00",
     "d15170203827": "2026-09-26T01:30:30.878165+00:00",
@@ -3360,7 +3338,6 @@
     "e434dfe12137": "2026-09-30T06:39:50.290925+00:00",
     "e450d7f79412": "2026-09-29T01:53:48.801404+00:00",
     "e452eb84373f": "2026-09-24T04:42:37.762454+00:00",
-    "e4575fe1d241": "2026-09-23T23:39:08.785652+00:00",
     "e45d1c4a5599": "2026-09-27T22:06:01.256177+00:00",
     "e47269c089ea": "2026-09-30T13:38:46.988927+00:00",
     "e4ae4d2d83b4": "2026-09-27T22:06:01.256177+00:00",
@@ -3699,7 +3676,6 @@
     "fe2284328b02": "2026-09-25T01:27:06.231888+00:00",
     "fe32bc653fc7": "2026-09-26T19:49:58.383949+00:00",
     "fe3c633ca5aa": "2026-09-26T19:49:58.383949+00:00",
-    "fe3d0b061d0b": "2026-09-23T23:39:08.785652+00:00",
     "fe44e2e05e3a": "2026-09-26T19:49:58.383949+00:00",
     "fe596d054235": "2026-09-24T09:57:06.995704+00:00",
     "fe7aa46d21e9": "2026-09-25T13:42:59.000148+00:00",
@@ -3724,6 +3700,61 @@
     "fffdafe7096b": "2026-09-27T01:23:35.003833+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "police inaction",
+      "developments": [
+        {
+          "at": "2026-09-30T17:19:16+00:00",
+          "date_label": "30 सितंबर, रात 10:49 बजे",
+          "key": "d70524c40857",
+          "source_hi": "",
+          "text": "हिंदी दि प्रिंट ने रिपोर्ट किया कि कांग्रेस ने सरकार को संभावित उम्मीदवारों की जानकारी मांगने पर घेरा"
+        },
+        {
+          "at": "2026-09-29T22:44:45+00:00",
+          "date_label": "30 सितंबर, सुबह 4:14 बजे",
+          "key": "51e7f7aaf2b1",
+          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
+          "text": "अमर उजाला के न्यूज डेस्क ने बताया कि जूली ने अफसरों से सूची जुटाने का दावा किया"
+        }
+      ],
+      "headline": "राजस्थान में पंचायत चुनाव से पहले संभावित उम्मीदवारों की सूची माँगने पर कांग्रेस ने सरकार को घेरा",
+      "id": "04826b12f34e",
+      "led_from": "2026-09-30T22:36:14.141729+00:00",
+      "led_to": "2026-09-30T23:45:29.734535+00:00",
+      "severity": 7,
+      "words": [
+        "अफसरों",
+        "आरोप",
+        "उम्मीदवारों",
+        "कांग्रेस",
+        "कौन",
+        "घेरा",
+        "चुनाव",
+        "चुनावों",
+        "जानकारी",
+        "जिला",
+        "जुटा",
+        "जुटाई",
+        "जूली",
+        "टीकाराम",
+        "दावा",
+        "नेता",
+        "पंचायत",
+        "पहले",
+        "प्रतिपक्ष",
+        "प्रधान",
+        "प्रमुख",
+        "बड़ा",
+        "मांगने",
+        "लगा",
+        "लेकर",
+        "संभावित",
+        "सरकार",
+        "सूची"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -3866,36 +3897,6 @@
     {
       "against_state": true,
       "beat": "police abuse",
-      "developments": [
-        {
-          "at": "2026-09-29T16:50:36+00:00",
-          "date_label": "29 सितंबर, रात 10:20 बजे",
-          "key": "1f20bfdfab4a",
-          "source_hi": "दैनिक भास्कर",
-          "text": "स्थानीय लोग थाने के बाहर इकट्ठा होकर पुलिस को जवाबदेह बनाने की मांग कर रहे हैं।"
-        },
-        {
-          "at": "2026-09-29T16:50:36+00:00",
-          "date_label": "29 सितंबर, रात 10:20 बजे",
-          "key": "7671b7a7625c",
-          "source_hi": "दैनिक भास्कर",
-          "text": "पुलिस ने दोनों कॉन्स्टेबल को लॉकअप में रखकर आगे की कार्रवाई की घोषणा की।"
-        },
-        {
-          "at": "2026-09-27T22:28:00+00:00",
-          "date_label": "28 सितंबर, रात 3:58 बजे",
-          "key": "80967db6a169",
-          "source_hi": "जागरण",
-          "text": "जागरन के अनुसार, दो कांस्टेबलों को 28 सितंबर को अपने थाने के लॉकअप में बंद किया गया।"
-        },
-        {
-          "at": "2026-09-26T21:31:13+00:00",
-          "date_label": "27 सितंबर, रात 3:01 बजे",
-          "key": "bac11f22ce75",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "अमर उजाला ने बताया कि शराब पार्टी के बाद महिला ने विरोध किया और सोसाइटी के लोगों ने थाने पहुंचकर पुलिस को जवाबदेह बनाया।"
-        }
-      ],
       "headline": "जयपुर पुलिस के दो कॉन्स्टेबल पर महिला के साथ छेड़छाड़ का आरोप, जनता ने उन्हें पीटा",
       "id": "dbccde577f7d",
       "led_from": "2026-09-28T00:41:12.109720+00:00",

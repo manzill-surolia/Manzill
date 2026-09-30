@@ -14,7 +14,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import (cluster as clustering, config, contract, feeds, groqclient,
-               ogcard, prompts, render, score, store, syndicate, validate)
+               newsrepetitioncheck, ogcard, prompts, render, score, store,
+               syndicate, validate)
 from .hindi import is_hindi_only, timeline_label
 from .util import iso, now_utc, parse_iso, truncate
 
@@ -597,26 +598,9 @@ class Runner:
         return Outcome(True, "continued the running story", wrote)
 
     def running_cluster(self, items: list[feeds.Item], lead: dict):
-        """The cluster that is this run's reporting on the stored lead, if any.
-
-        Identity comes from store.is_continuation — the same distinctive-word
-        overlap (and cross-script fold) that decides rollover — so "the same
-        story" means one thing across the whole module. A match whose newest
-        report the page has already seen is not new reporting, and returns None:
-        rewriting the page with the evidence it already published would churn
-        the timeline for nothing.
-        """
-        matches = [c for c in clustering.build(items)
-                   if store.is_continuation(lead, c.words)]
-        if not matches:
-            return None
-        running = max(matches, key=lambda c: (len(c.items),
-                                              c.newest or self.now))
-        newest = running.newest
-        known = parse_iso(lead.get("newest_evidence_at"))
-        if newest is None or (known is not None and newest <= known):
-            return None
-        return running
+        """This run's new reporting on the stored lead, if any — see
+        newsrepetitioncheck.running_cluster, which owns the rule."""
+        return newsrepetitioncheck.running_cluster(items, lead)
 
     def keep_last_page(self, reason: str) -> Outcome:
         """Refresh only the checked stamp on the page that is already live."""

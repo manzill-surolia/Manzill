@@ -266,6 +266,27 @@ def retire_lead(state: dict, now: datetime | None = None) -> None:
     prune_story_log(state, now)
 
 
+def find_logged(state: dict, *, new_id: str | None = None, new_words=None,
+                since: datetime | None = None,
+                with_developments: bool = False) -> dict | None:
+    """The newest story_log entry that is `new_id`'s story, or None.
+
+    Identity is the same as everywhere else in this module: the id, or
+    distinctive-word overlap (is_continuation) for when the id has drifted.
+    `since` drops entries retired before it; `with_developments` skips entries
+    whose timeline payload has been pruned away.
+    """
+    for entry in state.get("story_log") or []:
+        if with_developments and not entry.get("developments"):
+            continue
+        led_to = parse_iso(entry.get("led_to"))
+        if since and led_to and led_to < since:
+            continue
+        if (new_id and entry.get("id") == new_id) or is_continuation(entry, new_words):
+            return entry
+    return None
+
+
 def recover_developments(state: dict, *, new_id: str, new_words=None,
                          now: datetime | None = None) -> list[dict]:
     """The retired timeline of `new_id`'s story, when it is one we just retired.
@@ -276,17 +297,10 @@ def recover_developments(state: dict, *, new_id: str, new_words=None,
     still applies — so a wrong guess costs a stale row, not a wrong page.
     """
     now = now or now_utc()
-    cutoff = now - timedelta(days=config.ARC_SPAN_DAYS)
-    for entry in state.get("story_log") or []:
-        points = entry.get("developments")
-        if not points:
-            continue
-        led_to = parse_iso(entry.get("led_to"))
-        if led_to and led_to < cutoff:
-            continue
-        if entry.get("id") == new_id or is_continuation(entry, new_words):
-            return copy.deepcopy(points)
-    return []
+    entry = find_logged(state, new_id=new_id, new_words=new_words,
+                        since=now - timedelta(days=config.ARC_SPAN_DAYS),
+                        with_developments=True)
+    return copy.deepcopy(entry["developments"]) if entry else []
 
 
 # --------------------------------------------------------------------------- #
@@ -312,6 +326,10 @@ def prune_story_log(state: dict, now: datetime | None = None) -> None:
     now = now or now_utc()
     cutoff = now - timedelta(days=config.STORY_LOG_DAYS)
     recoverable = now - timedelta(days=config.ARC_SPAN_DAYS)
+    # The vocabulary is a couple of dozen short words — cheap — and it is what
+    # newsrepetitioncheck.recently_led needs to recognise yesterday's story
+    # under a drifted cluster id, so it outlives the timeline payload.
+    recent = now - timedelta(days=config.RECENTLY_LED_DAYS)
     log = [entry for entry in (state.get("story_log") or [])
            if (parse_iso(entry.get("led_to")) or now) >= cutoff][:120]
     for position, entry in enumerate(log):
@@ -320,7 +338,8 @@ def prune_story_log(state: dict, now: datetime | None = None) -> None:
                                                    or led_to >= recoverable):
             continue
         entry.pop("developments", None)
-        entry.pop("words", None)
+        if led_to is None or led_to < recent:
+            entry.pop("words", None)
     state["story_log"] = log
 
 

@@ -198,6 +198,28 @@ CONTINUATION_OVERLAP = 5
 # comparison behaves exactly as it always has.
 CONTINUATION_CROSS_OVERLAP = 3
 
+# Trending (trendingnewscheck). "Is this story being actively reported right
+# now?" — measured over a short window, because the page runs every hour or
+# so and a story's pickup rate is what distinguishes a developing story from one
+# the wire has moved past. Either threshold is enough; a story whose last three
+# hours are slower than the three to nine before it is fading, not trending.
+TREND_WINDOW_HOURS = 6
+TREND_MIN_OUTLETS = 2      # distinct outlets inside the window
+TREND_MIN_REPORTS = 3      # or this many reports inside the window
+
+# Repetition (newsrepetitioncheck). New reports on the running story that add
+# no development word the page has not already published, and fewer than this
+# share of new distinctive words, are the story being re-told, not developing.
+REPEAT_NOVELTY = 0.5
+# Words that mark a new development in a running story, on top of the scorer's
+# accountability vocabulary and ACTION_MARKERS.
+DEVELOPMENT_MARKERS = ("इस्तीफा", "कोर्ट", "हाईकोर्ट", "सुनवाई", "जमानत",
+                       "मुआवजा", "रिपोर्ट सौंपी", "बयान")
+# A candidate the page already led and retired inside this window is tagged
+# ALREADY LED for the orchestrator, so yesterday's story is not re-led unless it
+# carries something new. story_log keeps `words` this long for that match.
+RECENTLY_LED_DAYS = 3
+
 ARC_SPAN_DAYS = 7          # timeline points older than this are not this story
 RECOVERABLE_ARCS = 3       # retired stories whose timeline is kept for recovery
 ENRICH_MAX_AGE_DAYS = 3    # an item older than this cannot join a live story

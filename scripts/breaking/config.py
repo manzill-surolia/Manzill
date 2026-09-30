@@ -236,6 +236,13 @@ ENRICH_MAX_AGE_DAYS = 3    # an item older than this cannot join a live story
 SEEN_RETENTION_DAYS = 7
 STORY_LOG_DAYS = 30
 
+# The run ledger (state["run_log"]): one compact entry per run, newest first,
+# so "why has the page not moved?" is answered from state.json instead of by
+# reading a day of Actions logs. check_breaking_health.py reads it, and calls a
+# story stuck when it has led this long while runs kept trying to replace it.
+RUN_LOG_MAX = 48
+STALE_ALERT_HOURS = 18
+
 # Skip the expensive writer pass when the feeds returned nothing new and the
 # current lead is still fresh.
 MAX_STALE_HOURS = 3

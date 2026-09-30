@@ -167,6 +167,22 @@ class Runner:
         self.notes["rejections"].append({"stage": stage, "reason": truncate(reason, 160),
                                          "sentence": truncate(sentence or "", 200)})
 
+    def _ledger(self, outcome: str, reason: str) -> None:
+        """Record this run in state["run_log"] — written on every exit path."""
+        lead = self.state.get("lead") or {}
+        store.record_run(self.state, {
+            "at": iso(self.now),
+            "outcome": outcome,
+            "reason": truncate(reason, 200),
+            "lead_id": lead.get("id"),
+            "lead": truncate(lead.get("headline") or "", 90),
+            "trend": self.notes.get("trend"),
+            "tried": self.notes["tried"][:4],
+            "rejections": self.notes["rejections"][:4],
+            "calls": getattr(self.groq, "calls", 0),
+            "seconds": round(time.monotonic() - self._t0),
+        })
+
     # ----------------------------------------------------------------- select
     def _pairs(self, slate):
         return [(c, score.signals(c, ref=self.now, new_keys=self.new_keys))
@@ -740,6 +756,7 @@ class Runner:
         wrote = self.publish(
             regenerate_og=self.state["lead"]["headline"] != previous_headline
             or not self.path("breaking", "og.png").exists())
+        self._ledger("continued", "continued the running story")
         store.save(self.state, self.state_path)
         self.log(f"  continued: {self.state['lead']['headline']}")
         return Outcome(True, "continued the running story", wrote)
@@ -767,6 +784,7 @@ class Runner:
             else:
                 path.write_text(updated, encoding="utf-8")
                 wrote.append("breaking/index.html")
+        self._ledger("kept", reason)
         store.save(self.state, self.state_path)
         return Outcome(False, reason, wrote)
 
@@ -877,6 +895,7 @@ class Runner:
         wrote = self.publish(
             regenerate_og=self.state["lead"]["headline"] != previous_headline
             or not self.path("breaking", "og.png").exists())
+        self._ledger("published", "rolled over" if rolled else "updated the running story")
         store.save(self.state, self.state_path)
         self.log(f"  published: {self.state['lead']['headline']}")
         return Outcome(True, "published", wrote)

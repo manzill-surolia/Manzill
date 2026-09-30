@@ -210,14 +210,19 @@ class TrendingVerdictTest(unittest.TestCase):
 
 
 # --------------------------------------------------------------- attempt ladder
+def ladder_runner(tmp, stub, state=None):
+    """A runner over the offline feed fixtures, writing into `tmp`."""
+    r = pipeline.Runner(out_root=Path(tmp), offline_dir=str(support.FEEDS),
+                        log=lambda *_: None)
+    r.state = state if state is not None else store.empty_state()
+    return stub.install(r)
+
+
 class AttemptLadderTest(unittest.TestCase):
     """The pick, then the rest of the shortlist, then hold."""
 
     def runner(self, tmp, stub, state=None):
-        r = pipeline.Runner(out_root=Path(tmp), offline_dir=str(support.FEEDS),
-                            log=lambda *_: None)
-        r.state = state if state is not None else store.empty_state()
-        return stub.install(r)
+        return ladder_runner(tmp, stub, state)
 
     def test_a_rejected_pick_falls_through_to_the_next_candidate(self):
         with tempfile.TemporaryDirectory() as tmp:

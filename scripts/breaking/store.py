@@ -42,6 +42,7 @@ def empty_state() -> dict:
         "story_log": [],
         "feed_health": {},
         "last_snapshot_date": None,
+        "run_log": [],
     }
 
 
@@ -361,6 +362,12 @@ def prune_story_log(state: dict, now: datetime | None = None) -> None:
         if led_to is None or led_to < recent:
             entry.pop("words", None)
     state["story_log"] = log
+
+
+def record_run(state: dict, entry: dict) -> None:
+    """Prepend one run to the ledger, capped at RUN_LOG_MAX."""
+    log = [e for e in (state.get("run_log") or []) if isinstance(e, dict)]
+    state["run_log"] = ([entry] + log)[:config.RUN_LOG_MAX]
 
 
 def mark_seen(state: dict, items, now: datetime | None = None) -> int:

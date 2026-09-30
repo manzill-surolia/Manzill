@@ -302,7 +302,16 @@ class Runner:
         return self._heuristic(current)
 
     # ------------------------------------------------------------------ write
-    def compose(self, lead_cluster, other_clusters, beat: str, why: str):
+    def compose(self, lead_cluster, other_clusters, beat: str, why: str, *,
+                history=None):
+        """Write and validate the page for `lead_cluster`.
+
+        `history` is the published timeline of THIS story, passed only when the
+        page is staying on it. On a rollover it must be None: the old story's
+        timeline is not the new story's background, and since validation counts
+        history as support, passing it would let the old story's figures vouch
+        for the new one's.
+        """
         evidence = clustering.evidence_for(lead_cluster)
         others: list[feeds.Item] = []
         for other in other_clusters:
@@ -313,7 +322,7 @@ class Runner:
                 continue
             others.append(candidate)
 
-        current = (self.state.get("lead") or {}).get("developments") or []
+        current = list(history or [])
         model = self.groq.resolve_model(config.WRITER_MODELS,
                                         cached=self.state.get("models"))
         user = prompts.writer_user(evidence, others, history=current,
@@ -326,7 +335,8 @@ class Runner:
         if answer is None:
             return None, "no response from the writer pass", evidence, others
 
-        story, report = validate.validate_story(answer, evidence, others)
+        story, report = validate.validate_story(answer, evidence, others,
+                                                history=current)
         self.log(f"  validation: {report.summary()}")
 
         # The number guard names the figure but not where it came from, and
@@ -353,7 +363,8 @@ class Runner:
                 max_tokens=config.WRITER_MAX_TOKENS,
                 temperature=config.WRITER_TEMPERATURE)
             if retry is not None:
-                story, report = validate.validate_story(retry, evidence, others)
+                story, report = validate.validate_story(retry, evidence, others,
+                                                        history=current)
                 self.log(f"  validation (retry): {report.summary()}")
 
         if story is None:
@@ -561,7 +572,8 @@ class Runner:
         beat = lead["beat"]
         severity = int(lead.get("severity") or config.MIN_SEVERITY)
         story, failure, evidence, other_items = self.compose(
-            running, others, beat, "जारी खबर — नया घटनाक्रम")
+            running, others, beat, "जारी खबर — नया घटनाक्रम",
+            history=lead.get("developments") or [])
         if story is None:
             return self.keep_last_page(
                 failure or "the writer pass produced nothing")
@@ -663,14 +675,22 @@ class Runner:
             new_words=lead_cluster.words,
             declared_continuation=continues)
         self.log(f"  rollover: {'yes' if rolled else 'no'} — {decision}")
-        if rolled:
-            store.retire_lead(self.state, self.now)
 
+        current = (self.state.get("lead") or {}).get("developments") or []
         story, failure, evidence, others = self.compose(
-            lead_cluster, other_clusters, beat, why)
+            lead_cluster, other_clusters, beat, why,
+            history=None if rolled else current)
         if story is None:
             self.state["feed_hash"] = store.feed_hash(items)
             return self.keep_last_page(failure or "the writer pass produced nothing")
+
+        # Retired only once its replacement has actually been written. Retiring
+        # first logged the outgoing story as ended on every failed rollover —
+        # the constables story sat in story_log five times over while it was
+        # still the live page — and a later recover_developments could hand
+        # that phantom arc back.
+        if rolled:
+            store.retire_lead(self.state, self.now)
 
         previous_headline = (self.state.get("lead") or {}).get("headline")
         self.state["lead"] = self.build_lead(

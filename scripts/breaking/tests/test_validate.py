@@ -376,3 +376,137 @@ class UncitedNumberIsDiagnosableTest(unittest.TestCase):
     def test_no_match_falls_back_rather_than_losing_the_evidence(self):
         self.assertEqual(validate._sentence_with("कोई अंक नहीं।", "25"), "")
 
+
+
+class RealRejectionCorpusTest(unittest.TestCase):
+    """The sentences that froze /breaking on the constables story for 61 hours.
+
+    Six rollovers and two continuations were rejected between 28 and 30 Sep;
+    most were the guard misreading a sourced sentence. Each is replayed here with
+    what validation must now do — and the controls beside them are the cases the
+    fixes must NOT let through, so a loosening shows up as a failure here.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        path = support.FIXTURES / "rejections" / "real_2026_09.json"
+        cls.corpus = json.loads(path.read_text(encoding="utf-8"))
+
+    def test_attribution(self):
+        for case in self.corpus["attribution"]:
+            with self.subTest(run=case["run"], text=case["text"][:48]):
+                flagged = validate.check_attribution(validate._clean(case["text"]))
+                if case["expect"] == "pass":
+                    self.assertIsNone(flagged, case.get("why"))
+                else:
+                    self.assertIsNotNone(flagged, case.get("why"))
+
+    def test_numbers(self):
+        for case in self.corpus["numbers"]:
+            with self.subTest(run=case["run"], text=case["text"][:48]):
+                bad = validate.unsupported_claim(validate._clean(case["text"]),
+                                                 case["source"])
+                if case["expect"] == "pass":
+                    self.assertIsNone(bad, case.get("why"))
+                else:
+                    self.assertIsNotNone(bad, case.get("why"))
+
+    def test_history(self):
+        for case in self.corpus["history"]:
+            with self.subTest(run=case["run"]):
+                support_text = validate._history_text(case["history"])
+                self.assertIsNotNone(validate.unsupported_claim(case["text"], ""),
+                                     "without history the date is unsupported")
+                self.assertIsNone(validate.unsupported_claim(case["text"],
+                                                             support_text))
+
+
+class NumberNotationTest(unittest.TestCase):
+    """The same amount in another notation is the same amount; nothing else is."""
+
+    def supported(self, text, source):
+        return validate.unsupported_claim(text, source) is None
+
+    def test_grouping_and_scale_words_are_one_value(self):
+        self.assertTrue(self.supported("5,000 रुपये", "5 हजार की रिश्वत"))
+        self.assertTrue(self.supported("5,000 रुपये", "5 हज़ार की रिश्वत"))
+        self.assertTrue(self.supported("5,000 रुपये", "Rs 5000 bribe"))
+        self.assertTrue(self.supported("5 हजार रुपये", "Rs 5,000 bribe"))
+        self.assertTrue(self.supported("2,00,000 रुपये", "2 लाख रुपये"))
+        self.assertTrue(self.supported("1.5 करोड़ रुपये", "Rs 1.5 crore"))
+        self.assertTrue(self.supported("१५ लाख रुपये", "15 lakh"))
+
+    def test_a_different_amount_still_fails(self):
+        self.assertFalse(self.supported("50,000 रुपये", "5 हजार की रिश्वत"))
+        self.assertFalse(self.supported("20,000 रुपये", "2 हजार की रिश्वत"))
+        self.assertFalse(self.supported("25 लाख रुपये", "नगर निगम ठेका"))
+
+    def test_it_is_never_stricter_than_the_old_digit_rule(self):
+        # Anything the original rule accepted is still accepted.
+        self.assertTrue(self.supported("रात 10:20 बजे", "10:20 बजे"))
+        self.assertTrue(self.supported("2.5 घंटे", "कुछ घंटे"))   # trivial runs
+        self.assertTrue(self.supported("दो-तीन दिन में 3 बार", ""))
+
+    def test_the_offending_number_is_reported_as_written(self):
+        self.assertEqual(validate.unsupported_claim("50,000 रुपये", "5 हजार"),
+                         "50,000")
+        self.assertEqual(validate._sentence_with(
+            "पहला वाक्य। इसमें ५०,००० रुपये हैं।", "50,000"), "इसमें ५०,००० रुपये हैं।")
+
+    def test_a_list_is_not_read_as_one_grouped_number(self):
+        # "31,45" ends in a two-digit group, so it is two numbers, not 3145.
+        self.assertEqual(validate.unsupported_claim("वार्ड 31,45 में", "कुल 3145"),
+                         "31")
+
+
+class CitationStripTest(unittest.TestCase):
+    def test_leaked_evidence_ids_are_removed(self):
+        self.assertEqual(
+            validate.strip_citations("भास्कर के दो लेखों (स्रोत 0, 1) के अनुसार, दो सस्पेंड।"),
+            "भास्कर के दो लेखों के अनुसार, दो सस्पेंड।")
+        self.assertEqual(validate.strip_citations("पुलिस ने बताया [0]।"),
+                         "पुलिस ने बताया।")
+        self.assertEqual(validate.strip_citations("दो लेख (स्रोत [2] और [3]) में"),
+                         "दो लेख में")
+
+    def test_ordinary_parentheses_are_left_alone(self):
+        for text in ("युवक (25) घायल हुआ।", "आईपीसी (धारा 420) में मामला।"):
+            with self.subTest(text=text):
+                self.assertEqual(validate.strip_citations(text), text)
+
+    def test_a_published_story_never_carries_them(self):
+        evidence, others = support.lead_evidence()
+        payload = dict(support.groq_fixture("writer"))
+        payload["analysis"] = payload["analysis"] + " यह जानकारी (स्रोत 0) से मिली।"
+        story, report = validate.validate_story(payload, evidence, others)
+        self.assertIsNotNone(story, report.fatal)
+        self.assertNotIn("स्रोत 0", story["analysis"])
+
+
+class HistorySupportTest(ValidationBaseTest):
+    def test_a_date_from_the_published_timeline_supports_the_write_up(self):
+        payload = dict(support.groq_fixture("writer"))
+        payload["analysis"] = (payload["analysis"]
+                               + " 17 सितंबर को पहली शिकायत दर्ज हुई थी।")
+        rejected, report = validate.validate_story(payload, self.evidence, self.others)
+        self.assertIsNone(rejected)
+        self.assertIn("uncited number (17)", report.fatal)
+        history = [{"text": "17 सितंबर को पहली शिकायत दर्ज हुई।",
+                    "at": "2026-09-17T06:00:00+00:00"}]
+        story, report = validate.validate_story(payload, self.evidence, self.others,
+                                                history=history)
+        self.assertIsNotNone(story, report.fatal)
+
+
+class EvidenceSizedFloorTest(ValidationBaseTest):
+    def test_a_single_report_needs_only_one_development(self):
+        payload = dict(support.groq_fixture("writer"))
+        payload["developments"] = [
+            dict(payload["developments"][0], evidence_ids=[0])]
+        for fact in payload["key_facts"]:
+            fact["evidence_ids"] = [0]
+        many, _ = validate.validate_story(payload, self.evidence, self.others)
+        self.assertIsNone(many, "several reports still need MIN_DEVELOPMENTS")
+        one, report = validate.validate_story(payload, self.evidence[:1], self.others)
+        self.assertIsNotNone(one, report.fatal)

@@ -254,6 +254,26 @@ ATTRIBUTION_MARKERS = ("के अनुसार", "ने कहा", "ने 
                        "के मुताबिक", "रिपोर्ट में", "ने दावा", "के अनुसार,",
                        "ने माँग", "ने मांग", "के अनुसार।")
 
+# The same attributions with words between the speaker's "ने" and the verb. The
+# fixed markers above only see the adjacent form, so "परिवार ने यह दावा किया"
+# read as unattributed and rejected a whole run on 29 Sep. The gaps are closed
+# sets rather than wildcards on purpose: "अधिकारियों ने घूस लेकर कहा" is the page
+# asserting a bribe, not relaying anyone's claim, and must stay rejected.
+ATTRIBUTION_PATTERNS = (
+    r"ने\s+(?:(?:यह|ऐसा|भी|फिर|साफ|स्पष्ट|खुलकर)\s+)+(?:दावा|आरोप|कहा|बताया|माँग|मांग)",
+    # "X ने Y पर … आरोप लगाया" — someone named accusing someone named.
+    r"ने\s+(?:\S+\s+){1,3}?पर\s+(?:\S+\s+){0,2}?आरोप",
+    r"का\s+(?:कहना|आरोप|दावा)\s+है",
+)
+
+# Names that contain an allegation token without alleging anything. "भ्रष्टाचार
+# निरोधक ब्यूरो" is the ACB — the anti-corruption agency — and reading its name
+# as a corruption allegation rejected two write-ups in one run on 28 Sep. These
+# are masked before ALLEGATION_TOKENS are looked for; any other offence word in
+# the same sentence is still checked.
+ALLEGATION_EXEMPT_PHRASES = ("भ्रष्टाचार निरोधक", "भ्रष्टाचार निरोधी",
+                             "भ्रष्टाचार निवारण", "भ्रष्टाचार विरोधी")
+
 # The second admissible form of attribution. A sentence like "एसीबी ने … रिश्वत
 # लेते गिरफ्तार किया" reports an official act; the agency IS the source, so it
 # carries no "के अनुसार" and never will. Requiring a relay phrase there rejected

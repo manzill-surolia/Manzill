@@ -823,3 +823,65 @@ class NoFillerPathTest(unittest.TestCase):
         self.assertFalse(hasattr(config, "BEATS"))
         self.assertIn("against_state", prompts.EDITOR_SCHEMA["required"])
         self.assertNotIn("enum", prompts.EDITOR_SCHEMA["properties"]["beat"])
+
+
+class RolloverBookkeepingTest(unittest.TestCase):
+    """A rollover whose replacement fails to write must leave no trace.
+
+    retire_lead used to run before the writer, so every failed rollover logged
+    the live story as ended — the constables story sat in story_log five times
+    while it was still the page."""
+
+    def test_a_failed_rollover_does_not_retire_the_live_story(self):
+        import json
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            groq = Path(tmp) / "groq"
+            groq.mkdir()
+            shutil.copy(support.GROQ / "editor.json", groq / "editor.json")
+            shutil.copy(support.GROQ / "writer_hallucinated.json",
+                        groq / "writer.json")
+            runner = pipeline.Runner(out_root=Path(tmp) / "out",
+                                     offline_dir=str(support.FEEDS),
+                                     groq_fixtures=str(groq), log=lambda *_: None)
+            runner.state = support.sample_state(hours_ago=30)
+            before = json.dumps(runner.state["lead"], sort_keys=True)
+
+            outcome = runner.run_live()
+
+            self.assertFalse(outcome.published)
+            self.assertEqual(runner.state["story_log"], [])
+            self.assertEqual(json.dumps(runner.state["lead"], sort_keys=True), before)
+
+
+class ComposeHistoryTest(unittest.TestCase):
+    """History is the SAME story's published timeline, or nothing."""
+
+    def _runner(self):
+        calls: list[dict] = []
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS), log=lambda *_: None)
+        runner.state = support.sample_state()
+        runner.groq.resolve_model = lambda *a, **k: "test-model"
+
+        def chat(**kwargs):
+            calls.append(kwargs)
+            return payload()
+
+        runner.groq.chat = chat
+        return runner, calls
+
+    def _cluster(self):
+        return clustering.Cluster(items=[
+            item("जेडीए अधिकारियों पर रिश्वत का आरोप, जाँच शुरू",
+                 "राजस्थान पत्रिका", 2, url="https://ex/h1")])
+
+    def test_a_rollover_is_written_without_the_old_story_timeline(self):
+        runner, calls = self._runner()
+        runner.compose(self._cluster(), [], "corruption", "why")
+        self.assertNotIn("पहले से प्रकाशित घटनाक्रम", calls[0]["user"])
+
+    def test_a_continuation_is_written_with_its_own_timeline(self):
+        runner, calls = self._runner()
+        runner.compose(self._cluster(), [], "corruption", "why",
+                       history=runner.state["lead"]["developments"])
+        self.assertIn("पहले से प्रकाशित घटनाक्रम", calls[0]["user"])

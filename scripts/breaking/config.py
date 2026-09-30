@@ -103,6 +103,16 @@ TPM_BUDGET = 7000
 # so the extra five seconds is the margin that stops a boundary run 429ing.
 MIN_CALL_GAP_SECONDS = 65
 
+# The run's own clock. Each AI call costs about a minute of gap on the free
+# tier, and the harness can now spend a few more than it used to — a tool round,
+# a fixer pass, a second candidate — so every optional call first checks that
+# its gap plus the call itself still fits before RUN_DEADLINE_SECONDS. Measured
+# from Runner construction, which is before the feed sweep; the workflow's
+# timeout-minutes keeps headroom above this for setup, the font step and the
+# commit. The first editor and writer calls are never skipped: they are the run.
+RUN_DEADLINE_SECONDS = 540
+CALL_SECONDS_ESTIMATE = 40
+
 # --------------------------------------------------------------------------- #
 # Editorial policy
 # --------------------------------------------------------------------------- #

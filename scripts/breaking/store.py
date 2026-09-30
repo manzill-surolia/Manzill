@@ -184,10 +184,21 @@ def is_continuation(lead: dict | None, new_words) -> bool:
             >= config.CONTINUATION_CROSS_OVERLAP)
 
 
+def is_same_story(lead: dict | None, new_id: str, new_words=None, *,
+                  declared_continuation: bool | None = None) -> bool:
+    """True when the candidate IS the running story — the three ways
+    should_rollover recognises one, as a yes/no the attempt ladder can read."""
+    if not lead:
+        return False
+    return (lead.get("id") == new_id or bool(declared_continuation)
+            or is_continuation(lead, new_words))
+
+
 def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
                     now: datetime | None = None,
                     new_words=None, new_general: bool = False,
-                    declared_continuation: bool | None = None) -> tuple[bool, str]:
+                    declared_continuation: bool | None = None,
+                    lead_trending: bool | None = None) -> tuple[bool, str]:
     """Decide whether `new_id` takes over the front page.
 
     `new_words` is the candidate cluster's distinctive vocabulary; when it names
@@ -203,6 +214,13 @@ def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
     editor reads the headlines, so it recognises a story across a language switch
     that no amount of token comparison can — but it is only advisory here: it can
     hold a lead that is continuing, never make a filler lead sticky.
+
+    `lead_trending` is the harness's verdict on the running story
+    (trendingnewscheck.decide: the AI editor's judgement plus the trend and
+    repetition checks). False means the running story is no longer developing,
+    so a different story takes over now instead of waiting out LEAD_MAX_HOURS.
+    It never retires the running story in favour of itself — the pipeline looks
+    past the running story before it asks this question.
     """
     if not lead:
         return True, "no current lead"
@@ -223,6 +241,8 @@ def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
         return False, "continuation of the same story — the editor said so"
     if is_continuation(lead, new_words):
         return False, "continuation of the same story"
+    if lead_trending is False:
+        return True, "the current lead is no longer trending"
 
     now = now or now_utc()
     started = parse_iso(lead.get("started_at"))

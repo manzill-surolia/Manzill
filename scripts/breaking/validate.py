@@ -534,6 +534,141 @@ def validate_story(payload: dict, evidence, others, *,
     }, report
 
 
+@dataclass
+class Diagnosis:
+    """Everything wrong with a draft at once — what the fixer is shown.
+
+    validate_story stops at the first fatal, which is right for deciding but
+    wrong for repairing: the old retry fixed the one sentence it was shown and
+    then failed on a shortfall nobody had mentioned (29 Sep, twice). This runs
+    every check and records each failure, so one fixer call can address all of
+    them.
+    """
+    malformed: bool = False
+    headline: str = ""                                   # why it must be rewritten
+    analysis_short: bool = False
+    sentences: list[dict] = field(default_factory=list)  # {id, text, problem}
+    facts_needed: int = 0
+    developments_needed: int = 0
+    kept_facts: list[dict] = field(default_factory=list)
+    kept_developments: list[dict] = field(default_factory=list)
+
+    @property
+    def fixable(self) -> bool:
+        return not self.malformed and bool(
+            self.headline or self.analysis_short or self.sentences
+            or self.facts_needed or self.developments_needed)
+
+    def summary(self) -> str:
+        parts = []
+        if self.headline:
+            parts.append(f"headline: {self.headline}")
+        if self.analysis_short:
+            parts.append("write-up too short")
+        parts += [f"{s['id']}: {s['problem']}" for s in self.sentences]
+        if self.facts_needed:
+            parts.append(f"{self.facts_needed} more fact(s)")
+        if self.developments_needed:
+            parts.append(f"{self.developments_needed} more development(s)")
+        return "; ".join(parts) or "nothing to fix"
+
+
+def diagnose(payload, evidence, others, *, general: bool = False,
+             history=None) -> Diagnosis:
+    """Run every check validate_story runs, and collect every failure."""
+    diag = Diagnosis()
+    if not isinstance(payload, dict):
+        diag.malformed = True
+        return diag
+    whole = _evidence_text(range(len(evidence)), evidence)
+    if history:
+        whole = f"{whole} {_history_text(history)}"
+
+    headline = _clean(payload.get("lead_headline"))
+    if len(headline) < 12:
+        diag.headline = "हेडलाइन नहीं है या बहुत छोटी है"
+    else:
+        bad = unsupported_claim(headline, whole)
+        if bad is not None:
+            diag.headline = f"संख्या {bad} EVIDENCE में नहीं है"
+
+    analysis = _clean(payload.get("analysis"))
+    if len(analysis) < 80:
+        diag.analysis_short = True
+    else:
+        for sentence in _SENTENCE_SPLIT.split(analysis):
+            sentence = sentence.strip()
+            if not sentence:
+                continue
+            bad = unsupported_claim(sentence, whole)
+            if bad is not None:
+                problem = f"संख्या {bad} EVIDENCE में नहीं है"
+            elif (len(sentence) >= 12 and is_allegation(sentence)
+                  and not has_attribution(sentence)):
+                problem = "आरोप है, पर उसी वाक्य में स्रोत नहीं बताया गया"
+            else:
+                continue
+            diag.sentences.append({"id": f"S{len(diag.sentences) + 1}",
+                                   "text": sentence, "problem": problem})
+
+    scratch = Report()
+    diag.kept_facts = clean_items(payload.get("key_facts"), evidence, scratch,
+                                  kind="fact")
+    diag.kept_developments = clean_items(payload.get("developments"), evidence,
+                                         scratch, kind="development")
+    min_dev = (1 if general or len(evidence) <= 1
+               else config.MIN_DEVELOPMENTS)
+    diag.facts_needed = max(0, config.MIN_FACTS - len(diag.kept_facts))
+    diag.developments_needed = max(0, min_dev - len(diag.kept_developments))
+    return diag
+
+
+def apply_fix(payload: dict, fix, diag: Diagnosis) -> dict:
+    """The draft with the fixer's patches applied — and only to what failed.
+
+    Each flagged sentence is replaced by the fixer's rewrite, or removed when
+    the fixer explicitly answered "" for it. A flagged sentence the fixer did
+    not answer at all is left exactly as it was, so it fails the same guard
+    again and the draft is rejected: an unattributed allegation still rejects
+    the response unless something deliberately repaired or withdrew it. Facts
+    and developments become the survivors plus the fixer's additions, which
+    also clears the items validation dropped (and so the drop ratio they
+    caused). Everything that passed is carried over untouched, and the result
+    goes back through validate_story in full — the fixer is never trusted.
+    """
+    fixed = dict(payload)
+    fix = fix if isinstance(fix, dict) else {}
+    if diag.headline:
+        headline = str(fix.get("headline") or "").strip()
+        if headline:
+            fixed["lead_headline"] = headline
+
+    if diag.analysis_short:
+        analysis = str(fix.get("analysis") or "").strip()
+        if analysis:
+            fixed["analysis"] = analysis
+    elif diag.sentences:
+        replacements = {}
+        for entry in fix.get("sentences") or []:
+            if isinstance(entry, dict) and entry.get("id"):
+                replacements[str(entry["id"]).strip().upper()] = \
+                    str(entry.get("replacement") or "").strip()
+        analysis = _clean(payload.get("analysis"))
+        for sentence in diag.sentences:
+            if sentence["id"] in replacements:
+                analysis = analysis.replace(sentence["text"],
+                                            replacements[sentence["id"]])
+        fixed["analysis"] = re.sub(r"\s{2,}", " ", analysis).strip()
+
+    def _extra(key):
+        value = fix.get(key)
+        return [e for e in value if isinstance(e, dict)] if isinstance(value, list) else []
+
+    fixed["key_facts"] = list(diag.kept_facts) + _extra("add_key_facts")
+    fixed["developments"] = list(diag.kept_developments) + _extra("add_developments")
+    return fixed
+
+
 def merge_tail(story: dict, payload: dict | None, report: Report) -> dict:
     """Fold a tail-pass response into a story that came back truncated."""
     if not isinstance(payload, dict):

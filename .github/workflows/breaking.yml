@@ -14,6 +14,12 @@ on:
     # scheduled runs under contention, and the top of the hour is the most
     # contended minute there is.
     - cron: "11 * * * *"
+    # And :41 UTC. In practice GitHub fired the hourly slot only every five to
+    # seven hours (28-30 Sep), so each failed run cost the page most of a
+    # working day. A second slot doubles the chances a run happens at all; the
+    # `breaking` concurrency group queues any overlap, and a quiet hour costs a
+    # feed sweep and zero Groq calls (store.is_quiet).
+    - cron: "41 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -45,7 +51,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # The generator stops starting AI calls at RUN_DEADLINE_SECONDS (540s, see
+    # breaking/config.py) — a tool round, the fixer and a second shortlist
+    # candidate can now each cost a rate-limited minute. 15 minutes leaves room
+    # above that for setup, the three-minute font step and the commit.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -145,6 +155,43 @@ jobs:
           done
           echo "Still could not push after 5 attempts."
           exit 1
+
+      - name: Report a stuck story
+        # A run that keeps the page exits 0, so a page that cannot get off one
+        # story raises nothing on its own — the constables story led /breaking
+        # for 61 hours that way while six rollovers failed validation. The
+        # health check reads the run ledger in state.json and exits 1 when a
+        # story has led STALE_ALERT_HOURS while runs kept trying to replace it.
+        # One issue per episode: opened once, closed when the page moves on.
+        # continue-on-error so a gh hiccup never reads as a frozen page below.
+        if: ${{ success() && github.event.inputs.probe_feeds != 'true' && github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="/breaking is stuck on one story"
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if python scripts/check_breaking_health.py > /tmp/health.txt; then
+            cat /tmp/health.txt
+            if [ -n "$NUM" ]; then
+              gh issue close "$NUM" --comment "The page has moved on. Run: $RUN_URL"
+            fi
+            exit 0
+          fi
+          cat /tmp/health.txt
+          if [ -z "$NUM" ]; then
+            {
+              echo "The hourly run keeps the same story up while its attempts to replace it fail. Run: $RUN_URL"
+              echo
+              echo '```'
+              cat /tmp/health.txt
+              echo '```'
+              echo
+              echo 'Reproduce locally: `python scripts/check_breaking_health.py`'
+            } > /tmp/health-issue.md
+            gh issue create --title "$TITLE" --body-file /tmp/health-issue.md
+          fi
 
       - name: Report a frozen page
         # `always() && !success()` rather than `failure()`: a job killed by

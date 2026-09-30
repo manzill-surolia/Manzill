@@ -451,15 +451,25 @@ UNATTRIBUTED = ("शहर के लोग परेशान हैं और 
                 "लोग अब इसका जवाब चाहते हैं और फ़ाइल कहीं दबी पड़ी है।")
 
 
-class AttributionRetryTest(unittest.TestCase):
-    """One unattributed sentence used to cost the whole hour: validate_story
-    rejects the response, compose gives up, and run_live keeps the previous page.
-    A single retry that quotes the sentence back recovers the run instead."""
+def fix(**overrides) -> dict:
+    """A fixer response: patches only, the shape agents.Fixer applies."""
+    base = {"headline": "", "analysis": "", "sentences": [],
+            "add_key_facts": [], "add_developments": []}
+    base.update(overrides)
+    return base
+
+
+class FixerTest(unittest.TestCase):
+    """One failed guard used to cost the whole run: validate_story rejects the
+    draft, compose gives up, and run_live keeps the previous page. The retry
+    that replaced that asked for the whole page again and lost other content on
+    the way. The fixer is shown only what failed and patches only that; the
+    patched draft goes back through every guard, unchanged in strictness."""
 
     def _runner(self, answers: list):
-        """A runner whose writer returns `answers` in order, and the calls made."""
+        """A runner whose Groq calls return `answers` in order, and the calls."""
         calls: list[dict] = []
-        runner = pipeline.Runner(offline_dir=str(support.FEEDS))
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS), log=lambda *_: None)
         runner.state = store.empty_state()
         runner.groq.resolve_model = lambda *a, **k: "test-model"
 
@@ -478,47 +488,93 @@ class AttributionRetryTest(unittest.TestCase):
     def _compose(self, runner):
         return runner.compose(self._cluster(), [], "corruption", "jda bribery")
 
-    def test_an_unattributed_analysis_is_retried_once_and_can_succeed(self):
-        runner, calls = self._runner([payload(analysis=UNATTRIBUTED), payload()])
+    SOURCED = "शिकायतकर्ताओं के अनुसार जेडीए में भ्रष्टाचार हुआ है।"
+
+    def test_an_unattributed_sentence_is_repaired_by_the_fixer(self):
+        runner, calls = self._runner([
+            payload(analysis=UNATTRIBUTED),
+            fix(sentences=[{"id": "S1", "replacement": self.SOURCED}])])
         story, failure, _, _ = self._compose(runner)
 
-        self.assertIsNotNone(story, f"retry should have recovered: {failure}")
-        self.assertEqual(len(calls), 2)
-        self.assertEqual(calls[1]["name"], "writer-retry")
+        self.assertIsNotNone(story, f"the fixer should have recovered: {failure}")
+        self.assertEqual([c["name"] for c in calls], ["writer", "fixer"])
+        self.assertIn("शिकायतकर्ताओं के अनुसार", story["analysis"])
+        self.assertIn("शहर के लोग परेशान हैं", story["analysis"],
+                      "the sentences that passed are kept as written")
 
-    def test_the_retry_prompt_quotes_the_offending_sentence(self):
-        runner, calls = self._runner([payload(analysis=UNATTRIBUTED), payload()])
+    def test_the_fixer_is_shown_the_offending_sentence_and_the_evidence(self):
+        runner, calls = self._runner([payload(analysis=UNATTRIBUTED), fix()])
         self._compose(runner)
 
         self.assertIn("जेडीए में भ्रष्टाचार हुआ है", calls[1]["user"])
-        # The original evidence has to still be in front of the model, or the
-        # rewrite is unsourced by construction.
+        # The evidence has to still be in front of the model, or the repair is
+        # unsourced by construction.
         self.assertIn("EVIDENCE", calls[1]["user"])
+        self.assertNotIn("शहर के लोग परेशान हैं", calls[1]["user"],
+                         "only what failed is sent, not the whole draft")
 
-    def test_a_clean_response_is_never_retried(self):
+    def test_a_clean_response_is_never_sent_to_the_fixer(self):
         runner, calls = self._runner([payload()])
         story, _, _, _ = self._compose(runner)
 
         self.assertIsNotNone(story)
         self.assertEqual([c["name"] for c in calls], ["writer"])
 
-    def test_the_retry_is_attempted_only_once(self):
-        runner, calls = self._runner([payload(analysis=UNATTRIBUTED),
-                                      payload(analysis=UNATTRIBUTED)])
+    def test_the_fixer_runs_only_once(self):
+        runner, calls = self._runner([
+            payload(analysis=UNATTRIBUTED),
+            fix(sentences=[{"id": "S1",
+                            "replacement": "जेडीए में भ्रष्टाचार हुआ है और काम अटका है।"}])])
         story, failure, _, _ = self._compose(runner)
 
         self.assertIsNone(story)
         self.assertIn("unattributed allegation", failure)
         self.assertEqual(len(calls), 2)
 
-    def test_a_rejection_that_is_not_about_attribution_is_not_retried(self):
-        # No usable headline is a different fatal, and re-asking will not fix it.
-        runner, calls = self._runner([payload(lead_headline="छोटा")])
+    def test_a_flag_the_fixer_ignores_is_not_published(self):
+        """Silence is not a repair: the sentence stays and fails again."""
+        runner, calls = self._runner([payload(analysis=UNATTRIBUTED), fix()])
+        story, failure, _, _ = self._compose(runner)
+        self.assertIsNone(story)
+        self.assertIn("unattributed allegation", failure)
+
+    def test_an_explicit_withdrawal_drops_the_sentence(self):
+        runner, _ = self._runner([payload(analysis=UNATTRIBUTED),
+                                  fix(sentences=[{"id": "S1", "replacement": ""}])])
+        story, failure, _, _ = self._compose(runner)
+        self.assertIsNotNone(story, failure)
+        self.assertNotIn("भ्रष्टाचार", story["analysis"])
+
+    def test_a_shortfall_is_topped_up_without_touching_what_passed(self):
+        """29 Sep 15:45: only two sourced facts survived, and nothing retried."""
+        two = payload()
+        two["key_facts"] = two["key_facts"][:2]
+        runner, calls = self._runner([
+            two, fix(add_key_facts=[{"text": "एसीबी ने शिकायत की जाँच शुरू की",
+                                     "evidence_ids": [0]}])])
+        story, failure, _, _ = self._compose(runner)
+
+        self.assertIsNotNone(story, failure)
+        texts = [f["text"] for f in story["key_facts"]]
+        self.assertEqual(len(texts), 3)
+        self.assertIn("जाँच के आदेश दिए गए हैं", texts)
+        self.assertIn("एसीबी ने शिकायत की जाँच शुरू की", texts)
+
+    def test_a_malformed_response_is_not_sent_to_the_fixer(self):
+        # A non-object is not a draft; there is nothing to repair.
+        runner, calls = self._runner([["not", "a", "draft"]])
         story, failure, _, _ = self._compose(runner)
 
         self.assertIsNone(story)
-        self.assertIn("headline", failure)
+        self.assertIn("not a JSON object", failure)
         self.assertEqual(len(calls), 1)
+
+    def test_no_time_left_means_no_fixer_call(self):
+        runner, calls = self._runner([payload(analysis=UNATTRIBUTED), fix()])
+        runner._t0 -= config.RUN_DEADLINE_SECONDS
+        story, _, _, _ = self._compose(runner)
+        self.assertIsNone(story)
+        self.assertEqual([c["name"] for c in calls], ["writer"])
 
 
 class EditorGroupsShapeTest(unittest.TestCase):
@@ -823,3 +879,65 @@ class NoFillerPathTest(unittest.TestCase):
         self.assertFalse(hasattr(config, "BEATS"))
         self.assertIn("against_state", prompts.EDITOR_SCHEMA["required"])
         self.assertNotIn("enum", prompts.EDITOR_SCHEMA["properties"]["beat"])
+
+
+class RolloverBookkeepingTest(unittest.TestCase):
+    """A rollover whose replacement fails to write must leave no trace.
+
+    retire_lead used to run before the writer, so every failed rollover logged
+    the live story as ended — the constables story sat in story_log five times
+    while it was still the page."""
+
+    def test_a_failed_rollover_does_not_retire_the_live_story(self):
+        import json
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            groq = Path(tmp) / "groq"
+            groq.mkdir()
+            shutil.copy(support.GROQ / "editor.json", groq / "editor.json")
+            shutil.copy(support.GROQ / "writer_hallucinated.json",
+                        groq / "writer.json")
+            runner = pipeline.Runner(out_root=Path(tmp) / "out",
+                                     offline_dir=str(support.FEEDS),
+                                     groq_fixtures=str(groq), log=lambda *_: None)
+            runner.state = support.sample_state(hours_ago=30)
+            before = json.dumps(runner.state["lead"], sort_keys=True)
+
+            outcome = runner.run_live()
+
+            self.assertFalse(outcome.published)
+            self.assertEqual(runner.state["story_log"], [])
+            self.assertEqual(json.dumps(runner.state["lead"], sort_keys=True), before)
+
+
+class ComposeHistoryTest(unittest.TestCase):
+    """History is the SAME story's published timeline, or nothing."""
+
+    def _runner(self):
+        calls: list[dict] = []
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS), log=lambda *_: None)
+        runner.state = support.sample_state()
+        runner.groq.resolve_model = lambda *a, **k: "test-model"
+
+        def chat(**kwargs):
+            calls.append(kwargs)
+            return payload()
+
+        runner.groq.chat = chat
+        return runner, calls
+
+    def _cluster(self):
+        return clustering.Cluster(items=[
+            item("जेडीए अधिकारियों पर रिश्वत का आरोप, जाँच शुरू",
+                 "राजस्थान पत्रिका", 2, url="https://ex/h1")])
+
+    def test_a_rollover_is_written_without_the_old_story_timeline(self):
+        runner, calls = self._runner()
+        runner.compose(self._cluster(), [], "corruption", "why")
+        self.assertNotIn("पहले से प्रकाशित घटनाक्रम", calls[0]["user"])
+
+    def test_a_continuation_is_written_with_its_own_timeline(self):
+        runner, calls = self._runner()
+        runner.compose(self._cluster(), [], "corruption", "why",
+                       history=runner.state["lead"]["developments"])
+        self.assertIn("पहले से प्रकाशित घटनाक्रम", calls[0]["user"])

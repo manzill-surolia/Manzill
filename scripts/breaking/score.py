@@ -241,6 +241,26 @@ def score_text(title: str, summary: str = "", *, local: bool | None = None) -> i
     return max(0, min(100, score))
 
 
+def matched_terms(text: str) -> set[str]:
+    """The accountability and harm vocabulary `text` uses.
+
+    The scorer's own tables, read as a set rather than a sum: newsrepetitioncheck
+    compares what new reports on a running story say against what the page has
+    already published, and a term the page has not used yet ("निलंबित" arriving
+    on a harassment story) is a development. One vocabulary, so the scorer and
+    the repetition check cannot disagree about what counts as one.
+    """
+    blob = normalize(text)
+    if not blob:
+        return set()
+    found = set()
+    for term in list(_ACCOUNTABILITY) + list(_STATE_HARM):
+        needle = normalize(term) if _MULTIWORD.search(term) else term
+        if needle and needle in blob:
+            found.add(term)
+    return found
+
+
 def is_promotional(cluster: Cluster) -> bool:
     """True for government self-promotion. Such a story may never lead.
 
@@ -270,14 +290,21 @@ def score_cluster(cluster: Cluster) -> int:
     return max(0, min(100, best + corroboration - penalty))
 
 
-def signals(cluster: Cluster) -> dict:
+def signals(cluster: Cluster, *, ref=None, new_keys=None) -> dict:
     """Compact per-candidate facts for the editor prompt.
 
     Freshness travels as *data*, never as instruction: the beat gate decides
-    what may lead, and these only order what already qualifies.
+    what may lead, and these only order what already qualifies. The trend fields
+    come from trendingnewscheck, so the orchestrator reads the same activity
+    measure its trend_check tool reports.
     """
+    from .trendingnewscheck import trend      # trendingnewscheck imports cluster only
     newest = cluster.newest
+    activity = trend(cluster, ref=ref, new_keys=new_keys)
     return {
+        "trending": activity.trending,
+        "outlets_6h": activity.outlets_window,
+        "momentum": activity.momentum,
         "score": score_cluster(cluster),
         "outlets": len(cluster.outlets),
         "reports": len(cluster.items),

@@ -9,6 +9,16 @@ Three passes:
   capital with nothing against the government in it is a claim worth testing
   once before the page acts on it.
 * **writer** — Hindi. Turns one event's evidence into the page's copy.
+* **fixer** — Hindi. Repairs only the parts of a writer draft that failed
+  validation, and returns patches rather than a rewrite.
+
+The editor is the harness's orchestrator: besides picking the lead it decides
+whether the story the page is already running is still trending, and it may
+spend one round calling the local tools in `tools.py` (trend, repetition,
+recently-led, headlines, lead status) before it decides. The protocol is plain
+JSON — {"action": "tools", ...} or {"action": "decide", ...} — because Groq
+refuses `json_schema` for the editor model on this account and the pass runs in
+json_object mode anyway, where native tool calling cannot be relied on.
 
 There is no neutral write-up pass. There used to be — a "general" mode for the
 hours when nothing cleared the gate — and it is what put a BRICS tourism
@@ -39,6 +49,7 @@ from __future__ import annotations
 
 import json
 
+from . import tools
 from .hindi import hindi_datetime
 from .util import truncate
 
@@ -66,8 +77,28 @@ Two rules:
 
 Among the stories that qualify, lead with the one most actively happening now.
 
-Answer in JSON:
-  index           story to lead with, or -1 if none qualifies
+The CURRENT LEAD — is it still trending? That is your call, made on the evidence
+you are shown about it, not on its headline alone.
+  * Really trending and developing — new facts since the page last published:
+    an arrest, a suspension, an FIR, a court order, an official response, a
+    protest. Follow it: lead_trending true, pick it again, and the page
+    publishes its new developments.
+  * Only being re-told — more outlets, the same facts. It is not trending:
+    lead_trending false, and lead with the best OTHER story. Fresher political
+    and accountability news belongs on the front page.
+A story tagged ALREADY LED had its turn in the last three days. Do not lead with
+it again unless it carries new facts.
+
+TOOLS — local and instant; use them when a slate line is not enough to judge:
+{TOOLS}
+To call them reply {"action": "tools", "calls": [{"tool": "trend_check",
+"args": {"index": 3}}]} — at most 4 calls, one round. The results come back and
+you then decide.
+
+To decide, answer in JSON:
+  action          "decide"
+  shortlist       up to 3 qualifying indices, best first; [] if none qualifies
+  index           shortlist[0], or -1 if none qualifies
   against_state   true if it is against the government and / or system
   beat            one or two words, your own, for the kind of failure
   severity        0-10, how badly it indicts public power
@@ -75,8 +106,10 @@ Answer in JSON:
   groups          partition every index above into events — same incident in
                   either language is one group
   continues_lead  true if this is the CURRENT LEAD still developing
+  lead_trending   is the CURRENT LEAD still trending? true or false
+  trending_reason one short clause on why
 
-Reply with JSON only."""
+Reply with JSON only.""".replace("{TOOLS}", tools.describe())
 
 # The recheck. Reached only when the editor pass answered -1, and answered it on
 # a slate the recheck will not be shown again — `pipeline` hands this pass the
@@ -156,8 +189,80 @@ EDITOR_SCHEMA = {
                            "developing, in any language; false otherwise and "
                            "whenever no current lead was shown",
         },
+        # The orchestrator fields. None is required: an answer without them is
+        # exactly the answer this schema described before, and still works.
+        "action": {"type": "string", "enum": ["decide", "tools"]},
+        "calls": {"type": "array", "items": {}},
+        "shortlist": {"type": "array", "items": {}},
+        "lead_trending": {"type": "boolean"},
+        "trending_reason": {"type": "string"},
     },
 }
+
+MAX_SHORTLIST = 3
+
+
+def _as_int(value) -> int | None:
+    if isinstance(value, bool):
+        return None
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def is_tool_request(answer) -> bool:
+    return (isinstance(answer, dict)
+            and str(answer.get("action") or "").strip().lower() == "tools")
+
+
+def normalize_decision(answer):
+    """The decide-shaped answer with `index` and `shortlist` reconciled.
+
+    `index` is what the rest of the pipeline reads; `shortlist` is the ordered
+    list the attempt ladder walks. Either may arrive alone. The shortlist is
+    capped at MAX_SHORTLIST, deduplicated, and always starts with `index`.
+    Returns the input unchanged when it is not a dict.
+    """
+    if not isinstance(answer, dict):
+        return answer
+    out = dict(answer)
+    raw = out.get("shortlist")
+    shortlist: list[int] = []
+    for value in (raw if isinstance(raw, list) else []):
+        n = _as_int(value)
+        if n is not None and n >= 0 and n not in shortlist:
+            shortlist.append(n)
+    index = _as_int(out.get("index")) if "index" in out else None
+    if index is None and shortlist:
+        index = shortlist[0]
+        out["index"] = index
+    if index is not None and index >= 0:
+        shortlist = [index] + [n for n in shortlist if n != index]
+    elif index is not None:
+        shortlist = []
+    out["shortlist"] = shortlist[:MAX_SHORTLIST]
+    trending = out.get("lead_trending")
+    if isinstance(trending, str):
+        low = trending.strip().lower()
+        out["lead_trending"] = (True if low in ("true", "yes")
+                                else False if low in ("false", "no") else None)
+    elif not isinstance(trending, bool):
+        out["lead_trending"] = None
+    return out
+
+
+def valid_orchestrator_answer(answer) -> bool:
+    """A usable orchestrator answer: a tool round with calls, or a decision
+    that valid_editor_answer accepts once `index` and `shortlist` reconcile."""
+    if is_tool_request(answer):
+        return isinstance(answer.get("calls"), list) and bool(answer["calls"])
+    return valid_editor_answer(normalize_decision(answer))
+
+
+def valid_decision(answer) -> bool:
+    """The follow-up step must decide; another tool round is not an answer."""
+    return not is_tool_request(answer) and valid_orchestrator_answer(answer)
 
 
 def valid_editor_answer(answer) -> bool:
@@ -201,7 +306,8 @@ def valid_editor_answer(answer) -> bool:
     return True
 
 
-def editor_user(candidates, current_headline: str = "") -> str:
+def editor_user(candidates, current_headline: str = "", *, tags=None,
+                lead_block: str = "") -> str:
     """`candidates` is a list of (cluster, signals) pairs, already ranked.
 
     Kept deliberately compact — one headline line plus one signals line. The
@@ -213,32 +319,90 @@ def editor_user(candidates, current_headline: str = "") -> str:
     editor can answer continues_lead — the only continuation signal that can see
     across a language switch — and so that -1 has a visible meaning.
     """
+    tags = tags or {}
     lines: list[str] = []
     if current_headline:
         lines += [f"CURRENT LEAD (the story the page is on now, and the story it "
                   f"stays on if you answer -1):\n"
-                  f"    {truncate(current_headline, 160)}", ""]
+                  f"    {truncate(current_headline, 160)}"]
+        if lead_block:
+            lines.append(lead_block)
+        lines.append("")
     lines += [f"TODAY'S JAIPUR NEWS — {len(candidates)} stories, not filtered "
               f"for you:", ""]
     for index, (cluster, sig) in enumerate(candidates):
         facts = [f"{sig['outlets']} outlet(s)", f"{sig['reports']} reports",
                  f"{sig['age_h']}h old", f"new_6h={sig['new_6h']}",
                  f"score={sig['score']}"]
+        if "trending" in sig:
+            facts.append(f"trend={'yes' if sig['trending'] else 'no'}/"
+                         f"{sig.get('momentum', '?')}")
         if sig["local"]:
             facts.append("local")
         if sig["archival"]:
             facts.append("BACKGROUND ONLY")
-        lines.append(f"[{index}] {truncate(cluster.lead.title, 130)}\n"
+        tag = f"  {tags[index]}" if index in tags else ""
+        lines.append(f"[{index}] {truncate(cluster.lead.title, 130)}{tag}\n"
                      f"     {' · '.join(facts)}")
     tail = ("Which of these is against the system — the government, the police, "
             "the administration, a public contractor? If several are, lead with "
-            "the one most actively happening. If none is, look again before you "
-            "answer -1. Then partition every index above into events.")
+            "the one most actively happening, and shortlist up to two more. If "
+            "none is, look again before you answer -1. Then partition every index "
+            "above into events.")
     if current_headline:
         tail += (" Then set continues_lead: is the story you chose the CURRENT "
-                 "LEAD still developing?")
+                 "LEAD still developing? And set lead_trending: is the CURRENT "
+                 "LEAD still trending, or only being re-told?")
+    tail += " Call the tools first if a slate line is not enough to judge."
     lines += ["", tail]
     return "\n".join(lines)
+
+
+def lead_block(status: dict) -> str:
+    """The CURRENT LEAD's evidence, from tools.lead_status, as prompt lines."""
+    if not status or not status.get("headline"):
+        return ""
+    lines = []
+    trend = status.get("trend") or {}
+    led = status.get("hours_led")
+    head = [f"led for {led:.0f}h" if isinstance(led, (int, float)) else "led for ?h"]
+    if trend:
+        head.append(f"last 6h: {trend.get('reports_window', 0)} report(s), "
+                    f"{trend.get('outlets_window', 0)} outlet(s), "
+                    f"{trend.get('momentum', '?')}")
+    else:
+        head.append("no current reporting found on it")
+    lines.append("    " + " · ".join(head))
+    rep = status.get("repetition") or {}
+    new = rep.get("new_reports", 0)
+    if new:
+        outlets = ", ".join(rep.get("new_outlets") or []) or "?"
+        facts = ", ".join(rep.get("new_facts") or []) or "none"
+        lines.append(f"    since the page last published: {new} new report(s) "
+                     f"from {outlets}; new development words: {facts}")
+        for headline in (rep.get("new_headlines") or [])[:4]:
+            lines.append(f"      · {headline}")
+    else:
+        lines.append("    since the page last published: no new reports")
+    published = rep.get("last_published") or []
+    if published:
+        lines.append("    the page has already published:")
+        lines += [f"      · {truncate(step, 120)}" for step in published[:3]]
+    return "\n".join(lines)
+
+
+def editor_followup_user(first_user: str, results: list[dict]) -> str:
+    """Step two: the same slate, the tool results, and an instruction to decide."""
+    rendered = []
+    for entry in results:
+        blob = json.dumps(entry.get("result"), ensure_ascii=False,
+                          separators=(",", ":"))
+        rendered.append(f"  {entry.get('tool')}({json.dumps(entry.get('args') or {})})"
+                        f" -> {truncate(blob, 700)}")
+    return (first_user + "\n\nTOOL RESULTS (your one round):\n"
+            + "\n".join(rendered)
+            + '\n\nNow decide. Reply with action "decide" and the full answer; '
+              "no more tool calls.")
 
 
 def recheck_user(candidates) -> str:
@@ -278,6 +442,10 @@ WRITER_SYSTEM = """\
   * अपनी राय, सलाह या भविष्यवाणी मत लिखिए।
   * जवाबदेही के सवाल संस्थाओं और पदों से पूछिए (नगर निगम, जेडीए, पुलिस आयुक्तालय,
     संबंधित विभाग), किसी नामज़द व्यक्ति से नहीं।
+  * EVIDENCE के क्रमांक ([0], [1] …) सिर्फ़ evidence_ids में दीजिए। पाठ में
+    "(स्रोत 0, 1)" जैसा कुछ मत लिखिए — स्रोत का नाम लिखिए।
+  * हर संख्या और रकम ठीक वैसे ही लिखिए जैसे EVIDENCE में लिखी है — "5 हजार" को
+    "5,000" या "पाँच हज़ार" मत बनाइए।
 
 भाषा: पूरी तरह देवनागरी हिंदी। अंग्रेज़ी शब्द तभी, जब कोई हिंदी शब्द न हो।
 
@@ -415,29 +583,113 @@ def writer_user(evidence, others, *, history=None, beat: str = "",
     return "".join(parts)
 
 
-def attribution_retry_user(original_user: str, sentence: str) -> str:
-    """The writer prompt again, plus the one sentence that failed the guard.
+# --------------------------------------------------------------------------- #
+# Fixer pass
+# --------------------------------------------------------------------------- #
+# The retry this replaces sent the whole writer prompt again and asked for the
+# whole page again. That fixed the one sentence and lost other things on the
+# way: on 29 Sep a retry repaired an unattributed sentence and came back with
+# too few facts, twice. The fixer is shown only what failed and returns patches
+# for exactly that, so everything that already passed is kept as it was.
+FIXER_SYSTEM = """\
+आप उसी हिंदी समाचार डेस्क के कॉपी-एडिटर हैं। संवाददाता का ड्राफ़्ट जाँच में कुछ
+जगह अटका है। आपका काम सिर्फ़ उन्हीं जगहों को ठीक करना है — बाक़ी ड्राफ़्ट को
+छूना नहीं है।
 
-    A single unattributed allegation rejects the WHOLE response
-    (validate.check_attribution), and the page then holds its previous story for
-    another hour — the ACB arrest that froze /breaking for a day and a half was
-    exactly this. Quoting the offending sentence back and asking for it to be
-    attributed or dropped recovers the run for one extra call, without loosening
-    the guard by a millimetre.
-    """
-    return (
-        original_user
-        + "\n\nध्यान दें: आपका पिछला उत्तर अस्वीकार कर दिया गया था। नीचे दिया गया "
-          "वाक्य आरोप लगाता है, लेकिन उसमें स्रोत नहीं बताया गया:\n\n"
-        + f"    “{sentence}”\n\n"
-        + "इसे ठीक कीजिए — दो में से कोई एक तरीक़ा अपनाइए:\n"
-          "  1. उसी वाक्य में स्रोत जोड़िए — “पुलिस के अनुसार”, “रिपोर्ट के मुताबिक”, "
-          "“याचिका में कहा गया”, “प्रदर्शनकारियों ने आरोप लगाया” — अथवा उस सरकारी संस्था "
-          "को वाक्य का कर्ता बनाइए जिसने कार्रवाई की (“एसीबी ने … रिश्वत लेते गिरफ्तार "
-          "किया”)।\n"
-          "  2. या वह वाक्य पूरी तरह हटा दीजिए।\n\n"
-          "बाक़ी पेज पहले की तरह ही लिखिए, उन्हीं EVIDENCE के आधार पर। हर दूसरे वाक्य की "
-          "भी जाँच कर लीजिए कि जहाँ आरोप है वहाँ स्रोत मौजूद है। सिर्फ़ JSON लौटाइए।")
+नियम वही हैं जो संवाददाता के लिए थे:
+  * EVIDENCE के बाहर कोई तथ्य, नाम, संख्या, तारीख़ या रकम नहीं।
+  * हर आरोप के साथ उसी वाक्य में स्रोत — "पुलिस के अनुसार", "परिजनों ने आरोप
+    लगाया", "रिपोर्ट के मुताबिक" — या वह सरकारी संस्था कर्ता हो जिसने कार्रवाई की।
+  * संख्याएँ ठीक वैसे ही लिखिए जैसे EVIDENCE में लिखी हैं।
+  * पाठ में EVIDENCE के क्रमांक मत लिखिए; क्रमांक सिर्फ़ evidence_ids में।
+
+JSON में सिर्फ़ ये फ़ील्ड:
+  headline         अगर हेडलाइन ठीक करने को कहा गया है तो नई हेडलाइन
+                   (12-18 शब्द), वरना ""।
+  analysis         सिर्फ़ तब, जब पूरा विवरण छोटा बताया गया हो — 120-180 शब्द।
+                   वरना ""।
+  sentences        हर चिह्नित वाक्य (S1, S2 …) के लिए {id, replacement}। अगर
+                   वाक्य EVIDENCE से सही नहीं हो सकता तो replacement "" रखिए —
+                   वाक्य हटा दिया जाएगा।
+  add_key_facts    जितने तथ्य कम पड़ रहे हैं उतने नए, हर एक के साथ evidence_ids।
+  add_developments जितने घटनाक्रम कम पड़ रहे हैं उतने नए, हर एक के साथ
+                   date_label और evidence_ids।
+
+सिर्फ़ JSON लौटाइए।"""
+
+FIXER_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["headline", "analysis", "sentences", "add_key_facts",
+                 "add_developments"],
+    "properties": {
+        "headline": {"type": "string"},
+        "analysis": {"type": "string"},
+        "sentences": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "replacement"],
+                "properties": {"id": {"type": "string"},
+                               "replacement": {"type": "string"}},
+            }},
+        "add_key_facts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["text", "evidence_ids"],
+                "properties": {
+                    "text": {"type": "string"},
+                    "evidence_ids": {"type": "array", "items": {"type": "integer"}},
+                },
+            }},
+        "add_developments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["date_label", "text", "evidence_ids"],
+                "properties": {
+                    "date_label": {"type": "string"},
+                    "text": {"type": "string"},
+                    "evidence_ids": {"type": "array", "items": {"type": "integer"}},
+                },
+            }},
+    },
+}
+
+FIXER_MAX_TOKENS = 1800
+
+
+def fixer_user(diagnosis, evidence, draft_headline: str = "") -> str:
+    """The evidence, and exactly what failed — nothing else of the draft."""
+    parts = ["EVIDENCE — मुख्य खबर के स्रोत लेख:\n", evidence_block(evidence),
+             "\n\nजाँच में ये जगहें अटकीं:\n"]
+    if diagnosis.headline:
+        parts.append(f"  · हेडलाइन — {diagnosis.headline}\n"
+                     f"      अभी: “{draft_headline}”\n")
+    if diagnosis.analysis_short:
+        parts.append("  · पूरा विवरण बहुत छोटा है — analysis में 120-180 शब्द "
+                     "लिखिए।\n")
+    for sentence in diagnosis.sentences:
+        parts.append(f"  · {sentence['id']} — {sentence['problem']}\n"
+                     f"      “{sentence['text']}”\n")
+    if diagnosis.facts_needed:
+        parts.append(f"  · मुख्य तथ्य कम हैं — कम से कम {diagnosis.facts_needed} "
+                     "नए तथ्य जोड़िए।\n")
+    if diagnosis.developments_needed:
+        parts.append(f"  · घटनाक्रम कम हैं — कम से कम "
+                     f"{diagnosis.developments_needed} नए घटनाक्रम जोड़िए।\n")
+    if diagnosis.kept_facts or diagnosis.kept_developments:
+        parts.append("\nजो पहले से सही है (इन्हें दोहराइए मत):\n")
+        for fact in diagnosis.kept_facts[:6]:
+            parts.append(f"  · तथ्य: {truncate(fact['text'], 120)}\n")
+        for step in diagnosis.kept_developments[:6]:
+            parts.append(f"  · घटनाक्रम: {truncate(step['text'], 120)}\n")
+    parts.append("\nसिर्फ़ ऊपर गिनाई जगहें ठीक कीजिए। सिर्फ़ JSON लौटाइए।")
+    return "".join(parts)
 
 
 def tail_user(analysis: str, facts, evidence) -> str:

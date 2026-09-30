@@ -149,9 +149,14 @@ def normalize(text: str) -> str:
     return _WS_RE.sub(" ", _PUNCT_RE.sub(" ", text)).strip()
 
 
+def fold_digits(text: str) -> str:
+    """`text` with Devanagari numerals folded to ASCII."""
+    return (text or "").translate(_DEV_DIGITS)
+
+
 def digits(text: str) -> list[str]:
     """Every digit run in `text`, with Devanagari numerals folded to ASCII."""
-    return re.findall(r"\d+", (text or "").translate(_DEV_DIGITS))
+    return re.findall(r"\d+", fold_digits(text))
 
 
 def keywords(text: str, limit: int = 24) -> set[str]:

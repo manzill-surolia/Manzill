@@ -10,6 +10,7 @@ on:
       - "scripts/breaking/**"
       - "scripts/build_breaking*.py"
       - "scripts/check_breaking_page.py"
+      - "scripts/check_breaking_health.py"
       - "scripts/build_sitemap.py"
       - "breaking/**"
       - ".github/workflows/breaking*.yml"
@@ -49,6 +50,11 @@ jobs:
 
       - name: Page contract — the offline build
         run: python scripts/check_breaking_page.py /tmp/breaking-preview/breaking/index.html
+
+      - name: Health report — the offline build
+        # Informational: the offline build starts from the repo's real state,
+        # so this shows what the next live run would leave the ledger saying.
+        run: python scripts/check_breaking_health.py --state /tmp/breaking-preview/state.json || true
 
       - name: Page contract — every page committed in the repo
         run: python scripts/check_breaking_page.py --all

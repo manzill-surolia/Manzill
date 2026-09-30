@@ -23,7 +23,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
 | `breaking/` | `/breaking` | **Live Hindi Jaipur accountability news**, regenerated hourly by `scripts/breaking/`. Holds the generated `index.html`, `archive/index.html`, `rss.xml`, `news-sitemap.xml`, `og.png`, `favicon.svg`, `icon-512.png`, and the dated snapshots under `breaking/2026/`. Groq API keys live in Settings → Secrets. |
-| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` (the breaking-news generator's CLIs), the `breaking/` package, and `requirements.txt` (stdlib only; just `tzdata`). |
+| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
 | `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
@@ -32,17 +32,26 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 - **Static pages:** no build step — GitHub Pages serves the committed files from the default
   branch (`main`) at `www.manzill.com`. Editing an `.html` file and merging to `main` publishes it.
 - **The generators run in CI and commit their output:**
-  - `scripts/build_breaking.py` → `.github/workflows/breaking.yml` (hourly at `11 * * * *`,
-    i.e. :41 IST). Fetches the Jaipur feeds in `scripts/breaking/data/feeds.json`, asks Groq to
+  - `scripts/build_breaking.py` → `.github/workflows/breaking.yml` (twice hourly at
+    `11 * * * *` and `41 * * * *`, i.e. :41 and :11 IST — GitHub drops many scheduled runs, so
+    two slots). Fetches the Jaipur feeds in `scripts/breaking/data/feeds.json`, asks Groq to
     pick the story that most badly indicts government/police/administration and to write it in
     Hindi, **validates every generated claim against its cited sources**, and commits
     `breaking/index.html` + `rss.xml` + `news-sitemap.xml` + `og.png` + `state.json`.
     A run that finds nothing usable is a success: it refreshes the `अंतिम जाँच` stamp and leaves
     the published story alone.
-    **The lead is adversarial or there is no new lead.** The run tries, in order: the editor
-    pass over ~44 current local stories; a *recheck* pass over the stories the first slate did
-    not include, run only when a working model says nothing qualifies; continuing the running
-    story's घटनाक्रम timeline from this hour's reporting; and finally keeping the last page.
+    **The lead is adversarial or there is no new lead.** The run is a harness around AI
+    agents (`agents.py`) and local tools (`tools.py`), and tries, in order:
+    1. the **orchestrator** (the editor pass) over ~44 current local stories. It may spend one
+       round calling the tools, then returns a shortlist of up to three stories and its verdict
+       on whether the running story is still trending;
+    2. the **attempt ladder** over that shortlist: writer → **fixer** → next candidate;
+    3. a *recheck* pass over the stories the first slate did not include, run only when a
+       working model says nothing qualifies;
+    4. continuing the running story's घटनाक्रम timeline from this hour's reporting (skipped when
+       the running story has been judged not trending);
+    5. finally, keeping the last page.
+
     There is deliberately no "lead with general news" step — there was one, ranked by outlet
     count, and it put a BRICS tourism working-group press release on the front page for 21
     consecutive runs while a protest march sat in `यह भी ब्रेकिंग`.
@@ -124,6 +133,49 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   Groq refuses `response_format: json_schema` for some models and the client then retries
   unconstrained; without that check, one 400 on a parameter is indistinguishable from an
   editorial verdict.
+- **Whether the running story keeps the page is a trending = yes / no verdict, made by the AI
+  with tools** (`trendingnewscheck.decide`). The instruction, which the orchestrator prompt
+  carries verbatim in spirit:
+  - A story that is really trending and developing (new facts: an arrest, a suspension, an FIR,
+    a court order, an official response, a protest) is followed, and its developments keep
+    publishing.
+  - A story that is only being re-told (more outlets, the same facts) is not trending, and
+    fresher political and accountability news leads instead.
+
+  How the verdict is reached:
+  - The AI answers `lead_trending`, reading the trend and repetition tools'
+    evidence. When it gives no explicit answer, re-picking the running story as a continuation
+    counts as "yes".
+  - Code informs that answer, stands in when there is none, and overrides it in exactly one
+    case: "yes" for a story that has led `LEAD_HARD_HOURS` (24h) with nothing new reported. That
+    was how the constables story was re-published as a "continuation" at 48h, and led for 61h
+    in all.
+  - There is **no fixed age cap**; do not add one.
+  - A candidate the page already led in the last 3 days is tagged `ALREADY LED` for the
+    orchestrator.
+- **The fixer repairs; it does not relax.** When a writer draft fails validation,
+  `validate.diagnose` lists every failure at once and the fixer (`agents.Fixer`) returns patches
+  for exactly those. The patched draft goes back through `validate_story` in full.
+  - A flagged sentence the fixer does not answer stays and fails again, so an unattributed
+    allegation still rejects the draft unless it is deliberately repaired or withdrawn.
+  - The guards themselves were narrowed only where they matched non-fabrications (28-30 Sep):
+    - numbers are compared by value (`5,000` = `5 हजार`), falling back to the old digit-run rule
+      so they are never stricter;
+    - agency names like `भ्रष्टाचार निरोधक` are not allegations;
+    - `ने यह दावा किया` counts as attribution;
+    - a continuation may restate its own published timeline.
+  - The real rejected sentences, and controls that must stay rejected, are a regression corpus
+    in `scripts/breaking/tests/fixtures/rejections/`.
+- **A stuck page is reported, not silent.** Every run appends to `state["run_log"]`: what it
+  tried, the trending verdict, what was rejected, calls and seconds.
+  - `python scripts/check_breaking_health.py` answers "why is the same news showing again?"
+    from that ledger.
+  - The hourly workflow opens one issue when a story has led `STALE_ALERT_HOURS` while runs kept
+    failing to replace it, and closes it when the page moves on.
+- **Optional AI calls respect the run's clock.** Each AI call waits ~65s for the free-tier
+  window. So the tool round's decision step, the fixer, a second shortlist candidate and the
+  tail pass each check `Runner.can_call()` against `RUN_DEADLINE_SECONDS` first; the
+  workflow's `timeout-minutes` sits above it.
 - **The editorial line is enforced in code, not in the prompt.** `scripts/breaking/validate.py`
   drops any claim whose numbers are not in its cited sources, drops any fact with no citation,
   and **rejects the whole response** if an allegation appears without an attributing phrase.
@@ -143,6 +195,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 - Breaking-news offline build (no network, no API key — uses fixture feeds and fixture Groq
   responses): `python scripts/build_breaking.py --offline --out /tmp/preview`
 - Page contract: `python scripts/check_breaking_page.py --all`
+- Is the page stuck, and why: `python scripts/check_breaking_health.py` (exit 1 when stuck)
 
 Note that most dev sandboxes cannot reach `news.google.com` or `api.groq.com` at all, which is
 why the offline path exists and why the network path is proven with a `workflow_dispatch` run

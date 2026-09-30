@@ -1,0 +1,100 @@
+{
+  "_about": "Sentences that rejected /breaking write-ups between 28 and 30 Sep 2026, copied from the Actions logs of runs 615-624, plus controls that must stay rejected. The logs capture the generated sentence but not the evidence it was checked against, so each `source` is a minimal stand-in carrying the figure the way Jaipur outlets write it. `expect` is what validation must now do.",
+  "attribution": [
+    {
+      "run": "2026-09-28T15:22Z",
+      "text": "इस घटना पर पुलिस आयुक्तालय ने अभी तक कोई आधिकारिक टिप्पणी नहीं दी है, जबकि राज्य सरकार के भ्रष्टाचार निरोधक विभाग (एसीबी) ने मामले की जांच का आदेश दिया है।",
+      "expect": "pass",
+      "why": "भ्रष्टाचार निरोधक is the ACB's name, not an allegation"
+    },
+    {
+      "run": "2026-09-28T15:22Z (retry)",
+      "text": "यह घटना पुलिस की जवाबदेही और भ्रष्टाचार निरोधक उपायों की प्रभावशीलता पर सवाल उठाती है।",
+      "expect": "pass",
+      "why": "anti-corruption measures, not an allegation"
+    },
+    {
+      "run": "2026-09-29T08:24Z",
+      "text": "अलवर में एक मुस्लिम पुरुष को पुलिस थाने के बाहर मार दिया गया, जिससे परिवार ने यह दावा किया कि यह एक नफ़रत‑आधारित अपराध है और थाने ने सुरक्षा प्रदान करने में लापरवाही की।",
+      "expect": "pass",
+      "why": "attributed to the family: ने यह दावा"
+    },
+    {
+      "run": "2026-09-29T01:53Z",
+      "text": "पुलिस ने अभी तक इस आरोप पर आधिकारिक टिप्पणी नहीं की है, जबकि अस्पतालों ने इस बात को खारिज करने की घोषणा की है।",
+      "expect": "reject",
+      "why": "refers to an allegation without saying whose; left strict, the fixer repairs it"
+    },
+    {
+      "run": "control",
+      "text": "अधिकारियों ने घूस लेकर कहा कि सब ठीक है।",
+      "expect": "reject",
+      "why": "the page asserting a bribe; कहा belongs to the accused, not a source"
+    },
+    {
+      "run": "control",
+      "text": "भ्रष्टाचार निरोधक ब्यूरो के बाबू ने घोटाला किया।",
+      "expect": "reject",
+      "why": "the agency name is masked, the allegation beside it is not"
+    },
+    {
+      "run": "control",
+      "text": "विपक्ष ने सरकार पर भ्रष्टाचार का आरोप लगाया।",
+      "expect": "pass",
+      "why": "X ने Y पर … आरोप — a named accuser"
+    }
+  ],
+  "numbers": [
+    {
+      "run": "2026-09-30T13:38Z",
+      "text": "बांदीकुई में एसीबी ने तीन अधिकारियों को 5,000 रुपये की रिश्वत लेते रंगे हाथ पकड़ा",
+      "source": "बांदीकुई में एसीबी की कार्रवाई, तीन कर्मचारी 5 हजार की रिश्वत लेते पकड़े",
+      "expect": "pass"
+    },
+    {
+      "run": "2026-09-28T21:56Z",
+      "text": "जिला एसीबी ने सीकर में बॉयलर्स निरीक्षक के 20,000 रुपये रिश्वत लेने पर कार्रवाई की",
+      "source": "सीकर: बॉयलर निरीक्षक 20000 रुपये की रिश्वत लेते गिरफ्तार",
+      "expect": "pass"
+    },
+    {
+      "run": "2026-09-30T06:39Z",
+      "text": "दैनिक भास्कर के दो लेखों (स्रोत 0, 1) के अनुसार, सचिवालय के कर्मचारी पर अभद्रता के आरोप के बाद दो पुलिस कॉन्स्टेबल को सस्पेंड किया गया और उन्हें लॉकअप में रखा गया।",
+      "source": "सचिवालय कर्मचारी से अभद्रता, दो कॉन्स्टेबल सस्पेंड",
+      "expect": "pass",
+      "why": "the only digits are leaked evidence ids, which are stripped"
+    },
+    {
+      "run": "control",
+      "text": "एसीबी ने 50,000 रुपये की रिश्वत लेते पकड़ा",
+      "source": "एसीबी ने 5 हजार की रिश्वत लेते पकड़ा",
+      "expect": "reject",
+      "why": "a different amount in a different notation is still a different amount"
+    },
+    {
+      "run": "control",
+      "text": "ठेके में 12 करोड़ रुपये की अनियमितता",
+      "source": "ठेके में अनियमितता की शिकायत",
+      "expect": "reject"
+    },
+    {
+      "run": "control",
+      "text": "2 लाख रुपये का जुर्माना लगाया गया",
+      "source": "नगर निगम ने 2,00,000 रुपये का जुर्माना लगाया",
+      "expect": "pass"
+    }
+  ],
+  "history": [
+    {
+      "run": "2026-09-29T20:43Z",
+      "text": "28 सितंबर को दो कॉन्स्टेबलों को थाने के लॉकअप में बंद किया गया, परंतु अभी तक इस मामले में कोई आधिकारिक जांच रिपोर्ट नहीं आई है।",
+      "history": [
+        {
+          "text": "जागरन के अनुसार, दो कांस्टेबलों को 28 सितंबर को अपने थाने के लॉकअप में बंद किया गया।",
+          "at": "2026-09-27T22:28:00+00:00"
+        }
+      ],
+      "expect": "pass"
+    }
+  ]
+}

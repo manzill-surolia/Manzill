@@ -9,12 +9,14 @@ and never regresses.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+import time
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import (cluster as clustering, config, contract, feeds, groqclient,
-               ogcard, prompts, render, score, store, syndicate, validate)
+from . import (agents, cluster as clustering, config, contract, feeds,
+               groqclient, newsrepetitioncheck, ogcard, prompts, render, score,
+               store, syndicate, tools, trendingnewscheck, validate)
 from .hindi import is_hindi_only, timeline_label
 from .util import iso, now_utc, parse_iso, truncate
 
@@ -36,6 +38,8 @@ class Verdict:
     """
     outcome: str
     pick: tuple | None = None
+    alternates: list = field(default_factory=list)   # the rest of the shortlist
+    answer: dict | None = None
 
 
 class Runner:
@@ -52,6 +56,19 @@ class Runner:
         self.state = store.load()
         self.groq = groqclient.GroqClient(log=log, fixtures=groq_fixtures)
         self.now = now_utc()
+        self._t0 = time.monotonic()
+        # The agents share the runner's Groq client, so stubbing
+        # runner.groq.chat reaches them too; choose() re-points the
+        # orchestrator at runner.state in case it was replaced.
+        self.orchestrator = agents.Orchestrator(self.groq, state=self.state,
+                                                log=log, can_call=self.can_call)
+        self.fixer = agents.Fixer(self.groq, log=log)
+        self.new_keys = None
+        self.alternates: list = []
+        self.lead_trending: bool | None = None
+        # What this run tried and why it did or did not publish — the run
+        # ledger (state["run_log"]) is written from this.
+        self.notes: dict = {"rejections": [], "tried": [], "trend": None}
 
     # ------------------------------------------------------------------ paths
     def path(self, *parts: str) -> Path:
@@ -126,31 +143,82 @@ class Runner:
         self.log(f"\n{dead} of {len(specs)} feed(s) returned nothing usable.")
         return 0
 
+    # ----------------------------------------------------------------- budget
+    def time_left(self) -> float:
+        return config.RUN_DEADLINE_SECONDS - (time.monotonic() - self._t0)
+
+    def can_call(self) -> bool:
+        """Room for one more optional AI call: its rate-limit gap plus the call.
+
+        The first editor and writer calls never ask — they are the run. Every
+        call the harness adds on top (the tool round's decision step, the fixer,
+        a second shortlist candidate, the tail pass) asks first, so a slow run
+        spends fewer calls instead of hitting the workflow's timeout.
+        """
+        need = config.MIN_CALL_GAP_SECONDS + config.CALL_SECONDS_ESTIMATE
+        left = self.time_left()
+        if left >= need:
+            return True
+        self.log(f"  deadline: {max(0.0, left):.0f}s left of "
+                 f"{config.RUN_DEADLINE_SECONDS}s — no further AI calls this run")
+        return False
+
+    def _reject(self, stage: str, reason: str, sentence: str = "") -> None:
+        self.notes["rejections"].append({"stage": stage, "reason": truncate(reason, 160),
+                                         "sentence": truncate(sentence or "", 200)})
+
+    def _ledger(self, outcome: str, reason: str) -> None:
+        """Record this run in state["run_log"] — written on every exit path."""
+        lead = self.state.get("lead") or {}
+        store.record_run(self.state, {
+            "at": iso(self.now),
+            "outcome": outcome,
+            "reason": truncate(reason, 200),
+            "lead_id": lead.get("id"),
+            "lead": truncate(lead.get("headline") or "", 90),
+            "trend": self.notes.get("trend"),
+            "tried": self.notes["tried"][:4],
+            "rejections": self.notes["rejections"][:4],
+            "calls": getattr(self.groq, "calls", 0),
+            "seconds": round(time.monotonic() - self._t0),
+        })
+
     # ----------------------------------------------------------------- select
     def _pairs(self, slate):
-        return [(c, score.signals(c)) for c in slate]
+        return [(c, score.signals(c, ref=self.now, new_keys=self.new_keys))
+                for c in slate]
+
+    def _ask(self, *, name: str, system: str, user: str):
+        model = self.groq.resolve_model(config.EDITOR_MODELS,
+                                        cached=self.state.get("models"))
+        return self.groq.chat(
+            name=name, model=model, system=system, user=user,
+            schema=prompts.EDITOR_SCHEMA, max_tokens=config.EDITOR_MAX_TOKENS,
+            temperature=config.EDITOR_TEMPERATURE,
+            valid=prompts.valid_orchestrator_answer)
 
     def _decide(self, *, name: str, system: str, user: str, slate,
                 current_headline: str = "") -> Verdict:
-        """Run one editorial pass over `slate` and read its answer.
+        """Run one single-step editorial pass over `slate` and read its answer."""
+        return self._verdict(self._ask(name=name, system=system, user=user),
+                             name=name, slate=slate,
+                             current_headline=current_headline)
+
+    def _verdict(self, answer, *, name: str, slate,
+                 current_headline: str = "") -> Verdict:
+        """Read an editorial answer into a Verdict.
 
         Three outcomes, and keeping them apart is the whole point of this
         method. "unavailable" means Groq gave us nothing usable — an outage, a
-        rate limit, or an answer malformed enough that prompts.valid_editor_answer
+        rate limit, or an answer malformed enough that the `valid=` predicate
         rejected it. "declined" means a model that was working looked at these
         stories and said none of them is against the state. They used to be the
         same code path, so a 400 on the response_format parameter read as an
         editorial verdict and the page led with a press release for 21 runs.
         """
-        model = self.groq.resolve_model(config.EDITOR_MODELS,
-                                        cached=self.state.get("models"))
-        answer = self.groq.chat(
-            name=name, model=model, system=system, user=user,
-            schema=prompts.EDITOR_SCHEMA, max_tokens=config.EDITOR_MAX_TOKENS,
-            temperature=config.EDITOR_TEMPERATURE,
-            valid=prompts.valid_editor_answer)
-        if answer is None:
+        if answer is None or prompts.is_tool_request(answer):
             return Verdict("unavailable")
+        answer = prompts.normalize_decision(answer)
 
         # valid_editor_answer has already guaranteed these coerce.
         index = int(str(answer.get("index")).strip())
@@ -165,19 +233,23 @@ class Runner:
                 or severity < config.MIN_SEVERITY:
             self.log(f"  {name}: nothing here is against the government "
                      f"and / or system [{beat}/{severity}] {why}")
-            return Verdict("declined")
+            return Verdict("declined", answer=answer)
 
         regrouped = clustering.apply_partition(slate, answer.get("groups") or [])
+
+        def locate(i):
+            # The partition may have merged the chosen cluster into another, so
+            # find whichever group now contains that headline.
+            wanted = slate[i].lead.key
+            return next((c for c in regrouped
+                         if any(it.key == wanted for it in c.items)), None)
+
         if not 0 <= index < len(slate):
             self.log(f"  {name}: index {index} is out of range — taking the "
                      "top-ranked story instead")
             lead = regrouped[0]
         else:
-            # The partition may have merged the chosen cluster into another, so
-            # find whichever group now contains that headline.
-            wanted = slate[index].lead.key
-            lead = next((c for c in regrouped
-                         if any(i.key == wanted for i in c.items)), regrouped[0])
+            lead = locate(index) or regrouped[0]
 
         # The hard bar. A government meeting, summit or MoU is the state
         # advertising itself, and it does not lead this page whatever the model
@@ -187,25 +259,47 @@ class Runner:
         if score.is_promotional(lead):
             self.log(f"  {name}: picked government PR — rejecting "
                      f"“{truncate(lead.lead.title, 70)}”")
-            return Verdict("declined")
+            return Verdict("declined", answer=answer)
 
         continues = (bool(answer.get("continues_lead"))
                      if current_headline else None)
         self.log(f"  {name}: #{index} [{beat}/{severity}] {why}"
                  f"{' — continues the current lead' if continues else ''}")
-        others = [c for c in regrouped if c is not lead]
-        return Verdict("picked", (lead, others, beat, severity, why, continues))
 
-    def _recheck(self, current: list, seen: list):
+        # The rest of the shortlist: the stories the attempt ladder falls back
+        # to when the pick's write-up cannot be validated. Each passes the same
+        # PR bar; none is ever the pick again under another index.
+        alternates = []
+        for i in answer.get("shortlist", [])[1:]:
+            if not 0 <= i < len(slate):
+                continue
+            alt = locate(i)
+            if alt is None or alt is lead or any(alt is a[0] for a in alternates) \
+                    or score.is_promotional(alt):
+                continue
+            alternates.append((alt, [c for c in regrouped if c is not alt],
+                               score.cluster_beat(alt) or beat, severity,
+                               f"shortlist: {truncate(alt.lead.title, 70)}", False))
+        if alternates:
+            self.log(f"  {name}: shortlist fallbacks — "
+                     + "; ".join(truncate(a[0].lead.title, 50) for a in alternates))
+        others = [c for c in regrouped if c is not lead]
+        return Verdict("picked", (lead, others, beat, severity, why, continues),
+                       alternates=alternates, answer=answer)
+
+    def _recheck(self, current: list, seen: list, *, exclude=None):
         """The double-check. Run only when a working editor said "nothing here".
 
         A full day of news in a state capital with nothing against the
         government in it is a strong claim, so it is tested once before the page
         acts on it — and tested against the stories the first pass was NOT
         shown, because re-reading the same slate is a re-roll, not a check.
+        `exclude` drops the running story when it has been judged not trending:
+        the recheck is then looking for what should replace it.
         """
         seen_ids = {id(c) for c in seen}
-        ranked = clustering.rank_for_slate(current, ref=self.now)
+        ranked = [c for c in clustering.rank_for_slate(current, ref=self.now)
+                  if not (exclude and exclude(c))]
         unseen = [c for c in ranked if id(c) not in seen_ids]
         # Unseen stories first, because new material is what makes this a check
         # rather than a re-roll. But the pass runs either way: on a normal day
@@ -224,6 +318,7 @@ class Runner:
         verdict = self._decide(name="recheck", system=prompts.RECHECK_SYSTEM,
                                user=prompts.recheck_user(self._pairs(slate)),
                                slate=slate)
+        self.alternates = verdict.alternates
         return verdict.pick
 
     def _heuristic(self, current: list):
@@ -257,11 +352,51 @@ class Runner:
                  f"[{beat}/{severity}] (score {heuristic})")
         return lead, ranked[1:], beat, severity, "heuristic selection", None
 
+    def _judge_trend(self, ctx: tools.Context, verdict: Verdict, answer) -> None:
+        """Trending = yes / no for the running story: the AI's verdict plus tools.
+
+        The editor re-picking the running story as a continuation is its vote
+        that the story is still trending, when it gave no explicit lead_trending
+        — the same reading the pipeline always gave that answer. When it did
+        re-pick it, its cluster is the one the repetition check reads, because
+        word overlap misses the same story respelled.
+        """
+        self.lead_trending = None
+        lead = ctx.lead
+        if not lead:
+            return
+        decided = prompts.normalize_decision(answer) if isinstance(answer, dict) else {}
+        ai = decided.get("lead_trending") if isinstance(decided, dict) else None
+        running = None
+        if verdict.outcome == "picked" and verdict.pick[5]:
+            running = verdict.pick[0]
+            if ai is None:
+                ai = True
+        if running is None:
+            running = ctx.running()
+        activity = (trendingnewscheck.trend(running, ref=self.now,
+                                            new_keys=self.new_keys)
+                    if running is not None else None)
+        repetition = newsrepetitioncheck.for_lead(lead, ctx.clusters, now=self.now,
+                                                  running=running)
+        code, _ = trendingnewscheck.code_verdict(activity, repetition)
+        final, why = trendingnewscheck.decide(activity, repetition, ai,
+                                              ctx.hours_led())
+        self.lead_trending = final
+        self.notes["trend"] = {"ai": ai, "code": code, "final": final,
+                               "why": truncate(why, 200),
+                               "hours_led": ctx.hours_led()}
+        label = {True: "yes", False: "no", None: "—"}
+        self.log(f"  trend: {label[final]} — ai={label[ai]} code={label[code]} — {why}")
+
     def choose(self, items: list[feeds.Item], *, new_keys=None):
         """Returns (lead, others, beat, severity, why, continues) or None.
 
         `continues` is the editor's own answer to "is this the story the page is
-        already on?", or None when no editor answer was available.
+        already on?", or None when no editor answer was available. The rest of
+        the editor's shortlist is left on `self.alternates` for the attempt
+        ladder, and the trending verdict on the running story on
+        `self.lead_trending`.
 
         Only *current* clusters — ones still being reported (a fresh item, or one
         first seen this run) — can lead, so a concluded story drops out on its
@@ -274,6 +409,10 @@ class Runner:
         Returning None means nothing new goes on the page this run. It never
         means "lead with something softer" — there is no such path any more.
         """
+        self.new_keys = new_keys
+        self.alternates = []
+        self.lead_trending = None
+        self.orchestrator.state = self.state
         clusters = clustering.build(items)
         current = [c for c in clusters
                    if c.is_current(config.LEAD_FRESH_HOURS, new_keys, self.now)]
@@ -283,17 +422,41 @@ class Runner:
 
         slate = clustering.rank_for_slate(
             current, ref=self.now)[:config.MAX_CANDIDATES]
-        current_headline = (self.state.get("lead") or {}).get("headline") or ""
+        ctx = tools.Context(slate=slate, state=self.state, clusters=current,
+                            now=self.now, new_keys=new_keys)
+        lead = ctx.lead
+        current_headline = (lead or {}).get("headline") or ""
 
-        verdict = self._decide(
-            name="editor", system=prompts.EDITOR_SYSTEM,
-            user=prompts.editor_user(self._pairs(slate), current_headline),
-            slate=slate, current_headline=current_headline)
+        answer = self.orchestrator.run(ctx, self._pairs(slate))
+        verdict = self._verdict(answer, name="editor", slate=slate,
+                                current_headline=current_headline)
+        self._judge_trend(ctx, verdict, answer)
 
+        def is_lead(cluster) -> bool:
+            return bool(lead) and store.is_same_story(lead, cluster.id, cluster.words)
+
+        not_trending = self.lead_trending is False
         if verdict.outcome == "picked":
+            picked, continues = verdict.pick[0], verdict.pick[5]
+            if not_trending and (continues or is_lead(picked)):
+                # The editor picked the running story, but the verdict is that it
+                # is only being re-told. Look past it: the rest of the shortlist
+                # first, then a recheck with the running story taken out.
+                self.log("  select: the running story is not trending — "
+                         "looking past it")
+                fallbacks = [a for a in verdict.alternates if not is_lead(a[0])]
+                if fallbacks:
+                    self.alternates = fallbacks[1:]
+                    return fallbacks[0]
+                if not self.can_call():
+                    return None
+                return self._recheck(current, slate, exclude=is_lead)
+            self.alternates = [a for a in verdict.alternates
+                               if not (not_trending and is_lead(a[0]))]
             return verdict.pick
         if verdict.outcome == "declined":
-            second = self._recheck(current, slate)
+            second = self._recheck(current, slate,
+                                   exclude=is_lead if not_trending else None)
             if second is not None:
                 return second
             self.log("  select: nothing against the state in either pass — the "
@@ -302,7 +465,16 @@ class Runner:
         return self._heuristic(current)
 
     # ------------------------------------------------------------------ write
-    def compose(self, lead_cluster, other_clusters, beat: str, why: str):
+    def compose(self, lead_cluster, other_clusters, beat: str, why: str, *,
+                history=None):
+        """Write and validate the page for `lead_cluster`.
+
+        `history` is the published timeline of THIS story, passed only when the
+        page is staying on it. On a rollover it must be None: the old story's
+        timeline is not the new story's background, and since validation counts
+        history as support, passing it would let the old story's figures vouch
+        for the new one's.
+        """
         evidence = clustering.evidence_for(lead_cluster)
         others: list[feeds.Item] = []
         for other in other_clusters:
@@ -313,55 +485,58 @@ class Runner:
                 continue
             others.append(candidate)
 
-        current = (self.state.get("lead") or {}).get("developments") or []
+        current = list(history or [])
         model = self.groq.resolve_model(config.WRITER_MODELS,
                                         cached=self.state.get("models"))
         user = prompts.writer_user(evidence, others, history=current,
                                    beat=beat, why=why)
-        system = prompts.WRITER_SYSTEM
         answer = self.groq.chat(
-            name="writer", model=model, system=system, user=user,
+            name="writer", model=model, system=prompts.WRITER_SYSTEM, user=user,
             schema=prompts.WRITER_SCHEMA, max_tokens=config.WRITER_MAX_TOKENS,
             temperature=config.WRITER_TEMPERATURE)
         if answer is None:
+            self._reject("writer", "no response from the writer pass")
             return None, "no response from the writer pass", evidence, others
 
-        story, report = validate.validate_story(answer, evidence, others)
+        story, report = validate.validate_story(answer, evidence, others,
+                                                history=current)
         self.log(f"  validation: {report.summary()}")
 
         # The number guard names the figure but not where it came from, and
         # "uncited number (3)" is not enough to tell a fabricated amount from a
         # real one the matcher missed. Log the sentence so the next rejection is
-        # diagnosable from the run alone.
+        # diagnosable from the run alone. The unattributed sentence is logged in
+        # full because `fatal` clips it at 120 chars, short of the deciding verb.
         if story is None and report.uncited:
             self.log(f"  writer: uncited number in — “{report.uncited}”")
-
-        # One unattributed allegation rejects the WHOLE response, and the page
-        # then sits on the previous story for another hour — an ACB arrest froze
-        # /breaking for about 36 of them. That is worth exactly one more call:
-        # the defamation guard keeps its full strictness, the model is simply
-        # shown the sentence it got wrong and asked to attribute or drop it.
-        # The sentence is logged in full because `fatal` clips it at 120 chars,
-        # which is short of the verb that decides the guard.
         if story is None and report.unattributed:
             self.log(f"  writer: unattributed — “{report.unattributed}”")
-            self.log("  writer: retrying once with that sentence quoted back")
-            retry = self.groq.chat(
-                name="writer-retry", model=model, system=system,
-                user=prompts.attribution_retry_user(user, report.unattributed),
-                schema=prompts.WRITER_SCHEMA,
-                max_tokens=config.WRITER_MAX_TOKENS,
-                temperature=config.WRITER_TEMPERATURE)
-            if retry is not None:
-                story, report = validate.validate_story(retry, evidence, others)
-                self.log(f"  validation (retry): {report.summary()}")
+
+        # One failed guard used to reject the whole draft and keep the previous
+        # page — the constables story stayed up 61 hours that way. The fixer is
+        # shown only what failed and patches exactly that; the patched draft
+        # goes back through every guard, which stay exactly as strict.
+        if story is None:
+            self._reject("writer", report.fatal,
+                         report.unattributed or report.uncited)
+            if self.can_call():
+                fixed, fixed_report, diag = self.fixer.repair(
+                    answer, evidence, others, model=model, history=current)
+                if not diag.fixable:
+                    self.log("  fixer: nothing it can repair in this draft")
+                elif fixed_report is not None:
+                    self.log(f"  validation (fixer): {fixed_report.summary()}")
+                    story, report = fixed, fixed_report
+                    if story is None:
+                        self._reject("fixer", report.fatal,
+                                     report.unattributed or report.uncited)
 
         if story is None:
             return None, report.fatal, evidence, others
 
         # A truncated generation loses its tail. One small extra call restores
         # the two sections that carry the page's editorial point.
-        if validate.needs_tail(story):
+        if validate.needs_tail(story) and self.can_call():
             self.log("  writer: response was short — running the tail pass")
             tail = self.groq.chat(
                 name="tail", model=model, system=prompts.WRITER_SYSTEM,
@@ -561,7 +736,8 @@ class Runner:
         beat = lead["beat"]
         severity = int(lead.get("severity") or config.MIN_SEVERITY)
         story, failure, evidence, other_items = self.compose(
-            running, others, beat, "जारी खबर — नया घटनाक्रम")
+            running, others, beat, "जारी खबर — नया घटनाक्रम",
+            history=lead.get("developments") or [])
         if story is None:
             return self.keep_last_page(
                 failure or "the writer pass produced nothing")
@@ -580,31 +756,15 @@ class Runner:
         wrote = self.publish(
             regenerate_og=self.state["lead"]["headline"] != previous_headline
             or not self.path("breaking", "og.png").exists())
+        self._ledger("continued", "continued the running story")
         store.save(self.state, self.state_path)
         self.log(f"  continued: {self.state['lead']['headline']}")
         return Outcome(True, "continued the running story", wrote)
 
     def running_cluster(self, items: list[feeds.Item], lead: dict):
-        """The cluster that is this run's reporting on the stored lead, if any.
-
-        Identity comes from store.is_continuation — the same distinctive-word
-        overlap (and cross-script fold) that decides rollover — so "the same
-        story" means one thing across the whole module. A match whose newest
-        report the page has already seen is not new reporting, and returns None:
-        rewriting the page with the evidence it already published would churn
-        the timeline for nothing.
-        """
-        matches = [c for c in clustering.build(items)
-                   if store.is_continuation(lead, c.words)]
-        if not matches:
-            return None
-        running = max(matches, key=lambda c: (len(c.items),
-                                              c.newest or self.now))
-        newest = running.newest
-        known = parse_iso(lead.get("newest_evidence_at"))
-        if newest is None or (known is not None and newest <= known):
-            return None
-        return running
+        """This run's new reporting on the stored lead, if any — see
+        newsrepetitioncheck.running_cluster, which owns the rule."""
+        return newsrepetitioncheck.running_cluster(items, lead)
 
     def keep_last_page(self, reason: str) -> Outcome:
         """Refresh only the checked stamp on the page that is already live."""
@@ -624,6 +784,7 @@ class Runner:
             else:
                 path.write_text(updated, encoding="utf-8")
                 wrote.append("breaking/index.html")
+        self._ledger("kept", reason)
         store.save(self.state, self.state_path)
         return Outcome(False, reason, wrote)
 
@@ -655,22 +816,67 @@ class Runner:
         chosen = self.choose(items, new_keys=new_keys)
         if chosen is None:
             self.state["feed_hash"] = store.feed_hash(items)
+            if self.lead_trending is False:
+                # The verdict is that the running story is only being re-told,
+                # so it is not developed further — and nothing else qualified.
+                # The page holds; there is still no softer story to reach for.
+                return self.keep_last_page(
+                    "the running story is no longer trending, and nothing else "
+                    "against the state qualified")
             return self.continue_lead(items)
 
-        lead_cluster, other_clusters, beat, severity, why, continues = chosen
-        rolled, decision = store.should_rollover(
-            self.state.get("lead"), lead_cluster.id, severity, now=self.now,
-            new_words=lead_cluster.words,
-            declared_continuation=continues)
-        self.log(f"  rollover: {'yes' if rolled else 'no'} — {decision}")
-        if rolled:
-            store.retire_lead(self.state, self.now)
+        # The attempt ladder. The editor's pick first, then the rest of its
+        # shortlist: one write-up the validator cannot pass no longer freezes the
+        # page for a whole run (six in a row did, 28-30 Sep).
+        candidates = [chosen] + list(self.alternates)
+        failures: list[str] = []
+        held = 0
+        story = None
+        for position, candidate in enumerate(candidates):
+            if position and not self.can_call():
+                break
+            lead_cluster, other_clusters, beat, severity, why, continues = candidate
+            lead_now = self.state.get("lead")
+            rolled, decision = store.should_rollover(
+                lead_now, lead_cluster.id, severity, now=self.now,
+                new_words=lead_cluster.words, declared_continuation=continues,
+                lead_trending=self.lead_trending)
+            label = f" #{position + 1}/{len(candidates)}" if len(candidates) > 1 else ""
+            self.log(f"  rollover{label}: {'yes' if rolled else 'no'} — {decision}")
+            self.notes["tried"].append(truncate(lead_cluster.lead.title, 90))
 
-        story, failure, evidence, others = self.compose(
-            lead_cluster, other_clusters, beat, why)
+            # "Held" is a different story that may not take the page yet. It used
+            # to be written up anyway under the running story's identity and
+            # timeline. Held means the page stays on the story it is running.
+            if not rolled and not store.is_same_story(
+                    lead_now, lead_cluster.id, lead_cluster.words,
+                    declared_continuation=continues):
+                held += 1
+                continue
+
+            current = (lead_now or {}).get("developments") or []
+            story, failure, evidence, others = self.compose(
+                lead_cluster, other_clusters, beat, why,
+                history=None if rolled else current)
+            if story is None:
+                failures.append(failure or "the writer pass produced nothing")
+                continue
+            break
+
         if story is None:
             self.state["feed_hash"] = store.feed_hash(items)
-            return self.keep_last_page(failure or "the writer pass produced nothing")
+            if held and not failures:
+                return self.continue_lead(items)
+            return self.keep_last_page(
+                "; ".join(failures) or "no candidate could take the page")
+
+        # Retired only once its replacement has actually been written. Retiring
+        # first logged the outgoing story as ended on every failed rollover —
+        # the constables story sat in story_log five times over while it was
+        # still the live page — and a later recover_developments could hand
+        # that phantom arc back.
+        if rolled:
+            store.retire_lead(self.state, self.now)
 
         previous_headline = (self.state.get("lead") or {}).get("headline")
         self.state["lead"] = self.build_lead(
@@ -689,6 +895,7 @@ class Runner:
         wrote = self.publish(
             regenerate_og=self.state["lead"]["headline"] != previous_headline
             or not self.path("breaking", "og.png").exists())
+        self._ledger("published", "rolled over" if rolled else "updated the running story")
         store.save(self.state, self.state_path)
         self.log(f"  published: {self.state['lead']['headline']}")
         return Outcome(True, "published", wrote)

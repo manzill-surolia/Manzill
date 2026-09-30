@@ -103,6 +103,16 @@ TPM_BUDGET = 7000
 # so the extra five seconds is the margin that stops a boundary run 429ing.
 MIN_CALL_GAP_SECONDS = 65
 
+# The run's own clock. Each AI call costs about a minute of gap on the free
+# tier, and the harness can now spend a few more than it used to — a tool round,
+# a fixer pass, a second candidate — so every optional call first checks that
+# its gap plus the call itself still fits before RUN_DEADLINE_SECONDS. Measured
+# from Runner construction, which is before the feed sweep; the workflow's
+# timeout-minutes keeps headroom above this for setup, the font step and the
+# commit. The first editor and writer calls are never skipped: they are the run.
+RUN_DEADLINE_SECONDS = 540
+CALL_SECONDS_ESTIMATE = 40
+
 # --------------------------------------------------------------------------- #
 # Editorial policy
 # --------------------------------------------------------------------------- #
@@ -198,11 +208,40 @@ CONTINUATION_OVERLAP = 5
 # comparison behaves exactly as it always has.
 CONTINUATION_CROSS_OVERLAP = 3
 
+# Trending (trendingnewscheck). "Is this story being actively reported right
+# now?" — measured over a short window, because the page runs every hour or
+# so and a story's pickup rate is what distinguishes a developing story from one
+# the wire has moved past. Either threshold is enough; a story whose last three
+# hours are slower than the three to nine before it is fading, not trending.
+TREND_WINDOW_HOURS = 6
+TREND_MIN_OUTLETS = 2      # distinct outlets inside the window
+TREND_MIN_REPORTS = 3      # or this many reports inside the window
+
+# Repetition (newsrepetitioncheck). New reports on the running story that add
+# no development word the page has not already published, and fewer than this
+# share of new distinctive words, are the story being re-told, not developing.
+REPEAT_NOVELTY = 0.5
+# Words that mark a new development in a running story, on top of the scorer's
+# accountability vocabulary and ACTION_MARKERS.
+DEVELOPMENT_MARKERS = ("इस्तीफा", "कोर्ट", "हाईकोर्ट", "सुनवाई", "जमानत",
+                       "मुआवजा", "रिपोर्ट सौंपी", "बयान")
+# A candidate the page already led and retired inside this window is tagged
+# ALREADY LED for the orchestrator, so yesterday's story is not re-led unless it
+# carries something new. story_log keeps `words` this long for that match.
+RECENTLY_LED_DAYS = 3
+
 ARC_SPAN_DAYS = 7          # timeline points older than this are not this story
 RECOVERABLE_ARCS = 3       # retired stories whose timeline is kept for recovery
 ENRICH_MAX_AGE_DAYS = 3    # an item older than this cannot join a live story
 SEEN_RETENTION_DAYS = 7
 STORY_LOG_DAYS = 30
+
+# The run ledger (state["run_log"]): one compact entry per run, newest first,
+# so "why has the page not moved?" is answered from state.json instead of by
+# reading a day of Actions logs. check_breaking_health.py reads it, and calls a
+# story stuck when it has led this long while runs kept trying to replace it.
+RUN_LOG_MAX = 48
+STALE_ALERT_HOURS = 18
 
 # Skip the expensive writer pass when the feeds returned nothing new and the
 # current lead is still fresh.
@@ -253,6 +292,26 @@ ALLEGATION_TOKENS = ("आरोप", "भ्रष्टाचार", "घो�
 ATTRIBUTION_MARKERS = ("के अनुसार", "ने कहा", "ने आरोप", "के हवाले", "ने बताया",
                        "के मुताबिक", "रिपोर्ट में", "ने दावा", "के अनुसार,",
                        "ने माँग", "ने मांग", "के अनुसार।")
+
+# The same attributions with words between the speaker's "ने" and the verb. The
+# fixed markers above only see the adjacent form, so "परिवार ने यह दावा किया"
+# read as unattributed and rejected a whole run on 29 Sep. The gaps are closed
+# sets rather than wildcards on purpose: "अधिकारियों ने घूस लेकर कहा" is the page
+# asserting a bribe, not relaying anyone's claim, and must stay rejected.
+ATTRIBUTION_PATTERNS = (
+    r"ने\s+(?:(?:यह|ऐसा|भी|फिर|साफ|स्पष्ट|खुलकर)\s+)+(?:दावा|आरोप|कहा|बताया|माँग|मांग)",
+    # "X ने Y पर … आरोप लगाया" — someone named accusing someone named.
+    r"ने\s+(?:\S+\s+){1,3}?पर\s+(?:\S+\s+){0,2}?आरोप",
+    r"का\s+(?:कहना|आरोप|दावा)\s+है",
+)
+
+# Names that contain an allegation token without alleging anything. "भ्रष्टाचार
+# निरोधक ब्यूरो" is the ACB — the anti-corruption agency — and reading its name
+# as a corruption allegation rejected two write-ups in one run on 28 Sep. These
+# are masked before ALLEGATION_TOKENS are looked for; any other offence word in
+# the same sentence is still checked.
+ALLEGATION_EXEMPT_PHRASES = ("भ्रष्टाचार निरोधक", "भ्रष्टाचार निरोधी",
+                             "भ्रष्टाचार निवारण", "भ्रष्टाचार विरोधी")
 
 # The second admissible form of attribution. A sentence like "एसीबी ने … रिश्वत
 # लेते गिरफ्तार किया" reports an official act; the agency IS the source, so it

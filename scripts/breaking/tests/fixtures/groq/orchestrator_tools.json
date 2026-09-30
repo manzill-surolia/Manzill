@@ -1,0 +1,8 @@
+{
+  "action": "tools",
+  "calls": [
+    {"tool": "lead_status", "args": {}},
+    {"tool": "trend_check", "args": {"index": 0}},
+    {"tool": "read_headlines", "args": {"index": 0}}
+  ]
+}

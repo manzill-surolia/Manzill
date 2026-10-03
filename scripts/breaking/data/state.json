@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-03T23:19:43.447461+00:00",
-  "feed_hash": "8faaeaef5c1677d0",
+  "checked_at": "2026-10-03T23:47:00.957256+00:00",
+  "feed_hash": "ed179ac925d4588c",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 301,
+      "ok": 302,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 355,
+      "ok": 356,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 355,
+      "ok": 356,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 355,
+      "ok": 356,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 301,
+      "ok": 302,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 297,
+      "ok": 298,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 301,
+      "ok": 302,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T23:19:43.447796+00:00",
+      "last_ok": "2026-10-03T23:47:00.957693+00:00",
       "note": "",
-      "ok": 606,
+      "ok": 607,
       "streak": 0
     },
     "zee-raj": {
@@ -440,6 +440,37 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-03T23:47:00.957256+00:00",
+      "calls": 4,
+      "lead": "राज्य के पीडब्ल्यूडी मंत्री पर मेडिकल कॉलेज टेंडर घोटाले का आरोप, जांच में अटकाव",
+      "lead_id": "3bc8a05c01ed",
+      "outcome": "kept",
+      "reason": "only 2 sourced facts survived",
+      "rejections": [
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "writer"
+        },
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "fixer"
+        }
+      ],
+      "seconds": 146,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 2.6,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "राजस्थान- मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर्स में घोटाला: आरोप- तत्कालीन PWD…"
+      ]
+    },
     {
       "at": "2026-10-03T23:19:43.447461+00:00",
       "calls": 4,

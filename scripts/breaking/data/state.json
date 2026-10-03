@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-03T20:11:00.785679+00:00",
-  "feed_hash": "6edb06a92dfda666",
+  "checked_at": "2026-10-03T21:10:59.885237+00:00",
+  "feed_hash": "2754c7bb567b090f",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 299,
+      "ok": 300,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 353,
+      "ok": 354,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 353,
+      "ok": 354,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 353,
+      "ok": 354,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 299,
+      "ok": 300,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 295,
+      "ok": 296,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 299,
+      "ok": 300,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T20:11:00.786134+00:00",
+      "last_ok": "2026-10-03T21:10:59.885681+00:00",
       "note": "",
-      "ok": 604,
+      "ok": 605,
       "streak": 0
     },
     "zee-raj": {
@@ -283,127 +283,103 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-03T20:11:00.785679+00:00",
+  "generated_at": "2026-10-03T21:10:59.885237+00:00",
   "last_snapshot_date": "2026-10-03",
   "lead": {
     "accountability_questions": [
-      "क्या जिला प्रशासन जल निकासी सुधार के लिए आवश्यक बजट आवंटन को प्राथमिकता देगा?",
-      "स्थानीय प्रतिनिधियों ने जलभराव समस्या के समाधान हेतु कौन-से ठोस कदम उठाने का वचन दिया है?",
-      "क्या जल निकासी सुधार हेतु तैयार की गई तकनीकी रिपोर्ट को समयबद्ध रूप से लागू किया जाएगा?"
+      "क्या राज्य के सार्वजनिक कार्य विभाग (पीडब्ल्यूडी) को इस टेंडर प्रक्रिया की पूरी जांच करने का अधिकार है?",
+      "क्या वर्तमान या पूर्व पीडब्ल्यूडी मंत्री को इस घोटाले में जिम्मेदार ठहराया जाएगा?",
+      "क्या राज्य सरकार ने इस मामले में किसी स्वतंत्र जांच एजेंसी को नियुक्त किया है?"
     ],
     "against_state": true,
-    "analysis": "दैनिक भास्कर के 3 अक्टूबर 2026 के लेख के अनुसार, चंदौली के महदियुल गांव में पुरानी जल निकासी प्रणाली के कारण जलभराव हुआ, जिससे ग्रामीणों को गंभीर असुविधा हुई। ग्रामीणों ने प्रतिनिधियों से मिलकर समाधान की माँग की, पर कोई ठोस कार्रवाई नहीं हुई। प्रशासन को तकनीकी रिपोर्ट तैयार करने का निर्देश दिया गया, पर अभी तक सुधारात्मक कार्य नहीं शुरू हुआ। इस स्थिति को लेकर ग्रामीणों ने प्रतिनिधियों को घेराव किया और लापरवाही का आरोप लगाया, रिपोर्ट के मुताबिक। अब सवाल यह है कि कौन-से विभाग इस मुद्दे को प्राथमिकता देंगे और जल निकासी सुधार के लिए कौन-से कदम उठाएंगे।",
-    "beat": "negligence",
+    "analysis": "राज्य के सार्वजनिक कार्य विभाग (पीडब्ल्यूडी) के तत्कालीन मंत्री पर मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर में पक्षपात का आरोप लगा है, दैनिक भास्कर के अनुसार। दैनिक भास्कर के दो लेखों के अनुसार, आरटीआई के माध्यम से खुलासे हुए हैं कि पसंदीदा फर्म को टेंडर दिया गया। मंत्री ने इस बात को नकारते हुए कहा कि प्रक्रिया पारदर्शी थी, परन्तु विरोधी दल और विपक्ष ने इसे भ्रष्टाचार का स्पष्ट उदाहरण कहा, रिपोर्ट के मुताबिक। अब इस मामले की जांच में कौन जिम्मेदार है, किस विभाग को जवाबदेह ठहराया जाएगा, और क्या कोई सस्पेंड या पुनः नियुक्ति होगी, यह अनिश्चित है।",
+    "beat": "corruption",
     "developments": [
       {
-        "at": "2026-10-03T13:03:20+00:00",
-        "date_label": "3 अक्टूबर, शाम 6:33 बजे",
-        "key": "bf08ea633ccc",
+        "at": "2026-10-03T16:32:28+00:00",
+        "date_label": "3 अक्टूबर, रात 10:02 बजे",
+        "key": "e064a226dd5a",
         "source_hi": "दैनिक भास्कर",
-        "text": "महदियुल में मौजूदा जल निकासी प्रणाली पुरानी और अपर्याप्त मानी जा रही है।"
+        "text": "दैनिक भास्कर ने टेंडर घोटाले की विस्तृत रिपोर्ट प्रकाशित की, जिसमें मंत्री के पक्षपात का उल्लेख है"
       },
       {
-        "at": "2026-10-03T13:03:20+00:00",
-        "date_label": "3 अक्टूबर, शाम 6:33 बजे",
-        "key": "06f633aebb01",
+        "at": "2026-10-01T11:37:48+00:00",
+        "date_label": "1 अक्टूबर, शाम 5:07 बजे",
+        "key": "fd83737ae375",
         "source_hi": "दैनिक भास्कर",
-        "text": "ग्रामीणों ने जलभराव को लेकर प्रतिनिधियों से मिलने का प्रयास किया, परन्तु कोई ठोस कार्रवाई नहीं हुई।"
-      },
-      {
-        "at": "2026-10-03T13:03:20+00:00",
-        "date_label": "3 अक्टूबर, शाम 6:33 बजे",
-        "key": "e1bbfb3dbf5e",
-        "source_hi": "दैनिक भास्कर",
-        "text": "स्थानीय प्रशासन को जल निकासी की स्थिति सुधारने के लिए तकनीकी रिपोर्ट तैयार करने का निर्देश दिया गया।"
-      },
-      {
-        "at": "2026-10-03T13:03:20+00:00",
-        "date_label": "3 अक्टूबर, शाम 6:33 बजे",
-        "key": "9c0182caafab",
-        "source_hi": "दैनिक भास्कर",
-        "text": "रिपोर्ट के अनुसार अभी तक कोई सुधारात्मक कार्य शुरू नहीं हुआ है।"
-      },
-      {
-        "at": "2026-10-03T13:03:20+00:00",
-        "date_label": "3 अक्टूबर, शाम 6:33 बजे",
-        "key": "2230213d0f47",
-        "source_hi": "दैनिक भास्कर",
-        "text": "ग्रामीणों ने जलभराव के कारण घरों में पानी के स्तर में वृद्धि देखी और सार्वजनिक स्वास्थ्य को लेकर चिंता जताई"
-      },
-      {
-        "at": "2026-10-03T13:03:20+00:00",
-        "date_label": "3 अक्टूबर, शाम 6:33 बजे",
-        "key": "300ff51984f8",
-        "source_hi": "दैनिक भास्कर",
-        "text": "स्थानीय प्रतिनिधियों को ग्रामीणों ने घेराव किया और लापरवाही का आरोप लगाया"
-      },
-      {
-        "at": "2026-10-03T13:03:20+00:00",
-        "date_label": "3 अक्टूबर, शाम 6:33 बजे",
-        "key": "74902839e4da",
-        "source_hi": "दैनिक भास्कर",
-        "text": "प्रशासन ने अभी तक जल निकासी सुधार हेतु कोई कार्य आरम्भ नहीं किया है"
+        "text": "आरटीआई के अनुरोध पर खुलासा हुआ कि टेंडर पसंदीदा फर्म को दिया गया था"
       }
     ],
     "general": false,
-    "headline": "महदियुल में जलभराव पर स्थानीय प्रशासन की लापरवाही पर ग्रामीणों ने उठाया सवाल",
-    "id": "191805948dba",
+    "headline": "राज्य के पीडब्ल्यूडी मंत्री पर मेडिकल कॉलेज टेंडर घोटाले का आरोप, जांच में अटकाव",
+    "id": "3bc8a05c01ed",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "महदियुल में जलभराव का कारण पुरानी और अपर्याप्त जल निकासी प्रणाली है"
+        "text": "पीडब्ल्यूडी मंत्री पर मेडिकल कॉलेज बिल्डिंग टेंडर में पक्षपात का आरोप"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "आरटीआई के माध्यम से खुलासा हुआ कि पसंदीदा फर्म को टेंडर दिया गया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "ग्रामीणों ने जलभराव को लेकर प्रतिनिधियों से मिलने का प्रयास किया, पर कोई ठोस कार्रवाई नहीं हुई"
+        "text": "दैनिक भास्कर ने 3 अक्टूबर 2026 को इस घोटाले की रिपोर्ट की"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "स्थानीय प्रशासन को जल निकासी की स्थिति सुधारने के लिए तकनीकी रिपोर्ट तैयार करने का निर्देश दिया गया"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "रिपोर्ट के अनुसार अभी तक कोई सुधारात्मक कार्य शुरू नहीं हुआ है"
+        "text": "दैनिक भास्कर ने 1 अक्टूबर 2026 को आरटीआई खुलासे की रिपोर्ट की"
       }
     ],
-    "newest_evidence_at": "2026-10-03T13:03:20+00:00",
-    "severity": 5,
+    "newest_evidence_at": "2026-10-03T16:32:28+00:00",
+    "severity": 3,
     "sources": [
       {
         "outlet": "दैनिक भास्कर",
         "summary": "",
-        "title": "चंदौली के महदियुल गांव में सड़क-नाली से जलभराव, ग्रामीण परेशान: जनप्रतिनिधियों पर लापरवाही का आरोप, घेराव क...",
-        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPM1F6dXZUNXU4Y2VwOXlwWDFXbjYwemZJZWxlSUdUWGJHVVlmYm9oWmNDVUp0ci1kaWxXcXcwbmtDeWFLU3pXUnBOUHQ2clJaMWRxb2FlUzZpbHZEaEg1Ti1iUVV0QnQ2TU5mdmUwNFVwQnU0SnNkTXU2emJjaFQ2WGZwMjU3M1BNT25YeHVrSnBHMDFBZlItV2IxRkd5dllsay1VdFNTWFpWSFd3Z2RuZnNZb1lyWWhYZzVadnUwMmx3cmNoNWQ0bjAxbEpLWFU1RUVHcFZZMVfSAd4BQVVfeXFMT3RsYjlDYkViTnRBQnJneGJNdWFqLWpxUnpKSUlfYUhiOW1GWTl5U055MS0xZl94OEw1bnVBZ1JYXzlCazVJY3EtdjZaSDBQMG1FS1JzVjNGSWxTR3JGUllJTTVqc2ZwVXV6cUktcUNqTXJobUNncktla0ozdlNvbTJSOE1JU1o4TTl3aEVUbUJOM3ZHSmRWalNfQ0Q2dHBTb2ZYTHJ0RWxLNUQtcUw0MG5helFaaWJsaGE5c1VEQTdUTXM4MVA0RVhhMDlOLXR6bTN3TkVJdVpSRmt5QTZ3?oc=5",
-        "when": "3 अक्टूबर, शाम 6:33 बजे"
+        "title": "राजस्थान- मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर्स में घोटाला: आरोप- तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा फर्म को दिए टेंडर",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdUpUbWlUSThHMFpiS1pXamtKMk54TWVQTU5UblBCS1UtRlZvUV9PZk9PYlBSanFGNTZIUHBHajgtYkJneXNnMGlKd1I4bEdwOWQ5UnVBQ0QwU3A3SU5xQWR4NWV6a1Jvbk1NUnNUU1p6bFJ0VkVDc0plVXBIQ0VYbjF1bjYwbndWYzBsSjFHR05SQU50ZU1sLUdzSWxFR3RKOTJKdTFESGZ5ZHAzU0ktU2ljeGFDLW9yQnlwUnl6dnhwR3NNTFpoQ0x30gHPAUFVX3lxTFBKNzAwb2g1dEdtY29NT2lrY2hUdzFWVE1nLUM0N3hxbXlFT0JwdXJnUnlfMmdnOUxydDRHekxpOXlidDZlOXdPcXN1UUc3aUNxZ1NWQzV3TlBpZDNtVkdNZ0lDZ1E3c2JLZ0RsTXBJcm5hUkNCbmVPSnhqXzJRVEo5bjhrU0ZfYTVNc055S3Y4WWVzTlcyRjFYVjdQU1VVRmh3cnRwSW1fck1tSWx3NXZmSXN2am5sc2lKTUtGdjhfWWV0LW5IbjdybUl3a1plbw?oc=5",
+        "when": "3 अक्टूबर, रात 10:02 बजे"
+      },
+      {
+        "outlet": "दैनिक भास्कर",
+        "summary": "",
+        "title": "आरोप- तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा फर्म को दिए टेंडर, आरटीआई से हुआ खुलासा",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOOEtsTExNU0pEMmJLcUJsTGJpMnY1eHFGdWZkOXVmcTVWZGp6LUFjb2dmU0RXWmpBSUFqZnZWNFBpbks2LUpFblBkMjV1VjlQZkpIblpxRWNMZ3VSZ2pOaFZ6ZC1DQkhhSWxVRjRMX0d4dmNpMFJWaVdMeGcxNzFsdE5sUTdkUWN6bzF3bzlMdWJ6SF9DcVEtT3lrLTYtTkF2YnRSc1hNcng2N285UWYzN1lkWHp3dERNNGlSYUF2djlwRkJFVlBzNk9UUQ?oc=5",
+        "when": "1 अक्टूबर, शाम 5:07 बजे"
       }
     ],
-    "started_at": "2026-10-03T17:35:54.744853+00:00",
-    "what_next": "आगे के दिनों में जल निकासी सुधार योजना की कार्यान्वयन रिपोर्ट और जिला प्रशासन की प्रतिक्रिया पर नज़र रखनी होगी।",
+    "started_at": "2026-10-03T21:10:59.885237+00:00",
+    "what_next": "अगले दो हफ्तों में राज्य सरकार की आधिकारिक प्रतिक्रिया और संभावित जांच रिपोर्ट पर नज़र रखें।",
     "words": [
+      "pwd",
+      "आरटीआई",
       "आरोप",
-      "गांव",
-      "ग्रामीण",
-      "घेराव",
-      "चंदौली",
-      "जनप्रतिनिधियों",
-      "जलभराव",
-      "नाली",
-      "परेशान",
-      "महदियुल",
-      "लापरवाही",
-      "सड़क"
+      "कॉलेजों",
+      "खुलासा",
+      "घोटाला",
+      "टेंडर",
+      "टेंडर्स",
+      "तत्कालीन",
+      "दिए",
+      "निर्माण",
+      "पसंदीदा",
+      "फर्म",
+      "बिल्डिंग",
+      "मंत्री",
+      "मेडिकल"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-03T20:11:00.785679+00:00",
+    "fetched_at": "2026-10-03T21:10:59.885237+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -420,15 +396,76 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
+      "outlet": "राजस्थान पत्रिका",
       "summary": "",
-      "title": "राजस्थान- मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर्स में घोटाला: आरोप- तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा फर...",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdUpUbWlUSThHMFpiS1pXamtKMk54TWVQTU5UblBCS1UtRlZvUV9PZk9PYlBSanFGNTZIUHBHajgtYkJneXNnMGlKd1I4bEdwOWQ5UnVBQ0QwU3A3SU5xQWR4NWV6a1Jvbk1NUnNUU1p6bFJ0VkVDc0plVXBIQ0VYbjF1bjYwbndWYzBsSjFHR05SQU50ZU1sLUdzSWxFR3RKOTJKdTFESGZ5ZHAzU0ktU2ljeGFDLW9yQnlwUnl6dnhwR3NNTFpoQ0x30gHPAUFVX3lxTFBKNzAwb2g1dEdtY29NT2lrY2hUdzFWVE1nLUM0N3hxbXlFT0JwdXJnUnlfMmdnOUxydDRHekxpOXlidDZlOXdPcXN1UUc3aUNxZ1NWQzV3TlBpZDNtVkdNZ0lDZ1E3c2JLZ0RsTXBJcm5hUkNCbmVPSnhqXzJRVEo5bjhrU0ZfYTVNc055S3Y4WWVzTlcyRjFYVjdQU1VVRmh3cnRwSW1fck1tSWx3NXZmSXN2am5sc2lKTUtGdjhfWWV0LW5IbjdybUl3a1plbw?oc=5",
+      "title": "जैसलमेर में बीएड इंटर्नशिप वेतन कटौती को लेकर शिक्षक संघ ने सरकार को स्मरण ज्ञापन भेजा।",
+      "url": "https://www.patrika.com/jaisalmer-news/protests-intensify-again-over-salary-cuts-during-bed-internship-20956596",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "कोटा के डॉक्टरों को जांच के बाद पुनः नियुक्त किया गया, कोई लापरवाही नहीं पाई गई।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/kota-doctors-reinstated-after-probes-find-no-negligence/articleshow/134665288.cms",
+      "when": ""
+    },
+    {
+      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "summary": "",
+      "title": "हाई कोर्ट ने जयपुर के विश्व धरोहर दर्जे को खतरे से बचाने के लिए सरकार से जवाब मांगा।",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdGVmMnpHNHducHJsMzQ1TTlCZ0h3ckJhWTFIV0p6UHZqMXkwTTFYV1RHcW54VEFTTElkcUJvTGpTT3VVdGtuV01RNFo1NXp3YnJETTA4U1RSRVc0MXZyWVB4NTJ4NjF3cU5JeEswd2FYMUc1eVNtYUlxWGRkR3pMR3lmT3ItTjladDFWXzVHYnhWRWswdXU5WXBHcHZ1ZXctUmdkLWo2MFFsN2d4RU50TTBETE1qNUN6N2JGcHhxaU9TMDlQYW9ndTV2eXF1U1lEaHfSAdcBQVVfeXFMUFdPODlSUlpaaHUtZ3NQMTV0M0hoYUFlYlY5NkR4bTF5Wi1FQW9LS0t2bkUxNjBnb21idC1sLUNiZ3k0NUFYaVFXOUV3ZWxnRmZLdG54TnQ2MVF0dm5aQ0ZsNEpqanBfUkdhQWlXUU1sTThTSjhLbVdzRTQ4SENDbUxHMkdWTFZncFlNbGJWRTZyYUY5ZEgwNmVrVVIzdmphc1lKU282MkZsNENwYTdhaEFnRlE1MXNiUlFLMXBzcGtZXzhiY19GZS1ueXk2cnVVU3JTQjgzQms?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "मेहरात में जलभराव और गंदगी के मुद्दे पर महिलाओं ने तहसील में प्रदर्शन किया।",
+      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQbXV1RktNc3A4Mmh5YndhVTFPMDFBeEx3NGY2TWZ4N3ZrVWE4UHgtNTFxc2hzZm5uaHQ3LWhGRi1TRnljZnUxY1FSMnZnOFNvU3YySDRxZEZxMXFMYVpMcklNQmQ1NElGOFFuOWZhM3BrRDlTRlJBUFBWSTZ4R2NuQ3l6NUdINWxQbDZkbmVXdVZzQ053SWtHdDNqQldrb09IaE8weVNQUFhsVGZxTDBhdlF1RWlhWHhWS3ZJYWVvdUxDYUhxMEROaDNWaHE3a1dzaXpxVV9XVFhoZEhGRmZfWmtzcWpxYl9IeGRhYXoxbFBwOEdJZV9FdlM4YnNVckhnVGtaYzJ5cndtZ2EwNGFN0gGPAkFVX3lxTFBtdXVGS01zcDgyaHlid2FVMU8wMUF4THc0ZjZNZng3dmtVYThQeC01MXFzaHNmbm5odDctaEZGLVNGeWNmdTFjUVIydmc4U29TdjJINHFkRnExcUxhWkxySU1CZDU0SUY4UW45ZmEzcGtEOVNGUkFQUFZJNnhHY25DeXo1R0g1bFBsNmRuZVd1VnNDTndJa0d0M2pCV2tvT0hoTzB5U1BQWGxUZnFMMGF2UXVFaWFYeFZLdklhZW91TENhSHEwRE5oM1ZocTdrV3NpenFVX1dUWGhkSEZGZl9aa3NxanFiX0h4ZGFhejFsUHA4R0llX0V2Uzhic1VySGdUa1pjMnlyd21nYTA0YU0?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "किसान संगठन ने 5 अक्टूबर को बाजरा की न्यूनतम समर्थन मूल्य की मांग पर प्रदर्शन का ऐलान किया।",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNSHlLVm5uaFQyWjFweXV1UWg0V3RLc3J6dWVJaG5iR0RHYnNiekdvWlRMX2RjN0E4VEJTdXo5UmVVdU5zeklsbnFOU2ZlYVB2ZldDVGFFWFJkRjFwYzdUN01XUUJRdGpoWkdhYS0wdkNRMVRPZ0NSRTNhV1JjOVhkMlktMXRZU3FUZGkwekd4TDZfWE14eVQ1MFlkOXBwLXZyQzloUEhNTHNyc0JzVWJOUEV5R2VEVG1VazFFUi1Ic05PWVJORnJRYXRPdWdsNGtWMHU1U2pIdS1RdUd4S2huWi1RR3VfZw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "नवभारत टाइम्स",
+      "summary": "",
+      "title": "पुलिस ने 3000 किमी की खोज के बाद एक शव को खोजा, कहानी में कई राज्यों की भागीदारी थी।",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxORjdnRmRQaFd6ZW5nSjktdWRHWGJNa1dQOVF6czRNOTBpeEpjZUZvRzBkeWNaeXQ3X3lERjk4VkZnVXp5T0Z0LVRSRDBBLXBxYzV6bWhEdkxhXzk0Wkg3RFNqTTRodDVvZ3NTVW5pOWdMUTZKekZsTmdndE5MOVZzSm1mTERVaktCcl9TcjAtXy1VcmEzYTA1UWIxSGliRWxKNy1ydDIyV1hMUmZGR1lEVF95ejhxcE04ZzBhTTFlamxpX19CLU03cm5pdF90cnQzNzVpaUgyVFI3NlHSAeABQVVfeXFMTmpDY0hvTjA2b3FFZV9kVlp4X01PZzZGaFZXdHN5TmRXbzFibV91M205YmlUNHZBWGUyZnBMUGVqR3lHYWNBWHFqRXFjQUxqSEUzek5EUG1Ud3RpaTg4LURON2lDN3dsRTVfS1g3Zm1LMEphSElwQTFKRW1PYmpoTzEzZE05Z1QyRlRxYlNHdXBNeThteUhyMjk4U01NNEt6MllQeUxFQl9nSlU2TmNENFYyekNKS0lFbVdiYmtQNGdKS3BUVkFDTGNPTV84aUZNdHp4VDZfS2hna0I4Y2JTa18?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-03T21:10:59.885237+00:00",
+      "calls": 4,
+      "lead": "राज्य के पीडब्ल्यूडी मंत्री पर मेडिकल कॉलेज टेंडर घोटाले का आरोप, जांच में अटकाव",
+      "lead_id": "3bc8a05c01ed",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “राज्य के सार्वजनिक कार्य विभाग (पीडब्ल्यूडी) के तत्कालीन मंत्री पर मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर में…”",
+          "sentence": "राज्य के सार्वजनिक कार्य विभाग (पीडब्ल्यूडी) के तत्कालीन मंत्री पर मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर में पक्षपात का आरोप लगा है।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 167,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 3.6,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "राजस्थान- मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर्स में घोटाला: आरोप- तत्कालीन PWD…"
+      ]
+    },
     {
       "at": "2026-10-03T20:11:00.785679+00:00",
       "calls": 4,
@@ -1847,6 +1884,7 @@
     "3632ca96ba2b": "2026-10-02T13:08:34.606799+00:00",
     "36750baddfa8": "2026-09-30T18:17:14.511847+00:00",
     "3678526a4df8": "2026-10-03T17:14:06.263516+00:00",
+    "36885b354d7b": "2026-10-03T21:10:59.885237+00:00",
     "3688c347835e": "2026-10-02T09:40:51.432590+00:00",
     "368f3586f969": "2026-10-02T09:40:51.432590+00:00",
     "369ea203c2c7": "2026-09-29T15:45:47.161546+00:00",
@@ -4337,6 +4375,80 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "negligence",
+      "developments": [
+        {
+          "at": "2026-10-03T13:03:20+00:00",
+          "date_label": "3 अक्टूबर, शाम 6:33 बजे",
+          "key": "bf08ea633ccc",
+          "source_hi": "दैनिक भास्कर",
+          "text": "महदियुल में मौजूदा जल निकासी प्रणाली पुरानी और अपर्याप्त मानी जा रही है।"
+        },
+        {
+          "at": "2026-10-03T13:03:20+00:00",
+          "date_label": "3 अक्टूबर, शाम 6:33 बजे",
+          "key": "06f633aebb01",
+          "source_hi": "दैनिक भास्कर",
+          "text": "ग्रामीणों ने जलभराव को लेकर प्रतिनिधियों से मिलने का प्रयास किया, परन्तु कोई ठोस कार्रवाई नहीं हुई।"
+        },
+        {
+          "at": "2026-10-03T13:03:20+00:00",
+          "date_label": "3 अक्टूबर, शाम 6:33 बजे",
+          "key": "e1bbfb3dbf5e",
+          "source_hi": "दैनिक भास्कर",
+          "text": "स्थानीय प्रशासन को जल निकासी की स्थिति सुधारने के लिए तकनीकी रिपोर्ट तैयार करने का निर्देश दिया गया।"
+        },
+        {
+          "at": "2026-10-03T13:03:20+00:00",
+          "date_label": "3 अक्टूबर, शाम 6:33 बजे",
+          "key": "9c0182caafab",
+          "source_hi": "दैनिक भास्कर",
+          "text": "रिपोर्ट के अनुसार अभी तक कोई सुधारात्मक कार्य शुरू नहीं हुआ है।"
+        },
+        {
+          "at": "2026-10-03T13:03:20+00:00",
+          "date_label": "3 अक्टूबर, शाम 6:33 बजे",
+          "key": "2230213d0f47",
+          "source_hi": "दैनिक भास्कर",
+          "text": "ग्रामीणों ने जलभराव के कारण घरों में पानी के स्तर में वृद्धि देखी और सार्वजनिक स्वास्थ्य को लेकर चिंता जताई"
+        },
+        {
+          "at": "2026-10-03T13:03:20+00:00",
+          "date_label": "3 अक्टूबर, शाम 6:33 बजे",
+          "key": "300ff51984f8",
+          "source_hi": "दैनिक भास्कर",
+          "text": "स्थानीय प्रतिनिधियों को ग्रामीणों ने घेराव किया और लापरवाही का आरोप लगाया"
+        },
+        {
+          "at": "2026-10-03T13:03:20+00:00",
+          "date_label": "3 अक्टूबर, शाम 6:33 बजे",
+          "key": "74902839e4da",
+          "source_hi": "दैनिक भास्कर",
+          "text": "प्रशासन ने अभी तक जल निकासी सुधार हेतु कोई कार्य आरम्भ नहीं किया है"
+        }
+      ],
+      "headline": "महदियुल में जलभराव पर स्थानीय प्रशासन की लापरवाही पर ग्रामीणों ने उठाया सवाल",
+      "id": "191805948dba",
+      "led_from": "2026-10-03T17:35:54.744853+00:00",
+      "led_to": "2026-10-03T21:10:59.885237+00:00",
+      "severity": 5,
+      "words": [
+        "आरोप",
+        "गांव",
+        "ग्रामीण",
+        "घेराव",
+        "चंदौली",
+        "जनप्रतिनिधियों",
+        "जलभराव",
+        "नाली",
+        "परेशान",
+        "महदियुल",
+        "लापरवाही",
+        "सड़क"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "police inaction",
       "developments": [
         {
@@ -4439,29 +4551,6 @@
     {
       "against_state": true,
       "beat": "policy",
-      "developments": [
-        {
-          "at": "2026-10-03T03:44:30+00:00",
-          "date_label": "3 अक्टूबर, सुबह 9:14 बजे",
-          "key": "37fd7d2cd75d",
-          "source_hi": "",
-          "text": "जन्सत्ता ने रिपोर्ट किया कि कांग्रेस ने सात दिन में जवाब माँगते हुए कारण बताओ नोटिस जारी किया।"
-        },
-        {
-          "at": "2026-10-03T01:15:50+00:00",
-          "date_label": "3 अक्टूबर, सुबह 6:45 बजे",
-          "key": "d0914452768e",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "न्यूज़ डेस्क, अमर उजाला ने बताया कि नोटिस के बाद टकराव बढ़ा और कांग्रेस में विवाद जारी है।"
-        },
-        {
-          "at": "2026-10-03T00:00:00+00:00",
-          "date_label": "3 अक्टूबर, सुबह 5:30 बजे",
-          "key": "4abbe10261a4",
-          "source_hi": "दैनिक भास्कर",
-          "text": "दैनिक भास्कर ने उल्लेख किया कि नोटिस का जवाब न मिलने पर एक्शन की संभावना है।"
-        }
-      ],
       "headline": "राजस्थान कांग्रेस ने पूर्व मंत्री विश्वेंद्र सिंह को कारण बताओ नोटिस जारी, सात दिन में जवाब माँगा",
       "id": "4ae5c466f0dd",
       "led_from": "2026-10-03T06:32:40.059006+00:00",
@@ -4951,21 +5040,7 @@
       "id": "dbccde577f7d",
       "led_from": "2026-09-28T00:41:12.109720+00:00",
       "led_to": "2026-09-30T18:17:14.511847+00:00",
-      "severity": 7,
-      "words": [
-        "उसी",
-        "कर्मियों",
-        "कॉन्स्टेबल",
-        "छेड़छाड़",
-        "जिस",
-        "तैनात",
-        "थाने",
-        "दोनों",
-        "पीटा",
-        "पुलिस",
-        "महिला",
-        "लोगों"
-      ]
+      "severity": 7
     },
     {
       "against_state": true,
@@ -5757,15 +5832,6 @@
       "id": "0362188af836",
       "led_from": "2026-09-02T21:47:23.916022+00:00",
       "led_to": "2026-09-03T21:41:29.639779+00:00",
-      "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "police abuse",
-      "headline": "राजस्थान हाईकोर्ट ने पुलिस कस्टेबल के अवैध हिरासत और मारपीट के खिलाफ आदेश जारी किया",
-      "id": "0362188af836",
-      "led_from": "2026-09-02T21:47:23.916022+00:00",
-      "led_to": "2026-09-03T18:35:30.953944+00:00",
       "severity": 7
     }
   ]

@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-03T01:10:01.462453+00:00",
-  "feed_hash": "27f49fe0db48366f",
+  "checked_at": "2026-10-03T01:25:03.190162+00:00",
+  "feed_hash": "d5712581f98cdfcc",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 291,
+      "ok": 292,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 345,
+      "ok": 346,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 345,
+      "ok": 346,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 345,
+      "ok": 346,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 291,
+      "ok": 292,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 287,
+      "ok": 288,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 291,
+      "ok": 292,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T01:10:01.463030+00:00",
+      "last_ok": "2026-10-03T01:25:03.190684+00:00",
       "note": "",
-      "ok": 596,
+      "ok": 597,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-03T01:10:01.462453+00:00",
+  "generated_at": "2026-10-03T01:25:03.190162+00:00",
   "last_snapshot_date": "2026-10-02",
   "lead": {
     "accountability_questions": [
-      "होटल में युवक की मौत के बाद पुलिस ने एफआईआर क्यों नहीं दर्ज किया?",
-      "मुआवजा 25 लाख रुपये पर सहमति के बावजूद परिवार ने अस्वीकार क्यों किया, और इस पर कौन जिम्मेदार है?",
-      "टोंक रोड पर जाम के प्रबंधन और यातायात नियंत्रण की जिम्मेदारी किस विभाग की है?"
+      "क्या पुलिस आयुक्तालय ने इस मामले में एफआईआर दर्ज करने में देरी के कारण कोई लिखित कारण प्रस्तुत किया है?",
+      "क्या बजाज नगर थाना के प्रमुख ने इस घटना पर किसी आधिकारिक बयान में कार्रवाई की योजना बताई है?",
+      "क्या नगर निगम या स्थानीय प्रशासन ने टोंक रोड पर जाम के कारण हुए ट्रैफ़िक व्यवधान के लिए कोई राहत उपाय किया है?"
     ],
     "against_state": true,
-    "analysis": "जुलाई के अंत में बजाज नगर थाना के टोंक रोड पर स्थित ब्लू शाइन होटल में युवक की संदिग्ध परिस्थितियों में मौत हुई, जिससे परिवार और अधिवक्ताओं ने हत्या का आरोप लगाते हुए पुलिस कार्रवाई की मांग की। मृतक के परिजनों ने थाने के बाहर धरना दिया और टोंक रोड पर एक घंटे का जाम कर दिया, जबकि पुलिस ने तुरंत एफआईआर दर्ज नहीं की। बाद में प्रशासन ने 25 लाख रुपये के मुआवजे पर सहमति जताई, लेकिन परिवार ने इसे अस्वीकार कर प्रदर्शन जारी रखा। दूसरे दिन भी वकीलों और परिजनों ने वही जाम दोहराया, जिससे स्थानीय यातायात पर असर पड़ा। अब तक पुलिस की प्रतिक्रिया, मुआवजा प्रक्रिया और जाम के प्रबंधन पर सवाल उठ रहे हैं, जिनका उत्तर संबंधित विभागों से चाहिए।",
+    "analysis": "जयपुर के बजाज नगर थाना के टोंक रोड पर स्थित होटल में युवक की संदिग्ध परिस्थितियों में मौत के बाद परिजनों और वकीलों ने थाने के बाहर धरना दिया और टोंक रोड पर जाम बनाया। पुलिस ने अभी तक एफआईआर दर्ज नहीं की, जबकि परिवार ने 25 लाख मुआवजे की शर्तें अस्वीकार कर प्रदर्शन जारी रखा। दूसरे दिन भी प्रदर्शन जारी रहा, जिससे ट्रैफ़िक पर एक घंटे का असर पड़ा। अब मामला पुलिस की जवाबदेही और मुआवजा समझौते की वैधता पर अटका है।",
     "beat": "citizen_demand",
     "developments": [
       {
@@ -324,6 +324,13 @@
         "text": "होटल में युवक की संदिग्ध मौत के बाद परिवार और अधिवक्ताओं ने थाने के बाहर धरना दिया, हत्या का आरोप लगाया।"
       },
       {
+        "at": "2026-10-02T17:20:28+00:00",
+        "date_label": "2 अक्टूबर, रात 10:50 बजे",
+        "key": "962477b06575",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "परिवार और अधिवक्ताओं ने थाने के बाहर धरना दिया, हत्या का आरोप लगाया और पुलिस कार्रवाई की मांग की"
+      },
+      {
         "at": "2026-10-02T12:04:39+00:00",
         "date_label": "2 अक्टूबर, शाम 5:34 बजे",
         "key": "59895d87bc1f",
@@ -353,81 +360,62 @@
       }
     ],
     "general": false,
-    "headline": "होटल में युवक की संदिग्ध मौत पर पुलिस कार्रवाई में देरी, टोंक रोड पर जाम और 25 लाख मुआवजे की सहमति",
+    "headline": "होटल में युवक की संदिग्ध मौत पर पुलिस कार्रवाई में देरी, परिजनों ने जाम और धरना जारी रखा",
     "id": "7f69074094be",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "ब्लू शाइन होटल में युवक की संदिग्ध मौत हुई, जिससे स्थानीय स्तर पर हंगामा छिड़ गया।"
+        "text": "होटल में युवक की संदिग्ध परिस्थितियों में मौत हुई"
       },
       {
         "evidence_ids": [
           1
         ],
-        "text": "परिवार और वकीलों ने थाने के बाहर धरना शुरू किया, हत्या का आरोप लगाते हुए पुलिस कार्रवाई की मांग की।"
-      },
-      {
-        "evidence_ids": [
-          3
-        ],
-        "text": "पोलिस ने तुरंत एफआईआर दर्ज नहीं किया, जबकि प्रदर्शनकारियों ने मुआवजा अस्वीकार कर थाने के बाहर प्रदर्शन जारी रखा।"
-      },
-      {
-        "evidence_ids": [
-          2
-        ],
-        "text": "प्रशासन ने 25 लाख रुपये के मुआवजे पर सहमति जताई, पर परिवार ने इसे अस्वीकार कर जाम जारी रखा।"
+        "text": "परिवार और वकीलों ने थाने के बाहर धरना शुरू किया, हत्या का आरोप लगाया"
       },
       {
         "evidence_ids": [
           5
         ],
-        "text": "दूसरे दिन भी टोंक रोड पर लगभग एक घंटे का जाम बना, जहाँ परिजनों और अधिवक्ताओं ने प्रदर्शन जारी रखा।"
+        "text": "दूसरे दिन भी टोंक रोड पर एक घंटे का जाम बना, प्रदर्शन जारी रहा"
       }
     ],
     "newest_evidence_at": "2026-10-02T17:26:00+00:00",
     "severity": 9,
     "sources": [
       {
+        "outlet": "",
+        "summary": "",
+        "title": "होटल में युवक की संदिग्ध मौत के बाद स्थानीय स्तर पर हंगामा और जाम हुआ।",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8xM3ZUODFrd3N4ZVpyRjUza3gxU2FER1M4QzJCVWZpbTZFMm9NTTVnWm9uMVE0SXVpV09TN3NObkhxWlpUTTBwUVVPYi1hdFd5Y1hldmJqVUUtQkRHcng2b1FGU2c2Z1ExeE9IMQ?oc=5",
+        "when": "2 अक्टूबर, रात 10:56 बजे"
+      },
+      {
         "outlet": "राजस्थान पत्रिका",
         "summary": "",
-        "title": "राजस्थान पत्रिका ने बताया कि परिवार और वकीलों ने थाने के बाहर धरना शुरू किया और 25 लाख मुआवजे पर सहमति बनी।",
+        "title": "परिवार और वकीलों ने हत्या का आरोप लगाते हुए थाने के बाहर धरना दिया।",
         "url": "https://www.patrika.com/jaipur-news/jaipur-hotel-youth-death-protest-25-lakh-compensation-contract-job-20954205",
         "when": "2 अक्टूबर, रात 10:50 बजे"
       },
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "दैनिक भास्कर ने रिपोर्ट किया कि टोंक रोड पर एक घंटे का जाम रहा और 25 लाख मुआवजे पर सहमति बनी।",
-        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbUlDS3lXRVBncFRzTXlQelNxc3o2alNjVXk5ekRXZWJRWkNGYWgtcGJSdTNCOWhnQjRPUy1NZHA2SFZmc1RLVHRjU0NqT1RrQTI2eHFqRUd4OGZDWGNnR0s4aEpxbDhUS1VXYzh6Q0JadWljS1hEVWtDQWFvMjdwUXlzZXZodDh4Zm4tRXAzYTNVR096UXFNSFdSVmN6bWxGTjJUMUwwTTNVZ0p0amNzQUhYdTVvMjlQclV1akFBNVZ0Um9BaU00VtIBzgFBVV95cUxNVGFYUno4UWd1X2Y0MFRNRl9oR3FfRWMtc2haNUUxaTEtUXhSeUFwMFh6blN2bGE5WFZzd0p4LUpGSzVCNm5uazNpZUUzeWVicndoY0F3OGt0RDlQcWlsR0JaQ1Rnbnp0cHdwa0pFR2RhNEJKZXNRd2pnMWV5S0ZWYTdZVVN0QlR4NmNaeFpVMmFJUGlxWkJBbnFPZWUzUHNuQ3Rha3VzQWdMNjlGc19YQVNZWHJDMnNDSHBuMHdDVkJUbnQ1T3VidGdabEd0dw?oc=5",
-        "when": "2 अक्टूबर, शाम 7:27 बजे"
-      },
-      {
         "outlet": "",
-        "summary": "",
+        "summary": "परिवार ने मुआवजा अस्वीकार कर प्रदर्शन जारी रखा, पुलिस ने अभी तक एफआईआर नहीं दर्ज किया।",
         "title": "राजस्थान: जयपुर के होटल में युवक की मौत के मामले में परिजनों ने प्रदर्शन किया",
         "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZDJsa29rNnBkSW9DM21mVGFVWFVkdkRFVzFnWXVGdXRLVDV2SkplaGd6dmUyQUdSbHVZMWFEdVNwV1hidFFTbWlYSDJKd3NsUjBBUlRmbjRlOXlTUVotRlNxN25fbHVlX3NlZjVkZGdvbnFIeW9QVHd6MDI3QXJyMEh3cnVDdEdQeGVWTlBFeW1kdmxIX2szSXhLX3F5TVg0dlRaX2xOMG5qUdIBrwFBVV95cUxObW8wSDZIT0hfbGJSOGI0eFVPZ3k3NE9ScTM5N21vY0dKaDRLcEFKU3FfZU8tbW5kMnZrQWRoanNQLXFOUm1feTBMMmU2bUc4d1NfUzE4T3FGR1JHYURZV2Y2bVJjb0p4RlNrRGdjdDM0STlxdF85aDlnUWE3c3NhTk9ncFQyZVFtOXZhbjJmOFlxTzAyMVN2ak5VdkthaXBjSWtFeXo4VEx2T3prQzFJ?oc=5",
         "when": "2 अक्टूबर, शाम 5:34 बजे"
       },
       {
-        "outlet": "",
-        "summary": "",
-        "title": "जयपुर में युवक की मौत पर टोंक रोड पर परिजनों ने लगाया जाम, थाने में घुसे वकील",
-        "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPV0Q5a21zem5WWTFVMjZGWk9jVUcwM0tUSEdndVBzdnJPR0lVWm5GUlpxNTZBZW93LVh3Z0EtUlA0VTQxMGRJNjhUZHFsQ1ljUkZBNjJ0bzZPQm0zaGtLYU9EczBDYVpTR3ZkWFl2SzBISm9hX0owSk11ZmMyd1ZnYWlBREdMdzgzZWZ2a25PTUg1M0tzT2lNN25vNEIzUjBNcTVrWUFOUEgwdWgxS2J1M0pNNk5tOUdlZThvSW8zb1BoYlJQV3k5TWo3bnc4a0EtU3RYY3F5Z2lUQ3MyVHk0c2RMSlkyWmNmRXd6a2x5UnlJYU56Sk9lSURucVZZeDgxNDlETFlR0gGLAkFVX3lxTE9oN3lGRnZrNWlvNHM2cUVnSnZnNk85RWpuN1lFelk5MUZLbkRlN3ZQQmJaeDdOSVZmb3dnb2VEY2JsSDRidEVOaXM3N2pBTzFISFdHMUZHYkYxM3dNQjhUeHpDUjQxbkd2Y2RFY2pTRkducnlQdWF3NjRjT085MlctUnRRdHdVREZvMjRYZ3M2TVZYazF4R3FqREZkcDhpZHF6NmVkZnA0TnJGYjJIV3Z4aklMNURaMmxWTWU5V3VhYmNqU0pVbHFaUDNIZEk1SVRwMjd6MG1Ka0hyWTFGaFRGLXUwRnFqRGdXd19UNWpjd25QY1gtRlhLb0YxbnZQSllPMkdqc3BfejV2bw?oc=5",
-        "when": "2 अक्टूबर, दोपहर 4:01 बजे"
-      },
-      {
         "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "summary": "अमर उजाला ने बताया कि दूसरे दिन भी प्रदर्शन जारी रहा और टोंक रोड पर एक घंटे का जाम बना।",
+        "summary": "दूसरे दिन भी टोंक रोड पर जाम बना, प्रदर्शन जारी रहा।",
         "title": "जयपुर होटल में युवक की मौत: दूसरे दिन भी प्रदर्शन, टोंक रोड पर एक घंटे जाम; 25 लाख मुआवजे पर बनी सहमति",
         "url": "https://www.amarujala.com/video/rajasthan/jaipur/youth-dies-in-jaipur-hotel-family-protests-for-second-day-tonk-road-blocked-compensation-and-job-assured-jaipur-news-c-1-1-noi1422-4789756-2026-10-02",
         "when": "2 अक्टूबर, सुबह 7:58 बजे"
       }
     ],
     "started_at": "2026-10-02T21:18:33.954916+00:00",
-    "what_next": "आगे के दिन में पुलिस द्वारा एफआईआर दर्ज करने की प्रक्रिया और मुआवजा भुगतान की अंतिम शर्तों पर नज़र रखनी होगी।",
+    "what_next": "अगले दो दिनों में पुलिस द्वारा एफआईआर दर्ज करने की स्थिति और मुआवजा समझौते पर न्यायालय की सुनवाई पर नज़र रखें।",
     "words": [
       "mla",
       "अधिवक्ताओं",
@@ -476,7 +464,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-03T01:10:01.462453+00:00",
+    "fetched_at": "2026-10-03T01:25:03.190162+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -493,50 +481,70 @@
   },
   "other_stories": [
     {
-      "outlet": "मोहम्मद मोईन",
-      "summary": "ब्लू शाइन होटल में युवक की संदिग्ध मौत के बाद अधिवक्ताओं ने दूसरे दिन भी धरना जारी रखा।",
-      "title": "जयपुर: होटल में युवक की संदिग्ध मौत का मामला, वकीलों का धरना दूसरे दिन भी जारी",
-      "url": "https://www.abplive.com/states/rajasthan/jaipur-lawyer-death-family-end-protest-after-two-days-demanded-1-crore-and-government-job-for-wife-ann-3196915",
+      "outlet": "दैनिक भास्कर",
+      "summary": "पूर्व स्पीकर सीपी जोशी के संयोजन में जांच कमेटी गठित, 346 पार्षदों को निलंबित करेगी कांग्रेस.",
+      "title": "पार्टी में बगावत और क्रॉस वोटिंग से एआईसीसी खासा नाराज",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONmhDWnVaemtSc25Sb2lka2FjYnM5XzNPQjUzeHV5M2JndU94MVVaYjFsdUtWWm1EWE1IMGFCbE5TSmxVME1xajBfcFBTbDh0Qi1FYWJCbTYxZmVLbGFpR1Y0Vk9jVnBBTjFGT1NIa1U1c2FIeC1TVE03VmQ4clBPRThHZlllSXNtSE5XSDdnekZlV1VlQTVMRmFQdWhPTFR0WDRvd3BkTVE2SmExbG5PWExtZEFaREg0YlA0aXlRalo5ME4ydWlWdjJJY2RGMlJnYmZSV3RFWGxnbk1lYWJF?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "राजस्थान के सीएम ने खंडहर की स्थिति पर टिप्पणी की।",
+      "summary": "राज्य के विकास के मुद्दों पर मुख्यमंत्री का बयान.",
       "title": "हमें टूटा-फूटा खंडहर राजस्थान मिला था, युवा रो रहे थे: सीएम",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOU1R2VGVnOWQyQ1I3SWJJeU5HX092ZkM3RHhlTmpMRHhMY3NGZWhhTWRHa3RUc3oxS3VKS3RPTWRUQWxpei1IU1AzM0NQeVdES2lReHhLR2o1UnA2NGw5bHVnQmJJWUxRYi1nUkNCZC1lZk9rcnVISGdqTDlqZXZKWC1HdE56ejc3bkRyaTNUM1FOUmN0bjJFTWNKTk0yNE9oQzBxWnBHei1nNFI5eS02YzVNekNHZkFuU0o4SV8tSlVNRlVVWGfSAcsBQVVfeXFMTlVJQ0JGNFpCQnluT3I1WUFBdEZzWDFqUl9JTmtCOG1XTnpLWmpfM2Z2M2ZrWDB3Y01TMDZwbjYzMzA5TXVJNmllaE9IdlBmWmNkRjh3RjZNeFF3RHpweFpEOVViS3RFNHlhaDlzU0laOEZaMUtQZC11Z2EyaGJLamhSUmpQUVpMZC1jTHFDNEM0Vk9pWHBEbExTQ1RMVHFuTUZqNFFucDlVZEJRYjRlTTgxdFlTcUZYTjZhZThEaHp2U2RpT0FaYzBaZkk?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "हाई कोर्ट में न्यू सांगानेर रोड की चौड़ाई बढ़ाने की सुनवाई हुई।",
-      "title": "न्यू सांगानेर रोड, सड़क 160 फीट चौड़ी होगी: हाई कोर्ट में 6 को सुनवाई; जेडीए रिपोर्ट पेश करेगा, विरोध में ब...",
+      "summary": "जेडीए रिपोर्ट पेश करेगा, विरोध में ब...",
+      "title": "न्यू सांगानेर रोड, सड़क 160 फीट चौड़ी होगी: हाई कोर्ट में 6 को सुनवाई",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaklKd2txZEJaTnFHemVRQlY2aEU3cmw1bkFERmRqcnNlRGY0WVVFR3c4ckhMLW8zdVBBcm9lbDRYbkNXM1NRNy1MaEE3RUQyWUczWF90R1o5ZU9aYnI0LVpzdjNfYm9xOUMxSGlFZ252dG5vQ3E4YWIweG1BOXljRndhUVhITl9uUjFlYXF0MERXS19nbFh1cl9LMlVYT2MwQnl1LVFOcW44LWFrb0FBNmd0WU9hMTBINDRR0gHAAUFVX3lxTFBBbVJuc0JnbFpsaDlNckFrdUhjWkxjVFY0dEJKTG1fbUl0d1hUazJ0bHZtbUVyb2lpNXgzV25iZmMySU05VUVvdHFmQm5fU2RqOHVDMGVPNzR1OWdqQVJMYkVZZXlFVTN4blNHaEM1X2Z3SGR6a2tVaGdtRFN3MGhZZ1RPNnhNVmNSR0pCVGhCdWlram9aaXFvaUxfd19JbHMxczFMc1NOb1NuZFBuUmV3Wkh3WHVtUjkxNmxkZk4tUQ?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "हाई कोर्ट ने मदरसा नियमन के लिए राज्य की योजना मांगी।",
+      "title": "हाई कोर्ट ने मदरासों के नियमन के लिए राज्य की योजना मांगी.",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBNcDB3eU1rN2xTd3c2VnZJWXlxMF9PYWMwTXFUVFFaN3Nxa1N6Tlo1NmRwZV9IRnlUNTkyOXVFS3ZPdE5IQkRQTkNZREVsWGRwdk5XUzQyWUgtS2dra0JjakNLUzVvMzJTRXdQbzZ0NWZFSlBVR3lpUTdoQWo?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "बॉम्बे हाईकोर्ट ने चुनावी सिस्टम में सॉफ्टवेयर के उपयोग पर फटकार लगाई।",
+      "title": "इलेक्ट्रॉनिक वोटिंग सिस्टम पर हाई कोर्ट की टिप्पणी.",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZlhWYmtvQ2dBbWtnTXdPdzdqbHRuRVpTTjFjZVZKbzliLU5ZNk1HR1ZBU1BhTUNJYk1uU3B4RXpuTGxZQ1V6dkE0dVRjZmlxaDh2WDRYdTNoNFZCMzZnOUJRWFVIWGFTUXoxdC1TeVhTckpUdklyRk5hV1FwRk1zZFFuSUhXemZacEJMMmRtb0k4RDZFZTBwZ2NiNkI4OHh4RTRuRU9HdVFiMXdaTVctU0NhSjM2VDZXZFNQYmJPVHE?oc=5",
       "when": ""
     },
     {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "राजस्थान में पंचायत चुनाव के लिए मतपेटी प्रणाली लागू करने के दिशा-निर्देश जारी किए गए।",
-      "title": "राजस्थान पंचायत चुनाव पर नया अपडेट, पंच-सरपंच पद के चुनाव मतपेटी से कराए जाएंगे, दिशा निर्देश जारी",
-      "url": "https://www.patrika.com/jaipur-news/rajasthan-panch-sarpanch-elections-conducted-ballot-boxes-guidelines-issued-20953763",
+      "outlet": "दैनिक भास्कर",
+      "summary": "जेल में बंदी ने जूते की लैस और खाली तेल की पीपी से फंदा बनाकर आत्महत्या की.",
+      "title": "जयपुर जिला-जेल में विचाराधीन बंदी ने फंदा लगाकर दी जान",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNYW5VU1NlRHNSRVg0TlJ0cUpocG43LU1MeXRPUUpUUExJNzNFZ0xRLTZoUXVoMjNfcWlCUHRCbk95bGFlOEM3TjQtOFZMR1NVdUNKc25tMzFkZW9KMnBqTTF3WHY3dW0wcU80RXU0QWpPeFB4OS1UOG0yOUcxaU9BbUVkN1diMnFlOVUweVUzNTdwcV9kRVdVT05HR0lhbjJ1WHE1aGFhODZnTlUtRFMzb01sY2JoeTl2UFNlS0VKcUNIQlpDZkxn0gHMAUFVX3lxTE1Wd0xqSllVREVhMW43RUJBSmFlVjNsMkVDWTV3M2hZQVdMZkRIalVPZDZtRHZjLU5FV1BmeFBNdGVxUnVQTE1NVkNJOGM4d3YwNi1XYWVsSnZGUWdUb1Z0aXN3enQzdVJYZW5QaVAyRXczZ1VUcHphc2RJM2x2ZkFYYnJLSTlPWDQ5cWZtMVJnSzkxX0g0WHFnVTNCOWVBSjZmUGUzNXJwYUlQY0txWEJDQmphMDRNejhQVV9pck54cmlDQkpldm9CUW90TQ?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-03T01:25:03.190162+00:00",
+      "calls": 3,
+      "lead": "होटल में युवक की संदिग्ध मौत पर पुलिस कार्रवाई में देरी, परिजनों ने जाम और धरना जारी रखा",
+      "lead_id": "7f69074094be",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [],
+      "seconds": 115,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 4.1,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "जयपुर होटल में युवक की मौत पर हंगामा, MLA की एंट्री से जाम खुला"
+      ]
+    },
     {
       "at": "2026-10-03T01:10:01.462453+00:00",
       "calls": 3,
@@ -1374,6 +1382,7 @@
     "15e943dcfac8": "2026-09-28T00:41:12.109720+00:00",
     "15e96147ff1f": "2026-09-26T07:36:47.089881+00:00",
     "15e98241f85e": "2026-09-29T15:45:47.161546+00:00",
+    "16081f4455c9": "2026-10-03T01:25:03.190162+00:00",
     "1642013ea326": "2026-09-28T15:22:55.074231+00:00",
     "1647498f380b": "2026-09-30T19:14:49.176955+00:00",
     "1649058aad3f": "2026-09-28T21:57:02.022710+00:00",
@@ -1501,6 +1510,7 @@
     "1f50e73cadad": "2026-09-29T08:24:31.267744+00:00",
     "1f62886f7f24": "2026-10-01T15:39:19.830367+00:00",
     "1f7b5440c401": "2026-09-26T17:07:35.854296+00:00",
+    "1f7c25874ca5": "2026-10-03T01:25:03.190162+00:00",
     "1fa2b9de8b93": "2026-10-02T09:40:51.432590+00:00",
     "1fe76683ec79": "2026-09-28T21:57:02.022710+00:00",
     "1fe8ade8d326": "2026-09-29T08:24:31.267744+00:00",
@@ -1547,6 +1557,7 @@
     "2401a86bd02d": "2026-09-26T19:49:58.383949+00:00",
     "24086e3b3eb5": "2026-09-29T08:24:31.267744+00:00",
     "240ec6aa9717": "2026-09-29T15:45:47.161546+00:00",
+    "24334409a1dd": "2026-10-03T01:25:03.190162+00:00",
     "2433a4d1e3ad": "2026-09-30T18:17:14.511847+00:00",
     "245e62374c00": "2026-10-01T18:51:40.719340+00:00",
     "24903f28ae05": "2026-09-28T21:57:02.022710+00:00",
@@ -2392,6 +2403,7 @@
     "67be782a1386": "2026-09-30T22:36:14.141729+00:00",
     "67c79a26aa0a": "2026-09-27T18:20:04.529260+00:00",
     "67ef5c8c9ae8": "2026-10-01T01:32:36.778406+00:00",
+    "67f1d853df48": "2026-10-03T01:25:03.190162+00:00",
     "6818dbcae023": "2026-09-27T13:54:59.441414+00:00",
     "682897329dff": "2026-09-30T13:38:46.988927+00:00",
     "682b47c61044": "2026-10-01T18:51:40.719340+00:00",
@@ -2649,6 +2661,7 @@
     "7e9ae5843adc": "2026-09-28T15:22:55.074231+00:00",
     "7eaa694fce2f": "2026-09-29T01:53:48.801404+00:00",
     "7edfdc6bcdd4": "2026-09-26T19:49:58.383949+00:00",
+    "7ee014f39534": "2026-10-03T01:25:03.190162+00:00",
     "7ee3fa310723": "2026-10-02T09:40:51.432590+00:00",
     "7ee97abde462": "2026-09-27T08:04:34.968981+00:00",
     "7ef77a6775a8": "2026-09-26T01:30:30.878165+00:00",
@@ -3163,6 +3176,7 @@
     "a78ee561c0fe": "2026-09-26T17:07:35.854296+00:00",
     "a7b0ab2ff057": "2026-09-30T22:36:14.141729+00:00",
     "a7b4dfe798f3": "2026-09-26T13:02:00.520012+00:00",
+    "a7c5b2254d4e": "2026-10-03T01:25:03.190162+00:00",
     "a7cd4aa79d5d": "2026-10-02T06:09:54.956833+00:00",
     "a7d345f9b813": "2026-09-27T13:54:59.441414+00:00",
     "a7de18d52bb1": "2026-10-01T18:51:40.719340+00:00",
@@ -3393,6 +3407,7 @@
     "bb0dab58e297": "2026-09-26T07:36:47.089881+00:00",
     "bb0e8461329c": "2026-10-01T13:06:10.166121+00:00",
     "bb1e6c066553": "2026-10-02T09:40:51.432590+00:00",
+    "bb2104b2aaa4": "2026-10-03T01:25:03.190162+00:00",
     "bb55846240c4": "2026-09-30T22:36:14.141729+00:00",
     "bb5945c8e0e9": "2026-09-29T15:45:47.161546+00:00",
     "bb7ab01a6b61": "2026-10-02T06:09:54.956833+00:00",
@@ -3585,6 +3600,7 @@
     "c9e4934789cf": "2026-09-30T13:38:46.988927+00:00",
     "c9e57d7c5578": "2026-09-30T22:36:14.141729+00:00",
     "c9eb9d1e60a0": "2026-10-02T18:40:54.904146+00:00",
+    "c9f07e39bb86": "2026-10-03T01:25:03.190162+00:00",
     "c9fc801c92c8": "2026-10-02T02:14:58.994255+00:00",
     "ca024767c82a": "2026-09-29T20:43:52.548484+00:00",
     "ca08c94915f5": "2026-10-02T09:40:51.432590+00:00",
@@ -3681,6 +3697,7 @@
     "d03f248147c8": "2026-09-29T15:45:47.161546+00:00",
     "d04ae06cec3c": "2026-09-26T19:49:58.383949+00:00",
     "d05f8be30b5d": "2026-10-01T05:45:36.321337+00:00",
+    "d060aafc7340": "2026-10-03T01:25:03.190162+00:00",
     "d0878cda990f": "2026-09-27T13:54:59.441414+00:00",
     "d08fc2177620": "2026-09-28T00:41:12.109720+00:00",
     "d0a867d101e0": "2026-09-28T06:48:22.138695+00:00",
@@ -4159,6 +4176,7 @@
     "f72b05f4ecc8": "2026-09-26T19:49:58.383949+00:00",
     "f73926214f3c": "2026-09-26T13:02:00.520012+00:00",
     "f73e2b0f0f6e": "2026-09-27T13:54:59.441414+00:00",
+    "f746a1c0ae99": "2026-10-03T01:25:03.190162+00:00",
     "f75c68ded6da": "2026-10-02T18:40:54.904146+00:00",
     "f784eaed4f1c": "2026-10-01T13:06:10.166121+00:00",
     "f79d5424c661": "2026-09-27T08:04:34.968981+00:00",

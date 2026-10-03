@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-03T12:29:16.142438+00:00",
-  "feed_hash": "89b15bd6f67f1133",
+  "checked_at": "2026-10-03T12:42:52.972843+00:00",
+  "feed_hash": "fbaad2377dc14d7a",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 295,
+      "ok": 296,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 349,
+      "ok": 350,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 349,
+      "ok": 350,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 349,
+      "ok": 350,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 295,
+      "ok": 296,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 291,
+      "ok": 292,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 295,
+      "ok": 296,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-03T12:29:16.143065+00:00",
+      "last_ok": "2026-10-03T12:42:52.973370+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "zee-raj": {
@@ -283,90 +283,91 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-03T12:29:16.142438+00:00",
+  "generated_at": "2026-10-03T12:42:52.972843+00:00",
   "last_snapshot_date": "2026-10-03",
   "lead": {
     "accountability_questions": [
-      "एसीबी की आगे की जांच में कौन‑से उच्च‑स्तरीय अधिकारी शामिल होंगे?",
-      "ASP के मोबाइल में मिलने वाले डेटा से किसे रिश्वत के लेन‑देन का प्रमाण मिलेगा?",
-      "नगर निगम के कौन‑से विभाग को इस घोटाले में जिम्मेदार ठहराया जाएगा?"
+      "जिला पुलिस आयुक्तालय इस मामले में निष्क्रियता के कारण कौन-से कदम उठाएगा?",
+      "जिला प्रशासन अधिकारी की सुरक्षा के लिए कौन-से प्रोटोकॉल लागू करेगा?",
+      "जिला पुलिस को इस हमले की जांच में फोरेंसिक रिपोर्ट कब तक प्रस्तुत करनी चाहिए?"
     ],
     "against_state": true,
-    "analysis": "उदयपुर में नगर निगम के 272 भूखंड घोटाले की जांच के दौरान एंटी‑कॉरप्शन ब्यूरो (एसीबी) के अनुसार दो करोड़ रुपये की रिश्वत के नए सबूत सामने लाए गए हैं। रिकॉर्डिंग में दलाल सज्जनसिंह और पीड़ित के बीच हुई बातचीत के प्रमुख अंश उजागर हुए हैं, जिससे यह संकेत मिलता है कि रिश्वत का प्रवाह उच्च स्तर तक पहुँच चुका था, यह एसीबी ने बताया। इस खुलासे के बाद एसीबी ने ASP के मोबाइल को जब्त करने का आदेश दिया है। अब मामला एसीबी की आगे की जांच और संभावित न्यायिक कार्यवाही की ओर अग्रसर है, जबकि सार्वजनिक दबाव बढ़ रहा है।",
-    "beat": "corruption",
+    "analysis": "जैपुर में सरकारी अधिकारी पर लाठी-सरिए से हुए जानलेवा हमले के बाद, दैनिक भास्कर के अनुसार, दस दिन बीतने के बावजूद पुलिस ने कोई गिरफ्तारी या जांच की रिपोर्ट नहीं दी। रिपोर्ट में बताया गया कि हमलावर अभी भी फरार हैं और मामले की प्रगति पर कोई आधिकारिक बयान नहीं आया। इस स्थिति में पुलिस की निष्क्रियता को लेकर प्रशासनिक जवाबदेही का प्रश्न उठ रहा है, जबकि अधिकारी की सुरक्षा की जिम्मेदारी पुलिस पर है। अब तक कोई फोरेंसिक या साक्ष्य संग्रह की जानकारी उपलब्ध नहीं है, जिससे जांच में आगे की अड़चनें स्पष्ट होती हैं।",
+    "beat": "police inaction",
     "developments": [
       {
-        "at": "2026-10-03T05:54:45+00:00",
-        "date_label": "3 अक्टूबर, सुबह 11:24 बजे",
-        "key": "b4d0bb2719ca",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "रिकॉर्डिंग में दलाल सज्जनसिंह ने रिश्वत के प्रवाह के बारे में स्पष्ट बयान दिया।"
+        "at": "2026-10-03T09:53:28+00:00",
+        "date_label": "3 अक्टूबर, दोपहर 3:23 बजे",
+        "key": "71916e9ce9e5",
+        "source_hi": "दैनिक भास्कर",
+        "text": "दैनिक भास्कर ने रिपोर्ट किया कि 10 दिन बीतने के बाद भी पुलिस के हाथ खाली हैं"
       },
       {
-        "at": "2026-10-03T05:54:45+00:00",
-        "date_label": "3 अक्टूबर, सुबह 11:24 बजे",
-        "key": "c922712f7c30",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "उदयपुर नगर निगम के 272 भूखंड घोटाले में दो करोड़ रुपये की रिश्वत का आरोप पहले ही सामने आया था।"
+        "at": "2026-10-03T09:53:28+00:00",
+        "date_label": "3 अक्टूबर, दोपहर 3:23 बजे",
+        "key": "eddaf64337b4",
+        "source_hi": "दैनिक भास्कर",
+        "text": "हमले में लाठी-सरिए का उपयोग किया गया था"
       }
     ],
     "general": false,
-    "headline": "नगर निगम के 272 भूखंड घोटाले में दो करोड़ की रिश्वत के खुलासे, एसीबी जांच में नया मोड़",
-    "id": "629932e744d4",
+    "headline": "जिला अधिकारी पर लाठी-सरिए के हमले के 10 दिन बाद भी पुलिस कार्रवाई में ठहराव",
+    "id": "80702e60efd3",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "उदयपुर नगर निगम के 272 भूखंड घोटाले में दो करोड़ रुपये की रिश्वत का लेन‑देन दर्ज हुआ।"
+        "text": "सरकारी अधिकारी पर लाठी-सरिए से जानलेवा हमला हुआ"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "एसीबी ने दलाल सज्जनसिंह और पीड़ित के बीच की रिकॉर्डिंग में अहम बातें उजागर कीं।"
+        "text": "हमले के 10 दिन बाद भी पुलिस ने कोई कार्रवाई नहीं की"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "उदयपुर में इस मामले की जांच एसीबी द्वारा चल रही है।"
+        "text": "हमलावर अभी भी फरार हैं, कोई गिरफ्तार नहीं हुआ"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "पुलिस ने मामले की प्रगति पर कोई आधिकारिक बयान नहीं दिया"
       }
     ],
-    "newest_evidence_at": "2026-10-03T05:54:45+00:00",
+    "newest_evidence_at": "2026-10-03T09:53:28+00:00",
     "severity": 7,
-    "sources": [],
-    "started_at": "2026-10-03T12:29:16.142438+00:00",
-    "what_next": "आगे एसीबी द्वारा इस मामले में आगे की जांच के परिणामों की रिपोर्ट पर नज़र रखनी होगी, साथ ही संभावित न्यायिक कार्यवाही की तिथि की घोषणा का इंतज़ार करना होगा।",
+    "sources": [
+      {
+        "outlet": "दैनिक भास्कर",
+        "summary": "दैनिक भास्कर ने बताया कि सरकारी अधिकारी पर लाठी-सरिए से हमला हुआ, लेकिन 10 दिन बाद भी पुलिस ने कोई कार्रवाई नहीं की।",
+        "title": "जयपुर में सरकारी अधिकारी पर जानलेवा हमला: 10 दिन बाद भी पुलिस के हाथ खाली,बदमाशों ने लाठी-सरिए से किया था अ...",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQS0RvRThqTDhSTWwtVE12RVFmQVhmTnVGVEczSDV2Y3BJZWVFR1JHaWhNVTlmaUo1SmJsOWo2dmU0VHV5RjZReE9PeWd6VE9zYVlkQ2VsUXUtSVV3Uk9QMlhES0hCcGhubEtfaHpaMlN5YTVpWVhXZ1BOT0JwbkI0TWxvbWpEMjBqRVVxWVpjUnFqRm92ODVKZWItQlBSRTZnWWtKVmNKdDJlX05vc0ZRRTJWdTh5MzR2bmsxQ3hhZFVfVlQ3S0YwYlVn0gHPAUFVX3lxTFBQOFJxRDdreV82OE90RkRWWUo5MnNKdkZPb2VnRGxUQU9pYnFYdUluUkZzZGNGMTlWMERRX19BNUZkYTlRZjJqR0o0a3ZLQmtqeEtxdHhUQmh4US12aWUzUWUtVzJSZWNybzZiZmtOeVpwNTNrODM0Y25YRkl2NndoV1c5TDVnLVZyVW00VWlzaFd4YnJuSnUxRVNKZ1E4YVNuaGVnbThsTkkydG1SbW5yaWxDbExqdEROMF9ZVFlnY1pYcDJTdzN3UlRLMmk1cw?oc=5",
+        "when": "3 अक्टूबर, दोपहर 3:23 बजे"
+      }
+    ],
+    "started_at": "2026-10-03T12:42:52.972843+00:00",
+    "what_next": "आगे की सुनवाई या जांच रिपोर्ट के जारी होने की तिथि पर नज़र रखें, विशेषकर अगले दो हफ्तों में किसी आधिकारिक बयान की उम्मीद है।",
     "words": [
-      "asp",
-      "bribery",
-      "case",
-      "udaipur",
-      "उगलेगा",
-      "उदयपुर",
-      "उसी",
-      "ऊपर",
-      "करोड़",
-      "कांड",
-      "खुलासा",
-      "घोटाले",
-      "नगर",
-      "नया",
-      "निगम",
-      "पहुंची",
-      "भूखंड",
-      "मामला",
-      "मामले",
-      "मोबाइल",
-      "रकम",
-      "राज",
-      "रिश्वत",
-      "हाईप्रोफाइल"
+      "अधिकारी",
+      "खाली",
+      "जानलेवा",
+      "दिन",
+      "पुलिस",
+      "बदमाशों",
+      "लाठी",
+      "सरकारी",
+      "सरिए",
+      "हमला",
+      "हाथ"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-03T12:29:16.142438+00:00",
+    "fetched_at": "2026-10-03T12:42:52.972843+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -383,50 +384,70 @@
   },
   "other_stories": [
     {
-      "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-      "summary": "जयपुर की एक निजी यूनिवर्सिटी में छात्रों ने डिग्री और अंकतालिका रोकने के आरोप पर प्रदर्शन किया।",
-      "title": "डिग्री चाहिए तो फिर दो फीस?: जयपुर की यूनिवर्सिटी में छात्रों ने किया प्रदर्शन, रजिस्ट्रार ने एक सप्ताह मांगा",
-      "url": "https://www.amarujala.com/video/rajasthan/jaipur/students-protest-at-suresh-gyan-vihar-university-alleging-degrees-of-300-students-withheld-over-fee-dispute-jaipur-news-c-1-1-noi1422-4792634-2026-10-03",
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "अजमेर में पंचायत चुनाव दो चरणों में आयोजित होंगे, कुल 261 ग्राम पंचायतों में वोटिंग होगी।",
+      "url": "https://www.patrika.com/ajmer-news/ajmer-panchayat-election-2026-261-gram-panchayat-993-booths-20956015",
+      "when": ""
+    },
+    {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "राजस्थान में 14,403 ग्राम पंचायतों के चुनाव की तिथि घोषित, जयपुर में चार चरणों में चुनाव होंगे।",
+      "url": "https://www.patrika.com/jaipur-news/rajasthan-panchayat-election-date-announce-panch-sarpanch-spending-limit-20955902",
+      "when": ""
+    },
+    {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "राज्य निर्वाचन आयुक्त ने पंचायती राज चुनाव का शेड्यूल जारी किया।",
+      "url": "https://www.patrika.com/jaipur-news/rajasthan-panchayat-elections-2026-dates-announced-code-of-conduct-full-schedule-latest-updates-20955369",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "जयपुर पुलिस ने 100 करोड़ रुपये के नकली क्रिप्टो निवेश घोटाले में दो लोगों को गिरफ्तार किया।",
+      "title": "जैपुर पुलिस ने 100 करोड़ रुपये के नकली क्रिप्टो निवेश घोटाले में दो लोगों को गिरफ्तार किया।",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWmVRVVNTZVAxamRuX18waTJ1YzhpaF9HNURnRFVaVUlPU0hFUFpHd2hoaDZfa19QVHJNUmV6bVRpS1BLYkNDVkhJTmo1b0ROV2NwWkx4XzAzeDZGWWp6OE12UGd1dVhsc3Z6dHNMdHJTLWRMY1M4cEFOQnp6WlMteDZtTVgzU2xCREg4N3cxTFZEdU82XzB0T19pZVM4OER4NXR3UjhPa0ZqOUxz?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "राजस्थान कांग्रेस ने निकाय चुनाव में क्रॉस‑वोटिंग और संगठनात्मक खामियों की जांच का आदेश दिया।",
-      "title": "राजस्थान कांग्रेस ने निकाय चुनाव में क्रॉस-वोटिंग और संगठनात्मक खामियों के आरोपों की जांच शुरू की",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNS1BYVXctSlRGTm5wek8wZ3VLWDMzQWxld3FHSi1uVm9oWE9BWEhMZGtMTU9EWmdtMHBsTG9Cc0ZHSndSZFkyRUNEWTdaQWEwVXN4QmdBMXdYUzJILTBXMGR0NWxocGliTGxuVU42c0d1QlFFem1NemhLZm9FR3lSZmxpQk9adGEwS1dCZEdyZ1Y1VXhsNGF3U2dUaHgzVHF0YVNjS3UxRFgxa1hrMGI2cFpZNHlHRGxveG51SmVhWWZMUHVEbF9FMW1Qc211eHd6SDJSUFdvSUZQTTBXRVZvX3RXZ0RVTExYMFlGZ0lyRHdBVUd4UW5F?oc=5",
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "कोटा जिले को 214 करोड़ रुपये की सौगात मिली, जिससे स्थानीय बुनियादी ढांचा मजबूत होगा।",
+      "title": "पंचायत चुनाव की आचार संहिता से ऐनवक्त पहले राजस्थान के इस जिले को 214 करोड़ की सौगात",
+      "url": "https://www.patrika.com/kota-news/kota-district-214-crore-development-projects-before-panchayat-election-code-of-conduct-20955434",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "राजस्थान के मुख्यमंत्री ने गांव में भ्रष्टाचार की स्थिति को लेकर टिप्पणी की।",
-      "title": "सीएम बोले- गांव में आज भी मुझे सरपंच कहते हैं: हमें खंडहर राजस्थान मिला, टूटा-फूटा; भ्रष्टाचार का आलम था, य...",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNYnBRcTRIZjVCZ0V1MWxIaUZqWVBycTlxQkVSTDhOQzBTYTBSN3VzcW02UXRuMElPdjBHbUhUb1BjcUdVWmlqNHZPNmZkTzJ4V3c1SzVpU21HbjRXeWtPNDZwT3VZd2pvel9KenEwc29nOWtkNjU0Z2JHSG9yU1JxeU8yM01zWVFFbUREQ3F5YVNpMG5YUk10d0xYVXA2bnB5bkVhU2JSa0RReWVja1dKam95akk3cERvWW1HRzBUSk1SdzdmWFdHUUZZQ3dYcjFfOVlkYlBB0gHbAUFVX3lxTFB1UFpZUlRQRS1lczk5QnJ4SHNXQm92REhKejhtcjVaMksxdDJ4bVQxUmMtNkQ0M3paQlEyT1V4Nm5QblYxNWpQVHhtRGc0R0JZVnZyRmlCeVlReGZSX0MzQ2o3Mjc4cC1Mbm1QdWZFR1V6bFJLVDJZcHFxQzRCYzlJaHRidGhZQmNEdGhhQzc0Q2xHWS1tUlBwRGZXWTRpLVhHdGlLeWhqMzl3VzEta1Y0UEVQcFU3eWVyR3hHUS1wZU5id04wUE51UW9wWVVjdjBRbTh3LWhDZFNNMA?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "ईटीवी भारत",
-      "summary": "कांग्रेस सेवादल ने मुख्य चुनाव आयुक्त के इस्तीफे की मांग पर सत्याग्रह किया।",
-      "title": "मुख्य चुनाव आयुक्त के इस्तीफे की मांग को लेकर कांग्रेस सेवादल का सत्याग्रह",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRUdYUVdjMC02TU11WlpxZUMwaW9ueFJfUHNUY3NDcmt5TVY5S2xMQjh6VURjZlhYRW44WGt6eFAtLURib3A4WFEwSE1WVkwxVFJnQ1JpOTJ3am5ubmYyTUV5S3JPRkM0ODNjRTZydXFGUFNUc3lOUFNkejFlSVhUU09OYjJ0Mmxrb0l1enlaS0NCbVl6UFhDUGRLdE96YllsZ1lzQWx2eFJVbHVEaEJRTlZjSU1NYkJFWjNfaWFFSk1FMkN4aW9nRnpBRTZMSVNL0gHQAUFVX3lxTFBFR1hRV2MwLTZNTXVaWnFlQzBpb254Ul9Qc1Rjc0Nya3lNVjlLbExCOHpVRGNmWFhFbjhYa3p4UC0tRGJvcDhYUTBITVZWTDFUUmdDUmk5Mndqbm5uZjJNRXlLck9GQzQ4M2NFNnJ1cUZQU1RzeU5QU2R6MWVJWFRTT05iMnQybGtvSXV6eVpLQ0JtWXpQWENQZEt0T3piWWxnWXNBbHZ4UlVsdURoQlFOVmNJTU1iQkVaM19pYUVKTUUyQ3hpb2dGekFFNkxJU0s?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "टोंक में नाबालिगों के अपहरण के मामले में 4 लड़कियों को बरामद किया गया, 3 नाबालिग लड़कों को हिरासत में लिया गया।",
-      "title": "टोंक में 3 नाबालिग सहित 4 लड़कियां बरामद: 3 नाबालिग लड़कों को अपहरण के मामले में हिरासत में लिया",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOWkszczRCTFdkOF9TSXpCaVB4U2gxU25ZU1otZ1VLVEZaa1J3aWNjc2dvWDVCMldpMFJrbkpWWWhsVGROWEtQT05tVXo3WlhVUS1TdVp4WGNaOXU4RWpNZ3J5QnRMSjAzX3JKSXF1QzZfX2dWN19TS3FwRmN0c1k1VXN6Q3hNbUo1N1B5V2c4QlpLWXd5OTJ5WHVmTXk1M0VxWlEyVzA1VmdQNG9XRmY0LVlUWjBJTG9UdHhBbXB1QzdZLWpITzIxUXBqRm40MknSAdQBQVVfeXFMUGtSSmJaRnU2eGEyc2NIY2xKQmxpY3p2RU5keG5oaGZ1eXYtMTI0UkJ6SE54WmVVd0hrWGZVMDhMUEY0Wkx6VnZ2cmlmTF9DcEEyRFM3T2JvRUFwbFYxS3ZkUFU2QW9nWW13RlBSNXlqT2F3aVZjLTQ1UnBfOHo5M3hJQkQ3a3dxSDFYemJYdHBRNlFPWUhSWHlqX0JiczRlNUNvemFrVkFlLUo2LU1HdG5DeTg3UXBMczFyVjFqdmJ1bzlwZWV3anRSZWFhSWp6VWxlaTI?oc=5",
+      "summary": "",
+      "title": "एसएमएस मेडिकल कॉलेज में बर्न विशेषज्ञों ने जलने पर प्राथमिक उपचार पर चर्चा की।",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSlE1dmJ2dXQ1Wk9iMEVFNFFyYnJsVHA5UkQxd3VHOU84N0wyV29DRkdBVWZrckpPc0FkNlRvakdfSjI5VkVQLW5XeVdUelE2Z2YzaGNoX19oMklmOTVFWm85MTlOcmhzcFFxMXNsYjNSdS1ESnllR0k5ZUdseV8wU1U4OVdEajRDdnd3dXVSYUpuVzRjTTJfUmFBU2pDQ1l4YnpZT3pEb3hueXN2MUZaaE43WkIyV2RoSHNWNDM2ZG1VVkgwNFR1edIBzgFBVV95cUxPbkNRSm8tUXlQWmNnQ3h1VVc1MjhqNFpoV1ZqZjhodmpCTzIyUU9BTGFPZ250WVgycms1eFJ4RU05S1N5azdvdmJJVTk2RWtzeHRESlBPOWV3Q0VWNnVjdDFfZXBWYUNSMjBFZ0ZNQ01UempOeVFwVy1qajJpdzdhOTVSUkdmMXJlVmNTOENobVkxOG9NZng1U2dDUUZtQWNiX0VpTWJUSGdXMU51djlMVmxCNVVRQ0VvSmdkbFBQNmhsTVNJaXhDb0ktQWg1dw?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-03T12:42:52.972843+00:00",
+      "calls": 3,
+      "lead": "जिला अधिकारी पर लाठी-सरिए के हमले के 10 दिन बाद भी पुलिस कार्रवाई में ठहराव",
+      "lead_id": "80702e60efd3",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 113,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.2,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "जयपुर में सरकारी अधिकारी पर जानलेवा हमला: 10 दिन बाद भी पुलिस के हाथ खाली,बदमाशों ने…"
+      ]
+    },
     {
       "at": "2026-10-03T12:29:16.142438+00:00",
       "calls": 5,
@@ -1352,6 +1373,7 @@
     "13e12ba5dc3d": "2026-09-26T17:07:35.854296+00:00",
     "14460d031510": "2026-09-28T21:57:02.022710+00:00",
     "144c2721d68d": "2026-09-29T15:45:47.161546+00:00",
+    "145d63fa0399": "2026-10-03T12:42:52.972843+00:00",
     "147efc06ddef": "2026-09-30T13:38:46.988927+00:00",
     "148b4727523b": "2026-09-30T18:17:14.511847+00:00",
     "14aad3ef8bd6": "2026-09-30T13:38:46.988927+00:00",
@@ -1537,6 +1559,7 @@
     "22b89cde06fc": "2026-09-30T13:38:46.988927+00:00",
     "22cd898b6c72": "2026-09-29T15:45:47.161546+00:00",
     "2309d5ed175c": "2026-09-26T13:02:00.520012+00:00",
+    "2311c6063a96": "2026-10-03T12:42:52.972843+00:00",
     "231282f7edde": "2026-09-27T08:04:34.968981+00:00",
     "232d130f25b6": "2026-09-29T20:43:52.548484+00:00",
     "233c750ecd0b": "2026-10-02T06:09:54.956833+00:00",
@@ -1861,11 +1884,13 @@
     "3dd950aa9dd5": "2026-09-29T20:43:52.548484+00:00",
     "3ddbfa47b10f": "2026-09-27T01:23:35.003833+00:00",
     "3de376a3f422": "2026-09-29T15:45:47.161546+00:00",
+    "3dece735cfbf": "2026-10-03T12:42:52.972843+00:00",
     "3dee77aa39fb": "2026-09-27T08:04:34.968981+00:00",
     "3e095c1f3efd": "2026-09-29T20:43:52.548484+00:00",
     "3e0d80ff3208": "2026-09-26T17:07:35.854296+00:00",
     "3e2c7f5a499f": "2026-10-01T15:39:19.830367+00:00",
     "3e3170123fa4": "2026-10-02T16:15:20.611995+00:00",
+    "3e372b630a84": "2026-10-03T12:42:52.972843+00:00",
     "3e3deed3ff2d": "2026-09-29T08:24:31.267744+00:00",
     "3e465b585af8": "2026-10-02T21:18:33.954916+00:00",
     "3e4cdef9c07b": "2026-09-26T19:49:58.383949+00:00",
@@ -1971,6 +1996,7 @@
     "46de5c143d8a": "2026-09-26T13:02:00.520012+00:00",
     "4716119a001a": "2026-09-29T20:43:52.548484+00:00",
     "471be5c63399": "2026-10-02T18:40:54.904146+00:00",
+    "471dfa10b7f4": "2026-10-03T12:42:52.972843+00:00",
     "4722a8c49a63": "2026-09-26T13:02:00.520012+00:00",
     "472d549979cc": "2026-10-01T18:51:40.719340+00:00",
     "475d6152a16a": "2026-09-29T08:24:31.267744+00:00",
@@ -2201,6 +2227,7 @@
     "58d162daca6e": "2026-09-26T17:07:35.854296+00:00",
     "58d89cb1358b": "2026-10-02T13:08:34.606799+00:00",
     "590e1be1da0b": "2026-09-26T19:49:58.383949+00:00",
+    "5944cb5b350b": "2026-10-03T12:42:52.972843+00:00",
     "594dd1f4b76e": "2026-10-01T18:51:40.719340+00:00",
     "59790ba7e595": "2026-10-03T12:29:16.142438+00:00",
     "597bd0790de8": "2026-09-28T15:22:55.074231+00:00",
@@ -2350,6 +2377,7 @@
     "63812883917b": "2026-10-01T13:06:10.166121+00:00",
     "638e57f86d7c": "2026-09-28T15:22:55.074231+00:00",
     "639b2fb26298": "2026-10-02T02:14:58.994255+00:00",
+    "63c70792890d": "2026-10-03T12:42:52.972843+00:00",
     "63d281fdef29": "2026-10-01T05:45:36.321337+00:00",
     "63e9d4ea0a1c": "2026-09-28T21:57:02.022710+00:00",
     "63fa4eba5dc4": "2026-09-26T17:07:35.854296+00:00",
@@ -2564,6 +2592,7 @@
     "745356bf215d": "2026-10-01T18:51:40.719340+00:00",
     "74677a7e7648": "2026-09-30T18:17:14.511847+00:00",
     "7488ac926c95": "2026-09-29T08:24:31.267744+00:00",
+    "74899dcb7427": "2026-10-03T12:42:52.972843+00:00",
     "7491c1bb9574": "2026-10-01T13:06:10.166121+00:00",
     "74a584f6c9d4": "2026-09-26T17:07:35.854296+00:00",
     "74b78e5571cf": "2026-10-01T01:32:36.778406+00:00",
@@ -2716,6 +2745,7 @@
     "82d36dd0bd63": "2026-09-27T13:54:59.441414+00:00",
     "83118aed2476": "2026-09-28T21:57:02.022710+00:00",
     "831836d63fec": "2026-09-30T19:14:49.176955+00:00",
+    "831a386e4bad": "2026-10-03T12:42:52.972843+00:00",
     "8347df7ec0d2": "2026-09-28T21:57:02.022710+00:00",
     "83512a368014": "2026-10-03T01:10:01.462453+00:00",
     "83825a7aab8f": "2026-09-29T20:43:52.548484+00:00",
@@ -3194,6 +3224,7 @@
     "a78ee561c0fe": "2026-09-26T17:07:35.854296+00:00",
     "a7a94552377b": "2026-10-03T06:32:40.059006+00:00",
     "a7b0ab2ff057": "2026-09-30T22:36:14.141729+00:00",
+    "a7b12c3a7a24": "2026-10-03T12:42:52.972843+00:00",
     "a7b4dfe798f3": "2026-09-26T13:02:00.520012+00:00",
     "a7c5b2254d4e": "2026-10-03T01:25:03.190162+00:00",
     "a7cd4aa79d5d": "2026-10-02T06:09:54.956833+00:00",
@@ -3202,6 +3233,7 @@
     "a7eb77428d11": "2026-09-27T01:23:35.003833+00:00",
     "a808c72de273": "2026-09-30T13:38:46.988927+00:00",
     "a810d2c3c84a": "2026-09-27T18:20:04.529260+00:00",
+    "a820a723ec2b": "2026-10-03T12:42:52.972843+00:00",
     "a83cd1553b1d": "2026-10-02T00:11:14.275093+00:00",
     "a83f994c59a7": "2026-09-29T08:24:31.267744+00:00",
     "a84ca59cd883": "2026-09-28T21:57:02.022710+00:00",
@@ -3369,6 +3401,7 @@
     "b6b25a1e2d76": "2026-10-02T16:15:20.611995+00:00",
     "b6cb7970bb11": "2026-09-28T15:22:55.074231+00:00",
     "b6ce83c65d8a": "2026-10-01T13:06:10.166121+00:00",
+    "b6d004d9b766": "2026-10-03T12:42:52.972843+00:00",
     "b6ebd10f3eaa": "2026-09-30T22:36:14.141729+00:00",
     "b6f6e38fa345": "2026-10-03T06:32:40.059006+00:00",
     "b6ffd272b1eb": "2026-09-26T13:02:00.520012+00:00",
@@ -3574,6 +3607,7 @@
     "c5cb0ac6c7ab": "2026-09-28T06:48:22.138695+00:00",
     "c5d335009840": "2026-09-30T13:38:46.988927+00:00",
     "c5f5007c6a1f": "2026-09-30T13:38:46.988927+00:00",
+    "c5fda4438cda": "2026-10-03T12:42:52.972843+00:00",
     "c63cc7bf5d14": "2026-10-01T13:06:10.166121+00:00",
     "c65d546fa056": "2026-09-27T13:54:59.441414+00:00",
     "c66a3410d04f": "2026-09-26T22:45:14.379674+00:00",
@@ -3690,6 +3724,7 @@
     "ccb3d6f4a7f8": "2026-10-02T13:08:34.606799+00:00",
     "ccc08a048a31": "2026-09-26T19:49:58.383949+00:00",
     "ccd341d43a60": "2026-10-02T16:15:20.611995+00:00",
+    "ccdb4632a36d": "2026-10-03T12:42:52.972843+00:00",
     "ccfcb08a9469": "2026-09-28T15:22:55.074231+00:00",
     "cd008c7d8179": "2026-10-03T12:29:16.142438+00:00",
     "cd14025cd7e8": "2026-10-03T06:32:40.059006+00:00",
@@ -3779,6 +3814,7 @@
     "d38ddddc55dd": "2026-09-30T18:17:14.511847+00:00",
     "d3a1d39a3f46": "2026-10-03T12:29:16.142438+00:00",
     "d3c5506b9b7b": "2026-09-29T01:53:48.801404+00:00",
+    "d3fdac4ecc67": "2026-10-03T12:42:52.972843+00:00",
     "d4112597b713": "2026-09-29T15:45:47.161546+00:00",
     "d41d91fbd85e": "2026-09-28T21:57:02.022710+00:00",
     "d4241a8a3e79": "2026-10-02T02:14:58.994255+00:00",
@@ -3829,6 +3865,7 @@
     "d88aefdb217d": "2026-09-28T06:48:22.138695+00:00",
     "d8d73416892b": "2026-10-01T18:51:40.719340+00:00",
     "d8ddd701e17a": "2026-09-27T08:04:34.968981+00:00",
+    "d8df1b0650dc": "2026-10-03T12:42:52.972843+00:00",
     "d8ed173ab62d": "2026-10-02T18:40:54.904146+00:00",
     "d8f0f5a57977": "2026-10-02T21:18:33.954916+00:00",
     "d95fbffb4b4c": "2026-09-30T13:38:46.988927+00:00",
@@ -3909,6 +3946,7 @@
     "df5f4429687f": "2026-09-30T06:39:50.290925+00:00",
     "df64d0892c44": "2026-10-02T09:40:51.432590+00:00",
     "df7bda4d7dd2": "2026-09-26T22:45:14.379674+00:00",
+    "df8abdb6317b": "2026-10-03T12:42:52.972843+00:00",
     "dfbbd4a47338": "2026-10-02T16:15:20.611995+00:00",
     "dfbdaece1a6c": "2026-09-29T20:43:52.548484+00:00",
     "dfdfa5b92d06": "2026-10-01T05:45:36.321337+00:00",
@@ -4214,6 +4252,7 @@
     "f648f6c14036": "2026-09-29T20:43:52.548484+00:00",
     "f64e1c04d90b": "2026-09-26T22:45:14.379674+00:00",
     "f6502787075e": "2026-09-28T21:57:02.022710+00:00",
+    "f667e8c74ded": "2026-10-03T12:42:52.972843+00:00",
     "f66c104849a7": "2026-10-03T06:32:40.059006+00:00",
     "f686ae8b346d": "2026-09-26T17:07:35.854296+00:00",
     "f697853c3dde": "2026-09-30T13:38:46.988927+00:00",
@@ -4350,6 +4389,57 @@
     "fffdafe7096b": "2026-09-27T01:23:35.003833+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-10-03T05:54:45+00:00",
+          "date_label": "3 अक्टूबर, सुबह 11:24 बजे",
+          "key": "b4d0bb2719ca",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "रिकॉर्डिंग में दलाल सज्जनसिंह ने रिश्वत के प्रवाह के बारे में स्पष्ट बयान दिया।"
+        },
+        {
+          "at": "2026-10-03T05:54:45+00:00",
+          "date_label": "3 अक्टूबर, सुबह 11:24 बजे",
+          "key": "c922712f7c30",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "उदयपुर नगर निगम के 272 भूखंड घोटाले में दो करोड़ रुपये की रिश्वत का आरोप पहले ही सामने आया था।"
+        }
+      ],
+      "headline": "नगर निगम के 272 भूखंड घोटाले में दो करोड़ की रिश्वत के खुलासे, एसीबी जांच में नया मोड़",
+      "id": "629932e744d4",
+      "led_from": "2026-10-03T12:29:16.142438+00:00",
+      "led_to": "2026-10-03T12:42:52.972843+00:00",
+      "severity": 7,
+      "words": [
+        "asp",
+        "bribery",
+        "case",
+        "udaipur",
+        "उगलेगा",
+        "उदयपुर",
+        "उसी",
+        "ऊपर",
+        "करोड़",
+        "कांड",
+        "खुलासा",
+        "घोटाले",
+        "नगर",
+        "नया",
+        "निगम",
+        "पहुंची",
+        "भूखंड",
+        "मामला",
+        "मामले",
+        "मोबाइल",
+        "रकम",
+        "राज",
+        "रिश्वत",
+        "हाईप्रोफाइल"
+      ]
+    },
     {
       "against_state": true,
       "beat": "policy",
@@ -4550,29 +4640,6 @@
     {
       "against_state": true,
       "beat": "negligence",
-      "developments": [
-        {
-          "at": "2026-10-02T10:17:34+00:00",
-          "date_label": "2 अक्टूबर, दोपहर 3:47 बजे",
-          "key": "874e9e52fc0c",
-          "source_hi": "दैनिक भास्कर",
-          "text": "स्थानीय अधिकारी अभी तक जलभराव को रोकने के लिए कोई ठोस योजना नहीं बता पाए।"
-        },
-        {
-          "at": "2026-10-02T10:17:34+00:00",
-          "date_label": "2 अक्टूबर, दोपहर 3:47 बजे",
-          "key": "a190f66f6d14",
-          "source_hi": "दैनिक भास्कर",
-          "text": "सड़क‑नाली की खराबी के कारण वर्षा के बाद जलभराव की समस्या उत्पन्न हुई।"
-        },
-        {
-          "at": "2026-10-02T10:17:34+00:00",
-          "date_label": "2 अक्टूबर, दोपहर 3:47 बजे",
-          "key": "10d7cb4ac002",
-          "source_hi": "दैनिक भास्कर",
-          "text": "ग्रामीणों ने जनप्रतिनिधियों से तत्काल कार्रवाई की मांग की।"
-        }
-      ],
       "headline": "चंदौली के महदियुल में जलभराव, स्थानीय प्रशासन की लापरवाही पर सवाल",
       "id": "191805948dba",
       "led_from": "2026-10-02T16:15:20.611995+00:00",

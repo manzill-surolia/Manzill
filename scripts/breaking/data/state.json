@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-05T22:35:51.736223+00:00",
-  "feed_hash": "d1ef38377a68e93e",
+  "checked_at": "2026-10-05T22:54:32.793141+00:00",
+  "feed_hash": "1b5454ac7abff6bf",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 318,
+      "ok": 319,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 372,
+      "ok": 373,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 372,
+      "ok": 373,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 372,
+      "ok": 373,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 318,
+      "ok": 319,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 314,
+      "ok": 315,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 318,
+      "ok": 319,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T22:35:51.736537+00:00",
+      "last_ok": "2026-10-05T22:54:32.793616+00:00",
       "note": "",
-      "ok": 623,
+      "ok": 624,
       "streak": 0
     },
     "zee-raj": {
@@ -283,24 +283,39 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-05T22:35:51.736223+00:00",
+  "generated_at": "2026-10-05T22:54:32.793141+00:00",
   "last_snapshot_date": "2026-10-05",
   "lead": {
     "accountability_questions": [
-      "राजस्थान भ्रष्टाचार निरोधक ब्यूरो ने इन मामलों में गिरफ्तारियों के बाद कौन से अनुशासनात्मक कदम उठाएंगे?",
-      "संदेहित संविदा कर्मचारी के खिलाफ कौन सी विभागीय जांच प्रक्रिया शुरू की जाएगी?",
-      "सांगानेर थाने के एएसआई के खिलाफ कौन सी प्रशासनिक या कानूनी कार्रवाई की जाएगी?"
+      "क्या पुलिस हिरासत में स्वास्थ्य देखभाल और सुरक्षा मानकों का पालन कर रही है?",
+      "जिला पुलिस विभाग को युवक की मौत की पूरी जांच करने का अधिकार किसके पास है?",
+      "क्या शिफ़्ट हेड ऑफिसर ने घटना के बाद उचित रिपोर्टिंग और दस्तावेज़ीकरण किया?",
+      "राज्य सरकार या न्यायिक निरीक्षण को इस मामले में कौन सी कार्रवाई करनी चाहिए?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान भ्रष्टाचार निरोधक ब्यूरो (एसीबी) ने पिछले चार दिनों में दो अलग-अलग मामलों में भ्रष्टाचारियों को पकड़ा। पहले, एसीबी ने 6 अक्टूबर को एक संविदा कर्मचारी को रिश्वत लेते हुए गिरफ्तार किया। इसके बाद, 5 अक्टूबर को झुंझुनूं में एवीवीएनएल की कनिष्ठ अभियंता दीपिका को 15 हजार रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार किया, रिपोर्ट के मुताबिक। 4 अक्टूबर को सांगानेर सदर थाने के एएसआई को 10 हजार रुपये की घूस लेते पकड़ा गया, पुलिस के अनुसार। सभी घटनाओं में एसीबी की कार्रवाई का उल्लेख है, लेकिन अभी तक यह स्पष्ट नहीं है कि इन मामलों में आगे की जाँच या अनुशासनात्मक कार्रवाई कब होगी।",
-    "beat": "corruption",
+    "analysis": "जयपुर में पुलिस हिरासत में एक युवक की तबीयत बिगड़ने के बाद अस्पताल में मौत हो गई। माँ ने पुलिस द्वारा मारपीट और हत्या का आरोप लगाया, जबकि शिफ़्ट हेड ऑफिसर (एसएचओ) ने कहा कि युवक की स्थिति अचानक बिगड़ी। दो अलग-अलग समाचार स्रोतों (जागरण और दैनिक भास्कर) ने इस घटना को रिपोर्ट किया है, परन्तु अभी तक कारणों की स्पष्ट जांच नहीं हुई है। मामला अब पुलिस विभाग, जिला प्रशासन और न्यायिक निरीक्षण के सामने है, जहाँ से जवाबदेही की मांग की जा रही है।",
+    "beat": "custody death",
     "developments": [
+      {
+        "at": "2026-10-05T22:30:00+00:00",
+        "date_label": "6 अक्टूबर, सुबह 4:00 बजे",
+        "key": "3737542fa998",
+        "source_hi": "जागरण",
+        "text": "जागरण ने रिपोर्ट किया कि माँ ने पुलिस पर मारपीट और हत्या का गंभीर आरोप लगाया"
+      },
       {
         "at": "2026-10-05T18:33:02+00:00",
         "date_label": "6 अक्टूबर, रात 12:03 बजे",
         "key": "22ec45e8eda9",
         "source_hi": "",
         "text": "राजस्थान एसीबी ने संविदा कर्मचारी को रिश्वत लेते रंगे हाथ गिरफ्तार किया"
+      },
+      {
+        "at": "2026-10-05T16:06:53+00:00",
+        "date_label": "5 अक्टूबर, रात 9:36 बजे",
+        "key": "9ace175cf79a",
+        "source_hi": "दैनिक भास्कर",
+        "text": "दैनिक भास्कर ने बताया कि युवक की तबीयत हिरासत में बिगड़ी, अस्पताल में मौत दर्ज हुई; माँ ने हत्या का आरोप लगाया"
       },
       {
         "at": "2026-10-05T03:45:19+00:00",
@@ -332,106 +347,78 @@
       }
     ],
     "general": false,
-    "headline": "राजस्थान एसीबी ने भ्रष्टाचार में लिप्त संविदा कर्मचारी और पुलिस अधिकारी को रंगे हाथों गिरफ्तार किया",
-    "id": "9b2411280293",
+    "headline": "जिला पुलिस हिरासत में युवक की मौत, माँ ने हत्या व मारपीट का आरोप लगाया",
+    "id": "29d198610693",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "एसीबी ने 6 अक्टूबर को संविदा कर्मचारी को रिश्वत लेते रंगे हाथ गिरफ्तार किया"
+        "text": "युवक की मौत पुलिस हिरासत में हुई, माँ ने हत्या और मारपीट का आरोप लगाया"
       },
       {
         "evidence_ids": [
-          3
+          1
         ],
-        "text": "झुंझुनूं में एवीवीएनएल की कनिष्ठ अभियंता दीपिका ने 15 हजार रुपये की रिश्वत ली और रंगे हाथ पकड़ी गई"
+        "text": "एसएचओ ने कहा कि युवक की तबीयत अचानक बिगड़ी, अस्पताल में मृत्यु दर्ज हुई"
       },
       {
         "evidence_ids": [
-          4
+          0
         ],
-        "text": "सांगानेर सदर थाने के एएसआई ने 10 हजार रुपये की घूस ली और एसीबी ने उसे गिरफ्तार किया"
+        "text": "माँ ने बताया कि पुलिस ने युवक को मार डाला"
       },
       {
         "evidence_ids": [
-          3
+          1
         ],
-        "text": "रिश्वत की राशि दीपिका की मेज की दराज से बरामद हुई"
+        "text": "दैनिक भास्कर ने रिपोर्ट किया कि युवक की हालत हिरासत में बिगड़ी और अस्पताल में मृत्यु हुई"
       }
     ],
-    "newest_evidence_at": "2026-10-05T18:33:02+00:00",
-    "severity": 7,
+    "newest_evidence_at": "2026-10-05T22:30:00+00:00",
+    "severity": 8,
     "sources": [
       {
-        "outlet": "",
-        "summary": "",
-        "title": "राजस्थान एसीबी ने रिश्वत लेते संविदा कर्मचारी को रंगे हाथों गिरफ्तार किया",
-        "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQSlpIb0h3YU5ROTd6ZU9FNHlENWx3emZNdTZGYVRJVEpXUnI0amlkMHRRSndfSndCbmlJY1ZkV0JHSWZzM0h1bUhIVUMxSktlTjFINU1wSDM1Qk1DdVJKd0VBM3VPbXhGeHh6VG9QSEtEN3U4a1NyTHNsaUo2aG96Z0ZveGUtenQtcmpuaWs4S3lwSC1JWGJtTmxPbHh1MjJIRjVwSVY1Z3I3V3hNdTlxd2lQUmRKLXlyM29zLUZzb05uNTYxdzdYaFpQejFTWF8tNFhfMkh2c3JISWhORXJ6czc3NnVXd0p2cl9scFlfcVdXRFdyUVVmcWk5WlVQZGc?oc=5",
-        "when": "6 अक्टूबर, रात 12:03 बजे"
-      },
-      {
-        "outlet": "न्यूज डेस्क, अमर उजाला, झुंझुनूं",
-        "summary": "",
-        "title": "झुंझुनूं: बिजली लाइन बदलने के लिए 15 हजार की रिश्वत, महिला कनिष्ठ अभियंता रंगे हाथ गिरफ्तार",
-        "url": "https://www.amarujala.com/rajasthan/chidawa-female-junior-engineer-bribe-acb-agriculture-connection-power-line-2026-10-05",
-        "when": "5 अक्टूबर, सुबह 9:15 बजे"
+        "outlet": "जागरण",
+        "summary": "जागरण ने बताया कि हिरासत में युवक की मौत हुई, माँ ने पुलिस पर हत्या और मारपीट का आरोप लगाया।",
+        "title": "राजस्थान: जयपुर में पुलिस हिरासत में युवक की मौत, मां ने लगाया हत्या और मारपीट का गंभीर आरोप",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQ3ZwWlBYd09iUTZSUXJ3bXFHZE1qNndSQXZOM2F1YTJhN3VzUXBic2cweXRsTE02WmFKNDlrZUlYZ3EzM2x3V3N2SDdPZzg2M1JvVU5GdG94ZGZmbk1rSVdHOGZGeXFVSGhveGFLdk80UVNHQ1dJX1d2MVNnVUVyLXdsZkhKXzF2SVZIcElobUJFcnR2V1ZIZUV1djcyOHdGT3A0TXBXaklfZw?oc=5",
+        "when": "6 अक्टूबर, सुबह 4:00 बजे"
       },
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "सांगानेर सदर थाने का एएसआई 10 हजार घूस लेते गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWjB2RVdPNVE1Y1FNcGhRYkZMVjR0RDFPR0MxY0JBM3F1TS15RFlnZ2UyQzgzVGhxcHJsUkZ0Qlhtb1Y2dEVtRXk3b0RQUzloa2pvQUEtOGFEcEZaZkNKcWZZRFBRWmpvMlNiNXRlVTQ5ZVJ5NGxVQ2d6YkVyTGdadEpfMFRXNm1tcW02QzJ2aG15MnFRNGczaWpNTWdjWE9XbUxMOGRELXJoOXBXcURKR3JzR2toQ19lUFMweElGWGxMbTTSAcgBQVVfeXFMTjE2ZUdZVGtJRzJnYVZ4VHZlamEzX2NiS2xCNFlQOW5YYS1NTDVNcXdpbk1BdjVYeDUySHM4cm5pS01ybGtOam1iencwRjJtZXVsZHZzekptNk11WDVua3hvZzFFUlgtZHp3Y1VaRE9Wd0s2OHdLRFNPR1JmVFJDUWU0bEtZc1JVSldwOUI1dG1zTmt6dEJDZmpDSGs5Sk1SYkxzb1gya3k0aE9sX0psNFNWa1J2UzEtdGpCQTZsVjVNdFBMcTMzeWU?oc=5",
-        "when": "4 अक्टूबर, सुबह 6:16 बजे"
+        "summary": "दैनिक भास्कर ने रिपोर्ट किया कि युवक की तबीयत हिरासत में बिगड़ी, अस्पताल में मृत्यु दर्ज हुई, और माँ ने हत्या का आरोप लगाया।",
+        "title": "जयपुर- पुलिस हिरासत में युवक की तबीयत बिगड़ी, हॉस्पिटल में मौत: मां बोलीं-बेटे को मार डाला, एसएचओ बोले-युवक के...",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSDlVajVDQ2x5YWpnNS1pTXhlTFdIaUMyV2RSOVZZWmRVWVE3UFh0OFQwQlJ4UmY2SC1xcS1ZLVRQRG9FZ1VvNmhPOUU3b1kyRjVpdnZqR3cyMHJhVHJLOGpRRHdMeGJJYmNWZl8yYmdMV0dNaUV6UHEyMFRWUHBvQzRDQnN3Z1UtclBQUTB1YThCRFBRZ1c2bFl0OTVjbDZiSlpYNTlzR2dwZ2lDLU4zMC1JMzlhNzR4R1I2SlhvNUxNS0lsQ2IwNmp0bzdvdkY30gHWAUFVX3lxTE9GT19KNTJzX1RwalFwNVlzcHJTRWVnNjR3bUFPa3F0UVk4cVdVR05tVlNWc0ttZGJhSExQYWpBbzFMVHA1cmtQS05zaklZQ25DbVg3UFRZcjdodlE4SXZqdnZET1UxNi00RVJ4VU9MSHBJbHZULWxIUkdwWG1wTTJhSm85dkpqLUJuaUpuNXRLUzJnSjJ2ZWJKbGs5dXRLNlZUZ2xUYjd4bUhkOG1LQnJHNkEybTVna2tiakdsY3BhcHhOLXR5dllkTkxNMG1INTNIdXpLUXc?oc=5",
+        "when": "5 अक्टूबर, रात 9:36 बजे"
       }
     ],
     "started_at": "2026-10-05T22:35:51.736223+00:00",
-    "what_next": "आगे के हफ्तों में एसीबी की विस्तृत जांच रिपोर्ट और संभावित अनुशासनात्मक आदेशों पर नज़र रखें।",
+    "what_next": "जिला पुलिस की जांच रिपोर्ट और न्यायिक निरीक्षण की सुनवाई पर नज़र रखें, जो अगले दो हफ्तों में होनी चाहिए।",
     "words": [
-      "jen",
-      "अभियंता",
-      "एएसआई",
-      "एवज",
-      "एवीवीएनएल",
-      "एसीबी",
-      "कनिष्ठ",
-      "कनेक्शन",
-      "कर्मचारी",
-      "कार्रवाई",
-      "कृषि",
-      "गिरफ्तार",
-      "घूस",
-      "चिड़ावा",
-      "झुंझुनूं",
-      "थाने",
-      "दीपिका",
-      "निरोधक",
-      "पकड़ा",
-      "बदलने",
-      "बदलवाने",
-      "बिजली",
-      "ब्यूरो",
-      "भ्रष्टाचार",
-      "महिला",
-      "रंगे",
-      "राजीनामा",
-      "राशि",
-      "रिश्वत",
-      "रुपए",
-      "रुपये",
-      "लाइन",
-      "लेती",
-      "लेते",
-      "संविदा",
-      "सदर",
-      "सांगानेर",
-      "हजार",
-      "हाथ",
-      "हाथों"
+      "sho",
+      "आरोप",
+      "गंभीर",
+      "डाला",
+      "तबीयत",
+      "पुलिस",
+      "बिगड़ी",
+      "बेटे",
+      "बोलीं",
+      "बोले",
+      "मां",
+      "मार",
+      "मारपीट",
+      "मौत",
+      "युवक",
+      "लगाया",
+      "हत्या",
+      "हिरासत",
+      "हॉस्पिटल"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-05T22:35:51.736223+00:00",
+    "fetched_at": "2026-10-05T22:54:32.793141+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -448,50 +435,70 @@
   },
   "other_stories": [
     {
-      "outlet": "राजस्थान पत्रिका",
+      "outlet": "",
+      "summary": "भाजकर, एसीबी ने एक संविदा कर्मचारी को रिश्वत लेते पकड़ा, जिससे भ्रष्टाचार के खिलाफ कार्रवाई का संकेत मिला।",
+      "title": "राजस्थान एसीबी ने रिश्वत लेते संविदा कर्मचारी को रंगे हाथों गिरफ्तार किया",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQSlpIb0h3YU5ROTd6ZU9FNHlENWx3emZNdTZGYVRJVEpXUnI0amlkMHRRSndfSndCbmlJY1ZkV0JHSWZzM0h1bUhIVUMxSktlTjFINU1wSDM1Qk1DdVJKd0VBM3VPbXhGeHh6VG9QSEtEN3U4a1NyTHNsaUo2aG96Z0ZveGUtenQtcmpuaWs4S3lwSC1JWGJtTmxPbHh1MjJIRjVwSVY1Z3I3V3hNdTlxd2lQUmRKLXlyM29zLUZzb05uNTYxdzdYaFpQejFTWF8tNFhfMkh2c3JISWhORXJ6czc3NnVXd0p2cl9scFlfcVdXRFdyUVVmcWk5WlVQZGc?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "पंचायत चुनाव की प्रक्रिया में अस्थिरता के कारण वोटिंग की तारीख में बदलाव की संभावना पर चर्चा बढ़ी।",
+      "title": "धनतेरस पर पंचायत चुनाव की वोटिंग पर संकट, तारीख बदलने के संकेत",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tT1NoZHp3bTFXV0xnZlNsSFlwY3Z2RFNJOTVkX3N2dF9yemJRSE9aZEtORWxKWDFRZFIweVJ5ckJoaHVUdUI5SkwxdGd4cXJBdklLVWJVS19CNUNacmVnN9IBYEFVX3lxTE0tT1NoZHp3bTFXV0xnZlNsSFlwY3Z2RFNJOTVkX3N2dF9yemJRSE9aZEtORWxKWDFRZFIweVJ5ckJoaHVUdUI5SkwxdGd4cXJBdklLVWJVS19CNUNacmVnNw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
       "summary": "",
-      "title": "एसीबी की टीम ने दीपिका को गिरफ्तार किया, फिर वह बच्चों का वास्ता देने लगी।",
-      "url": "https://www.patrika.com/jhunjhunu-news/woman-jen-arrested-taking-rs-15000-bribe-pleads-over-kids-20961331",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "मां ने आरोप लगाया कि पुलिस ने बेटे को मार डाला, एसएचओ ने कहा युवक के स्वास्थ्य में गिरावट।",
-      "title": "जयपुर-पुलिस हिरासत में युवक की तबीयत बिगड़ी, हॉस्पिटल में मौत",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSDlVajVDQ2x5YWpnNS1pTXhlTFdIaUMyV2RSOVZZWmRVWVE3UFh0OFQwQlJ4UmY2SC1xcS1ZLVRQRG9FZ1VvNmhPOUU3b1kyRjVpdnZqR3cyMHJhVHJLOGpRRHdMeGJJYmNWZl8yYmdMV0dNaUV6UHEyMFRWUHBvQzRDQnN3Z1UtclBQUTB1YThCRFBRZ1c2bFl0OTVjbDZiSlpYNTlzR2dwZ2lDLU4zMC1JMzlhNzR4R1I2SlhvNUxNS0lsQ2IwNmp0bzdvdkY30gHWAUFVX3lxTE9GT19KNTJzX1RwalFwNVlzcHJTRWVnNjR3bUFPa3F0UVk4cVdVR05tVlNWc0ttZGJhSExQYWpBbzFMVHA1cmtQS05zaklZQ25DbVg3UFRZcjdodlE4SXZqdnZET1UxNi00RVJ4VU9MSHBJbHZULWxIUkdwWG1wTTJhSm85dkpqLUJuaUpuNXRLUzJnSjJ2ZWJKbGs5dXRLNlZUZ2xUYjd4bUhkOG1LQnJHNkEybTVna2tiakdsY3BhcHhOLXR5dllkTkxNMG1INTNIdXpLUXc?oc=5",
+      "title": "एक शिक्षक द्वारा छात्र को बार-बार थप्पड़ मारने से विरोध प्रदर्शन हुए।",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQktRRENHNUJ6akg3LWx5bi10U0RvaEgxNzFmcmxIeFRadktYVXhiUkdET1dreXNoRVNRTUVnb1ExSE9UQzAxbVZfeUtoVWJLYjBUdW5MWEt5OFhTV0ItMlRPTjdiY3V2dWlmcFByU2l4YTdlZ29lY2YxR0pHOGxZRFhLVHI2dE91T19LLXBPR1ZoQ3Bfdkc1bWRjQ3FWZmRUcnZkUNIBpAFBVV95cUxNQktRRENHNUJ6akg3LWx5bi10U0RvaEgxNzFmcmxIeFRadktYVXhiUkdET1dreXNoRVNRTUVnb1ExSE9UQzAxbVZfeUtoVWJLYjBUdW5MWEt5OFhTV0ItMlRPTjdiY3V2dWlmcFByU2l4YTdlZ29lY2YxR0pHOGxZRFhLVHI2dE91T19LLXBPR1ZoQ3Bfdkc1bWRjQ3FWZmRUcnZkUA?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "बैंक में लोन घोटाले की जांच में दो आरोपी को पकड़ा गया।",
-      "title": "महिला अर्बन को-ऑपरेटिव बैंक: करोड़ों रुपये के लोन घोटाले में फरार दो आरोपी गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNZnFMUnhQQ0NxVUsxbVFwUUJWeXYwblVSSGg3N1FXdlBjLTN4cndzVUZzX0k0VGlOdWg3TUlsYWpDRXBvSjhLVGk2RldJOEI1WndTRWo4eC1XRFlDWG5QQlVyaVFEc0NhUE9BZnZUYWhubE5UZGhoSFA5ZklFS0RrQXZ3YlNQRGZsZGpaMDhTYVk2YnFuendvN1pSYld1X0ZfZ051NUo4a3o3YUlCSmRYV1ZZNWpUdzB2WFNHbDhHWktzNkNZYnZocHdQS3RXUENuV1poV1VPRDdoWHkxY0pnLTV3N1ZtREnSAecBQVVfeXFMTWZxTFJ4UENDcVVLMW1RcFFCVnl2MG5VUkhoNzdRV3ZQYy0zeHJ3c1VGc19JNFRpTnVoN01JbGFqQ0Vwb0o4S1RpNkZXSThCNVp3U0VqOHgtV0RZQ1huUEJVcmlRRHNDYVBPQWZ2VGFobmxOVGRoaEhQOWZJRUtEa0F2d2JTUERmbGRqWjA4U2FZNmJxbnp3bzdaUmJXdV9GX2dOdTVKOGt6N2FJQkpkWFdWWTVqVHcwdlhTR2w4R1pLczZDWWJ2aHB3UEt0V1BDbldaaFdVT0Q3aFh5MWNKZy01dzdWbURJ?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "रितुराज की मौत के बाद मां ने पुलिस पर फर्जी एफआईआर का आरोप लगाया।",
-      "title": "जयपुर में थाने लाए युवक की अस्पताल में मौत, मां का आरोप- पुलिस ने मारपीट की",
-      "url": "https://www.patrika.com/jaipur-news/youth-brought-to-police-station-dies-in-hospital-mother-alleges-assault-20961001",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "पड़ोसियों के बीच झगड़े में पथराव हुआ, पुलिस ने कई लोगों को हिरासत में लिया।",
-      "title": "जयपुर में पड़ोसियों में विवाद के बाद पथराव, पुलिस ने 6 लोगों को हिरासत में लिया",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZnluaG1vYmpybEhKV3ZVdnRTNGEzTXZwVnRLMWZScXJQQXNBY3lRYWVIUXZvX1hTN1RMcGNaVHh0MmEtTnhGaGpWSEh1R2gydDRMLXBkRXZjOHFzTnBtT0o1eFp4cm5LdmZ1WWxkeE9meUFGRElEMzVEc1pqMm9iSXVxUVVBR0xDQVBva1VyTTlPVnlxcjZVMFBZZjFXdkZoYm9GbjgwT2F2bW1SY2NXbm1SOFpMMVMwOWF5VDlwczZtaXhLU200amJkdWJFQ1lJdEVUelZNeWVMMVU?oc=5",
+      "summary": "राजस्थान बोर्ड ने 10वीं कक्षा की परीक्षाओं को साल में दो बार आयोजित करने का नया नियम जारी किया।",
+      "title": "राजस्थान बोर्ड 10वीं की परीक्षा अब साल में 2 बार, फरवरी-मार्च और मई में एग्जाम",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMUkzUGw3VmluRl90RHZxdVp3bVhnMlRYQmRqRGoyV2VFZnZuRGprdnRQOFdOczZlQ1NmNlI4UmRpWGMtUy1DS3J6am1fM1VGcE42N1VCLUFqZGxBQUg0YUhSV2RlcVUxTmZ1aXBnRXM4R1NKYnpxRkpmVTRHWFFIcXNfTFFoNnlyZUZwWnJjNWtrQ0w2N1lkalZ4dUNxUjMxZ0gwWUlBVTZ0NlJTbGlCSEFTVQ?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "बैंक घोटाले में फरार दंपत्ति को अंततः गिरफ्तार किया गया।",
-      "title": "राज लक्ष्मी बैंक घोटाला: आठ साल से फरार इनामी दंपत्ति को जयपुर पुलिस ने दबोचा",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQYktXOFpvb2Z6UGsyQlZXM2ozeXJMT1Q0eUxfT1NNNDBYeXZvcXM1ajBJZl9HeWJ6MTUtLTZRSlBneElRaTI0eFp1YTBzWDh4N2wwV2NfVHMzdmdxbjg4cUN4RlhoY21LSkFCcVZyR0NfVXc5Z0VuRHJOTGVQYnVfZkx1MFVoeU5TZ181TnhUNmRkVGVEQ0ZBcEJOc2VUbXlPV0plbmw1YzJkeTdaU0FMM2Zodklzc1lmNmlWS1hB?oc=5",
+      "summary": "",
+      "title": "हाई कोर्ट के आदेश पर जे.डी.ए. ने न्यू संगानेर रोड पर ध्वंस कार्य शुरू किया।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/jda-initiates-demolition-drive-on-new-sanganer-road-under-hc-orders/articleshow/134714229.cms",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "न्यू संगानेर रोड के विस्तार को लेकर मेट्रो स्टेशनों के आसपास विवाद उत्पन्न हुआ।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/metro-stations-trigger-dispute-over-new-sanganer-road-widening/articleshow/134714302.cms",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-05T22:54:32.793141+00:00",
+      "calls": 3,
+      "lead": "जिला पुलिस हिरासत में युवक की मौत, माँ ने हत्या व मारपीट का आरोप लगाया",
+      "lead_id": "29d198610693",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [],
+      "seconds": 105,
+      "trend": {
+        "ai": true,
+        "code": true,
+        "final": true,
+        "hours_led": 0.3,
+        "why": "AI and code agree (new development: मौत, हिरासत)"
+      },
+      "tried": [
+        "राजस्थान:जयपुर में पुलिस हिरासत में युवक की मौत, मां ने लगाया हत्या और मारपीट का गंभीर…"
+      ]
+    },
     {
       "at": "2026-10-05T22:35:51.736223+00:00",
       "calls": 4,
@@ -1682,32 +1689,6 @@
         "Infant's right to mother's care is part of Article 21: Rajasthan High Court stays…",
         "राजस्थान: पंचायत चुनाव से पहले संभावित उम्मीदवारों की जानकारी मांगने पर कांग्रेस ने सरकार…"
       ]
-    },
-    {
-      "at": "2026-09-30T19:14:49.176955+00:00",
-      "calls": 4,
-      "lead": "बांदीकुई में एसीबी ने रेलवे अधिकारी और डिस्कॉम कर्मचारियों को 5 हजार की रिश्वत लेते रंगे…",
-      "lead_id": "64fddbd00c3b",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “तीनों को 5 हजार रुपए की रिश्वत लेते रंगे हाथों पकड़ा गया और जेल में भेजा गया।”",
-          "sentence": "तीनों को 5 हजार रुपए की रिश्वत लेते रंगे हाथों पकड़ा गया और जेल में भेजा गया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 168,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 1.0,
-        "why": "no AI verdict — code check: new development: acb, ट्रैप, भ्रष्टाचार"
-      },
-      "tried": [
-        "रिश्वत के खिलाफ ACB का एक्शन, बांदीकुई में 3 कर्मचारी ट्रैप, रेलवे के सीनियर सेक्शन…"
-      ]
     }
   ],
   "schema": 1,
@@ -2488,6 +2469,7 @@
     "44592abfa160": "2026-09-30T13:38:46.988927+00:00",
     "4467ac9f599d": "2026-09-29T15:45:47.161546+00:00",
     "4468552b026c": "2026-10-04T18:47:05.177031+00:00",
+    "448a55533070": "2026-10-05T22:54:32.793141+00:00",
     "448ff5a6c730": "2026-09-29T15:45:47.161546+00:00",
     "4493d57abfb0": "2026-09-29T20:43:52.548484+00:00",
     "44a463904ce5": "2026-10-02T06:09:54.956833+00:00",
@@ -2691,6 +2673,7 @@
     "55f2f0b9ab6e": "2026-09-29T15:45:47.161546+00:00",
     "55fe5e2f2bd5": "2026-09-30T13:38:46.988927+00:00",
     "5632512a5c90": "2026-10-02T00:11:14.275093+00:00",
+    "5649dfe799b5": "2026-10-05T22:54:32.793141+00:00",
     "56e1a315fc21": "2026-09-30T13:38:46.988927+00:00",
     "56e289e96231": "2026-10-01T18:51:40.719340+00:00",
     "56e6bf0ef8af": "2026-10-04T10:04:46.421806+00:00",

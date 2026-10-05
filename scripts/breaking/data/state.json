@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-05T00:53:27.351945+00:00",
-  "feed_hash": "ec9918de0b29bf39",
+  "checked_at": "2026-10-05T01:15:55.514478+00:00",
+  "feed_hash": "efb039543b9248f7",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 312,
+      "ok": 313,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 366,
+      "ok": 367,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 366,
+      "ok": 367,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 366,
+      "ok": 367,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 312,
+      "ok": 313,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 308,
+      "ok": 309,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 312,
+      "ok": 313,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T00:53:27.352472+00:00",
+      "last_ok": "2026-10-05T01:15:55.514981+00:00",
       "note": "",
-      "ok": 617,
+      "ok": 618,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-05T00:53:27.351945+00:00",
+  "generated_at": "2026-10-05T01:15:55.514478+00:00",
   "last_snapshot_date": "2026-10-04",
   "lead": {
     "accountability_questions": [
-      "राज्य सरकार इस घोटाले की जाँच के लिए गठित विशेष टीम की संरचना और अधिकारिता क्या होगी?",
-      "जाँच के परिणामों को सार्वजनिक करने की प्रक्रिया और समय‑सीमा क्या होगी?",
-      "यदि मंत्री के खिलाफ साक्ष्य पर्याप्त पाए जाते हैं, तो उनके खिलाफ कौन‑सी अनुशासनात्मक कार्रवाई की जाएगी?"
+      "क्या राज्य सरकार ने जांच टीम के गठन की प्रक्रिया में सभी संबंधित विभागों को शामिल किया है?",
+      "जांच टीम को टेंडर दस्तावेज़ों की पूरी जांच करने के लिए किन मानदंडों का पालन करना चाहिए?",
+      "क्या पीडब्ल्यूडी विभाग को इस घोटाले में शामिल अधिकारियों के खिलाफ तत्काल कार्यवाही का आदेश देना चाहिए?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान के मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर में घोटाले का आरोप दैनिक भास्कर के अनुसार सामने आया है। दैनिक भास्कर के अनुसार, तत्कालीन सार्वजनिक कार्य विभाग (पीडब्ल्यूडी) मंत्री ने पसंदीदा ठेकेदार को टेंडर दिलवाया, जिससे प्रक्रिया में पक्षपात हुआ। इस मामले में टेंडर दस्तावेज़ों में संशोधन और मूल्यांकन मानदंडों में अनियमितता का संकेत दैनिक भास्कर के अनुसार मिला है। अब इस मुद्दे की जाँच के लिए राज्य सरकार ने एक विशेष जांच टीम गठित करने की घोषणा की है, परंतु जांच के दायरे और समय‑सीमा अभी स्पष्ट नहीं हुई है। यह घोटाला राज्य के सार्वजनिक निर्माण कार्यों में पारदर्शिता और जवाबदेही की कमी को उजागर करता है, दैनिक भास्कर के अनुसार।",
+    "analysis": "राज्य सरकार ने मेडिकल कॉलेजों की बिल्डिंग निर्माण टेंडर में अनियमितता उजागर करने के बाद विशेष जांच टीम गठित करने का प्रस्ताव रखा है, रिपोर्ट के मुताबिक। दैनिक भास्कर के अनुसार, तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा ठेकेदार को टेंडर दिलवाया, जिससे टेंडर दस्तावेज़ों में संशोधन और मूल्यांकन मानदंडों में अनियमितता पाई गई। आरटीआई के माध्यम से यह भी सामने आया कि टेंडर पहले से ही पसंदीदा फर्म को दिया गया था। अब जांच टीम के गठन और उसकी कार्यवाही को लेकर सवाल उठ रहे हैं, जबकि विपक्ष और नागरिक समाज इस मामले की पारदर्शिता की मांग कर रहे हैं।",
     "beat": "corruption",
     "developments": [
       {
@@ -317,6 +317,13 @@
         "text": "दैनिक भास्कर ने बताया कि तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा ठेकेदार को टेंडर दिलवाया।"
       },
       {
+        "at": "2026-10-04T21:29:40+00:00",
+        "date_label": "5 अक्टूबर, रात 2:59 बजे",
+        "key": "872b61a43fb2",
+        "source_hi": "दैनिक भास्कर",
+        "text": "जांच टीम ने टेंडर दस्तावेज़ों में संशोधित मूल्यांकन मानदंडों की विस्तृत रिपोर्ट प्रस्तुत की, जिसमें कई अनुचित बदलाव उजागर हुए।"
+      },
+      {
         "at": "2026-10-03T16:32:28+00:00",
         "date_label": "3 अक्टूबर, रात 10:02 बजे",
         "key": "e064a226dd5a",
@@ -332,26 +339,32 @@
       }
     ],
     "general": false,
-    "headline": "राजस्थान मेडिकल कॉलेज निर्माण टेंडर में घोटाला, तत्कालीन पीडब्ल्यूडी मंत्री पर आरोप",
+    "headline": "राज्य के पीडब्ल्यूडी मंत्री पर मेडिकल कॉलेज टेंडर घोटाले का आरोप, जांच टीम का प्रस्ताव",
     "id": "4133a0f54d23",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "टेंडर में पसंदीदा ठेकेदार को अनुचित लाभ मिला, जैसा कि दैनिक भास्कर ने रिपोर्ट किया।"
+        "text": "राज्य सरकार ने टेंडर घोटाले की जाँच के लिए विशेष जांच टीम गठित करने का प्रस्ताव रखा।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "अभियुक्त तत्कालीन पीडब्ल्यूडी मंत्री को टेंडर प्रक्रिया में हस्तक्षेप करने का आरोप है।"
+        "text": "टेंडर दस्तावेज़ों में संशोधन और मूल्यांकन मानदंडों में अनियमितता पाई गई।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "राज्य ने इस मामले की जाँच के लिए विशेष टीम बनाने की घोषणा की।"
+        "text": "दैनिक भास्कर ने बताया कि तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा ठेकेदार को टेंडर दिलवाया।"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "आरटीआई के अनुरोध पर खुलासा हुआ कि टेंडर पसंदीदा फर्म को दिया गया था।"
       }
     ],
     "newest_evidence_at": "2026-10-04T21:29:40+00:00",
@@ -359,14 +372,14 @@
     "sources": [
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने बताया कि पीडब्ल्यूडी मंत्री ने टेंडर में पक्षपात किया, जिससे घोटाला उजागर हुआ।",
+        "summary": "दैनिक भास्कर ने बताया कि पीडब्ल्यूडी मंत्री ने पसंदीदा ठेकेदार को टेंडर दिलवाया, टेंडर दस्तावेज़ों में अनियमितता पाई गई और सरकार ने जांच टीम का प्रस्ताव रखा।",
         "title": "राजस्थान- मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर्स में घोटाला: आरोप- तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा फर...",
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdUpUbWlUSThHMFpiS1pXamtKMk54TWVQTU5UblBCS1UtRlZvUV9PZk9PYlBSanFGNTZIUHBHajgtYkJneXNnMGlKd1I4bEdwOWQ5UnVBQ0QwU3A3SU5xQWR4NWV6a1Jvbk1NUnNUU1p6bFJ0VkVDc0plVXBIQ0VYbjF1bjYwbndWYzBsSjFHR05SQU50ZU1sLUdzSWxFR3RKOTJKdTFESGZ5ZHAzU0ktU2ljeGFDLW9yQnlwUnl6dnhwR3NNTFpoQ0x30gHPAUFVX3lxTFBKNzAwb2g1dEdtY29NT2lrY2hUdzFWVE1nLUM0N3hxbXlFT0JwdXJnUnlfMmdnOUxydDRHekxpOXlidDZlOXdPcXN1UUc3aUNxZ1NWQzV3TlBpZDNtVkdNZ0lDZ1E3c2JLZ0RsTXBJcm5hUkNCbmVPSnhqXzJRVEo5bjhrU0ZfYTVNc055S3Y4WWVzTlcyRjFYVjdQU1VVRmh3cnRwSW1fck1tSWx3NXZmSXN2am5sc2lKTUtGdjhfWWV0LW5IbjdybUl3a1plbw?oc=5",
         "when": "5 अक्टूबर, रात 2:59 बजे"
       }
     ],
     "started_at": "2026-10-05T00:53:27.351945+00:00",
-    "what_next": "जाँच टीम की रिपोर्ट के प्रस्तुत होने की तिथि और उसके बाद के कार्यवाही पर नज़र रखें।",
+    "what_next": "जांच टीम के गठन की औपचारिक घोषणा और उसकी कार्यवाही की रिपोर्ट पर नज़र रखें, जो अगले दो हफ्तों में सार्वजनिक होनी चाहिए।",
     "words": [
       "pwd",
       "आरोप",
@@ -382,7 +395,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-05T00:53:27.351945+00:00",
+    "fetched_at": "2026-10-05T01:15:55.514478+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -400,49 +413,75 @@
   "other_stories": [
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने रिपोर्ट किया कि एलएमबी में फूड इंस्पेक्टर बन कर्मचारियों को धमकाया गया।",
+      "summary": "हरियाणा में फूड इंस्पेक्टर पद के लिए कर्मचारियों को धमकाने की घटना उजागर हुई, जिससे एक युवक को हिरासत में लिया गया।",
       "title": "एलएमबी में फूड इंस्पेक्टर बन कर्मचारियों को धमकाया, शक हुआ तो खुली पोल; हरियाणा का युवक हिरासत में",
       "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPWmk1NjZUbXlXOVhvaWJ2cHEtLVhqYzgwNDl5UDRyTGk3eG5DXzdUNUxldkZlNjFJU0tvU2tvNndtak1GZ1h5RG11X1VFQXQxSXRwcGFyRlE4S0dxcXpPY1RMSWN3NWxaQTRMWElzMm84U09XbXlRVmxEbVFBdlNpVm9yejB1YnV4YzVRbXlQZ2Z1eXdzSy1DMFFBb0twZmV3U3VRTzhfdENpX2hwanlBWURwNlg4d2w3WEpibGpVOTZraWt2WnJFR0ZVQjl4ZXBPZGgteVVvSGVDaENNSkZhQ1VHYy0wTGNuYkNfREFGZEVFWFE4ZDgzSnk5SjZVdlJ5TXBLYTVjd3pNN1FzMGgwWVY2WXN6YTVTOE45dVB5OWhSZVctSG8xVDRUclg4bjhCTEVtadIBugJBVV95cUxOQlVudGdoMnpyQy1SN0ZIcTdSdk9KMEhraVZYTWpXcl9icGdpekdQLWxDWEt1Wksxb1NpX1VHdzV2S1RzQk9HMzNzS0EzVlROMEo5U2p5SzFPNzFua1hDOVB4aVQtYzNLSHhlTHBQNmlKdzV4LS1pdU9od3U3QzRZTjEteUNmSmxZRHUyRkhEUWdBcUVBT0lpZkgtQkZSdlBTMkhVazB3NHdwN2dfQlB0TDJ2OUMzNkh6X1BYZkFROTlRYUZxR1UteE13SGZ4OVVNV0V2ZUEwMzdCbUh1cXVFQm53UGJXLTFkUHhNSWdkWG1NcWpFWkRNcW5UZWtXM0VNT2R3R3hleENCR3pSQWV2OWt4T2lTSV9fWUgxNUU1NnoxM2xmcVNWLVVRZE1oZWQwTWRBUGRnZXhyZw?oc=5",
       "when": ""
     },
     {
+      "outlet": "दैनिक भास्कर",
+      "summary": "नेट-जेआरएफ में अतिथि शिक्षकों की मेरिट में धांधली का खुलासा, हाईकोर्ट ने शिक्षक को हटाने के बाद भी विवाद जारी।",
+      "title": "अतिथि शिक्षकों की मेरिट में धांधली : नेट-जेआरएफ में 10 की जगह बांटे 15-15 अंक, शिक्षक को हटाने पर हाईकोर्ट...",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNT2t6dTh6RWhoVUdJVEZYamRqaXVnVzVXX0NzTlFZeXNzVHZBb2x6cjZvZTdrUDNkSzE4MktkeXRZVWRsUlR1aGhXUGZYdGt4SkhWLUZnZDRKazIxaFlnR00tRURVS2hpWjMzMmh1YlhORmZua2UwenFsQWJEVDdQUzg1LV9uRGU0cmdzUHJxMTRadXZqTzFZalhMWkE5cnhCTmQ1LTJmN3U1RkJaUlVmM01mdzNwSUluVW9BRGdkS0JOMHNUeUUwaUc2MDRZS0tCel9HZkhKQXBMZTJHSUVOMjFpRV9VYkhLOU44UEZXSmJwdjFtVDhzN0M1SWoxdXhOcElUUzV2M1E4UTZt0gGSAkFVX3lxTFBPSDB6RjNZLTRVMFB5ZjJBUkNtTGFIT0RraEpJVFJJbTZhb1IxOXc1Tmd5SGR3U2tUUEVVQUhzYVAwQmNuZmJ6NjJLa2trM0pKWVNESVJuVXZDS2k5RVc4WDROT216dENUbFNvOHhoQXdUYkxyLUZuOUZldXgwTVNsVlEtMHM3YUlZOHA5X3dsMktjTTVoa1NjWDlPNkRmVEdxdTFCMGp2aHk1TEdxMkVVZlF1VnhJRWtOZ29FOVc0b1dzc1RhZXVtNWY5TVFPLVZIdDlPX0JFdzFEcjJzN2h1YmpoSkxjcDdqX3JnUTNPWHlNMWFrSVA2emVxbktBc0pvWm1MWG5fT0NkY0RIT19RUXc?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "",
-      "summary": "",
+      "summary": "पंचायत चुनाव में भाजपा को चुनौती देने की घोषणा, पूर्व मुख्यमंत्री अशोक गहलोत ने गांव के लोगों के समर्थन का उल्लेख किया।",
       "title": "राजस्थान के पंचायत चुनाव में गांव के लोग भाजपा को सबक सिखाएंगे – पूर्व मुख्यमंत्री अशोक गहलोत",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSEo4dkhEQWVwUkJDTGpBZDg2Sndwdm5aV0JNTXRaVXFGUzZXUlc0OGk3bkhlaVFPX3RHemJ6UlJaeFFvbnQ5NW5oRnBza1F0ZGJHZnUxazJYZUhJQThBVzdXT3V6RDZkcnRSVF9CbGU2OFBsbG5IQjhKZGZvWVRLU20tNUFFWUJqRGxNSnJkQ1NWUFhMQW8zQkhXMzlqY0RxZnQ3QkVRVV9MNVJ4NVBJVmw5VXVzdmtqcmFyN1VqLW5tZ0k?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने रिपोर्ट किया कि सरकारी अधिकारी पर हमला हुआ, लेकिन 10 दिन बाद भी कोई प्रगति नहीं।",
+      "summary": "जयपुर में सरकारी अधिकारी पर हमला, 10 दिन बाद भी पुलिस ने कोई कार्रवाई नहीं की, आरोपियों को लाठी-सरिए से मारने का आरोप।",
       "title": "जयपुर में सरकारी अधिकारी पर जानलेवा हमला: 10 दिन बाद भी पुलिस के हाथ खाली,बदमाशों ने लाठी-सरिए से किया था अ...",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQS0RvRThqTDhSTWwtVE12RVFmQVhmTnVGVEczSDV2Y3BJZWVFR1JHaWhNVTlmaUo1SmJsOWo2dmU0VHV5RjZReE9PeWd6VE9zYVlkQ2VsUXUtSVV3Uk9QMlhES0hCcGhubEtfaHpaMlN5YTVpWVhXZ1BOT0JwbkI0TWxvbWpEMjBqRVVxWVpjUnFqRm92ODVKZWItQlBSRTZnWWtKVmNKdDJlX05vc0ZRRTJWdTh5MzR2bmsxQ3hhZFVfVlQ3S0YwYlVn0gHPAUFVX3lxTFBQOFJxRDdreV82OE90RkRWWUo5MnNKdkZPb2VnRGxUQU9pYnFYdUluUkZzZGNGMTlWMERRX19BNUZkYTlRZjJqR0o0a3ZLQmtqeEtxdHhUQmh4US12aWUzUWUtVzJSZWNybzZiZmtOeVpwNTNrODM0Y25YRkl2NndoV1c5TDVnLVZyVW00VWlzaFd4YnJuSnUxRVNKZ1E4YVNuaGVnbThsTkkydG1SbW5yaWxDbExqdEROMF9ZVFlnY1pYcDJTdzN3UlRLMmk1cw?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने बताया कि एसीबी ने 15 हजार की घूस पकड़ी।",
+      "summary": "एसीबी ने 15 हजार रुपये की घूस लेने वाले को पकड़ा, आरोपी ने पेनल्टी के डर का हवाला दिया।",
       "title": "पेनल्टी का डर दिखा ~15 हजार घूस ली, एसीबी ने पकड़ा तो चिल्लाया... मुझे किडनी की बीमारी",
       "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPN1pQZWlYMFpiN3VmUVBjVE44M0t1U3cteWg4LUgwVVJvSHJ0ZmFxNHB5NnVFaFlxNjNaLS1GZ2JGVldMRWVycG1RS2R4TGVxUTl0RDdtcWVRdkczNUx5bTc4YnA3NFRnQVZKbXc0TDZvbDVoWGU2RF9Nam1zRTdxU3JfWEpubzV4UmNYTC1qZElOUk9taGNwSy1xX2U0UnRtckFYdzd5Ui1zeDEzNFoyYjdfRkFubU12VkswcmZ6aGlJSU1ROXgtT0xScU42SF83YWw2ZFpycEZmYWs1M2NiSzA3Nkl3TkJPYTljMVlMT0dSeXI1OWVtMnBVb3E3ZUdXb3ljQzk5M3MzNDBrU3JiNGR6X3Mtd1ZMOGdFcGlhZ9IBpAJBVV95cUxPcmM1dmF2a3Y1aW1HNU5qaVRDUEhySUZtYjE0Q3JoYVplX0RUY1FmUjRFQWxyRUFHS05raWsxbDhiMFB0ODg2Y0YyS2dmeUFReTFDdWdfMlJiRTFabFJsNDFmcXdrcnhDa2dmSEl6aTUtUlRSWkR4NUhFa1R4RGhYZ2tkUXg4MDBKYk1qSkNHak8yb1J0VlZlVVdrMGVCS3N6R1MxemdGOFNkMkxlSldTM3RmMGFvd05uc1lBUzRKQjNhbXpscXNYbE5rVnFoN0I4WEtNdXAtZG92SmdVSUp0MGJ5eXdFcVJVcWlRZmxjTmphVWhkT1BtdmtaRXJSTU96cDNXN0NSSmdGSDJQeExMRGJPN2s1eFdrWGR4RjJMZjZNc2s1?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
+      "outlet": "ईटीवी भारत",
       "summary": "",
-      "title": "संघर्षों से भरी हुई है राजस्थान यूथ कांग्रेस अध्यक्ष चुनाव जीतने वाले अभिषेक चौधरी की कहानी, जयपुर से लड़ चुके हैं विधानसभा चुनाव",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNYU1NeUF3T2xhSHpMZUZjNTZWSDA2cGw0a0ZlZ3VuemIxMGJWdWhET1FzNFZSd01Jc0JEOU95c0pESW1ZZ0tkTU9nTGtqdFV2akxJWE5weXpMWlFMV2xBQVZoN2xHMmN3OW5hUlNBWldsWTFXOWpianBMSUJvamJvdC1GenVlalZDbFBFTFNfRDUycWR1dDV2eERabVZfbTFaTnEzOVN4UHF5VVBRRmJFU3ExV004cUlhbHZSeG1sZw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने बताया कि हथियारबंद बदमाश को गिरफ्तार किया गया।",
-      "title": "जयपुर में हथियारबंद बदमाश गिरफ्तार: हरमाड़ा थाना पुलिस को सौंपा आरोपी, पिस्टल और देशी कट्टे के साथ चार जिंद...",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNODNNMF9tZ3JDTmJOeF92cGlBdG9ISjZGQ0ZlLWZtSkNYS2VwdGVQdXBTNEREYWdRMm1HNUF2RXM1eGx0d2JPb29jR2stYUY5Mm9lbVU0WHU0LUI4WnQ4ckFqcGJKWWZ4cGtZMnJiTlFrWFVyWmtOWFhBNTQzdHg1RUtEaWZUa0hvelpCQ3pEMDljZEEzaTZ6NlBtNTR6VGxfR2t6ZjhiX2wzdDFWdlNIVl9weVlkbzNKUENVdlpCazlacm1wX1E3U0t3Z9IB0AFBVV95cUxQNjRmOGgyNUpIaExvZUxWSDZ1M19fWmlYQ3plOURKdzAybDlQYm1uRmNLZHVhaDg1MnEyQWw2MjVPS1RMRVV4UFY4MGFCNFM3MnlWSnBXLXd4UVVabUVJN2JNZDlfaFh6a25yNUIya21yU1h1dmNuT3VrM0Z2ZzVLRDVWaXgzUm0wVElBTFBkSmY5cFVfdlB6V0dULWlPR3BiOVBQcE9XdU5FVVhOdWdhcnAyUmdLYjlmNEpWek5OS2FyZnBMRWJYdmdCV1lkRmIt?oc=5",
+      "title": "राजस्थान के छात्रों ने हमले के खिलाफ विरोध किया, एक शिक्षक को बर्खास्त किया गया और मामला दर्ज किया गया।",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOeFNZX2Zhb1laYkdpSXZDVGFMWVRBc1VyTTVaSW1pVkhETlQ3QmF3OGtVdWoydWpQRVVBaVowVnlaV0tEbmlHbndNUk04WS1abktsOXNxamgxQTBDWjFMWFNvbVA3WG1OUy1tcmhpSzNfMS1mb1NqTWpHbEFORXByU3lhc1cyT2ozS2owTjIxWDVWNi1JRFBYUTZSN2ZRTTlLaW4wcGl5enIzdTQ3SjZOSFF4VzhqZTJJU0E3NTNQandMNUZmUWoxV0VLMjbSAdIBQVVfeXFMUG9DRktPLWJmX0lXT0VLdUFfY2NDYlZ4SXo5WnY1Y3YtXzdySW85c3R1a18tenlhTGRuX2FDRGNieFJtQWs3YXBHdlNPX1c5Wmx0ZHdCeU5zdmlIdkxfX24yR0lELTdibEFyc3g1eHpwaFFyTEpMb2RFRzczaHgxbnhZbjIweU02QWhabGpnOGJiZUViTDZ1ajdzVjZRNDVOaXNIalduWXFqN2Q3Y0FkNldnbXBvdUpBMXNYSnhWY05MZWJKeDRHWTIwdkdWOTExb1RB?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-05T01:15:55.514478+00:00",
+      "calls": 4,
+      "lead": "राज्य के पीडब्ल्यूडी मंत्री पर मेडिकल कॉलेज टेंडर घोटाले का आरोप, जांच टीम का प्रस्ताव",
+      "lead_id": "4133a0f54d23",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “राज्य सरकार ने मेडिकल कॉलेजों की बिल्डिंग निर्माण टेंडर में अनियमितता उजागर करने के बाद विशेष जांच टीम गठित करने का…”",
+          "sentence": "राज्य सरकार ने मेडिकल कॉलेजों की बिल्डिंग निर्माण टेंडर में अनियमितता उजागर करने के बाद विशेष जांच टीम गठित करने का प्रस्ताव रखा है।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 173,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.4,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "राजस्थान- मेडिकल कॉलेजों की बिल्डिंग निर्माण के टेंडर्स में घोटाला: आरोप- तत्कालीन PWD…"
+      ]
+    },
     {
       "at": "2026-10-05T00:53:27.351945+00:00",
       "calls": 4,
@@ -2080,6 +2119,7 @@
     "2f287ebf0471": "2026-09-30T06:39:50.290925+00:00",
     "2f3ea3083203": "2026-10-03T01:10:01.462453+00:00",
     "2f4a1d0917c0": "2026-09-29T08:24:31.267744+00:00",
+    "2f5831f92d70": "2026-10-05T01:15:55.514478+00:00",
     "2f5b1e308da7": "2026-10-02T06:09:54.956833+00:00",
     "2f5e1864f1f2": "2026-10-01T15:39:19.830367+00:00",
     "2f786ef17dc2": "2026-10-04T10:04:46.421806+00:00",
@@ -2118,6 +2158,7 @@
     "320775b0f343": "2026-10-03T12:29:16.142438+00:00",
     "3208e325ad46": "2026-10-02T06:09:54.956833+00:00",
     "3212c582d303": "2026-10-01T13:06:10.166121+00:00",
+    "3216e871f8f9": "2026-10-05T01:15:55.514478+00:00",
     "321d1ed32621": "2026-10-03T06:32:40.059006+00:00",
     "321f2d230ca1": "2026-09-29T08:24:31.267744+00:00",
     "3220bb1257bf": "2026-09-29T20:43:52.548484+00:00",
@@ -2368,6 +2409,7 @@
     "499476bf8efc": "2026-09-29T08:24:31.267744+00:00",
     "49a887935471": "2026-09-28T15:22:55.074231+00:00",
     "49a9198087f3": "2026-09-30T13:38:46.988927+00:00",
+    "49b72ff7eda1": "2026-10-05T01:15:55.514478+00:00",
     "49cf1c79e1d1": "2026-09-30T13:38:46.988927+00:00",
     "49dd12dbf464": "2026-10-03T17:14:06.263516+00:00",
     "49e51ffa15a1": "2026-09-29T15:45:47.161546+00:00",
@@ -2880,6 +2922,7 @@
     "74899dcb7427": "2026-10-03T12:42:52.972843+00:00",
     "7491c1bb9574": "2026-10-01T13:06:10.166121+00:00",
     "74b78e5571cf": "2026-10-01T01:32:36.778406+00:00",
+    "74bd6fbdab76": "2026-10-05T01:15:55.514478+00:00",
     "74c009447a34": "2026-10-03T17:14:06.263516+00:00",
     "74c9b6d11b6f": "2026-10-03T12:29:16.142438+00:00",
     "74de49447695": "2026-09-29T15:45:47.161546+00:00",
@@ -3371,6 +3414,7 @@
     "9f3d6ebb41ed": "2026-10-03T07:04:59.957185+00:00",
     "9f48a5a1a0c6": "2026-10-03T06:32:40.059006+00:00",
     "9f49330198f8": "2026-09-30T13:38:46.988927+00:00",
+    "9f6f1883d45b": "2026-10-05T01:15:55.514478+00:00",
     "9f74a4bc0292": "2026-10-02T06:09:54.956833+00:00",
     "9f7e25c9d06d": "2026-10-02T02:14:58.994255+00:00",
     "9f9ccbe40757": "2026-10-01T13:06:10.166121+00:00",
@@ -4342,6 +4386,7 @@
     "ec3d0776a2c0": "2026-09-28T15:22:55.074231+00:00",
     "ec3eabb5e67f": "2026-10-02T13:08:34.606799+00:00",
     "ec4866ff899a": "2026-09-30T06:39:50.290925+00:00",
+    "ec75c8bafad4": "2026-10-05T01:15:55.514478+00:00",
     "ec7a25711119": "2026-09-30T13:38:46.988927+00:00",
     "ec7f85c43e2c": "2026-10-03T12:29:16.142438+00:00",
     "ecb1d48a7524": "2026-10-02T09:40:51.432590+00:00",

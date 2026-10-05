@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-05T06:58:33.680501+00:00",
-  "feed_hash": "46d2ade1d5fed1fe",
+  "checked_at": "2026-10-05T07:40:24.388699+00:00",
+  "feed_hash": "4c56b209046210d3",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 314,
+      "ok": 315,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 368,
+      "ok": 369,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 368,
+      "ok": 369,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 368,
+      "ok": 369,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 314,
+      "ok": 315,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 310,
+      "ok": 311,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 314,
+      "ok": 315,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T06:58:33.681180+00:00",
+      "last_ok": "2026-10-05T07:40:24.389429+00:00",
       "note": "",
-      "ok": 619,
+      "ok": 620,
       "streak": 0
     },
     "zee-raj": {
@@ -283,104 +283,97 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-05T06:58:33.680501+00:00",
+  "generated_at": "2026-10-05T07:40:24.388699+00:00",
   "last_snapshot_date": "2026-10-04",
   "lead": {
     "accountability_questions": [
-      "क्या नगर निगम इस भूख हड़ताल के दौरान सार्वजनिक व्यवस्था की सुरक्षा के लिए विशेष उपाय करेगा?",
-      "क्या पुलिस आयुक्तालय इस विरोध को नियंत्रित करने के लिए तैयार है और किस प्रोटोकॉल का पालन करेगा?",
-      "क्या संबंधित विभाग इस विधायक के असंतोष के कारणों की जाँच करेगा और जवाबदेही तय करेगा?"
+      "क्या जेडीए ने इस बुलडोजर कार्रवाई के लिए आवश्यक अनुमति प्राप्त की थी?",
+      "नगर निगम ने अतिक्रमण हटाने की योजना को सार्वजनिक रूप से कब और कैसे सूचित किया?",
+      "पुलिस आयुक्तालय ने इस कार्रवाई के दौरान सुरक्षा और सार्वजनिक व्यवस्था की निगरानी कैसे की?",
+      "क्या प्रभावित व्यापारियों को क्षतिपूर्ति के लिए कोई प्रक्रिया शुरू की गई है?"
     ],
     "against_state": true,
-    "analysis": "भाजपा विधायक कालू सिंह ने केंद्रीय राज्यमंत्री के घर के सामने भूख हड़ताल का इरादा जताया, जबकि वही विधायक अपनी ही सरकार से नाराज़गी व्यक्त कर रहे हैं। दोनों स्रोतों में बताया गया कि यह कदम सरकार की नीतियों और कार्यों से असंतोष के कारण है। कांग्रेस ने इस पर सवाल उठाए हैं, जिससे राजनीतिक तनाव बढ़ा है। अब यह देखना बाकी है कि प्रशासन इस विरोध को कैसे संभालता है और क्या कोई सुरक्षा या सार्वजनिक व्यवस्था संबंधी उपाय किए जाते हैं।",
-    "beat": "citizen_demand",
+    "analysis": "5 अक्टूबर 2026 को दोपहर में जेडीए ने न्यू सांगानेर रोड के विस्तार के तहत 60 मकान‑दुकानों पर बुलडोजर चलाया, जैसा कि Hindustan और नवभारत टाइम्स ने रिपोर्ट किया। दोनों स्रोतों में बताया गया कि कार्रवाई में फुटपाथ, सीढ़ियों और थड़ी सहित कई सार्वजनिक स्थानों को भी प्रभावित किया गया। स्थानीय व्यापारियों ने अचानक ध्वस्त होने से आर्थिक नुकसान का हवाला दिया, जबकि जेडीए ने कहा कि यह अतिक्रमण हटाने के लिए आवश्यक था। अब तक कोई आधिकारिक अनुमति या सार्वजनिक सूचना नहीं मिली, जिससे प्रशासनिक प्रक्रिया और पुलिस की निगरानी पर सवाल उठे हैं। इस घटना पर नगर निगम, जेडीए और पुलिस आयुक्तालय की जिम्मेदारी स्पष्ट करने की आवश्यकता है।",
+    "beat": "bulldozer",
     "developments": [
       {
-        "at": "2026-10-04T13:45:52+00:00",
-        "date_label": "4 अक्टूबर, शाम 7:15 बजे",
-        "key": "bf1875404838",
+        "at": "2026-10-05T07:33:39+00:00",
+        "date_label": "5 अक्टूबर, दोपहर 1:03 बजे",
+        "key": "d826d722b282",
         "source_hi": "",
-        "text": "भाजपा विधायक ने केंद्रीय राज्यमंत्री के घर के सामने भूख हड़ताल का इरादा सार्वजनिक किया, कांग्रेस ने सवाल उठाए।"
+        "text": "स्थानीय व्यापारियों ने ध्वस्त संपत्तियों के नुकसान की भरपाई की मांग की"
       },
       {
-        "at": "2026-10-04T10:19:05+00:00",
-        "date_label": "4 अक्टूबर, दोपहर 3:49 बजे",
-        "key": "6477c6e62e9d",
-        "source_hi": "पत्रिका",
-        "text": "उमंग सिंघार ने भाजपा विधायक की असंतोष की बात को उजागर किया।"
+        "at": "2026-10-05T06:34:29+00:00",
+        "date_label": "5 अक्टूबर, दोपहर 12:04 बजे",
+        "key": "9408c65d616c",
+        "source_hi": "नवभारत टाइम्स",
+        "text": "नवभारत टाइम्स ने बताया कि बुलडोजर ने थड़ी और फुटपाथ तक सब कुछ ध्वस्त कर दिया"
       }
     ],
     "general": false,
-    "headline": "भूख हड़ताल की घोषणा पर भाजपा विधायक और केंद्रीय राज्यमंत्री के घर के सामने सरकार को जवाबदेह ठहराने की मांग",
-    "id": "f85f326f6710",
+    "headline": "जेडीए के बुलडोजर ने न्यू सांगानेर रोड पर 60 मकान‑दुकानों को ध्वस्त किया, जवाबदेही की मांग बढ़ी",
+    "id": "4b1dab00f1ad",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "भाजपा विधायक कालू सिंह ने केंद्रीय राज्यमंत्री के घर के सामने भूख हड़ताल करने की घोषणा की।"
+        "text": "जेडीए ने न्यू सांगानेर रोड पर 60 मकान‑दुकानों को ध्वस्त किया"
       },
       {
         "evidence_ids": [
           1
         ],
-        "text": "उमंग सिंघार ने कहा कि विधायक अपनी ही सरकार से परेशान हैं और भूख हड़ताल करेंगे।"
+        "text": "बुलडोजर कार्रवाई में फुटपाथ, सीढ़ियों और थड़ी सहित कई सार्वजनिक स्थान शामिल थे"
       },
       {
         "evidence_ids": [
-          0
+          0,
+          1
         ],
-        "text": "कांग्रेस ने इस कदम पर सवाल उठाए हैं।"
+        "text": "जेडीए ने अतिक्रमण हटाने को कारण बताया, लेकिन कोई सार्वजनिक अनुमति दस्तावेज़ नहीं मिला"
       }
     ],
-    "newest_evidence_at": "2026-10-04T13:45:52+00:00",
-    "severity": 4,
+    "newest_evidence_at": "2026-10-05T07:33:39+00:00",
+    "severity": 7,
     "sources": [
       {
         "outlet": "",
-        "summary": "भाजपा विधायक ने केंद्रीय राज्यमंत्री के घर के सामने भूख हड़ताल का इरादा जताया, कांग्रेस ने इस पर सवाल उठाए।",
-        "title": "अपनी ही सरकार से नाराज भाजपा विधायक कालू सिंह, केंद्रीय राज्यमंत्री के घर के सामने करेंगे भूख हड़ताल, कांग्रेस ने उठाए सवाल",
-        "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQUVFmVVI0SERyTkdHbFhLOUVXaDdpUER3MWtFMzdKQ3VwaVFhcVFKRThoamxtQXhGVlNfU0g5Tk1PNmhjSUFiWDJCZWhLSFduVzN2czhkTXpqanFRWWMwd0pvWUZPRVhidU9JSVZ3U1FYclU2NTJtQkdfV09FVVJMejh1cnM5c09OUnRBNTl5X3VfekdsYkNMZVU0dGw3NDZSOHhjblJaMF84UnZDLXVPNG5pSUtncDJMSHpJdXRBWnVNUmwxdmRBT09HcVlGeGZYaWUxN1FWMHlKbjVGUG1tellEcWlvLUJJbEs4aTlZaHpkNjRhSkNZ0gH3AUFVX3lxTFBRUWZVUjRIRHJOR0dsWEs5RVdoN2lQRHcxa0UzN0pDdXBpUWFxUUpFOGhqbG1BeEZWU19TSDlOTU82aGNJQWJYMkJlaEtIV25XM3ZzOGRNempqcVFZYzB3Sm9ZRk9FWGJ1T0lJVndTUVhyVTY1Mm1CR19XT0VVUkx6OHVyczlzT05SdEE1OXlfdV96R2xiQ0xlVTR0bDc0NlI4eGNuUlowXzhSdkMtdU80bmlJS2dwMkxIekl1dEFadU1SbDF2ZEFPT0dxWUZ4ZlhpZTE3UVYweUpuNUZQbW16WURxaW8tQklsSzhpOVloemQ2NGFKQ1k?oc=5",
-        "when": "4 अक्टूबर, शाम 7:15 बजे"
+        "summary": "",
+        "title": "जयपुर में 60 मकान‑दुकानों पर चला जेडीए का बुलडोजर",
+        "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxORTNOeXBMZ1dxWnA1Y3ZLeXoyVnFKRGJmN1VhSUxRQ1ZzeGNnMFVPSzJoUXViUTdaT3NmYnc5MFZ0RUZjN3FHRUlRajhLQ1QtZEpRNFZsazdBM2dZY1hsZ1ZsQkUxVkVpZkFUci1EV0lwcjVQenpZd1l0cDBJNGlnSXdsdU5EQ2JmTVZpbzVwVXdtQmhUODhVMHd4M2lHNDR2MTItZ3dDM2NpQzFWMy1vakR2Zld4Z1BubDJnZDVjZlpTTlVFTlpNazVrUVJKdXZFYTgxa2FJUlBmeC1oRkNXZFhBOGVOa0pBc09WREpqd1pSMC0tVWdqUGpJLXJkOEpxMmN5RmEtdDlrY1RaclEyUNIBlgJBVV95cUxQMjA5YlJXczIwWnVkR3BSNmxhbTNuc0pKa0lveC1kUWdFQXhhempkZ2NtaDFTYlJHQThLRnZsRTVnanJ1UUlmSXBkVWdJc2U3b2RfN1NKbGl2cGJBaDNBWVlISDVNS3ZiU3R6UnQzSmlrWVp4NXZkNWhKM1ZwU3dqMEdZMHp4Tjd1dWFaZ0JsdVhLNnhkUkN1ZVE3OVlTLW1pQWhYMDk2cXI3N0xYWUZDeG9WOFlfZGQ2cW9OZERXWFlNMVk3OXVmcjFtSEhUSzBfYWJBRE11cDFhUk1vT054RVVCQnBpTmRYQlRhOHh6VVM4UDVEMTh4M3c0TTFCdUdWZzFBR3Bra1N5ZHR0V3V1Zk1GQ0VXdw?oc=5",
+        "when": "5 अक्टूबर, दोपहर 1:03 बजे"
       },
       {
-        "outlet": "पत्रिका",
-        "summary": "उमंग सिंघार ने बताया कि विधायक अपनी सरकार से असंतुष्ट हैं और भूख हड़ताल करेंगे।",
-        "title": "उमंग सिंघार बोले- अपनी ही सरकार से परेशान भाजपा विधायक, केंद्रीय मंत्री के बंगले के बाहर करेंगे भूख हड़ताल",
-        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZ0xBRDJEb1NRQmJkN210eDh2TUFDZ3F5VDQ3MXNrQ00zMVZ0d2lmWVN0QmNPa1diQnhNdGlnUGl1V0hYR2JHemxzdzZ1X0VTUGd6VFZvMHd0T2R1UGVrVHhkM3NFaDdyc1FiT2pOREsyZnp0UlpCWVZRdlVra2Nfb0ZRVHdscndMX3FfOER6dXpldnZCTy1QOEM4LXNoTlVjYVB2bm43RlRKOW9janY2Z3JCVFAzbDhSalpOUUp2RncyanFHQmF0TNIBzgFBVV95cUxNYURWWk95OEtsWVZmYTlvQW5teURLOGtMd2xvOTd1RW9BblpQOWRkSmlEcTlKbWhnWURIN3VXYXZndjQxN1hKZDRaako1M1VZMFpUM0xKMjlpNnlZbWZXbjVwMlkzeGwxbVNTTDJSbkVud3dZZWxGZzBZR0xCT1NDSjJaY045QUlOYV9yT25YUjlULW5Pb1FGMHFLYWJYdTNCOXd5Qkt1ZkoxYlZlaDk5WjBhLUdpbGJYQU83cDZOekc0dV8zeWtZd0VtT0RNUQ?oc=5",
-        "when": "4 अक्टूबर, दोपहर 3:49 बजे"
+        "outlet": "नवभारत टाइम्स",
+        "summary": "नवभारत टाइम्स ने रिपोर्ट किया कि बुलडोजर ने थड़ी, फुटपाथ और सीढ़ियों सहित 250 दुकानों को प्रभावित किया।",
+        "title": "सोडाला से गुर्जर की थड़ी तक जेडीए का बुलडोजर एक्शन, 250 दुकानों पर चला पीला पंजा, फुटपाथ से सीढ़ियों तक सब जमींदोज",
+        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPUFlPU050YkcxeTdIUDlKT3RLQkJmLTBhZnE4U2RueXBNaUVJSkV2YjJNemI4SUhFc2pkZ3FPUjFXYmRPdnU5SnVHd0pLWHlrRDdVMXlNYnUzSUkyZ1BRRXNyM0dhT0FkYmhWMkZzVHhFUjFfc1d0RGM0blRhQ004LXJEaHhJeV9kZEoxRTFVTy1aUUJVS1lKMEZobU9PZTNNeF9ka3JTSUdweklndGY0bzVtNlNtT20tXzdhVEhic1ZBODBMWUZhdFVrOVpzemRKR1EtVnowcWN4RllBc3A5b2JxTXpOTXlfYS1palNLTdIB9AFBVV95cUxPWTJNcHk1VEhCZjNtN0FiYVVOZGhONmJHMlVfSG1ZTF8wcFF1eWlIX0dYZjlJMEpnVUZrTXNIUTUyVVVONmRpeVRDdl9ZY1RDeGk3VloxSW5LejRPX0x6STUxaWdSSmRhbTFEOGkxczVlekxXUDR4Y1lnVG14RjZMUUJaSEIyb0h5QzlXSFJYWlk0TDRVTGlVRV9UczV4Mkw0dlFDY2RkYlUwUWZVSnlnNnlselFVdVpxMXpxajRfQWk0a1JGLVpHb3ZhaGpralJFVXpsTl9fbTV6Vk9HSXRRVW96N2x2VXhmUXoxX0xZb3dhR05n?oc=5",
+        "when": "5 अक्टूबर, दोपहर 12:04 बजे"
       }
     ],
-    "started_at": "2026-10-05T06:58:33.680501+00:00",
-    "what_next": "आगे के कदमों में 6 अक्टूबर 2026 को संभावित भूख हड़ताल की तिथि और पुलिस आयुक्तालय की तैयारियों की रिपोर्ट पर नज़र रखनी होगी।",
+    "started_at": "2026-10-05T07:40:24.388699+00:00",
+    "what_next": "आगामी सप्ताह में जेडीए की कार्यवाही पर नगर निगम की रिपोर्ट और पुलिस आयुक्तालय की जांच परिणामों पर नज़र रखें।",
     "words": [
-      "अपनी",
-      "उठाए",
-      "उमंग",
-      "करेंगे",
-      "कांग्रेस",
-      "कालू",
-      "केंद्रीय",
-      "नाराज",
-      "परेशान",
-      "बंगले",
-      "बाहर",
-      "बोले",
-      "भाजपा",
-      "भूख",
-      "मंत्री",
-      "राज्यमंत्री",
-      "विधायक",
-      "सरकार",
-      "सवाल",
-      "सामने",
-      "सिंघार",
-      "सिंह",
-      "हड़ताल"
+      "jda",
+      "एक्शन",
+      "गुर्जर",
+      "चला",
+      "जमींदोज",
+      "थड़ी",
+      "दुकानों",
+      "पंजा",
+      "पीला",
+      "फुटपाथ",
+      "बुलडोजर",
+      "मकान",
+      "सीढ़ियों",
+      "सोडाला"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-05T06:58:33.680501+00:00",
+    "fetched_at": "2026-10-05T07:40:24.388699+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -397,50 +390,49 @@
   },
   "other_stories": [
     {
-      "outlet": "पत्रिका",
-      "summary": "जयपुर में रील्स के प्रति बढ़ती लोकप्रियता और नियम उल्लंघन पर पुलिस की कार्रवाई।",
-      "title": "चाहिए थे लाइक्स, लेकिन खुल गया लॉकअप का रास्ता; जयपुर में रील्स के लिए बढ़ा क्रेज, नियम तोड़ने पर पुलिस कर रही कार्रवाई",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNR3hRdzBjeHJ2SlRGam5Vc1RNbGE3amJONVdJblRvRlFsdWY1ZjhXM1FuLXA1Z2xlRC1TdFc5aWJRbmRxLVBzbFQycE9HN2NwTEx6ZHpFLV9WMXRqX2U2VjJacGNPY2txbG1JWThTTGZBTFo3dzN6Q0lIUEhvVjBBaHd1Z084am0tSFM4d0FXNmJXZ3k5SEo4aFdEQTh1UdIBowFBVV95cUxQNzYzM0FadEhxc3pNb010Y3piY3FGMzRHV2FOWmxmRFR0NHdGZ0F0TTlpTUM0SjQ5MTM0QXlYdTQzX1cwVkNlS3dzZk40c1BRYldwMHpGRHBReFo4MWhQdjItVm5haVdQcElMSjBWSmJXNG1sZHVFU1pPRjEzRHNCcEpMTjEwNWtJbU9vSEN4Z2plMlJESUlEYmRNaG9EYjZyNU5z?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "",
       "summary": "",
-      "title": "राजस्थान उच्च न्यायालय ने पाँच आरोपियों को जमानत नहीं दी।",
-      "url": "https://www.livelaw.in/high-court/rajasthan-high-court/rajasthan-high-court-denies-bail-accused-tailor-kanhaiya-lal-udaipur-murder-case-553060",
+      "title": "समाचारजगत ने बताया कि जेडीए ने 50 से अधिक मकान‑दुकानों को ध्वस्त किया।",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU0t4enVHNGFKWG8wWEQxS2YzdEhYMlNUTHk0S3o0d1NGRHo3NWFrbC1Hd3RUd1lkVHkyUEstMkRvTHR4Yk9RcWRSRFNZVThBdUp3ME1mOHZBWTE2LVBMelpYZVV5VGlIZzRZVG1WdXpEUEZuTkZUYkV0VExSczVKOTRrSzV1NjJNcFl0MFBhUFA5M3JBT3VwTUNLMV82N2xaUkR3Q2V4M2R4bzBNUkVXbWFhcndEMmNYbW40bmk0d19ZUlgzbXJRaV84RHZERGNjZWJaMk40dlpQbV9LeEd6Q0lnc1JkX3hWODFJ?oc=5",
       "when": ""
     },
     {
       "outlet": "फ़र्स्ट इंडिया न्यूज़",
-      "summary": "जेडीए ने न्यू सांगानेर रोड पर अतिक्रमण हटाने के लिए दो घंटे की कार्रवाई की।",
+      "summary": "फ़र्स्ट इंडिया न्यूज़ ने 2 घंटे की बुलडोजर कार्रवाई की रिपोर्ट दी।",
       "title": "न्यू सांगानेर रोड पर जेडीए की ‘2 घंटे’ की कार्रवाई, कोर्ट में पालना रिपोर्ट से पहले आज जेडीए ने शुरू किया अतिक्रमण हटाओ अभियान",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOM2dJNHNjbG1FaGV0b19jVWhyMnhheTJMZUYtWjRiWjdILXhxemt4SkpwelNjV0FxRFU4Y0phcnZycWU1bkVORm9ZN2wxa05BMURVN29aMTAyQ2pGN0pqYjlyT2lhRzBxejBUd1h0ZzIyQlp2cTM5YVBjYWdET2tXTjJnZHo3YTE2?oc=5",
       "when": ""
     },
     {
-      "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-      "summary": "जेडीए ने 160 फीट चौड़ीकरण के लिए निर्माण हटाने की कार्रवाई की, व्यापारी मुआवजे की मांग कर रहे हैं।",
-      "title": "जयपुर: न्यू सांगानेर रोड पर जेडीए का बुलडोजर; 160 फीट सड़क चौड़ीकरण के लिए निर्माण हटाने की कार्रवाई",
-      "url": "https://www.amarujala.com/rajasthan/jaipur/jda-bulldozers-roll-on-jaipur-s-new-sanganer-road-250-properties-face-action-2026-10-05",
-      "when": ""
-    },
-    {
-      "outlet": "द प्रिंट",
-      "summary": "",
-      "title": "अधिकारी व्यापारियों के विरोध के बीच अवैध अतिक्रमण हटाते रहे।",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVHNwN2lsaHdnbmdKdXVZbExXcGpDTzVCOXVyUDFVODd0VkJrUVJPR09TRlk5cmUxM092N01JNTI5NVhXYjd6ZUJZamhWWkstSEhDUmNidEkxQTkyRk1ycFhZX0E1Ym5VZ0V5bW43TkdmTlRZRXBmbEJQanFCb1psOWtXZVFPUWtaNDIwSnN5UDMtSmgyOXlmUUFRSkRwamVxVHFrZkhKRdIBrAFBVV95cUxQelRzeEhoWWhmNWR0S3lrMzQyODVQMk16TEJlRmVLc1RCZndsWU43SktiMzBUeXYzcjdKa09NTnZEMFJVVnlxOHZPMy12ZnVtUEdSVG1BaDR0a2FISTU5eW9qeVNLRVBoOG5fdlkyRmxZV1R6cGRWc2lCRFpRdEQ0N0pTTnhsTVBDQWRiSEEtQno1ZVlWTHFDTVh2dkFfME1ZZFJQcTk4V1JNQzI4?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "एलएमबी में फूड इंस्पेक्टर बन कर्मचारियों को धमकाने की खुली पोल सामने आई।",
-      "title": "एलएमबी में फूड इंस्पेक्टर बन कर्मचारियों को धमकाया, शक हुआ तो खुली पोल; हरियाणा का युवक हिरासत में",
-      "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPWmk1NjZUbXlXOVhvaWJ2cHEtLVhqYzgwNDl5UDRyTGk3eG5DXzdUNUxldkZlNjFJU0tvU2tvNndtak1GZ1h5RG11X1VFQXQxSXRwcGFyRlE4S0dxcXpPY1RMSWN3NWxaQTRMWElzMm84U09XbXlRVmxEbVFBdlNpVm9yejB1YnV4YzVRbXlQZ2Z1eXdzSy1DMFFBb0twZmV3U3VRTzhfdENpX2hwanlBWURwNlg4d2w3WEpibGpVOTZraWt2WnJFR0ZVQjl4ZXBPZGgteVVvSGVDaENNSkZhQ1VHYy0wTGNuYkNfREFGZEVFWFE4ZDgzSnk5SjZVdlJ5TXBLYTVjd3pNN1FzMGgwWVY2WXN6YTVTOE45dVB5OWhSZVctSG8xVDRUclg4bjhCTEVtadIBugJBVV95cUxOQlVudGdoMnpyQy1SN0ZIcTdSdk9KMEhraVZYTWpXcl9icGdpekdQLWxDWEt1Wksxb1NpX1VHdzV2S1RzQk9HMzNzS0EzVlROMEo5U2p5SzFPNzFua1hDOVB4aVQtYzNLSHhlTHBQNmlKdzV4LS1pdU9od3U3QzRZTjEteUNmSmxZRHUyRkhEUWdBcUVBT0lpZkgtQkZSdlBTMkhVazB3NHdwN2dfQlB0TDJ2OUMzNkh6X1BYZkFROTlRYUZxR1UteE13SGZ4OVVNV0V2ZUEwMzdCbUh1cXVFQm53UGJXLTFkUHhNSWdkWG1NcWpFWkRNcW5UZWtXM0VNT2R3R3hleENCR3pSQWV2OWt4T2lTSV9fWUgxNUU1NnoxM2xmcVNWLVVRZE1oZWQwTWRBUGRnZXhyZw?oc=5",
+      "outlet": "एबीपी न्यूज़",
+      "summary": "एबीपी न्यूज़ ने आत्महत्या मामले की खबर दी।",
+      "title": "जयपुर में युवक ने की आत्महत्या, मौत से पहले वीडियो में पत्नी पर लगाए आरोप",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTkVQTy1tYS1xY3FsWHppZHlCdDB2ci1teWdkQzNXOTY3WmhOTmxfZThVbndBYWVnaXJlci1DTF9mZlBSOFI4czhxR29ERU4xQmhGTTlwY2MyQWtuaVhGV1NsMXRNaWFsWFJwZ2lNRHdkQmgzZVlwdFBOaEpITW15ZUJJSXBQWlVucHp4Q1BIeGlJUlJDV3J5ZkhDQzRrbGNjQXBucEpnREliVmg5clpvVDNRTlZaQ09ESm1YVDBQeW16RWxjRXNnZzUxc19KR2vSAc8BQVVfeXFMTk5FUE8tbWEtcWNxbFh6aWR5QnQwdnItbXlnZEMzVzk2N1poTk5sX2U4VW53QWFlZ2lyZXItQ0xfZmZQUjhSOHM4cUdvREVOMUJoRk05cGNjMkFrbmlYRldTbDF0TWlhbFhScGdpTUR3ZEJoM2VZcHRQTmhKSE1teWVCSUlwUFpVbnB6eENQSHhpSVJSQ1dyeWZIQ0M0a2xjY0FwbnBKZ0RJYlZoOXJab1QzUU5WWkNPREptWFQwUHltekVsY0VzZ2c1MXNfSkdr?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-05T07:40:24.388699+00:00",
+      "calls": 3,
+      "lead": "जेडीए के बुलडोजर ने न्यू सांगानेर रोड पर 60 मकान‑दुकानों को ध्वस्त किया, जवाबदेही की मांग…",
+      "lead_id": "4b1dab00f1ad",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 106,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.7,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "जयपुर में 60 मकान-दुकानों पर चला JDA का बुलडोजर"
+      ]
+    },
     {
       "at": "2026-10-05T06:58:33.680501+00:00",
       "calls": 3,
@@ -1823,6 +1815,7 @@
     "15bbe3b8c099": "2026-10-01T05:45:36.321337+00:00",
     "15e7fe97d88d": "2026-10-02T06:09:54.956833+00:00",
     "15e98241f85e": "2026-09-29T15:45:47.161546+00:00",
+    "16053d535fa9": "2026-10-05T07:40:24.388699+00:00",
     "16081f4455c9": "2026-10-03T01:25:03.190162+00:00",
     "1632deadca8e": "2026-10-03T20:11:00.785679+00:00",
     "1642013ea326": "2026-09-28T15:22:55.074231+00:00",
@@ -1904,8 +1897,10 @@
     "1b336642629a": "2026-10-01T15:39:19.830367+00:00",
     "1b57be6ffc77": "2026-10-01T18:51:40.719340+00:00",
     "1b64532f77e9": "2026-10-04T02:51:25.611592+00:00",
+    "1b66c5d02c34": "2026-10-05T07:40:24.388699+00:00",
     "1b6aa8b19cf7": "2026-09-30T06:39:50.290925+00:00",
     "1b6f67fc992d": "2026-09-28T21:57:02.022710+00:00",
+    "1b99997eebf5": "2026-10-05T07:40:24.388699+00:00",
     "1b9abcedd7b1": "2026-10-01T07:46:47.996632+00:00",
     "1ba1399a2df9": "2026-09-30T06:39:50.290925+00:00",
     "1bad7cecf1f0": "2026-10-04T02:51:25.611592+00:00",
@@ -2080,6 +2075,7 @@
     "2ade48599b49": "2026-10-02T13:08:34.606799+00:00",
     "2ae1922dd930": "2026-09-30T18:17:14.511847+00:00",
     "2af20fa2856e": "2026-10-02T09:40:51.432590+00:00",
+    "2b1d1f62b0e7": "2026-10-05T07:40:24.388699+00:00",
     "2b66036242e4": "2026-09-28T15:22:55.074231+00:00",
     "2b6eb9c5bbbb": "2026-09-30T13:38:46.988927+00:00",
     "2b780b6141bb": "2026-09-28T15:22:55.074231+00:00",
@@ -2087,6 +2083,7 @@
     "2b9d6fa6200d": "2026-09-30T18:17:14.511847+00:00",
     "2bc8e3be0b9b": "2026-10-04T15:29:53.353360+00:00",
     "2c0610ed6404": "2026-10-05T06:58:33.680501+00:00",
+    "2c1864749bba": "2026-10-05T07:40:24.388699+00:00",
     "2c2973bbca07": "2026-09-29T20:43:52.548484+00:00",
     "2c382d928029": "2026-09-29T01:53:48.801404+00:00",
     "2c44658178dd": "2026-09-28T21:57:02.022710+00:00",
@@ -2103,6 +2100,7 @@
     "2d0f9fc9d899": "2026-10-02T02:14:58.994255+00:00",
     "2d298098fa3d": "2026-10-04T21:19:24.284334+00:00",
     "2d34f9c4a283": "2026-10-02T21:18:33.954916+00:00",
+    "2d36536e62d7": "2026-10-05T07:40:24.388699+00:00",
     "2d48226b8b55": "2026-10-03T01:10:01.462453+00:00",
     "2d59af39beaf": "2026-09-28T15:22:55.074231+00:00",
     "2d7443d142e6": "2026-09-29T01:53:48.801404+00:00",
@@ -2198,6 +2196,7 @@
     "34ea84e35397": "2026-09-28T15:22:55.074231+00:00",
     "3507bda85ede": "2026-10-04T15:29:53.353360+00:00",
     "35093d29eed9": "2026-10-02T09:40:51.432590+00:00",
+    "353f8904d7eb": "2026-10-05T07:40:24.388699+00:00",
     "35425503cefd": "2026-10-01T20:30:50.624591+00:00",
     "35437e683036": "2026-09-30T18:17:14.511847+00:00",
     "3550422b4e7f": "2026-10-01T23:09:17.349929+00:00",
@@ -2222,6 +2221,7 @@
     "372470ec9ca1": "2026-10-01T23:09:17.349929+00:00",
     "373aecefaedd": "2026-10-03T06:32:40.059006+00:00",
     "373b58863fcc": "2026-09-28T15:22:55.074231+00:00",
+    "377452d7e8d4": "2026-10-05T07:40:24.388699+00:00",
     "379a4a4fb1b7": "2026-10-05T06:58:33.680501+00:00",
     "37b8851532a6": "2026-09-28T15:22:55.074231+00:00",
     "37db309f6af2": "2026-10-02T09:40:51.432590+00:00",
@@ -2467,10 +2467,12 @@
     "4cc369e58704": "2026-10-03T20:11:00.785679+00:00",
     "4cca25884fc1": "2026-09-29T08:24:31.267744+00:00",
     "4ccb93817432": "2026-10-03T12:29:16.142438+00:00",
+    "4cd532783ce1": "2026-10-05T07:40:24.388699+00:00",
     "4cf655822c4b": "2026-09-29T01:53:48.801404+00:00",
     "4cf69517a9f7": "2026-09-30T13:38:46.988927+00:00",
     "4d3a48531484": "2026-09-30T06:39:50.290925+00:00",
     "4d517ecb680f": "2026-10-03T20:11:00.785679+00:00",
+    "4da03aca4a84": "2026-10-05T07:40:24.388699+00:00",
     "4daf59a21b79": "2026-10-02T18:40:54.904146+00:00",
     "4dcdc151dea0": "2026-10-05T06:58:33.680501+00:00",
     "4e0ce7b46d9c": "2026-09-30T13:38:46.988927+00:00",
@@ -2483,6 +2485,7 @@
     "4e813162f5b9": "2026-09-29T01:53:48.801404+00:00",
     "4eab7e401832": "2026-09-29T15:45:47.161546+00:00",
     "4ebde0e2739d": "2026-09-30T00:23:38.563022+00:00",
+    "4f10dcc47501": "2026-10-05T07:40:24.388699+00:00",
     "4f12d9cdbaad": "2026-10-03T12:29:16.142438+00:00",
     "4f23085fd722": "2026-10-02T16:15:20.611995+00:00",
     "4f340a5848ad": "2026-09-29T15:45:47.161546+00:00",
@@ -2695,6 +2698,7 @@
     "61071e8ed21d": "2026-09-29T20:43:52.548484+00:00",
     "610769a71c83": "2026-10-03T12:29:16.142438+00:00",
     "610e6c7d7d6d": "2026-10-04T12:16:28.846715+00:00",
+    "612a291b2bba": "2026-10-05T07:40:24.388699+00:00",
     "612f8f9c596e": "2026-10-05T06:58:33.680501+00:00",
     "61333bed2b8d": "2026-09-28T15:22:55.074231+00:00",
     "613d0766ace3": "2026-09-30T18:17:14.511847+00:00",
@@ -2750,6 +2754,7 @@
     "64c670584383": "2026-09-30T18:17:14.511847+00:00",
     "64e01b0f8e5a": "2026-10-02T06:09:54.956833+00:00",
     "64fb64e72663": "2026-10-01T15:39:19.830367+00:00",
+    "650d2963bd28": "2026-10-05T07:40:24.388699+00:00",
     "6511e19f28cc": "2026-09-30T13:38:46.988927+00:00",
     "655a1ea6d887": "2026-09-30T13:38:46.988927+00:00",
     "6562c2878b11": "2026-09-28T15:22:55.074231+00:00",
@@ -2930,6 +2935,7 @@
     "7472fdc36ab5": "2026-10-04T18:47:05.177031+00:00",
     "7488ac926c95": "2026-09-29T08:24:31.267744+00:00",
     "74899dcb7427": "2026-10-03T12:42:52.972843+00:00",
+    "748a235b81d4": "2026-10-05T07:40:24.388699+00:00",
     "7491c1bb9574": "2026-10-01T13:06:10.166121+00:00",
     "74b78e5571cf": "2026-10-01T01:32:36.778406+00:00",
     "74bd6fbdab76": "2026-10-05T01:15:55.514478+00:00",
@@ -3032,6 +3038,7 @@
     "7d2e674c14c8": "2026-09-28T15:22:55.074231+00:00",
     "7d408a958959": "2026-10-04T18:47:05.177031+00:00",
     "7d51be06d9ea": "2026-10-01T13:06:10.166121+00:00",
+    "7d528c9f88f2": "2026-10-05T07:40:24.388699+00:00",
     "7d5796458572": "2026-09-28T15:22:55.074231+00:00",
     "7d7461b6eab4": "2026-09-28T15:22:55.074231+00:00",
     "7d75230eee87": "2026-10-05T06:58:33.680501+00:00",
@@ -3164,6 +3171,7 @@
     "88ffda28d85c": "2026-10-02T13:08:34.606799+00:00",
     "8940e938f97f": "2026-10-01T05:45:36.321337+00:00",
     "895a845f90fd": "2026-09-28T15:22:55.074231+00:00",
+    "898fc48e8bd2": "2026-10-05T07:40:24.388699+00:00",
     "89bd5e82b382": "2026-10-01T15:39:19.830367+00:00",
     "8a05f02d88de": "2026-10-04T10:04:46.421806+00:00",
     "8a0630d07cfa": "2026-09-29T01:53:48.801404+00:00",
@@ -3297,6 +3305,7 @@
     "9480d65f8cb0": "2026-10-01T13:06:10.166121+00:00",
     "94a9f78fa8a4": "2026-09-28T15:22:55.074231+00:00",
     "94baf6363576": "2026-09-29T15:45:47.161546+00:00",
+    "94bb0a8b69bf": "2026-10-05T07:40:24.388699+00:00",
     "94c312cff4ca": "2026-10-04T18:47:05.177031+00:00",
     "94f1c24bbc6d": "2026-10-04T12:16:28.846715+00:00",
     "951c7fab13a0": "2026-09-28T15:22:55.074231+00:00",
@@ -3445,6 +3454,7 @@
     "a0aa9208f967": "2026-10-02T18:40:54.904146+00:00",
     "a0aea34069ea": "2026-10-01T18:51:40.719340+00:00",
     "a0d2d3bcdd80": "2026-10-01T13:06:10.166121+00:00",
+    "a0fce4c89ba1": "2026-10-05T07:40:24.388699+00:00",
     "a11d6e5e0e8d": "2026-09-29T15:45:47.161546+00:00",
     "a11d6f851bfe": "2026-10-01T13:06:10.166121+00:00",
     "a120ee7dcdf8": "2026-10-04T05:46:18.407920+00:00",
@@ -3488,6 +3498,7 @@
     "a3e9d8597039": "2026-09-29T20:43:52.548484+00:00",
     "a3f4f2cf7133": "2026-10-02T09:40:51.432590+00:00",
     "a3fb82dc863b": "2026-10-03T17:35:54.744853+00:00",
+    "a3fbd52dbf1e": "2026-10-05T07:40:24.388699+00:00",
     "a412dd80af6e": "2026-09-28T15:22:55.074231+00:00",
     "a42791d58532": "2026-10-04T12:16:28.846715+00:00",
     "a47ff1702ad4": "2026-10-01T15:39:19.830367+00:00",
@@ -3634,6 +3645,7 @@
     "af214d4fc480": "2026-10-01T13:06:10.166121+00:00",
     "af341dd2fee8": "2026-10-03T17:14:06.263516+00:00",
     "af5a595d408f": "2026-10-03T12:29:16.142438+00:00",
+    "af6153af446f": "2026-10-05T07:40:24.388699+00:00",
     "af6b6531292e": "2026-10-05T06:58:33.680501+00:00",
     "af6e12da4205": "2026-10-02T18:40:54.904146+00:00",
     "af8ca00f4322": "2026-10-02T18:40:54.904146+00:00",
@@ -3862,6 +3874,7 @@
     "c17cd37583de": "2026-09-29T15:45:47.161546+00:00",
     "c1834f4a637a": "2026-09-30T19:14:49.176955+00:00",
     "c187952867b9": "2026-10-02T06:09:54.956833+00:00",
+    "c18900953a95": "2026-10-05T07:40:24.388699+00:00",
     "c18925d1199a": "2026-09-30T19:14:49.176955+00:00",
     "c19d044687e3": "2026-09-28T15:22:55.074231+00:00",
     "c1a56885b78b": "2026-10-01T13:06:10.166121+00:00",
@@ -3888,12 +3901,14 @@
     "c3bd70fc3e84": "2026-10-03T12:29:16.142438+00:00",
     "c3da65ae77a8": "2026-10-03T12:29:16.142438+00:00",
     "c3ef1cf81c7c": "2026-09-30T13:38:46.988927+00:00",
+    "c3f723ff585a": "2026-10-05T07:40:24.388699+00:00",
     "c404d104719c": "2026-10-05T06:58:33.680501+00:00",
     "c40c81924a51": "2026-10-02T21:18:33.954916+00:00",
     "c40e4b59e692": "2026-10-05T00:53:27.351945+00:00",
     "c4197e0235d8": "2026-09-30T13:38:46.988927+00:00",
     "c439142c2121": "2026-10-03T06:32:40.059006+00:00",
     "c44eecffbcd6": "2026-10-04T17:33:19.776128+00:00",
+    "c461121fd67b": "2026-10-05T07:40:24.388699+00:00",
     "c46e3ecf2286": "2026-09-30T13:38:46.988927+00:00",
     "c47738c026a2": "2026-09-30T19:14:49.176955+00:00",
     "c4bb26186943": "2026-10-01T13:06:10.166121+00:00",
@@ -4072,6 +4087,7 @@
     "d1a7edad6ac0": "2026-09-28T21:57:02.022710+00:00",
     "d1bb4297bf16": "2026-10-04T10:04:46.421806+00:00",
     "d1fb92a317f3": "2026-10-04T15:29:53.353360+00:00",
+    "d25bd5e1ee07": "2026-10-05T07:40:24.388699+00:00",
     "d278b81a3754": "2026-10-04T15:29:53.353360+00:00",
     "d289ae3ab371": "2026-10-01T05:45:36.321337+00:00",
     "d29c49faf1f2": "2026-09-28T15:22:55.074231+00:00",
@@ -4094,9 +4110,11 @@
     "d35125d17292": "2026-10-04T15:29:53.353360+00:00",
     "d35becc396a4": "2026-10-05T06:58:33.680501+00:00",
     "d362171d14b8": "2026-10-01T18:51:40.719340+00:00",
+    "d375672767ed": "2026-10-05T07:40:24.388699+00:00",
     "d3876d90d30a": "2026-09-29T15:45:47.161546+00:00",
     "d38ddddc55dd": "2026-09-30T18:17:14.511847+00:00",
     "d392fa161c6b": "2026-10-04T21:19:24.284334+00:00",
+    "d39ba142658e": "2026-10-05T07:40:24.388699+00:00",
     "d3a1d39a3f46": "2026-10-03T12:29:16.142438+00:00",
     "d3a8da4c3e4e": "2026-10-04T17:33:19.776128+00:00",
     "d3be8e30e436": "2026-10-04T10:04:46.421806+00:00",
@@ -4318,6 +4336,7 @@
     "e5ed1227697d": "2026-10-05T06:58:33.680501+00:00",
     "e5efb5d2a928": "2026-09-30T13:38:46.988927+00:00",
     "e5f9ec6da98a": "2026-09-29T15:45:47.161546+00:00",
+    "e60f222aa4fe": "2026-10-05T07:40:24.388699+00:00",
     "e61ec6a9959b": "2026-10-01T13:06:10.166121+00:00",
     "e625748eabb7": "2026-10-03T12:29:16.142438+00:00",
     "e62ec59b295f": "2026-09-30T13:38:46.988927+00:00",
@@ -4393,6 +4412,7 @@
     "eb13816634ab": "2026-09-30T00:23:38.563022+00:00",
     "eb1ae9582697": "2026-09-29T15:45:47.161546+00:00",
     "eb2c2a17efd4": "2026-09-30T18:17:14.511847+00:00",
+    "eb4daa82b961": "2026-10-05T07:40:24.388699+00:00",
     "eb5f839481a3": "2026-09-30T06:39:50.290925+00:00",
     "eb81cd99c910": "2026-10-02T18:40:54.904146+00:00",
     "eb8d049b8fd0": "2026-09-28T15:22:55.074231+00:00",
@@ -4416,6 +4436,7 @@
     "ecc3939fdc38": "2026-10-04T17:33:19.776128+00:00",
     "ecc50035b17a": "2026-10-01T05:45:36.321337+00:00",
     "ecf9b79986cd": "2026-10-04T02:51:25.611592+00:00",
+    "ed209b3d1f92": "2026-10-05T07:40:24.388699+00:00",
     "ed3d34e18c4b": "2026-09-28T15:22:55.074231+00:00",
     "ed715bd7de90": "2026-09-30T13:38:46.988927+00:00",
     "ed8c71ef5137": "2026-09-30T18:17:14.511847+00:00",
@@ -4560,6 +4581,7 @@
     "f87508536d15": "2026-09-30T13:38:46.988927+00:00",
     "f899675447fb": "2026-10-05T06:58:33.680501+00:00",
     "f8a541200e7f": "2026-09-30T13:38:46.988927+00:00",
+    "f8ad0207d565": "2026-10-05T07:40:24.388699+00:00",
     "f8bdced94956": "2026-10-02T16:15:20.611995+00:00",
     "f8ee556af5ed": "2026-10-02T13:08:34.606799+00:00",
     "f902cb4816dc": "2026-10-01T05:45:36.321337+00:00",
@@ -4638,6 +4660,56 @@
     "ffe51eda433c": "2026-10-04T10:04:46.421806+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "citizen_demand",
+      "developments": [
+        {
+          "at": "2026-10-04T13:45:52+00:00",
+          "date_label": "4 अक्टूबर, शाम 7:15 बजे",
+          "key": "bf1875404838",
+          "source_hi": "",
+          "text": "भाजपा विधायक ने केंद्रीय राज्यमंत्री के घर के सामने भूख हड़ताल का इरादा सार्वजनिक किया, कांग्रेस ने सवाल उठाए।"
+        },
+        {
+          "at": "2026-10-04T10:19:05+00:00",
+          "date_label": "4 अक्टूबर, दोपहर 3:49 बजे",
+          "key": "6477c6e62e9d",
+          "source_hi": "पत्रिका",
+          "text": "उमंग सिंघार ने भाजपा विधायक की असंतोष की बात को उजागर किया।"
+        }
+      ],
+      "headline": "भूख हड़ताल की घोषणा पर भाजपा विधायक और केंद्रीय राज्यमंत्री के घर के सामने सरकार को जवाबदेह ठहराने की मांग",
+      "id": "f85f326f6710",
+      "led_from": "2026-10-05T06:58:33.680501+00:00",
+      "led_to": "2026-10-05T07:40:24.388699+00:00",
+      "severity": 4,
+      "words": [
+        "अपनी",
+        "उठाए",
+        "उमंग",
+        "करेंगे",
+        "कांग्रेस",
+        "कालू",
+        "केंद्रीय",
+        "नाराज",
+        "परेशान",
+        "बंगले",
+        "बाहर",
+        "बोले",
+        "भाजपा",
+        "भूख",
+        "मंत्री",
+        "राज्यमंत्री",
+        "विधायक",
+        "सरकार",
+        "सवाल",
+        "सामने",
+        "सिंघार",
+        "सिंह",
+        "हड़ताल"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -4778,29 +4850,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-10-04T00:46:44+00:00",
-          "date_label": "4 अक्टूबर, सुबह 6:16 बजे",
-          "key": "7628445e4a57",
-          "source_hi": "दैनिक भास्कर",
-          "text": "दैनिक भास्कर ने बताया कि एएसआई ने 10 हजार घूस ली थी"
-        },
-        {
-          "at": "2026-10-02T05:55:48+00:00",
-          "date_label": "2 अक्टूबर, सुबह 11:25 बजे",
-          "key": "3399a10f4739",
-          "source_hi": "",
-          "text": "एएसआई को एसीबी ने रंगे हाथों पकड़कर गिरफ्तार किया"
-        },
-        {
-          "at": "2026-10-02T05:55:48+00:00",
-          "date_label": "2 अक्टूबर, सुबह 11:25 बजे",
-          "key": "52f50827b6f1",
-          "source_hi": "",
-          "text": "एसीबी ने एएसआई को गिरफ्तार कर हिरासत में ले लिया, आगे की पूछताछ जारी है"
-        }
-      ],
       "headline": "सांगानेर थाने के एएसआई पर 10 हजार की घूस लेने का मामला एसीबी ने रंगे हाथों पकड़ा",
       "id": "ba2f65766ada",
       "led_from": "2026-10-04T02:51:25.611592+00:00",

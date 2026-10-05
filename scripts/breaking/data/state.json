@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-05T15:57:54.478083+00:00",
-  "feed_hash": "f540db19728482f9",
+  "checked_at": "2026-10-05T16:23:39.447333+00:00",
+  "feed_hash": "ed96921db2d0622e",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 316,
+      "ok": 317,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 370,
+      "ok": 371,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 370,
+      "ok": 371,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 370,
+      "ok": 371,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 316,
+      "ok": 317,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 312,
+      "ok": 313,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 316,
+      "ok": 317,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-05T15:57:54.478526+00:00",
+      "last_ok": "2026-10-05T16:23:39.447792+00:00",
       "note": "",
-      "ok": 621,
+      "ok": 622,
       "streak": 0
     },
     "zee-raj": {
@@ -283,98 +283,97 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-05T15:57:54.478083+00:00",
+  "generated_at": "2026-10-05T16:23:39.447333+00:00",
   "last_snapshot_date": "2026-10-05",
   "lead": {
     "accountability_questions": [
-      "नगर निगम के आवास योजना विभाग को इस भ्रष्टाचार को रोकने के लिए क्या कदम उठाने चाहिए?",
-      "एसीबी द्वारा इस मामले में आगे की जांच में कौन-कौन से अधिकारी शामिल होंगे?",
-      "फरार हुए नरेश वर्मा को पकड़ने के लिए कौन सी कार्रवाई की जाएगी?"
+      "क्या राज्य चुनाव आयोग को वोट चोरी के आरोपों की स्वतंत्र जांच शुरू करनी चाहिए?",
+      "क्या भाजपा सरकार के संबंधित विभागों को इस मुद्दे पर स्पष्ट बयान देना अनिवार्य है?",
+      "क्या पुलिस आयुक्तालय को प्रदर्शन के दौरान सार्वजनिक व्यवस्था सुनिश्चित करने के लिए पर्याप्त कदम उठाने चाहिए?"
     ],
     "against_state": true,
-    "analysis": "कोटा नगर निगम के संविदाकर्मी अखिलेश मीणा को प्रधानमंत्री आवास योजना की आगामी किस्त स्वीकृत कराने के नाम पर 10,000 रुपये रिश्वत लेते एसीबी ने गिरफ्तार किया। गिरफ्तारी के दौरान उनका सहयोगी नरेश वर्मा 5,000 रुपये की रिश्वत मांगने के बाद फरार हो गया, जैसा कि न्यूज डेस्क, अमर उजाला, कोटा के अनुसार बताया गया है। यह घटना नगर निगम के आवास योजना कार्यवाही में पारदर्शिता और जवाबदेही पर सवाल उठाती है, जबकि एसीबी की कार्रवाई ने भ्रष्टाचार के खिलाफ सख्त रुख दिखाया, रिपोर्ट के मुताबिक। अब इस मामले में आगे की जांच और संभावित अनुशासनात्मक कार्रवाई पर ध्यान केंद्रित है।",
-    "beat": "corruption",
+    "analysis": "चित्रकूट में 7 अक्टूबर को सपा कार्यकर्ताओं ने भाजपा सरकार पर वोट चोरी के आरोप लगाते हुए पैदल मार्च किया, दैनिक भास्कर के अनुसार। सपा ने कहा कि चुनाव प्रक्रिया में गड़बड़ी है और सरकार को तुरंत जांच शुरू करनी चाहिए। भाजपा सरकार ने अभी तक कोई औपचारिक प्रतिक्रिया नहीं दी। इस मुद्दे पर अब तक कोई स्वतंत्र जांच आयोग का गठन नहीं हुआ, जिससे स्थिति में अटकाव बना हुआ है।",
+    "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-10-05T03:17:56+00:00",
-        "date_label": "5 अक्टूबर, सुबह 8:47 बजे",
-        "key": "7927d7fc7ea8",
-        "source_hi": "न्यूज डेस्क, अमर उजाला, कोटा",
-        "text": "अखिलेश मीणा को एसीबी ने गिरफ्तार किया और नरेश वर्मा फरार हो गया"
+        "at": "2026-10-05T11:48:40+00:00",
+        "date_label": "5 अक्टूबर, शाम 5:18 बजे",
+        "key": "85c7fe0fb86b",
+        "source_hi": "",
+        "text": "सपा कार्यकर्ताओं ने भाजपा सरकार के खिलाफ प्रदर्शन किया, जिसमें वोट चोरी के आरोप प्रमुख थे"
       },
       {
-        "at": "2026-10-05T03:17:56+00:00",
-        "date_label": "5 अक्टूबर, सुबह 8:47 बजे",
-        "key": "224940e3a44f",
-        "source_hi": "न्यूज डेस्क, अमर उजाला, कोटा",
-        "text": "रिश्वत का उद्देश्य प्रधानमंत्री आवास योजना की किस्त स्वीकृति को तेज़ करना था"
+        "at": "2026-10-04T11:57:11+00:00",
+        "date_label": "4 अक्टूबर, शाम 5:27 बजे",
+        "key": "fce695f6b7db",
+        "source_hi": "दैनिक भास्कर",
+        "text": "सपा ने वोट चोरी के आरोपों को लेकर चित्रकूट में विरोध प्रदर्शन का एलान किया"
       }
     ],
     "general": false,
-    "headline": "कोटा नगर निगम के संविदाकर्मी पर प्रधानमंत्री आवास योजना की किस्त के नाम पर 10,000 रुपये रिश्वत लेने का मामला",
-    "id": "ed7de51a6d32",
+    "headline": "सपा ने भाजपा सरकार के खिलाफ वोट चोरी के आरोपों पर चित्रकूट में प्रदर्शन किया",
+    "id": "da72290a6a8f",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "नगर निगम के संविदाकर्मी अखिलेश मीणा को 10,000 रुपये रिश्वत लेते एसीबी ने गिरफ्तार किया"
+        "text": "सपा कार्यकर्ताओं ने भाजपा सरकार के खिलाफ प्रदर्शन किया"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "सपा ने वोट चोरी के आरोपों पर चित्रकूट में 7 अक्टूबर को पैदल मार्च किया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "अखिलेश मीणा ने प्रधानमंत्री आवास योजना की किस्त स्वीकृत कराने के नाम पर रिश्वत ली"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "साथी नरेश वर्मा ने 5,000 रुपये की रिश्वत की मांग की और गिरफ्तारी के दौरान फरार हो गया"
+        "text": "प्रदर्शन में सपा कार्यकर्ताओं ने झंडे और पोस्टर लेकर भाजपा सरकार की निंदा की।"
       }
     ],
-    "newest_evidence_at": "2026-10-05T03:17:56+00:00",
+    "newest_evidence_at": "2026-10-05T11:48:40+00:00",
     "severity": 6,
     "sources": [
       {
-        "outlet": "न्यूज डेस्क, अमर उजाला, कोटा",
-        "summary": "कोटा नगर निगम के संविदाकर्मी अखिलेश मीणा को प्रधानमंत्री आवास योजना की किस्त स्वीकृति के नाम पर 10 हजार रुपये की रिश्वत लेते एसीबी ने गिरफ्तार किया; साथी नरेश वर्मा 5 हजार रुपये की रिश्वत मांगने के बाद फरार हो गया।",
-        "title": "राजस्थान: आवास योजना की किस्त के लिए 10,000 रुपये रिश्वत लेता नगर निगम का संविदाकर्मी गिरफ्तार",
-        "url": "https://www.amarujala.com/rajasthan/kota-municipal-corporation-bribe-pm-awas-yojana-installment-acb-action-2026-10-05",
-        "when": "5 अक्टूबर, सुबह 8:47 बजे"
+        "outlet": "",
+        "summary": "",
+        "title": "सपा कार्यकर्ताओं ने भाजपा सरकार के खिलाफ किया प्रदर्शन",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVExDSEhQdmVDdS1VN1VwRTRIOHZpWmNLQ1JZXzNNUktFNXloamxYbGJDWlE0bXZCcmlzMlhQVm5neV9JOWRHMUR2cmhtQ1I5d1ZtOTEzS01fT29DOGZFbTg4dy1LdkU0aEVOaG5faXJSLXpPa285NWVMTGdnaXN3azIwM3FrRzZTX080WGJ3dkI0N2tfVjhDbExxX0d4SHZmd3lCZnZB?oc=5",
+        "when": "5 अक्टूबर, शाम 5:18 बजे"
+      },
+      {
+        "outlet": "दैनिक भास्कर",
+        "summary": "सपा ने 7 अक्टूबर को चित्रकूट में वोट चोरी के आरोपों पर पैदल मार्च किया, दैनिक भास्कर द्वारा 4 अक्टूबर को रिपोर्ट किया गया।",
+        "title": "वोट चोरी के आरोपों पर सपा का पैदल मार्च: चित्रकूट में 7 अक्टूबर को विरोध प्रदर्शन, भाजपा सरकार पर लगाए आरोप",
+        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQTEJ4N2E4eGxtdUx5YjhwY01GeThBcEZjemRjMzRVM1N6emx6Mkl1RnZPZVRzT1ZXNkJXSEFLeGJMOGhWSHlrUk1BZ2tFdV93UHRCRUgyUUtMMzV3SDNnRzJBM3BycVdCRGpJN3pvNW1pNzJqbTFlRXl6dGRMcVVnSmtENWJzSzN2SFc3eGRtZHhnRHczaEp3T2JEbFlSb2RMSWM3WEFLcHhjVHJSRjFzZ3RXZHUzMFNURW4zQ2V0eDd3dzIzeGtkLUdmS21XRTNLMGotaFJPeERhbEs5S3IyaHN30gHnAUFVX3lxTE8zcFVxQ2MzaE1GZUZoSTRvdDdhSWo0cGxKeDhyWTJ0ZURzWWRqN1llQ2xtNk1mVnAxcWRaVThoV09WbWY1aFhKdDFIQ2o0eXc5aDc4YjRYTEZUS2lTS2NTajk3Y2k1V1duZVA0Vy1LMERvNVZnRzg2OGZhUFdHSFRScW5KRFNBOE1Sc2Z3NzNwSm4xZjdzUzdSd1hsTXJtRnBnZ2J6bDltbnp0OFFObFh2R1ZDQlExbWhtU21yclJxNmJSV2tYSTl1VTNGc3pFbnM2clFGUWJFVm5nd2YxYmlHZTRmamt1Zw?oc=5",
+        "when": "4 अक्टूबर, शाम 5:27 बजे"
       }
     ],
-    "started_at": "2026-10-05T15:57:54.478083+00:00",
-    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत जांच रिपोर्ट और संभावित अनुशासनात्मक कार्रवाई पर नज़र रखें।",
+    "started_at": "2026-10-05T16:23:39.447333+00:00",
+    "what_next": "आगे 10 अक्टूबर 2026 को राज्य चुनाव आयोग की संभावित सुनवाई या रिपोर्ट पर नज़र रखनी होगी।",
     "words": [
-      "अखिलेश",
-      "आगामी",
-      "आवास",
-      "उसका",
-      "एसीबी",
-      "कराने",
-      "किस्त",
-      "कोटा",
-      "गिरफ्तार",
-      "नगर",
-      "नरेश",
-      "नाम",
-      "निगम",
-      "प्रधानमंत्री",
-      "मीणा",
-      "योजना",
-      "रिश्वत",
-      "रुपये",
-      "लेता",
-      "लेते",
-      "संविदाकर्मी",
-      "साथी",
-      "स्वीकृत",
-      "हजार"
+      "अक्टूबर",
+      "आरोप",
+      "आरोपों",
+      "कार्यकर्ताओं",
+      "खिलाफ",
+      "चित्रकूट",
+      "चोरी",
+      "पैदल",
+      "प्रदर्शन",
+      "भाजपा",
+      "मार्च",
+      "लगाए",
+      "विरोध",
+      "वोट",
+      "सपा",
+      "सरकार"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-05T15:57:54.478083+00:00",
+    "fetched_at": "2026-10-05T16:23:39.447333+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -393,34 +392,34 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "सपा कार्यकर्ताओं ने भाजपा सरकार के खिलाफ किया प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVExDSEhQdmVDdS1VN1VwRTRIOHZpWmNLQ1JZXzNNUktFNXloamxYbGJDWlE0bXZCcmlzMlhQVm5neV9JOWRHMUR2cmhtQ1I5d1ZtOTEzS01fT29DOGZFbTg4dy1LdkU0aEVOaG5faXJSLXpPa285NWVMTGdnaXN3azIwM3FrRzZTX080WGJ3dkI0N2tfVjhDbExxX0d4SHZmd3lCZnZB?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
       "title": "झुंझुनूं में एसीबी की कार्रवाई : एवीवीएनएल चिड़ावा की कनिष्ठ अभियंता 15 हजार रुपये रिश्वत लेते रंगे हाथों गिरफ्तार",
       "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxONHNYYjVSQmppcmlNZzBtUUhkbldPMXotWFlKWWZyOGRDcThkbDBsNlJEVFpOZUpWc3pIY3Y3QUptY2xaMXZNSXJEanN2di1EdktPYkJwc1hLek5COEtZXzhTZjdqWlVjZFY2a1F0UTZHUkxaM2lkVWJJZDUwYmZzUlJmQkxzdXRkQ0J1X3BfTzQxN204VDhyYUtwM0JqTVhnb0dWdG5TRWREY2Jnb1VjcVBNc1Npd0RFc2pGQnBoWFd4a1Rjemk4dXZ5MVBtckFPUFpPamRLcDZ5ZzgxOWhMMnV6VzNjYkkxcUJXVUJyWUVIN1o2X0E4MmRhT0NLOGJ4SUxGMlE0UVAzMkYyazU2ck9fcnBPNEpwbXFLSA?oc=5",
       "when": ""
     },
     {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने 5 अक्टूबर को बताया कि हिरासत में पड़े युवक की मौत हुई, पुलिस ने टिप्पणी की।",
+      "title": "जयपुर-पुलिस हिरासत में युवक की तबीयत बिगड़ी, हॉस्पिटल में मौत: मां बोलीं-बेटे को मार डाला, एसएचओ बोले-युवक के...",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSDlVajVDQ2x5YWpnNS1pTXhlTFdIaUMyV2RSOVZZWmRVWVE3UFh0OFQwQlJ4UmY2SC1xcS1ZLVRQRG9FZ1VvNmhPOUU3b1kyRjVpdnZqR3cyMHJhVHJLOGpRRHdMeGJJYmNWZl8yYmdMV0dNaUV6UHEyMFRWUHBvQzRDQnN3Z1UtclBQUTB1YThCRFBRZ1c2bFl0OTVjbDZiSlpYNTlzR2dwZ2lDLU4zMC1JMzlhNzR4R1I2SlhvNUxNS0lsQ2IwNmp0bzdvdkY30gHWAUFVX3lxTE9GT19KNTJzX1RwalFwNVlzcHJTRWVnNjR3bUFPa3F0UVk4cVdVR05tVlNWc0ttZGJhSExQYWpBbzFMVHA1cmtQS05zaklZQ25DbVg3UFRZcjdodlE4SXZqdnZET1UxNi00RVJ4VU9MSHBJbHZULWxIUkdwWG1wTTJhSm85dkpqLUJuaUpuNXRLUzJnSjJ2ZWJKbGs5dXRLNlZUZ2xUYjd4bUhkOG1LQnJHNkEybTVna2tiakdsY3BhcHhOLXR5dllkTkxNMG1INTNIdXpLUXc?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "",
       "summary": "",
-      "title": "राजस्थान के उदयपुर में धर्मांतरण और ब्लैकमेलिंग के एक कथित मामले को लेकर किन्नर समाज ने पुलिस थाने के बाहर जोरदार प्रदर्शन किया",
+      "title": "फेसबुक पर 5 अक्टूबर को किन्नर समुदाय ने धर्मांतरण और ब्लैकमेलिंग के आरोपों पर पुलिस थाने के बाहर प्रदर्शन…",
       "url": "https://news.google.com/rss/articles/CBMi4gZBVV95cUxOQUxoRkF5YmRDYjl6cmdGSWt4UUVBQl9haW41Z3dSZ3A1cnZJNTV5S0tCTm1UbTZsX2RJQjRNNVM1U19uRHVkWFZZOW1iNGV2aS1MaFVLd0VENWYtVXc0Rmt0Qk5FOVg5cW1ZN2w0SU1PUUZHaTF2MFVvUjRaakk0VkhWWjdXWGFNVVZmTnhXblVqM08wTU1rZWpUZlNzY0ktZjJybDdoRGlsU2ptVTZrOHJKaHlWSFNRUVJ3MkRLaUlHeHBHMDF6X3dWM09YWHN4cEg3QWJfaTZSSzAyMmpUZ0dDa1M5OUFHWTVSblBqUGN5TGE1SWFSSnhTN2VWV0xUUjZ6VmJXYjhaaHdTaUowTDZjalpEVE8wSERHeHlkM0dKX1JCYzZoUXI0SXNuNzhNOGlZbXpLdmU3RVo5eUVrdXNNX0thOE82ZUI5Skg4UHNSeHJkbUpJRzczdjRDdV9yeFZlVHZXTUVVMzlUdzV6Y3k2M1cwb0xzMkNRMUtXWkFzMDVwOHRJMUlJUHJybHlZZXloSE1FSEttcmNKbFpjZlV3VDBsanU0X0tQNTdVOEJZdW1CZ3RxNnJ4YUZ2OVd0RUhlMkMxNkd6YVlHajJuNHhiOEZ4dWVMWTJiYmNPWlN5Z1daR3pXZGE4RWJHRmEtQUwyeWl3aUgxMV9CTVA0MDFSVGJ0LTgzR2JWNW5xMXphM0N6RWREQThlbWhtbllXZnJ3ck1qemg0YVBBSm4xRUt4OW5sSWtxQ2N0SG1zaERTSE5IazVvby0yNlBnZDNOTENWb0xPNW15cVpzcWQ2U056VF9WZExvd2VRVWJfRVpKT19qeGhpVWdmOGZCUWhnd3dEbHFYaDRLNG1mMzFuM0YyYnRocmJ5bXRUWVFzRlJBOWY5Nng3LXdfQW1QUWJvLVYwM1NyWG5PMWJuVXEzSlVaV0QzdTdxWlUzdjBZcndlWE11VEJ5bWZDOUJPVWVObG8xVWJ6b0o5QUZFX3Z4YTFPOHE5LWRxbW56eWZJcHhfN2dtck1TWmxvbU5WN3M4RzRmb01VUzYycDRMa3BkQzY2ZW9LNWV4VldGTGFaek45dUx5dXhPVm5fc3hEZFZQYmYxSU1oNUNycVI4ZEhTTmJqRU1PeXRNa01oZzZxR0N3dw?oc=5",
       "when": ""
     },
     {
       "outlet": "ईटीवी भारत",
       "summary": "",
-      "title": "एसीबी ने नगर निगम के संविदाकर्मी को 10 हजार रिश्वत लेते किया गिरफ्तार, एक हुआ मौके से फरार...30 प्रतिशत ले रहे थे हिस्सा",
+      "title": "एसीबी ने नगर निगम के संविदाकर्मी को 10 हजार रिश्वत लेते किया गिरफ्तार, एक हुआ मौके से फरार...30 फीसदी ले रहे थे हिस्सा",
       "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPQi1kNDdiSjkwRUxmNjJkdEUwMVZOZXBtaGQ2bEt6Q3loOVhFTUlkQXl0T2lsRENwOGNCSjlCSm82eXpETVJ4TXJCbEdkVHJEZUVHa0FBTHNTUUM0RGVHWGNFVm5ORWZWRFNoVTBQVTR5c0NzMXlQNFpxNGoyRDRoYzFhV2YtVUFrNlp6ME1GTHpEclBQdWxsYVZ6UTdrUkMwVjRCNzAwbGdlTXVaUmVIY3RWQ0VWUnJYblpCZWdZcXRLQ0ZMNEtxVUtSaDNtZUZMTVHSAdIBQVVfeXFMT0ItZDQ3Yko5MEVMZjYyZHRFMDFWTmVwbWhkNmxLekN5aDlYRU1JZEF5dE9pbERDcDhjQko5QkpvNnl6RE1SeE1yQmxHZFRyRGVFR2tBQUxzU1FDNERlR1hjRVZuTkVmVkRTaFUwUFU0eXNDczF5UDRacTRqMkQ0aGMxYVdmLVVBazZaejBNRkx6RHJQUHVsbGFWelE3a1JDMFY0QjcwMGxnZU11WlJlSGN0VkNFVlJyWG5aQmVnWXF0S0NGTDRLcVVLUmgzbWVGTE1R?oc=5",
       "when": ""
     },
     {
       "outlet": "अमर उजाला",
-      "summary": "",
+      "summary": "अमर उजाला ने 5 अक्टूबर को रिपोर्ट किया कि अमृतसर में कांग्रेस ने प्रदर्शन किया, दिनेश बस्सी की हिरासत को लेकर।",
       "title": "अमृतसर में थाना सिविल लाइन के बाहर कांग्रेस का प्रदर्शन, पूर्व चेयरमैन दिनेश बस्सी को हिरासत में लेने पर गरमाई राजनीति",
       "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNcEtmRWtnOUZ4U1o4NWtpdkw5ZnAzSWFMSEI5eVY1RVZrOEQ1UXd3QWVRTC0wMkJNa0Z2NGhNVmtRQW9mXzFlNzJwUFpFUE1wejhpSk45WTAxbDlUU3BaUFc0VUVHaVlFYUF0MTllZHZhMXRLeDVrWGdlN3BFOFg5TC13cEdzNjRpbVgwV2dfSXZtUEdzcExZTGwtWGJxUUZfN3lfeEJxNjU2VG9PQ3VEVUVuQlB0WHF5WVR6RFBIRmtRT3VMVl9XQm1SOUtlVG5UUUxYUkVDcHh5TU1PcW9CYndUTlR1S0tGc0VxdzJ4WGVER2hweHNkOXcweWZEdGo4RVNyc20yemZ4Wk1vS1ZBSFBPNXRKTmQ2Ri1odWtRcVczLTFMcktqRjJVVXpzV2FZ0gG2AkFVX3lxTFBlVEhOZFdFU0NzSEh3VGZYRUZtemJtOXJwR0xPZDlTbnRRY21UaXFwbTVNaEtFeFlMbnRFelFQbU9GQ3JHOU9Jenp1d0xsd0FOajdNSWNZeW1fcnVzTTg0YmM2alFGWnZsZlUwVzRWLTlVV0NFOU9WZV9TUjBMTFFHUm8tSU1yZnRQNURjREVyUEJTZGo3aThzVUg5YS01b2toZVBXV2M4N1FDNnllUGVZS0RUV3dGQy0zS2phRFZqdzBYY09RMGYwNll1Y2htbG1iTm5wNl9ubnV4X1R3TEYwWnp6V0J1cWJHVlJxVnVlNDVfRm5YSktHZHVwVHFlZTZGdDdIeG9xTlA0UzI5SGZKcEo4VXczRzN2N0pxSS1Vay1PMndLWHgwU0c4a0RFenZuSHJCanc?oc=5",
       "when": ""
@@ -428,6 +427,32 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-05T16:23:39.447333+00:00",
+      "calls": 4,
+      "lead": "सपा ने भाजपा सरकार के खिलाफ वोट चोरी के आरोपों पर चित्रकूट में प्रदर्शन किया",
+      "lead_id": "da72290a6a8f",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “चित्रकूट में 7 अक्टूबर को सपा कार्यकर्ताओं ने भाजपा सरकार पर वोट चोरी के आरोप लगाते हुए पैदल मार्च किया।”",
+          "sentence": "चित्रकूट में 7 अक्टूबर को सपा कार्यकर्ताओं ने भाजपा सरकार पर वोट चोरी के आरोप लगाते हुए पैदल मार्च किया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 164,
+      "trend": {
+        "ai": null,
+        "code": true,
+        "final": true,
+        "hours_led": 0.4,
+        "why": "no AI verdict — code check: new development: बरामद"
+      },
+      "tried": [
+        "सपा कार्यकर्ताओं ने भाजपा सरकार के खिलाफ किया प्रदर्शन"
+      ]
+    },
     {
       "at": "2026-10-05T15:57:54.478083+00:00",
       "calls": 4,
@@ -1682,6 +1707,7 @@
     "066c17273c84": "2026-10-02T13:08:34.606799+00:00",
     "0670b44a518c": "2026-10-03T06:32:40.059006+00:00",
     "0675f0e2e734": "2026-10-02T06:09:54.956833+00:00",
+    "06865e0a25c0": "2026-10-05T16:23:39.447333+00:00",
     "069b41251201": "2026-09-30T18:17:14.511847+00:00",
     "06a50dd70e30": "2026-10-03T17:35:54.744853+00:00",
     "06b00321c2d0": "2026-10-01T15:39:19.830367+00:00",
@@ -1896,6 +1922,7 @@
     "183d1bf27702": "2026-10-02T16:15:20.611995+00:00",
     "1845622c5b03": "2026-10-02T09:40:51.432590+00:00",
     "1857b3dc302e": "2026-09-29T15:45:47.161546+00:00",
+    "186eea750b52": "2026-10-05T16:23:39.447333+00:00",
     "1874c3212f91": "2026-09-29T20:43:52.548484+00:00",
     "1876f07fb7b5": "2026-10-05T06:58:33.680501+00:00",
     "187b58b61549": "2026-10-05T06:58:33.680501+00:00",
@@ -2223,6 +2250,7 @@
     "335853eee5f7": "2026-10-04T10:04:46.421806+00:00",
     "339e3d9c6c6e": "2026-10-01T13:06:10.166121+00:00",
     "33bf846bd6cf": "2026-10-01T15:39:19.830367+00:00",
+    "33cb32f03977": "2026-10-05T16:23:39.447333+00:00",
     "33ee878f9930": "2026-09-30T13:38:46.988927+00:00",
     "3452cacfb18d": "2026-10-01T13:06:10.166121+00:00",
     "3455ef5fe6a2": "2026-10-04T12:16:28.846715+00:00",
@@ -2732,6 +2760,7 @@
     "61775eb60b69": "2026-10-05T15:57:54.478083+00:00",
     "61818ad0ab7c": "2026-09-29T15:45:47.161546+00:00",
     "6193bab9fb1d": "2026-10-02T13:08:34.606799+00:00",
+    "6199b0e0676b": "2026-10-05T16:23:39.447333+00:00",
     "61abb763cd83": "2026-10-01T15:39:19.830367+00:00",
     "61d31067b7a6": "2026-10-01T07:46:47.996632+00:00",
     "61d4c148d272": "2026-10-02T18:40:54.904146+00:00",
@@ -3106,6 +3135,7 @@
     "816fc2be2803": "2026-10-05T15:57:54.478083+00:00",
     "8186b78d0041": "2026-10-02T09:40:51.432590+00:00",
     "818bbe4d379e": "2026-10-01T15:39:19.830367+00:00",
+    "81a0d133dbe8": "2026-10-05T16:23:39.447333+00:00",
     "81b3fb3c7d4a": "2026-10-03T06:32:40.059006+00:00",
     "81bcb7f09a62": "2026-10-04T15:29:53.353360+00:00",
     "81c59372ce95": "2026-10-01T13:06:10.166121+00:00",
@@ -3166,6 +3196,7 @@
     "86548485bb4c": "2026-10-01T18:51:40.719340+00:00",
     "867023a1b7ae": "2026-10-03T07:04:59.957185+00:00",
     "8670fb2b403d": "2026-10-01T15:39:19.830367+00:00",
+    "86ad93cb4fd1": "2026-10-05T16:23:39.447333+00:00",
     "870d09b4770d": "2026-10-04T18:47:05.177031+00:00",
     "87127a255bfb": "2026-09-30T13:38:46.988927+00:00",
     "87527644a7b2": "2026-10-03T01:10:01.462453+00:00",
@@ -3503,6 +3534,7 @@
     "a301da6a1675": "2026-10-03T17:14:06.263516+00:00",
     "a31091c74b4c": "2026-10-04T02:51:25.611592+00:00",
     "a31b1d119597": "2026-10-01T18:51:40.719340+00:00",
+    "a326f908e258": "2026-10-05T16:23:39.447333+00:00",
     "a3478a77b102": "2026-10-01T13:06:10.166121+00:00",
     "a34e00dc9fac": "2026-10-04T17:33:19.776128+00:00",
     "a34ec8809680": "2026-09-30T06:39:50.290925+00:00",
@@ -3669,6 +3701,7 @@
     "af6e12da4205": "2026-10-02T18:40:54.904146+00:00",
     "af8ca00f4322": "2026-10-02T18:40:54.904146+00:00",
     "af92b247c2c2": "2026-09-29T01:53:48.801404+00:00",
+    "afa30f9daef9": "2026-10-05T16:23:39.447333+00:00",
     "afd299f952ea": "2026-10-01T01:32:36.778406+00:00",
     "afed577dc65a": "2026-10-04T10:04:46.421806+00:00",
     "b00ff216abe9": "2026-09-30T13:38:46.988927+00:00",
@@ -3729,6 +3762,7 @@
     "b5e40cd81f83": "2026-10-01T07:46:47.996632+00:00",
     "b5fdc0f57f70": "2026-10-03T12:29:16.142438+00:00",
     "b6094a6e4e33": "2026-09-29T08:24:31.267744+00:00",
+    "b62d47c4862b": "2026-10-05T16:23:39.447333+00:00",
     "b64eac96184a": "2026-10-01T18:51:40.719340+00:00",
     "b656bf4c1941": "2026-10-05T15:57:54.478083+00:00",
     "b663ca94c8e1": "2026-09-29T15:45:47.161546+00:00",
@@ -3971,6 +4005,7 @@
     "c89a1bcff234": "2026-10-03T17:14:06.263516+00:00",
     "c8adbef69a85": "2026-09-28T21:57:02.022710+00:00",
     "c8c20a8ce181": "2026-10-04T05:46:18.407920+00:00",
+    "c8cdcd45761f": "2026-10-05T16:23:39.447333+00:00",
     "c8cf75698085": "2026-10-04T17:33:19.776128+00:00",
     "c8dfd2a03210": "2026-10-02T18:40:54.904146+00:00",
     "c8ee7425cda3": "2026-10-05T06:58:33.680501+00:00",
@@ -4097,6 +4132,7 @@
     "d1a7edad6ac0": "2026-09-28T21:57:02.022710+00:00",
     "d1bb4297bf16": "2026-10-04T10:04:46.421806+00:00",
     "d1fb92a317f3": "2026-10-04T15:29:53.353360+00:00",
+    "d21ea9e8de15": "2026-10-05T16:23:39.447333+00:00",
     "d25bd5e1ee07": "2026-10-05T07:40:24.388699+00:00",
     "d278b81a3754": "2026-10-04T15:29:53.353360+00:00",
     "d289ae3ab371": "2026-10-01T05:45:36.321337+00:00",
@@ -4188,6 +4224,7 @@
     "d85383b4a29e": "2026-10-02T13:08:34.606799+00:00",
     "d86304c3d99f": "2026-10-03T17:14:06.263516+00:00",
     "d8752f0e459d": "2026-10-01T15:39:19.830367+00:00",
+    "d88602575c4d": "2026-10-05T16:23:39.447333+00:00",
     "d8d73416892b": "2026-10-01T18:51:40.719340+00:00",
     "d8df1b0650dc": "2026-10-03T12:42:52.972843+00:00",
     "d8e78ff575e7": "2026-10-05T00:53:27.351945+00:00",
@@ -4266,6 +4303,7 @@
     "df5f4429687f": "2026-09-30T06:39:50.290925+00:00",
     "df64d0892c44": "2026-10-02T09:40:51.432590+00:00",
     "df67a695e503": "2026-10-04T05:46:18.407920+00:00",
+    "df789b780210": "2026-10-05T16:23:39.447333+00:00",
     "df89c0638a4d": "2026-10-04T10:04:46.421806+00:00",
     "df8abdb6317b": "2026-10-03T12:42:52.972843+00:00",
     "dfbbd4a47338": "2026-10-02T16:15:20.611995+00:00",
@@ -4278,6 +4316,7 @@
     "dfedaabeb56f": "2026-10-03T12:29:16.142438+00:00",
     "e00195c398ba": "2026-10-03T01:10:01.462453+00:00",
     "e0343f95b010": "2026-10-02T16:15:20.611995+00:00",
+    "e04744547eed": "2026-10-05T16:23:39.447333+00:00",
     "e07096a8bb75": "2026-10-05T15:57:54.478083+00:00",
     "e07d5d2de019": "2026-10-05T06:58:33.680501+00:00",
     "e0c196ee6975": "2026-09-30T18:17:14.511847+00:00",
@@ -4295,6 +4334,7 @@
     "e1bcd6dd6c4e": "2026-09-30T18:17:14.511847+00:00",
     "e1c12bcb810c": "2026-10-03T01:10:01.462453+00:00",
     "e1c1a8429669": "2026-10-02T09:40:51.432590+00:00",
+    "e200e91afc6a": "2026-10-05T16:23:39.447333+00:00",
     "e212aaca18b3": "2026-09-29T08:24:31.267744+00:00",
     "e231a61039f0": "2026-10-05T15:57:54.478083+00:00",
     "e23f66c82d03": "2026-09-28T21:57:02.022710+00:00",
@@ -4500,6 +4540,7 @@
     "f1b5eb1e307d": "2026-10-04T12:16:28.846715+00:00",
     "f1d6759a0f6b": "2026-09-30T06:39:50.290925+00:00",
     "f1e8fe07d524": "2026-10-01T15:39:19.830367+00:00",
+    "f22470e4a747": "2026-10-05T16:23:39.447333+00:00",
     "f240608ad2b2": "2026-10-02T13:08:34.606799+00:00",
     "f250647e9bb8": "2026-10-05T15:57:54.478083+00:00",
     "f26b3ccceeb5": "2026-09-30T18:17:14.511847+00:00",
@@ -4678,6 +4719,57 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-10-05T03:17:56+00:00",
+          "date_label": "5 अक्टूबर, सुबह 8:47 बजे",
+          "key": "7927d7fc7ea8",
+          "source_hi": "न्यूज डेस्क, अमर उजाला, कोटा",
+          "text": "अखिलेश मीणा को एसीबी ने गिरफ्तार किया और नरेश वर्मा फरार हो गया"
+        },
+        {
+          "at": "2026-10-05T03:17:56+00:00",
+          "date_label": "5 अक्टूबर, सुबह 8:47 बजे",
+          "key": "224940e3a44f",
+          "source_hi": "न्यूज डेस्क, अमर उजाला, कोटा",
+          "text": "रिश्वत का उद्देश्य प्रधानमंत्री आवास योजना की किस्त स्वीकृति को तेज़ करना था"
+        }
+      ],
+      "headline": "कोटा नगर निगम के संविदाकर्मी पर प्रधानमंत्री आवास योजना की किस्त के नाम पर 10,000 रुपये रिश्वत लेने का मामला",
+      "id": "ed7de51a6d32",
+      "led_from": "2026-10-05T15:57:54.478083+00:00",
+      "led_to": "2026-10-05T16:23:39.447333+00:00",
+      "severity": 6,
+      "words": [
+        "अखिलेश",
+        "आगामी",
+        "आवास",
+        "उसका",
+        "एसीबी",
+        "कराने",
+        "किस्त",
+        "कोटा",
+        "गिरफ्तार",
+        "नगर",
+        "नरेश",
+        "नाम",
+        "निगम",
+        "प्रधानमंत्री",
+        "मीणा",
+        "योजना",
+        "रिश्वत",
+        "रुपये",
+        "लेता",
+        "लेते",
+        "संविदाकर्मी",
+        "साथी",
+        "स्वीकृत",
+        "हजार"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "bulldozer",
       "developments": [
         {
@@ -4770,50 +4862,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-10-04T21:29:40+00:00",
-          "date_label": "5 अक्टूबर, रात 2:59 बजे",
-          "key": "341d9fc73502",
-          "source_hi": "दैनिक भास्कर",
-          "text": "राज्य सरकार ने घोटाले की जाँच के लिए एक विशेष जांच टीम गठित करने का प्रस्ताव रखा।"
-        },
-        {
-          "at": "2026-10-04T21:29:40+00:00",
-          "date_label": "5 अक्टूबर, रात 2:59 बजे",
-          "key": "034a2e0dba6e",
-          "source_hi": "दैनिक भास्कर",
-          "text": "टेंडर दस्तावेज़ों में संशोधन और मूल्यांकन मानदंडों में अनियमितता पाई गई।"
-        },
-        {
-          "at": "2026-10-04T21:29:40+00:00",
-          "date_label": "5 अक्टूबर, रात 2:59 बजे",
-          "key": "a505c4e1f884",
-          "source_hi": "दैनिक भास्कर",
-          "text": "दैनिक भास्कर ने बताया कि तत्कालीन पीडब्ल्यूडी मंत्री ने पसंदीदा ठेकेदार को टेंडर दिलवाया।"
-        },
-        {
-          "at": "2026-10-04T21:29:40+00:00",
-          "date_label": "5 अक्टूबर, रात 2:59 बजे",
-          "key": "872b61a43fb2",
-          "source_hi": "दैनिक भास्कर",
-          "text": "जांच टीम ने टेंडर दस्तावेज़ों में संशोधित मूल्यांकन मानदंडों की विस्तृत रिपोर्ट प्रस्तुत की, जिसमें कई अनुचित बदलाव उजागर हुए।"
-        },
-        {
-          "at": "2026-10-03T16:32:28+00:00",
-          "date_label": "3 अक्टूबर, रात 10:02 बजे",
-          "key": "e064a226dd5a",
-          "source_hi": "दैनिक भास्कर",
-          "text": "दैनिक भास्कर ने टेंडर घोटाले की विस्तृत रिपोर्ट प्रकाशित की, जिसमें मंत्री के पक्षपात का उल्लेख है"
-        },
-        {
-          "at": "2026-10-01T11:37:48+00:00",
-          "date_label": "1 अक्टूबर, शाम 5:07 बजे",
-          "key": "fd83737ae375",
-          "source_hi": "दैनिक भास्कर",
-          "text": "आरटीआई के अनुरोध पर खुलासा हुआ कि टेंडर पसंदीदा फर्म को दिया गया था"
-        }
-      ],
       "headline": "राज्य के पीडब्ल्यूडी मंत्री पर मेडिकल कॉलेज टेंडर घोटाले का आरोप, जांच टीम का प्रस्ताव",
       "id": "4133a0f54d23",
       "led_from": "2026-10-05T00:53:27.351945+00:00",
@@ -5156,85 +5204,7 @@
       "id": "134307110252",
       "led_from": "2026-10-02T13:08:34.606799+00:00",
       "led_to": "2026-10-02T16:15:20.611995+00:00",
-      "severity": 8,
-      "words": [
-        "acb",
-        "action",
-        "arrested",
-        "asi",
-        "bams",
-        "breaking",
-        "chandra",
-        "mahesh",
-        "meena",
-        "noc",
-        "trap",
-        "अन्य",
-        "आगे",
-        "आयुर्वेदिक",
-        "इंटर्नशिप",
-        "एएसआई",
-        "एनओसी",
-        "एवज",
-        "एसीबी",
-        "कर्मचारी",
-        "कार्मिक",
-        "कार्रवाई",
-        "किशनगढ़",
-        "कैशियर",
-        "कॉलेज",
-        "गिरफ्तार",
-        "घूसखोरों",
-        "चंद",
-        "छात्रा",
-        "जारी",
-        "ट्रैप",
-        "तीन",
-        "थाने",
-        "नाम",
-        "निरोधक",
-        "पकड़ा",
-        "पट्टा",
-        "पट्टे",
-        "पत्रावली",
-        "पांच",
-        "पूछताछ",
-        "फाइल",
-        "बड़ी",
-        "बढ़ाने",
-        "बदले",
-        "बांसवाड़ा",
-        "बाबा",
-        "ब्यूरो",
-        "भूपेश",
-        "भ्रष्टाचार",
-        "महेश",
-        "मांग",
-        "मांगी",
-        "मामले",
-        "मीणा",
-        "रंगे",
-        "रकम",
-        "रिश्वत",
-        "रुपए",
-        "रुपये",
-        "रेनवाल",
-        "लेते",
-        "वनरक्षक",
-        "शिकंजा",
-        "शिरडी",
-        "श्री",
-        "सदर",
-        "समेत",
-        "सांगानेर",
-        "साई",
-        "साईं",
-        "स्टूडेंट",
-        "स्थित",
-        "हज़ार",
-        "हजार",
-        "हाथ"
-      ]
+      "severity": 8
     },
     {
       "against_state": true,

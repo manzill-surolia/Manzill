@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-06T16:49:53.609517+00:00",
-  "feed_hash": "212f26050b4bc342",
+  "checked_at": "2026-10-06T17:24:32.636924+00:00",
+  "feed_hash": "95f7fba5be661f10",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 324,
+      "ok": 325,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 378,
+      "ok": 379,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 378,
+      "ok": 379,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 378,
+      "ok": 379,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 324,
+      "ok": 325,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 320,
+      "ok": 321,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 324,
+      "ok": 325,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-06T16:49:53.609918+00:00",
+      "last_ok": "2026-10-06T17:24:32.637431+00:00",
       "note": "",
-      "ok": 629,
+      "ok": 630,
       "streak": 0
     },
     "zee-raj": {
@@ -283,104 +283,105 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-06T16:49:53.609517+00:00",
+  "generated_at": "2026-10-06T17:24:32.636924+00:00",
   "last_snapshot_date": "2026-10-06",
   "lead": {
     "accountability_questions": [
-      "मानवाधिकार आयोग की रिपोर्ट के आधार पर पुलिस आयुक्तालय को कौन-सी सुधारात्मक कार्रवाई करनी चाहिए?",
-      "मुहाना थाने के वरिष्ठ अधिकारी को आयोग की रिपोर्ट में बताई गई कमियों के लिए कौन-सी जवाबदेही देनी होगी?",
-      "क्या राज्य मानवाधिकार आयोग को इस मामले में आगे की जांच का आदेश देना चाहिए?"
+      "राज्य सरकार ने डॉक्टरों के स्टाइपेंड में देरी का कारण क्या बताया है?",
+      "सुप्रीम कोर्ट के आदेश के बाद भी भुगतान न होने पर कौन जिम्मेदार ठहराया जा रहा है?",
+      "क्या संबंधित विभाग ने स्टाइपेंड जारी करने की प्रक्रिया में कोई बाधा डाली है?",
+      "डॉक्टरों की आर्थिक कठिनाइयों को दूर करने के लिए क्या त्वरित उपाय प्रस्तावित किए गए हैं?"
     ],
     "against_state": true,
-    "analysis": "मुहाना थाने में हुई मौत के मामले में मानवाधिकार आयोग ने नई कमियों को उजागर किया है। आयोग के रिपोर्ट में बताया गया कि पुलिस ने घटना के बाद उचित जांच नहीं की, शव को समय पर नहीं पहुँचाया और परिवार को पर्याप्त जानकारी नहीं दी। थाने के वरिष्ठ अधिकारी ने कहा कि प्रक्रिया में कोई चूक नहीं हुई, पर आयोग ने कहा कि रिकॉर्ड में कई विसंगतियाँ हैं। अब इस मुद्दे पर पुलिस आयुक्तालय और राज्य मानवाधिकार आयोग के बीच जवाबदेही की चर्चा चल रही है, जबकि परिवार न्याय की मांग कर रहा है।",
-    "beat": "police negligence",
+    "analysis": "जयपुर में डॉक्टरों ने 23 दिन तक धरना दिया, जिसमें 12 दिन से भूख हड़ताल भी शामिल थी। सुप्रीम कोर्ट के आदेश के बावजूद स्टाइपेंड का भुगतान नहीं किया गया, जिससे डॉक्टरों की आर्थिक स्थिति बिगड़ी है। प्रशासन ने इस देरी को लेकर कोई स्पष्ट कारण नहीं बताया, और डॉक्टरों ने भुगतान की तत्काल माँग की है। अब मामला न्यायिक निगरानी में है, लेकिन अभी तक समाधान नहीं निकला है।",
+    "beat": "pay‑delay",
     "developments": [
       {
-        "at": "2026-10-06T15:03:40+00:00",
-        "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-        "key": "8ca2789d70ee",
-        "source_hi": "",
-        "text": "मानवाधिकार आयोग ने मुहाना थाने में हुई मौत के मामले में नई कमियों को सार्वजनिक किया।"
+        "at": "2026-10-06T16:47:34+00:00",
+        "date_label": "6 अक्टूबर, रात 10:17 बजे",
+        "key": "4ec00cb7adbe",
+        "source_hi": "दैनिक भास्कर",
+        "text": "डॉक्टरों ने स्टाइपेंड न मिलने पर 23 दिन का धरना शुरू किया"
       },
       {
-        "at": "2026-10-06T15:03:40+00:00",
-        "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-        "key": "8afdb2bee708",
-        "source_hi": "",
-        "text": "घटना के बाद पुलिस ने प्रारम्भिक जांच शुरू की, पर आयोग ने प्रक्रिया में कई खामियां बताई।"
+        "at": "2026-10-06T16:47:34+00:00",
+        "date_label": "6 अक्टूबर, रात 10:17 बजे",
+        "key": "dcc04136f145",
+        "source_hi": "दैनिक भास्कर",
+        "text": "धरने के 12वें दिन से डॉक्टरों ने भूख हड़ताल शुरू की"
       },
       {
-        "at": "2026-10-06T15:03:40+00:00",
-        "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-        "key": "fd91066a67fb",
-        "source_hi": "",
-        "text": "आयोग ने बताया कि शव को अस्पताल पहुँचाने में देरी हुई और परिवार को सूचना नहीं दी गई।"
+        "at": "2026-10-06T16:47:34+00:00",
+        "date_label": "6 अक्टूबर, रात 10:17 बजे",
+        "key": "2e461c3505ad",
+        "source_hi": "दैनिक भास्कर",
+        "text": "सुप्रीम कोर्ट ने स्टाइपेंड के भुगतान का आदेश दिया"
       },
       {
-        "at": "2026-10-06T15:03:40+00:00",
-        "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-        "key": "43614459aed0",
-        "source_hi": "",
-        "text": "थाने के वरिष्ठ अधिकारी ने कहा कि प्रक्रिया में कोई चूक नहीं हुई, जबकि आयोग ने विरोधाभासी निष्कर्ष निकाले।"
+        "at": "2026-10-06T16:47:34+00:00",
+        "date_label": "6 अक्टूबर, रात 10:17 बजे",
+        "key": "2fd518c62a2c",
+        "source_hi": "दैनिक भास्कर",
+        "text": "स्टाइपेंड अभी भी नहीं मिला, डॉक्टर आर्थिक कठिनाइयों का सामना कर रहे हैं"
       }
     ],
     "general": false,
-    "headline": "मानवाधिकार आयोग ने मुहाना थाने में मौत मामले में नई कमियों को उजागर किया",
-    "id": "a8903b153f80",
+    "headline": "राज्य ने डॉक्टरों के स्टाइपेंड में 23‑दिन के धरने के बावजूद भुगतान नहीं किया",
+    "id": "dc73aefa2e28",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "मानवाधिकार आयोग ने मुहाना थाने में हुई मौत के मामले में नई कमियों को दर्ज किया।"
+        "text": "डॉक्टरों ने 23 दिन तक धरना दिया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "आयोग की रिपोर्ट में कहा गया कि पुलिस ने समय पर शव नहीं पहुँचाया।"
+        "text": "धरने के 12 दिन से डॉक्टरों ने भूख हड़ताल शुरू की"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "परिवार को घटना की जानकारी देने में देरी हुई।"
+        "text": "सुप्रीम कोर्ट ने स्टाइपेंड के भुगतान का आदेश दिया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "थाने के वरिष्ठ अधिकारी ने प्रक्रिया में कोई चूक नहीं होने का दावा किया।"
+        "text": "आदेश के बावजूद स्टाइपेंड अभी तक नहीं मिला"
       }
     ],
-    "newest_evidence_at": "2026-10-06T15:03:40+00:00",
+    "newest_evidence_at": "2026-10-06T16:47:34+00:00",
     "severity": 7,
     "sources": [
       {
-        "outlet": "",
-        "summary": "मानवाधिकार आयोग ने मुहाना थाने में हुई मौत के मामले में नई कमियों को उजागर किया, जिसमें जांच में चूक और सूचना में देरी शामिल है।",
-        "title": "जयपुर के मुहाना थाने में मौत मामले में आया नया मोड़, मानवाधिकार आयोग ने लिया प्रसंज्ञान",
-        "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOSDQyRkV0RHM2N0tYT0JXdXRPbWxYemtaWFY3czJnWXR2aTRXYldrWm1meWJFSmlwRHVlaURQSS16TkhLRXc5LTJ5QU1na1M1SFJPNlVEVEZERmZKb1lVUDk0MEwtd1N4eGZweV9TX09Sblg4Ml81ZnpKLWVMeVpMd0hqLW9pSkRucmF3bjBEZ1Q2eFYzQm5jbHBXLTV6RmZ1TlJ6TTB5LU9HYUJHR0x2anc3dkhFUlhpY3VDLTIzYzJhZVpka1NuaDdCS2lVTWNVMnpiU3B2YW5mUndUUXBFYWpjRUVCdU1mUWJvOUF1WFpZNVNuOHlRNWozNDhBQTNnOEN2THFn0gGGAkFVX3lxTE5INDJGRXREczY3S1hPQld1dE9tbFh6a1pYVjdzMmdZdHZpNFdiV2tabWZ5YkVKaXBEdWVpRFBJLXpOSEtFdzktMnlBTWdrUzVIUk82VURURkRGZkpvWVVQOTQwTC13U3h4ZnB5X1NfT1JuWDgyXzVmekotZUx5Wkx3SGotb2lKRG5yYXduMERnVDZ4VjNCbmNscFctNXpGZnVOUnpNMHktT0dhQkdHTHZqdzd2SEVSWGljdUMtMjNjMmFlWmRrU25oN0JLaVVNY1UyemJTcHZhbmZSd1RRcEVhamNFRUJ1TWZRYm85QXVYWlk1U244eVE1ajM0OEFBM2c4Q3ZMcWc?oc=5",
-        "when": "6 अक्टूबर, शाम 8:33 बजे"
+        "outlet": "दैनिक भास्कर",
+        "summary": "डॉक्टरों ने 23 दिन तक धरना दिया, 12 दिन से भूख हड़ताल की, लेकिन सुप्रीम कोर्ट के आदेश के बावजूद स्टाइपेंड नहीं मिला।",
+        "title": "जयपुर में 23 दिन से डॉक्टर्स का धरना: 12 दिन से भूख हड़ताल; सुप्रीम कोर्ट के आदेश के बावजूद स्टाइपेंड नहीं",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQNmxNMkcyWUtCTFc3NWV0UVRGdUVUa19uOHd6YWE5SmMwSkJrVXJiQkZQbzRsQUVEUmFFcHVRNEp5R1ktdGlvaW01a1ZQWjRmVURrenpZMjU2QWFBMF9YR1hMajlkVTVtbzhVSXBKenljM1puSmVDYjJPeGUtSnJUS3FBX1owck0xR1Y3eU81Z3FuRVJ5S2tUVkJROTM5enlxQWxOZ2N5TTdDb2g2WENUMWhPOFU4ZDhUblVQNVE2bGR6Q0kyTHFnYnozTkhid9IB0wFBVV95cUxPQUlFZW1IOElwZVQxbnZiQmtBZm1zMGZlTXdHMFN3NWc2a3RUYkx5NV9PbXRhWWRMMUNTTExVV1BGNDhKUVRwRXFrMTFwUkdjSWdLdUVsVHpySVFYSXFrZzZiT2RHemxUZUw1cWZLa2tqS2h1cTBvOHNnZGpiUk41a21QMlFpdVdQb29Fcjk2b2U3X1MyQy1MQzA3UFhmR1owSDYtdUZKZHhkMFBNYkV6djdXZ1hhalFESmVOMl9hQWxDTEFRV21ndW9STDV1dEFhOVRN?oc=5",
+        "when": "6 अक्टूबर, रात 10:17 बजे"
       }
     ],
-    "started_at": "2026-10-06T16:49:53.609517+00:00",
-    "what_next": "आगामी दो हफ्तों में पुलिस आयुक्तालय की प्रतिक्रिया और मानवाधिकार आयोग की आगे की कार्यवाही पर नज़र रखें।",
+    "started_at": "2026-10-06T17:24:32.636924+00:00",
+    "what_next": "आगे के न्यायिक आदेश और भुगतान की स्थिति पर नजर रखनी होगी, विशेषकर अगली सुनवाई की तिथि के निकट।",
     "words": [
-      "आया",
-      "आयोग",
-      "थाने",
-      "नया",
-      "प्रसंज्ञान",
-      "मानवाधिकार",
-      "मामले",
-      "मुहाना",
-      "मोड़",
-      "मौत"
+      "आदेश",
+      "कोर्ट",
+      "डॉक्टर्स",
+      "दिन",
+      "धरना",
+      "बावजूद",
+      "भूख",
+      "सुप्रीम",
+      "स्टाइपेंड",
+      "हड़ताल"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-06T16:49:53.609517+00:00",
+    "fetched_at": "2026-10-06T17:24:32.636924+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -397,50 +398,63 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "हाईकोर्ट ने सरकार को निर्देश दिया कि आसाराम को 20 दिन की पैरोल पर रिहा किया जाए।",
-      "title": "आसाराम को कोर्ट से मिली राहत, हाईकोर्ट ने सरकार से कहा- 20 दिन की पैरोल पर करें रिहा",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTkF2WFFvTGtXaWM4LUNFUTVvYW95aGdaVWlNcVhKNkNRVDRtU3ZjUlMxWlVXTVBXckp5SlEzdDRMZ0JWWVRFNGNzSDBsWDBoY1JNekNRUU90LVFTV0RycFlBVVZWOWlCZTF4S0I3aGdoT0V0VTNjUFJIdUljT1lscl8tUGZhTkN6QldqalRBQlh0RUtkbU1rTllLaFU2bzZ1ZkNTOW1VQW9tamZ5d3kzM3JMMnMteU1pWXFJOFVEQmlrSU5kbkUySEg0Z3g3VzhKSjhF0gHYAUFVX3lxTE9BczlOSDYtdS1aMnJ3NERVRHN1ekJiVVNEbG5uNnJ1WXNxWGJPd3J5bmhwWnRFVUlSS0ExYW40ZHpybUlUVVlzem91MGxfSjNfZWJHZl9TT3NUTno0aGNTYlpCdjZDZFhQaGRjeXNUeVdNZ3U1U3hfNDFHcWdaaFpoZGlNQ1FuUU5WeEY4SU1vR3dfdVB3bU4tRDJuenRWbjUxaGlWbDJ6clB5UlRmWHFaMGVBZl8yYTMteDFxcmpsQTdBbWZWZ0RtX0IzM2s5Ulk3cnZyX1dqQg?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "फ़र्स्ट इंडिया न्यूज़",
-      "summary": "नवरात्र मेले के दौरान हाथी सवारी को 10‑21 अक्टूबर तक बंद करने का निर्णय लिया गया।",
+      "summary": "आमेर महल में नवरात्र मेले के दौरान हाथी सवारी को 10‑21 अक्टूबर तक बंद करने का निर्णय लिया गया।",
       "title": "जयपुर आमेर महल में शारदीय नवरात्र मेले को लेकर हाथी सवारी पर बड़ा फैसला, 10 से 21 अक्टूबर तक हाथी सवारी पूरी तरह बंद",
       "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxOMjBEQ2FKTnBpVm9ycXpxOHJZYzM1aDlXc05IeFBrTGx6QVJTYlVLeFpScGtRdTJpR21JVUNYaTZHY1R1VEpqTS1zR3FqZVVNa2kyUnVhOUswbnhXckFtMzBIMnhnVFIwa1NvSU1JREJtdWZmUVNya1hRbzZjUFFfRmxNR1hMcF9OdW1yYUNXVzlMdldQdHhaOGdOQWFyWjEyVlBKSzdaODFRM2l0QTF1VlI4VXBURWRubDVfMVdYOU1iY2NIVXQ2MGE5NDJGOHI3STR1VjZPbjlmaXNzVWp1dGFWR2J1UDh1TkNKT1k1UzJEdjU0WTlZVWZSMWJaOGlSMmtyQmtSVmVCOEFCQmFaVU9EY2EtZTYtbVRfbFNCdjh6VnN2aFFKRDdpRlJueW9Xbnc?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "जेडीए के नोटिस के बाद स्थानीय दुकानों में 60% तक की छूट दी जा रही है।",
-      "title": "जयपुर में बुलडोजर का खौफ: जेडीए के नोटिस के बाद दुकानों पर 60 प्रतिशत तक की सेल",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZWYxVXE3a1N0bkxZMHE0UDk3eHBUeUlnYWE5dXJwSHdKZ01zV1U5TGFSRkhua2lBX0daR0YxRkp6aDZpYlUzR3BfLTJod2F3OWttT1pXTW5RRlNua0lNcm5JTlhzNUFHaDZEMi1RSXJfUWkzQnJqdm82MV85MWo0RUk3SHdpdDZMSE5TVXFRY3lGYVM10gGaAUFVX3lxTE1MYVVzczFPUjVud2EwRkxmRmowNzRJbFMyam14ZURjVjM2S043WVVFVl9wY3JvalVZaGhDblY0UmlwWlhSM191NTBRWVpNc0dld1VLQlRwRjdnQVZ3VFhkUjAya2xPTEJPd05qSGtwdU12Z2ZDMEF3emFSRGlPNm9hbnJlZ0hfV2JiWEVjamxPYzFUZUxLak4yTUE?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "सहायक उप निरीक्षक पर 10,000 रुपये की रिश्वत लेने का आरोप लगा है।",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOdGNhOU9QZzlyOWNOLVlDczdrUWxDa05ad0VheURPeXlmaGJGYmlxRXJIMXI3MVQySnRVRGtwNkE1UFN2QzkzN3FUaXYxcVN3ZEU3UGJRTzZ2akRGci1FYjJmMjR2QkUzcXlvWHEtU2hnaWpnWnpQWDY4M0FfSXlxNFgtQXd6ZzBDckEyQVhUOE45ZnAxVTFiVm1oY3lXQVBiVHBnbHFjUXNBNkNPY3NreFU4blM4MnQ3cEhSSkl3?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "आज तक",
       "summary": "",
-      "title": "राजस्थान बोर्ड ने 10वीं परीक्षा की नई समयसारिणी की घोषणा की।",
+      "title": "राजस्थान बोर्ड 10वीं परीक्षा अब साल में दो बार होगी, पहला फरवरी‑मार्च में आयोजित होगा।",
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUHhCUnlId0M3clZ2cllUTXVRTTVPR2Q2bDNEdGtLVWlPbmI4ZlVqa2N2MW55bWF1UHlKeU1Ib085MlV3R3N4ajZaMVJGQW1zTkpvWi0zUjRvNG50SUt6dXNQc0htU25vWVA2QndoTzVQOEFqRzJMNUVZdkxLeW1IdjRRb2gzYjdaNUNhU1RiLVZIVW1ucWhCWGdGOGlNVzN4eTJ2cEFWUUo4aUpBaU4yZ0xoQTV6SDFSQm44bUVGRkd5NEg3aXJMVi1UQ1pSOXVfQmN3WDROMNIB1wFBVV95cUxNUHhCUnlId0M3clZ2cllUTXVRTTVPR2Q2bDNEdGtLVWlPbmI4ZlVqa2N2MW55bWF1UHlKeU1Ib085MlV3R3N4ajZaMVJGQW1zTkpvWi0zUjRvNG50SUt6dXNQc0htU25vWVA2QndoTzVQOEFqRzJMNUVZdkxLeW1IdjRRb2gzYjdaNUNhU1RiLVZIVW1ucWhCWGdGOGlNVzN4eTJ2cEFWUUo4aUpBaU4yZ0xoQTV6SDFSQm44bUVGRkd5NEg3aXJMVi1UQ1pSOXVfQmN3WDROMA?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "जेईएन दीपिका गोदारा पर 15,000 रुपये की रिश्वत लेने का मामला सामने आया।",
+      "summary": "जेईएन दीपिका गोदारा को 15 हजार की रिश्वत लेते पकड़ा गया और गिरफ्तार किया गया।",
       "title": "चिड़ावा में जेईएन दीपिका गोदारा 15 हजार की रिश्वत लेते रंगे हाथ गिरफ्तार",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNm5EMjN0QlQyNWgzZTBiMU1xWGhMaFVFNlVaejdZZVRZZFVOLTBIam1tOU5lS05rQTlicXlpUkY4SkZRWkdsOFFRRFBBWVE3WXZDSTUxNGNlb25TdzdraG00Z2pIcTM4SGYzNGRLTHZBQk9JMG44ZEpWckxHYUhGSzQ0bGRQRXZKaExKOXVJelh6ZVlZZU1MZHloQ3BiWEJ1VnloVjRPTEI4dFctb25GZXV3eUJieVFlU1BPRGlrT2VSb01WVjgxYmY3SdIBywFBVV95cUxPNm5EMjN0QlQyNWgzZTBiMU1xWGhMaFVFNlVaejdZZVRZZFVOLTBIam1tOU5lS05rQTlicXlpUkY4SkZRWkdsOFFRRFBBWVE3WXZDSTUxNGNlb25TdzdraG00Z2pIcTM4SGYzNGRLTHZBQk9JMG44ZEpWckxHYUhGSzQ0bGRQRXZKaExKOXVJelh6ZVlZZU1MZHloQ3BiWEJ1VnloVjRPTEI4dFctb25GZXV3eUJieVFlU1BPRGlrT2VSb01WVjgxYmY3SQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "हाईकोर्ट ने सरकार को आदेश दिया कि आसाराम को 20 दिन की पैरोल पर रिहा किया जाए।",
+      "title": "आसाराम को कोर्ट से मिली राहत, हाईकोर्ट ने सरकार से कहा- 20 दिन की पैरोल पर करें रिहा",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTkF2WFFvTGtXaWM4LUNFUTVvYW95aGdaVWlNcVhKNkNRVDRtU3ZjUlMxWlVXTVBXckp5SlEzdDRMZ0JWWVRFNGNzSDBsWDBoY1JNekNRUU90LVFTV0RycFlBVVZWOWlCZTF4S0I3aGdoT0V0VTNjUFJIdUljT1lscl8tUGZhTkN6QldqalRBQlh0RUtkbU1rTllLaFU2bzZ1ZkNTOW1VQW9tamZ5d3kzM3JMMnMteU1pWXFJOFVEQmlrSU5kbkUySEg0Z3g3VzhKSjhF0gHYAUFVX3lxTE9BczlOSDYtdS1aMnJ3NERVRHN1ekJiVVNEbG5uNnJ1WXNxWGJPd3J5bmhwWnRFVUlSS0ExYW40ZHpybUlUVVlzem91MGxfSjNfZWJHZl9TT3NUTno0aGNTYlpCdjZDZFhQaGRjeXNUeVdNZ3U1U3hfNDFHcWdaaFpoZGlNQ1FuUU5WeEY4SU1vR3dfdVB3bU4tRDJuenRWbjUxaGlWbDJ6clB5UlRmWHFaMGVBZl8yYTMteDFxcmpsQTdBbWZWZ0RtX0IzM2s5Ulk3cnZyX1dqQg?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "सरकारी स्कूल के ताले तोड़ने के बाद युवक का अंतिम संस्कार किया गया, प्रधानाचार्य ने पुलिस को शिकायत की।",
+      "title": "राजस्थान में सरकारी स्कूल का ताला तोड़कर किया गया युवक का अंतिम संस्कार, प्रधानाचार्य ने की पुलिस से शिकायत",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPV1RWLWlZOUl1U2JCMVJTc0hmVG5fZmtEU2NiUl9YS1RQLXNNMFd3LTZUUzJKMlQzODZHX0t3cFFxLXNFS21CVmhGTVJ6Mm43RTg5Zy1ZaXp1MWY0WWFiYWQ0ZnRrRVRpQ3NZaEtDR3FIXzN0Wjk3S1NaUnNjblhIVWtfRmVtV29WTlpybmFWM2VEQ3BGQUZjcW5yQzhkOGJKankxcll4elc1cEtncnhCY0pZaXhSTTdLbHhtNlhwTm5YQlM10gHLAUFVX3lxTFBqZEhpbXBDdnZfS0tDN2NaUVkwdEtsOUtwUHhwMzdWWk5lRWZBRm1lMldWWThFV2VrZW1CNktnRDdkVUtaQnIydXZKUjhlVUI0Um55bGpZWUZOd1I5RUNfWE9xWjJhSFVnOWp6Mm56Qk5rM3ZsR1NnbDZNMXhiUHE3NjN1TU9JSTJvWWQxZm9yWWhJZFFiS09iUzZ5Z0N5MVJIN1ZOcmU1N09BeGpIU2pMOFVmbXN6UUt2Z29qdm9MM3lqeU9rUzdKd3JR?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-06T17:24:32.636924+00:00",
+      "calls": 3,
+      "lead": "राज्य ने डॉक्टरों के स्टाइपेंड में 23‑दिन के धरने के बावजूद भुगतान नहीं किया",
+      "lead_id": "dc73aefa2e28",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 96,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.6,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "जयपुर में 23 दिन से डॉक्टर्स का धरना: 12 दिन से भूख हड़ताल; सुप्रीम कोर्ट के आदेश के…"
+      ]
+    },
     {
       "at": "2026-10-06T16:49:53.609517+00:00",
       "calls": 3,
@@ -1592,32 +1606,6 @@
       "tried": [
         "जयपुर में एसीबी की बड़ी कार्रवाई:10 हजार की रिश्वत लेते सांगानेर सदर थाने का एएसआई रंगे…"
       ]
-    },
-    {
-      "at": "2026-10-01T13:06:10.166121+00:00",
-      "calls": 4,
-      "lead": "एसीबी ने जयपुर के सांगानेर थाने के एएसआई महेश चंद मीणा को 10,000 रुपये की रिश्वत लेते…",
-      "lead_id": "523e25536c3b",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “जयपुर में एंटी करप्शन ब्यूरो (एसीबी) ने सांगानेर सदर थाने के सहायक उप निरीक्षक महेश चंद मीणा को 10,000 रुपये की रिश्वत…”",
-          "sentence": "जयपुर में एंटी करप्शन ब्यूरो (एसीबी) ने सांगानेर सदर थाने के सहायक उप निरीक्षक महेश चंद मीणा को 10,000 रुपये की रिश्वत लेते रंगे हाथ पकड़ लिया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 211,
-      "trend": {
-        "ai": true,
-        "code": true,
-        "final": true,
-        "hours_led": 7.3,
-        "why": "AI and code agree (new development: acb, corruption, घूस, पकड़ा)"
-      },
-      "tried": [
-        "जयपुर में ACB ने ASI महेश चंद मीणा को 10 हज़ार रुपये की रिश्वत लेते गिरफ्तार किया"
-      ]
     }
   ],
   "schema": 1,
@@ -1686,6 +1674,7 @@
     "05d14392d643": "2026-10-03T06:32:40.059006+00:00",
     "062950944b34": "2026-10-05T00:53:27.351945+00:00",
     "0651e96a4dab": "2026-10-06T16:49:53.609517+00:00",
+    "0661a81136f4": "2026-10-06T17:24:32.636924+00:00",
     "066c17273c84": "2026-10-02T13:08:34.606799+00:00",
     "0670b44a518c": "2026-10-03T06:32:40.059006+00:00",
     "0675f0e2e734": "2026-10-02T06:09:54.956833+00:00",
@@ -2051,6 +2040,7 @@
     "23c0efae551e": "2026-09-30T19:14:49.176955+00:00",
     "24334409a1dd": "2026-10-03T01:25:03.190162+00:00",
     "2433a4d1e3ad": "2026-09-30T18:17:14.511847+00:00",
+    "243ccdde12c4": "2026-10-06T17:24:32.636924+00:00",
     "244193bd6cd3": "2026-10-04T15:29:53.353360+00:00",
     "245e62374c00": "2026-10-01T18:51:40.719340+00:00",
     "2483360af0c6": "2026-10-04T15:29:53.353360+00:00",
@@ -2381,6 +2371,7 @@
     "40bcc16ad624": "2026-10-05T15:57:54.478083+00:00",
     "40be16b0bffa": "2026-09-30T13:38:46.988927+00:00",
     "40e62cc2a57a": "2026-10-05T06:58:33.680501+00:00",
+    "40eaf63fc4eb": "2026-10-06T17:24:32.636924+00:00",
     "40f2fce46a98": "2026-10-05T22:35:51.736223+00:00",
     "40f30d610f05": "2026-10-01T18:51:40.719340+00:00",
     "410e1c1d689e": "2026-09-30T18:17:14.511847+00:00",
@@ -2441,6 +2432,7 @@
     "468f7cfc355a": "2026-10-05T15:57:54.478083+00:00",
     "469c92624009": "2026-10-02T13:08:34.606799+00:00",
     "46b4f9ef6bba": "2026-09-30T13:38:46.988927+00:00",
+    "46cbf5bf69fa": "2026-10-06T17:24:32.636924+00:00",
     "46db45f2ccf9": "2026-10-03T01:10:01.462453+00:00",
     "4701b2157f34": "2026-10-03T17:14:06.263516+00:00",
     "4716119a001a": "2026-09-29T20:43:52.548484+00:00",
@@ -2899,7 +2891,9 @@
     "6c8e6b5946a4": "2026-10-06T16:49:53.609517+00:00",
     "6c9951e71ac6": "2026-09-30T19:14:49.176955+00:00",
     "6cc589a9fc4d": "2026-10-01T01:32:36.778406+00:00",
+    "6ccfac5537bb": "2026-10-06T17:24:32.636924+00:00",
     "6ce12ce49d70": "2026-10-06T10:11:54.896523+00:00",
+    "6cfbc4180211": "2026-10-06T17:24:32.636924+00:00",
     "6d2515882831": "2026-10-03T01:10:01.462453+00:00",
     "6d366f3a7390": "2026-10-01T18:51:40.719340+00:00",
     "6d3d01ecbb0d": "2026-10-01T23:09:17.349929+00:00",
@@ -2936,6 +2930,7 @@
     "6eb38a3889bc": "2026-09-30T13:38:46.988927+00:00",
     "6eb779516ba0": "2026-10-03T17:14:06.263516+00:00",
     "6ec1bff4aecf": "2026-10-01T18:51:40.719340+00:00",
+    "6ed0062abd8a": "2026-10-06T17:24:32.636924+00:00",
     "6ee194be787c": "2026-10-02T09:40:51.432590+00:00",
     "6ee49fac8304": "2026-10-03T17:14:06.263516+00:00",
     "6eef1caaa93f": "2026-10-06T16:49:53.609517+00:00",
@@ -2977,6 +2972,7 @@
     "72c5d1df7a93": "2026-10-06T10:11:54.896523+00:00",
     "7313aa28fc42": "2026-09-30T18:17:14.511847+00:00",
     "73192e7dfeb3": "2026-10-02T16:15:20.611995+00:00",
+    "734227c4777d": "2026-10-06T17:24:32.636924+00:00",
     "7363c802fde1": "2026-09-29T20:43:52.548484+00:00",
     "738995244c0f": "2026-10-04T15:29:53.353360+00:00",
     "738b9d925b96": "2026-09-30T19:14:49.176955+00:00",
@@ -2988,6 +2984,7 @@
     "73d9c1be0053": "2026-10-01T01:32:36.778406+00:00",
     "73fe2ab81e6b": "2026-10-02T09:40:51.432590+00:00",
     "7433dc56f102": "2026-10-01T13:06:10.166121+00:00",
+    "7445c9570570": "2026-10-06T17:24:32.636924+00:00",
     "745356bf215d": "2026-10-01T18:51:40.719340+00:00",
     "7460f27602a8": "2026-10-04T15:29:53.353360+00:00",
     "74677a7e7648": "2026-09-30T18:17:14.511847+00:00",
@@ -3675,6 +3672,7 @@
     "ab51c7af497a": "2026-10-06T10:11:54.896523+00:00",
     "ab5b5f66bc31": "2026-10-06T16:49:53.609517+00:00",
     "ab7a0485edc0": "2026-10-02T09:40:51.432590+00:00",
+    "ab8f109b8095": "2026-10-06T17:24:32.636924+00:00",
     "ab9ef6526019": "2026-10-05T06:58:33.680501+00:00",
     "aba36e6cbd23": "2026-09-30T06:39:50.290925+00:00",
     "abb22891d31c": "2026-10-03T06:32:40.059006+00:00",
@@ -3826,11 +3824,13 @@
     "b8b0e69ea390": "2026-09-30T18:17:14.511847+00:00",
     "b8ca6e424e53": "2026-10-05T06:58:33.680501+00:00",
     "b8f73adc4b1a": "2026-10-03T06:32:40.059006+00:00",
+    "b8f7501ed87f": "2026-10-06T17:24:32.636924+00:00",
     "b9220c3b45e0": "2026-10-01T01:32:36.778406+00:00",
     "b92a5486c5ff": "2026-10-02T13:08:34.606799+00:00",
     "b941590cb06a": "2026-10-04T15:29:53.353360+00:00",
     "b94e962dc8d8": "2026-10-03T17:35:54.744853+00:00",
     "b96680f9054c": "2026-10-01T05:45:36.321337+00:00",
+    "b96a80f54fde": "2026-10-06T17:24:32.636924+00:00",
     "b9727cec9250": "2026-10-06T16:49:53.609517+00:00",
     "b9893b4ed8e1": "2026-10-02T18:40:54.904146+00:00",
     "b991c9016953": "2026-10-01T07:46:47.996632+00:00",
@@ -4023,7 +4023,9 @@
     "c821e3ecf09b": "2026-10-03T17:14:06.263516+00:00",
     "c828044c806f": "2026-09-30T18:17:14.511847+00:00",
     "c833fb3c661b": "2026-10-01T18:51:40.719340+00:00",
+    "c838bd483b0f": "2026-10-06T17:24:32.636924+00:00",
     "c840d3220017": "2026-10-05T22:35:51.736223+00:00",
+    "c85b0baefb18": "2026-10-06T17:24:32.636924+00:00",
     "c86483fb51e9": "2026-10-06T10:11:54.896523+00:00",
     "c8865a519910": "2026-10-01T05:45:36.321337+00:00",
     "c89a1bcff234": "2026-10-03T17:14:06.263516+00:00",
@@ -4218,6 +4220,7 @@
     "d56242418391": "2026-10-04T05:46:18.407920+00:00",
     "d576807614b7": "2026-10-04T17:33:19.776128+00:00",
     "d5788b4db3df": "2026-10-02T06:09:54.956833+00:00",
+    "d58f32136afc": "2026-10-06T17:24:32.636924+00:00",
     "d5a12668bd08": "2026-10-01T05:45:36.321337+00:00",
     "d5e6a6b840b8": "2026-10-05T22:35:51.736223+00:00",
     "d5f1da8e1b03": "2026-10-04T18:47:05.177031+00:00",
@@ -4296,6 +4299,7 @@
     "db80ae63da29": "2026-10-04T02:51:25.611592+00:00",
     "db996d857e74": "2026-10-04T21:19:24.284334+00:00",
     "dba02e118f6f": "2026-10-05T22:35:51.736223+00:00",
+    "dba365c503bc": "2026-10-06T17:24:32.636924+00:00",
     "dbb0e0f836ab": "2026-10-04T18:47:05.177031+00:00",
     "dbb600c4c9c7": "2026-10-03T06:32:40.059006+00:00",
     "dbb623d59320": "2026-10-02T06:09:54.956833+00:00",
@@ -4314,6 +4318,7 @@
     "dd6a28d8496e": "2026-10-02T09:40:51.432590+00:00",
     "dda146233024": "2026-09-30T06:39:50.290925+00:00",
     "dda32b41e557": "2026-10-02T13:08:34.606799+00:00",
+    "ddef07c9e943": "2026-10-06T17:24:32.636924+00:00",
     "ddf6a23cf2ff": "2026-10-06T16:49:53.609517+00:00",
     "de0bbd00501c": "2026-10-03T20:11:00.785679+00:00",
     "de2d1854322e": "2026-10-02T13:08:34.606799+00:00",
@@ -4475,6 +4480,7 @@
     "e8d94a7453c5": "2026-09-29T20:43:52.548484+00:00",
     "e8f6c6c6e514": "2026-10-05T06:58:33.680501+00:00",
     "e90f40fa49ae": "2026-09-30T13:38:46.988927+00:00",
+    "e9153ad9fe74": "2026-10-06T17:24:32.636924+00:00",
     "e917ca921882": "2026-10-04T12:16:28.846715+00:00",
     "e920ce551158": "2026-10-04T12:16:28.846715+00:00",
     "e931346d2a8a": "2026-10-05T06:58:33.680501+00:00",
@@ -4582,6 +4588,7 @@
     "f1d6759a0f6b": "2026-09-30T06:39:50.290925+00:00",
     "f1db7cef4474": "2026-10-06T16:49:53.609517+00:00",
     "f1e8fe07d524": "2026-10-01T15:39:19.830367+00:00",
+    "f215b7a434e5": "2026-10-06T17:24:32.636924+00:00",
     "f22470e4a747": "2026-10-05T16:23:39.447333+00:00",
     "f240608ad2b2": "2026-10-02T13:08:34.606799+00:00",
     "f250647e9bb8": "2026-10-05T15:57:54.478083+00:00",
@@ -4729,6 +4736,7 @@
     "fc4395207247": "2026-09-30T18:17:14.511847+00:00",
     "fc4804ae3b33": "2026-10-01T15:39:19.830367+00:00",
     "fc53614562a6": "2026-10-01T05:45:36.321337+00:00",
+    "fc72945094a0": "2026-10-06T17:24:32.636924+00:00",
     "fc7c5846a72b": "2026-10-06T10:11:54.896523+00:00",
     "fc92d29f02c6": "2026-09-29T20:43:52.548484+00:00",
     "fcb4e4204919": "2026-10-03T12:29:16.142438+00:00",
@@ -4769,6 +4777,57 @@
     "ffe51eda433c": "2026-10-04T10:04:46.421806+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "police negligence",
+      "developments": [
+        {
+          "at": "2026-10-06T15:03:40+00:00",
+          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
+          "key": "8ca2789d70ee",
+          "source_hi": "",
+          "text": "मानवाधिकार आयोग ने मुहाना थाने में हुई मौत के मामले में नई कमियों को सार्वजनिक किया।"
+        },
+        {
+          "at": "2026-10-06T15:03:40+00:00",
+          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
+          "key": "8afdb2bee708",
+          "source_hi": "",
+          "text": "घटना के बाद पुलिस ने प्रारम्भिक जांच शुरू की, पर आयोग ने प्रक्रिया में कई खामियां बताई।"
+        },
+        {
+          "at": "2026-10-06T15:03:40+00:00",
+          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
+          "key": "fd91066a67fb",
+          "source_hi": "",
+          "text": "आयोग ने बताया कि शव को अस्पताल पहुँचाने में देरी हुई और परिवार को सूचना नहीं दी गई।"
+        },
+        {
+          "at": "2026-10-06T15:03:40+00:00",
+          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
+          "key": "43614459aed0",
+          "source_hi": "",
+          "text": "थाने के वरिष्ठ अधिकारी ने कहा कि प्रक्रिया में कोई चूक नहीं हुई, जबकि आयोग ने विरोधाभासी निष्कर्ष निकाले।"
+        }
+      ],
+      "headline": "मानवाधिकार आयोग ने मुहाना थाने में मौत मामले में नई कमियों को उजागर किया",
+      "id": "a8903b153f80",
+      "led_from": "2026-10-06T16:49:53.609517+00:00",
+      "led_to": "2026-10-06T17:24:32.636924+00:00",
+      "severity": 7,
+      "words": [
+        "आया",
+        "आयोग",
+        "थाने",
+        "नया",
+        "प्रसंज्ञान",
+        "मानवाधिकार",
+        "मामले",
+        "मुहाना",
+        "मोड़",
+        "मौत"
+      ]
+    },
     {
       "against_state": true,
       "beat": "court-block",
@@ -4888,29 +4947,6 @@
     {
       "against_state": true,
       "beat": "neglect",
-      "developments": [
-        {
-          "at": "2026-10-06T00:00:00+00:00",
-          "date_label": "6 अक्टूबर, सुबह 5:30 बजे",
-          "key": "6cb3ce770087",
-          "source_hi": "दैनिक भास्कर",
-          "text": "धरनेकारियों ने पुलिस के साथ टकराव से बचते हुए शांतिपूर्ण प्रदर्शन जारी रखा"
-        },
-        {
-          "at": "2026-10-06T00:00:00+00:00",
-          "date_label": "6 अक्टूबर, सुबह 5:30 बजे",
-          "key": "ba26963125a0",
-          "source_hi": "दैनिक भास्कर",
-          "text": "शिक्षा विभाग ने फंड ट्रांसफर में तकनीकी देरी का उल्लेख किया"
-        },
-        {
-          "at": "2026-10-06T00:00:00+00:00",
-          "date_label": "6 अक्टूबर, सुबह 5:30 बजे",
-          "key": "4e680e589295",
-          "source_hi": "दैनिक भास्कर",
-          "text": "आरटीई फंड न मिलने से स्कूलों में बुनियादी सुविधाओं की कमी उत्पन्न हुई"
-        }
-      ],
       "headline": "राज्य ने आरटीई फंड न देने से 12 से जयपुर में धरना, प्रशासन पर सवाल",
       "id": "9f6eaba744cf",
       "led_from": "2026-10-06T02:56:11.384522+00:00",
@@ -6035,15 +6071,6 @@
       "led_from": "2026-09-06T16:59:37.719186+00:00",
       "led_to": "2026-09-06T23:50:34.725469+00:00",
       "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "राज्य एसीबी ने अजमेर में जॉइंट डायरेक्टर के लॉकर से 1.46 करोड़ मूल्य के आभूषण और 64 लाख रुपये बरामद किए",
-      "id": "fb4e23a22171",
-      "led_from": "2026-09-06T09:23:38.285136+00:00",
-      "led_to": "2026-09-06T16:59:37.719186+00:00",
-      "severity": 8
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-07T08:35:39.419719+00:00",
-  "feed_hash": "75eb9f778f62a99a",
+  "checked_at": "2026-10-07T09:13:32.795153+00:00",
+  "feed_hash": "dc5c865788f09481",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 384,
+      "ok": 385,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 384,
+      "ok": 385,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 384,
+      "ok": 385,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 326,
+      "ok": 327,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 330,
+      "ok": 331,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T08:35:39.420294+00:00",
+      "last_ok": "2026-10-07T09:13:32.795635+00:00",
       "note": "",
-      "ok": 635,
+      "ok": 636,
       "streak": 0
     },
     "zee-raj": {
@@ -283,194 +283,104 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-07T08:35:39.419719+00:00",
+  "generated_at": "2026-10-07T09:13:32.795153+00:00",
   "last_snapshot_date": "2026-10-06",
   "lead": {
     "accountability_questions": [
-      "एसीबी ने इस घूस के मामले में कौन से अनुशासनात्मक कदम उठाए हैं?",
-      "राज्य पुलिस प्रशासन को इस प्रकार की भ्रष्टाचार को रोकने के लिए कौन से नियंत्रण तंत्र स्थापित करने चाहिए?",
-      "जिला पुलिस प्रमुख को इस घटना की जाँच में क्या भूमिका निर्धारित की गई है?"
+      "राजस्थान पुलिस हिरासत में सुरक्षा मानकों की अनुपालन की जाँच कौन करेगा?",
+      "मानवाधिकार आयोग को इस मामले में CCT की प्रक्रिया कैसे आगे बढ़ानी चाहिए?",
+      "जिला पुलिस आयुक्तालय को मृतक के परिवार को किस प्रकार की राहत और सूचना प्रदान करनी चाहिए?"
     ],
     "against_state": true,
-    "analysis": "प्रतापनगर थाने के एएसआई को एंटी-कोरप्शन ब्रांच (एसीबी) ने 10 हजार रुपये की घूस लेते गिरफ्तार किया। फुटेज में दिखाया गया है कि वह आरोपी को गिरफ्तार करने की प्रक्रिया में मदद के बदले घूस मांग रहा था, समाचारनामा के अनुसार। विभिन्न समाचार स्रोतों ने इस घटना को 6 और 7 अक्टूबर को रिपोर्ट किया, जिसमें गिरफ्तार के समय और घूस की राशि समान बताई गई है, ईटीवी भारत के अनुसार। अब इस मामले में एसीबी की जांच जारी है और पुलिस प्रशासन को इस प्रकार की भ्रष्टाचार को रोकने के लिए कौन से कदम उठाने चाहिए, इस पर सवाल उठ रहे हैं, रिपोर्ट के मुताबिक।",
-    "beat": "corruption",
+    "analysis": "भास्कर इंग्लिश के अनुसार, एक एमपी के युवक की राजस्थानी पुलिस हिरासत में मौत हो गई, जिसमें सिर में गंभीर चोट पाई गई और परिवार ने टॉर्चर का आरोप लगाया। दैनिक भास्कर ने भी इसी घटना को रिपोर्ट किया, जिसमें मानवाधिकार आयोग ने केस को CCT के तहत दर्ज किया। टाइम्स ऑफ़ इंडिया ने बताया कि युवक को जयपुर के अस्पताल में भर्ती कराया गया, परंतु उसकी स्थिति बिगड़ कर मृत्यु हो गई। अब तक पुलिस ने आधिकारिक कारण नहीं बताया है, जबकि परिवार और मानवाधिकार संगठनों ने स्वतंत्र जांच की मांग की है। यह मामला पुलिस जवाबदेही, हिरासत में सुरक्षा मानकों और मानवाधिकार आयोग की भूमिका पर सवाल उठाता है।",
+    "beat": "custody death",
     "developments": [
       {
-        "at": "2026-10-07T02:22:33+00:00",
-        "date_label": "7 अक्टूबर, सुबह 7:52 बजे",
-        "key": "cb15551f4380",
-        "source_hi": "",
-        "text": "समाचारनामा ने फुटेज के साथ एएसआई की गिरफ्तारी और घूस की राशि की पुष्टि की"
+        "at": "2026-10-07T04:31:28+00:00",
+        "date_label": "7 अक्टूबर, सुबह 10:01 बजे",
+        "key": "e08250cecbce",
+        "source_hi": "भास्कर इंग्लिश",
+        "text": "भास्कर इंग्लिश ने बताया कि पुलिस ने अभी तक आधिकारिक कारण नहीं दिया है"
       },
       {
-        "at": "2026-10-07T00:00:00+00:00",
-        "date_label": "7 अक्टूबर, सुबह 5:30 बजे",
-        "key": "b83b548b5bce",
-        "source_hi": "दैनिक भास्कर",
-        "text": "दैनिक भास्कर ने दो दिन में दूसरा मामला बताते हुए एएसआई की गिरफ्तारी दोहराई"
-      },
-      {
-        "at": "2026-10-06T12:12:19+00:00",
-        "date_label": "6 अक्टूबर, शाम 5:42 बजे",
-        "key": "dfafdf5f9bec",
-        "source_hi": "",
-        "text": "बिजली विभाग की जेईएन दीपिका गोदारा को 15 हजार रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार किया गया"
-      },
-      {
-        "at": "2026-10-06T10:45:53+00:00",
-        "date_label": "6 अक्टूबर, दोपहर 4:15 बजे",
-        "key": "65751a4d6c6e",
-        "source_hi": "",
-        "text": "बीरला में एएसआई को दस हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
-      },
-      {
-        "at": "2026-10-06T10:16:10+00:00",
-        "date_label": "6 अक्टूबर, दोपहर 3:46 बजे",
-        "key": "93adc246780b",
-        "source_hi": "",
-        "text": "जयपुर में सहायक उप-निरीक्षक को 10 हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
-      },
-      {
-        "at": "2026-10-06T09:53:00+00:00",
-        "date_label": "6 अक्टूबर, दोपहर 3:23 बजे",
-        "key": "78cf861534f7",
-        "source_hi": "फ़र्स्ट इंडिया न्यूज़",
-        "text": "फ़र्स्ट इंडिया न्यूज़ ने बताया कि एसीबी ने ट्रैप सेट किया और एएसआई को गिरफ्तार किया"
-      },
-      {
-        "at": "2026-10-06T09:18:36+00:00",
-        "date_label": "6 अक्टूबर, दोपहर 2:48 बजे",
-        "key": "bdb04bd9bb19",
-        "source_hi": "ईटीवी भारत",
-        "text": "ईटीवी भारत ने एसीबी की कार्रवाई और घूस की राशि की रिपोर्ट दी"
-      },
-      {
-        "at": "2026-10-06T08:25:10+00:00",
-        "date_label": "6 अक्टूबर, दोपहर 1:55 बजे",
-        "key": "e81bef06e1d1",
-        "source_hi": "दैनिक भास्कर",
-        "text": "दैनिक भास्कर ने एसीबी द्वारा घूस लेते पकड़े गए एएसआई की खबर प्रकाशित की"
+        "at": "2026-10-05T17:55:00+00:00",
+        "date_label": "5 अक्टूबर, रात 11:25 बजे",
+        "key": "fa3f7c3cd61f",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि युवक को हिरासत के बाद जयपुर के अस्पताल में ले जाया गया"
       }
     ],
     "general": false,
-    "headline": "एसीबी ने प्रतापनगर थाने के एएसआई को 10 हजार की घूस लेते पकड़ा, केस में मदद के बदले आरोप",
-    "id": "85b24224afe3",
+    "headline": "राजस्थान पुलिस की हिरासत में एमपी युवक की मौत, सिर में गंभीर चोट और टॉर्चर के आरोप",
+    "id": "f2930ff25fb6",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1,
-          2,
-          3,
-          4
+          0
         ],
-        "text": "प्रतापनगर थाने के एएसआई ने 10 हजार रुपये की घूस ली"
-      },
-      {
-        "evidence_ids": [
-          0,
-          2,
-          3,
-          4
-        ],
-        "text": "घूस लेने के बदले आरोपी को गिरफ्तार करने में मदद करने का वादा किया गया"
-      },
-      {
-        "evidence_ids": [
-          2,
-          3,
-          4
-        ],
-        "text": "एसीबी ने इस घूस लेन-देन को ट्रैप करके गिरफ्तार किया"
+        "text": "एमपी के युवक की मौत राजस्थानी पुलिस हिरासत में हुई"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "गिरफ्तारी के फुटेज सार्वजनिक हुए"
+        "text": "शरीर में सिर में गंभीर चोट पाई गई"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "परिवार ने टॉर्चर का आरोप लगाया"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "युवक को जयपुर अस्पताल में भर्ती कराया गया, परंतु मृत्यु हो गई"
       }
     ],
-    "newest_evidence_at": "2026-10-07T02:22:33+00:00",
-    "severity": 9,
+    "newest_evidence_at": "2026-10-07T04:31:28+00:00",
+    "severity": 8,
     "sources": [
       {
-        "outlet": "",
+        "outlet": "भास्कर इंग्लिश",
         "summary": "",
-        "title": "समाचारनामा ने एएसआई की गिरफ्तारी और घूस की राशि का विवरण दिया।",
-        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPc1dTcm5EblI2cF80X2U3MHhjcHZST3VUWnpFV1owcDIwcmF1QU1EQWZnVnlqVU9NajNaTG40Ym8tellVMFQtcXEzclBZUTB2RkZ2R1dLSnl6bFlkb0N0a1FTUV9XemJmZHpndEdBWGFjMWV5S1JsUDJEbXdmMkVvX05SRkVjWFNja3k3ZFFXR1c0M1g1RV84MmdjMk1nakYwSVpoZm9sVTVWQUkxTFotLUVCWVkxYkxHYXltcE9jVQ?oc=5",
-        "when": "7 अक्टूबर, सुबह 7:52 बजे"
+        "title": "भास्कर इंग्लिश ने बताया कि एमपी युवक की हिरासत में मौत, सिर में गंभीर चोट और टॉर्चर के आरोप।",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSjRxTjVDQXBsU3hpUEVPTEQzUUhzY3lYbW1Rbl9DMUtCdHNPZHZELUZNOU1QTTl6Sl8tMmhEZVd1bkFydnlkd3oyeElUNGljZWVlQWFRN1k2alJUVWVOYXBIVDIzdTZvb0RuaTVqbHp3bktERXNDSUxpVGZvZmo3X0pIUG5YSFVYcXNsMzlaWE5ZSnlHSDF0b3dkaEhhT3FJSjhfZ1I2MWdmcTM2Rnl5bjFnVlRMWXgwZDIwUlpIZEN5bTUyMHdxVVJR0gHPAUFVX3lxTFBMdm5GSV9MWjFJYnVZOC04QkdpdlZqVWlESUdSM2FVblZodGFQTWdidTgyUUxHaWk4ZlFGWk5ydTNrYTZ5N3B2czl6RjNfVktvb1dfUjdSdDZ5UzVYaWNya0xVWExFajlidTZZREZvOEY0U2prLXYtYkxiZlQ3MDBZdl9wMnlLb3dIRkVIcEZBT0pYUDhHRFEtWUZZLU96WEpGOG5xX1FEa0xoaV9tUUYyQ0o1WThmN0JhMEg0RG1SZ3A3M1c4X2lEekpvVUh3Zw?oc=5",
+        "when": "7 अक्टूबर, सुबह 10:01 बजे"
       },
       {
-        "outlet": "दैनिक भास्कर",
+        "outlet": "टाइम्स ऑफ़ इंडिया",
         "summary": "",
-        "title": "दैनिक भास्कर ने दो दिन में दूसरा मामला बताते हुए एएसआई की गिरफ्तारी की सूचना दी।",
-        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOV0NVOEVRNWpQMTVDZ3A1Ml9HY0RHeEdzZ095LU5Qc0VucHBYX1U5bG96NjZ3Ylc4cGVxMl8xMC1YeE9Bc3NQS0JUZm03a2VfX1FYMnkyRGhScFpsRzh3azFlWTQ2QTRtQ0RCbmdoOG9ONXNkSDNSTmhsWnFRUlJ1cERNUW5DQnRfamxCdU9fSWwwQ19YYzExeEFYamFNNXNDSGVvb0xnWXpHUkpRRURfV2Y3UVY0Z040VWlPOUsxZXZjdVBVcWh2QVJTMlNJRWx1ekxZMDlydmUxVWZOdnFPcHJ3SkRUel9uSzBCSmMzcDQ4VEdXR2lsUEwxcGgtZ9IB_gFBVV95cUxOV0NVOEVRNWpQMTVDZ3A1Ml9HY0RHeEdzZ095LU5Qc0VucHBYX1U5bG96NjZ3Ylc4cGVxMl8xMC1YeE9Bc3NQS0JUZm03a2VfX1FYMnkyRGhScFpsRzh3azFlWTQ2QTRtQ0RCbmdoOG9ONXNkSDNSTmhsWnFRUlJ1cERNUW5DQnRfamxCdU9fSWwwQ19YYzExeEFYamFNNXNDSGVvb0xnWXpHUkpRRURfV2Y3UVY0Z040VWlPOUsxZXZjdVBVcWh2QVJTMlNJRWx1ekxZMDlydmUxVWZOdnFPcHJ3SkRUel9uSzBCSmMzcDQ4VEdXR2lsUEwxcGgtZw?oc=5",
-        "when": "7 अक्टूबर, सुबह 5:30 बजे"
-      },
-      {
-        "outlet": "फ़र्स्ट इंडिया न्यूज़",
-        "summary": "",
-        "title": "फ़र्स्ट इंडिया न्यूज़ ने एसीबी की कार्रवाई और ट्रैप की जानकारी दी।",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMHh3aFdkVWlVWDc1MXg0SzJCNUN1SXRfZm5iY0lRMThWcU5qWmNTemtsUG8yN0RXdnR1VmF4SExBcmtXYWpha1lXUy1zWU9Pb3RFZE16VHdjaXpoUUZrbXplaVRfa2ktWGhXbzNhU1E0S29fRVBFQ2gxZkE5dVIyaUtQWl9EcU1jbzgtM3ZnTENmZ04yNXQ1alhiTVpUSmR4STFSQnFsNUZUYVVsVUxYVllXWTdjV0FP?oc=5",
-        "when": "6 अक्टूबर, दोपहर 3:23 बजे"
-      },
-      {
-        "outlet": "ईटीवी भारत",
-        "summary": "",
-        "title": "ईटीवी भारत ने एएसआई द्वारा घूस लेने और एसीबी की कार्रवाई की रिपोर्ट की।",
-        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVTExUU4zTTBaZ0RadGVrdFAyNk9nak5fQkJaS2xlNHR1OE9KMC1JTndYdS0zb0U4NVMwUlB2aFJXbUpOUFdaeEdMTWsxWnlKTXBOLXRwSEdjQTNibjk0V2hKS3RfbVIwOHVBM3NEYkViaDZEOUYzMXFIUzlGVlJ2MDEtUml6TGxlMEo5QUNCd3dDV0xoRW5rNFZmNHJKU2ZUZWF0VElQZWdaSktsSUhzTFpDRnR0ZkNSaVF3NXNKUdIBvwFBVV95cUxPVTExUU4zTTBaZ0RadGVrdFAyNk9nak5fQkJaS2xlNHR1OE9KMC1JTndYdS0zb0U4NVMwUlB2aFJXbUpOUFdaeEdMTWsxWnlKTXBOLXRwSEdjQTNibjk0V2hKS3RfbVIwOHVBM3NEYkViaDZEOUYzMXFIUzlGVlJ2MDEtUml6TGxlMEo5QUNCd3dDV0xoRW5rNFZmNHJKU2ZUZWF0VElQZWdaSktsSUhzTFpDRnR0ZkNSaVF3NXNKUQ?oc=5",
-        "when": "6 अक्टूबर, दोपहर 2:48 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "दैनिक भास्कर ने एसीबी द्वारा एएसआई की गिरफ्तारी की पुष्टि की।",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSGNTQWdaUC1TQW5LckMwZ2RzT29TWnhKdjlXSXJPakViYlc4Tkk3LVhQNmotOXlhZDNYQkFfSlpFdkk3QmNkcGEtb0k2LTU0d3JsTVdGRGlCRDAyUW5VdFNBdDFTQWhJemNYU2JsOVpiOFhfelFwejBGUVp3bjdsSXBNMXdpZ0lPVi00Y1ltUFJHSDdWUUFwbWxCOXlHQzM0ci1GTTlHM1Y4cGhDczhROElMMDNrUXFVRWhUY3dVd2FMeXJzVmfSAcsBQVVfeXFMTWM5Tll1aHpmZlcyZzhwaUZpRG5TNEdMdHBDdWxDX2hhSzdSYjl1RWtxdy1TcFJDNXBmZ3FrQUNBcHcxWDVEVVpXTlA2UnVGcXBqS0oyMzJoT09mbHpmYk1LX2ZIcC1NY01KRDZpb0lrM0FCcWlrZ1FjeXFBelpIaVV5UmRaU1Z1NTNUQWdDdkhkdkFjajBMN0ItUkdGSU43UExwX0duaE5qSHh1eDVZZGp6S3hvS3VJQVhQdi1MYjE5RklRTzVUWDJZX1k?oc=5",
-        "when": "6 अक्टूबर, दोपहर 1:55 बजे"
+        "title": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि युवक को जयपुर अस्पताल में भर्ती कराया गया, परंतु मृत्यु हो गई।",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOVDJpQWxkb0stc19faGtZQzhaZ1lnajdRZFl0WTQzeHpCMVhncHNCNGg0R2hCQk5fVEhVR3NPdS1CV25FMjh1VnhndkVkdWpJSzhIQkg1SjRNQVlkazliQWFiYVJPaVI1NmR2a1hVVF9WOGxwd21pb1BRNlVBZGhwbC05NlRYNTJlenVicXJQYXR6N1dCWFhiZ2l5ZHBBbHpGN3F1UmladHpCVnlidXJZS0htT2Fad2M3N1FQMGVwQ2EzNEw0WXJPcHg0VWFybm1pNDNTODVvS2g5RU3SAeABQVVfeXFMTWd4TE1HbmpYQ2daYmNvRkJZSXJNUXNseHZELTUzY3VIeXdneWRySjhmdXlXZEZmci14SVhEU0ZuVjMwelVDeE1lbG9MUmxBajBCTlZXZFRBellacmZzbjVnSTJpbUpITk94elRHLU10STQ1QWtTNW5zZ2NfX1VSSmlINmFfVV9kVGx1WGpFcDZaSGRzdjRjS0ZsUWZoWllPX0VqdzhCekdFbGRWOF9CVHNpUmd3MVhUYnpFYmtnbjVDaks1Um0zUER1NUZocVYtTVpGU2RHWXg3dFUtakFIa3g?oc=5",
+        "when": "5 अक्टूबर, रात 11:25 बजे"
       }
     ],
-    "started_at": "2026-10-07T08:35:39.419719+00:00",
-    "what_next": "आगामी हफ्ते में एसीबी की विस्तृत रिपोर्ट और एएसआई के खिलाफ अनुशासनात्मक कार्रवाई की सुनवाई पर नज़र रखें।",
+    "started_at": "2026-10-07T09:13:32.795153+00:00",
+    "what_next": "आगे की सुनवाई के लिए मानवाधिकार आयोग की रिपोर्ट और पुलिस की आधिकारिक बयान पर नज़र रखनी होगी।",
     "words": [
-      "acb",
-      "action",
-      "asi",
-      "अरेस्ट",
-      "आरोपी",
-      "एवज",
-      "एसीबी",
-      "कार्रवाई",
-      "केस",
-      "गिरफ्तार",
-      "घूस",
-      "चालान",
-      "ट्रैप",
-      "थाने",
-      "दिन",
-      "दूसरा",
-      "देंखे",
-      "नगर",
-      "पकड़ा",
-      "पुलिस",
-      "पेश",
-      "प्रताप",
-      "प्रतापनगर",
-      "फुटेज",
-      "बड़ी",
-      "बदले",
-      "मदद",
-      "मांगी",
-      "मामला",
-      "मुकदमे",
-      "रिश्वत",
-      "रुपए",
-      "लेते",
-      "वर्दी",
-      "हजार"
+      "alleges",
+      "custody",
+      "dies",
+      "family",
+      "found",
+      "head",
+      "hosp",
+      "human",
+      "injury",
+      "madhya",
+      "police",
+      "pradesh",
+      "rights",
+      "severe",
+      "teen",
+      "torture",
+      "youth"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-07T08:35:39.419719+00:00",
+    "fetched_at": "2026-10-07T09:13:32.795153+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -489,48 +399,61 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "वोट चोरी आरोपों पर दिल्ली में कांग्रेस का विरोध प्रदर्शन, हिरासत में राहुल-प्रियंका गांधी",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPYWlIckd6Z0xRcWltcHRsRzNfYUZGak5CZm5wNUNWamxLalJXVFItRUhOS1ZmcG1meV9oLWVZMVFjR1o5ZUtaU2JMcG5na3UzNG9oSzV0UHFrejVRaXc4dkQ4QXltOXptUzN0S29LeGlXZXc5SnVONlVxRGVtQm9HLWxPQXBudWhxcUN6LV9FbU42UFNRYWcwWlhCM1BQV3RxTGlxcTNsb3lONzF2N0U5S25sWHhLYmdObm45RS1raEluaEg3VmdKdzhNV2o1RG8?oc=5",
+      "title": "पंचायत चुनावों के लिए कांग्रेस ने रणनीति और उम्मीदवारों पर चर्चा करने का कार्यक्रम रखा।",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQYnRadm4zV3F0ZlBpU3JfMDBGMFJMeUxzSHVDZzBQM3NlSGJsVWdDTG1KM0NJdGhOT2xhN0RBZnlORnp3NHVRNlZpRGJ2elhTZXo1MDFtaTZuSnZyYVBhdEJXZnhGdW9WcmJERmtCODA0Zm9lR3o0MDZfUmZ5TmoyOC1pZEYwQkJ3U1dLZDhoTUNSNUxqZExLVW9GVkMzS0FWWXZFRUpfNzhhTWlMVWc?oc=5",
       "when": ""
     },
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने हिरासत में युवक की मौत की रिपोर्ट की।",
-      "title": "जयपुर-पुलिस हिरासत में युवक की तबीयत बिगड़ी, हॉस्पिटल में मौत: मां बोलीं-बेटे को मार डाला, एसएचओ ने कहा-युवक...",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSDlVajVDQ2x5YWpnNS1pTXhlTFdIaUMyV2RSOVZZWmRVWVE3UFh0OFQwQlJ4UmY2SC1xcS1ZLVRQRG9FZ1VvNmhPOUU3b1kyRjVpdnZqR3cyMHJhVHJLOGpRRHdMeGJJYmNWZl8yYmdMV0dNaUV6UHEyMFRWUHBvQzRDQnN3Z1UtclBQUTB1YThCRFBRZ1c2bFl0OTVjbDZiSlpYNTlzR2dwZ2lDLU4zMC1JMzlhNzR4R1I2SlhvNUxNS0lsQ2IwNmp0bzdvdkY30gHWAUFVX3lxTE9GT19KNTJzX1RwalFwNVlzcHJTRWVnNjR3bUFPa3F0UVk4cVdVR05tVlNWc0ttZGJhSExQYWpBbzFMVHA1cmtQS05zaklZQ25DbVg3UFRZcjdodlE4SXZqdnZET1UxNi00RVJ4VU9MSHBJbHZULWxIUkdwWG1wTTJhSm85dkpqLUJuaUpuNXRLUzJnSjJ2ZWJKbGs5dXRLNlZUZ2xUYjd4bUhkOG1LQnJHNkEybTVna2tiakdsY3BhcHhOLXR5dllkTkxNMG1INTNIdXpLUXc?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "अमर उजाला",
-      "summary": "अमर उजाला ने हरदा में कांग्रेस के प्रदर्शन की खबर दी।",
-      "title": "हरदा: राहुल गांधी को हिरासत में लेने पर कांग्रेस का उग्र प्रदर्शन, नारेबाजी के बीच गृहमंत्री का पुतला फूंका",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOOF81dEUxQW1rSGVIbEpGN1ozS2pvZlkzNUR1UTJFbFRTS0hPZll2R0d4Tm9Bci1BME9xWC05VnZJMU5wclFzMFJsNHU2NGhpRHVuX295WTNVeFpFa3l1WVV6WXo4WWFBZmVLS3RSdFBrZHd6b2lDbzRyRnkyQTN1UENudE9CWFZ4X1VQNHp6TWJ2VHlXX1pacHB0QTB3UEVhNUlFd2RGQ2xxelV6ZnRBek9Md0FCWE0xWFRLUUZCMlJrZm42RVJ0TlphQV9QOWYwaktfT01vMGlWYjNDcFBzbGhyUzhoTGl2R09weXlZcmRlM1FKdW1mV2kzNNIBgAJBVV95cUxPdUxXMXNaTFhKSmVSdC1fcWNjNEh5ZWlxNE5PQnU1UUgxeW5KT0NtcVVNMV9XX0t3ZXEzV2x3cnpheXl3RldZNzRGT3UyUWVGT01zbFBLWlp1QmlrM0toUXZkd0htVHNFM3pYOE9ERkszX3R6S1FqaVJ3ckkxYjF6cE1MRzlxQkVua2xpZ1JHRW1oYm9yLTRrOU5xRmhmOFhZMlNiNEtKVGh0UXlPOFM1VFdoVllvMkUxU2xMaFZuVmxPSjk3ZHRlYkVndjBCNjdWd3R3YUdTaXBIYmhnU29YbzR5bUpJWmh4M2V2RzJld3lwUnJsTTFpMXliTkpISkZx?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "",
-      "title": "दैनिक भास्कर ने एमपी के युवक की मौत और टॉर्चर के आरोपों को उजागर किया।",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVVA2QzViNE1tWWtZbnJzbWhLa00ySmduY0RENERYUDAtbmNHLVozV2M3c0s1SFNFc2ZzNEVnUWljTkNQZTBIRDg3WW9nbnlCNldlZEtIRzQzMkJqSEo3UTl0VkwxNU9QblRIc09CSkFjZlBwRVNpN05BNHR6Z3h5VDBpbC1fbHZ1TDUyUUg4MnV2ZzhReVZNWHhETzROdk1kLWdOX0trT056VkdyV0ZNUVo5QkZNeGM3X2MzYdIBwgFBVV95cUxQYlFyN0k3cTJJT1U2Y0NZcC1fWERhYVdnMXVENDNKdC0ySEZBTUdtRnRqVzdmZWt1ZEFJZEhzbnRCQ3pqbnZPRUxZWW9lWG53WllkcTNzUEdzN21wYXBITTlpZVpYRmZoNE1sNkxXWkhxSlFXX2E5TldPT2U1eDd6UjRBOW1nY1RDNFdSaXhsS1JFaWxMZzhYcG1QWm1jWjZfS3JJSTZPQmwyZThlVlMwN1lvTmNneEEtX2ZVMFAwNHBOQQ?oc=5",
+      "outlet": "",
+      "summary": "भाजपा ने जयपुर में 25 साल की सेवा यात्रा का आयोजन किया।",
+      "title": "प्रधानमंत्री मोदी के निर्वाचित प्रतिनिधि के तौर पर 25 साल, जयपुर में भाजपा की ‘सेवा ज्योति यात्रा’",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQU2RIVXJLeFRvcFYyWVJBbFg3SGhVM3hxQWhiNEg1NGlFQkpsd0hmYmM3Tm5sOWRaLVduZFRvZ1RacTJOS0JHM3lzdU9nTEYtMmwwckNfOXNCNUQtOEw5TTJKdVp3dXQ0WE5WZEFhaTRFLXc4ZHZmUGh2X0wtT3gzY09NaG40X1NHdlV5WVYyN1hsRWpseld3c2JMWllPOW56Z2FDWmNURTVmZ2ZCMnlDMU5GQXZOdFnSAbwBQVVfeXFMTkdOUEw0TzFDdkJoSVQxMWVXQzk2bVdsLXZSbENKek1HdFJPeGhxNUVvS19Pck52Nl9JYkNRd0U5bnRIVlp4QVR3czFDbmdLOVdzb19UbWNXUWd2YXpwTk0tcTk0YXNFQ3VYQjZsWUdPUnQ5NmR5aWNuVG5uYzk5ZWh6djZ1RDRZX2lLRWhJUWpERlB4bXdLTlY4R3N2bFY3TFE4T25ObEdUVHpONWt0X0k5OFBsX2pYbUxkem0?oc=5",
       "when": ""
     },
     {
       "outlet": "ईटीवी भारत",
-      "summary": "ईटीवी भारत ने नाबालिग की मौत और पुलिस पर मारपीट के आरोपों की रिपोर्ट की।",
+      "summary": "नाबालिग की थाने में गिरावट के बाद अस्पताल में मृत्यु, परिवार ने पुलिस पर मारपीट का आरोप लगाया।",
       "title": "थाने में तबीयत बिगड़ी, अस्पताल में नाबालिग की मौत, परिजनों ने लगाए पुलिस पर मारपीट के आरोप",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMWNpZFN5RmxwWVk4N2dOdnVINkJLRTNOWlRabmN1RF8xdnFuVEVVbmkzeVBVNndOcnZBbllBMEJiRkdOTjZrR0RsaXNVRW9KcDNWMUx5UWRLZ2JreUkydGIxNmxualREMlJPd281RkFWTENaYTlGZWtKZFZYazUzNW5xdjRtSHNiOW9laWxRNDd4ZWxuYlVjczdjd1NsZXd5RXFYcGJwd2xwZHJDb0J4RHlMR1ZhSDlqWVIxb1VIaDZOX2JEUV95T1hRVEZwQ25ELXdFd05sOXnSAd4BQVVfeXFMUGtxdERSVjUtbFpSOXBuWVlYUlFUdXBSTFUwUG1NSDlyRVZKNkhHaVBCN2xnR0NqelRSNU42VFVWTjg4ZEJ3cVlhTW1nN0M0aVNPMTFoUDFmU2tCSUZFSmQ1T1dRdHlxcGY1V3J0QnI3NHZSLXlXTEpuNEJUeUlvRkRobkVMN1pqY3NuaFlmajhlaUhkTEdtZzZGQUZDOTNUdFVEaUs0YXhhTThxbzEyRkFRNmlMVEtLdnVvTWo5WUZRLVdjdGhRNXpmTld0eVNsT0VsQl9iaUhiajd6cUFn?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "",
-      "title": "जयपुर सेंट्रल जेल में बिजली के बोर्ड से मिला स्मार्टफोन और सिम, सुरक्षा व्यवस्था पर उठे सवाल",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeHFlWWV0TXFZeC1PakN6Q1R4TmExajJfTG40M3AyZjl3bUxVRkhDeWZlbHJXN19aWFV2S0NNeEpyN0FKS01kdlU5cE5oV1RpY3c0d2RkdEdKalBNOHlyYVZrZWpfREtscDA3dU82djhtOHhsWHptSUFGMW5FNjcwNmRwbEdMLXRJa25RN1I5cC1hMDdaREl2RlgzSzJRbVdqdWNTRUotV3UyTVZ1M2NPSk1qV2ZWVk1JNFluSW1TbTNkZw?oc=5",
+      "summary": "जेडीए ने अतिक्रमण हटाया, हाईकोर्ट से आगे के कार्य के लिए समय मांगा।",
+      "title": "जेडीए ने 700 मीटर दूरी में हटाए अतिक्रमण, पूरा हटाने के लिए हाईकोर्ट से मांगा 4 सप्ताह का समय",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdUNXMVI0cmFRc1NtbDE3OFpPZk5XVFpSbEVsemUzRHUzbFZqQmlHVjctcVlJOEdVQ1VPT1Y1MUdHZ3gtVzlkX1VsWFVxYURQWERmWTRYRmtSSFk5anVNd1o0OFBQckFPc080aE5haXhIOFpoaHNYRkROSno3d2ZDdDBvQ2VzWm1KT0pjZHd4MHRQUkFYTWtTUEtMdjJJLTF2T1JVVXJTbkJjWWNvLUw0RFF2UVlHLU5JR0U0WHl3?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "फ़र्स्ट इंडिया न्यूज़",
+      "summary": "जयपुर में सेवा सेतु अभियान के तहत विभिन्न सेवा शिविर आयोजित किए जाएंगे।",
+      "title": "जयपुर में आज से 16 अक्टूबर तक सेवा सेतु अभियान, जेडीए नागरिक सेवा केन्द्र में जोनवार सेवा शिविर होंगे आयोजित",
+      "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOUlhEY3lOZ3pNdjVHck5JbktpS3FENnVJM2RaS1NkemVZdEM4WnhMQXJPdnVLcGdwUXBUZVAwY21lRzg4WGZNc1hNTUtqQ0pfcnl2dkRfNzZfQjJYTS14RDNiclRYUTZkQTNrVnVNRDhQUzg2clFNaU90RGRoT1V5eUpHTnE3Qmg1MWlDYktNVW9kem5MbW9JdEV4X3VZNmNtakV4ZkVwcmZmV3VERnBNOVAyeUFQb0JzUlFpSU9XbDVBVzZBNXBhYjFHRV9Ya0RZeVZIdi1QZm9udWJ5d2lNZXdnWmczQmJ2VjdOeGpLZ0hsc1EwMWFjTEo0STlfczZocmFPUkY1eXp0Q1J6WXV5MXJGYVdvb0pObVplRQ?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-07T09:13:32.795153+00:00",
+      "calls": 3,
+      "lead": "राजस्थान पुलिस की हिरासत में एमपी युवक की मौत, सिर में गंभीर चोट और टॉर्चर के आरोप",
+      "lead_id": "f2930ff25fb6",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 103,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.6,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "MP youth dies in Rajasthan police custody: Severe head injury found, family alleges…"
+      ]
+    },
     {
       "at": "2026-10-07T08:35:39.419719+00:00",
       "calls": 4,
@@ -1654,32 +1577,6 @@
       "tried": [
         "Illegal buildings, encroachments threaten Jaipur's Unesco tag, High Court warns"
       ]
-    },
-    {
-      "at": "2026-10-02T02:14:58.994255+00:00",
-      "calls": 4,
-      "lead": "जयपुर में युवक की संदिग्ध मौत पर वकीलों ने थाने में धरना, पुलिस जवाबदेही पर सवाल",
-      "lead_id": "97c6d6888592",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (56)",
-          "sentence": "एबीपी न्यूज़ के अनुसार, यह घटना 2 अक्टूबर 2026 को सुबह 6:56 बजे रिपोर्ट की गई।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 165,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 20.5,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "जयपुर में युवक की संदिग्ध मौत से बवाल, वकीलों ने थाने में दिया धरना"
-      ]
     }
   ],
   "schema": 1,
@@ -1805,12 +1702,14 @@
     "0a2967f221a7": "2026-10-07T08:35:39.419719+00:00",
     "0a392243ab34": "2026-10-07T08:35:39.419719+00:00",
     "0a3dfaba541a": "2026-10-07T01:30:36.459245+00:00",
+    "0a41d72173a1": "2026-10-07T09:13:32.795153+00:00",
     "0a461b0d98a0": "2026-10-07T08:35:39.419719+00:00",
     "0a51bd057114": "2026-10-06T10:45:51.184825+00:00",
     "0a65d142bd8e": "2026-10-04T21:19:24.284334+00:00",
     "0a6702a444a7": "2026-10-05T15:57:54.478083+00:00",
     "0a7e93777cd9": "2026-10-02T06:09:54.956833+00:00",
     "0abdcd550db3": "2026-10-06T16:49:53.609517+00:00",
+    "0ad0cbbcd7ac": "2026-10-07T09:13:32.795153+00:00",
     "0ad1b97c6f6b": "2026-10-01T01:32:36.778406+00:00",
     "0ae97b4ede84": "2026-10-03T12:29:16.142438+00:00",
     "0aee056eb437": "2026-09-30T18:17:14.511847+00:00",
@@ -2101,6 +2000,7 @@
     "2311c6063a96": "2026-10-03T12:42:52.972843+00:00",
     "232c7e592652": "2026-10-05T22:35:51.736223+00:00",
     "233c750ecd0b": "2026-10-02T06:09:54.956833+00:00",
+    "23412bf2839f": "2026-10-07T09:13:32.795153+00:00",
     "234f824a3b81": "2026-10-06T10:11:54.896523+00:00",
     "23573dc8fbc2": "2026-10-05T06:58:33.680501+00:00",
     "23739be1f55d": "2026-10-05T15:57:54.478083+00:00",
@@ -2318,6 +2218,7 @@
     "35093d29eed9": "2026-10-02T09:40:51.432590+00:00",
     "350a2ed14a13": "2026-10-06T21:36:32.144866+00:00",
     "3510c6d4714f": "2026-10-06T10:11:54.896523+00:00",
+    "35167a743716": "2026-10-07T09:13:32.795153+00:00",
     "353f8904d7eb": "2026-10-05T07:40:24.388699+00:00",
     "3541af0ebc8d": "2026-10-05T22:35:51.736223+00:00",
     "35425503cefd": "2026-10-01T20:30:50.624591+00:00",
@@ -2506,6 +2407,7 @@
     "4608ca71da24": "2026-10-04T17:33:19.776128+00:00",
     "460f747f3ebd": "2026-09-30T13:38:46.988927+00:00",
     "46458d852f03": "2026-09-30T13:38:46.988927+00:00",
+    "466e4d05ef33": "2026-10-07T09:13:32.795153+00:00",
     "468f7cfc355a": "2026-10-05T15:57:54.478083+00:00",
     "469c92624009": "2026-10-02T13:08:34.606799+00:00",
     "46b4f9ef6bba": "2026-09-30T13:38:46.988927+00:00",
@@ -2524,6 +2426,7 @@
     "47fccff1b291": "2026-10-01T18:51:40.719340+00:00",
     "48312776b030": "2026-10-03T12:29:16.142438+00:00",
     "484c61a68364": "2026-10-06T10:11:54.896523+00:00",
+    "485f5557a880": "2026-10-07T09:13:32.795153+00:00",
     "48635974e5e2": "2026-10-04T15:29:53.353360+00:00",
     "4887b67e6fa1": "2026-10-07T08:35:39.419719+00:00",
     "488a46590604": "2026-10-03T07:04:59.957185+00:00",
@@ -2559,6 +2462,7 @@
     "4b13aaee0e41": "2026-10-07T08:35:39.419719+00:00",
     "4b18dddb4daa": "2026-10-04T17:33:19.776128+00:00",
     "4b19705de4bc": "2026-10-07T08:35:39.419719+00:00",
+    "4b4fcbeceb66": "2026-10-07T09:13:32.795153+00:00",
     "4b8a9c7f9034": "2026-09-30T13:38:46.988927+00:00",
     "4ba04ee82054": "2026-10-05T06:58:33.680501+00:00",
     "4bb47c771c70": "2026-10-03T23:19:43.447461+00:00",
@@ -2928,6 +2832,7 @@
     "6761d5850c78": "2026-10-03T07:04:59.957185+00:00",
     "679ebba22256": "2026-10-01T07:46:47.996632+00:00",
     "67be782a1386": "2026-09-30T22:36:14.141729+00:00",
+    "67ccf1e53efe": "2026-10-07T09:13:32.795153+00:00",
     "67ef5c8c9ae8": "2026-10-01T01:32:36.778406+00:00",
     "67f1d853df48": "2026-10-03T01:25:03.190162+00:00",
     "68021c1a8f32": "2026-10-04T05:46:18.407920+00:00",
@@ -3036,6 +2941,7 @@
     "6ffb0c2d39e8": "2026-10-02T16:15:20.611995+00:00",
     "7010e066b8cf": "2026-10-07T01:30:36.459245+00:00",
     "70282894b6db": "2026-10-02T18:40:54.904146+00:00",
+    "702cbe3ddfbc": "2026-10-07T09:13:32.795153+00:00",
     "703e2c5fcde4": "2026-10-06T21:36:32.144866+00:00",
     "704fea3e6fb4": "2026-10-03T17:14:06.263516+00:00",
     "706641731d82": "2026-10-03T06:32:40.059006+00:00",
@@ -3097,6 +3003,7 @@
     "7570682a3678": "2026-10-04T05:46:18.407920+00:00",
     "75befeb84612": "2026-10-04T18:47:05.177031+00:00",
     "75d9d212cc93": "2026-09-30T19:14:49.176955+00:00",
+    "75dfa8ca382c": "2026-10-07T09:13:32.795153+00:00",
     "75ef5a9d9b43": "2026-10-01T07:46:47.996632+00:00",
     "75fbf989b32e": "2026-10-06T16:49:53.609517+00:00",
     "7617e3f7a854": "2026-10-03T17:14:06.263516+00:00",
@@ -3205,6 +3112,7 @@
     "7ee014f39534": "2026-10-03T01:25:03.190162+00:00",
     "7ee3fa310723": "2026-10-02T09:40:51.432590+00:00",
     "7f0068b256a6": "2026-10-01T13:06:10.166121+00:00",
+    "7f3815c8f2ac": "2026-10-07T09:13:32.795153+00:00",
     "7f4ad21a504b": "2026-10-01T13:06:10.166121+00:00",
     "7f4d1a97e813": "2026-10-01T13:06:10.166121+00:00",
     "7f509ad4d529": "2026-09-30T18:17:14.511847+00:00",
@@ -3286,9 +3194,11 @@
     "857d7021a0ec": "2026-10-05T06:58:33.680501+00:00",
     "85930956e1b0": "2026-10-02T02:14:58.994255+00:00",
     "85be622273e5": "2026-10-01T07:46:47.996632+00:00",
+    "85cce4bdbd6f": "2026-10-07T09:13:32.795153+00:00",
     "85edd4b2f48e": "2026-10-05T22:35:51.736223+00:00",
     "85f659bb15e2": "2026-10-03T12:29:16.142438+00:00",
     "8606f30b47fa": "2026-10-01T05:45:36.321337+00:00",
+    "8617d485fb65": "2026-10-07T09:13:32.795153+00:00",
     "8634f6963f13": "2026-10-04T02:51:25.611592+00:00",
     "863627cb9a0d": "2026-10-03T06:32:40.059006+00:00",
     "86401bdc5850": "2026-10-02T13:08:34.606799+00:00",
@@ -3963,6 +3873,7 @@
     "bb9283b42006": "2026-10-04T15:29:53.353360+00:00",
     "bb9bff5e0e5b": "2026-10-06T16:49:53.609517+00:00",
     "bbc1e365ab14": "2026-10-06T16:49:53.609517+00:00",
+    "bbc4754198f3": "2026-10-07T09:13:32.795153+00:00",
     "bc2a27a74c2b": "2026-10-04T15:29:53.353360+00:00",
     "bc30e070df3e": "2026-10-06T16:49:53.609517+00:00",
     "bc50ac26b148": "2026-10-01T15:39:19.830367+00:00",
@@ -4391,6 +4302,7 @@
     "dae3764966ce": "2026-09-30T13:38:46.988927+00:00",
     "daed81e35cb4": "2026-10-05T15:57:54.478083+00:00",
     "daf490def243": "2026-10-03T17:14:06.263516+00:00",
+    "db06780d170e": "2026-10-07T09:13:32.795153+00:00",
     "db080362384a": "2026-10-03T17:14:06.263516+00:00",
     "db08a445f30c": "2026-10-02T13:08:34.606799+00:00",
     "db35b4b9771b": "2026-10-06T21:36:32.144866+00:00",
@@ -4695,6 +4607,7 @@
     "f26b3ccceeb5": "2026-09-30T18:17:14.511847+00:00",
     "f286c2d40d48": "2026-10-05T15:57:54.478083+00:00",
     "f2a4f00b4b1f": "2026-10-01T05:45:36.321337+00:00",
+    "f2c46153a2cf": "2026-10-07T09:13:32.795153+00:00",
     "f2d75f6499d3": "2026-10-04T12:16:28.846715+00:00",
     "f2faecafd4b1": "2026-10-01T18:51:40.719340+00:00",
     "f3040705b25f": "2026-10-04T12:16:28.846715+00:00",
@@ -4878,6 +4791,110 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-10-07T02:22:33+00:00",
+          "date_label": "7 अक्टूबर, सुबह 7:52 बजे",
+          "key": "cb15551f4380",
+          "source_hi": "",
+          "text": "समाचारनामा ने फुटेज के साथ एएसआई की गिरफ्तारी और घूस की राशि की पुष्टि की"
+        },
+        {
+          "at": "2026-10-07T00:00:00+00:00",
+          "date_label": "7 अक्टूबर, सुबह 5:30 बजे",
+          "key": "b83b548b5bce",
+          "source_hi": "दैनिक भास्कर",
+          "text": "दैनिक भास्कर ने दो दिन में दूसरा मामला बताते हुए एएसआई की गिरफ्तारी दोहराई"
+        },
+        {
+          "at": "2026-10-06T12:12:19+00:00",
+          "date_label": "6 अक्टूबर, शाम 5:42 बजे",
+          "key": "dfafdf5f9bec",
+          "source_hi": "",
+          "text": "बिजली विभाग की जेईएन दीपिका गोदारा को 15 हजार रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार किया गया"
+        },
+        {
+          "at": "2026-10-06T10:45:53+00:00",
+          "date_label": "6 अक्टूबर, दोपहर 4:15 बजे",
+          "key": "65751a4d6c6e",
+          "source_hi": "",
+          "text": "बीरला में एएसआई को दस हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        },
+        {
+          "at": "2026-10-06T10:16:10+00:00",
+          "date_label": "6 अक्टूबर, दोपहर 3:46 बजे",
+          "key": "93adc246780b",
+          "source_hi": "",
+          "text": "जयपुर में सहायक उप-निरीक्षक को 10 हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        },
+        {
+          "at": "2026-10-06T09:53:00+00:00",
+          "date_label": "6 अक्टूबर, दोपहर 3:23 बजे",
+          "key": "78cf861534f7",
+          "source_hi": "फ़र्स्ट इंडिया न्यूज़",
+          "text": "फ़र्स्ट इंडिया न्यूज़ ने बताया कि एसीबी ने ट्रैप सेट किया और एएसआई को गिरफ्तार किया"
+        },
+        {
+          "at": "2026-10-06T09:18:36+00:00",
+          "date_label": "6 अक्टूबर, दोपहर 2:48 बजे",
+          "key": "bdb04bd9bb19",
+          "source_hi": "ईटीवी भारत",
+          "text": "ईटीवी भारत ने एसीबी की कार्रवाई और घूस की राशि की रिपोर्ट दी"
+        },
+        {
+          "at": "2026-10-06T08:25:10+00:00",
+          "date_label": "6 अक्टूबर, दोपहर 1:55 बजे",
+          "key": "e81bef06e1d1",
+          "source_hi": "दैनिक भास्कर",
+          "text": "दैनिक भास्कर ने एसीबी द्वारा घूस लेते पकड़े गए एएसआई की खबर प्रकाशित की"
+        }
+      ],
+      "headline": "एसीबी ने प्रतापनगर थाने के एएसआई को 10 हजार की घूस लेते पकड़ा, केस में मदद के बदले आरोप",
+      "id": "85b24224afe3",
+      "led_from": "2026-10-07T08:35:39.419719+00:00",
+      "led_to": "2026-10-07T09:13:32.795153+00:00",
+      "severity": 9,
+      "words": [
+        "acb",
+        "action",
+        "asi",
+        "अरेस्ट",
+        "आरोपी",
+        "एवज",
+        "एसीबी",
+        "कार्रवाई",
+        "केस",
+        "गिरफ्तार",
+        "घूस",
+        "चालान",
+        "ट्रैप",
+        "थाने",
+        "दिन",
+        "दूसरा",
+        "देंखे",
+        "नगर",
+        "पकड़ा",
+        "पुलिस",
+        "पेश",
+        "प्रताप",
+        "प्रतापनगर",
+        "फुटेज",
+        "बड़ी",
+        "बदले",
+        "मदद",
+        "मांगी",
+        "मामला",
+        "मुकदमे",
+        "रिश्वत",
+        "रुपए",
+        "लेते",
+        "वर्दी",
+        "हजार"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "citizen_demand",
       "developments": [
         {
@@ -5006,22 +5023,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-10-06T18:32:49+00:00",
-          "date_label": "7 अक्टूबर, रात 12:02 बजे",
-          "key": "e921695cfb01",
-          "source_hi": "दैनिक भास्कर",
-          "text": "कांग्रेस ने बरेली में चौकी चौराहे पर धरना दिया, केंद्र सरकार पर चुनावी धांधली का आरोप लगाया"
-        },
-        {
-          "at": "2026-10-06T07:31:40+00:00",
-          "date_label": "6 अक्टूबर, दोपहर 1:01 बजे",
-          "key": "04a85e56d37a",
-          "source_hi": "",
-          "text": "पुलिस ने बैरिकेडिंग पर चढ़े राहुल गांधी को हिरासत में ले लिया"
-        }
-      ],
       "headline": "बरेली में राहुल गांधी की हिरासत पर कांग्रेस का प्रदर्शन, पुलिस ने चौंकाने वाली कार्रवाई की",
       "id": "1a5c66874cff",
       "led_from": "2026-10-06T21:36:32.144866+00:00",

@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-07T21:58:06.486284+00:00",
-  "feed_hash": "96d0cdbec7a880d1",
+  "checked_at": "2026-10-07T22:16:07.845805+00:00",
+  "feed_hash": "ca478e0978acc5b0",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 333,
+      "ok": 334,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 387,
+      "ok": 388,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 387,
+      "ok": 388,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 387,
+      "ok": 388,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 333,
+      "ok": 334,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 329,
+      "ok": 330,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 333,
+      "ok": 334,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T21:58:06.486805+00:00",
+      "last_ok": "2026-10-07T22:16:07.846266+00:00",
       "note": "",
-      "ok": 638,
+      "ok": 639,
       "streak": 0
     },
     "zee-raj": {
@@ -283,111 +283,85 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-07T21:58:06.486284+00:00",
+  "generated_at": "2026-10-07T22:16:07.845805+00:00",
   "last_snapshot_date": "2026-10-07",
   "lead": {
     "accountability_questions": [
-      "मुहाना थाना पुलिस ने रितुराज लोहार की मौत के कारणों की पूरी जांच क्यों नहीं की?",
-      "जिला प्रशासन ने इस मामले में स्वतंत्र जांच टीम को किन अधिकारों से लैस किया है?",
-      "पुलिस द्वारा कथित अवैध हिरासत और मारपीट के आरोपों की सत्यता तय करने के लिए कौन सी प्रक्रिया अपनाई जाएगी?"
+      "क्या पंचायत चुनावों में कांग्रेस की एकजुटता का प्रभाव स्थानीय प्रशासन की कार्यवाही पर पड़ेगा?",
+      "भाजपा सरकार इस कांग्रेस के आह्वान पर किस प्रकार की नीति‑समायोजन या प्रतिक्रिया देगी?",
+      "क्या चुनाव आयोग इस बैठक के बाद उम्मीदवारों के चयन में निष्पक्षता सुनिश्चित करेगा?"
     ],
     "against_state": true,
-    "analysis": "रितुराज लोहार (19) की मौत के बाद परिवार ने पुलिस द्वारा अवैध हिरासत और मारपीट का आरोप लगाया, परिजनों ने आरोप लगाया। पुलिस ने बताया कि मौत सांप के डसने से हुई, परंतु परिजनों ने इस कहानी पर शंका जताई है। पूर्व मंत्री ने गंभीर आरोप लगाते हुए पुलिस की कार्यवाही की आलोचना की, पूर्व मंत्री ने कहा। अब तक कोई निष्कर्ष नहीं निकला, जबकि जाँच प्रक्रिया में कई अड़चनें सामने आई हैं। यह मामला पुलिस की जवाबदेही और प्रशासनिक निगरानी को लेकर प्रश्न उठाता है।",
-    "beat": "state_excess",
+    "analysis": "राजस्थान कांग्रेस ने 8 अक्टूबर को जयपुर में आयोजित बैठक में पंचायत चुनावों से पहले अपनी एकजुटता को उजागर किया। टाइम्स ऑफ़ इंडिया के अनुसार, कांग्रेस ने भाजपा सरकार की नीतियों को लक्षित किया और ग्रामीण स्तर पर समर्थन जुटाने की योजना बताई। सोशल न्यूज़ XYZ ने इस कार्यक्रम को फोटो गैलरी के रूप में प्रकाशित किया, जिसमें कई नेता और स्थानीय प्रतिनिधि उपस्थित थे। अब सवाल यह है कि क्या यह एकजुटता वास्तविक वोट‑बैंक को प्रभावित करेगी और भाजपा सरकार की प्रतिक्रिया क्या होगी।",
+    "beat": "custodial death",
     "developments": [
       {
-        "at": "2026-10-07T14:23:40+00:00",
-        "date_label": "7 अक्टूबर, शाम 7:53 बजे",
-        "key": "1d6e6ee9a49f",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "परिवार ने पुलिस पर दबाव डालते हुए केस की स्वतंत्र जांच की मांग की।"
+        "at": "2026-10-07T20:04:20+00:00",
+        "date_label": "8 अक्टूबर, रात 1:34 बजे",
+        "key": "c31c59a3f975",
+        "source_hi": "",
+        "text": "जयपुर में कांग्रेस ने पंचायत चुनावों से पहले व्यापक रणनीति बैठक आयोजित की"
       },
       {
-        "at": "2026-10-07T14:23:40+00:00",
-        "date_label": "7 अक्टूबर, शाम 7:53 बजे",
-        "key": "7c55d717076f",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "पुलिस ने सांप के डसने की कहानी को आधिकारिक कारण बताया, जबकि परिजनों ने विरोध किया।"
-      },
-      {
-        "at": "2026-10-07T14:23:40+00:00",
-        "date_label": "7 अक्टूबर, शाम 7:53 बजे",
-        "key": "868136ba95f0",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "रितुराज लोहार की मौत के बाद मुहाना थाना पुलिस की कार्यशैली पर व्यापक चर्चा शुरू हुई।"
+        "at": "2026-10-07T18:00:27+00:00",
+        "date_label": "7 अक्टूबर, रात 11:30 बजे",
+        "key": "827bc23a9afe",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "टाइम्स ऑफ़ इंडिया ने बताया कि कांग्रेस ने भाजपा सरकार को लक्ष्य बनाते हुए एकजुटता का आह्वान किया"
       }
     ],
     "general": false,
-    "headline": "मुहाना थाना पुलिस की कार्यशैली पर सवाल, रितुराज लोहार की मौत के बाद जांच में अटकाव",
-    "id": "aaeb250f91c4",
+    "headline": "राजस्थान कांग्रेस ने पंचायत चुनाव से पहले एकजुटता का संदेश दिया, भाजपा सरकार को चुनौती दी",
+    "id": "8cd8b07de028",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "रितुराज लोहार (19) की मौत के बाद परिवार ने पुलिस द्वारा अवैध हिरासत और मारपीट का आरोप लगाया।"
+        "text": "राजस्थान कांग्रेस ने पंचायत चुनावों से पहले जयपुर में बैठक आयोजित की"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "कांग्रेस ने भाजपा सरकार की नीतियों को लक्षित किया और एकजुटता का संदेश दिया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "पुलिस ने बताया कि मौत सांप के डसने से हुई, परंतु परिवार ने इस कथा पर सवाल उठाए।"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "पूर्व मंत्री ने पुलिस की कार्यशैली पर गंभीर आरोप लगाए।"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "जिला प्रशासन ने मामले की जाँच के लिए विशेष टीम का गठन किया, परंतु अभी तक कोई रिपोर्ट सार्वजनिक नहीं हुई।"
+        "text": "बैठक में कांग्रेस ने आगामी पंचायत चुनावों के लिए रणनीति तैयार की"
       }
     ],
-    "newest_evidence_at": "2026-10-07T14:23:40+00:00",
-    "severity": 6,
+    "newest_evidence_at": "2026-10-07T20:04:20+00:00",
+    "severity": 9,
     "sources": [
       {
-        "outlet": "राजस्थान पत्रिका",
-        "summary": "रितुराज लोहार (19) की मौत के बाद मुहाना थाना पुलिस की कार्यशैली पर सवाल उठे, परिवार ने अवैध हिरासत और मारपीट का आरोप लगाया, जबकि पुलिस ने सांप के डसने को कारण बताया।",
-        "title": "जयपुर में रितुराज लोहार मौत मामले में बड़ा अपडेट, सांप के डसने की कहानी पर उठे सवाल; पूर्व मंत्री ने लगाए गंभीर आरोप",
-        "url": "https://www.patrika.com/jaipur-news/rituraj-lohar-death-case-question-over-snakebite-story-pratap-singh-khachariyavas-claim-20966678",
-        "when": "7 अक्टूबर, शाम 7:53 बजे"
+        "outlet": "टाइम्स ऑफ़ इंडिया",
+        "summary": "",
+        "title": "टाइम्स ऑफ़ इंडिया ने 7 अक्टूबर को बताया कि कांग्रेस ने भाजपा सरकार को लक्षित करते हुए एकजुटता का संदेश दिया।",
+        "url": "https://timesofindia.indiatimes.com/city/jaipur/congress-projects-unity-ahead-of-panchayat-polls-targets-bjp-govt/articleshow/134772531.cms",
+        "when": "7 अक्टूबर, रात 11:30 बजे"
       }
     ],
-    "started_at": "2026-10-07T21:58:06.486284+00:00",
-    "what_next": "आगे की सुनवाई या रिपोर्ट की तिथि का इंतजार किया जाएगा, जिससे जांच के निष्कर्ष स्पष्ट हो सकें।",
+    "started_at": "2026-10-07T22:16:07.845805+00:00",
+    "what_next": "अगले सप्ताह पंचायत चुनावों की आधिकारिक घोषणा की तिथि देखनी होगी, और भाजपा सरकार की प्रतिक्रिया के लिए उनके प्रेस विज्ञप्ति पर नज़र रखनी होगी.",
     "words": [
-      "case",
-      "death",
-      "lohar",
-      "rituraj",
-      "अपडेट",
-      "आरोप",
-      "उठे",
-      "कहानी",
-      "कार्यशैली",
-      "गंभीर",
-      "डसने",
-      "थाना",
-      "पुलिस",
-      "पूर्व",
-      "बड़ा",
-      "मंत्री",
-      "मामले",
-      "मुहाना",
-      "मौत",
-      "रितुराज",
-      "लगाए",
-      "लोहार",
-      "सवाल",
-      "सांप"
+      "ahead",
+      "bjp",
+      "congress",
+      "gallery",
+      "govt",
+      "meeting",
+      "panchayat",
+      "polls",
+      "projects",
+      "targets",
+      "unity"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-07T21:58:06.486284+00:00",
+    "fetched_at": "2026-10-07T22:16:07.845805+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -404,50 +378,76 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "इटावा में कांग्रेस ने राहुल-प्रियंका की हिरासत के विरोध में धरना किया, सरकार और चुनाव आयोग को लक्षित किया।",
-      "title": "राहुल-प्रियंका की हिरासत के विरोध में कांग्रेस का धरना: इटावा में कार्यकर्ताओं ने सरकार-चुनाव आयोग के खिलाफ...",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdGxKcHRRMGp6Z1JkYlZ0V3NjQmdCQm9EV1ZxdUI3aldGYVlhbGlfMi1mOEJRS0QzdWpxWF9HT0VrRk14TTVaaWJVQlBzc1prcHEtUVRTYTBaN0RDRVFZYTMtbEZFQlRhbWdsWUt4UFJNbkZVa24yaG5QdFRyUmtub0FzM2hCdkNRR1laVWNKYXUwUUlMVU8wRTU3S0tZdUlFeFpnRlhnUDRRSElPc3dpUFZfYklTdm9fZkNXVDUwVHMtOUZDd1ZmbWhwelRfcTh3clkwbm1Xc9IB3AFBVV95cUxQNm9hcnJiVG1rU1M1cVJVT0xiQ0tEY2lES3hTWE9CM1R2RFFJa0otYkZYbURGZU5ieXlEZzJ5QVQwWWJMb3RFbFI1Vy1wR3A1ZVgtaUh1SE13cEVsaGYwWFd6OTJ4bmplZXJlMmZTbmNiU0owb21Na2dRRnViMEs2ajFweUN1ZWstOVkwRHBuVkFXdk1EZ1kzd2ZFbkF0QVl6bGpoOWoxUW11dXFnalNjYTBveDdEeHVRaHRZa1ZCeUptMzk2OVhEY05aSERKWVp5ang2emV5dHRiQnB5?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "जागरण",
       "summary": "",
-      "title": "मंदसौर के किशोर की मौत पुलिस की कस्टडी में पिटाई के बाद हुई, मजिस्ट्रियल जांच शुरू हुई।",
+      "title": "जागरन ने रिपोर्ट किया कि पुलिस की कस्टडी में पिटाई के कारण एक किशोर की मौत हुई, और मजिस्ट्रियल जांच शुरू हुई।",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPeDIzVG13eld2UXE1dThoSDdOMDFDalpFZ3Q4Q0xaejVMVllKV0lEWm10NDFzanJWdGJ2bHU2YW9HdVR5LTVKOW5id1dFM0xoSE9zZjB1dHRkUHZKLXZRVEJ5bFFaQUMzd0hFMG1SR3dfY1Bpbkw2Zjhpei1TZ2VFSWN4WHp0T0ZRYzJIY1kyWmFHVXVyNzBPV2VlVm81Uy1uRU01Y1RFaVh4NUlaaVpnekdEdkhoRkQ1QWcxWjdfazBvQQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "",
-      "title": "हाई सिक्योरिटी जेल में बंद हार्डकोर अपराधी की तबीयत बिगड़ने पर अस्पताल ले जाया गया।",
-      "url": "https://www.patrika.com/ajmer-news/ajmer-high-security-jail-sachin-thapan-health-deteriorates-hunger-strike-20966862",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर हिन्दी",
-      "summary": "अशोक गहलोत ने राहुल-प्रियंका की हिरासत पर तीखा हमला किया, लोकतांत्रिक मूल्यों को खतरे में बताया।",
-      "title": "राहुल-प्रियंका पर कार्रवाई को लेकर गहलोत का वार, कहा- लोकतांत्रिक मूल्यों पर खतरा",
-      "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxOMFdxQ2twOXhybWVrTC1LS0hnS3NJeXo4cUlBVExPRURvbTlXbGxBRFN5VUhYX0JMNXdVQjJncktjWXBpQUJrVkt3YUpMSWNXb3hZTFlnQzNjWXVuYUZPcFVGRWR5MjE3VkJQVWxwU3BjNktTNzFyZHl2dzNkZTg2QzVLTDU0NHdOMS1QYzRiSGg5dzRfN0tHTnA4c0dxc2FpSVhjWnduaTE1OElqWEJvNnNzUFVpNlRKZFRJeFV0SE1mMEY4UEJod19MbTZIelhRb0Vra2NFX2RZRmRzQngwUUpFQWVnX20wSFQ3dzlZSERmU3R1bDlzQ1hnTEhpQkJKYVg3UjJiejV3bDRjaVIwRWNvazZXZG5ZNE1wV3FhZlU?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "गहलोत ने राहुल-प्रियंका की हिरासत को लोकतंत्र के लिए घातक कहा।",
-      "title": "राहुल-प्रियंका की हिरासत पर अशोक गहलोत का तीखा हमला: बोले- 'विपक्ष की आवाज दबाना लोकतंत्र के लिए घातक,...",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWnRFY2ZvSldyQktPZzBBUlNwcGpvVjNuN25hbzdIVG9hZFF0V0J6a05VRkdVLW5lSTM3RTU0NVVFekFrZERveTFqVE53NmdzV1djQXhGeEpsaEc0bUFvUUJsczc5TGUwNTRuR1EtVjdqOTNNV0ZEQl9VOWs4eFRXVmZRbU9OaFZxWFo4UV9aTjIxV0VWMHJLaNIBngFBVV95cUxNc1d3a2htOUQzaDdFZkJwY0V1eUFGWGdLTXJPY3pUaHZRZGlzVXJ0akp1elYxdHcxdFRmYk1Zbl9fZXJ2VEF6QXFpTlRvaEJ3UlY3OHdZRWRtZHF1bnFGbHdkYndhcE9IdG5uWkdBc1dBUTlQaTJScGtHTkxFRE9JRi15c20zNFhlQ1JKbVlITHIwZDhGR2JmdEt2WUNKQQ?oc=5",
+      "outlet": "जागरण",
+      "summary": "जागरन ने बताया कि स्क्रब टाइफस के कारण कई मौतें हुईं और स्वास्थ्य विभाग ने अलर्ट जारी किया।",
+      "title": "जयपुर में बढ़ा स्क्रब टाइफस का कहर: तीन महीने में 15 मरीजों की मौत, स्वास्थ्य विभाग अलर्ट",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbFB6dDQxdElEb05yNDJJb0JkLWkxNG0zSHJKbEljblZHd2FNOW1JQ1NvVUNHYUZ1OUNtUUJxc2IyUElzLTJ2YmYtY3l2SV9rajh3R3VkOVY4aTBtejFUdm5wUjJueEIzd1lIYTBxYjRKOVFQU0c0LWdrNzB4WURfN2ZHYjVPOVBuelE4VmR0aEtRVmoyVzdOQ3BMVjlBRW12ZUUwdHBFYmhMZw?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "नरेश मीणा के आंदोलन को पुलिस ने रोक दिया, शहीद स्मारक पर प्रदर्शन की योजना थी।",
-      "title": "नरेश मीणा का जयपुर कूच,शिवदासपुरा टोल पर पुलिस ने रोका: शहीद स्मारक पर करना था आंदोलन; खाद की किल्लत को लेक...",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNM2JEazhGQXdPOWVNWU5LMFdNeVBwN0p6aWV0d3J2RXEzdldEOHBjTmE2di03OWlkUENkRE8xRldWaHR6OVl1N2lCSlNvd1dJV0Y2SlB3cmthY2xaTk9Ucm1CaXRWU2hpUzhucERWTDBtZWJZVTNSeEVGWDBtUllGaVRLdDhRQUNaUmNUVl95NkRlTU1VclEwMEp6SDBKdWF1ZnhqN1I1b0xyNDFuWnNCM0Z3bXJvQTBJZ3JvRDhhUnNJeG5vV3hxUS1GcjN0VE3SAc8BQVVfeXFMTTNiRGs4RkF3TzllTVlOSzBXTXlQcDdKemlldHdydkVxM3ZXRDhwY05hNnYtNzlpZFBDZERPMUZXVmh0ejlZdTdpQkpTb3dXSVdGNkpQd3JrYWNsWk5PVHJtQml0VlNoaVM4bnBEVkwwbWViWVUzUnhFRlgwbVJZRmlUS3Q4UUFDWlJjVFZfeTZEZU1NVXJRMDBKekgwSnVhdWZ4ajdSNW9McjQxblpzQjNGd21yb0EwSWdyb0Q4YVJzSXhub1d4cVEtRnIzdFRN?oc=5",
+      "summary": "दैनिक भास्कर ने बताया कि दो आरोपी को बैंक घोटाले में गिरफ्तार किया गया।",
+      "title": "बैंक घोटाले में 8 साल से फरार 2 आरोपी गिरफ्तार: फर्जी दस्तावेज से करोड़ों रुपए हड़पने का आरोप, बचने के लिए...",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNDZqUTNDYkJIMUVnOGdFZEI0bThMNXdRdzE3QjRCTjFZNFVuc2pKdWlod29iNXBYRURUcHI1SjEyNEZPbmFKZDhyelBUdHVxU2FER0hfR05IeTEtQ2JNOGlWcFNxNkFybWplc3V6X2h0TlpFQmtnU3JDbzJ2ZzJuSFd2Mm1SNkV5bGZDa2pGN2ZwRUtDYXJ3ZTJMWVkyMVBwM0hzSUFtdTRLSk5XeE0ycFNzdmhUekp3VGU1eWpXc9IBxAFBVV95cUxNRnV6QUhHRGVpdW5OcklhclZFVGh2Sl93NjRIb04yMkdCRVRMTzljSDZDSkRUYnR1RXZwVUZYajVjYUJOMlkwM3BtQ2R1ZGhsNFlLV3JMeGdkVlRQMFFIMHRYeHlsUWZjTDNiaklJZENlWHFNNmJIbjBXV0laN2tjWVluVXQtbU8xeTNVYXNvWVBhVUQ2MXRvYlZsd2pfX1AxSGdrMUlXYzJ5d0ZBLVdaR29vbTI3dldFWVRxbzlqMzBsVzZG?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "नवभारत टाइम्स",
+      "summary": "",
+      "title": "नवभारत टाइम्स ने बताया कि मुख्यमंत्री ने भाजपा को घेराबंदी करने का आह्वान किया।",
+      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQa3M5bmpxVDhzejhkX1dxbVgzZ2hEN0ZHUzd1ZEJ4V3RlY3RreXY4bHl2aUluVWhGSGRpSzM2bHV5NS0xeV9NUXFCNTJzbmltR1hxSlVVbExLYjN0Z2VLTFluVWN6S0dhbS1FX2dkc0s1dll3UnlMVC1hM1NNN3dRcExrek5lbTk1b056ajI0UWd2bmRMZXBtdHM2X2UxWEIzSkNJbFdzVGY0NkktbUFJSFhHbldNVElBMzNhLUFZZkdWal9QeEpVejE5a0I3MnZoMERoRWljcW1CR1VyZGstZFlwYThqbktqNS11dnE2WXh0OTVDM04yZklCd1JhSlNoZTF6WEdiMVlQT19DbXg5OVFSNU1FTXpvOWVsem4zdE9kbHlRTE930gGsAkFVX3lxTE05cjhCeUUzdmJ4LWFqWXhxdnBpV0w4cW9PZm03QlZSbDcwYnpNRkVvenp2RjdYOGpMSUllN2VtQXVjdU9aZ2ZNWjJKMzRJajNTak9zY004Ni1hWl9KX2NvREFkUi1TOWcxSkxtY0hscV9HWTdqMmEzcGMyMmpjMk95N2hKRGtUVnM1R3IyLXlrdFlzbVMyNTRQMTdxUFV5cU9XSzRMVWp5cjNBbzBQOHBjQWFXLTdJZnZOVFN3SFpnaEJseV9sZTgzOHhHQzl5NEFxdFpyMFlLSW55a0phZUc2UlFSVjBGSlhIaF90ZzB5OFJNNm45Mk1tcmxXYi1weWhoOG4tNnQtbFV2VmNRWkNGXy1RVFlIMzhETDM2V0pmR3NsMlRPR1BRNG9xYg?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "सुहास नायसे ने राजस्थान के बैडमिंटन खिलाड़ियों की उपलब्धियों को कवर किया।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/all-india-sub-junior-ranking-badminton-rajasthans-vayam-lamba-storms-into-quarters-vaishnavi-mangelkar-stops-padmja-singhs-fine-run/articleshow/134772173.cms",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "वैशाली पितली ने बताया कि सरकारी संस्कृत स्कूल में छत का प्लास्टर गिरा, लेकिन कोई घायल नहीं हुआ।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/roof-plaster-falls-in-govt-sanskrit-school-near-jaipur-no-one-injured/articleshow/134772113.cms",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-07T22:16:07.845805+00:00",
+      "calls": 5,
+      "lead": "राजस्थान कांग्रेस ने पंचायत चुनाव से पहले एकजुटता का संदेश दिया, भाजपा सरकार को चुनौती दी",
+      "lead_id": "8cd8b07de028",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 232,
+      "trend": {
+        "ai": false,
+        "code": true,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "AI said not trending; code disagrees (new development: जांच शुरू, पिटाई) — AI stands"
+      },
+      "tried": [
+        "Jaipur: Rajasthan Congress Meeting Ahead of Panchayat Polls #Gallery"
+      ]
+    },
     {
       "at": "2026-10-07T21:58:06.486284+00:00",
       "calls": 4,
@@ -1571,32 +1571,6 @@
       "tried": [
         "चंदौली के महदियुल गांव में सड़क-नाली से जलभराव, ग्रामीण परेशान: जनप्रतिनिधियों पर…"
       ]
-    },
-    {
-      "at": "2026-10-02T13:08:34.606799+00:00",
-      "calls": 5,
-      "lead": "एसीबी ने आयुर्वेदिक कॉलेज में NOC के बदले 35‑40 हजार की रिश्वत लेते चार कर्मचारियों को…",
-      "lead_id": "134307110252",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “साथ ही सांगानेर में एएसआई महेश चंद मीणा को 10 हज़ार रुपये की रिश्वत लेते गिरफ्तार किया गया।”",
-          "sentence": "साथ ही सांगानेर में एएसआई महेश चंद मीणा को 10 हज़ार रुपये की रिश्वत लेते गिरफ्तार किया गया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 233,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.5,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "Jaipur ACB Trap: आयुर्वेदिक कॉलेज में NOC के लिए 40 हजार की रिश्वत, कैशियर समेत 3…"
-      ]
     }
   ],
   "schema": 1,
@@ -2025,6 +1999,7 @@
     "23aa008f08bc": "2026-10-06T10:11:54.896523+00:00",
     "23b990ae007e": "2026-10-02T06:09:54.956833+00:00",
     "23bfdcd96f4a": "2026-10-07T01:30:36.459245+00:00",
+    "23c0efae551e": "2026-10-07T22:16:07.845805+00:00",
     "24334409a1dd": "2026-10-03T01:25:03.190162+00:00",
     "243ccdde12c4": "2026-10-06T17:24:32.636924+00:00",
     "244193bd6cd3": "2026-10-04T15:29:53.353360+00:00",
@@ -2500,6 +2475,7 @@
     "4dea88a692c6": "2026-10-06T16:49:53.609517+00:00",
     "4dfc0f1f279b": "2026-10-07T16:24:41.044204+00:00",
     "4e17ae07639d": "2026-10-02T16:15:20.611995+00:00",
+    "4e2960db1c44": "2026-10-07T22:16:07.845805+00:00",
     "4e33f37bdbc5": "2026-10-04T02:51:25.611592+00:00",
     "4e3b35046738": "2026-10-02T16:15:20.611995+00:00",
     "4e3edc17d4a0": "2026-10-01T20:30:50.624591+00:00",
@@ -3170,6 +3146,7 @@
     "83eb3eb4c117": "2026-10-05T15:57:54.478083+00:00",
     "83f0c2ded64b": "2026-10-02T16:15:20.611995+00:00",
     "84093a99801d": "2026-10-03T20:11:00.785679+00:00",
+    "840d40fc508c": "2026-10-07T22:16:07.845805+00:00",
     "8424225910be": "2026-10-04T05:46:18.407920+00:00",
     "842e966aba61": "2026-10-07T16:24:41.044204+00:00",
     "844db057508b": "2026-10-06T16:49:53.609517+00:00",
@@ -4664,6 +4641,7 @@
     "f6bf19b07bbc": "2026-10-06T10:11:54.896523+00:00",
     "f6c01d226fc3": "2026-10-06T16:49:53.609517+00:00",
     "f6d1213696c0": "2026-10-04T02:51:25.611592+00:00",
+    "f6e49efd61d4": "2026-10-07T22:16:07.845805+00:00",
     "f6eeacb39ed9": "2026-10-05T15:57:54.478083+00:00",
     "f6fdace970fd": "2026-10-06T16:49:53.609517+00:00",
     "f746a1c0ae99": "2026-10-03T01:25:03.190162+00:00",
@@ -4774,6 +4752,64 @@
     "ffe51eda433c": "2026-10-04T10:04:46.421806+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "state_excess",
+      "developments": [
+        {
+          "at": "2026-10-07T14:23:40+00:00",
+          "date_label": "7 अक्टूबर, शाम 7:53 बजे",
+          "key": "1d6e6ee9a49f",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "परिवार ने पुलिस पर दबाव डालते हुए केस की स्वतंत्र जांच की मांग की।"
+        },
+        {
+          "at": "2026-10-07T14:23:40+00:00",
+          "date_label": "7 अक्टूबर, शाम 7:53 बजे",
+          "key": "7c55d717076f",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "पुलिस ने सांप के डसने की कहानी को आधिकारिक कारण बताया, जबकि परिजनों ने विरोध किया।"
+        },
+        {
+          "at": "2026-10-07T14:23:40+00:00",
+          "date_label": "7 अक्टूबर, शाम 7:53 बजे",
+          "key": "868136ba95f0",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "रितुराज लोहार की मौत के बाद मुहाना थाना पुलिस की कार्यशैली पर व्यापक चर्चा शुरू हुई।"
+        }
+      ],
+      "headline": "मुहाना थाना पुलिस की कार्यशैली पर सवाल, रितुराज लोहार की मौत के बाद जांच में अटकाव",
+      "id": "aaeb250f91c4",
+      "led_from": "2026-10-07T21:58:06.486284+00:00",
+      "led_to": "2026-10-07T22:16:07.845805+00:00",
+      "severity": 6,
+      "words": [
+        "case",
+        "death",
+        "lohar",
+        "rituraj",
+        "अपडेट",
+        "आरोप",
+        "उठे",
+        "कहानी",
+        "कार्यशैली",
+        "गंभीर",
+        "डसने",
+        "थाना",
+        "पुलिस",
+        "पूर्व",
+        "बड़ा",
+        "मंत्री",
+        "मामले",
+        "मुहाना",
+        "मौत",
+        "रितुराज",
+        "लगाए",
+        "लोहार",
+        "सवाल",
+        "सांप"
+      ]
+    },
     {
       "against_state": true,
       "beat": "torture",
@@ -4939,36 +4975,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-10-06T18:32:49+00:00",
-          "date_label": "7 अक्टूबर, रात 12:02 बजे",
-          "key": "e921695cfb01",
-          "source_hi": "दैनिक भास्कर",
-          "text": "कांग्रेस ने बरेली में चौकी चौराहे पर धरना दिया, केंद्र सरकार पर चुनावी धांधली का आरोप लगाया"
-        },
-        {
-          "at": "2026-10-06T07:31:40+00:00",
-          "date_label": "6 अक्टूबर, दोपहर 1:01 बजे",
-          "key": "04a85e56d37a",
-          "source_hi": "",
-          "text": "पुलिस ने बैरिकेडिंग पर चढ़े राहुल गांधी को हिरासत में ले लिया"
-        },
-        {
-          "at": "2026-10-06T07:31:40+00:00",
-          "date_label": "6 अक्टूबर, दोपहर 1:01 बजे",
-          "key": "84435cdd5cf4",
-          "source_hi": "",
-          "text": "राहुल गांधी बैरिकेडिंग पर चढ़े, पुलिस ने उन्हें हिरासत में लिया"
-        },
-        {
-          "at": "2026-10-06T07:31:40+00:00",
-          "date_label": "6 अक्टूबर, दोपहर 1:01 बजे",
-          "key": "440b42e9b17c",
-          "source_hi": "",
-          "text": "पुलिस ने प्रदर्शन को नियंत्रित करने के लिए बल प्रयोग किया, लेकिन कई प्रदर्शनकारियों को गिरफ्तार किया गया"
-        }
-      ],
       "headline": "बरेली में राहुल गांधी की हिरासत पर कांग्रेस का प्रदर्शन, पुलिस ने बैरिकेडिंग तोड़ी",
       "id": "1a5c66874cff",
       "led_from": "2026-10-07T01:48:33.909098+00:00",

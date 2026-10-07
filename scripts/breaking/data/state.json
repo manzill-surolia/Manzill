@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-07T01:30:36.459245+00:00",
-  "feed_hash": "263357bd3e5fe347",
+  "checked_at": "2026-10-07T01:48:33.909098+00:00",
+  "feed_hash": "4b31693735838ed1",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 328,
+      "ok": 329,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 382,
+      "ok": 383,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 382,
+      "ok": 383,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 382,
+      "ok": 383,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 328,
+      "ok": 329,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 324,
+      "ok": 325,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 328,
+      "ok": 329,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-07T01:30:36.459765+00:00",
+      "last_ok": "2026-10-07T01:48:33.909536+00:00",
       "note": "",
-      "ok": 633,
+      "ok": 634,
       "streak": 0
     },
     "zee-raj": {
@@ -283,153 +283,118 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-07T01:30:36.459245+00:00",
+  "generated_at": "2026-10-07T01:48:33.909098+00:00",
   "last_snapshot_date": "2026-10-06",
   "lead": {
     "accountability_questions": [
-      "भ्रष्टाचार निरोधक ब्यूरो ने इन मामलों में कौन से विभागीय प्रोटोकॉल की जांच की है?",
-      "सहायक उप-निरीक्षक के पद पर नियुक्ति प्रक्रिया में कौन सी निगरानी व्यवस्था है?",
-      "एसीबी द्वारा गिरफ्तार अधिकारियों के खिलाफ आगे की कानूनी कार्रवाई कब तक पूरी होगी?"
+      "बरेली पुलिस आयुक्तालय ने बैरिकेडिंग तोड़ने के लिए किस प्रोटोकॉल का पालन किया?",
+      "कांग्रेस के प्रदर्शन को नियंत्रित करने में स्थानीय प्रशासन की क्या भूमिका थी?",
+      "हिरासत में लिए गए राहुल गांधी की प्रक्रिया पर कौन-सा न्यायिक निरीक्षण किया जाएगा?"
     ],
     "against_state": true,
-    "analysis": "जुंझुनूं के चिड़ावा में भ्रष्टाचार निरोधक ब्यूरो के अनुसार, 6 अक्टूबर 2026 को बिजली विभाग की जेईएन दीपिका गोदारा को 15 हजार रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार किया गया। उसी दिन जयपुर में सहायक उप-निरीक्षक को 10 हजार रुपये की रिश्वत लेते गिरफ्तार किया गया (ThePrint Hindi के अनुसार), जबकि बीरला में एएसआई को दस हजार की रिश्वत लेते पकड़ा गया (Vocal TV के अनुसार)। विभिन्न समाचार स्रोतों ने बताया कि रिश्वत का उद्देश्य कृषि कनेक्शन की बिजली लाइन बदलना था। अब कई विभागों में भ्रष्टाचार निरोधक ब्यूरो (एसीबी) की जांच जारी है और आगे की कार्रवाई का इंतजार है।",
-    "beat": "corruption",
+    "analysis": "बरेली में चौकी चौराहे पर कांग्रेस ने राहुल गांधी की हिरासत के विरोध में धरना दिया, जहाँ प्रदर्शनकारियों ने बैरिकेडिंग की और कुछ को गिरफ्तार किया। पुलिस ने प्रदर्शन को नियंत्रित करने के लिए बल प्रयोग किया, जबकि कांग्रेस ने केंद्र सरकार पर चुनावी धांधली का आरोप लगाया, रिपोर्ट के मुताबिक। घटना के बाद दोनों पक्षों ने एक‑दूसरे पर आरोप लगाते हुए स्थिति को तनावपूर्ण बना दिया, और अब इस मामले की जाँच के दायरे और जिम्मेदारियों पर सवाल उठ रहे हैं।",
+    "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-10-06T12:12:19+00:00",
-        "date_label": "6 अक्टूबर, शाम 5:42 बजे",
-        "key": "dfafdf5f9bec",
-        "source_hi": "",
-        "text": "बिजली विभाग की जेईएन दीपिका गोदारा को 15 हजार रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार किया गया"
+        "at": "2026-10-06T18:32:49+00:00",
+        "date_label": "7 अक्टूबर, रात 12:02 बजे",
+        "key": "e921695cfb01",
+        "source_hi": "दैनिक भास्कर",
+        "text": "कांग्रेस ने बरेली में चौकी चौराहे पर धरना दिया, केंद्र सरकार पर चुनावी धांधली का आरोप लगाया"
       },
       {
-        "at": "2026-10-06T10:45:53+00:00",
-        "date_label": "6 अक्टूबर, दोपहर 4:15 बजे",
-        "key": "65751a4d6c6e",
+        "at": "2026-10-06T07:31:40+00:00",
+        "date_label": "6 अक्टूबर, दोपहर 1:01 बजे",
+        "key": "04a85e56d37a",
         "source_hi": "",
-        "text": "बीरला में एएसआई को दस हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        "text": "पुलिस ने बैरिकेडिंग पर चढ़े राहुल गांधी को हिरासत में ले लिया"
       },
       {
-        "at": "2026-10-06T10:16:10+00:00",
-        "date_label": "6 अक्टूबर, दोपहर 3:46 बजे",
-        "key": "93adc246780b",
+        "at": "2026-10-06T07:31:40+00:00",
+        "date_label": "6 अक्टूबर, दोपहर 1:01 बजे",
+        "key": "84435cdd5cf4",
         "source_hi": "",
-        "text": "जयपुर में सहायक उप-निरीक्षक को 10 हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        "text": "राहुल गांधी बैरिकेडिंग पर चढ़े, पुलिस ने उन्हें हिरासत में लिया"
+      },
+      {
+        "at": "2026-10-06T07:31:40+00:00",
+        "date_label": "6 अक्टूबर, दोपहर 1:01 बजे",
+        "key": "440b42e9b17c",
+        "source_hi": "",
+        "text": "पुलिस ने प्रदर्शन को नियंत्रित करने के लिए बल प्रयोग किया, लेकिन कई प्रदर्शनकारियों को गिरफ्तार किया गया"
       }
     ],
     "general": false,
-    "headline": "राजस्थान में बिजली विभाग और पुलिस के कई अधिकारी भ्रष्टाचार में पकड़े, रिश्वत के आरोप में गिरफ़्तारी",
-    "id": "59c36728f45c",
+    "headline": "बरेली में राहुल गांधी की हिरासत पर कांग्रेस का प्रदर्शन, पुलिस ने बैरिकेडिंग तोड़ी",
+    "id": "1a5c66874cff",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          4,
-          5
+          0
         ],
-        "text": "झुंझुनूं में बिजली विभाग की जेईएन दीपिका गोदारा को 15 हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
-      },
-      {
-        "evidence_ids": [
-          2,
-          3
-        ],
-        "text": "सहायक उप-निरीक्षक को 10 हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        "text": "राहुल गांधी की हिरासत पर बरेली में कांग्रेस ने चौकी चौराहे पर धरना दिया"
       },
       {
         "evidence_ids": [
           1
         ],
-        "text": "एएसआई को दस हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        "text": "प्रदर्शनकारियों ने बैरिकेडिंग की और कुछ को पुलिस ने गिरफ्तार किया"
       },
       {
         "evidence_ids": [
-          4
+          0
         ],
-        "text": "रिश्वत का उद्देश्य कृषि कनेक्शन की बिजली लाइन बदलना बताया गया"
+        "text": "कांग्रेस ने केंद्र सरकार पर चुनावी धांधली का आरोप लगाया"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "पोलिटॉक्स न्यूज़ ने बताया कि राहुल गांधी बैरिकेडिंग पर चढ़े और हिरासत में लिए गए"
       }
     ],
-    "newest_evidence_at": "2026-10-06T12:12:19+00:00",
-    "severity": 9,
+    "newest_evidence_at": "2026-10-06T18:32:49+00:00",
+    "severity": 8,
     "sources": [
       {
-        "outlet": "",
-        "summary": "",
-        "title": "चिड़ावा में जेईएन दीपिका गोदारा 15 हजार की रिश्वत लेते रंगे हाथ गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNm5EMjN0QlQyNWgzZTBiMU1xWGhMaFVFNlVaejdZZVRZZFVOLTBIam1tOU5lS05rQTlicXlpUkY4SkZRWkdsOFFRRFBBWVE3WXZDSTUxNGNlb25TdzdraG00Z2pIcTM4SGYzNGRLTHZBQk9JMG44ZEpWckxHYUhGSzQ0bGRQRXZKaExKOXVJelh6ZVlZZU1MZHloQ3BiWEJ1VnloVjRPTEI4dFctb25GZXV3eUJieVFlU1BPRGlrT2VSb01WVjgxYmY3SdIBywFBVV95cUxPNm5EMjN0QlQyNWgzZTBiMU1xWGhMaFVFNlVaejdZZVRZZFVOLTBIam1tOU5lS05rQTlicXlpUkY4SkZRWkdsOFFRRFBBWVE3WXZDSTUxNGNlb25TdzdraG00Z2pIcTM4SGYzNGRLTHZBQk9JMG44ZEpWckxHYUhGSzQ0bGRQRXZKaExKOXVJelh6ZVlZZU1MZHloQ3BiWEJ1VnloVjRPTEI4dFctb25GZXV3eUJieVFlU1BPRGlrT2VSb01WVjgxYmY3SQ?oc=5",
-        "when": "6 अक्टूबर, शाम 5:42 बजे"
+        "outlet": "दैनिक भास्कर",
+        "summary": "दैनिक भास्कर ने बरेली में कांग्रेस के धरने और केंद्र सरकार पर चुनावी धांधली के आरोपों की रिपोर्ट दी।",
+        "title": "राहुल गांधी की हिरासत पर बरेली में कांग्रेस का प्रदर्शन: चौकी चौराहे पर धरना, केंद्र सरकार पर चुनावी धांधली...",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOeS0ta01TU0tnaXRRSmFveHR3Vkd5X1RnR0xSWm9nVmhidktKazI0Sm5oMDdaUmJ4cWRpeUVtdkIzRDFpVDNNWDFmZjdkaE9GT3hiekthRTF4dzVOUWFpWW1CY3lFZ215MkJ5WDN5LTZiZ1hkVkxPWEJsS2g0SkFZQ3V1eWpMd0hPUHNDUnhoV1NJTkFCZHkweUtQUlFaT0xvekw3V2FqRXkwQ3htUGtWVG1KNndvUUlMbnI0MGZOLTNPNTNTeTJVYWU2QUZxa1dG0gHWAUFVX3lxTE1jNUFTMFpSNVkxLS12d01oaERkcHRCbWZDY29FTUJ2QWt0NmJkeXBKaVFYWHpZRHVNSUt0RlQ3RXhoSndpTlpSR1Q0VzEzTHo0Q05yNng4QnhaMVV4S0VDdDVlSXVQblVRb1MyWV91WTJOSmlGLWowRXFoWkdzNU5tT2NMZlI1QkoxYmZ2WHpkRXNaRmZncVJWVFpDVFp6Z0xORy1VUE1YOFZwN0kxWVFhdm9sd1ZRZDJHS0NGbW1aRzI3U2ZSM0hOcmp5LVhaN1RyQ0U0WWc?oc=5",
+        "when": "7 अक्टूबर, रात 12:02 बजे"
       },
       {
         "outlet": "",
         "summary": "",
-        "title": "दस हजार की रिश्वत लेते एएसआई गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPcG5jLXlGcDBVTEhXQVJHMFQtQWxaWm82TXBzNEFndklfbE1ZUkh2b3BKdnpGNU56R3c0S3FYeEJGVGE2RGhLaDJVRW13QTUwWXVwM2F1dU8xMlRYcXhDSDBDc1JDVl9Ic01yYTYzNk9RUnlSTkhrU2Vta0REUjhlRUlR?oc=5",
-        "when": "6 अक्टूबर, दोपहर 4:15 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "जयपुर : सहायक उप-निरीक्षक 10 हजार रुपए की रिश्वत लेते गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUW9VVnpYQlZNQTJGVHhvYm1XZzQ5a05aaVBZcXBlbVpvRDcwUURyYjRKem5DM05raEdsRWdFbm44b2h6Q3dKSjI4ZGVmeDVlT2FhVDN6X2M2ZXhkRDFvQjNLLWhWVTFlZjZBXzBRUWg4c0h1Wnlwd0VzdFpCSWM1RFduMno4eGpxdGFLWEtXZ0NXd044UTJIeEwwaXRmLVV2VFFSNEt1cHJiRy10YVh1YTA5QXd1alo5dEJOR2RnTmJ6Nm1JNWfSAcgBQVVfeXFMTkJyaUdhUzdCUFcyelNSZGJYejdqbnd0RzVBUkg2NFFHazFxNDEyT0FiS29UUWFBTTkxUktSZDQwbDBJUFZmaDl2Vm5lV25Ebk8wU3d1Zm9kelpBT3gyMmgyQS1kNXd6aHNuWll0NkZPYjRFX3BNS0Eyb1RzTXMydWxMNm00dzZ5bWpYZkVnRTVXY1ZHN3psRlJ3b3VYd3pNSkJEN0lFQUxkTFFfV01neWRhUVlyZmotdTNCYjl4eHp2eDJnYzRRWUw?oc=5",
-        "when": "6 अक्टूबर, दोपहर 3:46 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "जयपुर में सहायक उप निरीक्षक 10 हजार रुपये की रिश्वत लेते गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOY1VIYndybGVBZHVMX1ZGVkpiZUVYOUhlNEU0bXg1OTAweHM1bHhHUUJiZDRoZFBVb1NfX2JZYlZYdXFxRDVZbFZXM1Y2eV9hZTkwektWZEh3VzRIQ0xLVU1mQmtMTGhRUGZiLTV0MmZsSDNtcVFEZXBDYmFLVDZvTDZUMjRhX0YxWV84UDNLck56Vlh5a0tseUZKeTBmeFM5NnBpX1U5LVoxQnI5bTlvTzZGUzfSAboBQVVfeXFMT0NzMVJ1dVI1aGY0RHNObV94U1FqZHV5Z2tFYmIyZEEwdGdMMW9ELV9aNE1CdndVWndYWFFMeEhBRlBYVEV1UF9PeXZtc3ZLWFRMUmc3SURkR3BUelFTYnYxd0M2a2VCZ0JWZ3AzU1NOVnRPVEZVOHlocWFyOG9hZXBqTWV0c1hIV0lMUGd5RW9mSkxieXNvcFI3SDRMTmludHhXRjBLOWJWOFNGSHBhQnlhVnl2dUFTQUpn?oc=5",
-        "when": "6 अक्टूबर, दोपहर 3:19 बजे"
-      },
-      {
-        "outlet": "न्यूज डेस्क, अमर उजाला, झुंझुनूं",
-        "summary": "अमर उजाला के झुंझुनूं ने बताया कि रिश्वत का उद्देश्य कृषि कनेक्शन की लाइन बदलना था।",
-        "title": "राजस्थान: 15 हजार की रिश्वत लेते बिजली विभाग की जेईएन गिरफ्तार, कृषि कनेक्शन की लाइन बदलने के बदले मांगी रकम",
-        "url": "https://www.amarujala.com/rajasthan/jhunjhunu/jen-of-electricity-department-in-chirawa-arrested-red-handed-while-accepting-rs15000-bribe-jhunjhunu-news-c-1-1-noi1552-4803019-2026-10-05",
-        "when": "6 अक्टूबर, सुबह 7:46 बजे"
+        "title": "बैरिकेडिंग पर चढ़े राहुल गांधी, हिरासत में लिए गए! अब आकाशवाणी के बाहर धरना",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdTJydUZBaURXekE5ZEZsc0JiNTJ2cGh3YzdGajZRb0J6RHV3a1p6NWxPdzVMLUtZaFBlN3V5c3FUQmYyMk1aMV9tbHUyQnhWOUVvTnA1Vzc1OHF2TWhrRmEwNEZha2FGa1pnM0o3cjhWYW0xMThkWktlLU94SGY4LUZKcFVlNUlSYWZrYlBNQnY2RWlNVGVFWGN5NktoMGQ3LUYw?oc=5",
+        "when": "6 अक्टूबर, दोपहर 1:01 बजे"
       }
     ],
-    "started_at": "2026-10-07T01:30:36.459245+00:00",
-    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत रिपोर्ट और न्यायिक सुनवाई की तिथि का पता चलना अपेक्षित है।",
+    "started_at": "2026-10-07T01:48:33.909098+00:00",
+    "what_next": "अगले सप्ताह बरेली में पुलिस कार्रवाई की जाँच रिपोर्ट पर नज़र रखें, और अदालत में राहुल गांधी की हिरासत संबंधी सुनवाई की तिथि का इंतजार करें।",
     "words": [
-      "jen",
-      "अभियंता",
-      "एएसआई",
-      "एवज",
-      "एसीबी",
-      "कनिष्ठ",
-      "कनेक्शन",
-      "कृषि",
-      "गिरफ्तार",
-      "गोदारा",
-      "चिड़ावा",
-      "जेईएन",
-      "झुंझुनूं",
-      "दीपिका",
-      "निरीक्षक",
-      "निरोधक",
-      "बदलने",
-      "बदले",
-      "बिजली",
-      "ब्यूरो",
-      "भ्रष्टाचार",
-      "मांगी",
-      "रंगे",
-      "रकम",
-      "रिश्वत",
-      "रुपए",
-      "रुपये",
-      "लाइन",
-      "लेती",
-      "लेते",
-      "विभाग",
-      "सहायक",
-      "हजार",
-      "हाथ",
-      "हाथों"
+      "आकाशवाणी",
+      "कांग्रेस",
+      "केंद्र",
+      "गांधी",
+      "चढ़े",
+      "चुनावी",
+      "चौकी",
+      "चौराहे",
+      "धरना",
+      "धांधली",
+      "प्रदर्शन",
+      "बरेली",
+      "बाहर",
+      "बैरिकेडिंग",
+      "राहुल",
+      "सरकार",
+      "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-07T01:30:36.459245+00:00",
+    "fetched_at": "2026-10-07T01:48:33.909098+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -446,31 +411,17 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने बताया कि बरेली में कांग्रेस ने केंद्र सरकार पर चुनावी धांधली का आरोप लगाते हुए धरना दिया।",
-      "title": "राहुल गांधी की हिरासत पर बरेली में कांग्रेस का प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOeS0ta01TU0tnaXRRSmFveHR3Vkd5X1RnR0xSWm9nVmhidktKazI0Sm5oMDdaUmJ4cWRpeUVtdkIzRDFpVDNNWDFmZjdkaE9GT3hiekthRTF4dzVOUWFpWW1CY3lFZ215MkJ5WDN5LTZiZ1hkVkxPWEJsS2g0SkFZQ3V1eWpMd0hPUHNDUnhoV1NJTkFCZHkweUtQUlFaT0xvekw3V2FqRXkwQ3htUGtWVG1KNndvUUlMbnI0MGZOLTNPNTNTeTJVYWU2QUZxa1dG0gHWAUFVX3lxTE1jNUFTMFpSNVkxLS12d01oaERkcHRCbWZDY29FTUJ2QWt0NmJkeXBKaVFYWHpZRHVNSUt0RlQ3RXhoSndpTlpSR1Q0VzEzTHo0Q05yNng4QnhaMVV4S0VDdDVlSXVQblVRb1MyWV91WTJOSmlGLWowRXFoWkdzNU5tT2NMZlI1QkoxYmZ2WHpkRXNaRmZncVJWVFpDVFp6Z0xORy1VUE1YOFZwN0kxWVFhdm9sd1ZRZDJHS0NGbW1aRzI3U2ZSM0hOcmp5LVhaN1RyQ0U0WWc?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने तेलंगाना हाई कोर्ट की कार्यवाही की रिपोर्ट दी।",
+      "title": "टाइम्स ऑफ़ इंडिया ने तेलंगाना हाई कोर्ट द्वारा अधिकारियों की कार्यवाही में देरी पर टिप्पणी की।",
       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNakFXaTUyZzc2UG96UDhfSXZqZk84TzRVb0xBRkVnRHlaSGNSbW5kSUQwWUhfdlhQRUhEZXh0MFhOMVZhNHNqWEd1LW5MemxON3VnVmFBbDdMZXI4SWw5UEl1LUdrV05FQmE4b2VsWlZZNjA4eVBaXzJpdEhOWVFDZTc2d29Nemt2aWlDd0oyVVNkX3UtbDFxZjRDampXX3RsZjJBU0FqUVVYclp6QlA0M3duTktNNHV2SGs2Y1BsX3RrR1FTdVh4UGNyODNvSEZySWs0VXdWMFFhbzdlQ0Z3T3E4TkfSAeoBQVVfeXFMTi1yOGVtX0gyNEVoQk03dUxWLXJqZUdaQjN3TkhDRDhFNFlFWHgyb1JBZUIzcmtSS2h6UW00cVQyX0lGYnlkVVF0bjVqVGhQN0ZybEJFSHVQQnVadVNuSGlQejVRM3JrTEx0enpQeXFlSmttcmR4dXN4bDVxQ29uNHZ5SVQ4UllfRDZlV3V1c3M3SjFDVlliZGNmb0dhT3d0MHd5THV6MU82cDhQcUNuOVJISzk2UElFaGRkeDRvQWJTOURhekJwUFdUUS1fMnhYOFRITEhjQ3dlUlBxM3FRZEJQSnJRcVZBUEVR?oc=5",
       "when": ""
     },
     {
       "outlet": "अमर उजाला",
       "summary": "",
-      "title": "अमर उजाला ने चंदौली में कांग्रेसियों द्वारा पुतला फेंकने की घटना को कवर किया।",
+      "title": "अमर उजाला ने चंदौली में कांग्रेसियों द्वारा पुतला फोड़ने की खबर दी।",
       "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOTVZwc1NyRW9keWJnbEFzcWI1am9zME5mQW9PT2VOQ1RXRTJYenlHbl9JdXFDMEhsZG0zeTdhdjdIVEY3U0FRdDdkX3Y5T3JWdWxSUzVlNHBXNlBtQWhoVVdMbXNfMXo2NWVSeV9qZXNLcFh4QWtyaksxendrd1ROd3JWR1BGWHF0V2xuQUl2OEo2SHV3ZnFrM2hBVGh3QkFmcVFJMmtULURwa1duSVhkNFo3MUpGbFZOLUJJNVY4RG9JNGNyTXNXUU9seWt4R2ItQ1cya19qamFUa1VXTXlWRlh0cTdnZWp3V0g2QjdMX1lQeGh5ZV9ZdzdfOVNzc28yMllpOGdsaW5ybXfSAZACQVVfeXFMTUh0aUJVNFEwellvN1l1NHRlOVF2SVhIMjcwZHdZanR2WEhKSFA0elhlcm0tNEZhSEV0NUFHenFkNlNzMnZLRUUzNGJqV0YyYVB4Y2dsV0xGT21WZE1uUmhoUFZlaFRUaU1va013aHM2VnRqSWRZa1VjRDlOYnlOdDQxaXoxNUJjcDRSVVh2YjBaMHFET2cwMlpEUm9Uakx0Z3FFOFpZVEpzcTNoQVFGb2I3bXJOaURfMkdaeWZCUHFrdDNhb3JYdDlrcGIwMGhiOHQ0MXhwQTVfT0FRVjZGZXJDYXQ5QWJHV0ZhYXZQYUIwdkUtOU5mM19YOHRvWUhvR29VaFJSclAwZjFrMmZzRm4?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "मोहम्मद मोईन",
-      "summary": "मोहम्मद मोईन ने बताया कि राजस्थान कांग्रेस के नेताओं को दिल्ली कूच में बुलाया गया।",
-      "title": "राहुल-प्रियंका गांधी के आंदोलन में शामिल होंगे राजस्थान कांग्रेस के नेता, दिल्ली कूच का ऐलान",
-      "url": "https://www.abplive.com/states/rajasthan/rajasthan-congress-leaders-will-join-movement-led-by-rahul-gandhi-priyanka-gandhi-against-cec-gyanesh-kumar-ann-3198595",
       "when": ""
     },
     {
@@ -479,10 +430,50 @@
       "title": "राजस्थान के उदयपुर में सरकारी स्कूल की गिरी छत, तीन छात्र घायल",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxORWYyUGRnenpXTzBmUm8wSTlieDJNM19wM01ycnZsd3p2NDNrQVItRlZkX2VQYWdJNXhhMTBsbXU5ZGhaVWpYVTk2dmVDZmo1amF5d3l5R3JydktVNG1qWFMtTmQtVHlYVWRzbTdVdHZyTGdwcTYxM3d4REduTmstd1pHWi1UdDJ3Vzg2SnJITFFJeEVyUVptVVdNMFphREszeGpLRTVHUU9ydFRrVzZCdE82YzF2S0tGd0RJ0gHCAUFVX3lxTE82MFZVeElJMXRHT0pXRHNtTFVwSVlhZkRaMktWYVNjX0JHdm4yTkV2N1lKS3dlV2FFb2dBZTR6XzYtdTg5V2hMeTJoZGtwRHdsSi1VR25xSUJySmJwS3BWbDEyVlhnMU9qV3EtT3JyckVwM3J3aTBoMDhxQ3hzN1owczVETU0zaXFEeDhwWE1BeDVTTy1oWnllX3B5Skc2YlpXYkJxVENTLXFYRXN2LTBaOTc3eDhqS0RuTTkwZE9UQjBn?oc=5",
       "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "एसआईआर मुद्दे पर विपक्ष के प्रदर्शन पर भड़के भाजपा नेता अशोक वाजपेयी, बोले- सदन में बहस नहीं, सिर्फ हंगामा है रणनीति",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPS0JoekQ5Qm1OZ3dkSzk2MXJ3ZUhQdFh6VkZYNTRzUExYV2JYSmJCNTJ0WVFCWDh0cDVvcFc1ZS1xRl9YM2RQTUpnRzNFTU5icjJXQzd3NVR4aDJfR1BLYlJQU05GeVM1SnVZbVBFakMzSXRkc01rM1hXQUh4Y2hadHFxbURlbkJaZnM5a3d1SkRVWmN0VXpBMHB2ZUhPRGQ4STRGLWR5dUo5THN5TkNHSDRjM1drRUtoOGRJQnFfcURzNU53VHdqQW9QLTB6NmtoNkRvcDJGYVpwNXRPVGhfeHZfdnljYVVQWkhhUUNUS25saU0?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "वोट चोरी और एसआईआर पर उठे सवालों का जवाब हिरासत नहीं हो सकता: अशोक गहलोत",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNOXQydExHZ3FDRmNRNVlUc0hETjlmZHQ5bFNHT2p0dUlyZVk4eE5yN3NWRWdJcFFST0tRcHhtSzdZVjR3SEFaZGRrRzZiek9nREV2U05pRFFQTjJHYmF4ZTZOTlpNZ2pQVHU2SF9yVXBrT1FZdmIycGZaa1Fha2ZyeFFaSE1HeV9hYno1SEp2elNVMERPdVZRcnR2dGNtREZTclVWWVVNWGpsZ0UzZmtseGNSN2pkcDZ2VVNnd2EwLUVvSV9D0gHKAUFVX3lxTE44Nm1hMTFVbUxxMEVVcmQ0Z1p0NkE0b21JUlVJaE5ZSFptUlBPSEZjVEozR3NhblNYMlV5TVBrVjdSLWowcnZuM2NBcTZyX2NCYmxpaHZxTm0yZloxQXdaUzdnTkdJMFotU3p0cDVCRHQ2SXEwQWlVRXljTVdnaEZsSG5Mc2poNzJITVhnVVpNc3FiRnRodWFtanFVdWhWa3pOS1RTQnp1NGltVW1xYjBnaG4zR0g4VnBwMlVaemE1bHhEMENlWF9TSHc?oc=5",
+      "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-07T01:48:33.909098+00:00",
+      "calls": 4,
+      "lead": "बरेली में राहुल गांधी की हिरासत पर कांग्रेस का प्रदर्शन, पुलिस ने बैरिकेडिंग तोड़ी",
+      "lead_id": "1a5c66874cff",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “पुलिस ने प्रदर्शन को नियंत्रित करने के लिए बल प्रयोग किया, जबकि कांग्रेस ने केंद्र सरकार पर चुनावी धांधली का आरोप लगाया।”",
+          "sentence": "पुलिस ने प्रदर्शन को नियंत्रित करने के लिए बल प्रयोग किया, जबकि कांग्रेस ने केंद्र सरकार पर चुनावी धांधली का आरोप लगाया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 170,
+      "trend": {
+        "ai": null,
+        "code": true,
+        "final": true,
+        "hours_led": 0.3,
+        "why": "no AI verdict — code check: new development: घूस"
+      },
+      "tried": [
+        "राहुल गांधी की हिरासत पर बरेली में कांग्रेस का प्रदर्शन: चौकी चौराहे पर धरना, केंद्र…"
+      ]
+    },
     {
       "at": "2026-10-07T01:30:36.459245+00:00",
       "calls": 4,
@@ -1611,37 +1602,6 @@
       "tried": [
         "ACB arrests 3 ayurvedic college officials in Rs 35k bribe case"
       ]
-    },
-    {
-      "at": "2026-10-01T23:09:17.349929+00:00",
-      "calls": 5,
-      "lead": "सांगानेर सदर थाने के एएसआई को 10,000 रुपये की रिश्वत लेते एसीबी ने रंगे हाथों गिरफ्तार…",
-      "lead_id": "b31fdf9898a9",
-      "outcome": "kept",
-      "reason": "only 2 sourced facts survived",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “उसी समय आयुर्वेदिक कॉलेज के तीन कर्मचारियों को 35,000 रुपये की रिश्वत लेने के आरोप में भी गिरफ्तार किया गया।”",
-          "sentence": "उसी समय आयुर्वेदिक कॉलेज के तीन कर्मचारियों को 35,000 रुपये की रिश्वत लेने के आरोप में भी गिरफ्तार किया गया।",
-          "stage": "writer"
-        },
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 157,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 17.4,
-        "why": "no AI verdict — code check: new development: acb"
-      },
-      "tried": [
-        "Jaipur ACB Action: सांगानेर में 10 हजार की रिश्वत लेते ASI गिरफ्तार, NOC के बदले 35 हजार…"
-      ]
     }
   ],
   "schema": 1,
@@ -2497,6 +2457,7 @@
     "48efacbb5350": "2026-10-03T06:32:40.059006+00:00",
     "4954357d4bbf": "2026-10-06T21:36:32.144866+00:00",
     "49837ec25bb0": "2026-09-30T06:39:50.290925+00:00",
+    "498421530120": "2026-10-07T01:48:33.909098+00:00",
     "49843d638d3a": "2026-10-05T06:58:33.680501+00:00",
     "498accb5cd01": "2026-09-30T19:14:49.176955+00:00",
     "49a9198087f3": "2026-09-30T13:38:46.988927+00:00",
@@ -3422,6 +3383,7 @@
     "95fdc126e804": "2026-10-04T05:46:18.407920+00:00",
     "9607c4069c1e": "2026-10-03T17:14:06.263516+00:00",
     "960afd41d4a9": "2026-10-07T01:30:36.459245+00:00",
+    "9628a0c366e0": "2026-10-07T01:48:33.909098+00:00",
     "962b2e5cadc7": "2026-10-04T05:46:18.407920+00:00",
     "9641ff3257af": "2026-10-06T10:11:54.896523+00:00",
     "964809727cd5": "2026-10-02T16:15:20.611995+00:00",
@@ -4600,6 +4562,7 @@
     "f02b08befff3": "2026-10-04T15:29:53.353360+00:00",
     "f02d07cc7488": "2026-10-04T21:19:24.284334+00:00",
     "f02fbeb7afa6": "2026-09-30T18:17:14.511847+00:00",
+    "f044691df9d6": "2026-10-07T01:48:33.909098+00:00",
     "f07b1613b7ad": "2026-09-30T18:17:14.511847+00:00",
     "f08943ed9798": "2026-10-03T01:10:01.462453+00:00",
     "f08ddd417745": "2026-10-03T20:11:00.785679+00:00",
@@ -4815,6 +4778,75 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-10-06T12:12:19+00:00",
+          "date_label": "6 अक्टूबर, शाम 5:42 बजे",
+          "key": "dfafdf5f9bec",
+          "source_hi": "",
+          "text": "बिजली विभाग की जेईएन दीपिका गोदारा को 15 हजार रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार किया गया"
+        },
+        {
+          "at": "2026-10-06T10:45:53+00:00",
+          "date_label": "6 अक्टूबर, दोपहर 4:15 बजे",
+          "key": "65751a4d6c6e",
+          "source_hi": "",
+          "text": "बीरला में एएसआई को दस हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        },
+        {
+          "at": "2026-10-06T10:16:10+00:00",
+          "date_label": "6 अक्टूबर, दोपहर 3:46 बजे",
+          "key": "93adc246780b",
+          "source_hi": "",
+          "text": "जयपुर में सहायक उप-निरीक्षक को 10 हजार रुपये की रिश्वत लेते गिरफ्तार किया गया"
+        }
+      ],
+      "headline": "राजस्थान में बिजली विभाग और पुलिस के कई अधिकारी भ्रष्टाचार में पकड़े, रिश्वत के आरोप में गिरफ़्तारी",
+      "id": "59c36728f45c",
+      "led_from": "2026-10-07T01:30:36.459245+00:00",
+      "led_to": "2026-10-07T01:48:33.909098+00:00",
+      "severity": 9,
+      "words": [
+        "jen",
+        "अभियंता",
+        "एएसआई",
+        "एवज",
+        "एसीबी",
+        "कनिष्ठ",
+        "कनेक्शन",
+        "कृषि",
+        "गिरफ्तार",
+        "गोदारा",
+        "चिड़ावा",
+        "जेईएन",
+        "झुंझुनूं",
+        "दीपिका",
+        "निरीक्षक",
+        "निरोधक",
+        "बदलने",
+        "बदले",
+        "बिजली",
+        "ब्यूरो",
+        "भ्रष्टाचार",
+        "मांगी",
+        "रंगे",
+        "रकम",
+        "रिश्वत",
+        "रुपए",
+        "रुपये",
+        "लाइन",
+        "लेती",
+        "लेते",
+        "विभाग",
+        "सहायक",
+        "हजार",
+        "हाथ",
+        "हाथों"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "citizen_demand",
       "developments": [
         {
@@ -4911,36 +4943,6 @@
     {
       "against_state": true,
       "beat": "police negligence",
-      "developments": [
-        {
-          "at": "2026-10-06T15:03:40+00:00",
-          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-          "key": "8ca2789d70ee",
-          "source_hi": "",
-          "text": "मानवाधिकार आयोग ने मुहाना थाने में हुई मौत के मामले में नई कमियों को सार्वजनिक किया।"
-        },
-        {
-          "at": "2026-10-06T15:03:40+00:00",
-          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-          "key": "8afdb2bee708",
-          "source_hi": "",
-          "text": "घटना के बाद पुलिस ने प्रारम्भिक जांच शुरू की, पर आयोग ने प्रक्रिया में कई खामियां बताई।"
-        },
-        {
-          "at": "2026-10-06T15:03:40+00:00",
-          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-          "key": "fd91066a67fb",
-          "source_hi": "",
-          "text": "आयोग ने बताया कि शव को अस्पताल पहुँचाने में देरी हुई और परिवार को सूचना नहीं दी गई।"
-        },
-        {
-          "at": "2026-10-06T15:03:40+00:00",
-          "date_label": "6 अक्टूबर, शाम 8:33 बजे",
-          "key": "43614459aed0",
-          "source_hi": "",
-          "text": "थाने के वरिष्ठ अधिकारी ने कहा कि प्रक्रिया में कोई चूक नहीं हुई, जबकि आयोग ने विरोधाभासी निष्कर्ष निकाले।"
-        }
-      ],
       "headline": "मानवाधिकार आयोग ने मुहाना थाने में मौत मामले में नई कमियों को उजागर किया",
       "id": "a8903b153f80",
       "led_from": "2026-10-06T16:49:53.609517+00:00",

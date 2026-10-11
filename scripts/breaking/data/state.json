@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-11T20:13:21.051582+00:00",
-  "feed_hash": "873f0aef220d2f77",
+  "checked_at": "2026-10-11T20:33:24.344145+00:00",
+  "feed_hash": "f05df6378b0d6ef6",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 367,
+      "ok": 368,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 421,
+      "ok": 422,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 421,
+      "ok": 422,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 421,
+      "ok": 422,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 367,
+      "ok": 368,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 363,
+      "ok": 364,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 367,
+      "ok": 368,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T20:13:21.051928+00:00",
+      "last_ok": "2026-10-11T20:33:24.344862+00:00",
       "note": "",
-      "ok": 672,
+      "ok": 673,
       "streak": 0
     },
     "zee-raj": {
@@ -283,97 +283,91 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-11T20:13:21.051582+00:00",
+  "generated_at": "2026-10-11T20:33:24.344145+00:00",
   "last_snapshot_date": "2026-10-11",
   "lead": {
     "accountability_questions": [
-      "क्या राज्य सरकार ने सुप्रीम कोर्ट के आदेश का पालन करने में विफलता को स्वीकार किया है?",
-      "कौन-से विभाग डॉक्टरों के स्टाइपेंड के भुगतान में देरी के लिए जिम्मेदार है?",
-      "क्या पुलिस ने धरने के दौरान सार्वजनिक व्यवस्था बनाए रखने में उचित कदम उठाए?"
+      "पुलिस आयुक्तालय ने निलंबन के पीछे के कारणों की विस्तृत रिपोर्ट कब तक प्रस्तुत करनी है?",
+      "शिफ्टिंग हाउस ऑफिसर (एसएचओ) सहित निलंबित पुलिसकर्मियों के खिलाफ अनुशासनात्मक कार्रवाई की प्रक्रिया क्या होगी?",
+      "स्थानीय प्रशासन ने धरना प्रदर्शन करने वाले कार्यकर्ताओं के अधिकारों को कैसे सुनिश्चित किया है?"
     ],
     "against_state": true,
-    "analysis": "जयपुर में डॉक्टरों ने 23 दिन से धरना दिया है, जिसमें 12 दिन से भूख हड़ताल भी चल रही है। वे सुप्रीम कोर्ट के आदेश के बावजूद अपने स्टाइपेंड की मांग कर रहे हैं। डॉक्टरों के अनुसार, सरकार ने आदेश का पालन नहीं किया और भुगतान में देरी जारी है। इस स्थिति पर प्रशासनिक विभाग से स्पष्ट जवाब माँगा गया है, जबकि पुलिस ने धरने को नियंत्रित करने में हस्तक्षेप नहीं किया। अब इस मुद्दे को लेकर न्यायालयीय कार्यवाही और सरकार की प्रतिक्रिया का इंतजार है।",
-    "beat": "strike",
+    "analysis": "नरेना थाने में RSS प्रचारक पर मारपीट की घटना के बाद, स्थानीय पुलिस ने छह पुलिसकर्मियों को निलंबित किया है। दैनिक भास्कर और ईटीवी भारत दोनों ने बताया कि निलंबन में शिफ्टिंग हाउस ऑफिसर (एसएचओ) सहित कई अधिकारी शामिल हैं। दोनों रिपोर्टों में यह उल्लेख है कि घटना के बाद कार्यकर्ताओं ने धरना प्रदर्शन किया, जिससे स्थिति और जटिल हो गई। अब तक निलंबन के कारणों और आगे की कार्यवाही पर स्पष्टता नहीं मिली है, और पुलिस आयुक्तालय से विस्तृत रिपोर्ट की मांग की जा रही है।",
+    "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-10-11T13:12:47+00:00",
-        "date_label": "11 अक्टूबर, शाम 6:42 बजे",
-        "key": "a5c602fef2ef",
+        "at": "2026-10-11T12:56:03+00:00",
+        "date_label": "11 अक्टूबर, शाम 6:26 बजे",
+        "key": "b0169f8dc022",
         "source_hi": "दैनिक भास्कर",
-        "text": "डॉक्टरों ने स्टाइपेंड न मिलने के विरोध में धरना शुरू किया"
+        "text": "दैनिक भास्कर ने रिपोर्ट किया कि निलंबित पुलिसकर्मियों को अभी तक कोई आधिकारिक बयान नहीं मिला है।"
       },
       {
-        "at": "2026-10-11T13:12:47+00:00",
-        "date_label": "11 अक्टूबर, शाम 6:42 बजे",
-        "key": "5575febb25c8",
-        "source_hi": "दैनिक भास्कर",
-        "text": "डॉक्टर 12 दिन से भूख हड़ताल कर रहे हैं"
-      },
-      {
-        "at": "2026-10-11T13:12:47+00:00",
-        "date_label": "11 अक्टूबर, शाम 6:42 बजे",
-        "key": "f16adfcb59f8",
-        "source_hi": "दैनिक भास्कर",
-        "text": "सुप्रीम कोर्ट के आदेश के बावजूद भुगतान नहीं हुआ"
+        "at": "2026-10-11T12:29:01+00:00",
+        "date_label": "11 अक्टूबर, शाम 5:59 बजे",
+        "key": "fdb23dcce410",
+        "source_hi": "ईटीवी भारत",
+        "text": "ईटीवी भारत ने बताया कि निलंबन के बाद पुलिस आयुक्तालय ने मामले की जांच शुरू कर दी है।"
       }
     ],
     "general": false,
-    "headline": "राज्य सरकार ने डॉक्टरों के स्टाइपेंड न देने पर 23‑दिन के धरने को अनदेखा किया",
-    "id": "dc73aefa2e28",
+    "headline": "नरेना थाने में RSS प्रचारक पर मारपीट, छह पुलिसकर्मी निलंबित – जवाबदेही पर सवाल",
+    "id": "1c95e316539c",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          0,
+          1
         ],
-        "text": "डॉक्टरों ने 23 दिन से धरना दिया है"
+        "text": "घटना के बाद छह पुलिसकर्मी, जिसमें एसएचओ भी शामिल है, निलंबित किए गए।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "डॉक्टर 12 दिन से भूख हड़ताल कर रहे हैं"
+        "text": "कार्यकर्ताओं ने निलंबन के बाद धरना प्रदर्शन किया।"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "सुप्रीम कोर्ट ने स्टाइपेंड के भुगतान का आदेश दिया था"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "सरकार ने अभी तक स्टाइपेंड नहीं दिया है"
+        "text": "ईटीवी भारत ने बताया कि निलंबन में एसएचओ समेत कुल छह पुलिसकर्मी शामिल हैं।"
       }
     ],
-    "newest_evidence_at": "2026-10-11T13:12:47+00:00",
-    "severity": 7,
+    "newest_evidence_at": "2026-10-11T12:56:03+00:00",
+    "severity": 6,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "डॉक्टरों ने 23 दिन से धरना दिया, 12 दिन से भूख हड़ताल कर रहे हैं, जबकि सुप्रीम कोर्ट ने स्टाइपेंड का भुगतान आदेशित किया है, पर सरकार ने अभी तक भुगतान नहीं किया।",
-        "title": "जयपुर में 23 दिन से डॉक्टर्स का धरना: 12 दिन से भूख हड़ताल; सुप्रीम कोर्ट के आदेश के बावजूद स्टाइपेंड नहीं",
-        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQNmxNMkcyWUtCTFc3NWV0UVRGdUVUa19uOHd6YWE5SmMwSkJrVXJiQkZQbzRsQUVEUmFFcHVRNEp5R1ktdGlvaW01a1ZQWjRmVURrenpZMjU2QWFBMF9YR1hMajlkVTVtbzhVSXBKenljM1puSmVDYjJPeGUtSnJUS3FBX1owck0xR1Y3eU81Z3FuRVJ5S2tUVkJROTM5enlxQWxOZ2N5TTdDb2g2WENUMWhPOFU4ZDhUblVQNVE2bGR6Q0kyTHFnYnozTkhidw?oc=5",
-        "when": "11 अक्टूबर, शाम 6:42 बजे"
+        "outlet": "ईटीवी भारत",
+        "summary": "",
+        "title": "ईटीवी भारत ने रिपोर्ट किया कि घटना के बाद एसएचओ सहित कुल छह पुलिसकर्मी निलंबित किए गए।",
+        "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNM1JPNTlrN1BHT3VKS3o5RDF0NmIxVEtnaXNISnQwbXJMcmRsQmh3bkV0MHRZWkxHcWFXUk00MV9jRTRyUmJVaWtncU41MXhjY0ZBLWdwWG9xR2F3UVBYRHhSSkhTeXIwa3hPYXlLdnk4V0VOVF9zbTFPU19XWW4zYy1MQmpUZElrZmQ0dXRuYWIyWUI0aVI1cW55dlM0OWxQcEZxekJGOGxlSW9kRUNmRENsWUI4OG85eVpkY3lxaEtBNjYxSXZ5TXZuTXd4SlphdFpvSlo1T204bWJtZ1hWZDhTZWNoREdhWTlBUE1BbUlGOG1qZ0VBT0MwbGNET0JfTFlOaTU2TkNoZmdoOG8wY1VpX19ESXF6YUVIUFQ1UEJ0Z2NqS2FoZV9MTHdGOWM5WnhBZU0xVjZ2Mm5zQnNQZEFDcF9UWE1PdVQxRkRCSkXSAdACQVVfeXFMTTNSTzU5azdQR091Skt6OUQxdDZiMVRLZ2lzSEp0MG1yTHJkbEJod25FdDB0WVpMR3FhV1JNNDFfY0U0clJiVWlrZ3FONTF4Y2NGQS1ncFhvcUdhd1FQWER4UkpIU3lyMGt4T2F5S3Z5OFdFTlRfc20xT1NfV1luM2MtTEJqVGRJa2ZkNHV0bmFiMllCNGlSNXFueXZTNDlsUHBGcXpCRjhsZUlvZEVDZkRDbFlCODhvOXlaZGN5cWhLQTY2MUl2eU12bk13eEpaYXRab0paNU9tOG1ibWdYVmQ4U2VjaERHYVk5QVBNQW1JRjhtamdFQU9DMGxjRE9CX0xZTmk1Nk5DaGZnaDhvMGNVaV9fRElxemFFSFBUNVBCdGdjakthaGVfTEx3RjljOVp4QWVNMVY2djJuc0JzUGRBQ3BfVFhNT3VUMUZEQkpF?oc=5",
+        "when": "11 अक्टूबर, शाम 5:59 बजे"
       }
     ],
-    "started_at": "2026-10-11T20:13:21.051582+00:00",
-    "what_next": "आगामी सप्ताह में सरकार की आधिकारिक प्रतिक्रिया और न्यायालयीय कार्यवाही की सुनवाई पर नज़र रखें।",
+    "started_at": "2026-10-11T20:33:24.344145+00:00",
+    "what_next": "आगे की सुनवाई और रिपोर्ट की तिथि पर नज़र रखें, विशेषकर पुलिस आयुक्तालय की आधिकारिक रिपोर्ट और राज्य सरकार की प्रतिक्रिया।",
     "words": [
-      "आदेश",
-      "कोर्ट",
-      "डॉक्टर्स",
-      "दिन",
+      "rss",
+      "sho",
+      "आरोप",
+      "कार्यकर्ताओं",
+      "घटना",
+      "जिला",
+      "थाने",
       "धरना",
-      "बावजूद",
-      "भूख",
-      "सुप्रीम",
-      "स्टाइपेंड",
-      "हड़ताल"
+      "नरेना",
+      "निलंबित",
+      "पुलिसकर्मी",
+      "प्रचारक",
+      "प्रदर्शन",
+      "मारपीट",
+      "समेत",
+      "सस्पेंड"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-11T20:13:21.051582+00:00",
+    "fetched_at": "2026-10-11T20:33:24.344145+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -390,36 +384,63 @@
   },
   "other_stories": [
     {
-      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "outlet": "",
       "summary": "",
-      "title": "रूरल क्षेत्र में दो व्यक्तियों के साथ झड़प के बाद छह पुलिसकर्मियों, जिसमें एसएचओ भी शामिल है, को निलंबित किया…",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/six-police-personnel-including-sho-suspended-after-scuffle-with-two-men-in-jaipur-rural/articleshow/134874439.cms",
+      "title": "हिंदुस्तान ने बताया कि दिल्ली में भी समान घटना में छह पुलिसकर्मी निलंबित हुए।",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNUTVSSHNYSC1JUXdVQlFHT3d5WnhjUnI0UFlBNE1McFhRQVlsSnlHbENleUlLS2tMN2dTbHJPdGt2QkowbG1haVc3dnEyVFQyaDExRnFSOFFvSGxQSTN3SHJ4REtFRlBJMUljT3lXSG1lNVVmaERmMWQ1ZDJERE9hMmZyNWZJNGk2VG5ybzJ0SUdMdHQwSzVKRjdHVkZncnRIanN3RGRnX01PUEhXbDluRnV4NHF5dlp6VkFidXVvd0dtaURRRUtndjZjM0g2VWx4WEFlV29yVFBJQdIB3wFBVV95cUxQSlkyb1FEMGY5ZTd4OW5ENGRZRkViUEtBWHFzV3hhQmlZQ2REMkxZeDRQXzdXRGJXcE1MVnhYU3FxT24zZXAtaFZwaWZvNzRHbC1FRWlQNEdMamR1bjg2VVBsd0JLX0dnZm12bVB2Q1d5VzJRSGtlbEZBN0JjRGtjb3NjVlpvelhiUE9VcGpLclhrN1dJRXZOMXpvQm5HRFRRRUF3SHlacWZHeDlYNUxpT0tHeEpXd1dZSHgtTjdoZm9BRlpwNUl5TjA1eVUzSElteGY2b094a0RiYUFOWUdV?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "फ़र्स्ट इंडिया न्यूज़",
+      "summary": "",
+      "title": "फ़र्स्ट इंडिया न्यूज़ ने बताया कि कांग्रेस के कार्यकर्ता दिल्ली में विरोध मार्च करेंगे।",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRWVWaGdsZ0VfRlgtX3U5b2ozelV6aFV2ZEZJRE1qdk1sVjBBZzFFYWQyN01vLVpOb3kyTmpsVGlsWEVfbzRzeGJCbmR2YURfMlg1QXNYMTdNbkQ1c2pKaFI5TUp3RkRfMFVKRjcwTmJzSENxRnp1c2dNX1ZWcXdVUXM1ZVJ4eW1pY3ZrTktKUGlKNFpxZ2ZsakxoeXA4NmJkNEFXZk9oUU5aMTdLc1BqZDl4WlV3UjR3OXFEalpvU3FwbTA4dTFvS2Z3?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने डॉक्टरों के धरने और भूख हड़ताल की जानकारी दी।",
+      "title": "जयपुर में 23 दिन से डॉक्टर्स का धरना: 12 दिन से भूख हड़ताल; सुप्रीम कोर्ट के आदेश के बावजूद स्टाइपेंड नहीं",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQNmxNMkcyWUtCTFc3NWV0UVRGdUVUa19uOHd6YWE5SmMwSkJrVXJiQkZQbzRsQUVEUmFFcHVRNEp5R1ktdGlvaW01a1ZQWjRmVURrenpZMjU2QWFBMF9YR1hMajlkVTVtbzhVSXBKenljM1puSmVDYjJPeGUtSnJUS3FBX1owck0xR1Y3eU81Z3FuRVJ5S2tUVkJROTM5enlxQWxOZ2N5TTdDb2g2WENUMWhPOFU4ZDhUblVQNVE2bGR6Q0kyTHFnYnozTkhidw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने कर्मचारी महासंघ की मांगों और आगामी ज्ञापन का उल्लेख किया।",
+      "title": "लंबित भुगतान की मांग, आंदोलन की चेतावनी: कर्मचारी महासंघ 14 अक्टूबर को मुख्यमंत्री के नाम देगा ज्ञापन",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSE94WURkNDBKTnBvM3M5Tk9sYTZXSTUyM1lMaVpOTnlQV1E1aUJZUEF1eEpNeXFCOV91V3NxOHl2YXk3VGNlWnhYbWcyb0w3eExFMVRadkpVMVpxM3M1WFluTGp3RkotR2JSdF9famZLODlpdDdlaHpwRHdXbnhLdGNqQjJQWmdlWm5MaTRHcTJMcU54R250NzExUHZGS3V6MkVSVnhwNzR6NGpJR1JMYnA5MDFkd1dPMV9jUlpHUnJzWV9TSDdhOXhzRERsS0JOX1pwdGVOU1NqQdIB3wFBVV95cUxQRVY0cVpJRXBYdXNiRlk2WFg4ZWl2ZHlzR1dZNzhOT3JJMnlxb2JiNEFoNzVCR3ZhTmJ2SlBQQ2lrUW5sMlRDa0tIQ1RaMWxWRWstU2dCdFY1STRESm1teXpNY1g5VGN2bld0LU90ZHFENkFidnRFYWVCblFvd3h5enM0NE5leDR3dGY5NTRxNjZPSExCLWZZOGlYOFFPRVNoX0VWNXFVR25XeGR2YnBzMEROM0V5NnR1OWV4NEluaF9tV1NvOHRoZEJVTlZTcU9uQWhQTzlTTEhzbzdfdUZV?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "मुख्यमंत्री भजन लाल ने बीजेडी गांव मैनिफेस्टो जारी किया, जिसमें विभिन्न विकास योजनाओं का उल्लेख है।",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVXdIaWhWUXFIcndhc3M0NHJuTTRfdFNLVGNObjY3c2gtclExY1RFd3g5ZFZ2cVpZRlJHV1JtdUpGYndNcTN1UWx6ckFZdXFicFhIaFdQRHJtWGhVMnRfQ194c2paaWxNc2VMOHN4clJ6VFVmRjh6VEtINGZ6cS1hbWpHOVNLdDlXVzJFeWc3elZFMDZZX1BvUjQ4c0lmVDTSAZ8BQVVfeXFMT1V3SGloVlFxSHJ3YXNzNDRybk00X3RTS1RjTm42N3NoLXJRMWNURXd4OWRWdnFaWUZSR1dSbXVKRmJ3TXEzdVFsenJBWXVxYnBYSGhXUERybVhoVTJ0X0NfeHNqWmlsTXNlTDhzeHJSelRVZkY4elRLSDRmenEtYW1qRzlTS3Q5V1cyRXlnN3pWRTA2WV9Qb1I0OHNJZlQ0?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "जयपुर में एक मकान की छत पर स्थापित मोबाइल टावर में आग लग गई, जिससे स्थानीय प्रशासन ने आपातकालीन कार्रवाई की।",
-      "title": "राजस्थान: जयपुर में मकान की छत पर लगे मोबाइल टावर में लगी आग",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYW9QY1NTNERLZlUxTy0yd2RtdjhJWU8zQmhaQ3A0UXE0dW5QY2xDY25aYkFtSllfS3plSk84eENoN0o5WjBwXy02cU5KX0RqUEkwcDlsdE9tWUt2SDZLMWNDY3Jtd2hRcC1abll5UW1wWWU1MkNfMXl1Wl9OOXdNMnVnM3hOdmJBbHpweUtES2l5aEQ5Tk9QZlNBTjlJQ1R2dVAxNWp1TFVvOXJJam1oVktadjlVSmhYX0gxOXEwMm9aNFBHM2JUOW9mONIBywFBVV95cUxPYW9QY1NTNERLZlUxTy0yd2RtdjhJWU8zQmhaQ3A0UXE0dW5QY2xDY25aYkFtSllfS3plSk84eENoN0o5WjBwXy02cU5KX0RqUEkwcDlsdE9tWUt2SDZLMWNDY3Jtd2hRcC1abll5UW1wWWU1MkNfMXl1Wl9OOXdNMnVnM3hOdmJBbHpweUtES2l5aEQ5Tk9QZlNBTjlJQ1R2dVAxNWp1TFVvOXJJam1oVktadjlVSmhYX0gxOXEwMm9aNFBHM2JUOW9mOA?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "जुलाई‑सितंबर 2026 में आयोजित जयपुर पोलो सीज़न में टीम मेयो पिंक ने मेयो पोलो कप जीता।",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/annual-sept-jaipur-polo-season-2026-team-mayo-pink-win-mayo-polo-cup-exhibition-match/articleshow/134876708.cms",
+      "title": "आरएसएस प्रचारक से कथित मारपीट के मामले में सात पुलिसकर्मियों पर एफआईआर, छह निलंबित",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjcFhVa3RYOXlXTlpvS0gtMjVSNGpoLW5LRFpxZk5aQUtLU0ZpMF91OThkX1ZPdE1aQ2tVaklld0JQTXB3aEJuY3lvSGVfWjBnN3gxVnpqazc1SzZZS0ZpWm1XSTY1b1E5UkhUelg5SEVkSk81dlZOcVdB?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-11T20:33:24.344145+00:00",
+      "calls": 3,
+      "lead": "नरेना थाने में RSS प्रचारक पर मारपीट, छह पुलिसकर्मी निलंबित – जवाबदेही पर सवाल",
+      "lead_id": "1c95e316539c",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 83,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "RSS जिला प्रचारक से मारपीट, 6 पुलिसकर्मी निलंबित: नरेना थाने में हुई घटना, कार्यकर्ताओं…"
+      ]
+    },
     {
       "at": "2026-10-11T20:13:21.051582+00:00",
       "calls": 3,
@@ -1595,26 +1616,6 @@
       "tried": [
         "राजस्थान: 15 हजार की रिश्वत लेते बिजली विभाग की जेईएन गिरफ्तार, कृषि कनेक्शन की लाइन…"
       ]
-    },
-    {
-      "at": "2026-10-06T02:56:11.384522+00:00",
-      "calls": 3,
-      "lead": "राज्य ने आरटीई फंड न देने से 12 से जयपुर में धरना, प्रशासन पर सवाल",
-      "lead_id": "9f6eaba744cf",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 102,
-      "trend": {
-        "ai": false,
-        "code": false,
-        "final": false,
-        "hours_led": 4.3,
-        "why": "AI and code agree (no new reports since the page last published)"
-      },
-      "tried": [
-        "आरटीई भुगतान नहीं हुआ तो 12 से जयपुर में धरना"
-      ]
     }
   ],
   "schema": 1,
@@ -1623,6 +1624,7 @@
     "002b84774f6f": "2026-10-09T08:57:43.438870+00:00",
     "002f577cff47": "2026-10-06T21:36:32.144866+00:00",
     "006a2922e528": "2026-10-09T16:08:54.957793+00:00",
+    "007fcc6e5e07": "2026-10-11T20:33:24.344145+00:00",
     "008e1fe40209": "2026-10-05T15:57:54.478083+00:00",
     "00b24fd5dd4b": "2026-10-11T08:44:30.783758+00:00",
     "00b8304dcea0": "2026-10-10T18:32:01.006855+00:00",
@@ -1715,6 +1717,7 @@
     "086948a3cb37": "2026-10-09T02:06:21.494968+00:00",
     "086f78468771": "2026-10-06T21:36:32.144866+00:00",
     "087b5d6fd136": "2026-10-11T20:13:21.051582+00:00",
+    "0881403ce2d8": "2026-10-11T20:33:24.344145+00:00",
     "088a8ea829ab": "2026-10-05T00:53:27.351945+00:00",
     "089896f75473": "2026-10-06T10:11:54.896523+00:00",
     "089ba1ed30db": "2026-10-05T22:35:51.736223+00:00",
@@ -2814,6 +2817,7 @@
     "5fe5c2b74e00": "2026-10-11T20:13:21.051582+00:00",
     "5ff4e7606ebf": "2026-10-09T02:33:03.682874+00:00",
     "5ff70449a120": "2026-10-05T00:53:27.351945+00:00",
+    "600660f966fa": "2026-10-11T20:33:24.344145+00:00",
     "6034a8a979c9": "2026-10-07T16:24:41.044204+00:00",
     "60432105ddab": "2026-10-10T13:36:29.222045+00:00",
     "60487f9c7a9b": "2026-10-05T06:58:33.680501+00:00",
@@ -2829,6 +2833,7 @@
     "60f7f333d319": "2026-10-04T21:19:24.284334+00:00",
     "6109f9b03ff1": "2026-10-10T14:42:36.006138+00:00",
     "610b894654b1": "2026-10-10T13:36:29.222045+00:00",
+    "611cbedd9f21": "2026-10-11T20:33:24.344145+00:00",
     "612a291b2bba": "2026-10-05T07:40:24.388699+00:00",
     "612f8f9c596e": "2026-10-05T06:58:33.680501+00:00",
     "6152ac2f9058": "2026-10-05T15:57:54.478083+00:00",
@@ -3089,6 +3094,7 @@
     "75dfa8ca382c": "2026-10-07T09:13:32.795153+00:00",
     "75f41d94ffed": "2026-10-10T00:46:14.208046+00:00",
     "75fbf989b32e": "2026-10-06T16:49:53.609517+00:00",
+    "76138d55bb36": "2026-10-11T20:33:24.344145+00:00",
     "7621734af00a": "2026-10-11T15:37:03.399667+00:00",
     "7640d9fb579d": "2026-10-11T08:44:30.783758+00:00",
     "7655de5b6b49": "2026-10-09T16:08:54.957793+00:00",
@@ -3311,6 +3317,7 @@
     "8762b52b4db5": "2026-10-05T15:57:54.478083+00:00",
     "8772405f1412": "2026-10-08T09:27:05.056940+00:00",
     "877dea45cb79": "2026-10-11T01:50:00.329833+00:00",
+    "87941ea3865f": "2026-10-11T20:33:24.344145+00:00",
     "87947b2e48e4": "2026-10-07T16:24:41.044204+00:00",
     "87984eba9313": "2026-10-07T08:35:39.419719+00:00",
     "879b7a5ff9a7": "2026-10-10T07:01:41.435691+00:00",
@@ -3522,6 +3529,7 @@
     "9abd232cd6b5": "2026-10-08T16:26:00.359821+00:00",
     "9abd2e3643fc": "2026-10-10T07:01:41.435691+00:00",
     "9ada38e38052": "2026-10-06T02:56:11.384522+00:00",
+    "9ae81f78384f": "2026-10-11T20:33:24.344145+00:00",
     "9aece5e630bb": "2026-10-06T10:11:54.896523+00:00",
     "9b0f5159dd4f": "2026-10-07T08:35:39.419719+00:00",
     "9b1404418ea0": "2026-10-09T16:08:54.957793+00:00",
@@ -4013,6 +4021,7 @@
     "c41b127078ed": "2026-10-07T08:35:39.419719+00:00",
     "c42edd5d7688": "2026-10-10T14:42:36.006138+00:00",
     "c43eb18b8bbc": "2026-10-08T08:53:50.468603+00:00",
+    "c44eecffbcd6": "2026-10-11T20:33:24.344145+00:00",
     "c461121fd67b": "2026-10-05T07:40:24.388699+00:00",
     "c4694cd82b25": "2026-10-07T16:24:41.044204+00:00",
     "c4aa69d46621": "2026-10-09T08:57:43.438870+00:00",
@@ -4806,6 +4815,50 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "strike",
+      "developments": [
+        {
+          "at": "2026-10-11T13:12:47+00:00",
+          "date_label": "11 अक्टूबर, शाम 6:42 बजे",
+          "key": "a5c602fef2ef",
+          "source_hi": "दैनिक भास्कर",
+          "text": "डॉक्टरों ने स्टाइपेंड न मिलने के विरोध में धरना शुरू किया"
+        },
+        {
+          "at": "2026-10-11T13:12:47+00:00",
+          "date_label": "11 अक्टूबर, शाम 6:42 बजे",
+          "key": "5575febb25c8",
+          "source_hi": "दैनिक भास्कर",
+          "text": "डॉक्टर 12 दिन से भूख हड़ताल कर रहे हैं"
+        },
+        {
+          "at": "2026-10-11T13:12:47+00:00",
+          "date_label": "11 अक्टूबर, शाम 6:42 बजे",
+          "key": "f16adfcb59f8",
+          "source_hi": "दैनिक भास्कर",
+          "text": "सुप्रीम कोर्ट के आदेश के बावजूद भुगतान नहीं हुआ"
+        }
+      ],
+      "headline": "राज्य सरकार ने डॉक्टरों के स्टाइपेंड न देने पर 23‑दिन के धरने को अनदेखा किया",
+      "id": "dc73aefa2e28",
+      "led_from": "2026-10-11T20:13:21.051582+00:00",
+      "led_to": "2026-10-11T20:33:24.344145+00:00",
+      "severity": 7,
+      "words": [
+        "आदेश",
+        "कोर्ट",
+        "डॉक्टर्स",
+        "दिन",
+        "धरना",
+        "बावजूद",
+        "भूख",
+        "सुप्रीम",
+        "स्टाइपेंड",
+        "हड़ताल"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "police_abuse",
       "developments": [
         {
@@ -4906,22 +4959,6 @@
     {
       "against_state": true,
       "beat": "state_excess",
-      "developments": [
-        {
-          "at": "2026-10-09T12:15:51+00:00",
-          "date_label": "9 अक्टूबर, शाम 5:45 बजे",
-          "key": "0252eaaa7c32",
-          "source_hi": "",
-          "text": "पुलिस ने आधिकारिक वीडियो जारी कर हिरासत को वैध बताया और आरोपों को खारिज किया"
-        },
-        {
-          "at": "2026-10-09T10:52:00+00:00",
-          "date_label": "9 अक्टूबर, दोपहर 4:22 बजे",
-          "key": "9a7296301663",
-          "source_hi": "जागरण",
-          "text": "बालियान को 100 किलोमीटर दूर ले जाकर रिहा किया गया, लेकिन रिहाई के कारणों पर स्पष्टता नहीं"
-        }
-      ],
       "headline": "राजस्थान पुलिस द्वारा CJP नेता दीपक बालियान की हिरासत पर सवाल, आरोप‑परिचालन में असंगतियां",
       "id": "f15d79a17980",
       "led_from": "2026-10-11T02:09:56.710550+00:00",

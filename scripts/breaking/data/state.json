@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-11T01:50:00.329833+00:00",
-  "feed_hash": "92bee1fe0ae15bb6",
+  "checked_at": "2026-10-11T02:09:56.710550+00:00",
+  "feed_hash": "86008448ae7f92e5",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 361,
+      "ok": 362,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 415,
+      "ok": 416,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 415,
+      "ok": 416,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 415,
+      "ok": 416,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 361,
+      "ok": 362,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 357,
+      "ok": 358,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 361,
+      "ok": 362,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-11T01:50:00.330281+00:00",
+      "last_ok": "2026-10-11T02:09:56.710817+00:00",
       "note": "",
-      "ok": 666,
+      "ok": 667,
       "streak": 0
     },
     "zee-raj": {
@@ -283,102 +283,103 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-11T01:50:00.329833+00:00",
+  "generated_at": "2026-10-11T02:09:56.710550+00:00",
   "last_snapshot_date": "2026-10-10",
   "lead": {
     "accountability_questions": [
-      "राज्य सरकार ने नयागांव‑ननावता से अगले कदम का उल्लेख क्यों नहीं किया?",
-      "पुलिस ने सातवें दिन तक अनशन पर कोई बड़ी कार्रवाई क्यों नहीं की?",
-      "सरकार के प्रवक्ता ने अनशन को \"अवधि समाप्त\" कहने के पीछे क्या तर्क है?"
+      "राज्य पुलिस ने हिरासत के दौरान किन कानूनी प्रावधानों का पालन किया?",
+      "पुलिस आयुक्तालय को इस घटना में किस हद तक निरीक्षण और रिपोर्टिंग की जिम्मेदारी है?",
+      "क्या पुलिस ने हिरासत के बाद बालियान को 100 किलोमीटर दूर ले जाने का औचित्य दस्तावेज़ी किया है?",
+      "जिला प्रशासन ने इस मामले में CJP के आरोपों की स्वतंत्र जांच का आदेश दिया है या नहीं?"
     ],
     "against_state": true,
-    "analysis": "दैनिक भास्कर के रिपोर्ट के अनुसार, जयपुर कूच सातवें दिन भी जारी है, जबकि राज्य सरकार ने नयागांव‑ननावता से अगले कदम की घोषणा नहीं की। सरकार के प्रतिनिधियों ने अनशन को \"अवधि समाप्त\" कहा, पर पुलिस ने अभी तक कोई बड़ी कार्रवाई नहीं की। इस बीच, विरोधियों ने कहा कि सुरक्षा बलों की सख्त कार्रवाई से मौलिक अधिकारों का उल्लंघन हो रहा है। जाँच के दौरान यह स्पष्ट है कि प्रशासनिक निर्णयों और पुलिस की कार्यवाही में असंगति बनी हुई है, जिससे स्थिति अटक गई है।",
-    "beat": "protest",
+    "analysis": "राजस्थान में CJP के नेता दीपक बालियान को पुलिस ने हिरासत में लिया, जबकि पार्टी ने दावा किया कि उन्हें मारपीट और बलपूर्वक ले जाया गया। पुलिस के अनुसार, वीडियो में अपने कार्य को वैध बताया और आरोपों को खारिज किया। घटना के बाद बालियान को 100 किलोमीटर दूर ले जाकर रिहा किया गया, परन्तु पार्टी ने फिर भी पुलिस की कार्रवाई को निंदनीय कहा। अब यह स्पष्ट नहीं है कि हिरासत की प्रक्रिया में किन कानूनी प्रावधानों का पालन हुआ और क्या बल प्रयोग उचित था। इस परिप्रेक्ष्य में पुलिस आयुक्तालय, राज्य पुलिस और न्यायिक प्रणाली की जवाबदेही पर सवाल उठते हैं।",
+    "beat": "state_excess",
     "developments": [
       {
-        "at": "2026-10-10T17:52:46+00:00",
-        "date_label": "10 अक्टूबर, रात 11:22 बजे",
-        "key": "e3a8e80f33ad",
-        "source_hi": "दैनिक भास्कर",
-        "text": "सातवें दिन भी अनशन जारी, कोई नई पुलिस कार्रवाई नहीं"
+        "at": "2026-10-09T12:15:51+00:00",
+        "date_label": "9 अक्टूबर, शाम 5:45 बजे",
+        "key": "0252eaaa7c32",
+        "source_hi": "",
+        "text": "पुलिस ने आधिकारिक वीडियो जारी कर हिरासत को वैध बताया और आरोपों को खारिज किया"
       },
       {
-        "at": "2026-10-10T17:52:46+00:00",
-        "date_label": "10 अक्टूबर, रात 11:22 बजे",
-        "key": "4ac7e2a71ab0",
-        "source_hi": "दैनिक भास्कर",
-        "text": "विरोधियों ने सुरक्षा बलों की सख्त कार्रवाई पर अधिकार उल्लंघन का आरोप लगाया"
-      },
-      {
-        "at": "2026-10-10T17:52:46+00:00",
-        "date_label": "10 अक्टूबर, रात 11:22 बजे",
-        "key": "92dbf288357d",
-        "source_hi": "दैनिक भास्कर",
-        "text": "राज्य सरकार ने नयागांव‑ननावता से अगले कदम का उल्लेख नहीं किया"
+        "at": "2026-10-09T10:52:00+00:00",
+        "date_label": "9 अक्टूबर, दोपहर 4:22 बजे",
+        "key": "9a7296301663",
+        "source_hi": "जागरण",
+        "text": "बालियान को 100 किलोमीटर दूर ले जाकर रिहा किया गया, लेकिन रिहाई के कारणों पर स्पष्टता नहीं"
       }
     ],
     "general": false,
-    "headline": "राज्य सरकार की प्रतिक्रिया पर सवाल: जयपुर कूच के सातवें दिन भी अनशन जारी",
-    "id": "95e10c5541d2",
+    "headline": "राजस्थान पुलिस द्वारा CJP नेता दीपक बालियान की हिरासत पर सवाल, आरोप‑परिचालन में असंगतियां",
+    "id": "f15d79a17980",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "जयपुर कूच सातवें दिन भी जारी है"
+        "text": "पुलिस ने वीडियो में अपने कार्य को वैध बताया और आरोपों को खारिज किया"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "राज्य सरकार ने नयागांव‑ननावता से अगले कदम का उल्लेख नहीं किया"
+        "text": "हिरासत के बाद बालियान को लगभग 100 किलोमीटर दूर ले जाकर रिहा किया गया"
       },
       {
         "evidence_ids": [
-          0
+          2
         ],
-        "text": "पुलिस ने अभी तक बड़े स्तर की कार्रवाई नहीं की"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "सरकार के प्रवक्ता ने अनशन को \"अवधि समाप्त\" कहा"
+        "text": "पुलिस ने कहा कि आरोपों में कोई सच्चाई नहीं है।"
       }
     ],
-    "newest_evidence_at": "2026-10-10T17:52:46+00:00",
-    "severity": 7,
+    "newest_evidence_at": "2026-10-09T12:15:51+00:00",
+    "severity": 4,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने बताया कि जयपुर कूच सातवें दिन भी जारी है, जबकि राज्य सरकार ने नयागांव‑ननावता से अगले कदम का उल्लेख नहीं किया।",
-        "title": "जयपुर कूच रुका, आंदोलन नहीं: 7वें दिन भी आमरण अनशन जारी अब नयागांव ननावता से राज्य सरकार के अगले कदम का इंत...",
-        "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNNzdkM1VobDZEWV9yaGh0YTBfWlVEUzNfTU1iN1FxdFRzVWR0UGlBQlRrcEpUVWk2dUR4VUg4MjJTVzFUcmdGV3NXeXlZWFY4LXlMYVluYkNOUmh2czItZ0h5NFJ2cHNvSmdzODlzdDYzU3g1OGtsUXQwVWpGY2kyXzBCakVjaXRMU3RsaFJXVXhONFNwU2Y1TWZodmlQNnVjYjZ2VmFTcm1xN0hKb1A5UkltMU5BSDNlOHl2MFhKSU5aQnEyZ2l3MkZmb3FHQWU0RGFObk00ekd3ZDA4VGtVa3BxSWhWZF9heG95NFhpOGNYdzR5TDhwekJDVkdfVjhsTE1zS285TFpzd2RMYUp3bUFkVlJhQdIBmwJBVV95cUxPSkxHQ3BSc2FqeDl0TDFOUXVLcUJRRFAza0FNUnhvbHJUYjhDM2ZCXzNfLXRpckZXMk42RjVxS3ctR2x1bFNwd1VFcU4xT2htaHhWMnRXX0Y4dnBkNjQtN3RGYnpycnFxNU90ckJSclVtRVNSYXZBeUFSeW5wTTJlSHVJaWwxWTlmbmd6VTFfbVczOTZqYUcxQmIyNXVmalBlZ2FfV0R5ZlJJemRDUGFTRE1CclpxMVBJZ0NBbDRJc21IR094eXFQb1FBYVFSbWMtMklXanNiUTVsMkIxUkI5LVZ5aWl0VHBTMC13OWZad2dmOGlHaDRNZnpQZERLTHJUUFRZdmJvM3F5SWEtZFRuNHNLaEJiUnhYSDlj?oc=5",
-        "when": "10 अक्टूबर, रात 11:22 बजे"
+        "outlet": "जागरण",
+        "summary": "",
+        "title": "हिरासत के बाद बालियान को 100 किलोमीटर दूर ले जाकर रिहा किया गया।",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZUF4Q2JTSC1tSUt5VXVXSWx1cmpBeGhpdUxqMlAzVHZNQjBRdUF5YVVBMTJpV2dtdUZhb0lYTWNkMzRlRS1aYUtZbEFsMzNnakpXZzZJcDJzWTBKM2FqQWJtN1J6dGg4MG56a3U5Yl9pNl95NlYwNEttMHgyV08tNGJzSmhtaGZZSF8xeXdGY2FmUjlmSkp3NUdlRnlTanR3ZGFaaTR3Uks2VTUxSXlmTmxnVzVjQWdB?oc=5",
+        "when": "9 अक्टूबर, दोपहर 4:22 बजे"
+      },
+      {
+        "outlet": "जागरण",
+        "summary": "",
+        "title": "पुलिस ने आरोपों को खारिज करने का बयान दिया।",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRmpkX2g4YXVTOWpLbVR3VzVNTXdfcGY4YkloQXk3NTMzcUM3YnNacTZPLU5EaUpZOE40bE9COUpvUHgtOUlVNUdjVTQyZzhkNm5LWDJ1YVRja0pwRkZDR29ibmNPbmdhbThuVzhkZW51THpUYmZSWkFzOUxrLVRUbEhUbE41cGJRNHlZSGFNdTg5aXBxYmVXTkMtMHpFWDQyRzNDdDktVXBfQ2tqSmlYU0ttVy1XRTNvdTdtS2lNTQ?oc=5",
+        "when": "9 अक्टूबर, रात 12:01 बजे"
       }
     ],
-    "started_at": "2026-10-11T01:50:00.329833+00:00",
-    "what_next": "आगे के दिन में सरकार के अगले कदम और पुलिस की कार्रवाई पर नज़र रखनी होगी, विशेषकर किसी आधिकारिक घोषणा या आदेश की तिथि पर।",
+    "started_at": "2026-10-11T02:09:56.710550+00:00",
+    "what_next": "अगले सप्ताह राज्य पुलिस द्वारा हिरासत प्रक्रिया की विस्तृत रिपोर्ट और न्यायिक समीक्षा पर नज़र रखें।",
     "words": [
-      "7वें",
-      "अगले",
-      "अनशन",
-      "आंदोलन",
-      "आमरण",
-      "इंत",
-      "कदम",
-      "कूच",
-      "जारी",
-      "दिन",
-      "ननावता",
-      "नयागांव",
-      "राज्य",
-      "रुका",
-      "सरकार"
+      "cjp",
+      "आरोपों",
+      "किलोमीटर",
+      "कोई",
+      "खारिज",
+      "घुमाने",
+      "जाने",
+      "दावा",
+      "दीपक",
+      "नेता",
+      "पुलिस",
+      "प्रभारी",
+      "बलियान",
+      "बालियान",
+      "बोली",
+      "भाई",
+      "मारपीट",
+      "रिहा",
+      "वीडियो",
+      "सच्चाई",
+      "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-11T01:50:00.329833+00:00",
+    "fetched_at": "2026-10-11T02:09:56.710550+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -395,36 +396,69 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर द्वारा स्वास्थ्य दिवस पर छात्राओं को मानसिक स्वास्थ्य के बारे में जानकारी देने की रिपोर्ट।",
-      "title": "स्वास्थ्य दिवस पर छात्राओं को मानसिक स्वास्थ्य के बारे में बताया",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTGNwamJwdFFWRFVDaEd5dC1wVnpfYVkySTVDdHR6SU9UU0k5ZHNMbVcyTW00b2ZOaDhjWWlfdGpuZ24zLUU2bXViS1prd25FSkNyY2ExajAtVU56bWFfNlBuUzBkNUI5b2xobl9fMmhCTllIYUVNNEhHSkhXRVRYelN0VFlNRjJXdnFySWI5dFFHanZ1bUlQNFYzWEZpV19abVZVOGllZU1uakM1OG1iTHhJcVVMcUxhbTh6MGxKMVFaR0HSAcgBQVVfeXFMUE5CM0pzcnQyd21KaE4yeGdxcUhudmNXbU5QbHNQSXpoRzhsOThPU0dBb0FUd2NkM1gxZkUyLTQ3Y1pya1prZmNscE16a19HSDVpblZLODg4MVRRRndEREdiSHZ6c1pDaV83QU5TcjVhdDBuc0JFSjBWaVhPYV81TXRjZVNpWS1ldERod0RjQl96Y0x3RkdBZzN2WTJobE1FdEMxX0hwOFM4SU5zYzNFVmpQcjBuaDc4NmNwcDJTRGo4Q3NXbl9YZ3A?oc=5",
+      "outlet": "",
+      "summary": "अशोक गहलोत ने केंद्र सरकार और भाजपा की विदेश नीति को लेकर गंभीर आलोचना की।",
+      "title": "विदेशी ताकतों के सामने पूरी तरह ‘घुटने’ टेक चुकी है केंद्र सरकार और भाजपा : अशोक गहलोत",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNnRramxWSnpwM0k5WTV4Sy1KbXE4UXAxRHhTMG45Q3lSM2Y2OTV3M3J0bGdmOFo1eEFlSWpHazZmTXdvanBrcWR2a3Ytc3g3ZkxGOVVhY2JoUzdqbXVEMU9aLXVYYWpJUUFGQUIxMUxuY0lWNkZfcW94cVA2aUROLVRRMzVjMm96QmlQZGdkUTcwdDBDYmxWalcwdEc3aEVJX1Y4YWt0RHBZNmhCVE5meFBfaHhIN2xpVy04VDdJeHQtaW8yYVI4eEtpWU9EVHJGUWJCejVLVdIB1wFBVV95cUxPNnRramxWSnpwM0k5WTV4Sy1KbXE4UXAxRHhTMG45Q3lSM2Y2OTV3M3J0bGdmOFo1eEFlSWpHazZmTXdvanBrcWR2a3Ytc3g3ZkxGOVVhY2JoUzdqbXVEMU9aLXVYYWpJUUFGQUIxMUxuY0lWNkZfcW94cVA2aUROLVRRMzVjMm96QmlQZGdkUTcwdDBDYmxWalcwdEc3aEVJX1Y4YWt0RHBZNmhCVE5meFBfaHhIN2xpVy04VDdJeHQtaW8yYVI4eEtpWU9EVHJGUWJCejVLVQ?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने पाली के कांग्रेस पार्षदों के हंगामे और क्रॉस वोटिंग जांच की स्थिति की रिपोर्ट दी।",
-      "title": "जयपुर में पाली के कांग्रेस पार्षदों का हंगामा: क्रॉस वोटिंग की जांच कर रही कमेटी से नहीं मिल पाए; सीपी जोशी...",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQU29xd2pqM3lBM1hDQVdCSlJtWFVJSWdyYk4wZ3l5ZU5tQmR1czROZktUSGZZU2c1UGhNcTZIaTI4dnBTbktlZEpkb2dTTHMzaVkzR3liRXllamxqSm1LZnoxRnJ3amxCQ2ZVR0Q3NGFGV1lKeTdfQzlQZnEwZng1R2l0bjN2YWpqVlY1eWhXM3VzZW5FZElLM2IzTElIQWQ1bnRfa1dqY0RIZVpxQlFiaF9tdkFMRDJSbWFHbG1CR0xXWFNXaUd6RFdNN3BSd9IB0wFBVV95cUxNazlib19weFY2UTlDSHZxaFlQeWlIY1dvdURDVWpJZ2dXa0s2RzFLV2JOdVUwcnJyaVBkNVB0TkRNQlpmOVJBXzVEQlF1MF9CeFFHWEZFYWhJeFYyc3ZGYVBZb3RMbDQ2Y3M4S2Z0Z0hlRnByMDJVbEVlNlZwVzRxNnFrRDkxUHVhaEdvRFB0c3l2UWJTcEtLcU5lQkNRNXVsT1RHY2lxR0l6WTBYLW12ZVJBeHNFWWtrM1o2N0RxczFKb0Iwd0lSTTQxR2txOVM0alNz?oc=5",
+      "summary": "चुनाव आयुक्त के विरुद्ध कांग्रेस ने पुतला फूंककर विरोध प्रदर्शन किया।",
+      "title": "चित्तौड़गढ़ में चुनाव आयुक्त के खिलाफ कांग्रेस का प्रदर्शन: पुतला फूंककर आंदोलन की चेतावनी",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNazBpNmJhOE1GVEVuRjN1WlRyQlk0LW4xeW53WXZrel95dmxDS1J1X0FsZFFVVmJ5MzV4ZURKMlV2WVNZZFFBc0wyTHEzeV95TkNaVnVwSUlLOGYtNWlSZi1EVWpiMkZPd3lxSU9iTU0xM3VXUUtCcE5ad1RPbE9hUjF6U09BLVBGbE1jSVhtN215SzMtXzhaOGxfeDJVWmJVNml4VUYyS1NoRzRKaHZfUEFuZF9SWnV2U09WalczTXluNXh6UmhaWlJabDVtTXdhT2U5bmc5WFJjT0HSAeABQVVfeXFMTVlkS3VVWTBaaUhoTjktYTdyM0VjcEtJbFg2bU1QZTFMUVFxbUZaeXpwa2R6TTBTcUxIdExkendmUmJZdVZCZUhUN3U1cDQ5a21KcDlzNVpkY3dWOExSeEFqY0JlSnB6WVM4bjNMZU1wREtfZFl4VjAyOWFqbTVLWi1nOFQ1Szd4N3I3REo3T3E4NkpKbWdZYUNIcnlmMFFYYXg0NFcyZkl1OWo4TVppVEx4b045TnhzLTVjYWg2YWVCUzBhN21Pb1ZIejV2QWdjbk5MMnU0aDdTR042SUtLRVY?oc=5",
       "when": ""
     },
     {
-      "outlet": "फ़र्स्ट इंडिया न्यूज़",
-      "summary": "",
-      "title": "फ़र्स्ट इंडिया न्यूज़ ने इस हफ्ते के राशिफल प्रकाशित किए।",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZFk1YWJINE9QX1ZnRXBVNXNwa0lpZVVETjE3SE91d2FqTXQ2V0tKSkNOekhrVjlqZC1fQjBsTEtSdTZ1QlhlalpHZmJHcUFGRTVPVUM0aWxyenN1THBjTnFUeUhtbGNYbmlvNUpJTmdwcGgtdHh6RVl5bmdIUzdVSmpwSFhoWG5HSTlHZzB6cEFPUk9kNUVqbjdLbmNTdlV5N0JHbkhFWF9wbmVnOXFwU0ZlU3JiWFBMaGxfZDZlV2lJaXJqSDAwcWJScUdmbWlkdDNxazVwMHNDVk95VVE?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "कांग्रेस ने भाजपा के चुनाव आयुक्त के समर्थन को लेकर आरोप लगाए।",
+      "title": "कांग्रेस नेता बोले- भाजपा मुख्य चुनाव-आयुक्त का बचाव कर रही: मिलीभगत अब जनता के सामने आ चुकी",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPLUIxS09OREN5LVVlWDBva19tQXRZcUFPUnJlTDlrT04tajJwY1NIR2N2Z05zX1RIOExxbEVISlFPdzVpZmRESVFNWmgwWjdGNlNjdHhFYVVlQkstMk5ZMDFsTW5JMGhSb1VPUDZnNGx4c1k4RTBvS1plNldXc1FES2ZiQWdmSmgzUkNJQkRPTWZSYUJPQ1I2Y3owOG82Y1Y4QkFJWmxCTWlUX3RpXzlNVkVXOFlxSU1WUGJFRkN0NVRyeGJEN1dZ0gHMAUFVX3lxTFBEVzJDd3RHSk5Bdmhxc3E0Z1pvVWpuVFMwaVlKVUFhZ2VwOHN3R2JWa0ZvQUctYmxWT1ZEb0N1X1puUTBDNXpWdWNDS1huc0U1SldpY1VwRmRvV0JqS3RlWGl2U0QyM3NTenFPT3JSNi1OY0JFM0pPZ1VOV25KRG5lbnB2STdsNm1feVdacEtqenRvUUp0OGdtR1RqeTNNN2JGcGFwWjR5V3RQVU4td2FaQUNvSDJYNG8xNFBJVXZjQ05TeW9VbjA2X2ctVw?oc=5",
       "when": ""
     },
     {
-      "outlet": "इंडियन एक्सप्रेस",
+      "outlet": "भास्कर इंग्लिश",
       "summary": "",
-      "title": "इंडियन एक्सप्रेस ने बताया कि राजस्थान पुलिस ने नेपाल से एक ड्रग ट्रैफ़िकर को कैसे लुभाया।",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNczBRUTBIVmFfRFpLLXoxamFERGdCNllFaXExWVV4eE0tUlVaRmdiWUtKUUp2Mjh4M2dwaEtkQi1lS0wwX3B4T25ReENSQ29RSUhLTHdWd0J4SVhlT0VPZ0VKempGQW1WQVNhdkxWUldFY1pPaUdiUlliSFRaV0dfVmpQRERVMUpqb05GQ3NSM0daZ0RnVlFkYVhHal9fSUJrdHBidHJRQ0lDZnNlNTlfTDBubndsNVRCUjE5M3Ntd0ZoQjFl0gHLAUFVX3lxTE0xdnRtUm8xblVPQW53N2o1X1N0MkpYNG9sdVpwT04zUTlnSmZZVnlQcndJQzk1RDZrRlcyZHNoUFN5dHZmMW9obGpNYTJVWWJJdmpldzB6dUEzZ1ZYaVBYUUxZYWRKR1Z1ZW5sWXZVWHVWVW1DRU4yZGxVOEtzUklUWWZnLUZvZ2tQSDBnMWpRbWlBUWFlQm5hM2Z2UnZqaXRJallRWVR3YlM2dS01Uk82Mm9xa2gycnBwSWVuekNoVWVrbVk5WHdKOC1Z?oc=5",
+      "title": "जयपुर में 24 लोगों पर प्रतिबंध, सिकार में वकील को हिरासत, दीपक पर धमकी।",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNVW1FVjBiSzExalVZY0NPNEVPa20taVNnSTdvQjkzazBHM1ItSWNLUVVUNnMya1VkT2gySFp5T2U4NVRRcU5JYjJ4UFJ0WUtZaWI3RXBOZENQZ21KMWt6LVFZNG96eE9MaDFTbDFndi00ZlNUc1JGT1g5WjVrRVpJT3pwT1VhU193TVJ1dU5TQUM1TzQ2Ti1lSkxQNzZUd0pWa3gwWlEwNnQzQjh5Q3lrV0RrelZuUEFhSE9fc2c4S1hTNWJ4RGdnRC1hb3VFNmZPMmdIbmJxS3c4VTRRcDZSZlZKTQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "बॉबी-देओल ने जेल में प्रवेश कर 'बाबा निराला' का रूप धारण किया, भीड़ ने नारे लगाए।",
+      "title": "राजस्थान- जेल में बॉबी-देओल, 'बाबा निराला' बनकर अंदर घुसे: भीड़ ने लगाए जपनाम...",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTGw1UEwzekNPNTVzQTBZV3RLanBBd25zcDdfZXFqVmdoV183Q19oenFKZmJ1SGVLTHRkLVhKR3NUejdMV2JrOXAwX2lFcFVORnd6U1VOTkN4LWRubWp2bGViak1qQlQ2LXVwU2FjZXczb0kyUjAxRXdYcWhOWVQtRWI2ZWtZVE1RTTJFRlNyWHJOSkF5WGV5QlgwWDllekhscTg1U0tFeXNseUswOEVxQWFTYlI5bUdsdFFLY3NmSdIBxAFBVV95cUxORXRITTFyNU9GbVdZanVsR1o1TU1vXzZtLWMtY2sweGpiMnRJbFdyTlhKMjhUUW1feHQyREZHckNqTHVEMU1uaE54RzZlWHUyMjdOTUgwUmFSTHU2anp0cm5QTng4bEN3QjgzTlpFZVg0ZjQ1N2lVQnM5bno3U3oyV0ctQzBmdGZ4NkRaX1BFUGduRFJwUlctbDI2bEVvZDQ0Ym10em03NUhTWUJzYW15XzNxa3c5bnd4UnBDQTA2SllLLXRN?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-11T02:09:56.710550+00:00",
+      "calls": 4,
+      "lead": "राजस्थान पुलिस द्वारा CJP नेता दीपक बालियान की हिरासत पर सवाल, आरोप‑परिचालन में असंगतियां",
+      "lead_id": "f15d79a17980",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “पुलिस ने वीडियो में अपने कार्य को वैध बताया और आरोपों को खारिज किया।”",
+          "sentence": "पुलिस ने वीडियो में अपने कार्य को वैध बताया और आरोपों को खारिज किया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 162,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "CJP नेता दीपक बालियान को राजस्थान में हिरासत में लिए जाने का दावा, वीडियो में जाने पुलिस…"
+      ]
+    },
     {
       "at": "2026-10-11T01:50:00.329833+00:00",
       "calls": 3,
@@ -1589,26 +1623,6 @@
       "tried": [
         "जयपुर में 60 मकान-दुकानों पर चला JDA का बुलडोजर"
       ]
-    },
-    {
-      "at": "2026-10-05T06:58:33.680501+00:00",
-      "calls": 3,
-      "lead": "भूख हड़ताल की घोषणा पर भाजपा विधायक और केंद्रीय राज्यमंत्री के घर के सामने सरकार को…",
-      "lead_id": "f85f326f6710",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 103,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 6.1,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "अपनी ही सरकार से नाराज भाजपा विधायक कालू सिंह, केंद्रीय राज्यमंत्री के घर के सामने करेंगे…"
-      ]
     }
   ],
   "schema": 1,
@@ -1765,6 +1779,7 @@
     "0c6773ea6303": "2026-10-07T16:24:41.044204+00:00",
     "0c6c0f64b61e": "2026-10-07T08:35:39.419719+00:00",
     "0c7cbdaba6e8": "2026-10-08T16:55:21.966055+00:00",
+    "0c7e5ace6d0b": "2026-10-11T02:09:56.710550+00:00",
     "0ca5bf0e2780": "2026-10-06T10:11:54.896523+00:00",
     "0cae3b9e233d": "2026-10-06T16:49:53.609517+00:00",
     "0cb1ec145858": "2026-10-09T09:36:30.954484+00:00",
@@ -2465,6 +2480,7 @@
     "45685103a4fe": "2026-10-06T16:49:53.609517+00:00",
     "456acf86fa7e": "2026-10-10T07:01:41.435691+00:00",
     "456dc614d01b": "2026-10-07T16:24:41.044204+00:00",
+    "45978a800793": "2026-10-11T02:09:56.710550+00:00",
     "45b2deee11e7": "2026-10-05T15:57:54.478083+00:00",
     "45cacb44a8d2": "2026-10-08T16:26:00.359821+00:00",
     "45ea44309dca": "2026-10-09T16:08:54.957793+00:00",
@@ -2616,6 +2632,7 @@
     "511938d67be9": "2026-10-09T16:08:54.957793+00:00",
     "5133d2d41f0a": "2026-10-06T10:11:54.896523+00:00",
     "51668b3d98c7": "2026-10-06T10:11:54.896523+00:00",
+    "51873b37c312": "2026-10-11T02:09:56.710550+00:00",
     "51951e763676": "2026-10-09T16:08:54.957793+00:00",
     "51d8e28480e2": "2026-10-10T13:36:29.222045+00:00",
     "51df6c54276b": "2026-10-08T08:53:50.468603+00:00",
@@ -2684,6 +2701,7 @@
     "5860f0fc0838": "2026-10-08T22:02:37.341225+00:00",
     "5861d394c8d5": "2026-10-10T07:43:48.269264+00:00",
     "5883144122f4": "2026-10-05T22:35:51.736223+00:00",
+    "5889156e3fc2": "2026-10-11T02:09:56.710550+00:00",
     "5894b8bdd0ba": "2026-10-10T07:01:41.435691+00:00",
     "58a43bb103a3": "2026-10-08T01:53:50.970393+00:00",
     "58c7ffacf77a": "2026-10-07T01:30:36.459245+00:00",
@@ -3081,6 +3099,7 @@
     "767c3ae6bcf6": "2026-10-04T12:16:28.846715+00:00",
     "76a7219489ab": "2026-10-07T16:24:41.044204+00:00",
     "76a7b2ca7804": "2026-10-06T10:11:54.896523+00:00",
+    "76abe845230c": "2026-10-11T02:09:56.710550+00:00",
     "76b2df8becfe": "2026-10-08T16:26:00.359821+00:00",
     "76cb7a4460fa": "2026-10-06T21:36:32.144866+00:00",
     "76cb88c8d445": "2026-10-10T13:36:29.222045+00:00",
@@ -3247,6 +3266,7 @@
     "8410adb4fe68": "2026-10-08T08:53:50.468603+00:00",
     "8424225910be": "2026-10-04T05:46:18.407920+00:00",
     "8427d2e126e3": "2026-10-08T08:53:50.468603+00:00",
+    "842cfdc063f6": "2026-10-11T02:09:56.710550+00:00",
     "842e966aba61": "2026-10-07T16:24:41.044204+00:00",
     "844db057508b": "2026-10-06T16:49:53.609517+00:00",
     "845b6515532f": "2026-10-09T16:08:54.957793+00:00",
@@ -4344,6 +4364,7 @@
     "de7f7b2354c9": "2026-10-10T14:42:36.006138+00:00",
     "de92d6d93d86": "2026-10-08T16:26:00.359821+00:00",
     "dea3139df835": "2026-10-10T07:01:41.435691+00:00",
+    "deb7e5974e6d": "2026-10-11T02:09:56.710550+00:00",
     "deb82ceee8d6": "2026-10-10T00:46:14.208046+00:00",
     "dec2696e2706": "2026-10-10T07:01:41.435691+00:00",
     "dec3c22b13cf": "2026-10-09T16:08:54.957793+00:00",
@@ -4429,6 +4450,7 @@
     "e46ac7a9a5d1": "2026-10-05T15:57:54.478083+00:00",
     "e49966c0d296": "2026-10-06T16:49:53.609517+00:00",
     "e4a773e58bd3": "2026-10-05T15:57:54.478083+00:00",
+    "e4aaf2108548": "2026-10-11T02:09:56.710550+00:00",
     "e4ae4e0da239": "2026-10-05T22:35:51.736223+00:00",
     "e4b23c7ff95d": "2026-10-08T16:26:00.359821+00:00",
     "e4b4115043a3": "2026-10-04T17:33:19.776128+00:00",
@@ -4825,6 +4847,55 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "protest",
+      "developments": [
+        {
+          "at": "2026-10-10T17:52:46+00:00",
+          "date_label": "10 अक्टूबर, रात 11:22 बजे",
+          "key": "e3a8e80f33ad",
+          "source_hi": "दैनिक भास्कर",
+          "text": "सातवें दिन भी अनशन जारी, कोई नई पुलिस कार्रवाई नहीं"
+        },
+        {
+          "at": "2026-10-10T17:52:46+00:00",
+          "date_label": "10 अक्टूबर, रात 11:22 बजे",
+          "key": "4ac7e2a71ab0",
+          "source_hi": "दैनिक भास्कर",
+          "text": "विरोधियों ने सुरक्षा बलों की सख्त कार्रवाई पर अधिकार उल्लंघन का आरोप लगाया"
+        },
+        {
+          "at": "2026-10-10T17:52:46+00:00",
+          "date_label": "10 अक्टूबर, रात 11:22 बजे",
+          "key": "92dbf288357d",
+          "source_hi": "दैनिक भास्कर",
+          "text": "राज्य सरकार ने नयागांव‑ननावता से अगले कदम का उल्लेख नहीं किया"
+        }
+      ],
+      "headline": "राज्य सरकार की प्रतिक्रिया पर सवाल: जयपुर कूच के सातवें दिन भी अनशन जारी",
+      "id": "95e10c5541d2",
+      "led_from": "2026-10-11T01:50:00.329833+00:00",
+      "led_to": "2026-10-11T02:09:56.710550+00:00",
+      "severity": 7,
+      "words": [
+        "7वें",
+        "अगले",
+        "अनशन",
+        "आंदोलन",
+        "आमरण",
+        "इंत",
+        "कदम",
+        "कूच",
+        "जारी",
+        "दिन",
+        "ननावता",
+        "नयागांव",
+        "राज्य",
+        "रुका",
+        "सरकार"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "citizen_demand",
       "developments": [
         {
@@ -4941,29 +5012,6 @@
     {
       "against_state": true,
       "beat": "state_excess",
-      "developments": [
-        {
-          "at": "2026-10-10T12:01:59+00:00",
-          "date_label": "10 अक्टूबर, शाम 5:31 बजे",
-          "key": "b70071aa04b0",
-          "source_hi": "दैनिक भास्कर",
-          "text": "मानवाधिकार आयोग ने आधिकारिक रूप से जांच शुरू करने की घोषणा की।"
-        },
-        {
-          "at": "2026-10-10T12:01:59+00:00",
-          "date_label": "10 अक्टूबर, शाम 5:31 बजे",
-          "key": "dceeee0ff524",
-          "source_hi": "दैनिक भास्कर",
-          "text": "युवक की मौत के बाद मीडिया में टॉर्चर के आरोप उभरे।"
-        },
-        {
-          "at": "2026-10-08T00:00:00+00:00",
-          "date_label": "8 अक्टूबर, सुबह 5:30 बजे",
-          "key": "06f13f24763d",
-          "source_hi": "दैनिक भास्कर",
-          "text": "परिजनों ने आरोप लगाया कि पुलिस ने थाने में पीटने की कार्रवाई की।"
-        }
-      ],
       "headline": "राजस्थान पुलिस की हिरासत में एमपी युवक की मौत, सिर में गंभीर चोट के आरोप पर मानवाधिकार आयोग की जांच",
       "id": "ef4fdcbcd3f0",
       "led_from": "2026-10-10T18:32:01.006855+00:00",
@@ -5378,20 +5426,7 @@
       "id": "8cd8b07de028",
       "led_from": "2026-10-07T22:16:07.845805+00:00",
       "led_to": "2026-10-08T01:53:50.970393+00:00",
-      "severity": 9,
-      "words": [
-        "ahead",
-        "bjp",
-        "congress",
-        "gallery",
-        "govt",
-        "meeting",
-        "panchayat",
-        "polls",
-        "projects",
-        "targets",
-        "unity"
-      ]
+      "severity": 9
     },
     {
       "against_state": true,

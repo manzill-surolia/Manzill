@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-14T18:33:45.757631+00:00",
-  "feed_hash": "b06318227442b7d0",
+  "checked_at": "2026-10-14T18:52:16.545625+00:00",
+  "feed_hash": "6e28a7d292632523",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 390,
+      "ok": 391,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 444,
+      "ok": 445,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 444,
+      "ok": 445,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 444,
+      "ok": 445,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 390,
+      "ok": 391,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 386,
+      "ok": 387,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 390,
+      "ok": 391,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T18:33:45.758012+00:00",
+      "last_ok": "2026-10-14T18:52:16.546095+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "zee-raj": {
@@ -283,138 +283,91 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-14T18:33:45.757631+00:00",
+  "generated_at": "2026-10-14T18:52:16.545625+00:00",
   "last_snapshot_date": "2026-10-14",
   "lead": {
     "accountability_questions": [
-      "जिला परिषद चुनाव में उम्मीदवार चयन की प्रक्रिया को कौन से विभाग ने मान्य किया है?",
-      "पारदर्शिता सुनिश्चित करने हेतु चुनाव आयोग को किस प्रकार की जाँच करने का आदेश देना चाहिए?",
-      "बीजेपी के भीतर टिकट वितरण के मानदंडों की सार्वजनिक रूप से समीक्षा कब होगी?"
+      "क्या पुलिस आयुक्तालय ने हिरासत के दौरान उचित प्रक्रिया अपनाई?",
+      "क्या नगर निगम ने प्रदर्शन के लिए अनुमति जारी की थी या उसे रोकने में चूक हुई?",
+      "क्या स्थानीय प्रशासन ने प्रदर्शनकारियों की सुरक्षा सुनिश्चित करने के लिए पर्याप्त कदम उठाए?"
     ],
     "against_state": true,
-    "analysis": "दैनिक भास्कर के अनुसार, 14 अक्टूबर 2026 को बीजेपी ने जिला परिषद चुनाव के लिए 55 प्रत्याशियों की सूची जारी की, जिसमें जिला अध्यक्ष राजेश गुर्जर को टिकट मिला और पूर्व उपजिला प्रमुख को भी शामिल किया गया। इस चयन को कांग्रेस ने 25 प्रत्याशियों की सूची के साथ विरोध किया, जिसमें कई करोड़पति उम्मीदवार शामिल हैं। सूची जारी होने के बाद पार्टी के भीतर और विपक्षी दलों से चयन प्रक्रिया की पारदर्शिता पर सवाल उठे हैं, और अब यह देखना बाकी है कि यह विवाद चुनावी परिणामों को कैसे प्रभावित करेगा।",
-    "beat": "police-abuse",
+    "analysis": "परविंदर सिंह झोटा हत्याकांड के विरोध में फरीदकोट में प्रदर्शन हुआ, जहाँ भाजपा प्रधान को पुलिस ने हिरासत में ले लिया। प्रदर्शनकारियों ने न्याय की मांग की, जबकि पुलिस ने सुरक्षा कारणों से गिरफ्तारी की सूचना दी। अब यह मामला स्थानीय प्रशासन और पुलिस आयुक्तालय के बीच जवाबदेही के प्रश्न उठाता है, क्योंकि हिरासत की प्रक्रिया और प्रदर्शन की अनुमति पर अस्पष्टता बनी हुई है।",
+    "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-10-14T16:15:37+00:00",
-        "date_label": "14 अक्टूबर, रात 9:45 बजे",
-        "key": "6a3a96d27afc",
-        "source_hi": "दैनिक भास्कर",
-        "text": "बीजेपी ने आधिकारिक रूप से जिला परिषद चुनाव के लिए 55 उम्मीदवारों की सूची प्रकाशित की"
-      },
-      {
-        "at": "2026-10-14T15:31:33+00:00",
-        "date_label": "14 अक्टूबर, रात 9:01 बजे",
-        "key": "7b2a9cddcaa4",
-        "source_hi": "दैनिक भास्कर",
-        "text": "बीजेपी की सूची में जिला अध्यक्ष राजेश गुर्जर को टिकट मिला, जैसा कि दैनिक भास्कर ने बताया"
-      },
-      {
-        "at": "2026-10-14T13:26:18+00:00",
-        "date_label": "14 अक्टूबर, शाम 6:56 बजे",
-        "key": "a13a2fdabdff",
-        "source_hi": "दैनिक भास्कर",
-        "text": "सूची में पूर्व उपजिला प्रमुख को शामिल किया गया, जो करोड़पति हैं, यह जानकारी दैनिक भास्कर ने रिपोर्ट की"
-      },
-      {
-        "at": "2026-10-13T09:50:19+00:00",
-        "date_label": "13 अक्टूबर, दोपहर 3:20 बजे",
-        "key": "9b40c7acc7db",
+        "at": "2026-10-14T12:50:00+00:00",
+        "date_label": "14 अक्टूबर, शाम 6:20 बजे",
+        "key": "6e8bbcda42e9",
         "source_hi": "",
-        "text": "पहले कांग्रेस ने 25 उम्मीदवारों की सूची जारी की, जिसमें कई प्रमुख नेता शामिल हैं"
+        "text": "प्रदर्शन के दौरान पुलिस ने सुरक्षा कारणों से भाजपा प्रधान को हिरासत में ले लिया"
+      },
+      {
+        "at": "2026-10-14T12:50:00+00:00",
+        "date_label": "14 अक्टूबर, शाम 6:20 बजे",
+        "key": "f3dfafb25fc8",
+        "source_hi": "",
+        "text": "परविंदर सिंह झोटा की हत्या का मामला स्थानीय स्तर पर बड़े विरोध का कारण बना"
+      },
+      {
+        "at": "2026-10-14T12:50:00+00:00",
+        "date_label": "14 अक्टूबर, शाम 6:20 बजे",
+        "key": "716d8b5a316b",
+        "source_hi": "",
+        "text": "हिरासत के बाद प्रदर्शनकारियों ने न्याय की मांग जारी रखी"
       }
     ],
     "general": false,
-    "headline": "बीजेपी ने जिला परिषद चुनाव में जिला अध्यक्ष को टिकट दिया, प्रत्याशियों की सूची में विवादास्पद चयन",
-    "id": "e13a7cc2fe8a",
+    "headline": "परविंदर सिंह झोटा हत्याकांड विरोधी प्रदर्शन में फरीदकोट भाजपा प्रधान की हिरासत",
+    "id": "9ad75541cc40",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1
+          0
         ],
-        "text": "बीजेपी ने 55 प्रत्याशियों की सूची जारी की, जिसमें जिला अध्यक्ष राजेश गुर्जर को टिकट मिला"
+        "text": "परविंदर सिंह झोटा हत्याकांड के विरोध में फरीदकोट में प्रदर्शन हुआ"
       },
       {
         "evidence_ids": [
-          2
+          0
         ],
-        "text": "सूची में पूर्व उपजिला प्रमुख भी शामिल हैं, जो करोड़पति उम्मीदवार हैं"
+        "text": "भाजपा प्रधान को पुलिस ने हिरासत में ले लिया"
       },
       {
         "evidence_ids": [
-          3
+          0
         ],
-        "text": "कांग्रेस ने 25 प्रत्याशी नामांकित किए, जिसमें कई प्रमुख नेता शामिल हैं"
+        "text": "प्रदर्शन का समय 14 अक्टूबर 2026, शाम 6:20 बजे बताया गया"
       }
     ],
-    "newest_evidence_at": "2026-10-14T16:15:37+00:00",
-    "severity": 7,
+    "newest_evidence_at": "2026-10-14T12:50:00+00:00",
+    "severity": 5,
     "sources": [
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने बताया कि बीजेपी ने 55 उम्मीदवारों की सूची जारी की, जिसमें जिला अध्यक्ष राजेश गुर्जर को टिकट मिला।",
-        "title": "जयपुर में जिला अध्यक्ष और पूर्व जिला प्रमुख को टिकट: बीजेपी ने जिला परिषद चुनाव में 55 प्रत्याशियों की लिस्...",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWFk0NFQ5SGJ6RE1ueGUtenE5Q0NCLVZ6TUkyQndFNV9ueFVNUjJZOE5zdXpUaVNaTUdLRHdPOUxpZVVxeVg3MTBiS0RUMDFuWlBFMkZIWUplRWJ6VjFGcmVWRFlBcWx3WUZTbzExUGZnTkQyU2otSERYc1gwZWo1UVpqWTNpdzBDNlFXbUJDc0hVUGJjREJuN1lHcEQ0VlZXQU03SnA0UXRvdHpTODBqOTEzYjFzM1g3MGxIRdIBwgFBVV95cUxPNS1udVc3dEZsUGlYM2RveVRSVVFjTEhvdFAwVmNCUnFiYlVfek95c3pOUHdMNGEtWFAtZzBnSzkwV2lHaENWSzAwdzE1X0kwa3V0NnR5Y25ESTFJRURnTmpJcFIwbTRTZGNfZGpTSkRBTkZEMHc0VDJfRnpKeTF0UWJXZUJGWVkxT1dydmRjQU9LOWhya1c1R0JMMEpXdS1PZTRKbEI1cFJlUW1zbXhnSGpfV2hqZXlqcnZVbEhMckdvQQ?oc=5",
-        "when": "14 अक्टूबर, रात 9:45 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "बीजेपी ने जिला परिषद प्रत्याशियों की सूची जारी की: जिलाध्यक्ष राजेश गुर्जर को मिला टिकट, पूर्व प्रधान पर भी...",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPOFZwNlhZUXROX29IRzE2elBNYXI5OGdBeVE0dFFra21QWUdOWkctZVp6WktKRkk5dzM5S3lKaXdvZU80WW9iQ214VE90Q0RLdGRTT3RyVzJIRkg5QzAwVDA1SFcyc0Y0M2RqUU9pWkJxY3F6ajFFel9MUXczalZBNGxEMllBOGg0MG1EWUNISW9hcjFkUnl5Qjd0T29sY3NPbzJYNlJ3dW9IR0dlWEVsMmpMNW9IbW1Qc0JyTTZHNHU3Y3ZlUTk1RWtuOElLQlA10gHWAUFVX3lxTE5yZVFOMEM4a0hVd0drRzJ2aFY4bEc5QXlldC1qTnNpaDVZbkFJb09mNVJ3VVllZ1d0WmpSUHpLbzdSbXEya0VuWFJmQVVkV2J5UUs1dmFpWDFCSnlSajN3eU52QkdvWEdKa05UMlVTWWlvVG9reEZPeVZRRWZhcm92VmJESkprMF9WOE5Rdk81MEVLcndsc21wQjJSUVphUnI4dVpsM1NDTXhPb055Y2xLRW9PNzBNZnJPUmtpeEhjLVM0TjFZYllYTndMVm1kaWQtUEVNVHc?oc=5",
-        "when": "14 अक्टूबर, रात 9:01 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने बताया कि बीजेपी की सूची में करोड़पति पूर्व उपजिला प्रमुख भी शामिल हैं।",
-        "title": "जयपुर जिला परिषद-चुनाव के प्रत्याशी पूर्व उपजिला प्रमुख सबसे करोड़पति: कांग्रेस ने 8 और बीजेपी ने 1 जेन-जी उ...",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM1dIY05zWEZYOEY5Y2dOZ3hMUXRDWEl3WXhrZ2V2Qmsxai0tbWtETUJrb1dRUnhVT2JfWkdJaHFlTjYxWmJpOThCR2J4YnN2SUJQVHpHcHAtWXNwZkJWLWhNYlR3d3QtY3hNcnA2b2JNTXoyVVVFQm9hVHhTVzFRWTJrQThaY3lwTWpOeFNkWnJuXzZlSXdocjdLYlJ2cjdybTVuRy1CdHJYTlRfWVV2eE1oajlKLTc0V3J2bWxIUlRhRlk1c0RJanpYTdIB0AFBVV95cUxPbk9sRjNfMzV5SVJBNU12NHZrejlQODluRHRWODJCSWFZdEpQa2NRcFVvMkZSRTZZWTVXdE1YeDlDM1gwanFCM0VXMDZNQXQ4a0duRjdrRXBVYnVXekN2Vl9BX2xGelBKdm1pOWZCQXd3NmpwTDhpRUJHdURwX09XMkw2S19TMmwySVBfZmZ0LXJEVGpHZUlZTzZBZEFjT2swNDZCM2N2ODZMU29CM1ZzaHpva0cyVmROUk1ieXpNQWRZbk9QbHl0TEFkNHdOY1Zn?oc=5",
-        "when": "14 अक्टूबर, शाम 6:56 बजे"
-      },
       {
         "outlet": "",
         "summary": "",
-        "title": "जयपुर जिला परिषद चुनाव में कांग्रेस ने उतारे 25 प्रत्याशी, देखें उम्मीदवारों की पूरी लिस्ट",
-        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcVZMN21pTUpYNzdyQkRFVWN3dHk4WlFodFZrMTBKMG9kLUdZSlg2NG9FbWNLTkU1TUhWM1lfTnVGV2g2Ykh0eHByYWlPbmo0T09HaE81aUxIbDd6SGVhdnZZNWlFSG5CQkpOelh0ZGUyOEMyRDNJWEQ0ZGRVcENycGZEMjNXRGN4SEluOENvT3YtNGRBOHlRVjlPeTVfNDNUamtmVGIyY1RxaFBpbTdiZExDXzZDdnFjcVFPVnZXbUJfVVRTMFRzdTM4bG9yTTd2RFlQLQ?oc=5",
-        "when": "13 अक्टूबर, दोपहर 3:20 बजे"
+        "title": "परविंदर सिंह झोटा हत्याकांड के विरोध में प्रदर्शन, फरीदकोट भाजपा प्रधान हिरासत में",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSVNBWDBIb1kxdjZkUGx2cU9vNkVSU1J4RTdNQWMtTGc0bVc4SkpzUFYwYXlncTNkT2VqbzhEUDhpeFBXVkJEaWpYY0J6Qjk1ZktpeVJReG1JZjJNU2l3RFZrR2ZZRFhTMENaa0ZfellwdVZpQlh0TlBPNDZIek1FTjJwamJVZzd1aU9qZVpkbGF1QzRJZFQzdGxBTW9jSWh3REdCeVBR?oc=5",
+        "when": "14 अक्टूबर, शाम 6:20 बजे"
       }
     ],
-    "started_at": "2026-10-14T18:33:45.757631+00:00",
-    "what_next": "आगामी सप्ताह में चुनाव आयोग की संभावित सुनवाई और जिला परिषद चुनाव के आधिकारिक परिणामों पर नज़र रखें।",
+    "started_at": "2026-10-14T18:52:16.545625+00:00",
+    "what_next": "आगामी न्यायिक सुनवाई और पुलिस द्वारा हिरासत की औपचारिक रिपोर्ट पर नज़र रखें।",
     "words": [
-      "अध्यक्ष",
-      "उतारे",
-      "उपजिला",
-      "उम्मीदवारों",
-      "करोड़पति",
-      "कांग्रेस",
-      "गुर्जर",
-      "चुनाव",
-      "जारी",
-      "जिला",
-      "जिलाध्यक्ष",
-      "जेन",
-      "टिकट",
-      "देखें",
-      "परिषद",
-      "पूरी",
-      "पूर्व",
-      "प्रत्याशियों",
-      "प्रत्याशी",
+      "bjp",
+      "झोटा",
+      "परविंदर",
+      "प्रदर्शन",
       "प्रधान",
-      "प्रमुख",
-      "बीजेपी",
-      "मिला",
-      "राजेश",
-      "लिस्",
-      "लिस्ट",
-      "सबसे",
-      "सूची"
+      "फरीदकोट",
+      "विरोध",
+      "सिंह",
+      "हत्याकांड",
+      "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-14T18:33:45.757631+00:00",
+    "fetched_at": "2026-10-14T18:52:16.545625+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -431,43 +384,56 @@
   },
   "other_stories": [
     {
+      "outlet": "ईटीवी भारत",
+      "summary": "हाईकोर्ट ने चेयरमैन को अवमानना नोटिस जारी किया, कारण नीट आयुष काउंसलिंग में बाहर रखा जाना।",
+      "title": "राजस्थान हाईकोर्ट : नीट आयुष काउंसलिंग-2026 में शामिल नहीं करने पर चेयरमैन को अवमानना नोटिस",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMGpNczVObjFzQ1R0MDlsZlU2cGxVaEJicDdSSzM0Q3JxNllEdkQtRWhLdnkxWFhGaW9iZVByQm9zZ0JnLWk5Mnc4amlVRGJBRDVZVHhJei05czFXU3RhRHFYbmZnc19RQTZpaTJjZlB4ZzhDX3IxSl9jUWE2TGgxeDNoTW9rVjhiRkVQdWtuMVRtTzl0cXprZGdGRi1EYXk4akUxVm5vNDJxaVl2R0xWOS16eXh6OVpyTDFrZHBUNmN5Zlp3NGoySkFnZk1aT2JhYWhCb1ZxZ2ZlV203cEY2T2xCbjhmd9IB6wFBVV95cUxPbWdzc3BwYVQ5d0RNMEZCT213Rklnd0VTTGRfek15aVVtWDVtNUU2VFFIT3BOUzVFQWRkNjI5MHlIN3JGYXZaMGlTMjkyUTBTZGRWVFUwT0F0aEdDR3o5OHVvU09RSnZzYkszd0R4NlFlWDhLRm9wTDNQZi1iR09BVXhFMjJSVzFQTEpSdzdadlVxY1ZiVE5IZ3ljcXFEZEpUZHJsTmZrVXI5R1ZyNUdnSkNIMGd5VzV6di03VzVyblNRcUs0VVo1RDJOcVFPelJpV3hoYlFpckpYUXNMZHI3QjZWc25jTWFiSzJv?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "एबीपी न्यूज़",
-      "summary": "",
+      "summary": "महिला सुरक्षा मुद्दे पर प्रदर्शन के दौरान पुलिस पर अनुचित व्यवहार का आरोप लगाया गया।",
       "title": "जयपुर में महिला सुरक्षा पर प्रदर्शन के दौरान बवाल, पुलिस पर कपड़े फाड़ने का आरोप",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNVlpiVkVidF9Cci1Ub0hhR0ZfX2ZkRmUzOTFuVzRJamppdEtOLWJkdWVvMXVZUkJ1b2VwQUQtR0Nlcmx2ek04V1NlbWRIeXExa1ZKelNUODRmWVdGSjdaajd1R0xaMGpPSUhmZ0lVMThVaFhXSERDODNOdTRybGljTjNYT3FuNzJ4MVBBRVN1V2JYcF9ocTBWV190ekt6UEd2cnVmVDVGVUxmV1p6d3BndWhqeG50UnRCS3FjLS1BcVJCYTR6bGfSAcsBQVVfeXFMUDFTTFV6bHFNVFJnRGZqTzlONHFOUk9NSUJoMWdBaTZZNFNUTUw1Z2NjS2FfckJYbHczU3d2dzlsSTIyWjBGSHBKRzdIUEI1enZUaGhwU2JielFGcU43ZnFzMnhzd2pGYU1saUQ1YmpILTlXS1ZLQ3hpd3NaNTljY2pnWmdTRDJlalpBVTdwR2RoS0k5REx4QUM0YkY1ak9fdUN4QmhYY1BwTUdUcjhDLW1ndU0ybEJNTW9Pb3Bpc2NtMVd0UmFfVHprR2c?oc=5",
       "when": ""
     },
     {
-      "outlet": "नवभारत टाइम्स",
-      "summary": "",
-      "title": "फ्रैंकफर्ट से दिल्ली आ रही एयर इंडिया की फ्लाइट से फ्लैश हुआ हाईजैक वाला कोड 7500,मचा हड़कंप",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNSXFHaHZROGliaFlQZGtoNGFqcThEblhfOFdrMm9WX2FsWEdiUFBwVWk4ZTd1RWV6b3gzeEFQS3dOaXI3b1RKRzlscVBZWXBhOEI5QV9ZeTI3NEhHdlIxUHdTRXRsMkhwMDFvNWZkNFJHSUVhSHFUZXliQzVuZjVmcHJmVmdXZ2hiOWVMeVdpa0xlbzhrWjlMQ2M5MW9XWnVxNDAxNF9vX1MzcmdNa1RhcGNDekRPS2F5WXBFLS1jYUNOY3h5RFVVLXFVWDJrZnBjUDdNYmN2VkppeWFOS0VGSmNQRlpUY0dfM1HSAe8BQVVfeXFMT3BEbnpJUUp4YWgxNzh4ZWNaeHpQc0JETVBMYlBBQW9tR1NHV3dUazA1Z0tDR05FYkQ3N1QtakxUZl9wSWJLdDMyd1NOREp0UkZQTGRZYkJHSWljUUhUbkJraFVJVDYwbm5hN0hIUVdYWVVoX2hqS2czMktnM2JKSGsxMTZITGF6QnpNWjRJM2o5SmFhQm5ZSmx6ZUZ5UmkxSW1OSmQ1YjNVZldLdHRyVVdIT1ZWN25nM0MzZ1FQSlVUN3BBX3NLYXhTelpLTXR4M2NEQ0RieExET08zN0h5dVcyWnlZNVBhbjRhczlRSjQ?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "",
-      "summary": "",
-      "title": "जयपुर में नगर निगम की बड़ी कार्रवाई, अतिक्रमण हटाकर 13,500 रुपये वसूले, 6 केन्टर सामान जब्त",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVE5kRjVGa3lqbTh1UzJZV0prT3dmWnV3MDl4X3Brd3dEbHhUMS1GUDJRV3dHa25zcmNnbDdfWWZUVzZVZ2NFeDhyazhKM05lTVZxVVJSZWRaS3JzV2Z2aEhvN1NJM1Bxa1VnblZTdjhIcUZxNkFyUzZvVlB6N3NwUjkwLS1QdWQ2dVJpSVQ1aE5UYUVWa093LVJEc1XSAaIBQVVfeXFMTklOOFRQcThELWhxaEFfaXJ5VjJfbVJaajY0clZzN05YSlZJQUd6Z2lEU1pIS0JBYnI3ZmRrb0oybExnVEt0SzF6NHkyNHBHWHl0UHRTTWI5QkV3MVdISTBZcVBNTG81ZmpVRTdfb2dkQVg1WU02YW1Od3VUb0o2eVFMb0VwcWhHaWtqalBJUGM5V09lM19VYXdOX2FpUGRmVGxR?oc=5",
+      "summary": "साइबर क्राइम टीम की मावली में दो युवकों को हिरासत में लिया गया।",
+      "title": "दिल्ली साइबर क्राइम टीम की मावली में दबिश, दो युवक हिरासत में",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYkdLV3drdkpUUHpxSHhtSVFsWS1RR09UNmFzZFNLZndpRjlJSWZoQU11ekozQ2hlRXhCSUQzVkZIbTcxWkJTS0FBS1ZDN1JWNDlla3daNGVFa0FjMGtreTYwR2V4eU5DQ1pDSHNOWkY5anMxcUwxMlB6RVV6Wnc5UWhrcTdPWnNLT3RXSzVSb056X0tH0gGaAUFVX3lxTE9rNG5xWWpvNU1vaTI1UHN4NVBJMGk5aXJiYllfblFISFN1OUlITzJXQ3RlSEhmVDM1c3BJaXJ6aV9iVFNocHpvM2lVLV8tSUpKd3JBR1JaR19UWENxTlhHdVBoQTUxazhmZnBvd2VBeVBZZEtwSWRCX3dZdGV5X25GeEZYaHZLR19SMDJGZGx0QVYzNFpsOUppWUE?oc=5",
       "when": ""
     },
     {
-      "outlet": "एबीपी न्यूज़",
-      "summary": "",
-      "title": "जयपुर में एयर इंडिया विमान की इमरजेंसी लैंडिंग, हाईजैक होने की गुत्थी अनसुलझी",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT05ySmY2dk1xb2JJa0VQMlNtampuWlZ0cDNhbXdPWWNfb3hFYVFDYXppOGR3WHlQODhveHZuNm5hTnZQSy10R29OZmpQV0YzX3pnWTVJcXR6czBEVU4ycHFaUjJYeVNQRzN3clZycHkwdlRRYWtUQlJwSzV1bExBOVNMTF9WaUxZc2VHSnFvR0FWV2hJNUtvUjBYOTdhTmpxd3NPMERJZmlDMzFiUW1pVDBwRElVdzJ0a3h3LThR0gG-AUFVX3lxTE5PTnJKZjZ2TXFvYklrRVAyU21qam5aVnRwM2Ftd09ZY19veEVhUUNhemk4ZHdYeVA4OG94dm42bmFOdlBLLXRHb05malBXRjNfemdZNUlxdHpzMERVTjJwcVpSMlh5U1BHM3dyVnJweTB2VFFha1RCUnBLNXVsTEE5U0xMX1ZpTFlzZUdKcW9HQVZXaEk1S29SMFg5N2FOanF3c08wRElmaUMzMWJRbWlUMHBESVV3MnRreHctOFE?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "राजस्थान: पूर्व भाजपा विधायक अतर सिंह भड़ाना की मौत, विवाद गहराया",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcWlieWNDT0lJVjQxVEUwcm04SE94aDR5UWpYbjN5R2ZTQkFZeG1yN19wZ3Z5NFQzZkdiRVhPRnJYMWl6RjRPUXVaWlJpWXByUXpncDdoR3AwS1BfZ0lrR1NrU2JJMmZZNm1WNDdxMHVvSWY4T1FLQTFWUFUtSWRJZDJaNTh5NktzYkZqdUhiU2RSY3VPQ3piQi1EM2VNRWE3NzBSSTFB?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "जयपुर में सातवें दिन भी अनशन जारी, राज्य सरकार के अगले कदम का इंतजार।",
+      "title": "जयपुर कूच रुका, आंदोलन नहीं: 7वें दिन भी आमरण अनशन जारी अब नयागांव ननावता से राज्य सरकार के अगले कदम का इंतजार",
+      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNNzdkM1VobDZEWV9yaGh0YTBfWlVEUzNfTU1iN1FxdFRzVWR0UGlBQlRrcEpUVWk2dUR4VUg4MjJTVzFUcmdGV3NXeXlZWFY4LXlMYVluYkNOUmh2czItZ0h5NFJ2cHNvSmdzODlzdDYzU3g1OGtsUXQwVWpGY2kyXzBCakVjaXRMU3RsaFJXVXhONFNwU2Y1TWZodmlQNnVjYjZ2VmFTcm1xN0hKb1A5UkltMU5BSDNlOHl2MFhKSU5aQnEyZ2l3MkZmb3FHQWU0RGFObk00ekd3ZDA4VGtVa3BxSWhWZF9heG95NFhpOGNYdzR5TDhwekJDVkdfVjhsTE1zS285TFpzd2RMYUp3bUFkVlJhQdIBmwJBVV95cUxPSkxHQ3BSc2FqeDl0TDFOUXVLcUJRRFAza0FNUnhvbHJUYjhDM2ZCXzNfLXRpckZXMk42RjVxS3ctR2x1bFNwd1VFcU4xT2htaHhWMnRXX0Y4dnBkNjQtN3RGYnpycnFxNU90ckJSclVtRVNSYXZBeUFSeW5wTTJlSHVJaWwxWTlmbmd6VTFfbVczOTZqYUcxQmIyNXVmalBlZ2FfV0R5ZlJJemRDUGFTRE1CclpxMVBJZ0NBbDRJc21IR094eXFQb1FBYVFSbWMtMklXanNiUTVsMkIxUkI5LVZ5aWl0VHBTMC13OWZad2dmOGlHaDRNZnpQZERLTHJUUFRZdmJvM3F5SWEtZFRuNHNLaEJiUnhYSDlj?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-14T18:52:16.545625+00:00",
+      "calls": 3,
+      "lead": "परविंदर सिंह झोटा हत्याकांड विरोधी प्रदर्शन में फरीदकोट भाजपा प्रधान की हिरासत",
+      "lead_id": "9ad75541cc40",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 112,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "परविंदर सिंह झोटा हत्याकांड के विरोध में प्रदर्शन, फरीदकोट BJP प्रधान हिरासत में"
+      ]
+    },
     {
       "at": "2026-10-14T18:33:45.757631+00:00",
       "calls": 5,
@@ -1626,37 +1592,12 @@
       "tried": [
         "जयपुर में पुलिस वर्दी में रिश्वत लेते ASI अरेस्ट: एसीबी ने 10 हजार की घूस लेते पकड़ा, केस…"
       ]
-    },
-    {
-      "at": "2026-10-09T02:06:21.494968+00:00",
-      "calls": 4,
-      "lead": "राजस्थान पुलिस ने CJP नेता दीपक बालियान को हिरासत में लिया, आरोपों की सच्चाई पर विवाद जारी",
-      "lead_id": "d26a0987c8b5",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 169,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 16.7,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "CJP का दावा- हिरासत में लिए गए दीपक बलियान; पुलिस बोली- आरोपों में कोई सच्चाई नहीं"
-      ]
     }
   ],
   "schema": 1,
   "seen": {
     "00013d632543": "2026-10-10T13:36:29.222045+00:00",
+    "0009a16614d1": "2026-10-14T18:52:16.545625+00:00",
     "002b84774f6f": "2026-10-09T08:57:43.438870+00:00",
     "0061dfa7d58c": "2026-10-13T15:54:56.208013+00:00",
     "006246b23fdc": "2026-10-14T18:33:45.757631+00:00",
@@ -2038,6 +1979,7 @@
     "1ae135c9289e": "2026-10-12T07:18:49.946746+00:00",
     "1aeac3334b85": "2026-10-07T21:58:06.486284+00:00",
     "1aefc7dc6e5a": "2026-10-09T16:08:54.957793+00:00",
+    "1af371e7e59f": "2026-10-14T18:52:16.545625+00:00",
     "1b0ba0da9a3e": "2026-10-10T07:01:41.435691+00:00",
     "1b40f2debf77": "2026-10-09T16:08:54.957793+00:00",
     "1b536b26e294": "2026-10-10T13:36:29.222045+00:00",
@@ -2182,6 +2124,7 @@
     "255870204705": "2026-10-07T21:58:06.486284+00:00",
     "2558ae28dd1a": "2026-10-08T08:53:50.468603+00:00",
     "2567f95d3a57": "2026-10-14T01:11:29.339246+00:00",
+    "2571845f69aa": "2026-10-14T18:52:16.545625+00:00",
     "2577403b0ddf": "2026-10-13T15:54:56.208013+00:00",
     "25b042259542": "2026-10-08T08:53:50.468603+00:00",
     "25bb2578e9b9": "2026-10-09T16:08:54.957793+00:00",
@@ -2197,11 +2140,13 @@
     "261f4a6b635f": "2026-10-10T07:01:41.435691+00:00",
     "2620b1719d5b": "2026-10-12T06:29:35.163203+00:00",
     "2631eaecbc4e": "2026-10-14T18:33:45.757631+00:00",
+    "265098c85445": "2026-10-14T18:52:16.545625+00:00",
     "265ba4959eae": "2026-10-08T22:02:37.341225+00:00",
     "2668917a62fa": "2026-10-11T15:37:03.399667+00:00",
     "2683082df744": "2026-10-14T07:32:03.385712+00:00",
     "26ca35e57f07": "2026-10-08T16:26:00.359821+00:00",
     "26d179e679c3": "2026-10-08T02:15:33.494775+00:00",
+    "26e940e1605b": "2026-10-14T18:52:16.545625+00:00",
     "26ead8b93e73": "2026-10-12T16:04:21.371721+00:00",
     "26f1bbe87340": "2026-10-13T15:54:56.208013+00:00",
     "26f4bbb3b8ff": "2026-10-12T17:50:05.146575+00:00",
@@ -2276,7 +2221,9 @@
     "2be61551f869": "2026-10-10T13:36:29.222045+00:00",
     "2be79f6ed9a0": "2026-10-12T23:12:55.711455+00:00",
     "2befbfa9bc41": "2026-10-13T12:09:04.411126+00:00",
+    "2c1335f42665": "2026-10-14T18:52:16.545625+00:00",
     "2c15f04bedbc": "2026-10-14T13:40:18.205349+00:00",
+    "2c1b03f5fd08": "2026-10-14T18:52:16.545625+00:00",
     "2c290923c9a3": "2026-10-12T23:12:55.711455+00:00",
     "2c883ded7ef9": "2026-10-09T20:53:14.816789+00:00",
     "2c9376f46ee1": "2026-10-10T13:36:29.222045+00:00",
@@ -2323,6 +2270,7 @@
     "2f28ef5f05c9": "2026-10-12T06:29:35.163203+00:00",
     "2f29979eb1eb": "2026-10-08T01:53:50.970393+00:00",
     "2f471d179534": "2026-10-11T08:44:30.783758+00:00",
+    "2f71b9f33e70": "2026-10-14T18:52:16.545625+00:00",
     "2f781d64772b": "2026-10-14T18:33:45.757631+00:00",
     "2f84167856bc": "2026-10-12T06:29:35.163203+00:00",
     "2f94bc464eb6": "2026-10-09T16:08:54.957793+00:00",
@@ -3166,6 +3114,7 @@
     "711c6018f28e": "2026-10-09T08:57:43.438870+00:00",
     "713c45fa7aee": "2026-10-07T21:58:06.486284+00:00",
     "716818ce0032": "2026-10-08T08:53:50.468603+00:00",
+    "7182d45a839a": "2026-10-14T18:52:16.545625+00:00",
     "7184a1819c42": "2026-10-13T15:54:56.208013+00:00",
     "718735c8d9ec": "2026-10-11T15:37:03.399667+00:00",
     "71e59e972149": "2026-10-08T22:02:37.341225+00:00",
@@ -3489,6 +3438,7 @@
     "88ba74f0a555": "2026-10-08T01:53:50.970393+00:00",
     "88d986316821": "2026-10-13T21:12:31.001785+00:00",
     "88e572be471c": "2026-10-10T13:36:29.222045+00:00",
+    "88f342df6d52": "2026-10-14T18:52:16.545625+00:00",
     "88f36c9e46b9": "2026-10-09T16:08:54.957793+00:00",
     "89044d82705d": "2026-10-07T21:58:06.486284+00:00",
     "8920209c3316": "2026-10-10T07:43:48.269264+00:00",
@@ -3721,6 +3671,7 @@
     "9bad1f287e77": "2026-10-14T13:40:18.205349+00:00",
     "9be2e77c5f85": "2026-10-07T21:58:06.486284+00:00",
     "9bea2d38a3ea": "2026-10-10T13:36:29.222045+00:00",
+    "9bf592a5d0e0": "2026-10-14T18:52:16.545625+00:00",
     "9c0460d0d688": "2026-10-14T13:40:18.205349+00:00",
     "9c46738beb94": "2026-10-12T23:12:55.711455+00:00",
     "9c69a3db7de4": "2026-10-13T07:40:20.754746+00:00",
@@ -3913,6 +3864,7 @@
     "a94f59ab3e5b": "2026-10-10T13:36:29.222045+00:00",
     "a9557242d38c": "2026-10-10T22:28:18.284131+00:00",
     "a958d05e996b": "2026-10-09T20:53:14.816789+00:00",
+    "a9668c31ca35": "2026-10-14T18:52:16.545625+00:00",
     "a96ac315c732": "2026-10-08T16:26:00.359821+00:00",
     "a9786e551df9": "2026-10-14T18:33:45.757631+00:00",
     "a97a5b51dadf": "2026-10-07T21:58:06.486284+00:00",
@@ -3990,6 +3942,7 @@
     "af32da3277e3": "2026-10-13T15:54:56.208013+00:00",
     "af34ba7d4f40": "2026-10-08T16:26:00.359821+00:00",
     "af5050a70d6c": "2026-10-14T13:40:18.205349+00:00",
+    "af67f4739841": "2026-10-14T18:52:16.545625+00:00",
     "af854f93a003": "2026-10-07T21:58:06.486284+00:00",
     "af8b6625c5dd": "2026-10-11T08:44:30.783758+00:00",
     "af933b1f5637": "2026-10-14T18:33:45.757631+00:00",
@@ -4712,6 +4665,7 @@
     "e8b44629025f": "2026-10-09T08:57:43.438870+00:00",
     "e8ea1f8d007b": "2026-10-09T16:08:54.957793+00:00",
     "e8efde46a71f": "2026-10-09T16:08:54.957793+00:00",
+    "e8effbdd7182": "2026-10-14T18:52:16.545625+00:00",
     "e8f5780f3d13": "2026-10-08T16:26:00.359821+00:00",
     "e8f8d0a64fd0": "2026-10-11T08:44:30.783758+00:00",
     "e95265817ef3": "2026-10-11T01:50:00.329833+00:00",
@@ -5030,6 +4984,75 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "police-abuse",
+      "developments": [
+        {
+          "at": "2026-10-14T16:15:37+00:00",
+          "date_label": "14 अक्टूबर, रात 9:45 बजे",
+          "key": "6a3a96d27afc",
+          "source_hi": "दैनिक भास्कर",
+          "text": "बीजेपी ने आधिकारिक रूप से जिला परिषद चुनाव के लिए 55 उम्मीदवारों की सूची प्रकाशित की"
+        },
+        {
+          "at": "2026-10-14T15:31:33+00:00",
+          "date_label": "14 अक्टूबर, रात 9:01 बजे",
+          "key": "7b2a9cddcaa4",
+          "source_hi": "दैनिक भास्कर",
+          "text": "बीजेपी की सूची में जिला अध्यक्ष राजेश गुर्जर को टिकट मिला, जैसा कि दैनिक भास्कर ने बताया"
+        },
+        {
+          "at": "2026-10-14T13:26:18+00:00",
+          "date_label": "14 अक्टूबर, शाम 6:56 बजे",
+          "key": "a13a2fdabdff",
+          "source_hi": "दैनिक भास्कर",
+          "text": "सूची में पूर्व उपजिला प्रमुख को शामिल किया गया, जो करोड़पति हैं, यह जानकारी दैनिक भास्कर ने रिपोर्ट की"
+        },
+        {
+          "at": "2026-10-13T09:50:19+00:00",
+          "date_label": "13 अक्टूबर, दोपहर 3:20 बजे",
+          "key": "9b40c7acc7db",
+          "source_hi": "",
+          "text": "पहले कांग्रेस ने 25 उम्मीदवारों की सूची जारी की, जिसमें कई प्रमुख नेता शामिल हैं"
+        }
+      ],
+      "headline": "बीजेपी ने जिला परिषद चुनाव में जिला अध्यक्ष को टिकट दिया, प्रत्याशियों की सूची में विवादास्पद चयन",
+      "id": "e13a7cc2fe8a",
+      "led_from": "2026-10-14T18:33:45.757631+00:00",
+      "led_to": "2026-10-14T18:52:16.545625+00:00",
+      "severity": 7,
+      "words": [
+        "अध्यक्ष",
+        "उतारे",
+        "उपजिला",
+        "उम्मीदवारों",
+        "करोड़पति",
+        "कांग्रेस",
+        "गुर्जर",
+        "चुनाव",
+        "जारी",
+        "जिला",
+        "जिलाध्यक्ष",
+        "जेन",
+        "टिकट",
+        "देखें",
+        "परिषद",
+        "पूरी",
+        "पूर्व",
+        "प्रत्याशियों",
+        "प्रत्याशी",
+        "प्रधान",
+        "प्रमुख",
+        "बीजेपी",
+        "मिला",
+        "राजेश",
+        "लिस्",
+        "लिस्ट",
+        "सबसे",
+        "सूची"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "state_excess",
       "developments": [
         {
@@ -5165,106 +5188,6 @@
     {
       "against_state": true,
       "beat": "state_excess",
-      "developments": [
-        {
-          "at": "2026-10-13T23:57:40+00:00",
-          "date_label": "14 अक्टूबर, सुबह 5:27 बजे",
-          "key": "40f1d13bc916",
-          "source_hi": "दैनिक भास्कर हिन्दी",
-          "text": "राजस्थान पूर्व विधायक अतर सिंह भड़ाना हत्याकांड में चार नए आरोपियों को गिरफ्तार किया गया"
-        },
-        {
-          "at": "2026-10-13T16:52:43+00:00",
-          "date_label": "13 अक्टूबर, रात 10:22 बजे",
-          "key": "85e43fe4c6f1",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "राज्य सरकार ने कुल नौ पुलिस अफसरों पर अनुशासनात्मक कार्रवाई की, जिसमें निलंबन और स्थानांतरण शामिल हैं"
-        },
-        {
-          "at": "2026-10-13T10:27:26+00:00",
-          "date_label": "13 अक्टूबर, दोपहर 3:57 बजे",
-          "key": "3c9cdf5e6fd9",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "पुलिस ने चार आरोपियों को गिरफ्तार किया और गांव में सन्नाटा छा गया।"
-        },
-        {
-          "at": "2026-10-13T10:27:26+00:00",
-          "date_label": "13 अक्टूबर, दोपहर 3:57 बजे",
-          "key": "2329863835fc",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "पुलिस ने चार आरोपियों को गिरफ्तार किया, जिनमें भागमल, सोनी, शेर और कुंवर गुर्जर शामिल हैं"
-        },
-        {
-          "at": "2026-10-13T04:32:20+00:00",
-          "date_label": "13 अक्टूबर, सुबह 10:02 बजे",
-          "key": "b6746b589411",
-          "source_hi": "",
-          "text": "एक दर्जन से अधिक लोगों को हिरासत में रखा गया, धरपकड़ के लिए विशेष टीमें गठित की गईं।"
-        },
-        {
-          "at": "2026-10-13T03:25:02+00:00",
-          "date_label": "13 अक्टूबर, सुबह 8:55 बजे",
-          "key": "3e7b533461cb",
-          "source_hi": "",
-          "text": "पुलिस ने एक दर्जन से अधिक लोगों को हिरासत में रखा और विशेष धरपकड़ टीम गठित की"
-        },
-        {
-          "at": "2026-10-12T22:41:34+00:00",
-          "date_label": "13 अक्टूबर, सुबह 4:11 बजे",
-          "key": "2acef9831b7e",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, भरतपुर",
-          "text": "हिंसा के बाद हनुमान बेनीवाल ने सभी पुलिस अधिकारियों के इस्तीफे की मांग की"
-        },
-        {
-          "at": "2026-10-12T22:41:34+00:00",
-          "date_label": "13 अक्टूबर, सुबह 4:11 बजे",
-          "key": "80b129fa0049",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, भरतपुर",
-          "text": "मुख्यमंत्री ने डीजीपी को भड़ाना हत्या की गहन और निष्पक्ष जांच करने का निर्देश दिया"
-        },
-        {
-          "at": "2026-10-12T22:41:34+00:00",
-          "date_label": "13 अक्टूबर, सुबह 4:11 बजे",
-          "key": "e0dcee0cf892",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, भरतपुर",
-          "text": "हत्याकांड के बाद हनुमान बेनीवाल ने सभी पुलिस अधिकारियों के इस्तीफे की मांग की"
-        },
-        {
-          "at": "2026-10-12T17:33:35+00:00",
-          "date_label": "12 अक्टूबर, रात 11:03 बजे",
-          "key": "d553126afda5",
-          "source_hi": "नवभारत टाइम्स",
-          "text": "मुख्यमंत्री ने वैर एसएचओ सहित छह पुलिसकर्मियों को सस्पेंड करने का आधिकारिक आदेश जारी किया"
-        },
-        {
-          "at": "2026-10-12T14:05:00+00:00",
-          "date_label": "12 अक्टूबर, शाम 7:35 बजे",
-          "key": "b65fcaecc6fe",
-          "source_hi": "",
-          "text": "भड़ाना हत्या को कानून व्यवस्था की बिगड़ती स्थिति का प्रमाण कहा गया"
-        },
-        {
-          "at": "2026-10-12T12:20:13+00:00",
-          "date_label": "12 अक्टूबर, शाम 5:50 बजे",
-          "key": "17f832556f63",
-          "source_hi": "नवभारत टाइम्स",
-          "text": "हत्याकांड के बाद गांव में सन्नाटा और रंजिश का माहौल बना रहा।"
-        },
-        {
-          "at": "2026-10-12T11:22:23+00:00",
-          "date_label": "12 अक्टूबर, दोपहर 4:52 बजे",
-          "key": "98e8bcc826ec",
-          "source_hi": "अमर उजाला",
-          "text": "भोंडा गांव से पलायन, 10 हिरासत में; एफआईआर में 31 नामजद दर्ज।"
-        },
-        {
-          "at": "2026-10-12T08:10:04+00:00",
-          "date_label": "12 अक्टूबर, दोपहर 1:40 बजे",
-          "key": "777840b6dcde",
-          "source_hi": "",
-          "text": "भड़ाना की पत्नी ने कहा कि पुलिस को रोज़ सूचना मिलती रही पर कार्रवाई नहीं हुई।"
-        }
-      ],
       "headline": "NHRC ने RSS प्रचारक के खिलाफ पुलिस की बदसलूकी पर रिपोर्ट मांगी, राज्य सरकार की कार्रवाई पर सवाल",
       "id": "e9945774c682",
       "led_from": "2026-10-13T19:31:24.982436+00:00",

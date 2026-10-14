@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-14T22:15:58.871569+00:00",
-  "feed_hash": "f89d719313a8eec6",
+  "checked_at": "2026-10-14T22:36:16.081800+00:00",
+  "feed_hash": "15ebe59c399328f8",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 392,
+      "ok": 393,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 446,
+      "ok": 447,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 392,
+      "ok": 393,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 388,
+      "ok": 389,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 392,
+      "ok": 393,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-14T22:15:58.871915+00:00",
+      "last_ok": "2026-10-14T22:36:16.082264+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-14T22:15:58.871569+00:00",
+  "generated_at": "2026-10-14T22:36:16.081800+00:00",
   "last_snapshot_date": "2026-10-14",
   "lead": {
     "accountability_questions": [
-      "क्या नरैना पुलिस थाने के भीतर हुई मारपीट की पूरी जाँच पुलिस आयुक्तालय के निर्देशन में की जाएगी?",
-      "क्या पुलिस विभाग इस घटना में शामिल अधिकारियों के खिलाफ हत्या प्रयास का मामला दर्ज कर कार्रवाई करेगा?",
-      "क्या विधायक कालीचरण सराफ द्वारा उठाए गए प्रश्नों का उत्तर संबंधित विभाग समय सीमा के भीतर देगा?"
+      "क्या पुलिस विभाग इस पिटाई की घटना की पूरी जाँच करेगा और परिणाम सार्वजनिक करेगा?",
+      "क्या पुलिस आयुक्तालय इस मामले में अनुशासनात्मक कार्रवाई का आदेश देगा?",
+      "क्या राज्य सरकार इस प्रकार की पुलिसकर्मियों की बर्ताव पर नीतिगत सुधार लागू करेगी?"
     ],
     "against_state": true,
-    "analysis": "सांभर क्षेत्र के नरैना पुलिस थाने में राष्ट्रीय स्वयंसेवक संघ (RSS) के प्रचारक कृष्ण अवतार को पुलिस के भीतर मारपीट का आरोप लगा है, रिपोर्ट के मुताबिक। इस घटना को लेकर भाजपा के विधायक कालीचरण सराफ ने पुलिस पर हत्या प्रयास का मामला दर्ज करने की मांग की है। पुलिस ने अभी तक आधिकारिक बयान नहीं दिया है, जबकि भाजपा नेताओं ने घायल प्रचारक की कुशलक्षेम पूछी है। मामला अभी जाँच के चरण में है और यह देखना बाकी है कि पुलिस विभाग इस पर कैसे कार्यवाही करेगा।",
+    "analysis": "घटना के बाद विधायक ने पुलिस पर हत्या प्रयास का मामला दर्ज करने की मांग की, जिससे जाँच की दिशा में दबाव बढ़ा। पुलिस ने अभी तक कोई आधिकारिक टिप्पणी नहीं दी, जबकि घटना की सूचना मिलने के तुरंत बाद ही यह मांग उठी। अब जाँच की प्रक्रिया, पुलिस की प्रतिक्रिया और संभावित अनुशासनात्मक कार्रवाई पर सवाल उठ रहे हैं।",
     "beat": "state_excess",
     "developments": [
       {
@@ -308,65 +308,75 @@
         "key": "0f4489221300",
         "source_hi": "राजस्थान पत्रिका",
         "text": "विधायक ने पुलिस पर हत्या प्रयास का मामला दर्ज करने की मांग की, जिससे जाँच की दिशा में दबाव बढ़ा"
+      },
+      {
+        "at": "2026-10-14T17:01:18+00:00",
+        "date_label": "14 अक्टूबर, रात 10:31 बजे",
+        "key": "837570c34937",
+        "source_hi": "पत्रिका",
+        "text": "विधायक ने पुलिस पर हत्या प्रयास का मामला दर्ज करने की मांग की"
+      },
+      {
+        "at": "2026-10-14T17:01:18+00:00",
+        "date_label": "14 अक्टूबर, रात 10:31 बजे",
+        "key": "1e8266f42ceb",
+        "source_hi": "पत्रिका",
+        "text": "पुलिस ने अभी तक कोई आधिकारिक टिप्पणी नहीं दी"
       }
     ],
     "general": false,
-    "headline": "राजस्थान में RSS प्रचारक की थाने के अंदर मारपीट, विधायक ने पुलिस पर हत्या प्रयास का मामला दर्ज करने की मांग",
-    "id": "2fb9f34723e4",
+    "headline": "राजस्थान में संघ प्रचारक की थाने के अंदर पिटाई, विधायक ने हत्या प्रयास का मामला दर्ज करने की मांग की",
+    "id": "850bfa2c0e68",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "विधायक कालीचरण सराफ ने पुलिस पर हत्या प्रयास का मामला दर्ज करने की मांग की"
+        "text": "संघ प्रचारक को थाने के अंदर पुलिसकर्मियों द्वारा शारीरिक रूप से पीटा गया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "भाजपा नेताओं ने घायल प्रचारक की कुशलक्षेम पूछी है"
+        "text": "विधायक ने हत्या प्रयास का मामला दर्ज करने की मांग की"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "घायल प्रचारक को अस्पताल ले जाया गया"
+        "text": "पुलिस ने घटना की सूचना मिलने के बाद अभी तक कोई आधिकारिक टिप्पणी नहीं दी"
       }
     ],
-    "newest_evidence_at": "2026-10-14T17:02:35+00:00",
-    "severity": 5,
-    "sources": [],
+    "newest_evidence_at": "2026-10-14T17:01:18+00:00",
+    "severity": 3,
+    "sources": [
+      {
+        "outlet": "पत्रिका",
+        "summary": "",
+        "title": "पत्रिका ने बताया कि एक संघ प्रचारक को थाने के भीतर पुलिसकर्मियों ने पीटा, और विधायक ने हत्या प्रयास का मामला…",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUjNaemF1cnFmVThTOVFBNFpqY0ZqR0poTEtITjN5ZkE3cmR5SVd6WGFwaGYzSTh6ajVFcUtLcUU5cUVFZC04OGd5ZjVfUEJoSEo5OHA1d3pWSGdJUmRTTjBqeURyX28zSWJGSTh3VjBXRXNyVF92RGFZa0ZreUc5MGdUQWdia1FOZ2ROVUNhWW42Wlg1cFp4QlhwbkFVNC1tdHlLOXoyNmV1WHRwS3ctVjBkN2kzS0hadG1QTdIBwgFBVV95cUxPMlVweXBHRXpSdExIR0JhXzM5bS1UY25sQ3U4N2lDYWtvUnMzX0hDUGcxVGxuZ29DU3ZVdS0ySUV3OGw2d1ljRjJlRVNUb3poRTJsdUx3Xy1nYXVnSHU4bzM3ajlOTjN5U05sQmVkbGgyU3FHTzFzXzdnUVV2aTdsMjlIc2JzTkFucVY4bTVmVUZzZGs2TlJ5Q1IyWnJ1bTcxUVFzQVoyVGRWMlVUNjd3cFlVVzUxNnIyTFV5OEdtRVZpUQ?oc=5",
+        "when": "14 अक्टूबर, रात 10:31 बजे"
+      }
+    ],
     "started_at": "2026-10-14T22:15:58.871569+00:00",
-    "what_next": "अगले सप्ताह में पुलिस आयुक्तालय की जाँच रिपोर्ट की सार्वजनिक सुनवाई पर नज़र रखें।",
+    "what_next": "जाँच रिपोर्ट की प्रस्तुति और संभावित अनुशासनात्मक कार्रवाई पर नज़र रखें, जो अगले सप्ताह के भीतर हो सकती है।",
     "words": [
       "mla",
-      "rss",
       "अंदर",
-      "अवतार",
-      "कृष्ण",
       "कोशिश",
-      "क्षेत्र",
-      "जिला",
-      "तूल",
       "थाने",
       "दर्ज",
-      "नरैना",
       "पिटाई",
-      "पुलिस",
       "पुलिसकर्मियों",
       "प्रचारक",
       "बोले",
       "मामला",
-      "मारपीट",
-      "राष्ट्रीय",
       "संघ",
-      "सांभर",
-      "स्वयंसेवक",
       "हत्या"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-14T22:15:58.871569+00:00",
+    "fetched_at": "2026-10-14T22:36:16.081800+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -383,22 +393,36 @@
   },
   "other_stories": [
     {
-      "outlet": "ईटीवी भारत",
+      "outlet": "अमर उजाला",
       "summary": "",
+      "title": "अमर उजाला ने रिपोर्ट किया कि फरीदाबाद में दो महीने से सीवर ओवरफ्लो की समस्या पर लोग निगम कार्यालय में…",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNM2x6aDZrVFVzOC0xcmRCNjE3eV8zQVFvWGZqVm53ZGNISzV2WVo4SW5BOEVleE5zd3kwTVp5cEhRSlRVNHFHc3RmQktlcHhRdm1zVjRVNG1KUk93X3dxaExRNHB2d3hwOWtXcUNuREpVOUJkbU1aLWlVRmcxUVdTNjBvSnJJaXd6bUlueTl3dVJGVndpNmNKMEszcnVxdnBoMTdvbnhEbi1MckJnRnlfX0Zxcy1jOGxWd0dzdEpmaFM5X3JmY3Z5TGxDbXIzMEo3QkdiSFR2WHFDeHV4RGc4T2k4YjN0OHUycFlRb25vWFRRVzNkWGdDeklJWGTSAYICQVVfeXFMUHU0RUZmd0g1dDVfbHlLZFR3SWpxdGhqZGpZcTBFcF9EdllmRUR5UXUwMGlSMVo0ZTAyM0hVQjFmV3Z6eVNzZ2xMeldxaEJDZloxQnpEOEFXVG5ydzhJNm0yTTk5WDYxMjFZTXp4NjFzZ2V0ckhfZFFFWEt2WlpkRnlYaU5VcGNvQk9YNXJFNW5iVUZSQVN6U085QVFZdno0eVAyaEY2d2pSRU5nT0JSZUNGOWh5a1NxSHVRT2xsbWFXSGZBSVVhdXdESkU5SjMtOE1TSzRYR2t1ZEVuRW5GeXdjZlI4ZlJZUkV6enowSEoyX3hiRVg3b1lNMUZvcmg2SG9R?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "ईटीवी भारत",
+      "summary": "ईटीवी भारत ने बताया कि राजस्थान हाईकोर्ट ने नीट आयुष काउंसलिंग-2026 में शामिल न होने पर चेयरमैन को अवमानना नोटिस जारी किया।",
       "title": "राजस्थान हाईकोर्ट : नीट आयुष काउंसलिंग-2026 में शामिल नहीं करने पर चेयरमैन को अवमानना नोटिस",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMGpNczVObjFzQ1R0MDlsZlU2cGxVaEJicDdSSzM0Q3JxNllEdkQtRWhLdnkxWFhGaW9iZVByQm9zZ0JnLWk5Mnc4amlVRGJBRDVZVHhJei05czFXU3RhRHFYbmZnc19RQTZpaTJjZlB4ZzhDX3IxSl9jUWE2TGgxeDNoTW9rVjhiRkVQdWtuMVRtTzl0cXprZGdGRi1EYXk4akUxVm5vNDJxaVl2R0xWOS16eXh6OVpyTDFrZHBUNmN5Zlp3NGoySkFnZk1aT2JhYWhCb1ZxZ2ZlV203cEY2T2xCbjhmd9IB6wFBVV95cUxPbWdzc3BwYVQ5d0RNMEZCT213Rklnd0VTTGRfek15aVVtWDVtNUU2VFFIT3BOUzVFQWRkNjI5MHlIN3JGYXZaMGlTMjkyUTBTZGRWVFUwT0F0aEdDR3o5OHVvU09RSnZzYkszd0R4NlFlWDhLRm9wTDNQZi1iR09BVXhFMjJSVzFQTEpSdzdadlVxY1ZiVE5IZ3ljcXFEZEpUZHJsTmZrVXI5R1ZyNUdnSkNIMGd5VzV6di03VzVyblNRcUs0VVo1RDJOcVFPelJpV3hoYlFpckpYUXNMZHI3QjZWc25jTWFiSzJv?oc=5",
       "when": ""
     },
     {
-      "outlet": "एबीपी न्यूज़",
+      "outlet": "दैनिक भास्कर",
       "summary": "",
+      "title": "दैनिक भास्कर ने रिपोर्ट किया कि 25 से अधिक लोगों को हिरासत में रखा गया और 300 पाबंद हुए, साथ ही डिटेंशन सेंटर…",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNM2RlYmMtU1hrVHkwWEFORUJ4REVzWktEZGplZVVjVDlhYXk0dkJXS0J4ZzB2Wl83UHJvVGFxbnlfYXQxZjZSc1hzdi1TUEdzcFZSUkV0OENfMGY2Mnk0Wm0yNUFocWgyYlFzLXN2dVRiY3V1NXZVMTNSQlQ2UWZ2OHlyTW5ZS1RNRkxfaUZpMmVpTHY3QVBCQXFQc3JEeGw1eVJaRkFTSjgzWkRmdEtyLS1oeVJRX3h4SGwwcFE3YlVHb0lTYXVtT19Kb3RibHFLdGtrWXFiZEdpRVROVHJmbndFNmx5ejJNeU0ydVlvM0xxQko1LTMtTjNxUjQ0bmtfU0hwMDlhVnQ1bEJf0gGSAkFVX3lxTE50SVVPenVKQVhxTmc4M1k1YkhLdExRc3llNkFkYzJmYXVJYTNMeDJCdmk4b1JUSmxkU0cxNXo1eHg4c2ktcHFKb3UxWTdqdjVjVGpyY21UejZCWGd2VWxBU052VFhpMlB3LXhBb05pcHV5NWtMRmlTc2Vhem5hSTJrYlNMNkoyeEh3UTZaRFRtcG1pUzlpRjJheXNWSFdDakx3czFHLTNqREtsV3cxZl9STHhSeTVXUDRmeHFCMTJiWEpsYjVadlRFM3d2U1Q5VExDVHdWYjhRSTRWM2oxdG04R095SVBvLWxQWWIxcVJXTVRYcnFxSG96Nmo3WVpuNUtMMjYyZGFjSVp5Z292QjhpV0E?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "एबीपी न्यूज़",
+      "summary": "एबीपी न्यूज़ ने बताया कि महिला सुरक्षा पर प्रदर्शन के दौरान पुलिस पर कपड़े फाड़ने का आरोप लगा।",
       "title": "जयपुर में महिला सुरक्षा पर प्रदर्शन के दौरान बवाल, पुलिस पर कपड़े फाड़ने का आरोप",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNVlpiVkVidF9Cci1Ub0hhR0ZfX2ZkRmUzOTFuVzRJamppdEtOLWJkdWVvMXVZUkJ1b2VwQUQtR0Nlcmx2ek04V1NlbWRIeXExa1ZKelNUODRmWVdGSjdaajd1R0xaMGpPSUhmZ0lVMThVaFhXSERDODNOdTRybGljTjNYT3FuNzJ4MVBBRVN1V2JYcF9ocTBWV190ekt6UEd2cnVmVDVGVUxmV1p6d3BndWhqeG50UnRCS3FjLS1BcVJCYTR6bGfSAcsBQVVfeXFMUDFTTFV6bHFNVFJnRGZqTzlONHFOUk9NSUJoMWdBaTZZNFNUTUw1Z2NjS2FfckJYbHczU3d2dzlsSTIyWjBGSHBKRzdIUEI1enZUaGhwU2JielFGcU43ZnFzMnhzd2pGYU1saUQ1YmpILTlXS1ZLQ3hpd3NaNTljY2pnWmdTRDJlalpBVTdwR2RoS0k5REx4QUM0YkY1ak9fdUN4QmhYY1BwTUdUcjhDLW1ndU0ybEJNTW9Pb3Bpc2NtMVd0UmFfVHprR2c?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "",
+      "summary": "दैनिक भास्कर ने बताया कि जयपुर में अनशन जारी है और राज्य सरकार के अगले कदम की प्रतीक्षा है।",
       "title": "जयपुर कूच रुका, आंदोलन नहीं: 7वें दिन भी आमरण अनशन जारी अब नयागांव ननावता से राज्य सरकार के अगले कदम का इंत...",
       "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNNzdkM1VobDZEWV9yaGh0YTBfWlVEUzNfTU1iN1FxdFRzVWR0UGlBQlRrcEpUVWk2dUR4VUg4MjJTVzFUcmdGV3NXeXlZWFY4LXlMYVluYkNOUmh2czItZ0h5NFJ2cHNvSmdzODlzdDYzU3g1OGtsUXQwVWpGY2kyXzBCakVjaXRMU3RsaFJXVXhONFNwU2Y1TWZodmlQNnVjYjZ2VmFTcm1xN0hKb1A5UkltMU5BSDNlOHl2MFhKSU5aQnEyZ2l3MkZmb3FHQWU0RGFObk00ekd3ZDA4VGtVa3BxSWhWZF9heG95NFhpOGNYdzR5TDhwekJDVkdfVjhsTE1zS285TFpzd2RMYUp3bUFkVlJhQdIBmwJBVV95cUxPSkxHQ3BSc2FqeDl0TDFOUXVLcUJRRFAza0FNUnhvbHJUYjhDM2ZCXzNfLXRpckZXMk42RjVxS3ctR2x1bFNwd1VFcU4xT2htaHhWMnRXX0Y4dnBkNjQtN3RGYnpycnFxNU90ckJSclVtRVNSYXZBeUFSeW5wTTJlSHVJaWwxWTlmbmd6VTFfbVczOTZqYUcxQmIyNXVmalBlZ2FfV0R5ZlJJemRDUGFTRE1CclpxMVBJZ0NBbDRJc21IR094eXFQb1FBYVFSbWMtMklXanNiUTVsMkIxUkI5LVZ5aWl0VHBTMC13OWZad2dmOGlHaDRNZnpQZERLTHJUUFRZdmJvM3F5SWEtZFRuNHNLaEJiUnhYSDlj?oc=5",
       "when": ""
@@ -406,6 +430,32 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-14T22:36:16.081800+00:00",
+      "calls": 4,
+      "lead": "राजस्थान में संघ प्रचारक की थाने के अंदर पिटाई, विधायक ने हत्या प्रयास का मामला दर्ज करने…",
+      "lead_id": "850bfa2c0e68",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "write-up asserts an uncited number (31)",
+          "sentence": "राजस्थान में एक संघ प्रचारक को थाने के भीतर पुलिसकर्मियों द्वारा शारीरिक रूप से पीटा गया, जैसा कि 14 अक्टूबर 2026 को रात 10:31 बजे प्रकाशित पत्रिका के लेख में बताया गया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 190,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "Rajasthan: संघ प्रचारक की थाने के अंदर पिटाई, MLA बोले- पुलिसकर्मियों पर दर्ज हो हत्या की…"
+      ]
+    },
     {
       "at": "2026-10-14T22:15:58.871569+00:00",
       "calls": 4,
@@ -1548,37 +1598,6 @@
       "tried": [
         "Rajasthan High Court Registers Suo Motu PIL To Protect Jaipur Walled City’s UNESCO World…"
       ]
-    },
-    {
-      "at": "2026-10-09T08:57:43.438870+00:00",
-      "calls": 4,
-      "lead": "राजस्थान पुलिस ने CJP नेता दीपक बालियान को हिरासत में लिया, आरोपों की सच्चाई पर विवाद जारी",
-      "lead_id": "d26a0987c8b5",
-      "outcome": "kept",
-      "reason": "only 2 sourced facts survived",
-      "rejections": [
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "writer"
-        },
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 148,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 6.9,
-        "why": "no AI verdict — code check: new development: गिरफ्तार"
-      },
-      "tried": [
-        "नाहरगढ़ अभयारण्य में वनपाल और वनरक्षक 50 हजार रुपए की रिश्वत लेते गिरफ्तार, जानें पूरा…"
-      ]
     }
   ],
   "schema": 1,
@@ -2068,7 +2087,6 @@
     "239b1fc6037b": "2026-10-10T18:32:01.006855+00:00",
     "23bb699e067b": "2026-10-10T00:46:14.208046+00:00",
     "23bcefce7a87": "2026-10-13T12:09:04.411126+00:00",
-    "23c0efae551e": "2026-10-07T22:16:07.845805+00:00",
     "23c332b0520b": "2026-10-08T08:53:50.468603+00:00",
     "23d319a130f4": "2026-10-14T13:40:18.205349+00:00",
     "23dbc397676b": "2026-10-11T15:37:03.399667+00:00",
@@ -2616,7 +2634,6 @@
     "4e03183a80f3": "2026-10-14T13:40:18.205349+00:00",
     "4e171ddc89dd": "2026-10-11T20:13:21.051582+00:00",
     "4e1beb81c81d": "2026-10-12T17:50:05.146575+00:00",
-    "4e2960db1c44": "2026-10-07T22:16:07.845805+00:00",
     "4e33f37bdbc5": "2026-10-11T09:17:30.718325+00:00",
     "4e35a731ad8f": "2026-10-14T08:00:12.368357+00:00",
     "4e3a7ae436f9": "2026-10-12T06:29:35.163203+00:00",
@@ -3168,6 +3185,7 @@
     "79b6d2b72607": "2026-10-11T08:44:30.783758+00:00",
     "79c346ccc965": "2026-10-09T16:08:54.957793+00:00",
     "79c50f670c85": "2026-10-13T15:54:56.208013+00:00",
+    "79d7efcf76f3": "2026-10-14T22:36:16.081800+00:00",
     "79fe605c31a1": "2026-10-09T16:08:54.957793+00:00",
     "7a2f973626c2": "2026-10-13T19:31:24.982436+00:00",
     "7a41137cb8f3": "2026-10-11T15:37:03.399667+00:00",
@@ -3180,6 +3198,7 @@
     "7a97a439d25e": "2026-10-08T08:53:50.468603+00:00",
     "7a97b85fa357": "2026-10-12T16:04:21.371721+00:00",
     "7aa48039ac0b": "2026-10-09T08:57:43.438870+00:00",
+    "7aac1695e0da": "2026-10-14T22:36:16.081800+00:00",
     "7ae0545168fc": "2026-10-13T03:50:38.692973+00:00",
     "7aee534b05ec": "2026-10-14T08:00:12.368357+00:00",
     "7aefaff18022": "2026-10-08T09:27:05.056940+00:00",
@@ -3304,7 +3323,6 @@
     "83e795bea59c": "2026-10-09T08:57:43.438870+00:00",
     "83ee636ace50": "2026-10-10T13:36:29.222045+00:00",
     "8400d175a2bf": "2026-10-11T20:13:21.051582+00:00",
-    "840d40fc508c": "2026-10-07T22:16:07.845805+00:00",
     "8410adb4fe68": "2026-10-08T08:53:50.468603+00:00",
     "842348df9c32": "2026-10-14T07:32:03.385712+00:00",
     "8427d2e126e3": "2026-10-08T08:53:50.468603+00:00",
@@ -4761,7 +4779,6 @@
     "f65b8f8be4d4": "2026-10-09T16:08:54.957793+00:00",
     "f665a554fd55": "2026-10-14T08:00:12.368357+00:00",
     "f6db6acc7dd7": "2026-10-12T06:29:35.163203+00:00",
-    "f6e49efd61d4": "2026-10-07T22:16:07.845805+00:00",
     "f6e98d772f54": "2026-10-10T22:28:18.284131+00:00",
     "f6efe4e494a8": "2026-10-13T12:09:04.411126+00:00",
     "f71bb0b0e3e1": "2026-10-08T09:27:05.056940+00:00",

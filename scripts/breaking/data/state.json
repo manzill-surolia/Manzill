@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-16T23:00:06.065520+00:00",
-  "feed_hash": "3d1cb5934abb2047",
+  "checked_at": "2026-10-16T23:32:43.188148+00:00",
+  "feed_hash": "d801e5f2e55acdf8",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 415,
+      "ok": 416,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 469,
+      "ok": 470,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 469,
+      "ok": 470,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 469,
+      "ok": 470,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 415,
+      "ok": 416,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 411,
+      "ok": 412,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 415,
+      "ok": 416,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T23:00:06.065821+00:00",
+      "last_ok": "2026-10-16T23:32:43.188648+00:00",
       "note": "",
-      "ok": 720,
+      "ok": 721,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-16T23:00:06.065520+00:00",
+  "generated_at": "2026-10-16T23:32:43.188148+00:00",
   "last_snapshot_date": "2026-10-16",
   "lead": {
     "accountability_questions": [
-      "क्या जल जीवन मिशन घोटाले की जाँच में एसीबी की कार्यवाही में कोई कमी रही है?",
-      "सुप्रीम कोर्ट ने जमानत के साथ किन शर्तों को लागू किया है और उनका पालन कैसे सुनिश्चित किया जाएगा?",
-      "जमानत के बाद शेष जेल अवधि के संबंध में जेल प्रशासन की क्या योजना है?"
+      "क्या जल जीवन मिशन घोटाले में एसीबी द्वारा की गई गिरफ्तारी प्रक्रिया में किसी नियामक चूक का सामना करना पड़ा?",
+      "सुप्रीम कोर्ट ने जमानत के साथ कौन‑से शर्तें लगाई हैं और उनका पालन कौन‑से विभाग को सुनिश्चित करना चाहिए?",
+      "जमानत के बाद आगे की सुनवाई में न्यायालय को कौन‑से साक्ष्य प्रस्तुत करने की आवश्यकता होगी?"
     ],
     "against_state": true,
-    "analysis": "जल जीवन मिशन (JJM) घोटाले में पूर्व मंत्री महेश जोशी को सुप्रीम कोर्ट ने जमानत प्रदान की, जिससे उन्हें पाँच महीने बाद जेल से बाहर निकलने का अवसर मिला। कई समाचार स्रोतों ने बताया कि यह राहत एसीबी द्वारा दर्ज किए गए भ्रष्टाचार मामले में मिली है। कोर्ट ने बंधक के तहत जमानत दी, जबकि मामले की जाँच जारी है। अब सवाल यह है कि इस निर्णय के बाद एसीबी की आगे की कार्यवाही और जेल में शेष अवधि कैसे तय होगी, तथा क्या इस जमानत से अन्य अभियुक्तों पर असर पड़ेगा।",
+    "analysis": "सुप्रीम कोर्ट ने 16 अक्टूबर 2026 को महेश जोशी को जमानत प्रदान की, जिससे वह जल जीवन मिशन (JJM) घोटाले में एसीबी द्वारा दर्ज़ किए गए आरोपों से अस्थायी राहत पा रहे हैं, रिपोर्ट के मुताबिक। कई समाचार स्रोतों ने बताया कि जमानत के बाद जोशी को पाँच महीने बाद जेल से बाहर आने की अनुमति होगी। यह निर्णय एसीबी के केस में मिली बड़ी राहत के रूप में देखा जा रहा है, जबकि जज ने प्री‑ट्रायल डिटेंशन की अवधि को लेकर सुप्रीम कोर्ट के दिशा‑निर्देशों का हवाला दिया। अब सवाल यह है कि इस जमानत के बाद आगे की सुनवाई में कौन‑सी प्रक्रियात्मक कदम उठाए जाएंगे और क्या यह निर्णय अन्य भ्रष्टाचार मामलों में समान प्री‑ट्रायल डिटेंशन की समीक्षा को प्रेरित करेगा, रिपोर्ट के अनुसार।",
     "beat": "corruption",
     "developments": [
       {
@@ -307,7 +307,7 @@
         "date_label": "16 अक्टूबर, दोपहर 4:41 बजे",
         "key": "49739cd41309",
         "source_hi": "",
-        "text": "रिपोर्ट में बताया गया कि जोशी को पाँच महीने बाद जेल से बाहर आने की अनुमति होगी।"
+        "text": "रिपोर्ट में बताया गया कि जोशी को पाँच महीने बाद जेल से बाहर आने की अनुमति होगी"
       },
       {
         "at": "2026-10-16T11:11:23+00:00",
@@ -335,7 +335,7 @@
         "date_label": "16 अक्टूबर, दोपहर 12:50 बजे",
         "key": "5e206a6c32a4",
         "source_hi": "ईटीवी भारत",
-        "text": "ईटीवी भारत ने जमानत के विवरण को प्रकाशित किया।"
+        "text": "ईटीवी भारत ने जमानत के विवरण को प्रकाशित किया"
       },
       {
         "at": "2026-10-16T07:15:00+00:00",
@@ -353,43 +353,26 @@
       }
     ],
     "general": false,
-    "headline": "सुप्रीम कोर्ट ने जल जीवन मिशन घोटाले में पूर्व मंत्री महेश जोशी को जमानत दी, एसीबी केस में राहत",
+    "headline": "सुप्रीम कोर्ट ने जल जीवन मिशन घोटाले में पूर्व मंत्री महेश जोशी को जमानत दी, जेल से बाहर आने की राह खुली",
     "id": "78e065b08241",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          10,
-          11
-        ],
-        "text": "सुप्रीम कोर्ट ने महेश जोशी को जमानत दी"
-      },
-      {
-        "evidence_ids": [
-          2,
-          3,
-          5,
-          7
-        ],
-        "text": "जमानत के बाद जोशी पाँच महीने बाद जेल से बाहर आएंगे"
-      },
-      {
-        "evidence_ids": [
           0
         ],
-        "text": "जेल में शेष अवधि एसीबी के जल जीवन मिशन घोटाले के मामले में है"
+        "text": "सुप्रीम कोर्ट ने महेश जोशी को जमानत जारी की"
       },
       {
         "evidence_ids": [
-          0
+          2
         ],
-        "text": "जमानत के समय कोर्ट ने बंधक की शर्तें लगाई"
+        "text": "जमानत के बाद जोशी को पाँच महीने बाद जेल से बाहर आने की अनुमति दी गई"
+      },
+      {
+        "evidence_ids": [
+          5
+        ],
+        "text": "एसीबी ने जल जीवन मिशन घोटाले में जोशी को गिरफ्तार किया था"
       }
     ],
     "newest_evidence_at": "2026-10-16T17:09:00+00:00",
@@ -397,28 +380,42 @@
     "sources": [
       {
         "outlet": "",
-        "summary": "सुप्रीम कोर्ट ने महेश जोशी को जमानत दी, एसीबी केस में राहत मिली",
+        "summary": "भास्करहिंदी ने बताया कि सुप्रीम कोर्ट ने महेश जोशी को जमानत दी, जिससे वह जेल से बाहर निकल सकते हैं।",
         "title": "जल जीवन मिशन घोटाला पूर्व मंत्री महेश जोशी को सुप्रीम कोर्ट से जमानत, एसीबी केस में मिली बड़ी राहत",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPMWNPYmhZbjlxMk9DNVBpU1VPUUNoWlVJOGdkREhBSDlPcFJldXo5anFaVjFvM21GNjNnYTY3NnhoYTFoZHBJYmhNbTFfWHVZeFo1NnlveE94dkp6UURFR05qZVRlX1duSVgzN1g3ZjZvMDVvRGFhUmsweFVycF8yR1NjLWxaejVwVTBmYnA0SHNwSnJUUzhLT0VMS3VWSHFJVGVWOFZSMGEzSlZpTzVzNmhZSHJIeUx4czFoYW1PVWRQc013NkdRNXctbDNvZlFwUXpvVlA2ODJ3VlB1Zk40VVpR?oc=5",
         "when": "16 अक्टूबर, रात 10:39 बजे"
       },
       {
         "outlet": "",
-        "summary": "हिंदुस्तान ने जमानत की खबर प्रकाशित की",
+        "summary": "हिंदुस्तान ने जमानत की खबर को संक्षेप में रिपोर्ट किया।",
         "title": "राजस्थान के पूर्व मंत्री महेश जोशी को जमानत",
         "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOMFRFc1V6cFBSR1l5end4cnpNOWd5dmtGY1NtdW1JZ0VmX3VIampkbnBjbklHMUFIUXQ0REI5ZFREUmVtWFU3b3A1RnlRT0dCOUp1R050UjVyRHFuM3BPcDkxVkRLZmNxaVNiNjNsVFhLUEttMVVUUVBULXB6VHlvVGNiQVJvQWNUWE1jTW5TdWN1QUx0M2ZBcGY4cUxHQVVZNHkydFNVOEdhMkJLNXhTN2RHMG5MMjBPSEpRcHg1eWpUSWlyWDkzOTRBcEl6OVUxR1VHN0JjZ3Z3R2FPWkFwR0RaYTJUZVk1TV9IOXJjcHhidFJRcHljeVdlSXlpd9IBgwJBVV95cUxOM0tjODZQaDc5eE5tcVdLZmF3M01hTzJDTTRyRXhMSmdobnBnWkhJcWxXa1VvUjhTUkRBZlUxRDlyeWxHSkotaHhjbVVsU0ZyZFlVZjJRVU1uVjJNMjZxbjVER0xPOEpOaElIUjhfTU5EZlVIRXQtVzN6QkxsQjd6RkQtSXlfUklCWU9wNEVUX3BMOEI5UFQ5SVdOMzRaQktPb1BsU1FYR29uSEVFLXdpVkx5N0s2LWhCN2dLNURNQkU1VnotZC1JaEtXQkloZFFsXzFJOHNWbmV1UXdvZ3VOWEw5WVk4dmlhWkdQS0ZrOWRfRzNaUmdtVEVaU1BuRDhnZ25Z?oc=5",
         "when": "16 अक्टूबर, रात 9:32 बजे"
       },
       {
         "outlet": "",
-        "summary": "जमानत के बाद जोशी पाँच महीने बाद जेल से बाहर आएंगे",
+        "summary": "रियली भारत ने जमानत के बाद पाँच महीने बाद जेल रिहाई की संभावना बताई।",
         "title": "जेजेएम घोटाला: पूर्व मंत्री महेश जोशी को सुप्रीम कोर्ट से मिली जमानत, 5 महीने बाद जेल से आएंगे बाहर",
         "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxQU3l0bW1ZR05YY0llSGU3T0U2cmxlRW5MejdFY09LSE54RHBhczRDQzlpVHdCTjRtcnVEblRNX2dleXFHVHQ1TkNHUXY5Vkt2aXVBYnNBb19kTklsS0tQb1NIMDFzQWFfZ3I1dVhEdG9sek5DRDQ1enBmbzlKdUZpYk9WRHdOaUtEQVRKN3ZhVVlCZEc4dmVTekd1V1dlVHUzUURuX2c5LVVtWHlLU2VjNWR3emFOZHJmWUIwSHBJSWstMDdZTnZDblpSd0E1c0ZESEQ3bnBsMWg0dWNiTHJ5Ulg0UkFLMGxyOE5vSmxObkFYS09Bd1BfQ2NDazk5NW1Kb092VUJwNGwzTHE5dUZNV2s5M0hpd3JqV0dLTFg0RE9waDA1b2FCem1CVE84ZGZHakw1aFZNTDVjQ0diUzZyMEVTM2c?oc=5",
         "when": "16 अक्टूबर, दोपहर 4:41 बजे"
+      },
+      {
+        "outlet": "ईटीवी भारत",
+        "summary": "",
+        "title": "ईटीवी भारत ने जमानत के विवरण को प्रकाशित किया।",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSUdFU3VmZWcyQ0xlNmc0TmFrQjdfR2JnOFNQbG9vNGN5aHdKeEZUZDFGYW9EanFEa0V5aXVkd0cyY3Vzc3RPbDJuZ3JKV2N2dzlhdnVmSmhRT3FlWTJqTmlXTDVQSUZZczZxOXNTVk9wcjV3R29WeWNRdThJenl6enU2NnV3LXdFUHFoQ2FBX0l2NXFSY0lLN3Y0QTZhQVd3TzZwM2ZtWE9xUVo5S0xUbTE1NDB3YldkZWVqbFg1dUF3NEFYMGhzUjBxUU56RVZpdkFQTE94WU5ZMkJFNmJj0gHfAUFVX3lxTE9JR0VTdWZlZzJDTGU2ZzROYWtCN19HYmc4U1Bsb280Y3lod0p4RlRkMUZhb0RqcURrRXlpdWR3RzJjdXNzdE9sMm5nckpXY3Z3OWF2dWZKaFFPcWVZMmpOaVdMNVBJRllzNnE5c1NWT3ByNXdHb1Z5Y1F1OEl6eXp6dTY2dXctd0VQcWhDYUFfSXY1cVJjSUs3djRBNmFBV3dPNnAzZm1YT3FRWjlLTFRtMTU0MHdiV2RlZWpsWDV1QXc0QVgwaHNSMHFRTnpFVml2QVBMT3hZTlkyQkU2YmM?oc=5",
+        "when": "16 अक्टूबर, दोपहर 12:50 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "खासखबर ने एसीबी द्वारा गिरफ्तारी और जमानत की जानकारी दी।",
+        "title": "जेजेएम घोटाला : पूर्व मंत्री महेश जोशी को सुप्रीम कोर्ट से मिली जमानत, एसीबी मामले में 5 महीने बाद जेल से आएंगे बाहर",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPV2g0QW1TY1E0c293amducF80TVUtSGZfVHNYT0J4bjJQN2ZRQV9JNE5DbmFaaXFjUEZjb3plZm9DVjRTY3JMWG1sODA5ZVdjd1JXb1BqOWdJVHBBOUVQRE1vRkhPaEtOcXRpcjB2M1ljbHVYWDlUUnVBZ0oteW1Rd1ZOVUVCLWRVVWtDZ3hsZUpWLUdnNGVIN2JHVDJQOEwyWG5tS0lmNDZrdnhkWC14N2JpbzdSUHFYMjBobm5VejVTVTllc2VIMTBXQmRkb1J6?oc=5",
+        "when": "16 अक्टूबर, दोपहर 12:45 बजे"
       }
     ],
     "started_at": "2026-10-16T23:00:06.065520+00:00",
-    "what_next": "आगे के कदमों में सुप्रीम कोर्ट की जमानत शर्तों की निगरानी, एसीबी की आगे की जांच रिपोर्ट और अगले सुनवाई की तिथि पर नज़र रखनी होगी।",
+    "what_next": "सुप्रीम कोर्ट की अगली सुनवाई की तिथि और जमानत के शर्तों के पालन की निगरानी पर नज़र रखनी होगी, ताकि प्रक्रिया के आगे के चरणों की स्पष्टता बनी रहे।",
     "words": [
       "bail",
       "jan",
@@ -477,7 +474,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-16T23:00:06.065520+00:00",
+    "fetched_at": "2026-10-16T23:32:43.188148+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -496,27 +493,27 @@
     {
       "outlet": "राजस्थान पत्रिका",
       "summary": "",
-      "title": "चूरू जिले में हत्यारोपी पिता के खिलाफ कठोर कार्रवाई की मांग",
+      "title": "चूरू जिले में ग्रामीणों ने हत्यारोपी पिता के खिलाफ कड़ी कार्रवाई की मांग की।",
       "url": "https://www.patrika.com/churu-news/churu-changoi-son-bahu-murder-accused-father-ramchandra-jat-demand-hanging-20989706",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "स्कूल में छत गिरने से बच्चों को चोट, राष्ट्रीय मानवाधिकार आयोग ने हस्तक्षेप किया",
+      "title": "स्कूल की छत गिरने से बच्चों को चोटें आईं, राष्ट्रीय मानवाधिकार आयोग ने हस्तक्षेप किया।",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSFptNi1PSzRNS0lDbFZWZmtEa2lOMFpGazI4UnJFUTZGXzRGZTZGMUUwUnNaQnZQOUN5YkxOZnBHbUpkQWpiTkpCcUVFY29vX2R0MW9BS0ctcjJwcDhDS3ZEWThWVkF2V2IyZzZuME5oSEt6VjRjREZxNWFsTkJzcTdJay1PWGp0NjNkUzM3bTRzYVJzcER3M3Fn0gGaAUFVX3lxTE9IWm02LU9LNE1LSUNsVlZma0RraU4wWkZrMjhSckVRNkZfNEZlNkYxRTBSc1pCdlA5Q3liTE5mcEdtSmRBamJOSkJxRUVjb29fZHQxb0FLRy1yMnBwOENLdkRZOFZWQXZXYjJnNm4wTmhIS3pWNGNERnE1YWxOQnNxN0lrLU9YanQ2M2RTMzdtNHNhUnNwRHczcWc?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "बेड की कमी से मरीज की मौत, परिवार ने लापरवाही का आरोप लगाया",
+      "summary": "एक सरकारी अस्पताल में बेड की कमी के कारण मरीज की मृत्यु हुई, परिवार ने लापरवाही का आरोप लगाया।",
       "title": "सरकारी अस्पताल में बेड नहीं मिलने से मरीज की मौत: परिजनों ने इलाज में लापरवाही का आरोप लगाया; जांच के लिए 3...",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOU1ZGUnBMaEp3ZjJlWTRRdXVZd243c09CVy1XeDh6b0l0Ty10VnpFbV9UdU10RmpTOThKYjBtWkVTWVFFeFNGcXhXUHBha1JoanhVS1k2N3pPQ041ZnNtZ0IxVWlyakR6NlN5ZnBQLWd4ckswREZKd085M3JxaG9hV3ZKV3oyQjFjZkpCMnI2QlQ0NmVKcjlIdHZFZmN0aWZpZVlhd1ZtYWt4VU5lY2xYeGVaRWdRMmcwUTJRUnluRkVzWW1zeVV2ZS1MWTA4azlxSk5z0gHYAUFVX3lxTE5FbjNtZE5KaU8ybmxvX2RHbzlySlhKdkVIM295TkZNU1FJRW5ScTlUOWVjWmhqTklBZzZOdGh0UU1xaEFMSXFva0JOUnBGdkNqNWVZQkpnb3ZCc0JfZzJ0OUZteGpaSXV0MUdIN3dtcGsyNVV3X2NRdU54N21SY21LNjFDUzYwUUgxWlBMbGVpLXhQZ2NFbDdqWHgxejFxWUxES0NzN3JMRWtlYm5sWkpnXzZtdVhUc3dJdzRZVHhubm5VVm8ydGFHZXdkVFpMS1VIbkg4M0REVQ?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "जयपुर प्रशासन ने चुनावी ड्यूटी में लापरवाही के कारण वेतनवृद्धि रोक दी",
+      "summary": "जयपुर प्रशासन ने चुनावी ड्यूटी में लापरवाही के कारण दो कर्मचारियों की वेतनवृद्धि रोक दी।",
       "title": "चुनावी ड्यूटी में लापरवाही पर जयपुर प्रशासन सख्त, दो कर्मचारियों की दो साल की वेतनवृद्धि रोकी",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kN0JMUUg5R3J1WE95cV9ZRE5uMkI2V29jWTJIamF4RE1iVVZyRkMwY1FNcFhqeVdwa1NHOV9BN3Zxc0RmZzdVazdYTjVKUlpLenR4VFBEY0lIM25waTdnRGNWVXphM0NTRlRJWU9UVEQ5NFE?oc=5",
       "when": ""
@@ -524,6 +521,32 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-16T23:32:43.188148+00:00",
+      "calls": 5,
+      "lead": "सुप्रीम कोर्ट ने जल जीवन मिशन घोटाले में पूर्व मंत्री महेश जोशी को जमानत दी, जेल से बाहर…",
+      "lead_id": "78e065b08241",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “सुप्रीम कोर्ट ने 16 अक्टूबर 2026 को महेश जोशी को जमानत प्रदान की, जिससे वह जल जीवन मिशन (JJM) घोटाले में एसीबी द्वारा…”",
+          "sentence": "सुप्रीम कोर्ट ने 16 अक्टूबर 2026 को महेश जोशी को जमानत प्रदान की, जिससे वह जल जीवन मिशन (JJM) घोटाले में एसीबी द्वारा दर्ज़ किए गए आरोपों से अस्थायी राहत पा रहे हैं।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 234,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.5,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "जल जीवन मिशन घोटाला पूर्व मंत्री महेश जोशी को सुप्रीम कोर्ट से जमानत, एसीबी केस में मिली…"
+      ]
+    },
     {
       "at": "2026-10-16T23:00:06.065520+00:00",
       "calls": 3,
@@ -1681,26 +1704,6 @@
       "tried": [
         "परिजनों का आरोप पुलिस ने थाने में पीटा: युवक की मौत की जांच मानवाधिकार आयोग खुद करेगा"
       ]
-    },
-    {
-      "at": "2026-10-11T20:33:24.344145+00:00",
-      "calls": 3,
-      "lead": "नरेना थाने में RSS प्रचारक पर मारपीट, छह पुलिसकर्मी निलंबित – जवाबदेही पर सवाल",
-      "lead_id": "1c95e316539c",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 83,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 0.3,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "RSS जिला प्रचारक से मारपीट, 6 पुलिसकर्मी निलंबित: नरेना थाने में हुई घटना, कार्यकर्ताओं…"
-      ]
     }
   ],
   "schema": 1,
@@ -1936,6 +1939,7 @@
     "10c1061548b6": "2026-10-13T15:54:56.208013+00:00",
     "10dcaf63a6a9": "2026-10-15T12:04:42.436811+00:00",
     "10e273e7a1c1": "2026-10-10T13:36:29.222045+00:00",
+    "10f0726570b1": "2026-10-16T23:32:43.188148+00:00",
     "1102c2907d95": "2026-10-16T01:17:42.485644+00:00",
     "11299c68bdf6": "2026-10-10T07:01:41.435691+00:00",
     "112ae61b38ac": "2026-10-13T00:35:01.808324+00:00",
@@ -3361,6 +3365,7 @@
     "78bfa3c6ca2a": "2026-10-16T16:56:12.909409+00:00",
     "78cc996964ad": "2026-10-11T15:37:03.399667+00:00",
     "78ce49576cac": "2026-10-16T11:53:09.740958+00:00",
+    "78d4c4051389": "2026-10-16T23:32:43.188148+00:00",
     "78f0c6d7d61a": "2026-10-10T18:32:01.006855+00:00",
     "78f487d98364": "2026-10-15T18:14:57.182454+00:00",
     "78fb120562ca": "2026-10-14T07:32:03.385712+00:00",

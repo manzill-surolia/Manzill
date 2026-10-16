@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-16T01:17:42.485644+00:00",
-  "feed_hash": "73e81ef938e493a7",
+  "checked_at": "2026-10-16T01:38:30.953556+00:00",
+  "feed_hash": "393355c7559dc8ff",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 405,
+      "ok": 406,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 459,
+      "ok": 460,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 459,
+      "ok": 460,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 459,
+      "ok": 460,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 405,
+      "ok": 406,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 401,
+      "ok": 402,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 405,
+      "ok": 406,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-16T01:17:42.486162+00:00",
+      "last_ok": "2026-10-16T01:38:30.953943+00:00",
       "note": "",
-      "ok": 710,
+      "ok": 711,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-16T01:17:42.485644+00:00",
+  "generated_at": "2026-10-16T01:38:30.953556+00:00",
   "last_snapshot_date": "2026-10-15",
   "lead": {
     "accountability_questions": [
-      "हाईकोर्ट के आदेश के बाद एसीबी को एफआईआर दर्ज करने का निर्देश कब दिया जाएगा?",
-      "क्या पुलिस आयुक्तालय इस मामले में एसीबी की कार्यवाही की जांच करेगा?",
-      "नगर निगम या संबंधित विभाग इस भ्रष्टाचार के मामलों में निगरानी कैसे करेंगे?"
+      "क्या एसीबी ने एफआईआर न दर्ज करने के अपने निर्णय का औचित्य न्यायिक समीक्षा के सामने प्रस्तुत किया है?",
+      "हाईकोर्ट के आदेश के बाद एसीबी को किस विभागीय या प्रशासनिक निकाय द्वारा निरीक्षण किया जाएगा?",
+      "क्या पुलिस आयुक्तालय को एसीबी की कार्यवाही में संभावित दुरुपयोग की जांच करने का अधिकार है?"
     ],
     "against_state": true,
-    "analysis": "हाईकोर्ट ने एसीबी द्वारा भ्रष्टाचार की पुष्टि के बाद भी एफआईआर दर्ज न करने को गंभीर त्रुटि बताया। कोर्ट ने कहा कि यह कदम आरोपियों को बचाने का प्रयास है और प्रशासनिक जवाबदेही को कमजोर करता है। एसीबी ने इस पर टिप्पणी नहीं की, जबकि पीड़ित पक्ष ने तुरंत न्याय की मांग की। अब मामला न्यायालय में आगे बढ़ेगा, जहाँ कोर्ट को यह तय करना होगा कि क्या एसीबी के कार्यों में दुरुपयोग हुआ है और क्या अनुशासनात्मक कार्रवाई की जानी चाहिए।",
+    "analysis": "हाईकोर्ट ने 16 अक्टूबर को एसीबी द्वारा भ्रष्टाचार की पुष्टि के बाद भी एफआईआर दर्ज न करने की टिप्पणी की, जिससे संस्थागत जवाबदेही पर गंभीर सवाल उठे हैं। एसीबी ने आरोपियों को बचाने का प्रयास किया, यह आरोप हाईकोर्ट ने उजागर किया, परन्तु एसीबी ने इस कदम का कारण स्पष्ट नहीं किया। अब यह मुद्दा न्यायिक निरीक्षण और एसीबी की कार्यप्रणाली की पारदर्शिता के बीच फँस गया है, जहाँ आगे की जाँच और संभावित आदेशों की प्रतीक्षा है।",
     "beat": "corruption",
     "developments": [
       {
@@ -315,29 +315,56 @@
         "key": "76618de58dff",
         "source_hi": "दैनिक भास्कर",
         "text": "एसीबी ने एफआईआर न दर्ज करने के कारण स्पष्ट नहीं किया।"
+      },
+      {
+        "at": "2026-10-16T00:00:00+00:00",
+        "date_label": "16 अक्टूबर, सुबह 5:30 बजे",
+        "key": "1a58b6f9effd",
+        "source_hi": "दैनिक भास्कर",
+        "text": "एसीबी ने एफआईआर न दर्ज करने के कारण का कोई स्पष्टीकरण नहीं दिया।"
+      },
+      {
+        "at": "2026-10-16T00:00:00+00:00",
+        "date_label": "16 अक्टूबर, सुबह 5:30 बजे",
+        "key": "3844b09e97f3",
+        "source_hi": "दैनिक भास्कर",
+        "text": "हाईकोर्ट ने एसीबी की कार्रवाई को गंभीर मानते हुए टिप्पणी जारी की।"
+      },
+      {
+        "at": "2026-10-16T00:00:00+00:00",
+        "date_label": "16 अक्टूबर, सुबह 5:30 बजे",
+        "key": "149293c22be2",
+        "source_hi": "दैनिक भास्कर",
+        "text": "भ्रष्टाचार की पुष्टि एसीबी द्वारा की गई, पर एफआईआर नहीं दर्ज हुई।"
       }
     ],
     "general": false,
-    "headline": "हाईकोर्ट ने एसीबी की कार्रवाई पर सवाल उठाए, एफआईआर न दर्ज करने की गंभीरता उजागर",
+    "headline": "हाईकोर्ट ने एसीबी की एफआईआर न दर्ज करने की गंभीरता पर सवाल उठाए, भ्रष्टाचार में बचाव का आरोप",
     "id": "92a25bfcf2d1",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "भ्रष्टाचार की पुष्टि के बाद भी एफआईआर दर्ज नहीं किया गया।"
+        "text": "हाईकोर्ट ने एसीबी की कार्रवाई पर टिप्पणी जारी की।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "हाईकोर्ट ने इसे गंभीर त्रुटि बताया।"
+        "text": "भ्रष्टाचार की पुष्टि एसीबी द्वारा की गई थी।"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "एसीबी पर आरोपियों को बचाने का प्रयास करने का आरोप लगाया गया।"
+        "text": "एसीबी ने एफआईआर न दर्ज करने के कारण स्पष्ट नहीं किया।"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "हाईकोर्ट ने एफआईआर न दर्ज करना गंभीर बताया और एसीबी को आरोपियों को बचाने का प्रयास करने का आरोप लगाया।"
       }
     ],
     "newest_evidence_at": "2026-10-16T00:00:00+00:00",
@@ -345,14 +372,14 @@
     "sources": [
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "हाईकोर्ट ने एसीबी की कार्रवाई की आलोचना की, एफआईआर न दर्ज करने को गंभीर त्रुटि बताया और आरोपियों को बचाने का इरादा संकेत किया।",
+        "summary": "",
         "title": "भ्रष्टाचार की पुष्टि के बाद भी एफआईआर दर्ज नहीं करना गंभीर, एसीबी ने आरोपियों को बचाने का प्रयास किया : हाईकोर्ट",
         "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQjV6bjdCSmVqaXY0UEhmbnVBN1BTLUNWMmFiZXJwWXVUNy1YQlhHcmxnMFZVUkliYWlDOWpuQ3pGd0dmczFzZXpGbmRWSlpHV1ptRjhrUkhOc3F0aVRteGFncWdJR1NhVUJXUmNzZTNnTmFpSWJUVnN6SFljeHE1b3RkWUx5STExOFNvVXBCQnZOVGlTZmtJS05IWHRqTHRuTkVPYXpKdDlXMW1WemVLSXhnTXNRaUJrZi1oVnVtcWpSS21mSHhNUUNqSXNiUTJKS3VkMWZxVWp0STJfelBEWUVZWHM2OVg1bkkwMTRvSUlVOTBYRlFXSFRvNHFiNHJhRl9sNVZWWkhOVjdPdThaMWJtWdIBmAJBVV95cUxNNF9veTluQ2pjU2hKdVM3TjFUNDJPa1UtZk1KVEo1MzVMSTNybThDbHZlVXNLLW9KbENjZFM3WFdYWkV0QV9OeTNJOFpTdlVXUlJrRHcybVZRRzZRMGk0UmtGNmJJSFVKaFJaMDFvVHB3S09GeWFxVlR1cERfZ3lZeUcwSmliQUdNZEY5alhUakZ3bXN0VmlCVXhwcVdjaWJ2TkZYNjRsdHM3MTFLRWFDTnJoRWFnanBjeTJOd0o5aFBNVm1qOXRHckhoTjdyWUFtNjJ6dDlUekkybmFZRVZ1MVFna05qaXdvSzVaQ1M3R3Rsa08wNnp0YlNnZk5SWFFBNXk2TTJnaFdDYnVmMmxaZnB3bTIxbkFy?oc=5",
         "when": "16 अक्टूबर, सुबह 5:30 बजे"
       }
     ],
     "started_at": "2026-10-16T01:17:42.485644+00:00",
-    "what_next": "अगले सप्ताह हाईकोर्ट की सुनवाई पर नज़र रखें, जहाँ एसीबी के खिलाफ अनुशासनात्मक कार्रवाई की संभावना तय होगी।",
+    "what_next": "हाईकोर्ट के संभावित आदेश और एसीबी की आगे की जाँच रिपोर्ट पर नज़र रखें, विशेषकर अगले दो हफ्तों में किसी सुनवाई की तिथि की घोषणा होने की संभावना है।",
     "words": [
       "acb",
       "fir",
@@ -368,7 +395,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-16T01:17:42.485644+00:00",
+    "fetched_at": "2026-10-16T01:38:30.953556+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -385,50 +412,70 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "कांस्टेबल को स्मैक तस्करी में लिप्त पाते हुए बर्खास्त किया गया, जिसमें 13.94 लाख रुपए नकद मिले।",
-      "title": "स्मैक तस्करी में लिप्त कांस्टेबल बर्खास्त, 13.94 लाख रुपए मिले थे नकद",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNbVJES0p5REFfQld0V01VQXJVZ3JfQlBmZXJMc2dQVXNZMElBbWhaaUJjc29SQkVhZkhKLU5UOHhxd0MtREg4X1pIaU1BWEl1N2tlLUVuODZ4QXpKdlo1ZGxhZG9NOWxiSU50MGlneTBPQnJMY080SFF2RUlFVXFUOFJWVTcwMFRDa3VKNDhiSmlqclVMOS1nXzlTQmM5emNnaFo2Q3hZeHgyM21tNHFNN0kzRlNRSzRzRFFlT05oZ09IOW1YcERFSnF6OVJzNEoyTm1mUlNyQmhQZU9T?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "नशा विरोधी कार्यकर्ता की हत्या के बाद स्थानीय व्यवस्था में व्यापक व्यवधान हुआ।",
-      "title": "मानसा में नशा विरोधी कार्यकर्ता की हत्या: ‘पंजाब बंद’ के दौरान बाजार और स्कूल बंद, कई जगह सड़कें जाम",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNZnIzeWRTQlpubFFmb0d2V0Z5ZVBfcThKdi1ndWVWTUVZNjVaVnpna2pTTWtDemR2cUNRRElqd3cwVjh3NlRjcWdXYUU5eEtHcl9MUXd6OHpmcDYwTUUtRHNvbWVoN2NhLUFlbUhNT2ZhYUN6SnQ5MGg4TWdONkU0MFZRRElERDNnOUZ2ay1LMzM3T3Z4RkhDOVFkZVZEcXN1RU1Gd1AwOG5scWpKM0ZCcFJZRlhRQ0U0STNBQU1MYVRjaEFEaGZ1SmM0czBVU0lsR1RYOU9qTFZuWlNyWEVKaUcxRHdIWTRT0gHuAUFVX3lxTE5NU0hYeTdBdVN1R3JuN3QtdWJLZjNqVTRoUG14MVN5UTZDdGxGcDh0R1J3ekRZbTh6ZFNJamQ2Wmw4a0RCZnlLeGVrT3RpMVhZQjNKelRvZC1MQW5QRV9KYXhLdjVkY2JNVmU3a0l2ZGI4ZnllSEc2YnpWQmQzcmNaNk5CRHg2b0pvT1dxa1R3TTdQZTBEbW1JNlFfbkVhMFdMTVNyOF82T2RRcVFlRDRSSVV0ZGsyRl9obWRwSHZocElydjliLU1malZsa2M4Z3dCcl81dnM0b21oYlhSNUhEMlY4RTR2YXZ4bHJTMkE?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "दैनिक भास्कर",
-      "summary": "संघ प्रचारक पर पुलिस द्वारा अत्याचार के बाद 6 पुलिसकर्मियों को निलंबित किया गया।",
+      "summary": "",
       "title": "संघ प्रचारक को थाने में बेहोश होने तक पीटा: एसएचओ सहित 6 पुलिसकर्मी सस्पेंड; कपड़े उतरवाकर मारपीट, थाने का 6 घ...",
       "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNUEZjdDBHajNPNjV4TUdRVExMZVFlaVQyRDI1dGNDNzFzQ3dscnM1NHIxWW9DUGNFNzRubHhQaWRVekpmTlRNek52dTh0ZUdqb3QydTZBeFI4OWF4bzVrMm9ISXE1ZUdTOWthRVd1YmRmZzVxbmMxNWFNY1FVZjduREowSTM2YW5lLWJXeF9xb0JPRXM1emJLTzBnWnYtUFlXTXdfXzc3WHF5d3MyeFRyMEZQbDJ4a2FQdzJQczVLWnJsaHNDczYxSGRZdVYwUVluMVHSAdcBQVVfeXFMT2FfdF8tZk5KR29ESHRWWDUxLUFBMXlaTDZBN1A0NkpQZWlwY0JjZ1BoMEo0ci1wcW1zRFp0cnRhME5SZThyZlg0cThNMHZPVm1zYjB3ZTF6WXpBVkI5VXZyZ0hhTjB2N2Y3dG83Zi1wMkxQLXo4Smh1X1dOWi1zUVN1WlNscnY2c05fUWVqMkdxbjJZMm5tWnBpb3cyLUtvTk9YTmRFVUxYR2txYzMyYm1oNEN6ZERhVk5fVWJUM0tWR2NpS1FxcVhoZjB6cVdKY0FhLWh2TEk?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "पंचायत चुनाव के पहले चरण में 13 प्रत्याशी बिना विरोध के जीत हासिल कर चुके हैं।",
+      "summary": "",
       "title": "पंचायत चुनाव के पहले चरण में 13 प्रत्याशी निर्विरोध निर्वाचित",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNS2JPbjBaVzAwdC1WdGV1cG03YlYyZ09UTkh4a0RFMFl0bUpDem9XV00wWWhzcVdhblo1TjVPUVBGc0haTVQ0YzIwWVhrVWs5Rnp5TWtyTGJiTFhMQWs0MUEzOGlsa1VGV056cnRpQUE4MVFOYlZnY3lPdEtkYmExUG82MGx1cjE0M0dSRkE5T3pZM09fdVNuT0x6UG9pMTRfTTdUQUxGaGQ4UWd5aGFzanktYlNFdXU5TEt1VkhsS205OFQwbTNQWkhHbWhGWmRoaDQtUnNFbFZnZkNU0gHiAUFVX3lxTE1aN1Y1TTFvRlBRNUx0ZDI1aDR4djJZT1ZzcGtzYlRPZFRVTVEzYkpaNWFiWWNHQ2U4TEJ3dWZXWVkwTEI2cWpTZjRmUGtKcXJOZGFKNzE1LXdjSWJSYzh0NWE2QnhMMmoyNXY5WFhack9rdGJ3OW81a1FUNzVmM0dDaS1SVWtyNjUyZVA5dnFNOUJ3SkFLV2xzV2tzRTY1M3FNNzJ2SUJtZDg1UGJYU2c3RmREbFU4eFRJWVJ4bHBHbzEtZWRGVnNpc0JPamFyN3lzcUZrcG5LRWxSdjhiaDhzY0E?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "आईएएस रोहित सिसोनिया को रायसेन कलेक्टर नियुक्त करने के बाद राजनीतिक विवाद उत्पन्न हुआ।",
-      "title": "जिस पर भागीरथपुरा कांड में थे लापरवाही के आरोप, उस आईएएस रोहित सिसोनिया को बनाया रायसेन कलेक्टर, कांग्रेस हमलावर",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQUDd5NGJ0Y0R1b0oySkREa0hqNzNvWlBXUHk1d3d2b0VpZ3hNazF2RXhYUE81YWxSY0g4YVFBZG42dmNYdGtsbTdfRTV2a3kwTjgwdFpvUGJKaldubHFnVkVRZkFfWlZnVmVkbWxTSEYySUZ2ZU1fWWNWdHVXTlNwanpKZVE3dkRPdlFFOURyYVB2TWdEbkdkcTFTamEtcjNOMGVHWEtuaUZwR0ZIcHdibV9xNWlyWUEwNlpKeDAzYUlTdVBVY2NZNDVWSHk5VzjSAdQBQVVfeXFMTklYZ0p1Tm9WYjE4U0pZb0I2andLb0JrN1o4djlmQUt4dDBRazBDYmZxNElHSDMtaGNmWmNuVjhUVHZ6dnpqSEpVUHB1MUNEdDk1Uk1PYlhZcldjaS1felZBeGZETk8tbWh6NWk3QVhNUnU4ZV9CMmhfRjl1QWR5amtaV0dodGRNU0wzUElCMWZQeEwzVUJzZzVvTHZXYk1NN2U4OFd0S1J5d1l3cHJRQzJwdFpLUE5aSW5DZ3BGb0ZZU0J2T2RndGVMLXdmS0NNUUFhczk?oc=5",
+      "outlet": "नवभारत टाइम्स",
+      "summary": "",
+      "title": "राजस्थान पंचायत चुनाव 2026: जिला परिषद और पंचायत समिति के फाइनल प्रत्याशियों की लिस्ट, जानें अब कितने मैदान में",
+      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxObFB6Mi1jQnNROVhNNlpVSE04ME5IQU9ZeG5kUkJ6d1JjYnMtMlUtVnVNU3pSRGl0eE1oZ3FlQ05xUXdmUERyMEZoMU5LVm9hN2xPMi0xcFNrb3NmMVBreTlJbzA3a2w2Z0c1ckRySEFHYk5sNkxXdjl2ZmtHVTVDNkJ2OFhST2REZ2h3cFhJYU1DUWJINTNaZ2xyYW5ScE1VV1VsN0lKQmF4SGExd2g2VTdPeGNzTnFSUEFOY1I5RTJXM2dWd3F6T3E4NDBOSnV4MEJiZ19SZFVOUXh6VHlJYkdMek13MnpvWEZCQTZVcTJ5cTFwSEZZUklXVlAyc2RRbU91QmI5UUowZzdJZ3ZPQ3hGOU9QcFRZbFdWMmFTVUp1YknSAagCQVVfeXFMUDV1M0RHUUFSVFpOVDV2WUFZbXFJQU10OV9wZUdnSmxVQ0dqOHlNUmp0Y3paazNPekpzWW45Q2xPZF9WV0N6NDEwT3VubEhkYXF4bks4OVpVY0p4LVZZU003MEZYaUpTVEpxWGxjWjk5R3FoOTR6ZUlaclFtNU1WbzNteUE2bkU3OTU4Qk9ZQldfMy0yYmhBZkZudzZyTFlWaGdGR19DWjFDbExBV2p3WjNmNzdwc1RKNGs1ZEtlbVF4Y1NTWFNFdElQSXF6UDVzUFQ3Qlg4LXVaRmxIWWJCTzRFdlhtd0hIbTNlb0VYYi1KejEtbUNTNmJ3aVlFMTFISmpqeXlUcFdMelpPVzl4OWRtZ2RCSWtQM0ZBVG4tYVlXeFloUFhFbTU?oc=5",
       "when": ""
     },
     {
-      "outlet": "नवभारत टाइम्स",
-      "summary": "राजस्थान पंचायत चुनाव 2026 के लिए फाइनल प्रत्याशियों की सूची जारी हुई।",
-      "title": "राजस्थान पंचायत चुनाव 2026: जिला परिषद और पंचायत समिति के फाइनल प्रत्याशियों की लिस्ट, जानें अब कितने मैदान में",
-      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxObFB6Mi1jQnNROVhNNlpVSE04ME5IQU9ZeG5kUkJ6d1JjYnMtMlUtVnVNU3pSRGl0eE1oZ3FlQ05xUXdmUERyMEZoMU5LVm9hN2xPMi0xcFNrb3NmMVBreTlJbzA3a2w2Z0c1ckRySEFHYk5sNkxXdjl2ZmtHVTVDNkJ2OFhST2REZ2h3cFhJYU1DUWJINTNaZ2xyYW5ScE1VV1VsN0lKQmF4SGExd2g2VTdPeGNzTnFSUEFOY1I5RTJXM2dWd3F6T3E4NDBOSnV4MEJiZ19SZFVOUXh6VHlJYkdMek13MnpvWEZCQTZVcTJ5cTFwSEZZUklXVlAyc2RRbU91QmI5UUowZzdJZ3ZPQ3hGOU9QcFRZbFdWMmFTVUp1YknSAagCQVVfeXFMUDV1M0RHUUFSVFpOVDV2WUFZbXFJQU10OV9wZUdnSmxVQ0dqOHlNUmp0Y3paazNPekpzWW45Q2xPZF9WV0N6NDEwT3VubEhkYXF4bks4OVpVY0p4LVZZU003MEZYaUpTVEpxWGxjWjk5R3FoOTR6ZUlaclFtNU1WbzNteUE2bkU3OTU4Qk9ZQldfMy0yYmhBZkZudzZyTFlWaGdGR19DWjFDbExBV2p3WjNmNzdwc1RKNGs1ZEtlbVF4Y1NTWFNFdElQSXF6UDVzUFQ3Qlg4LXVaRmxIWWJCTzRFdlhtd0hIbTNlb0VYYi1KejEtbUNTNmJ3aVlFMTFISmpqeXlUcFdMelpPVzl4OWRtZ2RCSWtQM0ZBVG4tYVlXeFloUFhFbTU?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "",
+      "title": "नेरचौक में अधूरे पशु अस्पताल भवन पर ‌भाजपा का प्रदर्शन: जयराम सरकार में शुरू हुआ काम पूरा नहीं हुआ; कांग्रेस...",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONlJUY0l1OXVTUm1za1J4aDRmN3BvOGwwNVNFSkxBbmdzdXdDUUw3eWQ0UmR0dTJ6YnVET1d4TlhFcld5U0VMcERKeFpINXhHUUFDWDhMenZSMkJ3ZlB5cVVzamItTEJNOTRZeTJ6aEtmMlZ4cnJoT0h5NlNqRWVES1EtYVFvdy1ya0dicXVlWmpFNURuOE5Jdnp4QnhoaGhpSmhxOXJOeFQ3eW1majBHU2FLR3FGLWlwZU5fbjVURjZoa1dP0gHKAUFVX3lxTE1KYkJPWXZoSThwd2IxZWl2ZVl1aVlKSWYwWGF2VkRxRldEQWtGcHVSRFpOUkp5Z21fSFdxOE9PUXhvVEhIX1hjU0FEVWtxdEhYSjhLRHJkUVM1NXhqUzh6aE9nMXJFS0hJeEtWaG9aRnBvUDhzMWpZSURBTkJ6aDJFemZzbWpldE03WGVoMU5UUjFuZENJN0staU51SDlxaWtFc3RaWE5WMXFudl9GZXFiUm9Rc0xKMk9ycGE2VUFrckZMSk5odE1rbEE?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "",
+      "title": "जयपुर सेंट्रल जेल में बंदियों के बीच झगड़ा: पानी की बोतल भरने से मना करने पर मारपीट, पांच दिन बाद लालकोठी थ...",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVjlyNi11SUVDUTJtQ3BRd1dVUUJsd2Q4YWFZeGkxclFucERZSlhlUUlHQU1WTWRZV3VfTG9KSy1Rb1J5NVRoVkFidVBDNkJQQ3NsaVlHeE00MXd0ckhnWV96aVlBeFdXWFlBUWxWbVlWdmFRMWxJYXhlZFNaOFlqUTk4X1ZuUkxkTTRDNWVtRU03T0Itb05HWFVJWjVQZU5KUUNMZlFDWHloRUZkMG9iRkd4YkNBX3lvUktCWmEyMjY0TU1PM1RwNUZsallDX2PSAdQBQVVfeXFMTk9neWVEamJDU2g1U0hacHlyeHVwZzJxc1V2czhXWFREQ1BDczExbXVyNk5lNHVmS3FqUEFhV2w0aTZrQmF6OE5mZ1lwbE5yMUM5QnVlVFM4MzZlY3ZRNEhTZ3NnOUJIS1dIbnZnc2h2V3dBTEY0Tk13c0pKMU1uRjhhdFBvaC1RcV9KR2hQQ1oxbTRwb0NwY05tVEJ0R3FMY0JhMnA0cXowdVlqY2tzaC13RnRURXI0X1QtSVpHTTBzd1NtZFVlcEw1dVBhWEtOT0dmZjI?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "",
+      "title": "विधानसभा: गेट पर गाड़ी स्कैन होने के बाद ही अब विधायक मंत्री को मिलेगा प्रवेश",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOTVBLdFJ4ZDY4SXo1QVJoY0ExcXZ4VUlJNjV5Y3hyaVFWdFduTnpvMjBNSDZRVTM4RGo0aEt1TkgxZS1jd0pfOEFKSGdMV2l2UGpad0lWZmdRTDZQakFhNlRNeWdTTHlvTHlQdnFsdTRZVnBLWV9MZDlIaldVdmx4bXdEMDNpMDJudkZDVnRQeVFOWDJqbEVEZ05IWm5INzlpNHVjUGpRbHhhcGlvc2hFNVNvR3JMalRCT1RRNmNTb3doZnlYcDhqLUhTdHpyN25QajdxTXRiMTRFY2JKYVRMcnF1QmRmTlRzVGt2OTJhOWFwTzlnbHNNMEFTMXhUc3Nob2x5bdIBigJBVV95cUxPbEhXLXV5Rnp6bHF1YWRSRXNjQUExNlZOdUJYQzl2ZFpCZGxlRGV2MGtQX1ZDVEZXdW94Y2FUUjlvTGE2a2FMMGgtaVVjSV9yclF5Q1ZfRTFjcHVzQVI5anR3YjRyNW9zTDI3Y29aMXZXS0dFLXJHbDM5cWl3S2tLaU9nOEdDdmdXTWVpU3hXN1V1NnFtbVZGU3hlMWhzTGp4NjV3eGU2SWpUZ05USHgwQ2sxQVc5QzFMcWFCRHhwc05fcDVRUXhtb2hLeG9ZMm8ycHlWeHdnMXh4Yl9iNjdsYTdkRjBfNmxpdy1YN0t3THUyVkhiZV9aRDQzOGZwYmJOTGVKellxLVVaZw?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-16T01:38:30.953556+00:00",
+      "calls": 3,
+      "lead": "हाईकोर्ट ने एसीबी की एफआईआर न दर्ज करने की गंभीरता पर सवाल उठाए, भ्रष्टाचार में बचाव का…",
+      "lead_id": "92a25bfcf2d1",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [],
+      "seconds": 95,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "भ्रष्टाचार की पुष्टि के बाद भी FIR दर्ज नहीं करना गंभीर, ACB ने आरोपियों को बचाने का…"
+      ]
+    },
     {
       "at": "2026-10-16T01:17:42.485644+00:00",
       "calls": 3,
@@ -1608,32 +1655,6 @@
       "tried": [
         "दिल्ली आंदोलन में जाने से पहले इनेलो के दो पदाधिकारी गिरफ्तार, भाजपा सरकार पर लगाए…"
       ]
-    },
-    {
-      "at": "2026-10-10T19:30:31.658611+00:00",
-      "calls": 4,
-      "lead": "जनाना अस्पताल में नवजात बच्ची की मौत, परिजनों ने लापरवाही का आरोप लगाया",
-      "lead_id": "82ab7132aab9",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “इस घटना पर विभिन्न स्रोतों ने लापरवाही के आरोपों को दोहराया है, परंतु अभी तक प्रशासनिक जांच या पुलिस रिपोर्ट उपलब्ध…”",
-          "sentence": "इस घटना पर विभिन्न स्रोतों ने लापरवाही के आरोपों को दोहराया है, परंतु अभी तक प्रशासनिक जांच या पुलिस रिपोर्ट उपलब्ध नहीं है, जिससे मामला जाँच के चरण में अटका हुआ दिख रहा है।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 158,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 1.0,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "भरतपुर के अस्पताल में नवजात बच्ची की मौत, परिजनों ने लगाया लापरवाही का आरोप"
-      ]
     }
   ],
   "schema": 1,
@@ -2101,6 +2122,7 @@
     "207fa0e9ded1": "2026-10-16T01:17:42.485644+00:00",
     "208194773c0a": "2026-10-14T13:40:18.205349+00:00",
     "20936e6d585d": "2026-10-13T19:31:24.982436+00:00",
+    "20997c4a1c0d": "2026-10-16T01:38:30.953556+00:00",
     "20aaac0079d3": "2026-10-14T18:33:45.757631+00:00",
     "20b8003c82e5": "2026-10-11T15:57:38.083325+00:00",
     "20f59eba9631": "2026-10-15T06:24:37.415533+00:00",
@@ -4438,6 +4460,7 @@
     "cf8a92699dbd": "2026-10-12T06:29:35.163203+00:00",
     "cf96a2c9d557": "2026-10-14T13:40:18.205349+00:00",
     "cf9e3d8b348e": "2026-10-09T08:57:43.438870+00:00",
+    "cf9eac2255b9": "2026-10-16T01:38:30.953556+00:00",
     "cfa9ca79064b": "2026-10-12T07:18:49.946746+00:00",
     "d00c70e22bc0": "2026-10-12T06:29:35.163203+00:00",
     "d04ecd407ed1": "2026-10-12T23:12:55.711455+00:00",
@@ -4515,6 +4538,7 @@
     "d7347122263b": "2026-10-13T03:50:38.692973+00:00",
     "d749d4802885": "2026-10-13T15:54:56.208013+00:00",
     "d74cc93132f3": "2026-10-12T07:18:49.946746+00:00",
+    "d76092ab9b66": "2026-10-16T01:38:30.953556+00:00",
     "d77944a93524": "2026-10-13T12:09:04.411126+00:00",
     "d7a1df449512": "2026-10-15T12:04:42.436811+00:00",
     "d7a9e8badd7e": "2026-10-10T13:36:29.222045+00:00",
@@ -4622,6 +4646,7 @@
     "df8046e5bbb5": "2026-10-15T17:20:08.366957+00:00",
     "df9d4862373f": "2026-10-13T19:31:24.982436+00:00",
     "dfabd325195f": "2026-10-15T06:24:37.415533+00:00",
+    "dfe7b9ef839a": "2026-10-16T01:38:30.953556+00:00",
     "e00027c54079": "2026-10-10T13:36:29.222045+00:00",
     "e010a03b78d8": "2026-10-15T17:20:08.366957+00:00",
     "e01b5ec013a0": "2026-10-15T12:04:42.436811+00:00",

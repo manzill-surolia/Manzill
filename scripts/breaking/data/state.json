@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-17T01:31:24.927255+00:00",
-  "feed_hash": "88e3643b2f2b8781",
+  "checked_at": "2026-10-17T04:19:02.206723+00:00",
+  "feed_hash": "59a82d514505fe9e",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 417,
+      "ok": 418,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 471,
+      "ok": 472,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 471,
+      "ok": 472,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 471,
+      "ok": 472,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 417,
+      "ok": 418,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 413,
+      "ok": 414,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 417,
+      "ok": 418,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T01:31:24.927707+00:00",
+      "last_ok": "2026-10-17T04:19:02.207180+00:00",
       "note": "",
-      "ok": 722,
+      "ok": 723,
       "streak": 0
     },
     "zee-raj": {
@@ -283,104 +283,159 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-17T01:31:24.927255+00:00",
+  "generated_at": "2026-10-17T04:19:02.206723+00:00",
   "last_snapshot_date": "2026-10-16",
   "lead": {
     "accountability_questions": [
-      "क्या स्वास्थ्य विभाग अस्पताल में बेड उपलब्धता की नियमित निगरानी कर रहा है?",
-      "क्या अस्पताल प्रबंधन ने बेड कमी के कारण हुई मौतों पर आधिकारिक रिपोर्ट जारी की है?",
-      "क्या जांच के आदेशों के बाद अस्पताल ने कोई सुधारात्मक कदम उठाए हैं?"
+      "क्या दिल्ली पुलिस ने अभिजीत दीपके और नेहा बोरा की हिरासत में कानूनी प्रक्रिया का पालन किया?",
+      "तिरंगा मार्च के दौरान पुलिस द्वारा की गई बड़ी कार्रवाई के लिए कौन-सा विभाग जिम्मेदार है?",
+      "हिरासत के बाद नेहा बोरा को रिहा करने की औपचारिक प्रक्रिया में कौन-से प्रोटोकॉल लागू हुए?",
+      "संसद मार्ग थाने के बाहर यूथ कांग्रेस नेताओं की गिरफ्तारी के लिए कौन-सा आदेश जारी किया गया?"
     ],
     "against_state": true,
-    "analysis": "पिछले पाँच महीनों में दो अलग‑अलग प्रसूता मामलों में अस्पताल में बेड न मिलने के कारण मौतें हुईं। परिजनों ने अस्पताल की लापरवाही और बेड उपलब्धता में कमी का आरोप लगाया, रिपोर्ट के मुताबिक। अस्पताल प्रशासन ने इस पर कोई स्पष्ट जवाब नहीं दिया, जबकि जांच के लिए आदेश जारी किए गए हैं। अब तक दो मामलों की जाँच चल रही है, परंतु अस्पताल की जिम्मेदारी और सुधारात्मक कदमों पर स्पष्टता नहीं मिली है। यह स्थिति स्वास्थ्य विभाग और अस्पताल प्रबंधन दोनों की जवाबदेही को प्रश्नांकित करती है।",
-    "beat": "negligence",
+    "analysis": "16 अक्टूबर को तिरंगा मार्च के दौरान दिल्ली पुलिस ने अभिजीत दीपके को थामने के बाद नेहा बोरा को भी हिरासत में लिया। पुलिस ने हिरासत के बाद औपचारिक प्रक्रिया पूरी कर उन्हें 17 अक्टूबर को रिहा किया। इस कार्रवाई को विभिन्न मीडिया ने लाइव कवरेज और रिपोर्ट के माध्यम से दर्ज किया है। अब इस मामले में पुलिस की कार्यवाही की वैधता और प्रक्रिया की पारदर्शिता पर सवाल उठ रहे हैं, जबकि विरोध प्रदर्शनकारियों ने इसे अत्यधिक कठोर बताया है।",
+    "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-10-17T00:00:00+00:00",
-        "date_label": "17 अक्टूबर, सुबह 5:30 बजे",
-        "key": "4e94c321ef33",
-        "source_hi": "दैनिक भास्कर",
-        "text": "परिजनों ने दो मामलों में अस्पताल की लापरवाही का सार्वजनिक रूप से आरोप लगाया"
+        "at": "2026-10-17T01:18:00+00:00",
+        "date_label": "17 अक्टूबर, सुबह 6:48 बजे",
+        "key": "c10c64225351",
+        "source_hi": "",
+        "text": "दिल्ली पुलिस ने नेहा बोरा की हिरासत की औपचारिक प्रक्रिया पूरी कर उन्हें रिहा कर दिया"
       },
       {
-        "at": "2026-10-17T00:00:00+00:00",
-        "date_label": "17 अक्टूबर, सुबह 5:30 बजे",
-        "key": "560262082884",
-        "source_hi": "दैनिक भास्कर",
-        "text": "पहले भी समान शिकायतें आई थीं, लेकिन कोई ठोस सुधार नहीं दिखा"
+        "at": "2026-10-16T13:12:00+00:00",
+        "date_label": "16 अक्टूबर, शाम 6:42 बजे",
+        "key": "02f89f1016ec",
+        "source_hi": "",
+        "text": "सेंट्रल पार्क के बाहर नेहा बोरा को हिरासत में लेकर पुलिस ने भीड़ को नियंत्रित किया"
       },
       {
-        "at": "2026-10-16T17:16:59+00:00",
-        "date_label": "16 अक्टूबर, रात 10:46 बजे",
-        "key": "b1f5a51da8f9",
-        "source_hi": "दैनिक भास्कर",
-        "text": "सरकारी अस्पताल में बेड उपलब्धता की जाँच के आदेश जारी किए गए"
+        "at": "2026-10-16T13:09:00+00:00",
+        "date_label": "16 अक्टूबर, शाम 6:39 बजे",
+        "key": "adfd6e2591ec",
+        "source_hi": "",
+        "text": "तिरंगा मार्च के दौरान प्रदर्शनकारियों ने तिरंगा लेकर दिल्ली पुलिस के खिलाफ विरोध किया"
+      },
+      {
+        "at": "2026-10-16T10:36:29+00:00",
+        "date_label": "16 अक्टूबर, दोपहर 4:06 बजे",
+        "key": "4f76732067ea",
+        "source_hi": "",
+        "text": "अभिजीत दीपके को थामने के बाद पुलिस ने तिरंगा मार्च के लिए सुरक्षा उपायों को कड़ा किया"
+      },
+      {
+        "at": "2026-10-16T04:08:47+00:00",
+        "date_label": "16 अक्टूबर, सुबह 9:38 बजे",
+        "key": "1582998a1430",
+        "source_hi": "",
+        "text": "संसद मार्ग थाने के बाहर यूथ कांग्रेस नेताओं को प्रदर्शन के दौरान गिरफ्तार किया गया"
       }
     ],
     "general": false,
-    "headline": "सरकारी अस्पताल में बेड की कमी से दो प्रसूता मौतें, परिजनों ने लापरवाही का आरोप लगाया",
-    "id": "4864e286aaa7",
+    "headline": "दिल्ली पुलिस ने तिरंगा मार्च में नेहा बोरा और अभिजीत दीपके को हिरासत में लेकर प्रक्रिया पूरी की",
+    "id": "c946932e84f1",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          4
         ],
-        "text": "पाँच माह बाद एक और प्रसूता की मौत हुई, परिजनों ने लापरवाही का आरोप लगाया"
+        "text": "तिरंगा मार्च से पहले संसद मार्ग थाने के बाहर यूथ कांग्रेस नेताओं को भी गिरफ्तार किया गया"
       },
       {
         "evidence_ids": [
-          1
+          2
         ],
-        "text": "सरकारी अस्पताल में बेड नहीं मिलने से मरीज की मौत, परिजनों ने लापरवाही का आरोप लगाया; जांच के लिए आदेश जारी"
+        "text": "अभिजीत दीपके को भी तिरंगा मार्च से पहले दिल्ली पुलिस ने हिरासत में लिया गया"
       },
       {
         "evidence_ids": [
-          1
+          2
         ],
-        "text": "जांच के लिए आदेश जारी किया गया, स्वास्थ्य विभाग के अनुसार"
+        "text": "तिरंगा मार्च के दौरान दिल्ली पुलिस ने प्रदर्शनकारियों के खिलाफ बड़ी कार्रवाई की"
       }
     ],
-    "newest_evidence_at": "2026-10-17T00:00:00+00:00",
-    "severity": 4,
+    "newest_evidence_at": "2026-10-17T01:18:00+00:00",
+    "severity": 7,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "परिजनों ने सरकारी अस्पताल में बेड न मिलने के कारण हुई प्रसूता मौत पर लापरवाही का आरोप लगाया।",
-        "title": "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई",
-        "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZTh5ZXdNdnhsSzBpbFQyN3F0eGlwMmxqbmkyXy1FbHc3cUIzci1SSk1iazB1Ry1SZ1dMY2ZzUk5zc3NjNU41aVlGOWx0TzI2YzdQWjBCdFdLc1ZRREdKaHQza2NTempvcWxXYmZhSFA1S19KUjBjTUhhRFRvREdlNnp4QUcwdnpLOHJjRWNuY2JDdGZvVUc1UXhsOEUyNElNRGVyYW9NblR1cTVNZndHdFpUTUJ6YVJYeXZQYWZydkV0d0IySmF6M0JhbENhNVdvQ2lNMzRhUkhybEFM0gHiAUFVX3lxTE9hVEdPMmNVWXJuZkZiaGFPUUwyWGxURXo3RElVOTg0ZTFFRUN3a29iOTdlUGdnaElUd3RmbWtOMjloLUpxTTc0RGFzSGFNTi1tV3cwQnVYWVAtM3g5S1VQTnhOdndTa2RPcTZ4Y1NHMUlMU2NxNEJQbV9KRVdkR0N3akpYSnoybl83cEozeHhzRVdIX1lrTnZTbDV6azgyR0NRcFBEQ1ZjMWJCQWZsZmQwOHhRSlBkZFlHUkRPQ1BEMkpvbnUyWUFwbW8zX2VMd0ZlSDk5aUdCRjVVSG9adG8yclE?oc=5",
-        "when": "17 अक्टूबर, सुबह 5:30 बजे"
+        "outlet": "",
+        "summary": "",
+        "title": "तिरंगा मार्च में हिरासत के बाद नेहा बोरा रिहा, दिल्ली पुलिस ने पूरी की औपचारिक प्रक्रिया",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBBX080ektxZHhnX3ZDSWpMVzl2cDJsaHF5ZzFkQUo1UFRaamZDUG1DaXNNS0tISUtRZElxM1VaYkR2WV9WeGlsUHdsckp5ZWZUU1I0YjZUMkJqUENWcmlBZ0Vn0gFiQVVfeXFMUEFfTzR6S3FkeGdfdkNJakxXOXZwMmxocXlnMWRBSjVQVFpqZkNQbUNpc01LS0hJS1FkSXEzVVpiRHZZX1Z4aWxQd2xySnllZlRTUjRiNlQyQmpQQ1ZyaUFnRWc?oc=5",
+        "when": "17 अक्टूबर, सुबह 6:48 बजे"
       },
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "बेड की कमी के कारण हुई मौत पर परिजनों ने लापरवाही का आरोप लगाया और जांच के आदेश जारी किए गए।",
-        "title": "सरकारी अस्पताल में बेड नहीं मिलने से मरीज की मौत: परिजनों ने इलाज में लापरवाही का आरोप लगाया; जांच के लिए 3...",
-        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOU1ZGUnBMaEp3ZjJlWTRRdXVZd243c09CVy1XeDh6b0l0Ty10VnpFbV9UdU10RmpTOThKYjBtWkVTWVFFeFNGcXhXUHBha1JoanhVS1k2N3pPQ041ZnNtZ0IxVWlyakR6NlN5ZnBQLWd4ckswREZKd085M3JxaG9hV3ZKV3oyQjFjZkpCMnI2QlQ0NmVKcjlIdHZFZmN0aWZpZVlhd1ZtYWt4VU5lY2xYeGVaRWdRMmcwUTJRUnluRkVzWW1zeVV2ZS1MWTA4azlxSk5z0gHYAUFVX3lxTE5FbjNtZE5KaU8ybmxvX2RHbzlySlhKdkVIM295TkZNU1FJRW5ScTlUOWVjWmhqTklBZzZOdGh0UU1xaEFMSXFva0JOUnBGdkNqNWVZQkpnb3ZCc0JfZzJ0OUZteGpaSXV0MUdIN3dtcGsyNVV3X2NRdU54N21SY21LNjFDUzYwUUgxWlBMbGVpLXhQZ2NFbDdqWHgxejFxWUxES0NzN3JMRWtlYm5sWkpnXzZtdVhUc3dJdzRZVHhubm5VVm8ydGFHZXdkVFpMS1VIbkg4M0REVQ?oc=5",
-        "when": "16 अक्टूबर, रात 10:46 बजे"
+        "outlet": "",
+        "summary": "तिरंगा मार्च के दौरान अभिजीत दीपके के बाद नेहा बोरा को भी पुलिस ने हिरासत में लिया।",
+        "title": "अभिजीत दिपके के बाद नेहा बोरा को दिल्ली पुलिस ने हिरासत में लिया, सेंट्रल पार्क के बाहर तिरंगा लेकर पहुंचे लोग",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMEFNQWtxWmlFWWRaWVA4T0ZOX3lnWFF0TklDWmowOWlWdTJ5TUxKLWljZURkUDZQNnJmOWhEN0xEWGd0a3g1WFBnMmh2QXEzSnNyR0F4NFM1akM5ejFmc2hpaENuMXhTRXVKQ2hVSlE3bk8xUXctQ3E5X25ONXBkOEdRX3NRR3lOQUxweHB3YmtGZ3ZYNDM4Q2o5Q0RIaWxXa0ZNQU1SMFBNTHM1UWVVWW9rZkJDc041UDB1eVVWc9IBvwFBVV95cUxQMEFNQWtxWmlFWWRaWVA4T0ZOX3lnWFF0TklDWmowOWlWdTJ5TUxKLWljZURkUDZQNnJmOWhEN0xEWGd0a3g1WFBnMmh2QXEzSnNyR0F4NFM1akM5ejFmc2hpaENuMXhTRXVKQ2hVSlE3bk8xUXctQ3E5X25ONXBkOEdRX3NRR3lOQUxweHB3YmtGZ3ZYNDM4Q2o5Q0RIaWxXa0ZNQU1SMFBNTHM1UWVVWW9rZkJDc041UDB1eVVWcw?oc=5",
+        "when": "16 अक्टूबर, शाम 6:42 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "",
+        "title": "तिरंगा मार्च के लाइव कवरेज में पुलिस की बड़ी कार्रवाई और दोनों व्यक्तियों की हिरासत दिखायी गई।",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVkp6cEhGbDF0UkMxUzB0cHBfRW5YOU1HN0xfV1R4SmFFdHhOMlRuYUNlS0tpcGJ6SDhudkxIWjBzYmUtSEVNNVIyRDJhWThaZTliUHJ4UXZ0Nk5HSEx0bEVwNzZCQmV6MXE0RWZPT3JpNVFuM1BsZGJyZHZ1WXBNQXV1bWZaVVhueVFDR2VxVWRfa3FGTHpYbzJHTXFvVVdCMU5GNU9aWnF0dG1lbFE?oc=5",
+        "when": "16 अक्टूबर, शाम 6:39 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "",
+        "title": "दिल्ली पुलिस ने अभिजीत दीपके को थामने के लिए नोटिस जारी किया और कार्रवाई की।",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaEI0TlpPYktmMG5Xam1hOFM4ODNOTTJzZGhUS3FEM2tXQ2pOTENJYnBWbm9CSUtCSlg2dVZ5blJmY2ozak9Xekp5ZGZMYWEzZ2JFWjh1VGRFM0RIUmczcG9MMkxLaktpNUp1VFRKWWg4dXY2THNuam1ZaU9GcmdvVnFNaFU2Q2QwV1NQdFk4RGpvRXJ0Xy11NnJuTHpVOTlWWWEw?oc=5",
+        "when": "16 अक्टूबर, दोपहर 4:06 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "संसद मार्ग थाने के बाहर यूथ कांग्रेस नेताओं को प्रदर्शन के दौरान गिरफ्तार किया गया।",
+        "title": "तिरंगा मार्च से पहले दिल्ली में संसद मार्ग थाने के बाहर प्रदर्शन कर रहे यूथ कांग्रेस नेताओं को लिया गया...",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZ1VOck04aTVMSEw2bVpEVFZYNWpfUV91b3lTNDV4NW1tY2lvQXdiZDN0a3hJbERGaWRFdzh6UHNMOEpWTEgzbTIwRXhHNjc0OUVmd0xkaWJiUFE5cXJheDVFX09pN0JEaEVuR1pvRFdUTGUzZENHcVNhQXMyWXJ6dDliaHJray14aEVxVkRLMkV6R2RsYU41RUplZFViRnJqQWFUUklqTGFPdk9IZnJN0gGvAUFVX3lxTE9nVU5yTThpNUxITDZtWkRUVlg1al9RX3VveVM0NXg1bW1jaW9Bd2JkM3RreElsREZpZEV3OHpQc0w4SlZMSDNtMjBFeEc2NzQ5RWZ3TGRpYmJQUTlxcmF4NUVfT2k3QkRoRW5HWm9EV1RMZTNkQ0dxU2FBczJZcnp0OWJocmtrLXhoRXFWREsyRXpHZGxhTjVFSmVkVWJGcmpBYVRSSWpMYU92T0hmck0?oc=5",
+        "when": "16 अक्टूबर, सुबह 9:38 बजे"
       }
     ],
-    "started_at": "2026-10-17T01:31:24.927255+00:00",
-    "what_next": "आगामी दो हफ्तों में स्वास्थ्य विभाग की जाँच रिपोर्ट और अस्पताल प्रबंधन की प्रतिक्रिया पर नज़र रखें।",
+    "started_at": "2026-10-17T04:19:02.206723+00:00",
+    "what_next": "अगले सप्ताह दिल्ली पुलिस की कार्यवाही पर उच्च न्यायालय की सुनवाई की तिथि देखनी होगी, तथा पुलिस आयुक्तालय से प्रक्रिया की विस्तृत रिपोर्ट की मांग करनी होगी।",
     "words": [
-      "अस्पताल",
-      "आरोप",
-      "इलाज",
-      "जांच",
-      "परिजनों",
-      "पांच",
-      "प्रसूता",
-      "बरती",
-      "बेड",
-      "मरीज",
-      "माह",
-      "मिलने",
-      "मौत",
-      "लगाया",
-      "लापरवाही",
-      "सरकारी"
+      "cjp",
+      "live",
+      "अभिजीत",
+      "एक्शन",
+      "औपचारिक",
+      "कांग्रेस",
+      "कार्रवाई",
+      "तिरंगा",
+      "थमाया",
+      "थाने",
+      "दिपके",
+      "दिल्ली",
+      "दीपके",
+      "नेताओं",
+      "नेहा",
+      "नोटिस",
+      "पहले",
+      "पहुंचे",
+      "पार्क",
+      "पुलिस",
+      "पूरी",
+      "प्रक्रिया",
+      "प्रदर्शन",
+      "बड़ी",
+      "बाहर",
+      "बोरा",
+      "मार्ग",
+      "मार्च",
+      "यूथ",
+      "रिहा",
+      "लेकर",
+      "लोग",
+      "संसद",
+      "सेंट्रल",
+      "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-17T01:31:24.927255+00:00",
+    "fetched_at": "2026-10-17T04:19:02.206723+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -397,17 +452,24 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "",
-      "title": "सुप्रीम कोर्ट ने जल जीवन मिशन टेंडर केस में बंधक रक़म के मामले में जमानत दी।",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcU8wT1hUMmxzZDB6NHdFZ1gtY005VTlmdkJ0OU13bHB3NWNVZDFESWFwLVJXR0VjWUFsWkFlcktaMzJqUTdkU1hsa2psYWk1bHJyd0pUdXZnMXRoWWV3S1JWeXZDVkNPY2xIQVo0cXRnRGc5Vk9sMGVVRHBWRWpuNl9YLUVIazFxeFpBZ1B4eGhHRGwwMElXY1k5Sy1tdkxtc1RhSUxRRVNZS2FsSmhV?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "जयपुर में बस दुर्घटना में एक महिला की मौत, कई कारें टकराई।",
+      "title": "जयपुर- रोडवेज बस ने 4-गाड़ियों को टक्कर मारी, महिला की मौत: कार का पहिया ऊपर से निकला; बस में ब्रेक के नीचे ई...",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdUxRVmhuWUFGYXRVX05BWi03X202cS1hdElVN2dLZ0hTLV9scFVsWXdzcEhZS0xSdm9RbTkyVHNXSDhyMzJ3ZmwtTnB0ZnRKTDRKNHNvWXI2Vlc4aFhqSmJBQ0JpVUpYaHU5OW1oY0tqU3ZlTTIwUWVDNUV1RlRobFhPaWx5UlI1eW1oUFJOU0FtQlplODBnZE9SWUphN19xUnJrTG5wdVYyQ3M0b2F0RlpPZUpYTlZDN2VXN3BqOGlzV1FNeFVQMTVBb9IB0AFBVV95cUxPckxuTEJxRFNyWHI5T1Z2R0xNUTlPQWlPdWt3VkhnVVVmTk9xZW93VFI2ZUQxeVZoZ3JjUzh4SjB6VTRobFlfZEtsdGtfX0lJcnJXaWNKV3g5eGVKYU5YdGpBSmdHSThCZ0RDQ1J0eUpSQkozcVZNQUozWkgta2pHMlg5OG5kdHh1dDZxNFFXdWxMX2RKYkxxVXZBcGoyWE1KMmtnVVVfMEpnVXROTm1faEdhbnZCRW9lTE5leGxleXlOcjlGUzFDZ0p3X1ZMWV9J?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
+      "outlet": "दैनिक भास्कर",
+      "summary": "प्रसूता की मौत पर परिवार ने लापरवाही का आरोप लगाया।",
+      "title": "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZTh5ZXdNdnhsSzBpbFQyN3F0eGlwMmxqbmkyXy1FbHc3cUIzci1SSk1iazB1Ry1SZ1dMY2ZzUk5zc3NjNU41aVlGOWx0TzI2YzdQWjBCdFdLc1ZRREdKaHQza2NTempvcWxXYmZhSFA1S19KUjBjTUhhRFRvREdlNnp4QUcwdnpLOHJjRWNuY2JDdGZvVUc1UXhsOEUyNElNRGVyYW9NblR1cTVNZndHdFpUTUJ6YVJYeXZQYWZydkV0d0IySmF6M0JhbENhNVdvQ2lNMzRhUkhybEFM0gHiAUFVX3lxTE9hVEdPMmNVWXJuZkZiaGFPUUwyWGxURXo3RElVOTg0ZTFFRUN3a29iOTdlUGdnaElUd3RmbWtOMjloLUpxTTc0RGFzSGFNTi1tV3cwQnVYWVAtM3g5S1VQTnhOdndTa2RPcTZ4Y1NHMUlMU2NxNEJQbV9KRVdkR0N3akpYSnoybl83cEozeHhzRVdIX1lrTnZTbDV6azgyR0NRcFBEQ1ZjMWJCQWZsZmQwOHhRSlBkZFlHUkRPQ1BEMkpvbnUyWUFwbW8zX2VMd0ZlSDk5aUdCRjVVSG9adG8yclE?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
       "summary": "",
-      "title": "सुप्रीम कोर्ट ने पूर्व मंत्री जोशी को ₹979 करोड़ जल मिशन भ्रष्टाचार केस में जमानत दी।",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/sc-grants-bail-to-ex-minister-joshi-in-979cr-jmm-corruption-case/articleshow/135003054.cms",
+      "title": "राज्य के पुलिस में अनुशासनहीनता पर मुख्यमंत्री ने कार्रवाई की।",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUm5rNjVoVW8ycFlfN0lubFBOeUZ0MWlJV2VHeV9PN1ROakNTeDJ0TlcxSmF5VmJpYkEwY1lPTmdMVlhnYi0tbkFHTVY1TGtUWG1oQ1JvYUcwZUkwUGFuYjlBVFA3UFdybFhLVFdtWTBnV1huNkpmakJlc0pmUVFZS0tHeFBDbTNLZC1GcFJZSzFMR19UZW5uYnBIbnd0TUw5RlZpYlFFYmVPeHNteFdJSDUzbjJfdUEyU08yb3pqT0Qtb3VP0gHKAUFVX3lxTE1HcXBaTkJ5SzllMkd4QzVIU29QUkduTDBxMXYzOG8xQ0R4Y1FqVjlST3c0RUxaQmVMWG5Hdm9sbV8xWFZoMzhSeXZnaDB3YzFBR29pellBVTJzbjkydWNHRElJYXFSdUQ4QnlfVmNXSmx5Nl9obW5ybm1ZcjRnTENCUjFXaHNiQmZpYXdKRklpRl9hd0VKSndhdFRPbGJ4SEVkTngzNHRWZmc2cjlSN2dQX19NRXp2MTJ0VUhMNDd6OS1PQmRoXzBfYnc?oc=5",
       "when": ""
     },
     {
@@ -418,29 +480,48 @@
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "",
-      "title": "जल सदन को उत्कृष्ट प्रदर्शन के आधार पर ओवरऑल चैंपियन घोषित किया गया।",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOX0stVVRQOFJkcUYtVVFXV2gyT2VDSkt6UWhpYWtDZHJNYnZVXzRvWnFJQVB3VTgyU3M1ZzI2Vlh0dERYaS1yZ0lqb2NqMUFsQXdwOVlIZkRPRXFjMGpiQUVZSVgxVnZpNDZsY0YybldjRXp0TjAwTUc2YzQ3WmQ0VkZGTmJ0b25COTV3dVhkY0Nyc3BmVGVQTEp3N0EtMHBFdHpCYXBHQno2bUJySHdYMThQb0NidFdhQjF5OTlOdEhHOWJhNkRDTnVuSlAzblBGU041QWswRjFwZWdDbmpFa2prTjBzUjZ5TUs2OUQwdVhMLTZCckJv0gH8AUFVX3lxTE9OT3FEcDBwLXFoWjVoUlR0YkVqOU5VNjFkMno1NzdoOVpaZFp6Rlp1R056cE9WT1dFcF9fVk5CQ3dSN0pXbTVSSEt1U0NUQUI2N2ZmS2FUQ0dZcURMYkw3VzNxVTY5a2MzbU96Y3Npckg5WUJwSzJwRWIxY0Vkam5XaGZieVVLT0t0UTNGLVVrS1pCUkJrNVNpVzduM2FFOVd2amVUZG9id1I0WnBVWjVJREwxd2tjN0lWb0NoRVB2SjYxY25VeHZJZ2dnQU8zWUNRWExwNzMxdHdwb1VrVzBxakY2ZWJBdkx5X20ycVlwWTBrMzZ6cEpucUUyXw?oc=5",
+      "outlet": "आज तक",
+      "summary": "इलाहाबाद हाईकोर्ट ने यूपी पुलिस के खिलाफ फटकार जारी की।",
+      "title": "'खुद को कानून से ऊपर समझती है यूपी पुलिस', इलाहाबाद हाईकोर्ट ने लगाई फटकार",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNSExWXzIyZXVWMEdtLW1VMDV0SDZfM2F0RDJDTDZlR2dTelExR2pHRmFnYjdGVVFrSFh2N0ZibjRvTGNNX0F0bWtGaFBVS3VPTEtrZUxFMldyeE52YWg1MDFnSGRzZDRDT0xGLWxRNjdFZWxKY1BqRkN0c0tnTVdHcUJQY1FCY2Q4a0xJMjFZbzhQeE9Sc3F5b2dlUTdhTVNXdmJiN3B1SkhFcW5xMlJoNUhSeFJ4UmxyWHdWbENGSDltc1J1bXBGM29zLWJ0MzV0ZkNsbG93cmhOSmVOUmYzblZWODFJMHkxdzJTbzdBb9IB9AFBVV95cUxOTDJ0RjY2ZVpoNE5rREhaY3BNVmdvNE44azV4NGpudmFjOW9oRUZlSTBxVGZWek13allLWUNsLWdycHRjSUh1cUlITmtqYUM3SjlhRUt2cXFGZVFTV2ZhWFplaFpIRnp3MVJSZVdtTUthVW4zdjVqa0RsNDI4cVRTaVJjeDBkTUhSMnpaY3ZKaGtMSElHb0RlRjNsNjRLRFFRUjcyaGdHZVRIZDRoZVRwNlVBOTdlSzJ1N21Nc1R2dG1xVUpUVnpTai13MkVvQ0U4aUpMVHVTeDlDSzk5ejRyWWRIenduQ3BDRUNVZW5VNWQzSHdB?oc=5",
       "when": ""
     },
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "एबीवीपी ने संविधान अपनाने के नारे के साथ प्रदर्शन किया।",
-      "title": "‘अराजकता हटाओ, संविधान अपनाओ’ नारे के साथ एबीवीपी ने किया प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOX2xjRDNKMHJlSzlWT1JIYjBuQUdMOVNSUzZudEpmZjIwY2JCcmwxbzJMMkNBTjc0VHVJQlp2cExxV3I1TEtPZzhoeVRES3UyTEJpX09oZVV4SVRBUk5XU3RPdU9BaWRWUkxKbkNpOEdrYWtsLTRhNl82TmdDcjRmWE5NOS1KUE4ycHVfbTF5RXZ5Mk5UTXB0aFpuOFdISkJielJuV1dmdmhGTFFSY1dsTnNPUTRzMTVaSHpxVzI0ZzJYRVlzdjFHNHlaOVcxZG9NaWwwaXVkaUFzeXR0b0HSAeMBQVVfeXFMUFA1Z0xfVTBsTUJGR2tQZjFEY0RTYVdjcUVTcl91YVQxMFNZaE9JZzA2UXJFUGdncDc0TDlEYnRET1Awa1YtaFo3MW1MOEdmUm1za1hTZVlqazVVRkVlZHBUVUNvdDVMSlVqRkxUWDRPZjlKWDhoem1ncElQVk1mUmNqTXd4bDd5RUdLbF9zMGw3NUtzZVByam5aaWF1VUxSN1ZQNEx5N1BvY0Y4eFV4NmxEQUpCdXVQb1d1MU80N1g3X3E5anZ2VGFfQUlxYVJtYjdjVEJCYTlpSUdnV01Gc3gzOE0?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-      "summary": "राजस्थान हाईकोर्ट ने न्यायिक अधिकारियों की अनिवार्य सेवानिवृत्ति मामलों की समीक्षा के लिए पांच जजों की कमेटी गठित की।",
-      "title": "राजस्थान हाईकोर्ट ने बनाई पांच जजों की स्क्रीनिंग कमेटी: न्यायिक अधिकारियों की अनिवार्य सेवानिवृत्ति के मामलों",
-      "url": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-high-court-forms-five-judge-panel-to-review-compulsory-retirement-cases-of-judicial-officers-2026-10-17",
+      "outlet": "पत्रिका",
+      "summary": "नगर निगम की विस्तार योजना में सुविधाओं की कमी पर लोगों की शिकायत।",
+      "title": "जयपुर नगर निगम की जल्दबाजी, गांवों को शहर में जोड़ा, सुविधाओं का रास्ता नहीं छोड़ा; राहत के लिए भटक रहे लोग",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQX0E1MVB0MTJKejloYWdGWWNKbG9FdWRoRjZhYm1tT2VIS19ZekVNbU5ZTGtOTjNWeWsyQWFlTWVfRFNTTFB1RzZUTU03b2toWGpoY0NJNElHcDgxdWNCNUViU1JjRG0zRnozMEpIWFkwZFNKVm5nQTlSUkdUVWs3V0xteDJweXZ2Mkxzd1U3TlZhdmZadUhORmJPWdIBoAFBVV95cUxNOXFKMFB3WU5PRFBqV2tUWXFKUHpJZzZWaHhxc0JwZVJpTVFlUnRCclRKOEw5UVVTS19VNzJHdWVSNzBZRnBUT2I2V2lhMThuRHhKUG95OFdxbktnWWF6RlBaOVpqQzNrdVFlTUwwUmlsTU9vQlhKSXlyR01fS2NHeFRKQ2pGSVFEVzl1X19DUnNxVGFtUWJqM2NmTUNWOGZx?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-17T04:19:02.206723+00:00",
+      "calls": 4,
+      "lead": "दिल्ली पुलिस ने तिरंगा मार्च में नेहा बोरा और अभिजीत दीपके को हिरासत में लेकर प्रक्रिया…",
+      "lead_id": "c946932e84f1",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "only 1 sourced facts survived",
+          "sentence": "",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 162,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 2.8,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "तिरंगा मार्च में हिरासत के बाद नेहा बोरा रिहा, दिल्ली पुलिस ने पूरी की औपचारिक प्रक्रिया"
+      ]
+    },
     {
       "at": "2026-10-17T01:31:24.927255+00:00",
       "calls": 4,
@@ -1599,26 +1680,6 @@
       "tried": [
         "CJP नेता का बड़ा आरोप- ‘हमें फ्लाइट से किडनैप किया गया’, दिल्ली में लगातार दूसरे दिन…"
       ]
-    },
-    {
-      "at": "2026-10-12T00:30:18.727869+00:00",
-      "calls": 3,
-      "lead": "विधायक निधि में भ्रष्टाचार के आरोप, फंड सीज और जांच बंद होने पर सवाल उठते हैं",
-      "lead_id": "c0251e550bcf",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 90,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.9,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "विधायक निधि में भ्रष्टाचार, फंड सीज हुआ था: डांगा-जाटव-बनावत के खिलाफ जांच 9 माह से बंद…"
-      ]
     }
   ],
   "schema": 1,
@@ -1663,6 +1724,7 @@
     "0267d54dcd6d": "2026-10-16T16:56:12.909409+00:00",
     "027be1ae1e4c": "2026-10-15T12:04:42.436811+00:00",
     "027c9ceb9c11": "2026-10-12T16:04:21.371721+00:00",
+    "0289e25d9743": "2026-10-17T04:19:02.206723+00:00",
     "0296bbe8dccd": "2026-10-13T21:12:31.001785+00:00",
     "02a7332721d8": "2026-10-12T17:50:05.146575+00:00",
     "02ed92eb9d36": "2026-10-16T06:21:42.405181+00:00",
@@ -1709,12 +1771,14 @@
     "06057a240e57": "2026-10-13T19:31:24.982436+00:00",
     "060b0650d763": "2026-10-11T08:44:30.783758+00:00",
     "061badc6e399": "2026-10-10T07:01:41.435691+00:00",
+    "061e26b6fe19": "2026-10-17T04:19:02.206723+00:00",
     "062dd70ae35b": "2026-10-14T22:15:58.871569+00:00",
     "063649a73060": "2026-10-14T18:33:45.757631+00:00",
     "066002602568": "2026-10-13T03:50:38.692973+00:00",
     "067f26a3d599": "2026-10-16T07:06:02.803332+00:00",
     "06aa7303674a": "2026-10-10T13:36:29.222045+00:00",
     "06b5441b2bb6": "2026-10-14T14:00:21.335619+00:00",
+    "06bece56151e": "2026-10-17T04:19:02.206723+00:00",
     "06c0f3f74b4d": "2026-10-13T12:09:04.411126+00:00",
     "06c9be1ad70b": "2026-10-13T15:54:56.208013+00:00",
     "06d14aa3cc3a": "2026-10-10T13:36:29.222045+00:00",
@@ -1782,18 +1846,21 @@
     "0b811300542e": "2026-10-13T03:50:38.692973+00:00",
     "0bb0da4fd8d7": "2026-10-13T00:35:01.808324+00:00",
     "0bb98c13ebaf": "2026-10-16T06:21:42.405181+00:00",
+    "0bd99893e467": "2026-10-17T04:19:02.206723+00:00",
     "0be6e089664d": "2026-10-13T12:09:04.411126+00:00",
     "0beae8c68f61": "2026-10-13T12:09:04.411126+00:00",
     "0c34af9dfec2": "2026-10-12T23:12:55.711455+00:00",
     "0c43170e62a2": "2026-10-15T12:04:42.436811+00:00",
     "0c4f40cee8b1": "2026-10-13T15:54:56.208013+00:00",
     "0c5180a4d686": "2026-10-15T12:04:42.436811+00:00",
+    "0c7cea27103d": "2026-10-17T04:19:02.206723+00:00",
     "0c7e5ace6d0b": "2026-10-11T02:09:56.710550+00:00",
     "0c8c14c42583": "2026-10-15T06:24:37.415533+00:00",
     "0c8f879797cc": "2026-10-14T18:33:45.757631+00:00",
     "0c9819415522": "2026-10-14T13:40:18.205349+00:00",
     "0cb4bdfa2960": "2026-10-12T06:29:35.163203+00:00",
     "0cb71281e474": "2026-10-10T13:36:29.222045+00:00",
+    "0cba391f87ef": "2026-10-17T04:19:02.206723+00:00",
     "0ce8ab406551": "2026-10-14T18:33:45.757631+00:00",
     "0d1b13f3435b": "2026-10-14T07:32:03.385712+00:00",
     "0d4c5588badc": "2026-10-12T06:29:35.163203+00:00",
@@ -1862,6 +1929,7 @@
     "113bd2f95321": "2026-10-10T13:36:29.222045+00:00",
     "113feafd93a9": "2026-10-10T07:01:41.435691+00:00",
     "116ba9219118": "2026-10-12T00:30:18.727869+00:00",
+    "119105b6da07": "2026-10-17T04:19:02.206723+00:00",
     "1191d2ea8c6d": "2026-10-16T01:17:42.485644+00:00",
     "11a783a9d631": "2026-10-10T07:01:41.435691+00:00",
     "11bcd751b71d": "2026-10-12T23:12:55.711455+00:00",
@@ -1879,6 +1947,7 @@
     "127ff32742fb": "2026-10-14T07:32:03.385712+00:00",
     "128634e45a1b": "2026-10-12T16:04:21.371721+00:00",
     "1287b650d5a5": "2026-10-14T13:40:18.205349+00:00",
+    "12c9ebc4ff5a": "2026-10-17T04:19:02.206723+00:00",
     "12d9ff08710d": "2026-10-14T07:32:03.385712+00:00",
     "12fc62616bf8": "2026-10-10T13:36:29.222045+00:00",
     "1325fd16dae7": "2026-10-14T18:33:45.757631+00:00",
@@ -2214,6 +2283,7 @@
     "2a1053d13263": "2026-10-16T06:21:42.405181+00:00",
     "2a14bec4470f": "2026-10-10T13:36:29.222045+00:00",
     "2a1baf7adcb0": "2026-10-15T12:04:42.436811+00:00",
+    "2a209f345801": "2026-10-17T04:19:02.206723+00:00",
     "2a2f6177057d": "2026-10-12T07:18:49.946746+00:00",
     "2a367a83f0ea": "2026-10-13T15:54:56.208013+00:00",
     "2a74fe75f347": "2026-10-12T16:04:21.371721+00:00",
@@ -2343,6 +2413,7 @@
     "32dcd960d256": "2026-10-15T12:04:42.436811+00:00",
     "330f75da2039": "2026-10-11T15:37:03.399667+00:00",
     "33350539d2e7": "2026-10-11T15:37:03.399667+00:00",
+    "3341e14dfc36": "2026-10-17T04:19:02.206723+00:00",
     "3345053d21a7": "2026-10-13T12:09:04.411126+00:00",
     "336ebfd204de": "2026-10-11T01:50:00.329833+00:00",
     "33ba977eb6a0": "2026-10-11T09:17:30.718325+00:00",
@@ -2350,6 +2421,7 @@
     "33e1c043fb9c": "2026-10-11T09:17:30.718325+00:00",
     "33e4269f2395": "2026-10-14T13:40:18.205349+00:00",
     "33ee1237c7ce": "2026-10-10T13:36:29.222045+00:00",
+    "33f0a5bc2162": "2026-10-17T04:19:02.206723+00:00",
     "341bf1ca33e6": "2026-10-14T18:33:45.757631+00:00",
     "342b758875c8": "2026-10-15T06:24:37.415533+00:00",
     "342ffc68ef2a": "2026-10-12T17:50:05.146575+00:00",
@@ -2545,6 +2617,7 @@
     "41d3362cbcd3": "2026-10-12T17:50:05.146575+00:00",
     "41d805a2052f": "2026-10-13T12:09:04.411126+00:00",
     "41fcf46c03f6": "2026-10-16T11:53:09.740958+00:00",
+    "41fd360f3679": "2026-10-17T04:19:02.206723+00:00",
     "4207e4131c92": "2026-10-16T07:06:02.803332+00:00",
     "420a5fef1c27": "2026-10-10T19:30:31.658611+00:00",
     "420d4d9b9f50": "2026-10-13T19:31:24.982436+00:00",
@@ -2558,6 +2631,7 @@
     "42977cbc4395": "2026-10-15T18:14:57.182454+00:00",
     "42b820b57a2b": "2026-10-16T11:53:09.740958+00:00",
     "42c2d4cc65b7": "2026-10-12T07:18:49.946746+00:00",
+    "42f00b037216": "2026-10-17T04:19:02.206723+00:00",
     "42f25d8f9b29": "2026-10-15T17:20:08.366957+00:00",
     "42f37731ca8b": "2026-10-10T18:32:01.006855+00:00",
     "431c1b175d49": "2026-10-16T23:00:06.065520+00:00",
@@ -2666,6 +2740,7 @@
     "4a05c237d19f": "2026-10-12T17:50:05.146575+00:00",
     "4a05fdec8e8a": "2026-10-12T06:29:35.163203+00:00",
     "4a0b3f3cfdf1": "2026-10-15T07:22:45.894783+00:00",
+    "4a101a18185c": "2026-10-17T04:19:02.206723+00:00",
     "4a2dc119503b": "2026-10-12T17:50:05.146575+00:00",
     "4a2f6be75f44": "2026-10-12T06:29:35.163203+00:00",
     "4a3f7a993d6e": "2026-10-15T00:50:24.264956+00:00",
@@ -2780,6 +2855,7 @@
     "51873b37c312": "2026-10-11T02:09:56.710550+00:00",
     "51882076d5c4": "2026-10-13T15:54:56.208013+00:00",
     "51ab5c73bb26": "2026-10-15T13:22:38.756960+00:00",
+    "51b73edd9567": "2026-10-17T04:19:02.206723+00:00",
     "51d8e28480e2": "2026-10-10T13:36:29.222045+00:00",
     "51df55a5abb9": "2026-10-14T18:33:45.757631+00:00",
     "5223770d9d1f": "2026-10-16T16:56:12.909409+00:00",
@@ -2987,11 +3063,13 @@
     "619c4fdd795e": "2026-10-16T16:56:12.909409+00:00",
     "61add237ff50": "2026-10-13T12:09:04.411126+00:00",
     "61b6a5dc5644": "2026-10-16T06:21:42.405181+00:00",
+    "62074efe1d84": "2026-10-17T04:19:02.206723+00:00",
     "620cd13bf7b9": "2026-10-15T06:24:37.415533+00:00",
     "6217bb1cd163": "2026-10-13T12:09:04.411126+00:00",
     "6234c0c33994": "2026-10-13T21:12:31.001785+00:00",
     "628775a36fb9": "2026-10-16T11:53:09.740958+00:00",
     "62d52191e237": "2026-10-14T13:40:18.205349+00:00",
+    "62d8eb82986d": "2026-10-17T04:19:02.206723+00:00",
     "62e88ab140a1": "2026-10-11T15:37:03.399667+00:00",
     "6320eb1b9927": "2026-10-14T07:32:03.385712+00:00",
     "6328872dd5f2": "2026-10-12T07:18:49.946746+00:00",
@@ -3052,6 +3130,7 @@
     "670184340828": "2026-10-15T18:14:57.182454+00:00",
     "6718f410bb80": "2026-10-15T22:12:55.521289+00:00",
     "671edb0ef147": "2026-10-10T13:36:29.222045+00:00",
+    "672e17ffe57e": "2026-10-17T04:19:02.206723+00:00",
     "6739c70c723c": "2026-10-14T08:00:12.368357+00:00",
     "675f518e863c": "2026-10-13T19:31:24.982436+00:00",
     "67874ee2d07f": "2026-10-16T11:53:09.740958+00:00",
@@ -3096,6 +3175,7 @@
     "6ae5a771f020": "2026-10-15T12:04:42.436811+00:00",
     "6aec124cca6a": "2026-10-11T08:44:30.783758+00:00",
     "6b038dd98a70": "2026-10-12T16:04:21.371721+00:00",
+    "6b12a24c05ac": "2026-10-17T04:19:02.206723+00:00",
     "6b14c59bbc73": "2026-10-12T00:30:18.727869+00:00",
     "6b50ba900f59": "2026-10-16T16:56:12.909409+00:00",
     "6b561a8e5cdd": "2026-10-14T08:00:12.368357+00:00",
@@ -3117,6 +3197,7 @@
     "6d18295a3b8e": "2026-10-16T11:53:09.740958+00:00",
     "6d292ce08f62": "2026-10-14T13:40:18.205349+00:00",
     "6d427867a8d1": "2026-10-14T01:11:29.339246+00:00",
+    "6d60c5164c71": "2026-10-17T04:19:02.206723+00:00",
     "6d9a3b324c1a": "2026-10-13T15:54:56.208013+00:00",
     "6da6b64537e0": "2026-10-14T07:32:03.385712+00:00",
     "6df6631a54c6": "2026-10-16T16:56:12.909409+00:00",
@@ -3135,6 +3216,7 @@
     "6f5da068ca3b": "2026-10-11T15:37:03.399667+00:00",
     "6f60ee6f3ae4": "2026-10-16T06:21:42.405181+00:00",
     "6f757b166e94": "2026-10-10T07:01:41.435691+00:00",
+    "6f75f5e28267": "2026-10-17T04:19:02.206723+00:00",
     "6f8adc5e2056": "2026-10-10T13:36:29.222045+00:00",
     "6fb1549d004f": "2026-10-15T07:22:45.894783+00:00",
     "6fcd7ae72ab2": "2026-10-14T07:32:03.385712+00:00",
@@ -3323,6 +3405,7 @@
     "7be7989b05bd": "2026-10-11T08:44:30.783758+00:00",
     "7c07d08ace52": "2026-10-12T16:04:21.371721+00:00",
     "7c16ae5caabc": "2026-10-15T07:22:45.894783+00:00",
+    "7c1a09ba2b64": "2026-10-17T04:19:02.206723+00:00",
     "7c1de4382917": "2026-10-11T08:44:30.783758+00:00",
     "7c3b4c7f0f8f": "2026-10-11T15:37:03.399667+00:00",
     "7c3ddbb8eb78": "2026-10-11T15:37:03.399667+00:00",
@@ -3396,6 +3479,7 @@
     "80cd84a74707": "2026-10-11T20:13:21.051582+00:00",
     "80d33626401e": "2026-10-13T12:09:04.411126+00:00",
     "80e38f110b96": "2026-10-15T17:20:08.366957+00:00",
+    "80f604062580": "2026-10-17T04:19:02.206723+00:00",
     "811bbbb1bb68": "2026-10-16T11:53:09.740958+00:00",
     "81211d139c51": "2026-10-14T13:40:18.205349+00:00",
     "8132f76750fc": "2026-10-11T15:37:03.399667+00:00",
@@ -3811,6 +3895,7 @@
     "9f00b28455d6": "2026-10-15T00:50:24.264956+00:00",
     "9f0327ae1410": "2026-10-11T15:37:03.399667+00:00",
     "9f062dfcb1d6": "2026-10-11T08:44:30.783758+00:00",
+    "9f35d5c75261": "2026-10-17T04:19:02.206723+00:00",
     "9f390c11d740": "2026-10-16T16:56:12.909409+00:00",
     "9f3fa811707e": "2026-10-12T06:29:35.163203+00:00",
     "9f503ca5a44a": "2026-10-10T13:36:29.222045+00:00",
@@ -3848,6 +3933,7 @@
     "a18c6ca3ba8e": "2026-10-12T23:12:55.711455+00:00",
     "a1ad75b5e5ee": "2026-10-16T06:21:42.405181+00:00",
     "a1c630ca5ae6": "2026-10-16T17:22:26.552912+00:00",
+    "a1d891eec9b5": "2026-10-17T04:19:02.206723+00:00",
     "a1e2460da88e": "2026-10-14T13:40:18.205349+00:00",
     "a1e669060dad": "2026-10-16T11:53:09.740958+00:00",
     "a1ffbd78df5c": "2026-10-14T13:40:18.205349+00:00",
@@ -3883,6 +3969,7 @@
     "a4288dce1c3c": "2026-10-16T16:56:12.909409+00:00",
     "a43f91b0b466": "2026-10-16T01:17:42.485644+00:00",
     "a4521f664e2d": "2026-10-16T07:06:02.803332+00:00",
+    "a45b4e0dce6a": "2026-10-17T04:19:02.206723+00:00",
     "a461c2624bcd": "2026-10-14T18:33:45.757631+00:00",
     "a462edd93a63": "2026-10-16T23:00:06.065520+00:00",
     "a49c51a9de23": "2026-10-14T07:32:03.385712+00:00",
@@ -4158,6 +4245,7 @@
     "b727f03487a8": "2026-10-12T16:04:21.371721+00:00",
     "b7349f6c8cba": "2026-10-15T20:31:33.449081+00:00",
     "b75dcf0e3e07": "2026-10-12T17:50:05.146575+00:00",
+    "b766f5af020e": "2026-10-17T04:19:02.206723+00:00",
     "b76c056673ee": "2026-10-14T18:33:45.757631+00:00",
     "b7775ac27d26": "2026-10-13T15:54:56.208013+00:00",
     "b79599d95d9b": "2026-10-15T07:22:45.894783+00:00",
@@ -4191,6 +4279,7 @@
     "b996699ce349": "2026-10-16T11:53:09.740958+00:00",
     "b9992f526ed5": "2026-10-14T18:33:45.757631+00:00",
     "b9c866fc8d8f": "2026-10-15T13:22:38.756960+00:00",
+    "b9c9ff58a23a": "2026-10-17T04:19:02.206723+00:00",
     "b9cf60d38d1a": "2026-10-12T06:29:35.163203+00:00",
     "b9f48334cfe0": "2026-10-16T11:53:09.740958+00:00",
     "ba04b542176c": "2026-10-13T23:25:44.789763+00:00",
@@ -4327,6 +4416,7 @@
     "c3ae6fafabb3": "2026-10-13T21:12:31.001785+00:00",
     "c3ce9836917a": "2026-10-15T00:50:24.264956+00:00",
     "c3e2fcf69178": "2026-10-12T00:30:18.727869+00:00",
+    "c3f296eedbb8": "2026-10-17T04:19:02.206723+00:00",
     "c3f49129adf6": "2026-10-16T16:56:12.909409+00:00",
     "c42ccc4b8eb9": "2026-10-13T19:31:24.982436+00:00",
     "c42edd5d7688": "2026-10-10T14:42:36.006138+00:00",
@@ -4423,6 +4513,7 @@
     "ca848c2593b8": "2026-10-13T21:12:31.001785+00:00",
     "ca853de65a73": "2026-10-13T00:35:01.808324+00:00",
     "ca8ddaedcf31": "2026-10-14T18:33:45.757631+00:00",
+    "ca936986e9df": "2026-10-17T04:19:02.206723+00:00",
     "caa31576f1f6": "2026-10-15T06:24:37.415533+00:00",
     "cab9274b05d8": "2026-10-11T23:58:23.230824+00:00",
     "cac5a67d6c8e": "2026-10-14T13:40:18.205349+00:00",
@@ -4529,6 +4620,7 @@
     "d47b3a5d7376": "2026-10-10T13:36:29.222045+00:00",
     "d4873aa0abf8": "2026-10-15T17:20:08.366957+00:00",
     "d4df22b5cbb9": "2026-10-15T06:24:37.415533+00:00",
+    "d526bbe12cb1": "2026-10-17T04:19:02.206723+00:00",
     "d53abaeaca08": "2026-10-11T08:44:30.783758+00:00",
     "d56396c89757": "2026-10-13T15:54:56.208013+00:00",
     "d56f07c9dabc": "2026-10-14T18:33:45.757631+00:00",
@@ -4815,6 +4907,7 @@
     "ebdb84bef65d": "2026-10-10T18:32:01.006855+00:00",
     "ebe8bd032772": "2026-10-14T13:40:18.205349+00:00",
     "ebeb8d35dc67": "2026-10-15T17:20:08.366957+00:00",
+    "ebef1f139baf": "2026-10-17T04:19:02.206723+00:00",
     "ebf1ff969289": "2026-10-14T13:40:18.205349+00:00",
     "ec31bcf57762": "2026-10-10T18:32:01.006855+00:00",
     "ec3faaed02b7": "2026-10-15T12:04:42.436811+00:00",
@@ -4957,6 +5050,7 @@
     "f50a5a811563": "2026-10-15T12:04:42.436811+00:00",
     "f5107cbe2ba5": "2026-10-15T17:20:08.366957+00:00",
     "f515e9abcf84": "2026-10-15T18:14:57.182454+00:00",
+    "f5172270590a": "2026-10-17T04:19:02.206723+00:00",
     "f51ad25115be": "2026-10-16T16:56:12.909409+00:00",
     "f51e7ec9710c": "2026-10-12T07:18:49.946746+00:00",
     "f52516cb64b0": "2026-10-16T01:17:42.485644+00:00",
@@ -4973,6 +5067,7 @@
     "f5e20b1d0aa0": "2026-10-13T07:40:20.754746+00:00",
     "f5e48610aedd": "2026-10-16T23:00:06.065520+00:00",
     "f5fbbcfe39f3": "2026-10-14T07:32:03.385712+00:00",
+    "f61e767f10a5": "2026-10-17T04:19:02.206723+00:00",
     "f61ee325e50a": "2026-10-12T16:04:21.371721+00:00",
     "f62cdb48119c": "2026-10-13T15:54:56.208013+00:00",
     "f665a554fd55": "2026-10-14T08:00:12.368357+00:00",
@@ -5050,6 +5145,7 @@
     "fc5636944bfc": "2026-10-10T22:28:18.284131+00:00",
     "fc5e1a941e7a": "2026-10-11T15:37:03.399667+00:00",
     "fc73f121af19": "2026-10-16T07:06:02.803332+00:00",
+    "fc8b1d53e1e3": "2026-10-17T04:19:02.206723+00:00",
     "fc9161768d60": "2026-10-15T06:24:37.415533+00:00",
     "fcb858d5c951": "2026-10-10T13:36:29.222045+00:00",
     "fcc34b01ba7c": "2026-10-12T23:12:55.711455+00:00",
@@ -5106,6 +5202,56 @@
     "fffab7777345": "2026-10-11T15:37:03.399667+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "negligence",
+      "developments": [
+        {
+          "at": "2026-10-17T00:00:00+00:00",
+          "date_label": "17 अक्टूबर, सुबह 5:30 बजे",
+          "key": "4e94c321ef33",
+          "source_hi": "दैनिक भास्कर",
+          "text": "परिजनों ने दो मामलों में अस्पताल की लापरवाही का सार्वजनिक रूप से आरोप लगाया"
+        },
+        {
+          "at": "2026-10-17T00:00:00+00:00",
+          "date_label": "17 अक्टूबर, सुबह 5:30 बजे",
+          "key": "560262082884",
+          "source_hi": "दैनिक भास्कर",
+          "text": "पहले भी समान शिकायतें आई थीं, लेकिन कोई ठोस सुधार नहीं दिखा"
+        },
+        {
+          "at": "2026-10-16T17:16:59+00:00",
+          "date_label": "16 अक्टूबर, रात 10:46 बजे",
+          "key": "b1f5a51da8f9",
+          "source_hi": "दैनिक भास्कर",
+          "text": "सरकारी अस्पताल में बेड उपलब्धता की जाँच के आदेश जारी किए गए"
+        }
+      ],
+      "headline": "सरकारी अस्पताल में बेड की कमी से दो प्रसूता मौतें, परिजनों ने लापरवाही का आरोप लगाया",
+      "id": "4864e286aaa7",
+      "led_from": "2026-10-17T01:31:24.927255+00:00",
+      "led_to": "2026-10-17T04:19:02.206723+00:00",
+      "severity": 4,
+      "words": [
+        "अस्पताल",
+        "आरोप",
+        "इलाज",
+        "जांच",
+        "परिजनों",
+        "पांच",
+        "प्रसूता",
+        "बरती",
+        "बेड",
+        "मरीज",
+        "माह",
+        "मिलने",
+        "मौत",
+        "लगाया",
+        "लापरवाही",
+        "सरकारी"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -5299,57 +5445,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-10-16T11:11:23+00:00",
-          "date_label": "16 अक्टूबर, दोपहर 4:41 बजे",
-          "key": "49739cd41309",
-          "source_hi": "",
-          "text": "रिपोर्ट में बताया गया कि जोशी को पाँच महीने बाद जेल से बाहर आने की अनुमति होगी।"
-        },
-        {
-          "at": "2026-10-16T11:11:23+00:00",
-          "date_label": "16 अक्टूबर, दोपहर 4:41 बजे",
-          "key": "9958d99ae248",
-          "source_hi": "",
-          "text": "सुप्रीम कोर्ट ने महेश जोशी को जमानत प्रदान की, जिससे वह जल्द ही जेल से बाहर आ सकेंगे"
-        },
-        {
-          "at": "2026-10-16T11:11:23+00:00",
-          "date_label": "16 अक्टूबर, दोपहर 4:41 बजे",
-          "key": "d3b59c7d623f",
-          "source_hi": "",
-          "text": "जमानत के बाद जोशी को पाँच महीने बाद जेल से बाहर आने की अनुमति दी गई है"
-        },
-        {
-          "at": "2026-10-16T08:52:14+00:00",
-          "date_label": "16 अक्टूबर, दोपहर 2:22 बजे",
-          "key": "b22e5f804a1a",
-          "source_hi": "",
-          "text": "सुप्रीम कोर्ट ने महेश जोशी को जमानत प्रदान की।"
-        },
-        {
-          "at": "2026-10-16T07:20:24+00:00",
-          "date_label": "16 अक्टूबर, दोपहर 12:50 बजे",
-          "key": "5e206a6c32a4",
-          "source_hi": "ईटीवी भारत",
-          "text": "ईटीवी भारत ने जमानत के विवरण को प्रकाशित किया।"
-        },
-        {
-          "at": "2026-10-16T07:15:00+00:00",
-          "date_label": "16 अक्टूबर, दोपहर 12:45 बजे",
-          "key": "71af03b6a760",
-          "source_hi": "",
-          "text": "एसीबी ने जोशी को जल जीवन मिशन घोटाले में गिरफ्तार किया था।"
-        },
-        {
-          "at": "2026-10-16T07:15:00+00:00",
-          "date_label": "16 अक्टूबर, दोपहर 12:45 बजे",
-          "key": "6a14502b8ed6",
-          "source_hi": "",
-          "text": "एसीबी ने जल जीवन मिशन घोटाले में जोशी को गिरफ्तार किया था"
-        }
-      ],
       "headline": "सुप्रीम कोर्ट ने जल जीवन मिशन घोटाले में पूर्व मंत्री महेश जोशी को जमानत दी, जेल से बाहर आने की अनुमति",
       "id": "393a2d69c9e6",
       "led_from": "2026-10-16T17:22:26.552912+00:00",
@@ -6706,15 +6801,6 @@
       "id": "ad2b79e04e23",
       "led_from": "2026-09-11T11:15:06.224865+00:00",
       "led_to": "2026-09-18T00:13:42.633567+00:00",
-      "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "repoll",
-      "headline": "राजस्थान के जोधपुर नगर निगम के बूथ 338 पर री‑पोल शुरू, सुरक्षा के कड़े इंतजाम",
-      "id": "ad2b79e04e23",
-      "led_from": "2026-09-11T11:15:06.224865+00:00",
-      "led_to": "2026-09-17T18:10:07.074690+00:00",
       "severity": 7
     }
   ]

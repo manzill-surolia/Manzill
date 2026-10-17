@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-17T17:06:40.143161+00:00",
-  "feed_hash": "24a281d0dec34808",
+  "checked_at": "2026-10-17T17:31:52.330779+00:00",
+  "feed_hash": "569c57d4b1f5a8d9",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 424,
+      "ok": 425,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 478,
+      "ok": 479,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 478,
+      "ok": 479,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 478,
+      "ok": 479,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 424,
+      "ok": 425,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 420,
+      "ok": 421,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 424,
+      "ok": 425,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-17T17:06:40.143980+00:00",
+      "last_ok": "2026-10-17T17:31:52.331075+00:00",
       "note": "",
-      "ok": 729,
+      "ok": 730,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-17T17:06:40.143161+00:00",
+  "generated_at": "2026-10-17T17:31:52.330779+00:00",
   "last_snapshot_date": "2026-10-17",
   "lead": {
     "accountability_questions": [
-      "कोटा मेडिकल कॉलेज अस्पताल में पोस्ट‑ऑपरेटिव देखभाल की निगरानी कौन करता है?",
-      "आईसीयू और रक्त/प्लेटलेट सप्लाई की कमी को दूर करने के लिए स्वास्थ्य विभाग ने क्या कदम उठाए हैं?",
-      "पिछले पाँच महीनों में हुई पाँच मौतों की जाँच में कौन से विभाग शामिल थे और उनका निष्कर्ष क्या है?"
+      "क्या कोटा मेडिकल कॉलेज अस्पताल की आपातकालीन देखभाल के मानकों की नियमित जाँच के लिए कोई स्वतंत्र एजेंसी नियुक्त की जाएगी?",
+      "क्या अस्पताल में बिस्तर उपलब्धता और ICU सुविधाओं की निगरानी के लिए राज्य स्वास्थ्य विभाग को स्पष्ट निर्देश जारी करेगा?",
+      "क्या जांच के परिणामों को सार्वजनिक करने और जिम्मेदार अधिकारियों को जवाबदेह ठहराने की प्रक्रिया तय की गई है?"
     ],
     "against_state": true,
-    "analysis": "कोटा के न्यू मेडिकल कॉलेज अस्पताल में सिजेरियन डिलीवरी के बाद दो महिलाओं की तबीयत बिगड़कर मौत हो गई, जिससे परिजन अस्पताल पर लापरवाही का आरोप लगा रहे हैं, रिपोर्ट के मुताबिक। पहले भी पाँच महीने पहले पाँच प्रसूतियों की मौतें दर्ज हुई थीं, और 15 अक्टूबर को बेड न मिलने से एक मरीज की मौत की रिपोर्ट आई। अब सवाल यह है कि अस्पताल में पोस्ट‑ऑपरेटिव देखभाल, आईसीयू उपलब्धता और रक्त/प्लेटलेट सप्लाई कैसे प्रबंधित की जा रही है, तथा इस क्रम में प्रशासनिक जवाबदेही किस स्तर पर होगी।",
+    "analysis": "कोटा के न्यू मेडिकल कॉलेज अस्पताल में सिजेरियन डिलीवरी के बाद दो महिलाओं की तबीयत बिगड़कर मौत हो गई। परिजनों ने अस्पताल की लापरवाही का आरोप लगाया, जबकि पहले भी पाँच माह पहले समान घटनाएँ दर्ज हुई थीं, ThePrint Hindi के अनुसार। प्रशासन ने जांच के आदेश जारी किए, पर अभी तक कोई ठोस सुधार नहीं दिखा। अब सवाल है कि अस्पताल की निगरानी, बिस्तर उपलब्धता और आपातकालीन देखभाल की जिम्मेदारी किसे दी जाएगी और जांच के परिणाम कब तक सार्वजनिक होंगे।",
     "beat": "negligence",
     "developments": [
       {
@@ -301,6 +301,20 @@
         "key": "c57951d46b3b",
         "source_hi": "",
         "text": "दैनिक भास्कर ने रिपोर्ट किया कि परिजन ने अस्पताल पर गंभीर लापरवाही का आरोप लगाया।"
+      },
+      {
+        "at": "2026-10-17T11:34:43+00:00",
+        "date_label": "17 अक्टूबर, शाम 5:04 बजे",
+        "key": "a5e49445c5c1",
+        "source_hi": "",
+        "text": "परिजनों ने अस्पताल पर गंभीर लापरवाही का आरोप लगाया"
+      },
+      {
+        "at": "2026-10-17T06:03:19+00:00",
+        "date_label": "17 अक्टूबर, सुबह 11:33 बजे",
+        "key": "b5599e638945",
+        "source_hi": "",
+        "text": "कोटा मेडिकल कॉलेज में सिजेरियन के बाद एक और महिला की मौत, परिजनों ने गंभीर आरोप लगाए"
       },
       {
         "at": "2026-10-17T04:31:31+00:00",
@@ -346,32 +360,32 @@
       }
     ],
     "general": false,
-    "headline": "कोटा मेडिकल कॉलेज में सिजेरियन के बाद दो महिलाओं की मौत, परिजनों ने अस्पताल की लापरवाही पर सवाल उठाए",
+    "headline": "कोटा मेडिकल कॉलेज के नए अस्पताल में सिजेरियन के बाद दो महिलाओं की मौत, परिजनों ने लापरवाही का आरोप लगाया",
     "id": "65bb0550b8a4",
     "key_facts": [
       {
         "evidence_ids": [
+          0
+        ],
+        "text": "कोटा में सिजेरियन के बाद दो महिलाओं की मौत, परिजनों ने लापरवाही का आरोप लगाया"
+      },
+      {
+        "evidence_ids": [
           2
         ],
-        "text": "कोटा के न्यू मेडिकल कॉलेज में सिजेरियन के बाद दो महिलाओं की तबीयत बिगड़ी और एक की मौत हुई।"
+        "text": "पहले भी पाँच माह पहले पाँच प्रसूताओं की मौत की रिपोर्ट थी"
       },
       {
         "evidence_ids": [
           4
         ],
-        "text": "परिजन ने अस्पताल की लापरवाही और किडनी व प्लेटलेट्स की कमी का आरोप लगाया।"
-      },
-      {
-        "evidence_ids": [
-          2
-        ],
-        "text": "पाँच महीने पहले उसी अस्पताल में पाँच प्रसूतियों की मौतें दर्ज हुई थीं।"
+        "text": "न्यू मेडिकल कॉलेज के नए अस्पताल में दो प्रसूतियों की तबीयत बिगड़ने की पहली रिपोर्ट 16 अक्टूबर को आई"
       },
       {
         "evidence_ids": [
           5
         ],
-        "text": "15 अक्टूबर को सरकारी अस्पताल में बेड नहीं मिलने से मरीज की मौत की रिपोर्ट आई।"
+        "text": "सरकारी अस्पताल में बेड नहीं मिलने से मरीज की मौत, जांच के लिए तीन पक्षों को शामिल किया गया"
       }
     ],
     "newest_evidence_at": "2026-10-17T11:34:43+00:00",
@@ -379,7 +393,7 @@
     "sources": [
       {
         "outlet": "",
-        "summary": "",
+        "summary": "दैनिक भास्कर ने रिपोर्ट किया कि परिजन ने अस्पताल पर गंभीर लापरवाही का आरोप लगाया।",
         "title": "कोटा में सिजेरियन प्रसव के बाद महिला की मौत, परिजनों ने लगाया लापरवाही का आरोप",
         "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUUhyUEhxWWpfRmpIdkhRSC1aTlI4Um56Tm9yTHFneTFZN0tTNmZOTjB3cDBCcGY3Z0VNaXZXNmQxWkNqV2ZyZk84M3RaRk01aHBFUzZNUTBGLVNUeUZCanp6SGdWMVlFR1JJUXN2TlFXd1cxaEpEaG54Z2dFaUdVU0h4ZGVtUzFkVmhfWVEtdUhHVUJNa05QVURsbDBzcENlLWJxYXlmcU42UXFCWF930gG0AUFVX3lxTE9PZjdBMDNiMG9peklyOGtaakk5NndKSU5KRml0SWpkaWpSeVkwTG0xZ2lidklydEloa2JHaU52UjVKZ1hQOFYtWHRBSkNKUEFpbGw3bEpkZ0cxak9PcTF4U3NfaEhzaUw1ZEpYTTZJT2hMZ3doMnZSRUpLZElRTUoyNk9UeVNKSENYYmZpOVdYR2k3UlljTEQzaDdIODFaRl9tLUJTcHpHZm9aVGxYMzVJaFhaRA?oc=5",
         "when": "17 अक्टूबर, शाम 5:04 बजे"
@@ -393,35 +407,35 @@
       },
       {
         "outlet": "न्यूज डेस्क, अमर उजाला, कोटा",
-        "summary": "अमर उजाला ने बताया कि दो महिलाओं की तबीयत बिगड़ी और एक की मौत हुई, साथ ही पाँच महीने पहले पाँच प्रसूतियों की मौतें भी हुई थीं।",
+        "summary": "अमर उजाला ने बताया कि पाँच माह पहले भी समान घटनाएँ हुई थीं।",
         "title": "कोटा: अस्पताल में फिर सिजेरियन के बाद मौत! 5 महीने पहले 5 प्रसूताओं ने गंवाई थी जान, दूसरी महिला आईसीयू में",
         "url": "https://www.amarujala.com/rajasthan/kota-hospital-caesarean-delivery-maternal-death-kidney-complications-rajasthan-2026-10-17",
         "when": "17 अक्टूबर, सुबह 10:01 बजे"
       },
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने रिपोर्ट किया कि परिजन ने अस्पताल की लापरवाही का आरोप लगाया।",
+        "summary": "दैनिक भास्कर ने दो मामलों में लापरवाही के आरोपों को उजागर किया।",
         "title": "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई",
         "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZTh5ZXdNdnhsSzBpbFQyN3F0eGlwMmxqbmkyXy1FbHc3cUIzci1SSk1iazB1Ry1SZ1dMY2ZzUk5zc3NjNU41aVlGOWx0TzI2YzdQWjBCdFdLc1ZRREdKaHQza2NTempvcWxXYmZhSFA1S19KUjBjTUhhRFRvREdlNnp4QUcwdnpLOHJjRWNuY2JDdGZvVUc1UXhsOEUyNElNRGVyYW9NblR1cTVNZndHdFpUTUJ6YVJYeXZQYWZydkV0d0IySmF6M0JhbENhNVdvQ2lNMzRhUkhybEFM0gHiAUFVX3lxTE9hVEdPMmNVWXJuZkZiaGFPUUwyWGxURXo3RElVOTg0ZTFFRUN3a29iOTdlUGdnaElUd3RmbWtOMjloLUpxTTc0RGFzSGFNTi1tV3cwQnVYWVAtM3g5S1VQTnhOdndTa2RPcTZ4Y1NHMUlMU2NxNEJQbV9KRVdkR0N3akpYSnoybl83cEozeHhzRVdIX1lrTnZTbDV6azgyR0NRcFBEQ1ZjMWJCQWZsZmQwOHhRSlBkZFlHUkRPQ1BEMkpvbnUyWUFwbW8zX2VMd0ZlSDk5aUdCRjVVSG9adG8yclE?oc=5",
         "when": "17 अक्टूबर, सुबह 5:30 बजे"
       },
       {
         "outlet": "न्यूज डेस्क, अमर उजाला, कोटा",
-        "summary": "अमर उजाला ने किडनी और प्लेटलेट्स की कमी को लेकर सवाल उठाए।",
+        "summary": "अमर उजाला ने न्यू मेडिकल कॉलेज के नए अस्पताल में दो प्रसूतियों की बिगड़ी तबीयत की पहली रिपोर्ट दी।",
         "title": "राजस्थान: कोटा के नए अस्पताल में फिर बिगड़ी दो प्रसूताओं की तबीयत, किडनी और प्लेटलेट्स को लेकर उठे सवाल",
         "url": "https://www.amarujala.com/rajasthan/kota/despite-the-deaths-of-five-pregnant-women-the-medical-facilities-at-bidli-hospital-are-failing-leaving-the-lives-of-two-pregnant-women-at-risk-kota-news-c-1-1-noi1391-4839388-2026-10-16",
         "when": "16 अक्टूबर, सुबह 10:14 बजे"
       },
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने बताया कि बेड न मिलने से मरीज की मौत हुई और जांच में तीन पक्ष शामिल हैं।",
+        "summary": "दैनिक भास्कर ने बेड उपलब्धता की कमी के कारण हुई मौत की रिपोर्ट और जांच के आदेश का उल्लेख किया।",
         "title": "सरकारी अस्पताल में बेड नहीं मिलने से मरीज की मौत: परिजनों ने इलाज में लापरवाही का आरोप लगाया; जांच के लिए 3...",
         "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOU1ZGUnBMaEp3ZjJlWTRRdXVZd243c09CVy1XeDh6b0l0Ty10VnpFbV9UdU10RmpTOThKYjBtWkVTWVFFeFNGcXhXUHBha1JoanhVS1k2N3pPQ041ZnNtZ0IxVWlyakR6NlN5ZnBQLWd4ckswREZKd085M3JxaG9hV3ZKV3oyQjFjZkpCMnI2QlQ0NmVKcjlIdHZFZmN0aWZpZVlhd1ZtYWt4VU5lY2xYeGVaRWdRMmcwUTJRUnluRkVzWW1zeVV2ZS1MWTA4azlxSk5z0gHYAUFVX3lxTE5FbjNtZE5KaU8ybmxvX2RHbzlySlhKdkVIM295TkZNU1FJRW5ScTlUOWVjWmhqTklBZzZOdGh0UU1xaEFMSXFva0JOUnBGdkNqNWVZQkpnb3ZCc0JfZzJ0OUZteGpaSXV0MUdIN3dtcGsyNVV3X2NRdU54N21SY21LNjFDUzYwUUgxWlBMbGVpLXhQZ2NFbDdqWHgxejFxWUxES0NzN3JMRWtlYm5sWkpnXzZtdVhUc3dJdzRZVHhubm5VVm8ydGFHZXdkVFpMS1VIbkg4M0REVQ?oc=5",
         "when": "15 अक्टूबर, सुबह 9:34 बजे"
       }
     ],
     "started_at": "2026-10-17T17:06:40.143161+00:00",
-    "what_next": "आगे की सुनवाई या जांच रिपोर्ट के जारी होने की तिथि पर नज़र रखें, तथा संबंधित विभागों द्वारा सुधारात्मक कार्य योजना की सार्वजनिक घोषणा का इंतजार करें।",
+    "what_next": "जांच के निष्कर्षों की सार्वजनिक रिपोर्ट और सुधारात्मक कदमों की कार्यवाही पर नज़र रखें, विशेषकर अगले दो हफ्तों में जारी होने वाली आधिकारिक सुनवाई या प्रेस विज्ञप्ति पर।",
     "words": [
       "अस्पताल",
       "आईसीयू",
@@ -475,7 +489,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-17T17:06:40.143161+00:00",
+    "fetched_at": "2026-10-17T17:31:52.330779+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -492,36 +506,36 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "",
-      "title": "सुप्रीम कोर्ट ने राजस्थान जल जीवन मिशन टेंडर केस में दो अभियुक्तों को जमानत दी।",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQnRMcHJBazR5dEktWTQ3aHgwVE02d1hVLXEwMjVvOGptT2JvSUh6cXYtXzBpOGViTnRwU3Q2cWNiUFc3MFRObDNEb1hZcEoyUVB4TlhpdVVqdndDZnh5dGNDMGVoSW1Jb0xIdE01Nm15WWxteHRhTmtEemVxUXNNc2FxTlFzc0hNeVdWZ2ZkYjVRdUZuZVNOcDVmVTVieUc4eWVNOGpQVVlNclFfcWdPVw?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "न्यूज़18 हिंदी",
-      "summary": "मदन राठौड़ के बयान पर विरोधी प्रदर्शन जारी, कई युवा कांग्रेस कार्यकर्ता हिरासत में।",
+      "summary": "",
       "title": "मदन राठौड़ के पाक पर दिए बयान पर बवाल, कई जिलों में विरोध प्रदर्शन जारी, हिरासत में यूथ कांग्रेस वर्कर",
       "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQlU2WElXLUJlNlNMbDNrZ21ldXBLbzVTU21LbGFEN2RWYWtXQzVSSjhIOUxFbjMtb196c3F0aktUR1hYY2FNUjJpRDJaN094Nlc5TjJSVXFZRFdyN09RYmVfR0VCNXBHRnpEVV8yVnoxTV9XRFRqYm1ZUDhUdDBSdjJYSjVDclpKWkM0U2UzT01IOENYaWxNeFJJUUo0QmpzYWhmTGI3NXVJUEliNUpFOWU2MkJyM2NIbUhpOTVzS0NTUXZGRjRnbjZMSzN4cmVzaVg0RGZYeTFCb3hSalHSAeMBQVVfeXFMUHphMVZPSVBJM09SMzl3eFYwTHhweVE3dm5TSUJFNW90dnlrQmRPZE9fU2ZzZkQ2VzdQMXd2dzdwcjRUQmNTUE9SdEliMzJ6RTZOTGMxdFFsOGZTMFNRalJMc2NNbnNYTlgzTW85QUZNeWllN1BtbE9HRy1KMmF0YkNpZ2tyVnlPdDJqc3J2Unk1T3pPcy1NY1RtMXBFeHA1aW1qR2VFeFYySUhSOEhUdDBpcDBZNG5DRGxGRXZ2XzU0NV9GdTBGWUcxcTR1SGpjcFFFVWs4b2xELVJQVUJubG1tNUE?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "बीजेपी कार्यालय की दीवारों पर 'गद्दार' लिखे जाने के बाद पाँच कांग्रेसियों को हिरासत में लिया गया।",
+      "summary": "",
       "title": "'मदन राठौड़ गद्दार', भाजपा कार्यालय की दीवारों पर कांग्रेसियों ने लिखा, 5 हिरासत में",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZjZ5M284VmE2LXh3X2dtVEZ3RW82MkpnaTYtNWMyTlZoeExoNXdEX3IwQUlheFNmNC0tMlFKczl4R1d4RE5oOC1ZTExaR3RQTUs4TFIyLXBsOVV1UGd3YkVDNHJaREZ1S0JlQ1ROZ0duRWpkXzdaTDdwMHNlNTRzdDJaUVZRNkJYQU9FQXlXM2RUY1BodkhTZlVTcmZBVlF1M2c?oc=5",
       "when": ""
     },
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "केन्द्र सरकार के खिलाफ कार्यकर्ताओं ने पैदल मार्च और नारेबाजी की।",
-      "title": "पैदल मार्च निकालकर केन्द्र सरकार के खिलाफ कार्यकर्ताओं ने की नारेबाजी",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOQlVfUWI1VkU4b3h4REl5Mjh1cDd2YUJkc3dPWUs3c1lCclJVMlN5eDF6bkUxZ0Qzcjg1MXJucmJaQXBfVmkwWHZ6U28tWlBEcmpsWmxxRFRLa0pFTW9JVzlQejBZWU56cWRkVWpQSC1LOExvbV9PbDRmT3BWMEtsVUo5QWl1R0dkWVlEaVhCM2ZCV1ZpN0RnNTlaT29vbFFqdkdmREhGcTJfdldOUGlNdFNCa2QwTTRlZ3lXa3R4SWloZnpGSndDaEo1S2t2ck81WGROVTZ5blBIOXN2ZFZWTE1sallyWjlMWVB5VGVscWRVX1HSAfgBQVVfeXFMTlhCSXdJeFVDamdUZlYwN19hUzYyR3pBdkM5TW8zbENtTWNNM1UzTElGanRMczlTU2ktN29NeXFGdnFkZVpIV05FZzVaWE5oalEyM1Bic21LZzdUSVUtc1U2Z0pvaEdtUHNmcndpZ1U2UmRYTnRxdk5VR0VSeEdiZnBDTkM0VkFvVElmbDVxZWk3clFNLTZxZGtpcmFsNVh0QVJrdVBHaFpSeElzanFINkwyR0Y2WkxJVEV6NzlEa1NEYmVhMUFRUVQ2Q2dETnZHaVJMOUx1TlFsekYwVnBlUWRTUlVNTWtXZlpxamc0UlFRSlBRazhNMFU?oc=5",
+      "outlet": "पत्रिका",
+      "summary": "",
+      "title": "पत्रिका ने महेश जोशी की जेल से रिहाई और उनके बयान को कवर किया।",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNb01mbXl0Y1JzRmNjUERUOE1DdzNqbHpGTFFibGc1Y3dacHFEenFtVWNvZ2hTVHRLZ3ZXZGxBVDlhdWdRUGJHamZFRk5jMHhQR3pOOHg2TDlhNEEzTnFKRmRHUHk2T1Z5UEdBdFhVWm1IU2s1NnQxS2RlQWZCQXo5S21YVkRZMUF1cUZGaUMwRkdaN1dMQV9JbkQ4U0MteFJCQmwyWWFqUzdLN1pIbmpuY3BLU3XSAboBQVVfeXFMT0luRE4xR2tncnUxRC1OSzktQjlQZ3MtbDk1U1liUDJaOG5tRlEtRWdQTjZVNFJ3YjI5V3d2X0VsME44TnlXbm84dG1sTEZfem1jN2pZMTFMRERUYXNoZTQxTWdTV01IcDZrUzJ5d0FnOVR1MjkzbGxzNkZXT1BMR2loU0ZmNWd3dm9fNm9haWlUNlJMckJEZDlfbUh1MkhoZ1p1VVh2Mmc3QjZYUEpmQkoxOWYwVXRXeHRn?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "पूर्व विधायक अतर सिंह भड़ाना हत्याकांड: भरतपुर पुलिस की कार्रवाई तेज, तीन और आरोपी गिरफ्तार",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbklncFRnX0xuUVA2a2xzZVRNU2hRQ0Y2RGVXaVlGYlZEVzVqSmtva0lVUmFlaFkzbkxyc2JRWS1XRmYxb3Bkb002Y1hQcEJCXzI2bG03Q1ZqSC1ycEhsS0R2cjE0WmN1RHBjbjNCQW1VR3hBVzFWeDloV21TY3hCeDJ6OFdkZEM5aUs5YW5uQkdnRkdIOUdnRURfc3FTVDlyckVINHlhRm5aQkJnZGIyY3BmcHZaX0tXVmg3NHljdXRUQjllMEtpY2U5cw?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "डॉक्टर्स ने 23 दिनों से धरना दिया है, लेकिन स्टाइपेंड नहीं मिलने के कारण भूख हड़ताल जारी है।",
+      "summary": "दैनिक भास्कर ने जयपुर में डॉक्टरों के धरने और स्टाइपेंड न मिलने की स्थिति बताई।",
       "title": "जयपुर में 23 दिन से डॉक्टर्स का धरना: 12 दिन से भूख हड़ताल; सुप्रीम कोर्ट के आदेश के बावजूद स्टाइपेंड नहीं",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQNmxNMkcyWUtCTFc3NWV0UVRGdUVUa19uOHd6YWE5SmMwSkJrVXJiQkZQbzRsQUVEUmFFcHVRNEp5R1ktdGlvaW01a1ZQWjRmVURrenpZMjU2QWFBMF9YR1hMajlkVTVtbzhVSXBKenljM1puSmVDYjJPeGUtSnJUS3FBX1owck0xR1Y3eU81Z3FuRVJ5S2tUVkJROTM5enlxQWxOZ2N5TTdDb2g2WENUMWhPOFU4ZDhUblVQNVE2bGR6Q0kyTHFnYnozTkhid9IB0wFBVV95cUxPQUlFZW1IOElwZVQxbnZiQmtBZm1zMGZlTXdHMFN3NWc2a3RUYkx5NV9PbXRhWWRMMUNTTExVV1BGNDhKUVRwRXFrMTFwUkdjSWdLdUVsVHpySVFYSXFrZzZiT2RHemxUZUw1cWZLa2tqS2h1cTBvOHNnZGpiUk41a21QMlFpdVdQb29Fcjk2b2U3X1MyQy1MQzA3UFhmR1owSDYtdUZKZHhkMFBNYkV6djdXZ1hhalFESmVOMl9hQWxDTEFRV21ndW9STDV1dEFhOVRN?oc=5",
       "when": ""
@@ -529,6 +543,32 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-17T17:31:52.330779+00:00",
+      "calls": 5,
+      "lead": "कोटा मेडिकल कॉलेज के नए अस्पताल में सिजेरियन के बाद दो महिलाओं की मौत, परिजनों ने…",
+      "lead_id": "65bb0550b8a4",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “परिजनों ने अस्पताल की लापरवाही का आरोप लगाया, जबकि पहले भी पाँच माह पहले समान घटनाएँ दर्ज हुई थीं।”",
+          "sentence": "परिजनों ने अस्पताल की लापरवाही का आरोप लगाया, जबकि पहले भी पाँच माह पहले समान घटनाएँ दर्ज हुई थीं।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 237,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.4,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "कोटा में सिजेरियन प्रसव के बाद महिला की मौत, परिजनों ने लगाया लापरवाही का आरोप"
+      ]
+    },
     {
       "at": "2026-10-17T17:06:40.143161+00:00",
       "calls": 5,
@@ -1688,26 +1728,6 @@
       "tried": [
         "RSS प्रचारक के थाने में उतरवाए कपड़े, की बदसलूकी, SP ने SHO समेत छह पुलिसकर्मियों को किया…"
       ]
-    },
-    {
-      "at": "2026-10-13T03:50:38.692973+00:00",
-      "calls": 3,
-      "lead": "राजस्थान में पूर्व विधायक अतर सिंह भड़ाना की पीट-पीटकर हत्या, स्टोन क्रशर विवाद पर…",
-      "lead_id": "c9f2f1a4970b",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 102,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 10.0,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "राजस्थान में पूर्व BJP विधायक अतर सिंह भड़ाना की पीट-पीटकर हत्या, स्टोन क्रशर प्लांट को…"
-      ]
     }
   ],
   "schema": 1,
@@ -2082,6 +2102,7 @@
     "1a1224a87572": "2026-10-16T11:53:09.740958+00:00",
     "1a13d408e267": "2026-10-13T15:54:56.208013+00:00",
     "1a173d644e2e": "2026-10-17T13:42:02.450544+00:00",
+    "1a1a9a46d2a3": "2026-10-17T17:31:52.330779+00:00",
     "1a20657c5543": "2026-10-17T09:17:53.406511+00:00",
     "1a27dd617436": "2026-10-15T07:22:45.894783+00:00",
     "1a3308a7fc23": "2026-10-14T18:33:45.757631+00:00",
@@ -3233,6 +3254,7 @@
     "6c66496f3acd": "2026-10-15T17:20:08.366957+00:00",
     "6c6c0e4896fe": "2026-10-14T13:40:18.205349+00:00",
     "6c8eba7dad93": "2026-10-11T08:44:30.783758+00:00",
+    "6c941512f5ca": "2026-10-17T17:31:52.330779+00:00",
     "6cb588e26e97": "2026-10-15T17:20:08.366957+00:00",
     "6cb83fee98ca": "2026-10-15T07:22:45.894783+00:00",
     "6cbabaeaf8dc": "2026-10-15T12:04:42.436811+00:00",
@@ -3549,6 +3571,7 @@
     "8243349e786f": "2026-10-12T16:04:21.371721+00:00",
     "824e3010c02f": "2026-10-16T06:21:42.405181+00:00",
     "829368079a3e": "2026-10-17T01:31:24.927255+00:00",
+    "829a0807c0b1": "2026-10-17T17:31:52.330779+00:00",
     "82a344256180": "2026-10-12T17:50:05.146575+00:00",
     "82c04142c3e4": "2026-10-16T06:21:42.405181+00:00",
     "82caf93716f4": "2026-10-11T01:50:00.329833+00:00",
@@ -3830,6 +3853,7 @@
     "9736f93f4e6a": "2026-10-14T18:33:45.757631+00:00",
     "973a2d6f23e6": "2026-10-12T23:12:55.711455+00:00",
     "974b1cb6fed9": "2026-10-17T09:17:53.406511+00:00",
+    "974cd56f45fc": "2026-10-17T17:31:52.330779+00:00",
     "9762d0073c65": "2026-10-14T18:33:45.757631+00:00",
     "976c07e64422": "2026-10-14T07:32:03.385712+00:00",
     "9770047012f6": "2026-10-12T06:29:35.163203+00:00",
@@ -4612,6 +4636,7 @@
     "cd3260fded57": "2026-10-15T18:14:57.182454+00:00",
     "cd328787b752": "2026-10-15T18:14:57.182454+00:00",
     "cd49257d811c": "2026-10-14T07:32:03.385712+00:00",
+    "cd4ea8a08193": "2026-10-17T17:31:52.330779+00:00",
     "cd5e12dcd779": "2026-10-11T08:44:30.783758+00:00",
     "cdbb62904ab9": "2026-10-17T09:17:53.406511+00:00",
     "cdc0ab80cdb0": "2026-10-11T20:13:21.051582+00:00",
@@ -4808,6 +4833,7 @@
     "de0e671e8e7d": "2026-10-11T08:44:30.783758+00:00",
     "de2bc84bdad6": "2026-10-14T08:00:12.368357+00:00",
     "de2de932dfb2": "2026-10-11T15:37:03.399667+00:00",
+    "de5a90d3171d": "2026-10-17T17:31:52.330779+00:00",
     "de7858c3daf6": "2026-10-11T15:37:03.399667+00:00",
     "dea32e804c12": "2026-10-14T08:00:12.368357+00:00",
     "deb7e5974e6d": "2026-10-11T02:09:56.710550+00:00",
@@ -4840,6 +4866,7 @@
     "e0de51bc4301": "2026-10-12T16:04:21.371721+00:00",
     "e0f04d473ebb": "2026-10-11T15:37:03.399667+00:00",
     "e0fbbe95b66f": "2026-10-12T16:04:21.371721+00:00",
+    "e1091a125c4f": "2026-10-17T17:31:52.330779+00:00",
     "e128e581fd52": "2026-10-11T08:44:30.783758+00:00",
     "e1491118e61b": "2026-10-11T15:37:03.399667+00:00",
     "e15a86f1f334": "2026-10-14T22:15:58.871569+00:00",
@@ -5157,6 +5184,7 @@
     "f933c478b9d0": "2026-10-16T11:53:09.740958+00:00",
     "f951f446c36a": "2026-10-14T18:33:45.757631+00:00",
     "f95c62a7ca26": "2026-10-17T11:10:09.402247+00:00",
+    "f95ef6451762": "2026-10-17T17:31:52.330779+00:00",
     "f97682fcc00f": "2026-10-16T01:17:42.485644+00:00",
     "f9bed2b1ad95": "2026-10-13T12:09:04.411126+00:00",
     "f9f67c83dcd7": "2026-10-11T08:44:30.783758+00:00",

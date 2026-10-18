@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-18T05:06:10.818550+00:00",
-  "feed_hash": "cedb22c79dffa900",
+  "checked_at": "2026-10-18T05:50:39.631208+00:00",
+  "feed_hash": "405a28492da4d9a5",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 432,
+      "ok": 433,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 486,
+      "ok": 487,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 486,
+      "ok": 487,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 486,
+      "ok": 487,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 432,
+      "ok": 433,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 428,
+      "ok": 429,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 432,
+      "ok": 433,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T05:06:10.819035+00:00",
+      "last_ok": "2026-10-18T05:50:39.631650+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "zee-raj": {
@@ -283,253 +283,77 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-18T05:06:10.818550+00:00",
+  "generated_at": "2026-10-18T05:50:39.631208+00:00",
   "last_snapshot_date": "2026-10-17",
   "lead": {
     "accountability_questions": [
-      "क्या जल जीवन मिशन घोटाले की पूरी जांच के लिए एसीबी को समयसीमा दी गई है?",
-      "क्या सुप्रीम कोर्ट के जमानत आदेश के बाद भी एसीबी द्वारा आगे की कार्रवाई में कोई देरी है?",
-      "क्या जल जीवन मिशन के वित्तीय लेन‑देन की पारदर्शिता के लिए राज्य सरकार ने कोई नई नीति लागू की है?"
+      "क्या वैजिलेंस विभाग के भीतर सरकारी वाहन के निजी उपयोग की अनुमति देने की स्पष्ट नीति है?",
+      "वेजिलेंस प्रमुख को इस यात्रा के लिये कौन-सा अधिकारिक आदेश मिला था?",
+      "जांच के परिणामस्वरूप क्या विभागीय या प्रशासनिक अनुशासनात्मक कार्रवाई की जाएगी?"
     ],
     "against_state": true,
-    "analysis": "सुप्रीम कोर्ट ने 2024 के जल जीवन मिशन (JJM) घोटाले में शामिल राजस्थान के पूर्व मंत्री महेश जोशी को जमानत प्रदान की। जमानत के बाद जोशी ने जेल से बाहर आकर श्वेतपत्र जारी करने की मांग की और अपना निरपराध होने का दावा दोहराया। कई समाचार स्रोतों ने इस घटना को रिपोर्ट किया, जिसमें जमानत की तिथि, जोशी के बयान और एसीबी के द्वारा किए गए गिरफ़्तारी का उल्लेख है। अब मामला एसीबी के आगे की जांच और संभावित पुनः सुनवाई पर अटका हुआ है।",
+    "analysis": "राज्य वैजिलेंस प्रमुख ने inspection coach को अपने घर के सामान के परिवहन के लिए जयपुर से हब्बल्ली तक उपयोग किया, जैसा कि The New Indian Express ने 18 अक्टूबर 2026 को रिपोर्ट किया। इस आरोप से वैजिलेंस विभाग की संसाधन‑उपयोग नीति पर सवाल उठते हैं और यह स्पष्ट नहीं है कि इस यात्रा की मंजूरी किसने दी, रिपोर्ट के मुताबिक। विभाग के भीतर इस प्रकार की निजी उपयोग की अनुमति देने की प्रक्रिया अभी जाँच के चरण में है, जबकि वैजिलेंस प्रमुख ने अभी तक कोई औपचारिक जवाब नहीं दिया। इस मुद्दे पर आगे की जांच और संभावित अनुशासनात्मक कार्रवाई की प्रतीक्षा है।",
     "beat": "corruption",
     "developments": [
       {
-        "at": "2026-10-18T03:43:35+00:00",
-        "date_label": "18 अक्टूबर, सुबह 9:13 बजे",
-        "key": "f07193cb4be2",
-        "source_hi": "पीटीआई",
-        "text": "सुप्रीम कोर्ट ने जमानत का आदेश जारी किया"
-      },
-      {
-        "at": "2026-10-17T16:52:33+00:00",
-        "date_label": "17 अक्टूबर, रात 10:22 बजे",
-        "key": "74b119b93344",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "जोशी ने मीडिया को बताया कि उन्होंने जल जीवन मिशन पर श्वेतपत्र जारी करने की मांग की"
-      },
-      {
-        "at": "2026-10-17T16:52:33+00:00",
-        "date_label": "17 अक्टूबर, रात 10:22 बजे",
-        "key": "70c5f2ade47a",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "जोशी जेल से बाहर आए, श्वेतपत्र की मांग की और निरपराधता का दावा दोहराया"
-      },
-      {
-        "at": "2026-10-17T16:52:33+00:00",
-        "date_label": "17 अक्टूबर, रात 10:22 बजे",
-        "key": "391d30ce2bd8",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "जोशी ने श्वेतपत्र जारी करने की मांग की और निरपराधता का दावा दोहराया"
-      },
-      {
-        "at": "2026-10-17T13:27:00+00:00",
-        "date_label": "17 अक्टूबर, शाम 6:57 बजे",
-        "key": "e78f3989c2ac",
-        "source_hi": "फ़र्स्ट इंडिया न्यूज़",
-        "text": "जोशी जेल से बाहर आए, श्वेतपत्र की मांग की और कहा कि वे निर्दोष हैं"
-      },
-      {
-        "at": "2026-10-17T13:27:00+00:00",
-        "date_label": "17 अक्टूबर, शाम 6:57 बजे",
-        "key": "709e32223afc",
-        "source_hi": "फ़र्स्ट इंडिया न्यूज़",
-        "text": "फ़र्स्ट इंडिया न्यूज़ ने जोशी के ‘षड्यंत्र’ के आरोप को उजागर किया"
-      },
-      {
-        "at": "2026-10-17T13:27:00+00:00",
-        "date_label": "17 अक्टूबर, शाम 6:57 बजे",
-        "key": "6b8ec8907832",
-        "source_hi": "फ़र्स्ट इंडिया न्यूज़",
-        "text": "जोशी ने कहा कि उनके खिलाफ षड्यंत्र रचा गया है"
-      },
-      {
-        "at": "2026-10-17T01:18:00+00:00",
-        "date_label": "17 अक्टूबर, सुबह 6:48 बजे",
-        "key": "c10c64225351",
+        "at": "2026-10-18T01:14:26+00:00",
+        "date_label": "18 अक्टूबर, सुबह 6:44 बजे",
+        "key": "a55e6104e524",
         "source_hi": "",
-        "text": "दिल्ली पुलिस ने नेहा बोरा की हिरासत की औपचारिक प्रक्रिया पूरी कर उन्हें रिहा किया"
+        "text": "वेजिलेंस प्रमुख पर आरोप लगने के बाद विभाग ने आंतरिक जांच शुरू कर दी है।"
       },
       {
-        "at": "2026-10-16T16:02:02+00:00",
-        "date_label": "16 अक्टूबर, रात 9:32 बजे",
-        "key": "9f4115111f45",
+        "at": "2026-10-18T01:14:26+00:00",
+        "date_label": "18 अक्टूबर, सुबह 6:44 बजे",
+        "key": "2435131477b1",
         "source_hi": "",
-        "text": "राजस्थान के पूर्व मंत्री महेश जोशी को जमानत मिली"
-      },
-      {
-        "at": "2026-10-16T16:02:02+00:00",
-        "date_label": "16 अक्टूबर, रात 9:32 बजे",
-        "key": "96b3eee7cfb0",
-        "source_hi": "",
-        "text": "हिंदुस्तान ने जमानत की पुष्टि की"
-      },
-      {
-        "at": "2026-10-16T13:09:00+00:00",
-        "date_label": "16 अक्टूबर, शाम 6:39 बजे",
-        "key": "adfd6e2591ec",
-        "source_hi": "",
-        "text": "तिरंगा मार्च के दौरान प्रदर्शनकारियों ने तिरंगा लेकर दिल्ली पुलिस के खिलाफ विरोध किया"
-      },
-      {
-        "at": "2026-10-16T10:36:29+00:00",
-        "date_label": "16 अक्टूबर, दोपहर 4:06 बजे",
-        "key": "f61042c60029",
-        "source_hi": "",
-        "text": "पुलिस ने अभिजीत दीपके को थामने के बाद तिरंगा मार्च के लिए सुरक्षा उपाय कड़े किए"
-      },
-      {
-        "at": "2026-10-16T08:52:14+00:00",
-        "date_label": "16 अक्टूबर, दोपहर 2:22 बजे",
-        "key": "fb59045b3a11",
-        "source_hi": "",
-        "text": "हिंदुस्तान ने रिपोर्ट किया कि जोशी को सुप्रीम कोर्ट से जमानत मिली और 5 महीने बाद जेल से बाहर आएंगे"
-      },
-      {
-        "at": "2026-10-16T08:52:14+00:00",
-        "date_label": "16 अक्टूबर, दोपहर 2:22 बजे",
-        "key": "204867bc3f70",
-        "source_hi": "",
-        "text": "एसीबी ने जोशी को गिरफ्तार किया, जमानत के बाद पाँच महीने बाद बाहर आएंगे"
+        "text": "जांच में यह स्पष्ट करना है कि कोच की उपयोग अनुमति किस स्तर पर दी गई थी।"
       }
     ],
     "general": false,
-    "headline": "सुप्रीम कोर्ट ने जल जीवन मिशन घोटाले में पूर्व मंत्री महेश जोशी को जमानत दी",
-    "id": "2ed8a51dc5fa",
+    "headline": "SWR वैजिलेंस प्रमुख पर जयपुर‑हब्बल्ली यात्रा में सरकारी कोच का निजी उपयोग का आरोप",
+    "id": "0b5f6fe30d34",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "सुप्रीम कोर्ट ने महेश जोशी को जमानत दी"
+        "text": "कोच की यात्रा का मार्ग जयपुर से हब्बल्ली था।"
       },
       {
         "evidence_ids": [
-          1
+          0
         ],
-        "text": "जोशी ने जेल से बाहर आकर श्वेतपत्र जारी करने की मांग की"
+        "text": "कोच का उपयोग घर की वस्तुएँ ले जाने के लिए किया गया, जैसा कि रिपोर्ट में बताया गया है।"
       },
       {
         "evidence_ids": [
-          2
+          0
         ],
-        "text": "जोशी ने कहा कि वह पहले भी निर्दोष था और आज भी है"
-      },
-      {
-        "evidence_ids": [
-          3,
-          6,
-          8,
-          10,
-          11
-        ],
-        "text": "जमानत के बाद लगभग पाँच महीने बाद जेल से बाहर आएंगे"
+        "text": "वेजिलेंस प्रमुख पर इस कोच के उपयोग का आरोप लगाया गया है, रिपोर्ट के अनुसार।"
       }
     ],
-    "newest_evidence_at": "2026-10-18T03:43:35+00:00",
-    "severity": 9,
-    "sources": [
-      {
-        "outlet": "पीटीआई",
-        "summary": "सुप्रीम कोर्ट ने महेश जोशी को जमानत प्रदान की।",
-        "title": "उच्चतम न्यायालय ने राजस्थान के पूर्व मंत्री महेश जोशी को 2024 के पीएचईडी मामले में जमानत दी",
-        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5qTEw4SXVaNnhaY0dpelNlZFJoai1mRXc5LXR3M0VZQmRGWF9hMzBTc0dGcE11OTFCbnFHRXIzTERBMlEyYmJhRnJNc0h6bjUxRXRV?oc=5",
-        "when": "18 अक्टूबर, सुबह 9:13 बजे"
-      },
-      {
-        "outlet": "राजस्थान पत्रिका",
-        "summary": "",
-        "title": "जोशी ने श्वेतपत्र की मांग और निरपराधता का दावा किया।",
-        "url": "https://www.patrika.com/jaipur-news/mahesh-joshi-came-out-jail-said-i-was-innocent-jjm-white-paper-demand-20992049",
-        "when": "17 अक्टूबर, रात 10:22 बजे"
-      },
-      {
-        "outlet": "फ़र्स्ट इंडिया न्यूज़",
-        "summary": "जोशी ने षड्यंत्र का आरोप लगाया।",
-        "title": "जयपुर जल जीवन मिशन घोटाला: पूर्व मंत्री महेश जोशी आए जेल से बाहर, बोले- मेरे खिलाफ षड्यंत्र रचा गया... मैं निर्दोष हूं",
-        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNdHh5VnRFWXRLQy13NFV3RVc0bTl5dmNlS29HbmR3b1cyVGE2TWpKcUJLb1VrQmI5Ty15b01CSXpIa19MZENFdVlZdDd3RWtGYUwydEJ0SU9uZkFoMVR0MVlIMUFJUko1WS0zWTQ3TXVOamNuU2F4OU0zaTFOaTBIM3A0NmItb2U1YWtiOU4zNW1HbDktaUVWRm8yS1YtWnVEczlrR2cwZi1raHNCS1FlaUxiUHY1NkpJVXpqdnJxWEkyMm1pYmNSN3FXN2FwM1lDVlhvQWFJdklWTXJXOWRNX2ZNWWZJQ0lRV3Vka2Fscw?oc=5",
-        "when": "17 अक्टूबर, शाम 6:57 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "एसीबी ने जोशी को गिरफ्तार किया, जमानत के बाद पाँच महीने बाद बाहर आएंगे।",
-        "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQbzlrcy16M0MzUm5ZWTVzWkltaTEtejQ0VmZmVUxfOVhOSjB4M2c3eTkwTnBiYXRyVENRc1FYT2U4NjNzRFlMRUNHQTgyQ2ZrMGZpbkF2V3MzYU1uX2hwSDlTbktSM0hPbUZyLWlmTXh5eU05UjdKT2dZQUNHODJMNzBndmNJaGdMM2haRWxSZlpXVzVTZlU2Q1MxSkh4ZC1PQmpmQWVXSk5WVTBGZVI3aVFyX0ZLMXhLX2ZwckJHRUJBd0FLN2hSS1h3ZGhKZEZYNktxWUVMN1VSaEdLRmRMUXZ3a0JnVUJYeGp3a1pJNXRyTEtzeTItWW55enF6RDNPd0VvaNIBhAJBVV95cUxQbzlrcy16M0MzUm5ZWTVzWkltaTEtejQ0VmZmVUxfOVhOSjB4M2c3eTkwTnBiYXRyVENRc1FYT2U4NjNzRFlMRUNHQTgyQ2ZrMGZpbkF2V3MzYU1uX2hwSDlTbktSM0hPbUZyLWlmTXh5eU05UjdKT2dZQUNHODJMNzBndmNJaGdMM2haRWxSZlpXVzVTZlU2Q1MxSkh4ZC1PQmpmQWVXSk5WVTBGZVI3aVFyX0ZLMXhLX2ZwckJHRUJBd0FLN2hSS1h3ZGhKZEZYNktxWUVMN1VSaEdLRmRMUXZ3a0JnVUJYeGp3a1pJNXRyTEtzeTItWW55enF6RDNPd0VvaA?oc=5",
-        "when": "16 अक्टूबर, दोपहर 2:22 बजे"
-      }
-    ],
-    "started_at": "2026-10-18T05:06:10.818550+00:00",
-    "what_next": "जमानत के बाद एसीबी की आगे की जांच और संभावित पुनः सुनवाई पर नज़र रखें, जिसकी तिथि अभी निर्धारित नहीं हुई है।",
+    "newest_evidence_at": "2026-10-18T01:14:26+00:00",
+    "severity": 7,
+    "sources": [],
+    "started_at": "2026-10-18T05:50:39.631208+00:00",
+    "what_next": "जांच के परिणामों की रिपोर्ट के आधार पर अनुशासनात्मक कार्रवाई की संभावनाओं को देखना होगा। आगे की सुनवाई या रिपोर्ट की तिथि की घोषणा पर नज़र रखनी चाहिए।",
     "words": [
-      "bail",
-      "jan",
-      "jjm",
-      "joshi",
-      "mahesh",
-      "phed",
-      "politics",
-      "scam",
-      "अभियांत्रिकी",
-      "आएंगे",
-      "आरोपी",
-      "उच्चतम",
-      "एसीबी",
-      "करीब",
-      "कांग्रेस",
-      "केस",
-      "कोर्ट",
-      "खिलाफ",
-      "गिरफ्तार",
-      "घोटाला",
-      "घोटाले",
-      "जनस्वास्थ्य",
-      "जमानत",
-      "जाने",
-      "जारी",
-      "जीवन",
-      "जेजेएम",
-      "जेल",
-      "जोशी",
-      "दिल्ली",
-      "निर्दोष",
-      "नेता",
-      "न्यायालय",
-      "न्यूज़",
-      "पहले",
-      "पिछली",
-      "पीएचईडी",
-      "पूर्व",
-      "फिर",
-      "बड़ी",
-      "बहुचर्चित",
-      "बाहर",
-      "बोले",
-      "मंजूर",
-      "मंत्री",
-      "महीने",
-      "महेश",
-      "मांग",
-      "मामले",
-      "मिलने",
-      "मिली",
-      "मिशन",
-      "मेरे",
-      "मैं",
-      "रचा",
-      "राहत",
-      "वरिष्ठ",
-      "विभाग",
-      "वीडियो",
-      "श्वेतपत्र",
-      "षड्यंत्र",
-      "सरकार",
-      "सुप्रीम",
-      "हूं"
+      "accused",
+      "chief",
+      "coach",
+      "goods",
+      "household",
+      "hubballi",
+      "inspection",
+      "swr",
+      "transport",
+      "using",
+      "vigilance"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-18T05:06:10.818550+00:00",
+    "fetched_at": "2026-10-18T05:50:39.631208+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -546,43 +370,76 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "एक तेज़ रफ़्तार बस ने कार और स्कूटी से टक्कर मार कर कई लोगों को घायल कर दिया।",
-      "title": "जयपुर-तेज रफ्तार बस ने कारों और स्कूटी को टक्कर मारी: रोडवेज बस के नीचे आ गई स्कूटी, महिला की मौत, युवक का...",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUWRJTmtROWVCMG4zSVBZQVpHLWpNZXdCSk9NWEFtMmNMT1F4V0JYdXJIQm9FME85THR0ZlFBaVJlWXlOdlpUYThIcFl4Z0QzZ0lSWGl1XzY4UGt4Q05teHZEMUhJeUpMUnVNODFRSzVxaUl4QjlBNjF5N1pFZlVILWhoaGNPbHg0ak4yZEl5eF9hX25OZGlkZDNCSk5LbEphQ1hXb2hXelNLWWNUaVhGR0pyRG9SbUtkaXpfODBfMXhWSGcwZ1FpY3VB0gHPAUFVX3lxTE5BUG5aQmRyTi1CRjhnR0N5Nlh1TFRlbG03T1FfNkltd3lTend4X0dkbTJvbkJZSTRJYXZZV1FmRVdlSWotTGxZdUtLNDFmelVBODBnOGVPODNwN2l2ZW01cGVESTZvdmYzWTEzS1dZLXZoSF80SEFjeklpOWZRSzZnaUluR2V2V2RHNF9IOV9Ddk9hUDdvRlNUM0U5d3hIMXV6OVBXMDRlaExsdVpvN1RqZXoxSDEyZlVxd3BFcVA0bGZZN2xQMFBtZnVxTm1Jcw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "ईटीवी भारत",
-      "summary": "अतर सिंह भड़ाना हत्याकांड में पुलिस की लापरवाही पर कार्रवाई की गई।",
-      "title": "अतर सिंह भड़ाना हत्याकांड: ड्यूटी में लापरवाही पर एसपी राजेश मीणा का एक्शन, वैर थाने के कांस्टेबल पर गिरी गाज",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPQnVmQzlKZ3ZMalpLc0ZKQWlPS3VvQ0gyaDFnUnpCV2l6ckRhaWcydEN0eU5XMW5fLW03RnNEZ1FzTTlQQXVkY2V0M3pGbzZ3MnJicWxPU1pKUDlZdlg0SXdaUWl3RGd0TVRRVzNhWVZZUmxBM2xvLXY2QXdQc0Z5N1hOYUE0MHMtbmtTVmwxenBEWDhzZDVNYlowTXZ1QzFWTUdzVEVIN1lyQTZVRVBYSmFudXZHR2ZWMWc4NXdGdkhJVzZ5d1U5TXBZeUsxOGpCbTU0LS1ybWp4eEV3MkN6bXVtUFVtLWxN0gHuAUFVX3lxTE9CSkdySnZhMDhUUi1OWlE2d3Exd1Bkc3hFMGt6c2tFTUlWZTdYWEFLeTBGM09KNTdfZDVWSVRnWmx5SnRMOC1YYWVpdGZFc3VkZFpEMm0xZXVhdWJ2M1N6U053S25ha3ladnFYQV9COERMbHY1ZGllSnVwQm9IdWhmRGFhYWttRjdtcU8zcnRQRlp3dlR2NDQwenBDRVByQmtWQXkzX0lrNFJCbEtwcEhyWDNMMThnT1ZSemZhanBlYlJlcGZoRWNKdEhEQTI2ODZxSUJIb1lPWmlTaUNDdXAyT25pLTVRa2VYZ0dhcVE?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "भास्कर इंग्लिश",
-      "summary": "",
-      "title": "महेश जोशी को सुप्रीम कोर्ट से जमानत मिली, एसीबी ने उन्हें गिरफ्तार किया।",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbktTT2pxbTFEZDhESzllUWpuUkx0TDQ0OU1EenZWWVQ4dXFsS19nMlF4UlVpWHZSVWk1TjdpaWNWMDRCRzA2ZlFfdHc0bVZkNGRtYlZMeGZCRll3MUxzanZDdlZlemZ0RDIzQnpJbS1laXFnVjU5ZkRGMVZrekllMVRTN28yNXZFMUx4NGFEaHlqQzliRWxDTkUxeUxGLTdVQ3lsak5fLTRVQWxxQVZFUGVmUzZQa3ZhMVV5SDFMbVlqQUlubFNkV2ozTkhWcDJqVlHSAdcBQVVfeXFMUDRWSUlZS3RzSS13SERTbTFBQUNBUjIyNUJKemExNzQ2M05JNGVJaWctRGdROWUzUTBJZ1FXZVBYS1pzbEl1dFNDRjZ1OGgtRG5xdm5VdWtZb040UTAxREI0c3RNY1FHVG9pWXFKTjdlcTUwcHFMdDNrSzNLOWlOUDMwcFByWXFINXJNel8zWEhkMHZKVmljLUNtQjMyel9IcTE0b0FwZjFEUzNZbTBpZTQtYVVzRlYzTUF6X1RVRTVDendwYzk3RzRnV245YVJ2T0pldGJINzg?oc=5",
+      "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
+      "summary": "राजस्थान हाईकोर्ट प्रशासन ने राज्य के न्यायिक परिसरों में शिशु गृह स्थापित करने के निर्देश जारी किए।",
+      "title": "राजस्थान: न्यायिक परिसरों में खुलेंगे शिशु गृह, हाईकोर्ट प्रशासन ने दिए निर्देश",
+      "url": "https://www.amarujala.com/rajasthan/rajasthan-high-court-creche-facility-in-courts-monthly-fee-child-care-rules-2026-10-18",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "साइबर ठगी के मामले में 20 लोगों को गिरफ्तार किया गया।",
+      "summary": "राधिका मदान ने जयपुर को अपने लिए लकी बताते हुए फैशन ट्रेंड पर टिप्पणी की।",
+      "title": "राधिका मदान बोली: जयपुर मेरे लिए हमेशा लकी रहा है: फैशन ट्रेंड पर कहा- इंडियन और वेस्टर्न दोनों तरह के कपड़...",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZFd0LVc0dlY5T0xaTVBJU3NpaG5FN2wtUWc2UTJsX00wMDlUbEhVYVVEc3pNd0wtOGpvSkFKNWR2UUJQOG1EOWh6NGNvcGlCZTVpMFJDaXBZaDRiakdOOVgzYy1mNG9kbnZWcmx1RDFtQWFRUS0weHNxYUlocVZyVW5GWFp6VjhOUS1ZbWZKUU9wanI4RDRVU2MyY3ByYzFBUzI3Wll1bVZSMWlMTkw1bmtYekVRRHI0YmtrLUNxb2xRbEZZRDRQNNIBzgFBVV95cUxQZWtpNmpPRWRPdF9JdkFUTWhJMlRuZWdmbEl3a3laUUNicGJxVV9ZNEUwWkJhdnI5WXVUbnlKVXM5V0d2alByUm4yTkJicDgxd2VjZHctX19mYXA2VnNYbjkxaXFsZnppanN0X1gxRUUtbVFVSjV0WVdZUTJiQ3JSLVFYa3ZTUmhCc2U1NmZ0WWZzNzJ1ckljdlQyZGF4ZnYtalk5NGQ4N0VGUEhXMk5nR3dxT0RmcVRTWUlMSnc3TGJNUlZOakpTVXQ4ZTlHQQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "वन-वे विरोध के कारण चार बाजार बंद हुए और व्यापारियों ने मार्च किया।",
+      "title": "वन-वे के विरोध में 4 बाजार बंद, व्यापारियों का मार्च: हवामहल, चांदी की टकसाल, सुभाष चौक और पुराने आमेर रोड...",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQXR6V3dDTnY5N0U2YjgtRG5EdGJhUmVjUm90TU1vV1pMOUs0djdNQnN3ZnpnQlY5Njl4MUhrRjNtNGR2X0RHN3pBZGtxRmVmd1FvQ3N5enkzY3BaWWJtYWpCcnpTOE5fYmxoSVpjUmk2S0c2cmhMVVo1bzhHUmhMc1VyR1VPWFUzXzFUTGlwWEFybDRxa2xCcHBTN3ZqSWRuMzQteGZrZGR2bjBPc2pzRGFHMjRMSjhQTGxVamhBb2EyTVBOR242a3QzY3ZUZW52OTdj0gHTAUFVX3lxTFBBdHpXd0NOdjk3RTZiOC1EbkR0YmFSZWNSb3RNTW9XWkw5SzR2N01Cc3dmemdCVjk2OXgxSGtGM200ZHZfREc3ekFka3FGZWZ3UW9Dc3l6eTNjcFpZYm1hakJyelM4Tl9ibGhJWmNSaTZLRzZyaExVWjVvOEdSaExzVXJHVU9YVTNfMVRMaXBYQXJsNHFrbEJwcFM3dmpJZG4zNC14ZmtkZHZuME9zanNEYUcyNExKOFBMbFVqaEFvYTJNUE5HbjZrdDNjdlRlbnY5N2M?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "पीटीआई",
+      "summary": "सुप्रीम कोर्ट ने महेश जोशी को 2024 के पीएचईडी मामले में जमानत दी।",
+      "title": "उच्चतम न्यायालय ने राजस्थान के पूर्व मंत्री महेश जोशी को 2024 के पीएचईडी मामले में जमानत दी",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5qTEw4SXVaNnhaY0dpelNlZFJoai1mRXc5LXR3M0VZQmRGWF9hMzBTc0dGcE11OTFCbnFHRXIzTERBMlEyYmJhRnJNc0h6bjUxRXRV?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "यूथ कांग्रेस ने मदन राठौड़ के बयान के विरोध में प्रदर्शन किया।",
+      "title": "मदान राठौड़ के बयान के विरोध में यूथ कांग्रेस का प्रदर्शन, अजमेर में भाजपा दफ्तर पर लिखे अमर्यादित नारे",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNUUx1WnN6c0JYdVRpVjJfYUhDNktmUmFwMlc0QkFndHlMOVRWaXhNSEx1WXhacU9ybm5YU0hGcWU3b2tNLVVhOHRYcGw3T2piMHlUNk1zb1RLcC03Sl9uaWpVYWktaWNNU2h4cldvZDhGdzRpYm03d3VfU3pFVkwyZDc1ZVNETXI5VGJFdy1pZ3g5bHp1dG1YSThsaFdUcGVybldsWEJiUkxqYndUT1VpWk1KTm8zRXhEU2xVeXlPVnpaT2gzX0xKMWwxelhHTl9pcl9md1pIRFozcVR3bWU1YjJ4UFM3Y2xrRFl0cVZwcS1vWnRPMC10NjJRZlXSAfwBQVVfeXFMTVFMdVpzenNCWHVUaVYyX2FIQzZLZlJhcDJXNEJBZ3R5TDlUVml4TUhMdVl4WnFPcm5uWFNIRnFlN29rTS1VYTh0WHBsN09qYjB5VDZNc29US3AtN0pfbmlqVWFpLWljTVNoeHJXb2Q4Rnc0aWJtN3d1X1N6RVZMMmQ3NWVTRE1yOVRiRXctaWd4OWx6dXRtWEk4bGhXVHBlcm5XbFhCYlJMamJ3VE9VaVpNSk5vM0V4RFNsVXl5T1Z6Wk9oM19MSjFsMXpYR05faXJfZndaSERaM3FUd21lNWIyeFBTN2Nsa0RZdHFWcHEtb1p0TzAtdDYyUWZV?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "साइबर ठगी में 18.5 करोड़ की चोरी हुई, 20 लोगों को गिरफ्तार किया गया।",
       "title": "8 से 10 हजार में बैंक खाते किराए पर लेते,~18.5 करोड़ की साइबर ठगी; 20 गिरफ्तार",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQQmxFS0kyTFVSc3d4dGR4d29pQWVKdE5lZTVsd0lyMXdLMEl2cC1tRXJfMTlwNEpxRkpacFZpNEd1OEtoQXBTaXVfVzltUlhHbEtrN2ZhOF82a2RaZnVIVDZLTDBRb29OZWlGR2wyOHduOUhwYWhCU1RVTTc1SDFNdC1Qam91YUFXendjeTVzdm9sdWtEc3huWmpnRzhJWDM1ZzhnRGlZS2x2QW1obHI2dV8zM2tiaGtEWG8tMTl1NktwUGlGTW1OaF9DYkVpNjZULXhudzN5MHZjZHEz0gHiAUFVX3lxTFBTNTRSWUptczlrbVo3S2FtUWtiRG03NHk5eU83QmlVb01NV2F4b2VxWWJ5WUFucnMwZTByYVg5ckFDZFVDanNOdl9iU1ZtYmNVcHZpal9qODlxT2VpSGx6MmZST3VZQ2JfdG9LdVNuN1JhZTMwWnZkUjZyV0pZcTBPZWNUcmJtbUhKSDg1ZS1aRzZzZEt5V2VQYVZJWGNvUWFzdFdKTTJYVzJUa1dhVjJiWVZyY2Jva0hNZVpqMlJkS0x1UEdvUFRTODh6cmZQeWx3Y2poekpLRFZJOTJDR0VQcnc?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "राजस्थान हाउसिंग बोर्ड नए फ्लैट प्रोजेक्ट की घोषणा की।",
-      "title": "राजस्थान हाउसिंग बोर्ड किशनगढ़ में और भिवाड़ी में फ्लैट बनेंगे: प्रताप नगर में 146, जगतपुरा में पत्रकारों क...",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZGZWRC15QUt3d2V4QkJST0RrUzVOdTB3T0xIOUoxcW9DS004VGlfa2d3eFBtNXl4NXU0R25FUkpUVVdmOTJmcFl2MjRybG5CSzJ3TU5FQ05vWXZSY2xQc1Uxa0YtZGlhdU5kZGxuVEF1Tk9pVm5TVlpoSHZTMmdSS0VuSzRFVVFPc1d6Ym1pc2wyLVg1YXlyVjFsbXNVQW1XbmVINTM0c0RKdTdfTmJnVUdUMFUyQU5uQXNJcE1ZY3JqX1BSZDNqVnl5ZVhwbmxwTUVV0gHYAUFVX3lxTFAtQlZMRUpWTVpYclBxUDdWWEJ4TXdTYnRhLVVoOEhWc2ZhdGk3OVp4aDViSFJZTFNDenVzbU8xUF9CdjFXSWlZWHMwbGxzbGRDSlpzWXd5UXU1SlZJNDl2Y3pRRFh1eHJ0ZHJuVVRSVlZjbEttSmgwbFo2R25pLURiakItbnM4dUVCdHhyNWNfeFlIMTBNUnVuYW9VWUlZLWxtTzFvQzVNVlBOcnZzOTE2eTVBSEZ5NU1Eam5UV3dHOGN5MGFwZG94MWdBS2tXUl8wem14VGNVdQ?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-18T05:50:39.631208+00:00",
+      "calls": 5,
+      "lead": "SWR वैजिलेंस प्रमुख पर जयपुर‑हब्बल्ली यात्रा में सरकारी कोच का निजी उपयोग का आरोप",
+      "lead_id": "0b5f6fe30d34",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “इस आरोप से वैजिलेंस विभाग की संसाधन‑उपयोग नीति पर सवाल उठते हैं और यह स्पष्ट नहीं है कि इस यात्रा की मंजूरी किसने दी।”",
+          "sentence": "इस आरोप से वैजिलेंस विभाग की संसाधन‑उपयोग नीति पर सवाल उठते हैं और यह स्पष्ट नहीं है कि इस यात्रा की मंजूरी किसने दी।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 226,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.7,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "SWR vigilance chief accused of using inspection coach to transport household goods from…"
+      ]
+    },
     {
       "at": "2026-10-18T05:06:10.818550+00:00",
       "calls": 3,
@@ -1757,26 +1614,6 @@
         "Parvinder Singh Jhota Murder Case: राजस्थान के सालासर से धरा गया पंजाब के एंटी-ड्रग…",
         "‘कपड़े उतरवाए और प्रताड़ित किया’, RSS प्रचारक से पुलिसवालों की बदसलूकी पर NHRC ने मांगी…"
       ]
-    },
-    {
-      "at": "2026-10-14T02:08:52.687211+00:00",
-      "calls": 3,
-      "lead": "राजस्थान सरकार ने पूर्व विधायक भड़ाना हत्या में पुलिस पर अनुशासनात्मक कार्रवाई की, लेकिन…",
-      "lead_id": "4e3aa3e92a76",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [],
-      "seconds": 93,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 6.6,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "राजस्थान पूर्व विधायक अतर सिंह भड़ाना हत्याकांड में 4 गिरफ्तार"
-      ]
     }
   ],
   "schema": 1,
@@ -1934,6 +1771,7 @@
     "0ad9f4e8eed1": "2026-10-14T13:40:18.205349+00:00",
     "0af3b8d12ecc": "2026-10-16T12:21:51.964756+00:00",
     "0b0f84b7fc7c": "2026-10-15T17:20:08.366957+00:00",
+    "0b1029847a43": "2026-10-18T05:50:39.631208+00:00",
     "0b3c7cf77724": "2026-10-11T15:37:03.399667+00:00",
     "0b7ff36a99c8": "2026-10-15T18:14:57.182454+00:00",
     "0b811300542e": "2026-10-13T03:50:38.692973+00:00",
@@ -3268,6 +3106,7 @@
     "6b038dd98a70": "2026-10-12T16:04:21.371721+00:00",
     "6b12a24c05ac": "2026-10-17T04:19:02.206723+00:00",
     "6b14c59bbc73": "2026-10-12T00:30:18.727869+00:00",
+    "6b40905840ae": "2026-10-18T05:50:39.631208+00:00",
     "6b50ba900f59": "2026-10-16T16:56:12.909409+00:00",
     "6b561a8e5cdd": "2026-10-14T08:00:12.368357+00:00",
     "6b78b091ba72": "2026-10-13T19:31:24.982436+00:00",
@@ -3545,6 +3384,7 @@
     "7f13a33b9770": "2026-10-18T05:06:10.818550+00:00",
     "7f27b8ad54a6": "2026-10-13T07:40:20.754746+00:00",
     "7f291b736200": "2026-10-13T15:54:56.208013+00:00",
+    "7f2b2a6be12c": "2026-10-18T05:50:39.631208+00:00",
     "7f2b2c761783": "2026-10-18T05:06:10.818550+00:00",
     "7f2b6ebda19f": "2026-10-15T12:04:42.436811+00:00",
     "7f48df4d493f": "2026-10-17T01:31:24.927255+00:00",
@@ -4014,6 +3854,7 @@
     "a14599e8fef1": "2026-10-16T11:53:09.740958+00:00",
     "a17869fad1ca": "2026-10-13T12:09:04.411126+00:00",
     "a18c6ca3ba8e": "2026-10-12T23:12:55.711455+00:00",
+    "a1a2e2ba1d20": "2026-10-18T05:50:39.631208+00:00",
     "a1ad75b5e5ee": "2026-10-16T06:21:42.405181+00:00",
     "a1c630ca5ae6": "2026-10-16T17:22:26.552912+00:00",
     "a1d891eec9b5": "2026-10-17T04:19:02.206723+00:00",
@@ -4166,6 +4007,7 @@
     "aaee564debdd": "2026-10-14T14:00:21.335619+00:00",
     "aaf7ecd87a40": "2026-10-18T05:06:10.818550+00:00",
     "ab09b1ad6c07": "2026-10-18T00:18:29.558360+00:00",
+    "ab11f016c144": "2026-10-18T05:50:39.631208+00:00",
     "ab153d5c3c48": "2026-10-13T15:54:56.208013+00:00",
     "ab337f148c7d": "2026-10-17T06:08:46.630653+00:00",
     "ab59c3820505": "2026-10-13T07:40:20.754746+00:00",
@@ -5015,6 +4857,7 @@
     "ec7f0de57059": "2026-10-17T17:06:40.143161+00:00",
     "ec854b0c0a01": "2026-10-13T15:54:56.208013+00:00",
     "ec9b6547d64a": "2026-10-13T15:54:56.208013+00:00",
+    "ecc3238347c3": "2026-10-18T05:50:39.631208+00:00",
     "ecc34d992c2a": "2026-10-12T07:18:49.946746+00:00",
     "ecc5dbbb7575": "2026-10-14T07:32:03.385712+00:00",
     "ecde65eee267": "2026-10-17T13:42:02.450544+00:00",
@@ -5291,6 +5134,181 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-10-18T03:43:35+00:00",
+          "date_label": "18 अक्टूबर, सुबह 9:13 बजे",
+          "key": "f07193cb4be2",
+          "source_hi": "पीटीआई",
+          "text": "सुप्रीम कोर्ट ने जमानत का आदेश जारी किया"
+        },
+        {
+          "at": "2026-10-17T16:52:33+00:00",
+          "date_label": "17 अक्टूबर, रात 10:22 बजे",
+          "key": "74b119b93344",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "जोशी ने मीडिया को बताया कि उन्होंने जल जीवन मिशन पर श्वेतपत्र जारी करने की मांग की"
+        },
+        {
+          "at": "2026-10-17T16:52:33+00:00",
+          "date_label": "17 अक्टूबर, रात 10:22 बजे",
+          "key": "70c5f2ade47a",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "जोशी जेल से बाहर आए, श्वेतपत्र की मांग की और निरपराधता का दावा दोहराया"
+        },
+        {
+          "at": "2026-10-17T16:52:33+00:00",
+          "date_label": "17 अक्टूबर, रात 10:22 बजे",
+          "key": "391d30ce2bd8",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "जोशी ने श्वेतपत्र जारी करने की मांग की और निरपराधता का दावा दोहराया"
+        },
+        {
+          "at": "2026-10-17T13:27:00+00:00",
+          "date_label": "17 अक्टूबर, शाम 6:57 बजे",
+          "key": "e78f3989c2ac",
+          "source_hi": "फ़र्स्ट इंडिया न्यूज़",
+          "text": "जोशी जेल से बाहर आए, श्वेतपत्र की मांग की और कहा कि वे निर्दोष हैं"
+        },
+        {
+          "at": "2026-10-17T13:27:00+00:00",
+          "date_label": "17 अक्टूबर, शाम 6:57 बजे",
+          "key": "709e32223afc",
+          "source_hi": "फ़र्स्ट इंडिया न्यूज़",
+          "text": "फ़र्स्ट इंडिया न्यूज़ ने जोशी के ‘षड्यंत्र’ के आरोप को उजागर किया"
+        },
+        {
+          "at": "2026-10-17T13:27:00+00:00",
+          "date_label": "17 अक्टूबर, शाम 6:57 बजे",
+          "key": "6b8ec8907832",
+          "source_hi": "फ़र्स्ट इंडिया न्यूज़",
+          "text": "जोशी ने कहा कि उनके खिलाफ षड्यंत्र रचा गया है"
+        },
+        {
+          "at": "2026-10-17T01:18:00+00:00",
+          "date_label": "17 अक्टूबर, सुबह 6:48 बजे",
+          "key": "c10c64225351",
+          "source_hi": "",
+          "text": "दिल्ली पुलिस ने नेहा बोरा की हिरासत की औपचारिक प्रक्रिया पूरी कर उन्हें रिहा किया"
+        },
+        {
+          "at": "2026-10-16T16:02:02+00:00",
+          "date_label": "16 अक्टूबर, रात 9:32 बजे",
+          "key": "9f4115111f45",
+          "source_hi": "",
+          "text": "राजस्थान के पूर्व मंत्री महेश जोशी को जमानत मिली"
+        },
+        {
+          "at": "2026-10-16T16:02:02+00:00",
+          "date_label": "16 अक्टूबर, रात 9:32 बजे",
+          "key": "96b3eee7cfb0",
+          "source_hi": "",
+          "text": "हिंदुस्तान ने जमानत की पुष्टि की"
+        },
+        {
+          "at": "2026-10-16T13:09:00+00:00",
+          "date_label": "16 अक्टूबर, शाम 6:39 बजे",
+          "key": "adfd6e2591ec",
+          "source_hi": "",
+          "text": "तिरंगा मार्च के दौरान प्रदर्शनकारियों ने तिरंगा लेकर दिल्ली पुलिस के खिलाफ विरोध किया"
+        },
+        {
+          "at": "2026-10-16T10:36:29+00:00",
+          "date_label": "16 अक्टूबर, दोपहर 4:06 बजे",
+          "key": "f61042c60029",
+          "source_hi": "",
+          "text": "पुलिस ने अभिजीत दीपके को थामने के बाद तिरंगा मार्च के लिए सुरक्षा उपाय कड़े किए"
+        },
+        {
+          "at": "2026-10-16T08:52:14+00:00",
+          "date_label": "16 अक्टूबर, दोपहर 2:22 बजे",
+          "key": "fb59045b3a11",
+          "source_hi": "",
+          "text": "हिंदुस्तान ने रिपोर्ट किया कि जोशी को सुप्रीम कोर्ट से जमानत मिली और 5 महीने बाद जेल से बाहर आएंगे"
+        },
+        {
+          "at": "2026-10-16T08:52:14+00:00",
+          "date_label": "16 अक्टूबर, दोपहर 2:22 बजे",
+          "key": "204867bc3f70",
+          "source_hi": "",
+          "text": "एसीबी ने जोशी को गिरफ्तार किया, जमानत के बाद पाँच महीने बाद बाहर आएंगे"
+        }
+      ],
+      "headline": "सुप्रीम कोर्ट ने जल जीवन मिशन घोटाले में पूर्व मंत्री महेश जोशी को जमानत दी",
+      "id": "2ed8a51dc5fa",
+      "led_from": "2026-10-18T05:06:10.818550+00:00",
+      "led_to": "2026-10-18T05:50:39.631208+00:00",
+      "severity": 9,
+      "words": [
+        "bail",
+        "jan",
+        "jjm",
+        "joshi",
+        "mahesh",
+        "phed",
+        "politics",
+        "scam",
+        "अभियांत्रिकी",
+        "आएंगे",
+        "आरोपी",
+        "उच्चतम",
+        "एसीबी",
+        "करीब",
+        "कांग्रेस",
+        "केस",
+        "कोर्ट",
+        "खिलाफ",
+        "गिरफ्तार",
+        "घोटाला",
+        "घोटाले",
+        "जनस्वास्थ्य",
+        "जमानत",
+        "जाने",
+        "जारी",
+        "जीवन",
+        "जेजेएम",
+        "जेल",
+        "जोशी",
+        "दिल्ली",
+        "निर्दोष",
+        "नेता",
+        "न्यायालय",
+        "न्यूज़",
+        "पहले",
+        "पिछली",
+        "पीएचईडी",
+        "पूर्व",
+        "फिर",
+        "बड़ी",
+        "बहुचर्चित",
+        "बाहर",
+        "बोले",
+        "मंजूर",
+        "मंत्री",
+        "महीने",
+        "महेश",
+        "मांग",
+        "मामले",
+        "मिलने",
+        "मिली",
+        "मिशन",
+        "मेरे",
+        "मैं",
+        "रचा",
+        "राहत",
+        "वरिष्ठ",
+        "विभाग",
+        "वीडियो",
+        "श्वेतपत्र",
+        "षड्यंत्र",
+        "सरकार",
+        "सुप्रीम",
+        "हूं"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "service_failure",
       "developments": [
         {
@@ -5517,29 +5535,6 @@
     {
       "against_state": true,
       "beat": "scandal",
-      "developments": [
-        {
-          "at": "2026-10-17T16:21:01+00:00",
-          "date_label": "17 अक्टूबर, रात 9:51 बजे",
-          "key": "1b73167de158",
-          "source_hi": "",
-          "text": "हाईकोर्ट ने याचिका को अस्वीकार कर दिया और सरकार को नोटिस जारी किया"
-        },
-        {
-          "at": "2026-10-17T16:21:01+00:00",
-          "date_label": "17 अक्टूबर, रात 9:51 बजे",
-          "key": "e60ee69b7a6e",
-          "source_hi": "",
-          "text": "पंचायत चुनाव में आरक्षण पर रोक लगाने की मांग के तहत याचिका दायर की गई थी"
-        },
-        {
-          "at": "2026-10-17T16:21:01+00:00",
-          "date_label": "17 अक्टूबर, रात 9:51 बजे",
-          "key": "29fa86e443fa",
-          "source_hi": "",
-          "text": "कोर्ट ने अगले छह सप्ताह में सुनवाई तय की"
-        }
-      ],
       "headline": "राजस्थान हाईकोर्ट ने पंचायत आरक्षण रोक के आवेदन को अस्वीकार, सरकार को नोटिस जारी",
       "id": "37c67332a411",
       "led_from": "2026-10-17T19:42:41.200779+00:00",
@@ -7079,15 +7074,6 @@
       "id": "0447aa64e51d",
       "led_from": "2026-09-19T14:22:18.696555+00:00",
       "led_to": "2026-09-20T06:11:09.435025+00:00",
-      "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "negligence",
-      "headline": "जिला प्रशासन में लापरवाही के कारण दो अधिकारी निलंबित, जांच समिति गठित",
-      "id": "0447aa64e51d",
-      "led_from": "2026-09-19T14:22:18.696555+00:00",
-      "led_to": "2026-09-20T01:04:12.574856+00:00",
       "severity": 7
     }
   ]

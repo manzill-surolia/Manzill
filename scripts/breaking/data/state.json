@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-18T21:53:08.022225+00:00",
-  "feed_hash": "7df9b0e79dc96486",
+  "checked_at": "2026-10-18T23:07:05.426649+00:00",
+  "feed_hash": "045c72572db73df0",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 442,
+      "ok": 443,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 496,
+      "ok": 497,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 496,
+      "ok": 497,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 496,
+      "ok": 497,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 442,
+      "ok": 443,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 438,
+      "ok": 439,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 442,
+      "ok": 443,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T21:53:08.022719+00:00",
+      "last_ok": "2026-10-18T23:07:05.427110+00:00",
       "note": "",
-      "ok": 747,
+      "ok": 748,
       "streak": 0
     },
     "zee-raj": {
@@ -406,6 +406,37 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-18T23:07:05.426649+00:00",
+      "calls": 4,
+      "lead": "राजस्थान में बिरधवाल की ओर बढ़ते किसानों को पुलिस ने रोका, 10 किसान हिरासत में",
+      "lead_id": "f814695bd837",
+      "outcome": "kept",
+      "reason": "write-up asserts an uncited number (45)",
+      "rejections": [
+        {
+          "reason": "write-up asserts an uncited number (45)",
+          "sentence": "18 अक्टूबर 2026 को रात 10:45 बजे दिल्ली में हुए प्रदर्शन के दौरान पुलिस ने दस किसानों को हिरासत में ले लिया, जैसा कि Hindustan के रिपोर्ट में बताया गया है।",
+          "stage": "writer"
+        },
+        {
+          "reason": "write-up asserts an uncited number (45)",
+          "sentence": "18 अक्टूबर 2026 को रात 10:45 बजे दिल्ली में हुए प्रदर्शन के दौरान पुलिस ने दस किसानों को हिरासत में ले लिया, जैसा कि Hindustan के रिपोर्ट में बताया गया है।",
+          "stage": "fixer"
+        }
+      ],
+      "seconds": 147,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 5.0,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "Delhi News: प्रदर्शन के दौरान दस किसान हिरासत में"
+      ]
+    },
     {
       "at": "2026-10-18T21:53:08.022225+00:00",
       "calls": 4,
@@ -1594,26 +1625,6 @@
       "tried": [
         "राजस्थान में 2.81 लाख मौतों में नहीं बताया गया कारण: सरकारी अस्पतालों में मौत हो तो…"
       ]
-    },
-    {
-      "at": "2026-10-15T01:26:02.591997+00:00",
-      "calls": 3,
-      "lead": "नरेना थाने में RSS प्रचारक पर मारपीट, 6 पुलिसकर्मी निलंबित",
-      "lead_id": "eac1c6fe0c11",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 99,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.2,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "RSS जिला प्रचारक से मारपीट, 6 पुलिसकर्मी निलंबित: नरेना थाने में हुई घटना, कार्यकर्ताओं…"
-      ]
     }
   ],
   "schema": 1,
@@ -2421,6 +2432,7 @@
     "381362ddc969": "2026-10-18T17:33:07.879204+00:00",
     "381ba99242ec": "2026-10-12T16:04:21.371721+00:00",
     "38246ee8b06e": "2026-10-18T05:06:10.818550+00:00",
+    "38318cc0e984": "2026-10-18T23:07:05.426649+00:00",
     "383faf656b8b": "2026-10-12T16:04:21.371721+00:00",
     "3848952774e2": "2026-10-15T18:14:57.182454+00:00",
     "3851dff2e62e": "2026-10-15T07:22:45.894783+00:00",
@@ -5044,6 +5056,7 @@
     "f35fef8b5af7": "2026-10-12T07:18:49.946746+00:00",
     "f36c4ac51797": "2026-10-13T03:50:38.692973+00:00",
     "f37d9f0f0067": "2026-10-15T12:04:42.436811+00:00",
+    "f3b9ef203143": "2026-10-18T23:07:05.426649+00:00",
     "f3f637db5242": "2026-10-14T13:40:18.205349+00:00",
     "f3f64f94905b": "2026-10-15T07:22:45.894783+00:00",
     "f3f7de52ae28": "2026-10-14T13:40:18.205349+00:00",

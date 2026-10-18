@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-18T20:36:36.814004+00:00",
-  "feed_hash": "f93beff6d1eda86e",
+  "checked_at": "2026-10-18T21:53:08.022225+00:00",
+  "feed_hash": "7df9b0e79dc96486",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 441,
+      "ok": 442,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 495,
+      "ok": 496,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 495,
+      "ok": 496,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 495,
+      "ok": 496,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 441,
+      "ok": 442,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 437,
+      "ok": 438,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 441,
+      "ok": 442,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-18T20:36:36.814309+00:00",
+      "last_ok": "2026-10-18T21:53:08.022719+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "zee-raj": {
@@ -406,6 +406,37 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-18T21:53:08.022225+00:00",
+      "calls": 4,
+      "lead": "राजस्थान में बिरधवाल की ओर बढ़ते किसानों को पुलिस ने रोका, 10 किसान हिरासत में",
+      "lead_id": "f814695bd837",
+      "outcome": "kept",
+      "reason": "write-up asserts an uncited number (04)",
+      "rejections": [
+        {
+          "reason": "write-up asserts an uncited number (04)",
+          "sentence": "राजस्थान में 18 अक्टूबर को शाम 8:04 बजे, पुलिस ने बिरधवाल की ओर मार्च कर रहे दस किसानों को रोकते हुए उन्हें थाने में हिरासत में रखा।",
+          "stage": "writer"
+        },
+        {
+          "reason": "write-up asserts an uncited number (04)",
+          "sentence": "राजस्थान में 18 अक्टूबर को शाम 8:04 बजे, पुलिस ने बिरधवाल की ओर मार्च कर रहे दस किसानों को रोकते हुए उन्हें थाने में हिरासत में रखा।",
+          "stage": "fixer"
+        }
+      ],
+      "seconds": 147,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 3.8,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "राजस्थान: बिरधवाल हेड की ओर बढ़ रहे प्रदर्शनकारी किसानों को पुलिस ने रोका, 10 किसान…"
+      ]
+    },
     {
       "at": "2026-10-18T20:36:36.814004+00:00",
       "calls": 4,
@@ -1582,37 +1613,6 @@
       },
       "tried": [
         "RSS जिला प्रचारक से मारपीट, 6 पुलिसकर्मी निलंबित: नरेना थाने में हुई घटना, कार्यकर्ताओं…"
-      ]
-    },
-    {
-      "at": "2026-10-15T00:50:24.264956+00:00",
-      "calls": 4,
-      "lead": "राजस्थान में संघ प्रचारक की थाने के अंदर पिटाई, विधायक ने हत्या प्रयास का मामला दर्ज करने…",
-      "lead_id": "850bfa2c0e68",
-      "outcome": "kept",
-      "reason": "only 2 sourced facts survived",
-      "rejections": [
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "writer"
-        },
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 146,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 2.6,
-        "why": "no AI verdict — code check: new development: घायल, मुकदमा दर्ज"
-      },
-      "tried": [
-        "Rajasthan: संघ प्रचारक की थाने के अंदर पिटाई, MLA बोले- पुलिसकर्मियों पर दर्ज हो हत्या की…"
       ]
     }
   ],
@@ -4884,6 +4884,7 @@
     "e878de447805": "2026-10-18T14:08:54.163237+00:00",
     "e88d2e36ee52": "2026-10-14T13:40:18.205349+00:00",
     "e8a08381ac9b": "2026-10-18T05:06:10.818550+00:00",
+    "e8ae058f836d": "2026-10-18T21:53:08.022225+00:00",
     "e8d5a81e509f": "2026-10-16T01:17:42.485644+00:00",
     "e8effbdd7182": "2026-10-14T18:52:16.545625+00:00",
     "e93d0ddb3f0d": "2026-10-17T09:17:53.406511+00:00",

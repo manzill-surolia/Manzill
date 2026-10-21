@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-21T10:04:46.795819+00:00",
-  "feed_hash": "52cee14bf4e1c4cd",
+  "checked_at": "2026-10-21T10:34:01.446838+00:00",
+  "feed_hash": "f8ea4ef4408dfe25",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 467,
+      "ok": 468,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 521,
+      "ok": 522,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 521,
+      "ok": 522,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 521,
+      "ok": 522,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 467,
+      "ok": 468,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 463,
+      "ok": 464,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 467,
+      "ok": 468,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T10:04:46.796982+00:00",
+      "last_ok": "2026-10-21T10:34:01.447232+00:00",
       "note": "",
-      "ok": 772,
+      "ok": 773,
       "streak": 0
     },
     "zee-raj": {
@@ -283,38 +283,38 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-21T10:04:46.795819+00:00",
+  "generated_at": "2026-10-21T10:34:01.446838+00:00",
   "last_snapshot_date": "2026-10-20",
   "lead": {
     "accountability_questions": [
-      "क्या पुलिस कमिश्नरेट ने शून्य एफआईआर न देने के कारणों को सार्वजनिक रूप से स्पष्ट किया है?",
-      "कांग्रेस द्वारा मांगी गई एफआईआर के पंजीकरण में पुलिस विभाग की प्रक्रिया में कौन‑से कदम छूट रहे हैं?",
-      "क्या पुलिस ने लाठीचार्ज के बाद अतिरिक्त बल तैनात करने के निर्णय की वैधता पर कोई जांच शुरू की है?"
+      "क्या जयपुर पुलिस कमिश्नरेट ने रितु बराला के मामले में एफआईआर दर्ज करने से इनकार करने का औचित्य दिया है?",
+      "क्या पुलिस द्वारा लाठीचार्ज के बाद अतिरिक्त बल तैनात करने का निर्णय उचित था और किस अधिकारी ने इसे मंजूरी दी?",
+      "क्या राज्य सरकार या पुलिस आयुक्तालय इस मामले में कांग्रेस की शून्य एफआईआर की मांग पर कोई औपचारिक उत्तर देगा?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान कांग्रेस ने रितु बराला पर alleged assault के लिए शून्य एफआईआर की मांग की है। कांग्रेस के अनुसार पुलिस ने एफआईआर नहीं दर्ज की, जबकि पुलिस ने लाठीचार्ज को अनुशासनहीनता रोकने का उपाय बताया। कई विरोध प्रदर्शन हुए, जिनमें डोटासरा सहित कई नेता शामिल रहे। कांग्रेस ने रात‑भर धरना जारी रखा और पुलिस कमिश्नरेट ने अतिरिक्त बल तैनात कर लाठीचार्ज किया। अब मामला पुलिस की जवाबदेही और एफआईआर प्रक्रिया की पारदर्शिता पर अटका है।",
-    "beat": "police‑abuse",
+    "analysis": "राजस्थान कांग्रेस ने रितु बराला (NSUI नेता) पर alleged assault के मामले में शून्य एफआईआर की मांग करते हुए कई बार प्रदर्शन किया। कांग्रेस के अनुसार पुलिस ने लाठीचार्ज के बाद भी एफआईआर दर्ज नहीं की, जबकि उन्होंने आरोप लगाया कि यह राजनीतिक दबाव का परिणाम है। पुलिस ने लाठीचार्ज को अनुशासनहीनता रोकने के उपाय बताया, पर कांग्रेस ने इसे अत्याचार का रूप माना। अब मामला न्यायालय में ले जाने की तैयारी है, जबकि पुलिस कमिश्नरेट ने अतिरिक्त बल तैनात कर प्रदर्शनकारियों को हटाने की कोशिश की। इस स्थिति में कौन-से विभाग या अधिकारी इस निर्णय के लिए जिम्मेदार हैं, यह स्पष्ट नहीं है।",
+    "beat": "citizen_demand",
     "developments": [
       {
         "at": "2026-10-21T09:32:45+00:00",
         "date_label": "21 अक्टूबर, दोपहर 3:02 बजे",
         "key": "754b3425afd5",
         "source_hi": "",
-        "text": "कांग्रेस ने पुलिस को शून्य एफआईआर न देने पर चुनौती देने का इरादा जताया।"
+        "text": "कांग्रेस ने पुलिस को शून्य एफआईआर न देने पर चुनौती देने का इरादा जताया"
       },
       {
         "at": "2026-10-21T09:01:00+00:00",
         "date_label": "21 अक्टूबर, दोपहर 2:31 बजे",
         "key": "0575d3c743d3",
         "source_hi": "",
-        "text": "जैपुर में कांग्रेस ने शून्य एफआईआर की मांग करते हुए प्रदर्शन किया।"
+        "text": "जैपुर में कांग्रेस ने शून्य एफआईआर की मांग करते हुए प्रदर्शन किया"
       },
       {
         "at": "2026-10-21T07:24:24+00:00",
         "date_label": "21 अक्टूबर, दोपहर 12:54 बजे",
         "key": "1d2bb927b3ff",
         "source_hi": "",
-        "text": "कांग्रेस ने एफआईआर दर्ज करने की मांग दोहराई।"
+        "text": "कांग्रेस ने एफआईआर दर्ज करने की मांग दोहराई"
       },
       {
         "at": "2026-10-21T03:37:01+00:00",
@@ -327,7 +327,7 @@
         "at": "2026-10-21T03:25:53+00:00",
         "date_label": "21 अक्टूबर, सुबह 8:55 बजे",
         "key": "6ef58666d704",
-        "source_hi": "",
+        "source_hi": "द न्यूज़ मिल",
         "text": "पुलिस ने लाठीचार्ज को अनुशासनहीनता रोकने के उपाय के रूप में बताया"
       },
       {
@@ -388,30 +388,42 @@
       }
     ],
     "general": false,
-    "headline": "राजस्थान पुलिस ने NSUI नेता पर आरोपित हमला के लिए शून्य एफआईआर दर्ज करने से इनकार, कांग्रेस ने विरोध जारी रखा",
-    "id": "977b9b15c5a9",
+    "headline": "राजस्थान कांग्रेस ने जयपुर पुलिस कमिश्नरेट के खिलाफ शून्य एफआईआर न देने पर चुनौती का इरादा जताया",
+    "id": "62bed5d833a5",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "पुलिस ने लाठीचार्ज को अनुशासनहीनता रोकने के उपाय के रूप में बताया।"
+        "text": "कांग्रेस ने शून्य एफआईआर न देने पर चुनौती देने का इरादा जताया"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "पुलिस कमिश्नरेट ने लाठीचार्ज के बाद अतिरिक्त बल तैनात किया।"
+        "text": "जैपुर में कांग्रेस ने शून्य एफआईआर की मांग करते हुए प्रदर्शन किया"
+      },
+      {
+        "evidence_ids": [
+          6
+        ],
+        "text": "पोलिस कमिश्नरेट ने लाठीचार्ज के बाद अतिरिक्त बल तैनात किया"
       },
       {
         "evidence_ids": [
           5
         ],
-        "text": "कांग्रेस ने रात‑भर धरना जारी रखा, डोटासरा सहित कई नेता शामिल रहे।"
+        "text": "पुलिस ने लाठीचार्ज को अनुशासनहीनता रोकने के उपाय के रूप में बताया"
+      },
+      {
+        "evidence_ids": [
+          7
+        ],
+        "text": "डोटासरा ने एफआईआर दर्ज होने तक धरना जारी रखने का सार्वजनिक बयान दिया"
       }
     ],
     "newest_evidence_at": "2026-10-21T09:32:45+00:00",
-    "severity": 7,
+    "severity": 8,
     "sources": [
       {
         "outlet": "",
@@ -435,23 +447,31 @@
         "when": "21 अक्टूबर, दोपहर 12:54 बजे"
       },
       {
+        "outlet": "द न्यूज़ मिल",
+        "summary": "",
+        "title": "पुलिस ने लाठीचार्ज को अनुशासनहीनता रोकने के उपाय के रूप में बताया।",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVzhzc1A2aFFlY2F5clpRZDJ0V2xhbnpfNnM2N3Q3NnNWaWEyZ0wySk01ckpvSG9ZTzhld3NDOEtWYi13RktUak1mYTBkenNFS1lKbHVFWGhrSFNxdDdGNnN4NWtVMTJIRWNidjdnZGstdEd2aHhnYk1yMThpWXRpTGI0Wi1PcnlEVnk0Smw4eEYwWU5Bbm0wN2RwRXhfSmt3cVpvV0w5S2k3SjVRQ055eXFpa18wWGlfX2czeV9EeEtZbTlWcm5DRnZvZnR4enVG?oc=5",
+        "when": "21 अक्टूबर, सुबह 8:37 बजे"
+      },
+      {
         "outlet": "",
         "summary": "",
-        "title": "कांग्रेस ने रात्रि भर का विरोध जारी रखा, शून्य एफआईआर की मांग पर ज़ोर दिया।",
+        "title": "पोलिस कमिश्नरेट ने लाठीचार्ज के बाद अतिरिक्त बल तैनात किया।",
         "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQYXJaZ1lFZnZ5czVNcjJrd3FHaXlUS2xsYnJrdVJ1U2dSc3VkbHVTajZ5TTVneVh5VFhZcmR1Y0d6TlNNcTNZcjF2dWc1SWRIa3AzZHFkZWpiVHJZWXh5b0RiSnF1Qjlwamp3SWFXY24xODB4Y1RPRkFXdk5vcWxZb2kzVFlFcEJPems0Z05xYWY2dDdLSG5PUmkydVljVmRtR1pLVXJJejRyeHA0b0hySHpVSzlkZGZ1b2pyUEEzWmV0SW9hOXJJa0xUWVE0UXhmV0lZ0gHYAUFVX3lxTE1PY0hleVlQOG9sQV9janlMa20zeDg5OUMtS05EWElyODhiTlZ6NjlLMXJ6cDEwMk9tM3N5WmJPYkluSmZYN2FGaFM3WU1QZVJmZEhtV2FWZm1mZmpVdUVqOEpYYktwSWZaajUydlpDVkxjR0ltV3VYTGxRWHlzWUY4UXNDX2FMempUU2RsUk4tNkJZazAwdkNNTHZsLTdKUUtES25tNXJuYXVLVVhxdm5YdHpWSlpWRTFNU1V1eHNZVWFpdlFUTDhxbTRYeEdLUXhhR3dBWEtYLQ?oc=5",
         "when": "20 अक्टूबर, शाम 6:27 बजे"
       },
       {
         "outlet": "",
         "summary": "",
-        "title": "कांग्रेस ने पुलिस मुख्यालय के बाहर प्रदर्शन किया, शून्य एफआईआर की मांग की।",
+        "title": "डोटासरा ने एफआईआर दर्ज होने तक धरना जारी रखने का बयान दिया।",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQ21HZGtYMVdXUTRsaEctdWE5VXlLZkYzaEptNzVjSmlPRDNNRzZxOW15XzRPZFdQOHdnUzdNYm1Bd0hacUY4UkFBTjh3ZjVwR1JjYTFJVjd2cmF2dWI3dHVFOUw1aUl2UzJwWTBYOEN0T3lrdGdZYnRGdVR6STR0QlVZWDRtMDZ0cm5rb25Gby0wMHJvX1draFRYR1J4ZmthcTBtOGt3M3dyVC01MWJqd3l4dDVSWWc?oc=5",
         "when": "20 अक्टूबर, दोपहर 2:32 बजे"
       }
     ],
     "started_at": "2026-10-21T00:07:22.756033+00:00",
-    "what_next": "अगले दो दिनों में कांग्रेस द्वारा अदालत में दायर याचिका और पुलिस विभाग की आधिकारिक प्रतिक्रिया पर नज़र रखें।",
+    "what_next": "अगले सप्ताह न्यायालय में एफआईआर न देने के खिलाफ कांग्रेस द्वारा दायर याचिका की सुनवाई पर नज़र रखें।",
     "words": [
+      "against",
       "alleged",
       "assault",
       "barala",
@@ -464,9 +484,16 @@
       "congress",
       "continues",
       "daughter",
+      "delhi",
       "demands",
+      "dharna",
+      "dotasra",
       "fir",
+      "gehlot",
       "gherao",
+      "india",
+      "jakhar",
+      "join",
       "leader",
       "nsui",
       "our",
@@ -485,7 +512,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-21T10:04:46.795819+00:00",
+    "fetched_at": "2026-10-21T10:34:01.446838+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -502,43 +529,77 @@
   },
   "other_stories": [
     {
-      "outlet": "",
+      "outlet": "इंडियन एक्सप्रेस",
       "summary": "",
-      "title": "कांग्रेस ने कोर्ट में याचिका दायर करने और धरना समाप्त करने की योजना बताई।",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNWERxVUg1N2wyUU9TbFRTLXRhQUhwWkMzaU1RMV9ZSXVYd2N3MDVvOV85bF9HaGdobzQ1N1NFV0F3SFVsc3FkdjNfMnBIUXotR2U3UnRZS21MQ0YwajB3bmVFdE9fZXRmMjE1NTloVlFXWmVoNFk0ODhmbkRnTTVSMmdVRHF2THl4TVhXaUtYcVVROGRXaDU3dWpRQTlnTFFvRUpvX3hUWnhSa2I2eVFGRDgtZGk0RVdxUktoWFpkcDNYT1phV2J3djV6RThDeGo2UlVhdGxCUW9pdw?oc=5",
+      "title": "कांग्रेस 43 घंटे के विरोध के बाद भी एफआईआर न मिलने पर न्यायालय में केस ले जाने की तैयारी कर रही है।",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQa20wVXNYaW9FM29aMXM0bjJ3RThYaktKUGE3a2tzZzMxemRnNU1JdjJjbGc5azlvMTVWS2x1UUxEbzhkem51YnhPZDVESEFaSTlicGZZVHVXNGRIckFoZGQ1TjFiZHZXcFJyMERTeHVyVy1sbVN3VEFNQkFhMUR1YkJjemVvTVQtcE1XY1VqMnQxUkFtSmhQVEdxSkVRUdIBngFBVV95cUxQa20wVXNYaW9FM29aMXM0bjJ3RThYaktKUGE3a2tzZzMxemRnNU1JdjJjbGc5azlvMTVWS2x1UUxEbzhkem51YnhPZDVESEFaSTlicGZZVHVXNGRIckFoZGQ1TjFiZHZXcFJyMERTeHVyVy1sbVN3VEFNQkFhMUR1YkJjemVvTVQtcE1XY1VqMnQxUkFtSmhQVEdxSkVRUQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "नवभारत टाइम्स",
-      "summary": "कांग्रेस ने 40 घंटे से पुलिस कमिश्नरेट पर कब्जा किया हुआ है।",
-      "title": "जयपुर कमिश्नरेट में जारी है कांग्रेस का घमासान, रितु बराला केस में 40 घंटे से नेताओं का कब्जा",
-      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQU3I3MTE2cnlzWjFxRldlTWY0a0RJWm9LZUJudDlxUVF3VjBCMXJqZ09QYVM0SDlxS0hiVlU2VnZVS1dxaXdGZGdPZXV4UjBvbV9QNk01Y05ST3NNdHVoVk5nNnFKMWVNMUlRd0otQmNoalQ1ckxCUkh5RFlxclBWVmh0QlFoRnZ5SkZuVTJuMXZYYWlPTF91eHNSdkd5N3JrNk5tOUQ0b0hYWEhQeDcwNHhJRTlsS0pKMnNFUXNpZnl4R2pRRTBnQi0zX3Vqd2xQenAxSXItVFYwR1NzLXdwckRqdVRUT2VNZ0ZOOWtfaWdKa2tJUDh0Q2ZRbVd1cElTSVVuNDlTX2xtTm52UXkwTl9ZTVVKZ9IBmwJBVV95cUxQYnY2bTdISXE4V2hQZFZkY2Y5NDVtUDhqcnlzQ2wxRkpKU19YNWNUeGpYT3pLbjJ0ZTFEeHg3VmhobEREd1AxWE10OW1IMkloeGwzSVVQSXlfZ2tGcE81NVVELXJmaE5ORlNjSUFwYTNCM3hKaHEzeWpCUWdVeXFCVkJYQmp5UXc1dHFJaTVpX1VBakllbFdQdXYteDF4VjF3MktmZnhzRDBkYnl4X0NFc1RiMzFGVGNiWmRXZmZseEpEUU8xdFFHczlnbHRZVFQ2Vm1oX0lFbXFoTHJSbmhDWnNkcGhnaGJzbk5pNGxoTzVEZGN0Z1pRX21xYVo5LUVXR1hLMEVhM3hGOUhDdGlIZzhvTDdwNU1WZjU0?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "एबीपी न्यूज़",
-      "summary": "तीसरे दिन भी कांग्रेस का धरना जारी, डोटासरा घायल।",
-      "title": "जयपुर में कांग्रेस का धरना तीसरे दिन भी जारी, डोटासरा घायल, फिर भी कैंपस में डटे",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOb2NpS3hxNzZ2ZWhxUG5ZQU56SjY4b2tibndZY3Y4bmhZOTFibVFNZDJ6UjhJVkJFR2FJRGNmWk9wM0RxYmdRMDhtdW0zQ0QybGJidm5mUjZvN3RrNjFRQ0RDejB2a291bFJOaUtXNmdwS2lNQ2RWOXVvX253cTZsMUJvVXM3VjMwWS05dWVJaWxOMzRaR29GZmtyb1pyQ0FuZVNrbzI0dmlvbEdWUE9WcDlxSFBQUzZ4T2w5ZTU4RkU1U2xraWVaTGJ5Q2pBaEtTY19Cb25xZ9IB3AFBVV95cUxOY0dpZXNSdDVpR2pFNGJrODNnS2h3a09NbEhYczhTN0ZtdGRmeE8zcURUd0NJNlJKeUxZTXBFS3g4TVVObjRVUmV3MFdKSWJscFdSSUM5MERGRkltS3RxMGdpdVJRMkNMSUpwZEU3U1RNaG1EcHd4ZmUtWUFlLU8tTF9IY1ZfY1EtTzhFT2dmZkZGSF9CQ1d6aGhrMFVQSU9rZ0NIclVwNUFzc0RoVmtwZ3hzc2lmM0FMTDNENjRydW01MUkxbjFsLTdJZGd1UklyZE5TUERDX0xMbnhq?oc=5",
+      "outlet": "द न्यूज़ मिल",
+      "summary": "",
+      "title": "कांग्रेस प्रमुख डोटासरा को जयपुर पुलिस कमिश्नरेट में प्रदर्शन के दौरान चोट लगी।",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQaXhxcUhJaV8zNm92WWpRTWlPUms0THRhbTE3UFpfSUJ4Mk43OTBQeE5TaE5ndUlEMmZSYXZSSEZtVjNFTFJUTXRHS3Btam8yRFlrQmFDd3k2ZjluVTVBankxOG52RHN2LTROaW5rN1N6SFlBZGhJNW9BY3RVa0lNZzZpNW54UlhtV2JxT2I0NlFFdzBPXzBqa21kakVPUHZfdFdfOXk5Z2FfQ2o3OWNfN0s1enUxTS1UWVpRcGZqeWxZcG92Qzlic3Y4QzFJTWc?oc=5",
       "when": ""
     },
     {
       "outlet": "ओमकॉम न्यूज़",
       "summary": "",
-      "title": "तीसरे दिन कांग्रेस का धरना, डोटासरा गिरकर घायल।",
+      "title": "तीसरे दिन में डोटासरा सीढ़ियों से फिसल कर घायल हुए।",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaXJpX1lYY2FDckhkNnZacnhLUVdyT0JUUW5VLXlmNU5ONkRCb19OdDdpVS01cHlDNkZOalB3WVdSNkNrb3AzRHRCM2htZ1ZNTXR4UlAtYXM4ekhpNU9DeUlSZ0NvS2E1VHYtbWdVY0o1VFJjYmppeU4tRTFxUzY1Z09kWGluLTZ2Q0pNWlBzUGp0cGtyOThTcEUzelJzWVlXT0xmeW9MX1FkSzBaSzN2emZvMVpFMVBxU1Nsa3RWZDJicElK?oc=5",
       "when": ""
     },
     {
+      "outlet": "",
+      "summary": "कांग्रेस ने जीरो-एफआईआर की मांग करते हुए पुलिस के खिलाफ नारेबाजी की।",
+      "title": "रितु बराला केस में जीरो-एफआईआर को लेकर विवाद, जयपुर कमिश्नरेट में कांग्रेस का प्रदर्शन; पुलिस अधिकारियों के खिलाफ नारेबाजी",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZm1GTEROSlc3Q215WGE3SGR6TEtDLWIwR0IzczZFSldlRlhOdHZDbS1BSDNOZVRUd3ZQUXJTM1BXMnRyMGprOVFLU0tHYTVVZUhtNGlldEVYQXZObzFkVnVyNWV0T3JjbFZERk9pSERhemFsUDRwNXdMbDRJSkVkQWJQTXRoZGdyd3FzV2hLeTA2bWhPNmtJaEpRbDJCWkZ0YkNOdkVnM1F2ZHc1SFhka09FRFp3WW5wdU1LcWdnRQ?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "नवभारत टाइम्स",
-      "summary": "पंचायत चुनाव प्रचार में रुकावट, लेकिन इस मुद्दे से असंबंधित।",
-      "title": "राजस्थान में पंचायत पहले चरण का चुनाव प्रचार थमा, जानिए किन जिलों में मतदान और तैयारी",
-      "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNRXFIbExVY1FzOWtoUDF6bXZ6TGQ3NF9NVVdMY19XZjV1ek5ybXRkemZxd0VuTXVLc3VSa29faFo1Y3lXUVk4ZnVscFlDMDh4M0NSX0dQS1NOLUlnN3JnTEptVldWdVFOZThtUTB1aDBvOGl2R0FUWm5QVTZfOHN2YTZ3aXhMY0h6MTFzeVJzejVJZm5QTlhuenBKeXIzWTZFV2xkZzh3RkdCWENwUU1vdFBKbE52M3NndXRNZDdVX3VtRGEwb19FUFcyemxvbU9CNDVlTHB0ODVRWWZHUkdKZ1VudXNiaklJVU9lZUJ4bHMzaTh5MDdyaUdHOE82WkRPdnRCMUFUcUlBM0c3N0xsM2xmczZNMUQ0cEZfWkZ3aGFMaGVkeWxHdFpFTdIBsAJBVV95cUxQSzhWT1Q0SlhtRGZteTRxM3F2VnAzLWw0c0czLU9xaGNkc2Y5MU9aM01LWUE1cktXM1VIc1pLTWhoLXpQQWh2eThySGhIVXdGX2RJVWpkNFpqOWlMQTFXUkRlUHVGSERuelNzU2VDSU9CX3dXT2NIVDVoRUJjYmVmRmFsTzdYNG5jcmJueHhmUjlzVjBRSnFDR19mZzdwYTB0cGFjMFpSaXBVZUlmLUJMTkJHaXA5T0I1a3l2aGxkOU5DN1FmUlJaSHJCTnh2cEpPNkxzUl80SlE0dVV2UlF5djZuRURVb2lKOWRFdWEyc2dxQUZid1dUQmlBWTdfUUEzdDVIcENfU1oyamtqYXp4NGFtQ3QxcnFEOGtPV1RKeXgyX2Vwd3hZNmZXWGVSWlda?oc=5",
+      "summary": "43 घंटे के बाद कांग्रेस का धरना समाप्त हुआ, एफआईआर की मांग अभी भी जारी है।",
+      "title": "रितु बराला से मारपीट मामले में 43 घंटे बाद कांग्रेस का धरना समाप्त, एफआईआर दर्ज करवाने की इस मांग पर बनी बात",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPOWxEdGx4SnAyTFpEeVVqalBKMkNEcVVoX1IxRm9qblVKSU1ueFZ3UlhadzNKWVpzTTZXZnF5VGFFS3hHZ1M2bXVCSkN1RVlZZm4wbTFZdlZRenJmcTBWUXFOMUJ0TXlKN3JKREpweDd3MXRGdE15NHVfV3R3bE16Y0tFVHFDT09ZMy12U2hQQUFaZE1qYWtubEkwZmJzSlg3NnVjTldMQjhzbWVwOUNpNzk0NHlOSDkxY0FodjhHNE4teWVoNFZYTE4yaUhHeTUtTzBtV0UtTHVvNU1kSlk2MVdSeWM2aml5cjlMSXVsMFROMGlmYlVWR214QlBKZ9IBgwJBVV95cUxPdXhVeDNhZnRIbmZvYUJJdnhHWURkaFV1RFhxSDZTc0NkY3pDZFdkaDA4aUZsU2F6VUVtRFVFZ2RQdDdiX0I4Y3VZb3EwSDQ1WnZ2YnJ0N2VLeldtaTFiUWF0Y285T3l0MTN0OXA0aDdhTE9uVFBIV2hVd0VFXzdhYXZ1UFpleVM2blFHdEp5LW94RXAtUGFod1dHdnZ4ci1SR3dnYWdZUWw2LW5nV05rczV5QnIzVlpoZ09zRGxTYlNWY211QUQtYThkc053TFZuNV9PN0ZSYUJOQ2k4NGJkUk04ai1zMk8tTl9JeFNDejZucDQ0czdRN2w3QjVFTUJILUZv?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "जयपुर में एक महिला की संदिग्ध मौत का मामला, लेकिन यह मुख्य कहानी से असंबंधित है।",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdlE0bjh2c21abWdYbFBpU3dYRkd2OWh2NlZwLVNXQUE2eVpvaGYwLVBjN1R1aXJOM2d2UDlVU0x5MVdXOFJZdmZuSndxT0w3X1dkM2pRRkZQR2VLQS1YSFpYT01CQ2JPNXBRa0J4dHdIZFBnWHpURTY1MlU5YVNXRUE2MUlsSW95U0pKd2dFdV85MDZwdlJKUEQ2SXFRQnJqX1ZKYVg5djlkS0tLb0Uya0RPYnhabmc?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-21T10:34:01.446838+00:00",
+      "calls": 4,
+      "lead": "राजस्थान कांग्रेस ने जयपुर पुलिस कमिश्नरेट के खिलाफ शून्य एफआईआर न देने पर चुनौती का…",
+      "lead_id": "62bed5d833a5",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "31% of generated items were unsupported",
+          "sentence": "",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 198,
+      "trend": {
+        "ai": true,
+        "code": false,
+        "final": true,
+        "hours_led": 10.4,
+        "why": "AI said trending; code disagrees (no new reports since the page last published) but the story is young"
+      },
+      "tried": [
+        "43 hours of protest, no FIR: Congress to take police refusal to court in Rajasthan",
+        "Rajasthan Congress to challenge police over NSUI leader’s assault FIR"
+      ]
+    },
     {
       "at": "2026-10-21T10:04:46.795819+00:00",
       "calls": 3,
@@ -1812,37 +1873,6 @@
       "tried": [
         "मदन राठौड़ के पाक पर दिए बयान पर बवाल, कई जिलों में विरोध प्रदर्शन जारी, हिरासत में यूथ…"
       ]
-    },
-    {
-      "at": "2026-10-17T09:17:53.406511+00:00",
-      "calls": 4,
-      "lead": "दिल्ली पुलिस ने तिरंगा मार्च से पहले सुरक्षा उपायों को कड़ा किया, हिरासत प्रक्रिया पर सवाल",
-      "lead_id": "c946932e84f1",
-      "outcome": "kept",
-      "reason": "only 0 sourced facts survived",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (48)",
-          "sentence": "17 अक्टूबर सुबह 6:48 बजे दिल्ली पुलिस ने नेहा बोरा की हिरासत की औपचारिक प्रक्रिया पूरी कर उन्हें रिहा किया।",
-          "stage": "writer"
-        },
-        {
-          "reason": "only 0 sourced facts survived",
-          "sentence": "",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 154,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 5.0,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "तिरंगा मार्च में हिरासत के बाद नेहा बोरा रिहा, दिल्ली पुलिस ने पूरी की औपचारिक प्रक्रिया"
-      ]
     }
   ],
   "schema": 1,
@@ -2083,6 +2113,7 @@
     "12497d708d49": "2026-10-19T15:33:28.385454+00:00",
     "125b96453c77": "2026-10-18T00:18:29.558360+00:00",
     "12684d0a6c18": "2026-10-16T11:53:09.740958+00:00",
+    "1276c41e3125": "2026-10-21T10:34:01.446838+00:00",
     "127afaf0e0b9": "2026-10-18T17:33:07.879204+00:00",
     "1287b650d5a5": "2026-10-14T13:40:18.205349+00:00",
     "12b1ec5d620f": "2026-10-18T14:08:54.163237+00:00",
@@ -2186,6 +2217,7 @@
     "19f10e8ce0e5": "2026-10-16T17:22:26.552912+00:00",
     "19fc9596183f": "2026-10-17T19:20:51.784511+00:00",
     "1a1224a87572": "2026-10-16T11:53:09.740958+00:00",
+    "1a16d5113eb2": "2026-10-21T10:34:01.446838+00:00",
     "1a173d644e2e": "2026-10-17T13:42:02.450544+00:00",
     "1a1a9a46d2a3": "2026-10-17T17:31:52.330779+00:00",
     "1a1e1558e054": "2026-10-18T09:52:43.448284+00:00",
@@ -2239,6 +2271,7 @@
     "1dd8a7295d43": "2026-10-17T13:42:02.450544+00:00",
     "1dddb3e6dc05": "2026-10-15T18:14:57.182454+00:00",
     "1de5abee46ed": "2026-10-15T06:24:37.415533+00:00",
+    "1df87f470290": "2026-10-21T10:34:01.446838+00:00",
     "1e0c5303c1a6": "2026-10-14T13:40:18.205349+00:00",
     "1e196587ea53": "2026-10-18T17:33:07.879204+00:00",
     "1e204cc7a2cd": "2026-10-16T01:17:42.485644+00:00",
@@ -2806,6 +2839,7 @@
     "45ee187108da": "2026-10-18T09:52:43.448284+00:00",
     "45fd162ce9ed": "2026-10-19T05:17:39.844410+00:00",
     "46019bc00aa4": "2026-10-16T16:56:12.909409+00:00",
+    "461e863e0112": "2026-10-21T10:34:01.446838+00:00",
     "461f05fa8009": "2026-10-19T15:33:28.385454+00:00",
     "464f08ccdda9": "2026-10-17T09:17:53.406511+00:00",
     "4655108436a9": "2026-10-21T04:39:01.686969+00:00",
@@ -3310,6 +3344,7 @@
     "6b1772a9399b": "2026-10-19T07:42:56.666871+00:00",
     "6b40905840ae": "2026-10-18T05:50:39.631208+00:00",
     "6b50ba900f59": "2026-10-16T16:56:12.909409+00:00",
+    "6b76ec5854e1": "2026-10-21T10:34:01.446838+00:00",
     "6ba39ab6bb0a": "2026-10-15T13:22:38.756960+00:00",
     "6bb258b48ebd": "2026-10-20T20:33:11.973870+00:00",
     "6be098fa083a": "2026-10-18T14:08:54.163237+00:00",
@@ -3576,6 +3611,7 @@
     "7ecffbd16611": "2026-10-18T14:08:54.163237+00:00",
     "7ed6963377e6": "2026-10-16T06:21:42.405181+00:00",
     "7ef308d027ff": "2026-10-18T17:33:07.879204+00:00",
+    "7f04a4a7e1dd": "2026-10-21T10:34:01.446838+00:00",
     "7f13a33b9770": "2026-10-18T05:06:10.818550+00:00",
     "7f2b2a6be12c": "2026-10-18T05:50:39.631208+00:00",
     "7f2b2c761783": "2026-10-18T05:06:10.818550+00:00",
@@ -3705,6 +3741,7 @@
     "882f4286fe2e": "2026-10-19T15:33:28.385454+00:00",
     "882ff2bcf86f": "2026-10-16T16:56:12.909409+00:00",
     "8851fcc66c5a": "2026-10-15T12:04:42.436811+00:00",
+    "887bb8edfb98": "2026-10-21T10:34:01.446838+00:00",
     "8887ff744bc2": "2026-10-19T15:33:28.385454+00:00",
     "8888cd6405f4": "2026-10-17T17:06:40.143161+00:00",
     "889183f30a62": "2026-10-19T21:01:39.610216+00:00",
@@ -3862,6 +3899,7 @@
     "94cf7539d7e0": "2026-10-18T14:08:54.163237+00:00",
     "94d0258d0b74": "2026-10-21T04:39:01.686969+00:00",
     "94d64d55d22f": "2026-10-14T13:40:18.205349+00:00",
+    "94e0c56cd783": "2026-10-21T10:34:01.446838+00:00",
     "94e62cb2f53c": "2026-10-21T10:04:46.795819+00:00",
     "94ed753b69c2": "2026-10-18T09:52:43.448284+00:00",
     "950828145fde": "2026-10-15T01:26:02.591997+00:00",
@@ -3888,6 +3926,7 @@
     "9653f3f94c0a": "2026-10-15T00:50:24.264956+00:00",
     "9675b8a283f4": "2026-10-15T06:24:37.415533+00:00",
     "96932b4c6156": "2026-10-18T17:33:07.879204+00:00",
+    "96b3b866f640": "2026-10-21T10:34:01.446838+00:00",
     "96d2a22574aa": "2026-10-15T12:04:42.436811+00:00",
     "9706c28fdbb6": "2026-10-17T19:20:51.784511+00:00",
     "970930e21eca": "2026-10-15T07:22:45.894783+00:00",
@@ -3915,6 +3954,7 @@
     "985c500fb74f": "2026-10-15T12:04:42.436811+00:00",
     "985c8d38b82a": "2026-10-19T11:14:10.509979+00:00",
     "98649d81ff5f": "2026-10-16T01:17:42.485644+00:00",
+    "9865b9c38f53": "2026-10-21T10:34:01.446838+00:00",
     "9878b674668e": "2026-10-21T10:04:46.795819+00:00",
     "987eea748ee0": "2026-10-19T21:01:39.610216+00:00",
     "989e9bae44c6": "2026-10-16T17:22:26.552912+00:00",
@@ -4203,6 +4243,7 @@
     "ac14599bbdf3": "2026-10-19T15:33:28.385454+00:00",
     "ac2bdcf51cfc": "2026-10-15T07:22:45.894783+00:00",
     "ac428a6ceb11": "2026-10-18T14:08:54.163237+00:00",
+    "ac469047535d": "2026-10-21T10:34:01.446838+00:00",
     "ac4c990ae502": "2026-10-15T12:04:42.436811+00:00",
     "ac57cfe6fc96": "2026-10-15T17:20:08.366957+00:00",
     "ac676450a140": "2026-10-19T15:33:28.385454+00:00",
@@ -4334,6 +4375,7 @@
     "b6159a64275e": "2026-10-15T18:14:57.182454+00:00",
     "b621d7c00e03": "2026-10-15T13:22:38.756960+00:00",
     "b62413c61e47": "2026-10-15T07:22:45.894783+00:00",
+    "b634e2b97e0a": "2026-10-21T10:34:01.446838+00:00",
     "b65495c48d02": "2026-10-21T10:04:46.795819+00:00",
     "b65bfe7d9727": "2026-10-20T16:57:13.540882+00:00",
     "b6608e61d44d": "2026-10-14T14:00:21.335619+00:00",
@@ -4434,6 +4476,7 @@
     "bbe26fcf30bf": "2026-10-15T20:31:33.449081+00:00",
     "bbe36a48e622": "2026-10-17T13:42:02.450544+00:00",
     "bc07c6ce74e9": "2026-10-19T01:12:22.514297+00:00",
+    "bc16c188cba3": "2026-10-21T10:34:01.446838+00:00",
     "bc1aee3b2411": "2026-10-20T01:15:44.060643+00:00",
     "bc2401e21ddf": "2026-10-16T16:56:12.909409+00:00",
     "bc5612bad303": "2026-10-20T11:29:16.147736+00:00",
@@ -5188,6 +5231,7 @@
     "f5ae140a8754": "2026-10-19T15:33:28.385454+00:00",
     "f5b5ea136cf2": "2026-10-19T15:33:28.385454+00:00",
     "f5c17586e5a6": "2026-10-20T05:59:25.343144+00:00",
+    "f5d3e3336f5e": "2026-10-21T10:34:01.446838+00:00",
     "f5df5dc26001": "2026-10-21T04:39:01.686969+00:00",
     "f5dff1633aa8": "2026-10-16T20:03:56.095661+00:00",
     "f5e48610aedd": "2026-10-16T23:00:06.065520+00:00",
@@ -5258,6 +5302,8 @@
     "fad1b8a59a9c": "2026-10-18T05:06:10.818550+00:00",
     "faf804616624": "2026-10-16T21:02:35.706235+00:00",
     "fb09065f2fbe": "2026-10-20T16:57:13.540882+00:00",
+    "fb1cb108ec15": "2026-10-21T10:34:01.446838+00:00",
+    "fb3c185b0ae7": "2026-10-21T10:34:01.446838+00:00",
     "fb4bb5f115be": "2026-10-14T22:15:58.871569+00:00",
     "fb4f20f65393": "2026-10-15T07:22:45.894783+00:00",
     "fb5abf717738": "2026-10-18T00:59:22.695361+00:00",

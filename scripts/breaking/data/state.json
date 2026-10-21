@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-21T22:42:57.277386+00:00",
-  "feed_hash": "0fdf7cd04b09858e",
+  "checked_at": "2026-10-21T23:15:37.193304+00:00",
+  "feed_hash": "5ce4c03881b3723c",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 473,
+      "ok": 474,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 527,
+      "ok": 528,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 527,
+      "ok": 528,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 527,
+      "ok": 528,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 473,
+      "ok": 474,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 469,
+      "ok": 470,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 473,
+      "ok": 474,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T22:42:57.277799+00:00",
+      "last_ok": "2026-10-21T23:15:37.193856+00:00",
       "note": "",
-      "ok": 778,
+      "ok": 779,
       "streak": 0
     },
     "zee-raj": {
@@ -283,130 +283,241 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-21T22:42:57.277386+00:00",
+  "generated_at": "2026-10-21T23:15:37.193304+00:00",
   "last_snapshot_date": "2026-10-21",
   "lead": {
     "accountability_questions": [
-      "क्या एंटी‑कोरप्शन ब्यूरो को हाईकोर्ट के एफआईआर दर्ज करने के आदेश का पालन सुनिश्चित करने के लिये कोई निगरानी तंत्र स्थापित किया जाएगा?",
-      "राज्य सरकार एसीबी की कार्यवाही में पारदर्शिता और जवाबदेही बढ़ाने के लिये कौन‑से सुधारात्मक कदम उठाएगी?",
-      "क्या इस मामले में शामिल एसबीआई अधिकारियों के खिलाफ स्वतंत्र जांच की जाएगी और परिणाम सार्वजनिक किया जाएगा?"
+      "क्या जयपुर पुलिस कमिश्नरेट इस बात की स्पष्ट लिखित कारणवृत्त लिखेगा कि शून्य एफआईआर क्यों नहीं दी जा रही है?",
+      "क्या राज्य सरकार पुलिस को निर्देश देगी कि दिल्ली में चल रही जांच के बावजूद स्थानीय एफआईआर दर्ज की जाए?",
+      "क्या कांग्रेस द्वारा उठाए गए न्यायिक कदमों के बाद पुलिस को जवाबदेह ठहराने के लिए कोई स्वतंत्र जांच आयोग स्थापित किया जाएगा?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान हाईकोर्ट ने एंटी‑कोरप्शन ब्यूरो (एसीबी) द्वारा 40 लाख रुपये की रिश्वत के आरोप में एसबीआई अधिकारियों के खिलाफ एफआईआर न दर्ज करने के प्रयास को उजागर किया। कोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया। अब एसीबी को इस आदेश का पालन करना होगा और संबंधित मामले की जांच को पारदर्शी रूप से आगे बढ़ाना होगा।",
-    "beat": "corruption",
+    "analysis": "रितु बराला केस में कांग्रेस ने शून्य एफआईआर की मांग की, पर जयपुर पुलिस ने कहा कि दिल्ली में पहले से ही शिकायत दर्ज है और जांच चल रही है। इस कारण कांग्रेस ने 42 घंटे का धरना‑प्रदर्शन समाप्त कर कोर्ट में मामला ले जाने का फैसला किया। पुलिस के बयान के बाद भी विरोध जारी रहा, जिसमें कांग्रेस के प्रमुख का गिरना और कई कार्यकर्ता की गिरफ्तारी शामिल थी। अब मामला न्यायालय में जाएगा, जबकि कांग्रेस ने पुलिस को जवाबदेह ठहराते हुए स्पष्ट जवाब माँगा है।",
+    "beat": "police stonewall",
     "developments": [
       {
-        "at": "2026-10-21T15:21:40+00:00",
-        "date_label": "21 अक्टूबर, शाम 8:51 बजे",
-        "key": "f8635ba596dd",
+        "at": "2026-10-21T11:03:13+00:00",
+        "date_label": "21 अक्टूबर, दोपहर 4:33 बजे",
+        "key": "c17eb96b12bb",
         "source_hi": "",
-        "text": "कोर्ट ने एसीबी के मामले को दबाने के प्रयास को उजागर किया"
+        "text": "कांग्रेस ने रितु बराला केस में शून्य एफआईआर की मांग की, जबकि पुलिस ने इसे अस्वीकार कर दिया।"
       },
       {
-        "at": "2026-10-21T15:21:40+00:00",
-        "date_label": "21 अक्टूबर, शाम 8:51 बजे",
-        "key": "d1388fd2d0a3",
+        "at": "2026-10-21T09:32:45+00:00",
+        "date_label": "21 अक्टूबर, दोपहर 3:02 बजे",
+        "key": "754b3425afd5",
         "source_hi": "",
-        "text": "हाई कोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया"
+        "text": "कांग्रेस ने पुलिस को शून्य एफआईआर न देने पर चुनौती देने का इरादा जताया"
       },
       {
-        "at": "2026-10-21T15:21:40+00:00",
-        "date_label": "21 अक्टूबर, शाम 8:51 बजे",
-        "key": "33c86008484b",
+        "at": "2026-10-21T09:01:00+00:00",
+        "date_label": "21 अक्टूबर, दोपहर 2:31 बजे",
+        "key": "0575d3c743d3",
         "source_hi": "",
-        "text": "एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज की, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
+        "text": "जैपुर में कांग्रेस ने शून्य एफआईआर की मांग करते हुए प्रदर्शन किया"
       },
       {
-        "at": "2026-10-21T15:21:40+00:00",
-        "date_label": "21 अक्टूबर, शाम 8:51 बजे",
-        "key": "4e74ba05a65f",
+        "at": "2026-10-21T07:24:24+00:00",
+        "date_label": "21 अक्टूबर, दोपहर 12:54 बजे",
+        "key": "1d2bb927b3ff",
         "source_hi": "",
-        "text": "एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज किया, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
+        "text": "कांग्रेस ने एफआईआर दर्ज करने की मांग दोहराई"
       },
       {
-        "at": "2026-10-21T15:21:40+00:00",
-        "date_label": "21 अक्टूबर, शाम 8:51 बजे",
-        "key": "85ce0768c967",
+        "at": "2026-10-21T03:37:01+00:00",
+        "date_label": "21 अक्टूबर, सुबह 9:07 बजे",
+        "key": "84cd6d9ca07b",
         "source_hi": "",
-        "text": "हाईकोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया"
+        "text": "पोलिस कमिश्नरेट ने लाठीचार्ज के बाद प्रदर्शनकारियों को हटाने के लिए अतिरिक्त बल तैनात किया"
       },
       {
-        "at": "2026-10-21T10:31:33+00:00",
-        "date_label": "21 अक्टूबर, दोपहर 4:01 बजे",
-        "key": "32f07242c92b",
-        "source_hi": "",
-        "text": "राजस्थान हाई कोर्ट ने एसीबी को निर्देशित किया कि वह 40 लाख रुपये की रिश्वत के आरोप में एफआईआर दर्ज करे"
+        "at": "2026-10-21T03:25:53+00:00",
+        "date_label": "21 अक्टूबर, सुबह 8:55 बजे",
+        "key": "6ef58666d704",
+        "source_hi": "द न्यूज़ मिल",
+        "text": "पुलिस ने लाठीचार्ज को अनुशासनहीनता रोकने के उपाय के रूप में बताया"
       },
       {
-        "at": "2026-10-21T10:31:33+00:00",
-        "date_label": "21 अक्टूबर, दोपहर 4:01 बजे",
-        "key": "fdfb14179670",
-        "source_hi": "",
-        "text": "हाई कोर्ट ने एसीबी को निर्देशित किया कि वह तुरंत एफआईआर दर्ज करे"
+        "at": "2026-10-21T03:09:50+00:00",
+        "date_label": "21 अक्टूबर, सुबह 8:39 बजे",
+        "key": "55251560b0ec",
+        "source_hi": "भास्कर इंग्लिश",
+        "text": "कांग्रेस के राज्य प्रमुख का गिरना हुआ, जिससे पैर में चोट लगी।"
       },
       {
-        "at": "2026-10-21T06:31:03+00:00",
-        "date_label": "21 अक्टूबर, दोपहर 12:01 बजे",
-        "key": "713c03d1493f",
+        "at": "2026-10-21T02:14:19+00:00",
+        "date_label": "21 अक्टूबर, सुबह 7:44 बजे",
+        "key": "6e855f0204a9",
         "source_hi": "",
-        "text": "कोर्ट ने कहा कि एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज की, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
+        "text": "डोटासरा ने एफआईआर दर्ज होने तक धरना जारी रखने का सार्वजनिक बयान दिया"
+      },
+      {
+        "at": "2026-10-20T19:53:03+00:00",
+        "date_label": "21 अक्टूबर, रात 1:23 बजे",
+        "key": "34216f2217de",
+        "source_hi": "",
+        "text": "हिंदुस्तान ने बताया कि कई फर्जी कंपनियों के पंजीकरण में गड़बड़ी थी, पर प्रारम्भिक जांच में इन्हें नजरअंदाज किया गया"
+      },
+      {
+        "at": "2026-10-20T19:53:03+00:00",
+        "date_label": "21 अक्टूबर, रात 1:23 बजे",
+        "key": "64660d3d34b0",
+        "source_hi": "",
+        "text": "फर्जी फर्मों के माध्यम से टैक्स चोरी का मामला पहले भी उजागर हुआ था, पर पुलिस की कार्रवाई में देरी रही"
+      },
+      {
+        "at": "2026-10-20T19:25:56+00:00",
+        "date_label": "21 अक्टूबर, रात 12:55 बजे",
+        "key": "db309f2c72ed",
+        "source_hi": "",
+        "text": "कांग्रेस ने कई रातों तक धरना जारी रखा, डोटासरा और जूली सहित कई नेता शामिल रहे"
+      },
+      {
+        "at": "2026-10-20T12:57:26+00:00",
+        "date_label": "20 अक्टूबर, शाम 6:27 बजे",
+        "key": "1857fa260aff",
+        "source_hi": "",
+        "text": "कांग्रेस ने रात्रि भर का विरोध जारी रखा, शून्य एफआईआर की मांग पर ज़ोर दिया।"
+      },
+      {
+        "at": "2026-10-20T11:02:20+00:00",
+        "date_label": "20 अक्टूबर, दोपहर 4:32 बजे",
+        "key": "c7f5c43b06b5",
+        "source_hi": "अमर उजाला",
+        "text": "अंकित कांडा को गिरफ्तार करने के बाद पुलिस ने फर्जी फर्मों की पूरी सूची एकत्र करने का वादा किया"
+      },
+      {
+        "at": "2026-10-20T09:02:36+00:00",
+        "date_label": "20 अक्टूबर, दोपहर 2:32 बजे",
+        "key": "fda7ad3238f1",
+        "source_hi": "",
+        "text": "कांग्रेस ने पुलिस मुख्यालय के बाहर प्रदर्शन किया, शून्य एफआईआर की मांग की।"
       }
     ],
     "general": false,
-    "headline": "राजस्थान हाईकोर्ट ने एसीबी को एसबीआई अधिकारियों को बचाने के लिए एफआईआर न दर्ज करने पर रोक लगाते हुए तुरंत कार्रवाई का आदेश दिया",
-    "id": "ec7f1fd2c98c",
+    "headline": "जयपुर पुलिस ने रितु बराला मामले में शून्य एफआईआर देने से इनकार, कांग्रेस ने 42‑घंटे का धरना समाप्त किया",
+    "id": "4dc57d6b1e13",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          9
         ],
-        "text": "एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज की, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
+        "text": "जयपुर पुलिस ने रितु बराला केस में शून्य एफआईआर देने से इनकार कर दिया, क्योंकि दिल्ली में पहले से ही शिकायत दर्ज है।"
       },
       {
         "evidence_ids": [
-          0
+          8
         ],
-        "text": "कोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया"
+        "text": "प्रदर्शन के दौरान कांग्रेस के राज्य प्रमुख का गिरना हुआ, जिससे पैर में चोट लगी।"
       },
       {
         "evidence_ids": [
-          0
+          4,
+          9
         ],
-        "text": "हाईकोर्ट ने एसीबी के मामले को दबाने के प्रयास को उजागर किया"
+        "text": "पुलिस ने कहा कि दिल्ली में दर्ज शिकायत अभी जांच के तहत है, इसलिए नई एफआईआर दर्ज नहीं की जाएगी।"
       }
     ],
-    "newest_evidence_at": "2026-10-21T15:21:40+00:00",
-    "severity": 8,
+    "newest_evidence_at": "2026-10-21T17:55:53+00:00",
+    "severity": 7,
     "sources": [
       {
         "outlet": "",
         "summary": "",
-        "title": "हाईकोर्ट ने एसीबी के एसबीआई अधिकारियों को बचाने के लिये एफआईआर न दर्ज करने के प्रयास को उजागर किया और तुरंत…",
-        "url": "https://www.livelaw.in/high-court/rajasthan-high-court/rajasthan-high-court-finds-acb-attempt-shield-accused-sbi-officials-555448",
-        "when": "21 अक्टूबर, शाम 8:51 बजे"
+        "title": "पुलिस ने दिल्ली में मौजूदा शिकायत के कारण शून्य एफआईआर नहीं दी, कांग्रेस ने कोर्ट लड़ाई का इरादा जताया।",
+        "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQdWlNNUNzSE5CMjVGWkRXelRoOWlrU0daa2FNOG1MeXlmQjBpbGtuRjdVcGRVN3IyLVNWVDJWbmU4T2RTYm1vak5kakZCY1VpXzlERk5la1ZqUzhsMTFhNVBqd05LYWRTNWdDQklPOTNfQUVqbHB3clR4UVdLZ0NkZWtKd1NGakhaYnNSS1NmNXc1aHEteEFJRFYwaUhGM3ZhcHhHaHR2NU5KMHNOMVZwMFhXdVM0bFdzdEV4aFc2OG0xM2RrUFVMS0duM1JBMzh6Q1pWc2JLUDZqTDdlY2hMc2J3TzFKYkZLY3BIQkhMdXFNdldvNWfSAYMCQVVfeXFMT1RjRTdfWTN3SDFfQm9GLXU1QVJhYXowRjlXWnVnV1dYOXgxSXpXcUdmaFRMd1g0SEc2d3lqTmtTWFN1bFgxMzBHeVVWZnA5ZTV0ZXAtQ1M5SzYxOWNuNEZSRzhrRnJlR2tEa1RXV1VhajBWbnFnaUloRGl5Sm0zN19zUG1TYm1PeEJueXk3eDVyX2V0SWJiTXlKaGtHN2RDamlkbHdqRHBQYktjejdzUE1feEF3ZUpvb2xHZFBzS1F2MXhNSlVmQWhGRWtrS01nUS0xaGJ3ZWhLTDY5aVFBaC0weklqU29FN0VkdjBaVlNqVzZlQUdtdGtTc1A3amIzSjZLVQ?oc=5",
+        "when": "21 अक्टूबर, दोपहर 4:33 बजे"
+      },
+      {
+        "outlet": "इंडियन एक्सप्रेस",
+        "summary": "",
+        "title": "कांग्रेस ने 43 घंटे के विरोध के बाद पुलिस के इनकार को अदालत में ले जाने का फैसला किया।",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQa20wVXNYaW9FM29aMXM0bjJ3RThYaktKUGE3a2tzZzMxemRnNU1JdjJjbGc5azlvMTVWS2x1UUxEbzhkem51YnhPZDVESEFaSTlicGZZVHVXNGRIckFoZGQ1TjFiZHZXcFJyMERTeHVyVy1sbVN3VEFNQkFhMUR1YkJjemVvTVQtcE1XY1VqMnQxUkFtSmhQVEdxSkVRUdIBngFBVV95cUxQa20wVXNYaW9FM29aMXM0bjJ3RThYaktKUGE3a2tzZzMxemRnNU1JdjJjbGc5azlvMTVWS2x1UUxEbzhkem51YnhPZDVESEFaSTlicGZZVHVXNGRIckFoZGQ1TjFiZHZXcFJyMERTeHVyVy1sbVN3VEFNQkFhMUR1YkJjemVvTVQtcE1XY1VqMnQxUkFtSmhQVEdxSkVRUQ?oc=5",
+        "when": "21 अक्टूबर, दोपहर 3:18 बजे"
+      },
+      {
+        "outlet": "इंडिया टुडे",
+        "summary": "",
+        "title": "कांग्रेस ने धरना समाप्त कर शून्य एफआईआर की मांग को न्यायालय में ले जाने की योजना बनाई।",
+        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxONmJpdEZzY1QtcmkzSUctdWx3a2IwZWRhbGdnX0tLT1IwUEJrRVk3OXFaRk9kQVFTb3NLaFBJYmdGb2o1OVRubEViZktKR2U5RENOUU01a0gyclVIY2FoTzdpUGZLMjhPRTNWY0JPaGN5R1dpNjNoQ1lmdjhiNkVZV00xbHh2ZU40R19FcDdBZERURmFQdFluVURDbUVoMnpRSjdDNUVQZVVYaVZldWZwckZEUTU3NlVILUZWZmtGUmktcjY5SGNR0gHMAUFVX3lxTE5od3FJT0RDOVZBcXlRZVB3TWk0MnZBeVFsYllfc2tuQ1hka3RhOEZodDl5YnZmMnhBTG9Ya3htOUdiclpXMkVDRmVWS3V4V3lBd0ZIUi1QdGtQRnZ2WGotb2xTVGMyUXdCSmR6TG9BVTFhNTRuSVAzRy1Ub1dfSjk5MEI3emZNRmdqeGQ1ZDBvWERrWUhNMzA0QjNLM21rQW9mdUp2NjJSX3FWbm1hcTRoZ2U5SWswMjZoYThBeWdOOTdLMXZzNWs5VzVUQQ?oc=5",
+        "when": "21 अक्टूबर, दोपहर 1:50 बजे"
+      },
+      {
+        "outlet": "भास्कर इंग्लिश",
+        "summary": "",
+        "title": "कांग्रेस के प्रमुख का गिरना हुआ, पैर में चोट लगी।",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPb2E2Yzk5SUVaX1lrY1BFX09PcTIyUFhlRW9mM01PVVd1NjFOYWNXMkVOY3F6anBJOFZiX0ZBU2FQRzBVai1vRkdqYzIwa3dMbUl3OHlQckxXNE1ubnd3Q3VnRm9TRmxWdVdEaFNEY3FqaC1EZ1ZfaWV3a2hHbmR4Q1VoTjhxOUFzOWhNdHhwd3VpTUVjdnNVUmljRXQ3ak1vT3VmbUtpdG5jT0gwczhBSl9mOWRzTDFXQ2ZITFplNEdJOXdiZlJ0eGpCdkxOSW9PVWhBRGhhRdIB1wFBVV95cUxPb2E2Yzk5SUVaX1lrY1BFX09PcTIyUFhlRW9mM01PVVd1NjFOYWNXMkVOY3F6anBJOFZiX0ZBU2FQRzBVai1vRkdqYzIwa3dMbUl3OHlQckxXNE1ubnd3Q3VnRm9TRmxWdVdEaFNEY3FqaC1EZ1ZfaWV3a2hHbmR4Q1VoTjhxOUFzOWhNdHhwd3VpTUVjdnNVUmljRXQ3ak1vT3VmbUtpdG5jT0gwczhBSl9mOWRzTDFXQ2ZITFplNEdJOXdiZlJ0eGpCdkxOSW9PVWhBRGhhRQ?oc=5",
+        "when": "21 अक्टूबर, सुबह 8:39 बजे"
+      },
+      {
+        "outlet": "टाइम्स ऑफ़ इंडिया",
+        "summary": "",
+        "title": "पुलिस ने बताया कि दिल्ली में दर्ज शिकायत अभी जांच के तहत है, इसलिए नई एफआईआर नहीं दी जा रही।",
+        "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNU3R5eEdKZjliWU5xd2VtWW9YYlZlN3EzYzYzQnpFWnRvdmVXQmJDaVVxWmNPQ1JKRGF1RjlYU19rek5hdkdkbVcwSzBuVUQ1eGFwSnh0YmF1QVg0YldWTTZkSFpGWWRpTkZ2S1RZTTU1TWhDTGhjV3Juc21GUUdlTlZvNzJoV2RKb3phVkdPTGwxTVZxUk1xRVdpUU55al9OWHR1TEdwM1o5MURwcVhkSFcwSi12WkQzcFl2SHVoaDJHSlZqTnVxME15allxSkF3eGJleXRTS2hGR0FBR0tsbF9PelNWbnZLSzhveTYyMlFSUEFTTFHSAfsBQVVfeXFMUFFHd3RpNVBwT0Z5X1NhN25tYzIyU1pRUlVrV2tPUE5CU3VIX1J6YlB4bVI0ZHVhNVRlMHJST1h6MVMwNERpSkF5Z09XZm1UaWZQQjRMUDBxY1lKRDB1cGNnaXdZMFNyYVZIMHQwU2VCNHBfTmQ5SVhvdnBQT2NxUy0wanQxcFpHNFJ4ZmpaYXc5NnFGQWpzOWlsSjlIdFJqZkNjb2dETjJuZGZJa2tCV1gxVXlFalY4eWNGdWdHRUdJaDJLWTU3WVdWa0NXTlI3bmNCcmVPRmtTeEZpZkxhbUdvT3VyUzFjWFNMUDVscXVQODNnZGZGU2dxR1U?oc=5",
+        "when": "20 अक्टूबर, रात 9:42 बजे"
       }
     ],
-    "started_at": "2026-10-21T15:12:01.228144+00:00",
-    "what_next": "हाईकोर्ट के आदेश के कार्यान्वयन की प्रगति पर नज़र रखें और अगले सुनवाई की तिथि का इंतजार करें, जो कोर्ट द्वारा निर्धारित की जाएगी।",
+    "started_at": "2026-10-21T23:15:37.193304+00:00",
+    "what_next": "कांग्रेस ने अगले सप्ताह अदालत में शून्य एफआईआर की मांग लेकर केस दायर करने का इरादा बताया है; न्यायालय की सुनवाई की तिथि पर नज़र रखें।",
     "words": [
-      "anti",
-      "bribery",
-      "bureau",
+      "already",
+      "approach",
+      "assault",
+      "bara",
+      "barala",
+      "battle",
+      "calls",
       "case",
-      "corruption",
+      "chief",
+      "citing",
+      "commissionerate",
+      "complaint",
+      "cong",
+      "congress",
+      "continues",
       "court",
+      "delhi",
+      "demand",
+      "demands",
+      "ends",
+      "existing",
+      "falls",
+      "fight",
+      "filed",
       "fir",
-      "high",
-      "not",
-      "officials",
-      "registering",
-      "sbi",
-      "shield",
-      "tried"
+      "gherao",
+      "hour",
+      "hours",
+      "injures",
+      "leg",
+      "nsui",
+      "off",
+      "outside",
+      "overnight",
+      "plans",
+      "police",
+      "probe",
+      "protest",
+      "protests",
+      "refusal",
+      "refuse",
+      "ritu",
+      "say",
+      "securing",
+      "sit",
+      "stages",
+      "suspends",
+      "take",
+      "today",
+      "under",
+      "vows",
+      "without",
+      "worker",
+      "zero"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-21T22:42:57.277386+00:00",
+    "fetched_at": "2026-10-21T23:15:37.193304+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -423,50 +534,63 @@
   },
   "other_stories": [
     {
-      "outlet": "टाइम्स ऑफ़ इंडिया",
-      "summary": "",
-      "title": "जयपुर पुलिस द्वारा शून्य एफआईआर देने से इनकार के बाद कांग्रेस ने धरना समाप्त किया।",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/cong-ends-sit-in-after-jaipur-police-refuse-zero-fir/articleshow/135098341.cms",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "कोटा में छह दवाओं के उपयोग पर रोक और जांच के लिये सैंपल भेजे जाने की सूचना।",
-      "title": "कोटा में 6 दवाओं के इस्तेमाल‑सप्लाई पर रोक: जांच के लिए भेजे जाएंगे सैंपल; सरकारी अस्पताल में प्रसूताओं की...",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYW5PNGdzXzNGLVFDUTA5UWttdXR2TTdNeHN2SFRVVkRVa1dxcEVoZHRJMUJIRGc3em5PR05hLUZ2aVFfOXRZQjlJSm9jTGNva3lseVZnS2JQaGEtTVdGby1HV3Y0UW5CMU9NSFRRTi1QSWd1Yl83UWtnNS1ld2tSVmlYSUdZNlFXRXVuXzV2WVh6ZV9mR1NrYnVBYVc1RGJzMzNGMGltd3pvUGY0UVozNFllT2pnZDRvc2Y1SkMyTUJhRTJ5cVM4RXY4NzHSAdIBQVVfeXFMT0ZwRUFlTzBhSEZGSHpjMlRQa2hoU0FXaXRMMFJwN19HTXh6cGU5S0RmN0czTmdWS0h6YmJwanlBZmE1QXBscC16LWVLLWdIb1dqUEx3dDBuYm1vSG9udG1mMy1hR0QzcDJ5aHFMTWZVWFRtRnhTSk1vcTRxN1p1SGNXX3FKcU1hWE1ZRl9zdTVjc3o1Q0hreXZzRmhrU1hhTHAxYmlmRkFKSVZ1SU91Vm9fZHlTdFlaUHdfX1lSVXh5Sk5xYWdkTV80VS1CU0NLTldR?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "",
-      "summary": "",
-      "title": "हाईकोर्ट ने भारत‑अमेरिका संधि के तहत अमेरिका में रहने वाली यौन उत्पीड़न शिकायतकर्ता को समन जारी किया।",
-      "url": "https://www.livelaw.in/high-court/rajasthan-high-court/rajasthan-high-court-invokes-india-us-mlat-trace-us-based-prosecutrix-serve-notice-rape-case-555510",
+      "summary": "कांग्रेस ने एफआईआर दर्ज न होने तक धरना जारी रखने का इरादा दोहराया।",
+      "title": "रितु बराला मामले में जयपुर पुलिस कमिश्नरेट पर कांग्रेस का धरना, डोटासरा बोले- एफआईआर दर्ज होने तक जारी रहेगा आंदोलन",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTUhtM1ZVeUU5OXhtbjNVUEN2YXhwS3h2QW5TMGpncFR4VzJWVElabzluWFcyRE1UZnRJS25qQ1JHOEJiUXNONnkzMmZMQjYxSDFsQnhQVl8yeElFZ2NsQWdHeWRUTEVvZkZaZEFmUTZvWXN6X2hpQ1dCaTAtekZtaG5Sd2daWHpCSXRjR1dpRkQxZm1lM29GdlR6X1NDOTlFeDhWN1F2UXRWanh3RUtHSG9HSHNTU3VyeUE?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "जागरण",
+      "summary": "पुलिस ने नाबालिग के व्यापारिक लेन‑देन की जांच शुरू कर दी है।",
+      "title": "जयपुर: पिता और मामा पर नाबालिग को चार लाख रुपये में बेचने का आरोप, पुलिस जांच में जुटी",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQV19zZHdNWlp3Yk00QlNxRFF0VFZZa1pHdS1JNnl6RDZIX3c5SkFJT3VQZTVNckFvcU55cTRIYl9DRV9sbF9WVWR0X0t1Tk95Nm1XNWE1U3RPa0JPZTI4TEpOTVdUVGY0WjBGT2lvR3NSNG9NMDVEdXd2Q0NTaEhSQWxxd3NyWlVxc0otb0hVN3Z4SFQxZW5KNTMtcWdRUXVXYnRnSE5oY3NsNFVnRjQ4WjFRR1BOc2JuaElremNnYVduZw?oc=5",
       "when": ""
     },
     {
       "outlet": "राजस्थान पत्रिका",
       "summary": "",
-      "title": "राजसमंद में पंचायती राज चुनाव के पहले चरण की जानकारी।",
+      "title": "राजसमंद में पञ्चायत चुनाव के पहले चरण में 192 उम्मीदवारों ने भाग लिया।",
       "url": "https://www.patrika.com/rajsamand-news/rajsamand-zila-parishad-panchayat-samiti-chunav-2026-voting-21000108",
       "when": ""
     },
     {
-      "outlet": "नवभारत टाइम्स",
-      "summary": "रितु बराला ने पुलिस को एफआईआर दर्ज करने के लिये चुनौती दी।",
-      "title": "'परिवाद और एफआईआर में फर्क है', जयपुर कमिश्नर की ना के बाद रितु बराला ने पुलिस को भी दिया चैलेंज",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOeWdMaFRSd29HcmZvaFo4Nzl3eTZPZmdvRW5La0QwdlhfOE1pbzBJUkVGRmZBcnNiTGxmWC1xMy1UNTROYXdLaGltVVdzeXJQcjBEV1VwV3dOaVkyNnJlWjJDaVdDNk5TSG1OWk1iV0EzeTdQcEtSalRpbXByU0ZXX2NWbHo4RGx3bnNnS3VLZHVHOFcxdTJTWFRpTmtlckRwTUgtcHkwcl9aTmpkeEltNlI2Mk5BUkRidGNYT0FONjZiazhhaTlFY1EwV0pkbkNRM2Zsd0RjSFhMVW9Pb3pxTVkwcmJNLVQ0S1FtRlRSYV9uYjVzZkdDWmVKZ9IBgAJBVV95cUxPWUl2RzJYa0M2UmRBUng1b29ra0ZGNEFPRjRPcldzMGQ0TWFWMFpiS1RLT2xDa1lpSGpHNFl4c2wxN2xvd3VNa0d0OHhyQjZFLUFvemMxTjVBQ1duZm9wSm5yc0ZYVk9JSVhVVEp3NkFMMjQzQm5ORk9tZnc1czE2TUxfd1JYNkY4dEt4WUJKWW9rYXduWkpIaUVaX1FTMjJmc2loTDk0cUQ0S2FLS1J6M3pIUVVOR3Q4ek15Rl9XNHVYZkw5SWRxVV94cVFOeWJ0VmpWY3JHdTdaRnFCVEh0YS1lS0JVak43WXl1SG9HeG5CaWxOelZ0eXpiM3FRSjdK?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "जहांगीर खान ने नई फिल्म की शूटिंग पूरी कर जयपुर में लौटे।",
+      "title": "'आश्रम 4' की शूटिंग पूरी कर लौटे अभिनेता जहांगीर खान: जयपुर एयरपोर्ट पर कई सेलेब्रिटीज दिखे; सिंगर सुरेश वा...",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxORmpHQm52cEluTzRHZkliVVViLTF6cWFHam1MUkc4bnZXbjNucDNUOF92VDg5UWJWZFZYb25PS0taOC1SN01COVZmME9QTl93OFdBS18zZXdjVkZRTDdsd2p2YWt2NWZkV1R2aElLd2oxTUxkd2NyeElUWlR6M1diM2tJS2lWZGFkOF81MVNDYlNiUUp6RnNBaFU4M3BzR0NOX05CUGFhbUwxWDhxX3Y3Q01aQVdHU05nRzFEMUl6d04wVUZCZzdrRkNDeV9BZ2RieGd4aHNn0gHbAUFVX3lxTE52Ung2c3R6QndxNlQyelFmUVVMWnpxR2RIeDR2SzBablVIYUt1VFRJX2xfc3UzNDZoR0xPZkViX0k1aEtva2w2MldraUw4WkFoV1cxUGhoVUhpbTUtRFJROFo3VWo5WFI5SUY2WWwzSEtHOWRsYkV1MFNvakdqODRnWnFBd3pwOHIxeUNPbWlBY3JFbU5tWTVCb3VZdWh5NWJlWE1PeDh5U3ZscWg2TlRxWkdnVzFpbEY5X3NDQ3Nzb2JjQVIxVlJxaWdzOXhkdnhTeFRCMDhqOVF1RQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "हाईकोर्ट ने कहा कि चार्जशीट न मिलने से निलंबन स्वतः नहीं रद्द होता।",
-      "title": "यौन उत्पीड़न के आरोपी अधिकारी को चार्जशीट न मिलने से निलंबन अपने आप रद्द नहीं हो जाता: राजस्थान हाईकोर्ट",
-      "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNMnJxdGxiQ2NhM2NkRDRmdmtOVkVWLTZnUDNxeFNmbkNDZWpxNmVpd1FOZmJBT1prbW45M0FfVllXdGg2T0E3Vjd3QzZMSG5VUmdaLTdCRjVDSWs3b2JpYVdZMGppSE9KMDFlZHU3TThwR1dyYlU5Y3hoUFdnQ1NJd2JfNl9DMXNHN21hT3BfbEk3dkJnNXMxTXFYNl9NZ1ZhVVZwYUVIel9lUTdMM29CT3N4VzhXbjhINXNkZE1QOF9KTFJlYTlEbFBIcEpPR0Z6U3J3X2V0MjlkVjBQSEpQQ0h3dnY2UmdTN2lXbWtoVTJXLU52b3RpNGwyUWFTM01HRmVDVUt2R1VicENkaS1DR1pVc05sMldlcHZj0gGbAkFVX3lxTE0ycnF0bGJDY2EzY2RENGZ2a05WRVYtNmdQM3F4U2ZuQ0NlanE2ZWl3UU5mYkFPWmttbjkzQV9WWVd0aDZPQTdWN3dDNkxIblVSZ1otN0JGNUNJazdvYmlhV1kwamlIT0owMWVkdTdNOHBHV3JiVTljeGhQV2dDU0l3Yl82X0Mxc0c3bWFPcF9sSTd2Qmc1czFNcVg2X01nVmFVVnBhRUh6X2VRN0wzb0JPc3hXOFduOEg1c2RkTVA4X0pMUmVhOURsUEhwSk9HRnpTcndfZXQyOWRWMFBISlBDSHd2djZSZ1M3aVdta2hVMlctTnZvdGk0bDJRYVMzTUdGZUNVS3ZHVWJwQ2RpLUNHWlVzTmwyV2VwdmM?oc=5",
+      "outlet": "अमर उजाला",
+      "summary": "",
+      "title": "ड्राइवरों को वैकल्पिक मार्ग अपनाने की सलाह दी गई।",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNREdfY0lKcF9VRWtyMjBfZkQ1MkZJN3U3cGRfYWRZTVQtMXZqVHZrY2RBcmpReVBtWmUxWkxQbjlJaVdjbndpUWRPLWRPOHlmbDhuNFhubnB4aXNtNEhuZVNLbnJVcEVfdlNwYVIxRHRvRzBWZk5RdHJMVndMRnlJY3FPUnlyRlduTVJ1UHI2M1pFOWVLeGR1QVJaWjZ3SmVQQWp0WGE2dFdrUXQ1bE1JOEdKd09wMTVVcUhQbjJWMVVlZXZ2SjNUU0VKX3gxMVdCbFdWZmJWRWpJaEx1WkFJOWs3VzRXOUt2YVRFWGxvamJOWDJLS08zRXZRb0Y4RElHOEFncXRURF83N3hJ?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-21T23:15:37.193304+00:00",
+      "calls": 3,
+      "lead": "जयपुर पुलिस ने रितु बराला मामले में शून्य एफआईआर देने से इनकार, कांग्रेस ने 42‑घंटे का…",
+      "lead_id": "4dc57d6b1e13",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 98,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 8.1,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "Cong ends sit-in after Jaipur police refuse zero FIR"
+      ]
+    },
     {
       "at": "2026-10-21T22:42:57.277386+00:00",
       "calls": 4,
@@ -1757,26 +1881,6 @@
       "tried": [
         "Supreme Court Grants Bail to Two Accused in Rajasthan Jal Jeevan Mission Tender Case",
         "राजस्थान पंचायत चुनाव में आरक्षण पर रोक लगाने से हाईकोर्ट का इनकार, सरकार को नोटिस, 6…"
-      ]
-    },
-    {
-      "at": "2026-10-17T19:20:51.784511+00:00",
-      "calls": 3,
-      "lead": "सुप्रीम कोर्ट ने पूर्व जलदाय मंत्री महेश जोशी को जमानत दी, जेल से बाहर आने पर जल जीवन…",
-      "lead_id": "2ed8a51dc5fa",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 101,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 2.2,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "पूर्व मंत्री महेश जोशी फिर जेल से आए बाहर, बोले- पहले भी निर्दोष था और आज भी हूं, JJM पर…"
       ]
     }
   ],
@@ -3416,6 +3520,7 @@
     "7d308d87b8ff": "2026-10-16T16:56:12.909409+00:00",
     "7d41d74619a4": "2026-10-18T10:58:54.323740+00:00",
     "7d600cf90de0": "2026-10-19T21:01:39.610216+00:00",
+    "7d7cd77799b9": "2026-10-21T23:15:37.193304+00:00",
     "7d8a0ad6a86e": "2026-10-15T18:14:57.182454+00:00",
     "7d92497843b5": "2026-10-15T18:14:57.182454+00:00",
     "7d9edf7a7714": "2026-10-18T18:04:06.410537+00:00",
@@ -3560,6 +3665,7 @@
     "882328cd1533": "2026-10-15T06:24:37.415533+00:00",
     "882f4286fe2e": "2026-10-19T15:33:28.385454+00:00",
     "882ff2bcf86f": "2026-10-16T16:56:12.909409+00:00",
+    "885146aea929": "2026-10-21T23:15:37.193304+00:00",
     "8851fcc66c5a": "2026-10-15T12:04:42.436811+00:00",
     "887bb8edfb98": "2026-10-21T10:34:01.446838+00:00",
     "8887ff744bc2": "2026-10-19T15:33:28.385454+00:00",
@@ -4124,6 +4230,7 @@
     "b208241ad1b6": "2026-10-20T05:59:25.343144+00:00",
     "b21dde46a745": "2026-10-20T06:34:41.166272+00:00",
     "b21f0a5abc49": "2026-10-21T04:39:01.686969+00:00",
+    "b23420cad389": "2026-10-21T23:15:37.193304+00:00",
     "b250446a8480": "2026-10-20T00:17:39.622188+00:00",
     "b255badad023": "2026-10-20T06:34:41.166272+00:00",
     "b267d08df173": "2026-10-16T01:17:42.485644+00:00",
@@ -4537,6 +4644,7 @@
     "d092eebf26f4": "2026-10-19T15:33:28.385454+00:00",
     "d0adaab6fe50": "2026-10-15T18:14:57.182454+00:00",
     "d0c60685d084": "2026-10-16T16:56:12.909409+00:00",
+    "d129f44353d8": "2026-10-21T23:15:37.193304+00:00",
     "d132612139ef": "2026-10-19T05:17:39.844410+00:00",
     "d13eb25fa8fe": "2026-10-19T21:01:39.610216+00:00",
     "d169f8907ec5": "2026-10-21T10:04:46.795819+00:00",
@@ -5125,6 +5233,89 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-10-21T15:21:40+00:00",
+          "date_label": "21 अक्टूबर, शाम 8:51 बजे",
+          "key": "f8635ba596dd",
+          "source_hi": "",
+          "text": "कोर्ट ने एसीबी के मामले को दबाने के प्रयास को उजागर किया"
+        },
+        {
+          "at": "2026-10-21T15:21:40+00:00",
+          "date_label": "21 अक्टूबर, शाम 8:51 बजे",
+          "key": "d1388fd2d0a3",
+          "source_hi": "",
+          "text": "हाई कोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया"
+        },
+        {
+          "at": "2026-10-21T15:21:40+00:00",
+          "date_label": "21 अक्टूबर, शाम 8:51 बजे",
+          "key": "33c86008484b",
+          "source_hi": "",
+          "text": "एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज की, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
+        },
+        {
+          "at": "2026-10-21T15:21:40+00:00",
+          "date_label": "21 अक्टूबर, शाम 8:51 बजे",
+          "key": "4e74ba05a65f",
+          "source_hi": "",
+          "text": "एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज किया, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
+        },
+        {
+          "at": "2026-10-21T15:21:40+00:00",
+          "date_label": "21 अक्टूबर, शाम 8:51 बजे",
+          "key": "85ce0768c967",
+          "source_hi": "",
+          "text": "हाईकोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया"
+        },
+        {
+          "at": "2026-10-21T10:31:33+00:00",
+          "date_label": "21 अक्टूबर, दोपहर 4:01 बजे",
+          "key": "32f07242c92b",
+          "source_hi": "",
+          "text": "राजस्थान हाई कोर्ट ने एसीबी को निर्देशित किया कि वह 40 लाख रुपये की रिश्वत के आरोप में एफआईआर दर्ज करे"
+        },
+        {
+          "at": "2026-10-21T10:31:33+00:00",
+          "date_label": "21 अक्टूबर, दोपहर 4:01 बजे",
+          "key": "fdfb14179670",
+          "source_hi": "",
+          "text": "हाई कोर्ट ने एसीबी को निर्देशित किया कि वह तुरंत एफआईआर दर्ज करे"
+        },
+        {
+          "at": "2026-10-21T06:31:03+00:00",
+          "date_label": "21 अक्टूबर, दोपहर 12:01 बजे",
+          "key": "713c03d1493f",
+          "source_hi": "",
+          "text": "कोर्ट ने कहा कि एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज की, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
+        }
+      ],
+      "headline": "राजस्थान हाईकोर्ट ने एसीबी को एसबीआई अधिकारियों को बचाने के लिए एफआईआर न दर्ज करने पर रोक लगाते हुए तुरंत कार्रवाई का आदेश दिया",
+      "id": "ec7f1fd2c98c",
+      "led_from": "2026-10-21T15:12:01.228144+00:00",
+      "led_to": "2026-10-21T23:15:37.193304+00:00",
+      "severity": 8,
+      "words": [
+        "anti",
+        "bribery",
+        "bureau",
+        "case",
+        "corruption",
+        "court",
+        "fir",
+        "high",
+        "not",
+        "officials",
+        "registering",
+        "sbi",
+        "shield",
+        "tried"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "citizen_demand",
       "developments": [
         {
@@ -5402,106 +5593,6 @@
     {
       "against_state": true,
       "beat": "state_excess",
-      "developments": [
-        {
-          "at": "2026-10-20T09:08:31+00:00",
-          "date_label": "20 अक्टूबर, दोपहर 2:38 बजे",
-          "key": "e864fc12134d",
-          "source_hi": "",
-          "text": "मुंबई पुलिस ने कोटा से आरोपियों को मुंबई ले जाने के बाद विस्तृत पूछताछ शुरू की।"
-        },
-        {
-          "at": "2026-10-20T05:00:47+00:00",
-          "date_label": "20 अक्टूबर, सुबह 10:30 बजे",
-          "key": "f7786ff20913",
-          "source_hi": "",
-          "text": "सभी तीन आरोपियों को मुंबई में कोर्ट में पेश किया गया।"
-        },
-        {
-          "at": "2026-10-19T23:35:50+00:00",
-          "date_label": "20 अक्टूबर, सुबह 5:05 बजे",
-          "key": "1ecdf6e6a031",
-          "source_hi": "",
-          "text": "स्रोतों ने बताया कि दो संदिग्धों पर गोलीबारी करने का संदेह है, जबकि तीसरे की भूमिका अभी जांच में है"
-        },
-        {
-          "at": "2026-10-19T16:02:00+00:00",
-          "date_label": "19 अक्टूबर, रात 9:32 बजे",
-          "key": "34641a616f63",
-          "source_hi": "재경일보",
-          "text": "मुंबई के जुहू में टाइगर श्रॉफ की कार पर फायरिंग हुई, जिससे इस मामले की शुरुआत हुई"
-        },
-        {
-          "at": "2026-10-19T14:53:36+00:00",
-          "date_label": "19 अक्टूबर, शाम 8:23 बजे",
-          "key": "7da6f871de8a",
-          "source_hi": "",
-          "text": "कोटा स्टेशन पर तीन संदिग्धों को पकड़े जाने के बाद आरपीएफ ने सहयोग किया"
-        },
-        {
-          "at": "2026-10-19T13:59:41+00:00",
-          "date_label": "19 अक्टूबर, शाम 7:29 बजे",
-          "key": "3eee0df99434",
-          "source_hi": "",
-          "text": "कोटा पुलिस ने तीन संदिग्धों को हिरासत में लिया, दो पर गोलीबारी करने का शक बताया"
-        },
-        {
-          "at": "2026-10-19T13:59:41+00:00",
-          "date_label": "19 अक्टूबर, शाम 7:29 बजे",
-          "key": "834eeb8df1ae",
-          "source_hi": "",
-          "text": "पुलिस ने बताया कि दो संदिग्धों पर गोलीबारी करने का संदेह है, जबकि तीसरे की भूमिका अभी जांच में है"
-        },
-        {
-          "at": "2026-10-19T08:58:29+00:00",
-          "date_label": "19 अक्टूबर, दोपहर 2:28 बजे",
-          "key": "4f7e449e0e47",
-          "source_hi": "",
-          "text": "फायरिंग में शामिल दो हरियाणा के और एक बिहार के नाबालिग ने ट्रेन में छिपकर भागने की कोशिश की, पुलिस ने बताया"
-        },
-        {
-          "at": "2026-10-19T08:18:00+00:00",
-          "date_label": "19 अक्टूबर, दोपहर 1:48 बजे",
-          "key": "a8324cdbbba7",
-          "source_hi": "",
-          "text": "ट्रांजिट रिमांड मिलने के बाद पुलिस ने संदिग्धों को सड़क मार्ग से नहीं, बल्कि ट्रेन से मुंबई भेजा"
-        },
-        {
-          "at": "2026-10-19T07:24:29+00:00",
-          "date_label": "19 अक्टूबर, दोपहर 12:54 बजे",
-          "key": "132c50ca0cf8",
-          "source_hi": "",
-          "text": "कोटा पुलिस ने तीनों संदिग्धों को ट्रेन से पकड़े और तुरंत हिरासत में लिया"
-        },
-        {
-          "at": "2026-10-19T06:49:54+00:00",
-          "date_label": "19 अक्टूबर, दोपहर 12:19 बजे",
-          "key": "ba6522dc4809",
-          "source_hi": "दैनिक भास्कर हिन्दी",
-          "text": "टाइगर श्रॉफ पर गोलीबारी की घटना मुंबई के जुहू इलाके में हुई"
-        },
-        {
-          "at": "2026-10-19T06:48:41+00:00",
-          "date_label": "19 अक्टूबर, दोपहर 12:18 बजे",
-          "key": "37ee25a8fe02",
-          "source_hi": "",
-          "text": "कोटा पुलिस ने तीन संदिग्धों को गिरफ्तार किया, दो पर गोलीबारी करने का शक है, जैसा कि पुलिस ने बताया।"
-        },
-        {
-          "at": "2026-10-19T06:29:04+00:00",
-          "date_label": "19 अक्टूबर, सुबह 11:59 बजे",
-          "key": "d44835cf54d3",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, कोटा",
-          "text": "शहर के जनरल डिब्बे में बैठकर सफर कर रहे थे, यह जानकारी मिली"
-        },
-        {
-          "at": "2026-10-19T05:40:01+00:00",
-          "date_label": "19 अक्टूबर, सुबह 11:10 बजे",
-          "key": "35eab23cb8dd",
-          "source_hi": "",
-          "text": "कोटा पुलिस ने तीन संदिग्धों को रेलवे स्टेशन से हिरासत में लिया"
-        }
-      ],
       "headline": "राजस्थान कोटा से मुंबई तक टाइगर श्रॉफ फायरिंग के आरोपियों को ले जाने में पुलिस की प्रक्रिया पर सवाल",
       "id": "285a007a7577",
       "led_from": "2026-10-20T05:59:25.343144+00:00",
@@ -5686,58 +5777,7 @@
       "id": "3276606d5063",
       "led_from": "2026-10-18T09:52:43.448284+00:00",
       "led_to": "2026-10-18T18:04:06.410537+00:00",
-      "severity": 6,
-      "words": [
-        "jjm",
-        "joshi",
-        "mahesh",
-        "politics",
-        "scam",
-        "आएंगे",
-        "उच्चतम",
-        "एसी",
-        "एसीबी",
-        "करीब",
-        "केस",
-        "कोर्ट",
-        "खिलाफ",
-        "घोटाला",
-        "घोटाले",
-        "जमानत",
-        "जाने",
-        "जारी",
-        "जीवन",
-        "जेजेएम",
-        "जेल",
-        "जोशी",
-        "निर्दोष",
-        "न्यायालय",
-        "पहले",
-        "पीएचईडी",
-        "पूर्व",
-        "फिर",
-        "बड़ी",
-        "बाहर",
-        "बोले",
-        "मंजूर",
-        "मंत्री",
-        "महीने",
-        "महेश",
-        "मांग",
-        "मामले",
-        "मिलने",
-        "मिली",
-        "मिशन",
-        "मेरे",
-        "मैं",
-        "रचा",
-        "राहत",
-        "वीडियो",
-        "श्वेतपत्र",
-        "षड्यंत्र",
-        "सुप्रीम",
-        "हूं"
-      ]
+      "severity": 6
     },
     {
       "against_state": true,
@@ -6736,15 +6776,6 @@
       "id": "45628ff0b470",
       "led_from": "2026-09-21T06:17:04.103781+00:00",
       "led_to": "2026-09-23T11:29:04.306029+00:00",
-      "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "police abuse",
-      "headline": "पुलिस हिरासत में युवक को अपहरण कर बेरहमी से पीटने के पाँच आरोपी अब जेल में",
-      "id": "45628ff0b470",
-      "led_from": "2026-09-21T06:17:04.103781+00:00",
-      "led_to": "2026-09-23T05:55:51.352393+00:00",
       "severity": 7
     }
   ]

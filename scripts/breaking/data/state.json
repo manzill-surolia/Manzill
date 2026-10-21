@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-21T19:35:19.736912+00:00",
-  "feed_hash": "578a126996240f37",
+  "checked_at": "2026-10-21T20:06:43.780461+00:00",
+  "feed_hash": "a2e876e96e4800d0",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 471,
+      "ok": 472,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 525,
+      "ok": 526,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 525,
+      "ok": 526,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 525,
+      "ok": 526,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 471,
+      "ok": 472,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 467,
+      "ok": 468,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 471,
+      "ok": 472,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-21T19:35:19.737399+00:00",
+      "last_ok": "2026-10-21T20:06:43.780941+00:00",
       "note": "",
-      "ok": 776,
+      "ok": 777,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-21T19:35:19.736912+00:00",
+  "generated_at": "2026-10-21T20:06:43.780461+00:00",
   "last_snapshot_date": "2026-10-21",
   "lead": {
     "accountability_questions": [
-      "क्या एसीबी ने भ्रष्टाचार के मामलों में एफआईआर न दर्ज करने की नीति अपनाई है?",
-      "राज्य सरकार एसीबी की कार्यवाही की निगरानी कैसे सुनिश्चित करेगी?",
-      "पुलिस आयुक्तालय इस आदेश के कार्यान्वयन में किस भूमिका को निभाएगा?"
+      "क्या राजस्थान हाई कोर्ट एसीबी के खिलाफ आगे की दण्डात्मक कार्रवाई का आदेश देगी?",
+      "क्या एसीबी के वरिष्ठ अधिकारियों को इस एफआईआर न दर्ज करने के निर्णय के लिए जवाबदेह ठहराया जाएगा?",
+      "क्या इस मामले में एसबीआई के संबंधित अधिकारियों की भूमिका की स्वतंत्र जाँच होगी?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान हाई कोर्ट ने एसीबी द्वारा एसबीआई अधिकारियों को बचाने के लिये 40 लाख रुपये की रिश्वत के आरोप में एफआईआर न दर्ज करने की बात को उजागर किया और कोर्ट के निर्देशानुसार एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया। कोर्ट ने कहा कि एसीबी ने मामले को दबाने की कोशिश की, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया। अब एसीबी को इस आदेश का पालन करना है और जांच को आगे बढ़ाना है, जबकि यह सवाल बना है कि क्यों प्रारम्भिक चरण में एफआईआर नहीं दर्ज की गई।",
+    "analysis": "राजस्थान हाई कोर्ट ने एंटी‑कोरप्शन ब्यूरो (एसीबी) द्वारा एसबीआई अधिकारियों को बचाने के लिये 40 लाख रुपये की रिश्वत के मामले में एफआईआर न दर्ज करने की कोशिश को उजागर किया। कोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का निर्देश दिया, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया। यह आदेश हाई कोर्ट के 21 अक्टूबर को हुए दोपहर के सुनवाई के बाद जारी हुआ, जहाँ कोर्ट ने एसीबी के कार्य‑प्रणाली में गंभीर चूक बताई। अब एसीबी को इस आदेश के पालन की जाँच करनी होगी और संभावित दण्डात्मक कार्रवाई पर विचार करना होगा।",
     "beat": "corruption",
     "developments": [
       {
@@ -301,6 +301,20 @@
         "key": "f8635ba596dd",
         "source_hi": "",
         "text": "कोर्ट ने एसीबी के मामले को दबाने के प्रयास को उजागर किया"
+      },
+      {
+        "at": "2026-10-21T15:21:40+00:00",
+        "date_label": "21 अक्टूबर, शाम 8:51 बजे",
+        "key": "d1388fd2d0a3",
+        "source_hi": "",
+        "text": "हाई कोर्ट ने एसीबी को तुरंत एफआईआर दर्ज करने का आदेश दिया"
+      },
+      {
+        "at": "2026-10-21T15:21:40+00:00",
+        "date_label": "21 अक्टूबर, शाम 8:51 बजे",
+        "key": "33c86008484b",
+        "source_hi": "",
+        "text": "एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज की, जिससे न्यायिक हस्तक्षेप आवश्यक हो गया"
       },
       {
         "at": "2026-10-21T10:31:33+00:00",
@@ -325,15 +339,9 @@
       }
     ],
     "general": false,
-    "headline": "राजस्थान हाई कोर्ट ने एसीबी को 40 लाख की रिश्वत मामले में एफआईआर दर्ज करने का आदेश दिया, भ्रष्टाचार में छुपाव को उजागर किया",
-    "id": "fe64bf3ba68d",
+    "headline": "राजस्थान हाई कोर्ट ने एसीबी को 40 लाख की रिश्वत के मामले में एफआईआर दर्ज करने का आदेश दिया",
+    "id": "ec7f1fd2c98c",
     "key_facts": [
-      {
-        "evidence_ids": [
-          1
-        ],
-        "text": "हाई कोर्ट ने एसीबी को 40 लाख रुपये की रिश्वत के आरोप में एफआईआर दर्ज करने का निर्देश दिया"
-      },
       {
         "evidence_ids": [
           0
@@ -344,46 +352,31 @@
         "evidence_ids": [
           0
         ],
-        "text": "हाई कोर्ट ने एसीबी के एफआईआर न दर्ज करने के निर्णय को अनधिकृत कहा"
+        "text": "हाई कोर्ट ने एसीबी के इस कार्य‑प्रणाली में न्यायिक हस्तक्षेप आवश्यक बताया"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "हाई कोर्ट ने एसीबी को भविष्य में ऐसी घटनाओं की रोकथाम हेतु एक स्वतंत्र निगरानी समिति स्थापित करने का निर्देश दिया"
       }
     ],
     "newest_evidence_at": "2026-10-21T15:21:40+00:00",
-    "severity": 9,
-    "sources": [
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "हाई कोर्ट ने कहा कि एसीबी ने एसबीआई अधिकारियों को बचाने के लिये एफआईआर नहीं दर्ज की, जिससे न्यायिक हस्तक्षेप…",
-        "url": "https://www.livelaw.in/high-court/rajasthan-high-court/rajasthan-high-court-finds-acb-attempt-shield-accused-sbi-officials-555448",
-        "when": "21 अक्टूबर, शाम 8:51 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "हाई कोर्ट ने एसीबी को 40 लाख रुपये की रिश्वत के आरोप में एफआईआर दर्ज करने का निर्देश दिया।",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTWUxWl9GbElpSndIVFY5aVBreDNKSnFIVnFGLVFKTWNfQXltZk1UMWVHSXpYX3B3OUsyc21LX1R5R09GQThtQU1jVDFiVnlPVG5ZMm0yamFadi0tZG9IRXNrcXBPNG5JLXdNNEU4Y05sOTdYWFF1VkppTlFGc0ExUHdWZ1NXcDcwUWJCcmZpZmlkS1kxNmlNV0czcXRaQ3RVMkNzYU1ZdnhkZHZ2RWFTeUpBR0xRcXZNU3piQXZjd2NEdW1lTnc?oc=5",
-        "when": "21 अक्टूबर, दोपहर 4:01 बजे"
-      }
-    ],
+    "severity": 8,
+    "sources": [],
     "started_at": "2026-10-21T15:12:01.228144+00:00",
-    "what_next": "अगले हफ्ते एसीबी द्वारा एफआईआर दर्ज करने की प्रक्रिया और जांच रिपोर्ट पर नज़र रखें।",
+    "what_next": "अगले सप्ताह एसीबी द्वारा एफआईआर दर्ज करने की प्रगति की रिपोर्ट पर नज़र रखें, साथ ही कोर्ट के संभावित दण्डात्मक आदेश की सुनवाई का इंतजार करें।",
     "words": [
-      "acb",
-      "against",
-      "allegation",
       "anti",
       "bribery",
       "bureau",
       "case",
       "corruption",
       "court",
-      "directs",
       "fir",
       "high",
-      "lakh",
       "not",
       "officials",
-      "register",
       "registering",
       "sbi",
       "shield",
@@ -391,7 +384,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-21T19:35:19.736912+00:00",
+    "fetched_at": "2026-10-21T20:06:43.780461+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -408,50 +401,69 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "",
-      "title": "टाइगर श्रॉफ फायरिंग केस के तीन आरोपियों को राजस्थान से मुंबई लाया गया, 31 अक्टूबर तक हिरासत में रहेगा।",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPb0lLeDR0eUlCV3pJWVc5bzVzM2VKOEhGaFVkdm1PZEh2VTJwVWRETjI0TlZIOHgwQmc4WmZoa2VGQ1FwRzJ5V1ZvU2E1UUZJYk1jLUtieEVmd2w0WnYzT29qbE9hcWhJZDdlZzhGNUlDemMwRktyVWFCT2xyYXRid3ZqbndnWGp6LThvTUtzbDZzb2JLLVg5WmVBd3pRanNVMC11X1loZ2NaNmphZDlaam1zbkprcjVLM3JEakxteVpBcXAtOGN3QkdJcTBMbHA3ZmM3ZHpIMDJkRXN4UmFaOVVfOERuUDJWOUU4QUdkMGhBWW8?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "जयपुर में कांग्रेस का प्रदर्शन, पुलिस कमिश्नरेट के बाहर हुआ।",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUk9UMk1JaVJlUFdQZlNoTUdBdVBNeWkyVERUT0RoWWdiQUFlRDV0S1pPQV9MckpzTkhaTlkzSjFYZklRNUIzNk9zQVliY2dqNHhIbjRnQW01cnFvbzAxLXRFWWFPS1UxOTlkRmZ3Y2Nma2hKU1BIZ3lOMTJBc1o5NThMTVhYWHVkbVpDODJQZ1JBYlYwN1VURnRxNHFDUVoyR2IwLV9Qd3FiVlJVVm5fX2xSRXFIMFUzcVBWcw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "न्यूज डेस्क, अमर उजाला, अलवर",
-      "summary": "अलवर-जयपुर मार्ग पर बस दुर्घटना में महिला शिक्षिका की मौत, दो छोटे बेटे बचे।",
-      "title": "अलवर: रोडवेज बस ने स्कूटी सवार महिला टीचर को कुचला, दो मासूम बेटों के सिर से उठा मां का साया",
-      "url": "https://www.amarujala.com/video/rajasthan/alwar/a-female-government-teacher-riding-a-scooter-died-on-the-spot-after-being-hit-by-a-bus-alwar-news-c-1-1-noi1339-4856305-2026-10-21",
-      "when": ""
-    },
-    {
-      "outlet": "मोहम्मद मोईन",
-      "summary": "अजमेर जेल में लॉरेंस बिश्नोई के भांजे की तबीयत बिगड़ी, भूख हड़ताल पर था सचिन।",
-      "title": "लॉरेंस बिश्नोई के भांजे की अजमेर सेंट्रल जेल में बिगड़ी तबीयत, भूख हड़ताल पर था सचिन",
-      "url": "https://www.abplive.com/states/rajasthan/lawrence-bishnoi-nephew-sachin-bishnoi-health-deteriorates-in-ajmer-central-jail-ann-3204975",
-      "when": ""
-    },
-    {
-      "outlet": "पीटीआई- भाषा",
-      "summary": "झुंझुनूं में युवक ने पत्नी की हत्या की, फिर खुद फांसी लगा ली।",
-      "title": "झुंझुनूं: गला रेतकर पत्नी को उतारा मौत के घाट, युवक ने फिर खुद भी लगाई फांसी",
-      "url": "https://www.abplive.com/states/rajasthan/man-killed-his-wife-and-committed-sucide-in-jhunjhunu-rajasthan-3204866",
+      "outlet": "युगवार्ता",
+      "summary": "टाइगर श्रॉफ फायरिंग केस के तीन आरोपी को राजस्थान से मुंबई लाया गया, और उन्हें 31 अक्टूबर तक पुलिस हिरासत में रखा गया।",
+      "title": "टाइगर श्रॉफ फायरिंग केस के तीन आरोपित राजस्थान से मुंबई लाए गए, 31 अक्टूबर तक पुलिस हिरासत",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNS3VCUC1VSUpzOXNYSDJwOUFLcTFUT2dKdWlKYzI3cjItckUwNE9pTUR6eFlDd3J2aDQxdTQycHRhMW82MjhhYjNhUFdaMGZTVkRTSDNobTVfUWpmYjRhWnJLZjdGRjc5dVdlYUJVYy1RcEU3TVRPNm15WUk1b3o4Nm1QM2pIYmx20gGIAUFVX3lxTE1LdUJQLVVJSnM5c1hIMnA5QUtxMVRPZ0p1aUpjMjdyMi1yRTA0T2lNRHp4WUN3cnZoNDF1NDJwdGExbzYyOGFiM2FQV1owZlNWRFNIM2htNV9RamZiNGFacktmN0ZGNzl1V2VhQlVjLVFwRTdNVE82bXlZSTVvejg2bVAzakhibHY?oc=5",
       "when": ""
     },
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "जयपुर पुलिस ने शून्य एफआईआर नहीं दिया, कांग्रेस ने सिट-इन समाप्त किया।",
+      "title": "जयपुर पुलिस ने शून्य एफआईआर देने से इनकार किया, जिसके बाद कांग्रेस ने धरना समाप्त किया।",
       "url": "https://timesofindia.indiatimes.com/city/jaipur/cong-ends-sit-in-after-jaipur-police-refuse-zero-fir/articleshow/135098341.cms",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "कोटा में छह दवाओं की सप्लाई पर रोक और जांच के लिये सैंपल भेजे जाने की खबर।",
+      "title": "कोटा में 6 दवाओं के इस्तेमाल‑सप्लाई पर रोक: जांच के लिए भेजे जाएंगे सैंपल; सरकारी अस्पताल में प्रसूताओं की...",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYW5PNGdzXzNGLVFDUTA5UWttdXR2TTdNeHN2SFRVVkRVa1dxcEVoZHRJMUJIRGc3em5PR05hLUZ2aVFfOXRZQjlJSm9jTGNva3lseVZnS2JQaGEtTVdGby1HV3Y0UW5CMU9NSFRRTi1QSWd1Yl83UWtnNS1ld2tSVmlYSUdZNlFXRXVuXzV2WVh6ZV9mR1NrYnVBYVc1RGJzMzNGMGltd3pvUGY0UVozNFllT2pnZDRvc2Y1SkMyTUJhRTJ5cVM4RXY4NzHSAdIBQVVfeXFMT0ZwRUFlTzBhSEZGSHpjMlRQa2hoU0FXaXRMMFJwN19HTXh6cGU5S0RmN0czTmdWS0h6YmJwanlBZmE1QXBscC16LWVLLWdIb1dqUEx3dDBuYm1vSG9udG1mMy1hR0QzcDJ5aHFMTWZVWFRtRnhTSk1vcTRxN1p1SGNXX3FKcU1hWE1ZRl9zdTVjc3o1Q0hreXZzRmhrU1hhTHAxYmlmRkFKSVZ1SU91Vm9fZHlTdFlaUHdfX1lSVXh5Sk5xYWdkTV80VS1CU0NLTldR?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "राजस्थान हाई कोर्ट ने भारत‑अमेरिका संधि के तहत अमेरिका में रहने वाली यौन शोषण शिकायतकर्ता को समन जारी किया।",
+      "url": "https://www.livelaw.in/high-court/rajasthan-high-court/rajasthan-high-court-invokes-india-us-mlat-trace-us-based-prosecutrix-serve-notice-rape-case-555510",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "जयपुर में पुलिस ने अवैध हुक्का बार से 20 हुक्के और 60 पाइप जब्त किए।",
+      "title": "कैफे-क्लब की आड़ में चल रहे अवैध हुक्का बार पर पुलिस की कार्रवाई, जयपुर में 20 हुक्के और 60 पाइप जब्त",
+      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNcTVxOFRGNnhyRUVHaWdJVkI4V0pYZEM4dXc5aWpLcDFpY1YzQ0dIUEd0YzNVUWpOdjFEbnR3eE9IUzNFRnZaT2xWdy1SQ2MxakJxd0RDaFhXMS1YVU1zMGk0eFByejhZdWtwVHB1Q1l1VERNTmo4MjRpaE0zMjJ1ekVRaUN5SHdoSy03STdQdnJNM01PZkZjR2lEMktLMEhvSkFoUnV5QzdQcmJtOGJQZk10VXlUM1BMbzlWSVFVREg1Xy1MSWhjeFFHU3c2TkhQUVp5eE5yYVF0OUZwWm9DZFo1Uy0xdDFUdC1KWjV1QzFiQ1JSbjNieVhaNFJKOEI2SzJ3OFM3RWU4S19KWjhzcThad9IBmAJBVV95cUxPUGJ6Mk1pbDE2MzlzVUZwQlNiTTByTzlFRlBZQk85a2dSLV80aFhpUC1rNTZqX2MydkZvdjFsRlN1cjRNUURXYXJwd3NCYlRjWHBYS25fc3RQbEJ0NF9KRHF5Y0NDWnQ1amJKbWdBbEotNG45NERZdXBtX3Yxa0U4LV94eUdXNHNoU1ltaEdLc2p1NzZ4VC14Y2VGMV9GbWotS1BGcF9tUG1mVDJEMnA5NnlKM2FRUUdBaHRSMmlsZEY0ME9waFprOWlVSXg1T05oOHdOMzJpcXV6UV90ZFdXUWdicHZod0lSMkpMWkEzNzBVOTVuakVRbGNfZkNreFg4aGd5QVowMVJpNWdfTnZtaTVLT0t0UHhn?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-21T20:06:43.780461+00:00",
+      "calls": 4,
+      "lead": "राजस्थान हाई कोर्ट ने एसीबी को 40 लाख की रिश्वत के मामले में एफआईआर दर्ज करने का आदेश दिया",
+      "lead_id": "ec7f1fd2c98c",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 165,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 4.9,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "Rajasthan High Court Says Anti-Corruption Bureau Tried To Shield SBI Officials By Not…"
+      ]
+    },
     {
       "at": "2026-10-21T19:35:19.736912+00:00",
       "calls": 4,
@@ -1737,32 +1749,6 @@
       "tried": [
         "कोटा में सिजेरियन प्रसव के बाद महिला की मौत, परिजनों ने लगाया लापरवाही का आरोप"
       ]
-    },
-    {
-      "at": "2026-10-17T17:06:40.143161+00:00",
-      "calls": 5,
-      "lead": "कोटा मेडिकल कॉलेज में सिजेरियन के बाद दो महिलाओं की मौत, परिजनों ने अस्पताल की लापरवाही…",
-      "lead_id": "65bb0550b8a4",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “कोटा के न्यू मेडिकल कॉलेज अस्पताल में सिजेरियन डिलीवरी के बाद दो महिलाओं की तबीयत बिगड़कर मौत हो गई, जिससे परिजन…”",
-          "sentence": "कोटा के न्यू मेडिकल कॉलेज अस्पताल में सिजेरियन डिलीवरी के बाद दो महिलाओं की तबीयत बिगड़कर मौत हो गई, जिससे परिजन अस्पताल पर लापरवाही का आरोप लगा रहे हैं।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 224,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 5.9,
-        "why": "no AI verdict — code check: 1 new report(s) re-tell what is already published (novelty 0.1)"
-      },
-      "tried": [
-        "कोटा में सिजेरियन प्रसव के बाद महिला की मौत, परिजनों ने लगाया लापरवाही का आरोप"
-      ]
     }
   ],
   "schema": 1,
@@ -2045,6 +2031,7 @@
     "1670abcc6a19": "2026-10-16T16:56:12.909409+00:00",
     "167bda98c885": "2026-10-16T11:53:09.740958+00:00",
     "167d81470dfb": "2026-10-21T15:12:01.228144+00:00",
+    "168e0162e408": "2026-10-21T20:06:43.780461+00:00",
     "169e9d807dfd": "2026-10-15T13:22:38.756960+00:00",
     "16a8fefe8926": "2026-10-15T00:50:24.264956+00:00",
     "16aaf2e35124": "2026-10-16T21:02:35.706235+00:00",
@@ -2831,6 +2818,7 @@
     "51ab5c73bb26": "2026-10-15T13:22:38.756960+00:00",
     "51b73edd9567": "2026-10-17T04:19:02.206723+00:00",
     "51d9a22c6a80": "2026-10-19T05:17:39.844410+00:00",
+    "51df55a5abb9": "2026-10-21T20:06:43.780461+00:00",
     "51e9bd48a1ba": "2026-10-19T00:28:12.434312+00:00",
     "520927e8376e": "2026-10-21T19:35:19.736912+00:00",
     "5223770d9d1f": "2026-10-16T16:56:12.909409+00:00",
@@ -3007,6 +2995,7 @@
     "5e0cb4b1162b": "2026-10-20T11:29:16.147736+00:00",
     "5e16e9b8a798": "2026-10-15T20:31:33.449081+00:00",
     "5e51504afd9c": "2026-10-17T14:24:34.761680+00:00",
+    "5e590329a660": "2026-10-21T20:06:43.780461+00:00",
     "5e5d8aad957a": "2026-10-19T15:33:28.385454+00:00",
     "5e9079dbd9f3": "2026-10-15T23:17:11.033801+00:00",
     "5eb4cf013687": "2026-10-16T16:56:12.909409+00:00",
@@ -3538,6 +3527,7 @@
     "87861b88603e": "2026-10-19T15:33:28.385454+00:00",
     "87918ff70e64": "2026-10-20T16:57:13.540882+00:00",
     "879a203f6ca0": "2026-10-19T11:14:10.509979+00:00",
+    "87aa06f726b9": "2026-10-21T20:06:43.780461+00:00",
     "87c8c2746b6a": "2026-10-15T20:31:33.449081+00:00",
     "87e32b612535": "2026-10-16T21:02:35.706235+00:00",
     "87ec62b2e7a0": "2026-10-19T15:33:28.385454+00:00",
@@ -3552,6 +3542,7 @@
     "887bb8edfb98": "2026-10-21T10:34:01.446838+00:00",
     "8887ff744bc2": "2026-10-19T15:33:28.385454+00:00",
     "8888cd6405f4": "2026-10-17T17:06:40.143161+00:00",
+    "8890ba930bfb": "2026-10-21T20:06:43.780461+00:00",
     "889183f30a62": "2026-10-19T21:01:39.610216+00:00",
     "8895ad0aa8fe": "2026-10-20T12:07:51.317390+00:00",
     "88a1a3bc7d75": "2026-10-16T17:22:26.552912+00:00",

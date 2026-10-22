@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-10-21T23:15:37.193304+00:00",
+  "checked_at": "2026-10-22T01:49:36.555095+00:00",
   "feed_hash": "5ce4c03881b3723c",
   "feed_health": {
     "abp-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-assembly": {
       "disabled_until": null,
-      "fail": 5,
+      "fail": 6,
       "last_ok": "2026-10-21T23:15:37.193856+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 528,
-      "streak": 0
+      "streak": 1
     },
     "hi-broad": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 8,
+      "fail": 9,
       "last_ok": "2026-10-21T23:15:37.193856+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 779,
-      "streak": 0
+      "streak": 1
     },
     "hi-court": {
       "disabled_until": null,
@@ -164,19 +164,19 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 8,
+      "fail": 9,
       "last_ok": "2026-10-21T23:15:37.193856+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 779,
-      "streak": 0
+      "streak": 1
     },
     "hi-opposition": {
       "disabled_until": null,
-      "fail": 5,
+      "fail": 6,
       "last_ok": "2026-10-21T23:15:37.193856+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 528,
-      "streak": 0
+      "streak": 1
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -196,11 +196,11 @@
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 8,
+      "fail": 9,
       "last_ok": "2026-10-21T23:15:37.193856+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 779,
-      "streak": 0
+      "streak": 1
     },
     "hi-rajasthan": {
       "disabled_until": null,
@@ -571,6 +571,18 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-22T01:49:36.555095+00:00",
+      "calls": 0,
+      "lead": "जयपुर पुलिस ने रितु बराला मामले में शून्य एफआईआर देने से इनकार, कांग्रेस ने 42‑घंटे का…",
+      "lead_id": "4dc57d6b1e13",
+      "outcome": "kept",
+      "reason": "every core feed failed",
+      "rejections": [],
+      "seconds": 125,
+      "trend": null,
+      "tried": []
+    },
     {
       "at": "2026-10-21T23:15:37.193304+00:00",
       "calls": 3,
@@ -1849,38 +1861,6 @@
       },
       "tried": [
         "पूर्व मंत्री महेश जोशी फिर जेल से आए बाहर, बोले- पहले भी निर्दोष था और आज भी हूं, JJM पर…"
-      ]
-    },
-    {
-      "at": "2026-10-17T19:42:41.200779+00:00",
-      "calls": 5,
-      "lead": "राजस्थान हाईकोर्ट ने पंचायत आरक्षण रोक के आवेदन को अस्वीकार, सरकार को नोटिस जारी",
-      "lead_id": "37c67332a411",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “सुप्रीम कोर्ट ने 17 अक्टूबर 2026 को दो आरोपियों को जमानत दी, जिनमें पूर्व जलदाय मंत्री महेश जोशी भी शामिल हैं।”",
-          "sentence": "सुप्रीम कोर्ट ने 17 अक्टूबर 2026 को दो आरोपियों को जमानत दी, जिनमें पूर्व जलदाय मंत्री महेश जोशी भी शामिल हैं।",
-          "stage": "writer"
-        },
-        {
-          "reason": "unattributed allegation — “सुप्रीम कोर्ट ने 17 अक्टूबर 2026 को दो आरोपियों को जमानत दी, जिनमें पूर्व जलदाय मंत्री महेश जोशी भी शामिल हैं (स्रोत:…”",
-          "sentence": "सुप्रीम कोर्ट ने 17 अक्टूबर 2026 को दो आरोपियों को जमानत दी, जिनमें पूर्व जलदाय मंत्री महेश जोशी भी शामिल हैं (स्रोत: कोर्ट बुक)।",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 237,
-      "trend": {
-        "ai": false,
-        "code": false,
-        "final": false,
-        "hours_led": 0.4,
-        "why": "AI and code agree (no new reports since the page last published)"
-      },
-      "tried": [
-        "Supreme Court Grants Bail to Two Accused in Rajasthan Jal Jeevan Mission Tender Case",
-        "राजस्थान पंचायत चुनाव में आरक्षण पर रोक लगाने से हाईकोर्ट का इनकार, सरकार को नोटिस, 6…"
       ]
     }
   ],

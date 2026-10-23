@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-23T18:45:20.147810+00:00",
-  "feed_hash": "5628838dc7fa4d18",
+  "checked_at": "2026-10-23T19:09:28.776613+00:00",
+  "feed_hash": "0a3d235dcd2f9eef",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 490,
+      "ok": 491,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 544,
+      "ok": 545,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 544,
+      "ok": 545,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 544,
+      "ok": 545,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 490,
+      "ok": 491,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 486,
+      "ok": 487,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 490,
+      "ok": 491,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T18:45:20.148196+00:00",
+      "last_ok": "2026-10-23T19:09:28.776918+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-23T18:45:20.147810+00:00",
+  "generated_at": "2026-10-23T19:09:28.776613+00:00",
   "last_snapshot_date": "2026-10-23",
   "lead": {
     "accountability_questions": [
-      "क्या एसीबी ने इन मामलों में शामिल सभी अधिकारियों के खिलाफ अनुशासनात्मक कार्रवाई की है?",
-      "राज्य सरकार ने शिक्षा संस्थानों में भ्रष्टाचार रोकने के लिए कौन से नियामक उपाय अपनाए हैं?",
-      "पुलिस विभाग ने डीएसटी टीम के भीतर भ्रष्टाचार को रोकने हेतु कौन सी निगरानी प्रणाली स्थापित की है?"
+      "राज्य एंटी‑कॉरप्शन ब्यूरो ने इस मामले में आगे कौन‑से विभागीय सहयोगी को शामिल किया है?",
+      "जांच के दौरान एकत्रित साक्ष्यों की स्वतंत्र निगरानी कौन‑सी संस्था करेगी?",
+      "गिरफ्तारी के बाद आरोपित अधिकारियों के खिलाफ कौन‑सी न्यायिक प्रक्रिया शुरू होगी?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान में एसीबी ने दो अलग-अलग मामलों में एक साथ कार्रवाई की। बांसवाड़ा में बीएड कॉलेज के निदेशक और व्याख्याता पर रिश्वत लेने का आरोप लगा और उन्हें गिरफ्तार किया गया (AR Live News के अनुसार), जबकि खैरथल‑तिजारा में डीएसटी टीम के दो कांस्टेबलों को 2 लाख रुपये की रिश्वत लेते पकड़ा गया (Sach Kahoon Hindi के अनुसार)। दोनों घटनाओं की रिपोर्टें विभिन्न स्थानीय मीडिया में प्रकाशित हुईं, जिनमें गिरफ्तारियों के समय और आरोपित राशि का उल्लेख है (Vocal TV और Bhilwara Halchal के अनुसार)। अब तक एसीबी ने इन मामलों की आगे की जांच की घोषणा की है, परंतु गिरफ्तारियों के बाद कोई औपचारिक बयानों या सुनवाई की जानकारी उपलब्ध नहीं है।",
+    "analysis": "राजस्थान एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने बांसवाड़ा में B.ईडी. कॉलेज के निदेशक और व्याख्याता तथा खैरथल‑तिजारा में दो डिपार्टमेंट ऑफ़ स्टेट टैक्टिकल (DST) कांस्टेबलों को 2 लाख रुपये की रिश्वत लेते पकड़ा। एसीबी ने दोनों मामलों में गिरफ्तारियों के बाद विस्तृत जाँच जारी रखने का संकेत दिया। अब तक एसीबी ने बताया है कि गिरफ्तारियों के बाद कोई अतिरिक्त गिरफ्तारी या संपत्ति जब्ती नहीं हुई, पर जाँच के दौरान अतिरिक्त साक्ष्य एकत्रित किए जा रहे हैं। यह घटनाक्रम राज्य के शैक्षिक संस्थानों और पुलिस विभाग में भ्रष्टाचार के खिलाफ मौजूदा निगरानी को उजागर करता है, जबकि एसीबी को आगे की जवाबदेही और निष्पक्ष प्रक्रिया की मांग की जा रही है, रिपोर्ट के मुताबिक.",
     "beat": "corruption",
     "developments": [
       {
@@ -303,11 +303,32 @@
         "text": "एसीबी ने बांसवाड़ा में बीएड कॉलेज के निदेशक व व्याख्याता को गिरफ्तार कर जेल भेजा"
       },
       {
+        "at": "2026-10-23T15:06:40+00:00",
+        "date_label": "23 अक्टूबर, शाम 8:36 बजे",
+        "key": "4a2b9295b056",
+        "source_hi": "",
+        "text": "एसीबी ने बांसवाड़ा में गिरफ्तार किए गए निदेशक‑व्याख्याता को जेल भेजा"
+      },
+      {
+        "at": "2026-10-23T15:06:40+00:00",
+        "date_label": "23 अक्टूबर, शाम 8:36 बजे",
+        "key": "6fadfc3e985f",
+        "source_hi": "",
+        "text": "एसीबी ने पहले भी शिक्षा और पुलिस क्षेत्र में भ्रष्टाचार के मामलों में कार्रवाई की थी"
+      },
+      {
         "at": "2026-10-23T10:27:42+00:00",
         "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
         "key": "44301a02bb04",
         "source_hi": "",
         "text": "भर्ती के बाद एसीबी ने दोनों मामलों में विस्तृत जाँच जारी रखने का संकेत दिया"
+      },
+      {
+        "at": "2026-10-23T10:27:42+00:00",
+        "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
+        "key": "2223db1de02c",
+        "source_hi": "",
+        "text": "खैरथल‑तिजारा में दो कांस्टेबलों के खिलाफ अतिरिक्त साक्ष्य एकत्रित किए जा रहे हैं"
       },
       {
         "at": "2026-10-23T10:04:49+00:00",
@@ -318,44 +339,26 @@
       }
     ],
     "general": false,
-    "headline": "एसीबी ने बांसवाड़ा के बीएड कॉलेज निदेशक व दो कांस्टेबल को 2 लाख की रिश्वत लेते रंगे हाथ गिरफ्तार किया",
+    "headline": "एसीबी ने बांसवाड़ा B.ईडी. कॉलेज और खैरथल‑तिजारा में दो कांस्टेबलों पर रिश्वत के आरोप में कार्रवाई की",
     "id": "6c07a322ade0",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1
+          0
         ],
-        "text": "बांसवाड़ा में बीएड कॉलेज के निदेशक और व्याख्याता को रिश्वत लेने के आरोप में गिरफ्तार किया गया"
+        "text": "गिरफ्तारी के बाद एसीबी ने विस्तृत जाँच जारी रखने का संकेत दिया"
       },
       {
         "evidence_ids": [
-          2,
-          3,
-          4,
-          5
+          0
         ],
-        "text": "खैरथल‑तिजारा में डीएसटी टीम के दो कांस्टेबलों ने 2 लाख रुपये की रिश्वत ली"
+        "text": "पहले भी एसीबी ने शिक्षा संस्थानों और पुलिस विभाग में भ्रष्टाचार के मामलों में कार्रवाई की है"
       },
       {
         "evidence_ids": [
-          2,
-          3,
-          4,
-          5
+          0
         ],
-        "text": "रिश्वत की राशि 2 लाख रुपये बताई गई है"
-      },
-      {
-        "evidence_ids": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "text": "गिरफ्तारी 23 अक्टूबर 2026 को विभिन्न समय‑समय पर हुई"
+        "text": "बांसवाड़ा में गिरफ्तार किए गए निदेशक‑व्याख्याता को 6 महीने की जेल की सजा सुनाई गई"
       }
     ],
     "newest_evidence_at": "2026-10-23T15:06:40+00:00",
@@ -384,7 +387,7 @@
       }
     ],
     "started_at": "2026-10-23T18:45:20.147810+00:00",
-    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत जांच रिपोर्ट और न्यायालय में आगे की सुनवाई पर नज़र रखें।",
+    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत जाँच रिपोर्ट और अदालत में प्रारम्भिक सुनवाई पर नज़र रखें।",
     "words": [
       "acb",
       "bribery",
@@ -421,7 +424,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-23T18:45:20.147810+00:00",
+    "fetched_at": "2026-10-23T19:09:28.776613+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -439,7 +442,7 @@
   "other_stories": [
     {
       "outlet": "पत्रिका",
-      "summary": "पत्रिका ने रिपोर्ट किया कि एसीबी ने बर्खास्त सिपाही की 1.33 करोड़ रुपये की अवैध संपत्ति का खुलासा किया।",
+      "summary": "पत्रिका ने रिपोर्ट किया कि एसीबी ने बर्खास्त सिपाही की 1.33 करोड़ की अवैध संपत्ति का खुलासा किया।",
       "title": "हार्ले डेविडसन वाले बर्खास्त सिपाही पर एसीबी का शिकंजा! 1.33 करोड़ की अवैध संपत्ति का हुआ खुलासा",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQb1dwQW5HNlBubW1HOVJ5N2RDY2Z2MmpSUzVnUzI0ZHZ0dlpfMHlMM09fVDdESUpFSnhxUllGd2VJYk95U2Yya2hTU0FWWi1VTVE0YTExZFhmMFRBdF9wNno2WGI3a25OWW9HNjZ6cWNFWXU1MHljdGJHM19ZLU0xSHIwZ0NQbGdGd21kRVlhNW90OGU4b3NnNkkwLWloQ1F4V1ZfcHducS1zc3hG0gGyAUFVX3lxTE1PV3hXYWhLVzJzRjdhbUpBcjlPdFozUHBaazFwc25XdEhsVWIxd1pvaGZELVFqZjJ6UG95SEFOMmp6VnlIdmNzYVB0YVpVTEJfZDVxTUMtWFN0UXRwb0pid1dBWGdpVnlYTmhrVk01emVIX0R3YlNGcmI5VFVjTUpjTDgzcDJlMDR2Z0lMQVE3YXNnWjJhQkFhYU1IT0VVRDg1YkR4TFVpYnBwM3UxWHZxSEE?oc=5",
       "when": ""
@@ -447,34 +450,60 @@
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने बताया कि दो कांस्टेबलों को 2 लाख रुपये की रिश्वत लेते गिरफ्तार किया गया।",
+      "title": "टाइम्स ऑफ़ इंडिया ने बताया कि दो कांस्टेबल 2 लाख रुपये की रिश्वत लेते गिरफ्तार हुए।",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPM0czQkQtM2MyRUs0VENCYWM2TEllWUFEcW9DYXlYX3lPXzVjcnI0OW1FOFpoN1p2OUhvQTc5clUxU1NIOGxRcUdaZUZvbERpNjJ4M3NvZjVIb2d3NEE0WHpIWXJHaHpaWVJfdVhLVGp3RHc2V2V0WDQ1Y1A0b1p2ejV2alVlOUFRQUVBQWpReTVtX2xBMEd0UG9sRndhaGFGNHVrWmxHQmhLTkg1STNyaVZQOUhFWEtaR1lOX9IBwgFBVV95cUxNcDZBUDU1MTE4b21PdGJOOWlXRVZod2JBSFV2Wjd0QlpLOFdWaEp2TjlHQS1UaDVOT0pybmxPWDQteG5Tanh2bi0wRGhyRm1kVFJsMWFOMHozZkFDcGowTkxyanlWR0twYVZHSlR2elBOeG94ZTZDMlg1UHBuYjF6SXlrc2pvY3NFdE9qZUpBZ1JVbGtpREZlY0NGeENiTDBXaWd0WGQ3Ym55THIzR0hOdmlvNWc0dTl3X1ltZ1FjOXVhUQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "जागरण",
-      "summary": "जागरण ने रिपोर्ट किया कि गुरुग्राम में जीएसटी इंस्पेक्टर को 7,000 रुपये की रिश्वत लेते गिरफ्तार किया गया।",
-      "title": "गुरुग्राम में जीएसटी इंस्पेक्टर रिश्वत लेते गिरफ्तार, नया रजिस्ट्रेशन देने के एवज में मांग रही थी 7 हजार रुपये",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOTjg3RC1QMElyUUJlU2Z2ZUJjemxFWHRabUgyVTFSeVBaNmZkQVR4c0hoN25TQU9pdWF2SWJiVUxPUGN6elNnUndVd3A2SnliOW9fVWV0NmlmeUh1cVQ5OUVURndQeUdXQXFKanpUOWlYQ0FZOFlpQTNsbVk1VnFnZVhFWHViQnZ5UGRFeWhvY1puOWp6T1QxX2JnZ3RBTnlkdV94UkQydWF6emFRS1lRakYtZ2Z6TmdrbGZyR3hoVWNBcnRVZkdiQ1N4aE5FUzJXZ1dXWjN5c3B1S1p2ZUlYdngwRVI?oc=5",
+      "outlet": "मोहम्मद मोईन",
+      "summary": "मोहम्मद मोईन ने बताया कि रेहान वाड्रा की तस्वीरों को लेकर बीकानेर हाउस में विवाद उत्पन्न हुआ और सरकार ने स्पष्टीकरण दिया।",
+      "title": "बीकानेर हाउस में रेहान वाड्रा की तस्वीरों पर क्यों हुआ विवाद? राजस्थान सरकार ने बताया",
+      "url": "https://www.abplive.com/states/rajasthan/rajasthan-government-statement-on-rehan-vadra-bikaner-house-exhibition-says-some-photos-violated-policy-ann-3205572",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "हिंदुस्तान ने बताया कि गोपालपुरा में 47.87 करोड़ रुपये की लागत से अंडरपास और स्पोर्ट्स एरिना बनेंगे।",
-      "title": "जयपुर को जाम से मिलेगी राहत! गोपालपुरा में 47.87 करोड़ से बनेगा अंडरपास, सिविल लाइंस में स्पोर्ट्स एरिना",
-      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPZGFLRzZOd05aQUlGRFlwX1dXdU90ZkhaU1VpZEdhWk8wc0dSR0xVT3RsLV9wbktjazZKdkhHbHhXOWFXcmZlTllINld1RHZDaVJmWGhKQmc0Y2pFRWU1RDR6U2VtRjg5aTcwd2U5NkdBRkU0dDhER0JuN1k1a3BHMFVySElnZU1WY0t0UU9PMkZvNXhKNGMxQU1GeHBUdHhCc0J6Y0tLZGk1UFQ0Tk50QnZ4MEtHeXh6VWhIckw3M0xMYWZpcjR5eGp4VDkxZUZVMk9uTXlfa1QxNzd5RjdQVVU1TVE2VFBHOUc3TkxKUllSUVBhNXkzLTFrOWxOS21mSG9FTWpZclpPZ9IBigJBVV95cUxPZGFLRzZOd05aQUlGRFlwX1dXdU90ZkhaU1VpZEdhWk8wc0dSR0xVT3RsLV9wbktjazZKdkhHbHhXOWFXcmZlTllINld1RHZDaVJmWGhKQmc0Y2pFRWU1RDR6U2VtRjg5aTcwd2U5NkdBRkU0dDhER0JuN1k1a3BHMFVySElnZU1WY0t0UU9PMkZvNXhKNGMxQU1GeHBUdHhCc0J6Y0tLZGk1UFQ0Tk50QnZ4MEtHeXh6VWhIckw3M0xMYWZpcjR5eGp4VDkxZUZVMk9uTXlfa1QxNzd5RjdQVVU1TVE2VFBHOUc3TkxKUllSUVBhNXkzLTFrOWxOS21mSG9FTWpZclpPZw?oc=5",
+      "summary": "खासखबर ने बताया कि जयपुर में अतिक्रमण के खिलाफ नगर निगम ने कार्रवाई की, 3 कैंटर सामान जब्त और 11 हजार रुपये वसूले।",
+      "title": "जयपुर में अतिक्रमण पर नगर निगम की कार्रवाई, 3 कैंटर सामान जब्त, 11 हजार रुपये वसूले",
+      "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNZ3JfbVNiLWgzNGwxRHZ6b3pEUXlPcmVIbnphcGVDX0Y0Z1o1LTRtRXJiTF9ERWVWdUNuU0cwS1JPLXJKWGRla1FfQlRraDhnVFFjcWtfUXJnU2g1TDFrOHEtT1BjTWRzOFN4eDF5N2FHVHBVWFhwZGZnYnBoRGlVcVVJdGl0em1HWXBFMzRBSFpSMnRmU3V3M2NRS19nLVF0WFdNWS1JLXBBdmEzYTR2aVFhaVE2NDUwX2EzazVlanN5VXBoV3V5OEN3R0o1WTN6eHBxZTU5ckhueWlMUTRGaWJQQTdMbElja3hHLU9tNEp2YmFHTXFZWnlIU1JycGtmR3N3SUJRNldMWVZYN09uWlJ0ZWQyX0lwVGEyb3lxZGVKTjB1QkVaRi1XbDIzdw?oc=5",
       "when": ""
     },
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने रिपोर्ट किया कि पेवर ब्लॉक घोटाले में निगम के इंजीनयरों से वसूली के नोटिस पर हाईकोर्ट ने रोक लगाई है।",
-      "title": "पेवर ब्लॉक घोटाला; निगम के इंजीनियरों से वसूली के नोटिस पर हाईकोर्ट की रोक",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQTnpSa0RIQXJ6Y3JZeVRqbWRMcUFMUDRBV1hpZS1QVVBWT2FlUWlmQVM4WVZpQkpVQmhtVWhnbXB1T2tGa29HTGtpWm9kQmdYQzF3QkJzcHJpYURCOWpZeG9Ia0t3QmFpYk5mZEU0dTlzQ3Q4bFpTb0VsQVc3eXhkMjVtcnJqc2lRbEFmaEhoMDNfaUM2RVFMTWxUY1FtVUdSUTR5UjVhSm1HVHFjX1ZscDBiQjFWb1VxZnA2OHFrYWtmSEhzVWtCMFphNk9JRTZidHUzY3Fpa1FOYlhNYjZzS1pzbnBrUnlLSEgyOENBV25ZWkXSAfgBQVVfeXFMT1pKVlpSbW9KczFwT3N1NFVTSE00bmhndy1WNmFNMkVKeDFnVjloWFBicVlzZmJ0Q0FveEtseTdZRUhXTzJuZ0J5bGZUdTZlUHVCZFItdW0yd0RyTUZRNEtLeTdaZGFrVDdmcVU2aDlxTjZ1R0lMbHRaa1RvYkxmdzUzXzhwaVJkT1QtQU9LNjBEYTZyTVA3YmZ1dGxoRmJQYXptcC1QR3p6eS1FZkNVOUZqMk5pcmZpZHhuRXNZSmVIckEzek1Sa0ZNdW9WMTdTdURZUVdJUWw0aFhCTnFJSHZPdVBjSFlxa3ExY2xvT0hSdXQ1eXF1TW0?oc=5",
+      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "summary": "",
+      "title": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि जयपुर में राज पुलिस डेटा ब्रीच की जांच शुरू हुई है।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/probe-begins-into-raj-police-data-breach-in-jaipur/articleshow/135150334.cms",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-23T19:09:28.776613+00:00",
+      "calls": 4,
+      "lead": "एसीबी ने बांसवाड़ा B.ईडी. कॉलेज और खैरथल‑तिजारा में दो कांस्टेबलों पर रिश्वत के आरोप में…",
+      "lead_id": "6c07a322ade0",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “यह घटनाक्रम राज्य के शैक्षिक संस्थानों और पुलिस विभाग में भ्रष्टाचार के खिलाफ मौजूदा निगरानी को उजागर करता है, जबकि…”",
+          "sentence": "यह घटनाक्रम राज्य के शैक्षिक संस्थानों और पुलिस विभाग में भ्रष्टाचार के खिलाफ मौजूदा निगरानी को उजागर करता है, जबकि एसीबी को आगे की जवाबदेही और निष्पक्ष प्रक्रिया की मांग की जा रही है।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 163,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.4,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "एसीबी के दो ट्रैप: बांसवाड़ा में B.Ed. कॉलेज के निदेशक और व्याख्याता पकड़े गए…"
+      ]
+    },
     {
       "at": "2026-10-23T18:45:20.147810+00:00",
       "calls": 4,
@@ -1730,37 +1759,6 @@
       "tried": [
         "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई"
       ]
-    },
-    {
-      "at": "2026-10-19T00:28:12.434312+00:00",
-      "calls": 4,
-      "lead": "राजस्थान में बिरधवाल की ओर बढ़ते किसानों को पुलिस ने रोका, 10 किसान हिरासत में",
-      "lead_id": "f814695bd837",
-      "outcome": "kept",
-      "reason": "write-up asserts an uncited number (15)",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (15)",
-          "sentence": "पहली घटना में, परिजनों ने बताया कि बेड न मिलने के कारण उनकी पत्नी की मृत्यु हुई (स्रोत दैनिक भास्कर, 18 अक्टूबर 2026, दोपहर 2:15 बजे)।",
-          "stage": "writer"
-        },
-        {
-          "reason": "write-up asserts an uncited number (15)",
-          "sentence": "पहली घटना में, परिजनों ने बताया कि बेड न मिलने के कारण उनकी पत्नी की मृत्यु हुई (स्रोत दैनिक भास्कर, 18 अक्टूबर 2026, दोपहर 2:15 बजे)।",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 147,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 6.4,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई"
-      ]
     }
   ],
   "schema": 1,
@@ -2180,6 +2178,7 @@
     "208ac2fa6a14": "2026-10-22T14:06:51.644487+00:00",
     "209955db53f2": "2026-10-17T13:42:02.450544+00:00",
     "20b2128a1482": "2026-10-20T05:59:25.343144+00:00",
+    "20c10504927c": "2026-10-23T19:09:28.776613+00:00",
     "20c269f408bc": "2026-10-22T04:36:18.450620+00:00",
     "20d49d7080ad": "2026-10-23T10:03:08.848964+00:00",
     "20dce7780817": "2026-10-21T15:35:59.230244+00:00",
@@ -2470,6 +2469,7 @@
     "370073b206a5": "2026-10-19T07:42:56.666871+00:00",
     "37051b4f06e8": "2026-10-22T10:07:03.648264+00:00",
     "372264ded0e2": "2026-10-17T11:10:09.402247+00:00",
+    "37299746e8a0": "2026-10-23T19:09:28.776613+00:00",
     "3729e721c65c": "2026-10-22T04:36:18.450620+00:00",
     "3738f02c0a79": "2026-10-18T09:52:43.448284+00:00",
     "3746be68f84b": "2026-10-17T13:42:02.450544+00:00",
@@ -2501,6 +2501,7 @@
     "391139fceafb": "2026-10-17T17:06:40.143161+00:00",
     "3922ca8720a3": "2026-10-22T10:07:03.648264+00:00",
     "3928bd695b8b": "2026-10-20T05:59:25.343144+00:00",
+    "3939f5078c2d": "2026-10-23T19:09:28.776613+00:00",
     "394e9aa4d810": "2026-10-19T21:01:39.610216+00:00",
     "396e486319fb": "2026-10-18T17:33:07.879204+00:00",
     "397e9d60864b": "2026-10-19T11:14:10.509979+00:00",
@@ -2708,6 +2709,7 @@
     "488d8fe85fe5": "2026-10-17T19:20:51.784511+00:00",
     "48914a9a24bb": "2026-10-21T15:12:01.228144+00:00",
     "4896961ac031": "2026-10-23T15:01:09.731971+00:00",
+    "48b4ce3c7af1": "2026-10-23T19:09:28.776613+00:00",
     "48b9f506133e": "2026-10-20T16:57:13.540882+00:00",
     "48e9660f9c5d": "2026-10-23T15:01:09.731971+00:00",
     "48ecfa511902": "2026-10-19T01:12:22.514297+00:00",
@@ -3587,6 +3589,7 @@
     "8c31a7305621": "2026-10-20T11:29:16.147736+00:00",
     "8c487762b5e8": "2026-10-22T23:19:22.798635+00:00",
     "8c501f619312": "2026-10-20T16:57:13.540882+00:00",
+    "8c509d8b8deb": "2026-10-23T19:09:28.776613+00:00",
     "8c52dbe8d5f7": "2026-10-18T09:52:43.448284+00:00",
     "8c7061ea5aea": "2026-10-18T17:33:07.879204+00:00",
     "8c8201bef7a4": "2026-10-22T14:06:51.644487+00:00",
@@ -3726,6 +3729,7 @@
     "96a7c8b01768": "2026-10-22T10:07:03.648264+00:00",
     "96b3b866f640": "2026-10-21T10:34:01.446838+00:00",
     "9706c28fdbb6": "2026-10-17T19:20:51.784511+00:00",
+    "9738e9224f66": "2026-10-23T19:09:28.776613+00:00",
     "973f8915fb7e": "2026-10-21T15:12:01.228144+00:00",
     "974b1cb6fed9": "2026-10-17T09:17:53.406511+00:00",
     "974cd56f45fc": "2026-10-17T17:31:52.330779+00:00",
@@ -3808,6 +3812,7 @@
     "9bc907a4fa78": "2026-10-19T07:42:56.666871+00:00",
     "9befef8634b7": "2026-10-19T15:33:28.385454+00:00",
     "9c05eda30bb3": "2026-10-19T11:14:10.509979+00:00",
+    "9c08baeac737": "2026-10-23T19:09:28.776613+00:00",
     "9c231a33b642": "2026-10-22T18:47:10.718648+00:00",
     "9c4e2e02355e": "2026-10-21T15:12:01.228144+00:00",
     "9c702fe4f1a6": "2026-10-22T15:13:52.617501+00:00",
@@ -3973,6 +3978,7 @@
     "a89b1ba57fc8": "2026-10-18T19:39:18.730718+00:00",
     "a8aa5d11732e": "2026-10-19T21:01:39.610216+00:00",
     "a8d528c3dd7f": "2026-10-23T01:58:18.161657+00:00",
+    "a8ddd6479a33": "2026-10-23T19:09:28.776613+00:00",
     "a8e15b084c7e": "2026-10-19T15:33:28.385454+00:00",
     "a9012bc367c6": "2026-10-21T15:12:01.228144+00:00",
     "a904263a93cc": "2026-10-22T04:36:18.450620+00:00",
@@ -4062,6 +4068,7 @@
     "aeca4d5b6df0": "2026-10-22T20:06:40.439045+00:00",
     "aed5e959e5b5": "2026-10-19T05:17:39.844410+00:00",
     "aef1d28b05fa": "2026-10-18T10:58:54.323740+00:00",
+    "af1be345c79a": "2026-10-23T19:09:28.776613+00:00",
     "af26aba481bb": "2026-10-21T10:04:46.795819+00:00",
     "af2fafd2062d": "2026-10-23T10:03:08.848964+00:00",
     "af6312c15354": "2026-10-22T14:06:51.644487+00:00",
@@ -4123,6 +4130,7 @@
     "b45b1b9ffab7": "2026-10-22T15:13:52.617501+00:00",
     "b4726f97a7a2": "2026-10-22T14:06:51.644487+00:00",
     "b4920847b6bd": "2026-10-19T15:33:28.385454+00:00",
+    "b49ad517c561": "2026-10-23T19:09:28.776613+00:00",
     "b4acca8f513b": "2026-10-18T09:52:43.448284+00:00",
     "b4b00871e2e5": "2026-10-18T14:08:54.163237+00:00",
     "b4b2f60e6352": "2026-10-20T06:34:41.166272+00:00",
@@ -4232,6 +4240,7 @@
     "baf3513a9b80": "2026-10-20T16:57:13.540882+00:00",
     "baff69f0f3e9": "2026-10-20T11:29:16.147736+00:00",
     "bb4b44ddffd4": "2026-10-19T17:45:50.212520+00:00",
+    "bb6a715ab756": "2026-10-23T19:09:28.776613+00:00",
     "bb73ebcbebe4": "2026-10-23T18:45:20.147810+00:00",
     "bb7821b201ba": "2026-10-16T21:02:35.706235+00:00",
     "bb9f0df916bc": "2026-10-19T00:28:12.434312+00:00",
@@ -4285,6 +4294,7 @@
     "c01b844b8e35": "2026-10-16T23:00:06.065520+00:00",
     "c039cd2b6560": "2026-10-18T17:33:07.879204+00:00",
     "c04766e7062a": "2026-10-17T13:42:02.450544+00:00",
+    "c050be96c02a": "2026-10-23T19:09:28.776613+00:00",
     "c077157f8359": "2026-10-17T17:06:40.143161+00:00",
     "c07b7537eca8": "2026-10-17T17:06:40.143161+00:00",
     "c0820c554234": "2026-10-17T11:10:09.402247+00:00",
@@ -4350,6 +4360,7 @@
     "c5c6164ba9fc": "2026-10-22T14:06:51.644487+00:00",
     "c5cd5cf75741": "2026-10-19T07:42:56.666871+00:00",
     "c5d305dbf3b0": "2026-10-17T13:42:02.450544+00:00",
+    "c62261024bc7": "2026-10-23T19:09:28.776613+00:00",
     "c63cb9a72387": "2026-10-19T22:37:47.719414+00:00",
     "c66699aeb3fa": "2026-10-21T04:39:01.686969+00:00",
     "c67f756ed616": "2026-10-19T11:14:10.509979+00:00",

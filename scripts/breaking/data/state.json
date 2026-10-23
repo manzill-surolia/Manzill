@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-23T22:09:42.282717+00:00",
-  "feed_hash": "5cebe8f28a840d4a",
+  "checked_at": "2026-10-23T22:37:07.093734+00:00",
+  "feed_hash": "91d76f5cbb921cf9",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 492,
+      "ok": 493,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 546,
+      "ok": 547,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 546,
+      "ok": 547,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 546,
+      "ok": 547,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 492,
+      "ok": 493,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 488,
+      "ok": 489,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 492,
+      "ok": 493,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-23T22:09:42.283165+00:00",
+      "last_ok": "2026-10-23T22:37:07.094569+00:00",
       "note": "",
-      "ok": 797,
+      "ok": 798,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-23T22:09:42.282717+00:00",
+  "generated_at": "2026-10-23T22:37:07.093734+00:00",
   "last_snapshot_date": "2026-10-23",
   "lead": {
     "accountability_questions": [
-      "क्या एसीबी ने DST के भीतर भ्रष्टाचार रोकने के लिए नीतिगत सुधार प्रस्तावित किए हैं?",
-      "क्या गिरफ्तार किए गए कांस्टेबलों के खिलाफ तेज़ी से न्यायिक कार्यवाही सुनिश्चित की जाएगी?",
-      "क्या एसीबी की जाँच में पाए गए अतिरिक्त साक्ष्य सार्वजनिक रूप से उपलब्ध कराए जाएंगे?"
+      "क्या राज्य पुलिस विभाग के भीतर भ्रष्टाचार रोकथाम के लिए कोई प्रभावी निगरानी तंत्र मौजूद है?",
+      "क्या एसीबी की जाँच के परिणामों को सार्वजनिक करने की नीति में सुधार की आवश्यकता है?",
+      "क्या खैरथल‑तिजारा में DST टीम की भर्ती एवं कार्यप्रणाली पर पुनरावलोकन किया जाएगा?"
     ],
     "against_state": true,
-    "analysis": "खैरथल‑तिजारा में एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने दो डिपार्टमेंट ऑफ़ स्टेट (DST) कांस्टेबलों को 2 लाख रुपये की रिश्वत लेते पकड़ा। एसीबी ने इस कार्रवाई को बांसवाड़ा में बीएड कॉलेज के निदेशक‑व्याख्याता के खिलाफ पहले की गई कार्रवाई के साथ जोड़ा, जिससे शिक्षा और पुलिस दोनों क्षेत्रों में भ्रष्टाचार पर कड़ी नजर रखी जा रही है। अब एसीबी ने बताया कि दोनों मामलों में विस्तृत जाँच जारी है और अतिरिक्त साक्ष्य एकत्रित किए जा रहे हैं, जबकि गिरफ्तारियों के बाद कानूनी प्रक्रिया शुरू हो गई है।",
+    "analysis": "राजस्थान एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने 23 अक्टूबर को दो घटनाओं में कार्रवाई की। बांसवाड़ा में बीएड कॉलेज के निदेशक व व्याख्याता को एसीबी ने गिरफ्तार कर जेल भेजा, यह AR Live News के अनुसार है, जबकि खैरथल‑तिजारा में दो डिपार्टमेंट ऑफ़ स्टेट टैक्टिकल (DST) कांस्टेबलों को 2 लाख रुपये की रिश्वत लेते पकड़ा गया, यह Sach Kahoon Hindi के अनुसार है। सभी स्रोतों ने बताया कि एसीबी ने दोनों मामलों में विस्तृत जाँच जारी रखने का संकेत दिया है। अब सवाल यह है कि किस विभाग की निगरानी में ऐसी भ्रष्टाचार की रोकथाम नहीं हुई और आगे की कार्रवाई किस स्तर तक पहुँचेगी, रिपोर्ट के मुताबिक।",
     "beat": "corruption",
     "developments": [
       {
@@ -317,6 +317,13 @@
         "text": "एसीबी ने पहले भी शिक्षा और पुलिस क्षेत्र में भ्रष्टाचार के मामलों में कार्रवाई की थी"
       },
       {
+        "at": "2026-10-23T15:06:40+00:00",
+        "date_label": "23 अक्टूबर, शाम 8:36 बजे",
+        "key": "8840d659c4a7",
+        "source_hi": "",
+        "text": "बांसवाड़ा में बीएड कॉलेज के निदेशक‑व्याख्याता को जेल भेजने के बाद अतिरिक्त साक्ष्य एकत्रित किए जा रहे हैं"
+      },
+      {
         "at": "2026-10-23T10:27:42+00:00",
         "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
         "key": "44301a02bb04",
@@ -338,6 +345,13 @@
         "text": "एसीबी ने दोनों मामलों में विस्तृत जाँच जारी रखने का संकेत दिया"
       },
       {
+        "at": "2026-10-23T10:27:42+00:00",
+        "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
+        "key": "afa6d4843167",
+        "source_hi": "",
+        "text": "एसीबी ने खैरथल‑तिजारा में दो कांस्टेबलों को गिरफ्तार कर जेल भेजा"
+      },
+      {
         "at": "2026-10-23T10:04:49+00:00",
         "date_label": "23 अक्टूबर, दोपहर 3:34 बजे",
         "key": "8bda41bb6cb0",
@@ -349,7 +363,7 @@
         "date_label": "23 अक्टूबर, दोपहर 3:34 बजे",
         "key": "4bc76c410751",
         "source_hi": "",
-        "text": "एसीबी ने पहले भी शिक्षा संस्थानों और पुलिस विभाग में भ्रष्टाचार के मामलों में कार्रवाई की है"
+        "text": "एसीबी ने पहले भी शिक्षा संस्थानों और पुलिस विभाग में भ्रष्टाचार के मामलों में कार्रवाई की थी"
       }
     ],
     "general": false,
@@ -358,21 +372,21 @@
     "key_facts": [
       {
         "evidence_ids": [
-          4
+          0
         ],
-        "text": "एसीबी ने दोनों कांस्टेबलों को रंगे हाथ गिरफ्तार किया"
+        "text": "बांसवाड़ा में बीएड कॉलेज के निदेशक और व्याख्याता को एसीबी ने गिरफ्तार कर जेल भेजा"
+      },
+      {
+        "evidence_ids": [
+          3
+        ],
+        "text": "एसीबी ने दोनों मामलों में विस्तृत जाँच जारी रखने का संकेत दिया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "एसीबी ने बांसवाड़ा में बीएड कॉलेज के निदेशक‑व्याख्याता को भी गिरफ्तार किया"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "बांसवाड़ा में बीएड कॉलेज के निदेशक‑व्याख्याता को रिश्वत लेने के आरोप में गिरफ्तार किया गया"
+        "text": "बांसवाड़ा में बीएड कॉलेज के निदेशक और व्याख्याता पर रिश्वत लेने का आरोप है।"
       }
     ],
     "newest_evidence_at": "2026-10-23T15:06:40+00:00",
@@ -381,20 +395,13 @@
       {
         "outlet": "",
         "summary": "",
-        "title": "खैरथल‑तिजारा में डीएसटी टीम के दो कांस्टेबल 2 लाख रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार",
+        "title": "खैरथल-तिजारा में डीएसटी टीम के दो कांस्टेबल 2 लाख रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार",
         "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPTk01T3V2aDVzbDA5VDJfaHBmUDN3VFF1cVlOQnN5Umc0TlNxQ09IR3YzeFI1WkdHa2FiOWFFbWtadDhyVElwSnFxY1ZBdnpjLXdYdk1pZU12bFpxX09PU2lfUm0tVkNYU3JNaE12enJkc3Nad1JpaFA1N05PeGxFQzFXckdVS3NfTmxIdExLWExIcFQtanRvLXZNbkpwVnRsR2IxbXpfRjE3ZU9XeTh2RU5INTZSbDFLc0pHdlZUdnppeDJ4MW4wdUpMUC1sM1RlVERYMEFDaDRvdjdpbDZzVWM3RDBYUjZPQnVWLXRhRnZoUVZKSElpc2Y2S1YtQUY4UjBWbVVCOFowRExjbDV2aA?oc=5",
         "when": "23 अक्टूबर, दोपहर 3:35 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "एसीबी ने पहले भी शिक्षा संस्थानों और पुलिस विभाग में भ्रष्टाचार के मामलों में कार्रवाई की थी।",
-        "title": "राजस्थान में फैक्टरी मालिक से दो लाख रुपये की रिश्वत लेते दो पुलिस कांस्टेबल गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVUUyd19LNUxrbmI1RU91TEg3YzBsOXQ5dWVhbUFTRGVXX0IzZ1haVk5Tc3hQcVh2NmNWVUhmVW9VbkFYaExnb21MS19taHdXaXk3U2p1eHE2NGpUd2xvUW1MY2pldFhRcjRZeGMyTU8xOFh4TlU4U3pFSGFGNGlEWHUzVDFEbWFURTNSVUZmM19ENUtvLTgwa2thb0NkUTFoNU1tX1ZIZV9ZYjdfMnByMXVQWW1HaVFOUk8yVGIzaTNlYkI4TXpXZWNvaG5ESmtTNWo1RWZ3dFPSAdgBQVVfeXFMTVVFMndfSzVMa25iNUVPdUxIN2MwbDl0OXVlYW1BU0RlV19CM2dYWlZOU3N4UHFYdjZjVlVIZlVvVW5BWGhMZ29tTEtfbWh3V2l5N1NqdXhxNjRqVHdsb1FtTGNqZXRYUXI0WXhjMk1PMThYeE5VOFN6RUhhRjRpRFh1M1QxRG1hVEUzUlVGZjNfRDVLby04MGtrYW9DZFExaDVNbV9WSGVfWWI3XzJwcjF1UFltR2lRTlJPMlRiM2kzZWJCOE16V2Vjb2huREprUzVqNUVmd3RT?oc=5",
-        "when": "23 अक्टूबर, दोपहर 3:34 बजे"
       }
     ],
     "started_at": "2026-10-23T18:45:20.147810+00:00",
-    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत जाँच रिपोर्ट और अदालत में प्रारंभिक सुनवाई पर नज़र रखें।",
+    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत जाँच रिपोर्ट की सुनवाई और कोर्ट में पेशी पर नज़र रखें।",
     "words": [
       "acb",
       "bribery",
@@ -435,7 +442,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-10-23T22:09:42.282717+00:00",
+    "fetched_at": "2026-10-23T22:37:07.093734+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -454,34 +461,34 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "अखिलेश यादव ने भाजपा सरकार पर चुनावी धांधली और भ्रष्टाचार के आरोप लगाए",
+      "title": "अखिलेश यादव ने भाजपा सरकार पर चुनावी धांधली और भ्रष्टाचार के आरोप लगाए।",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE10eE9xdnlQRkotQ0xfaGFjTzZrR3o2TlZ6cmxvMm82QUhhWldCZHFINjhZTW92aU4zblRVdjlWRG5EZWNiNGM2OWtMRWFLLWhXbmliTHViVlZUZ3VjSTd0MnI4ZWJZV2lkX2dfSHJTM1c4SGN6eVQyTVdSU0I?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "पंजाब विधानसभा में हंगामे के बाद सुखपाल खैहरा को सत्र की शेष अवधि के लिए निलंबित किया गया।",
-      "title": "पंजाब विधानसभा में हंगामा, सुखपाल खैहरा सत्र की शेष अवधि के लिए निलंबित",
+      "summary": "पंजाब विधानसभा में हंगामा और निलंबन की खबर।",
+      "title": "पंजाब विधानसभा में हंगामा: सुखपाल खैहरा सत्र की शेष अवधि के लिए निलंबित, नशे और गैंगस्टरवाद पर भी घमासान",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeUNheGY4eE9LT2tnYXlJMEE4VkNkNHowamxxWFByblZMcVg4cWRwaGxINHE1MHcxVi15YU1aVWVnd3d1NWRCYjFBLVNmRktIWDRNMkltQzhSMG5xVDNqUDVpcXY0bEM5SXZ2NUVHV1NGTW1pNDA3LTQxckVIaEpFbDNxb216Y3FOVFdaRFdLOHhWYnZq?oc=5",
       "when": ""
     },
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने बताया कि दो कांस्टेबल 2 लाख रुपये की रिश्वत लेते गिरफ्तार हुए।",
+      "title": "दो कांस्टेबलों को 2 लाख रुपये की रिश्वत लेने के लिए गिरफ्तार किया गया।",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPM0czQkQtM2MyRUs0VENCYWM2TEllWUFEcW9DYXlYX3lPXzVjcnI0OW1FOFpoN1p2OUhvQTc5clUxU1NIOGxRcUdaZUZvbERpNjJ4M3NvZjVIb2d3NEE0WHpIWXJHaHpaWVJfdVhLVGp3RHc2V2V0WDQ1Y1A0b1p2ejV2alVlOUFRQUVBQWpReTVtX2xBMEd0UG9sRndhaGFGNHVrWmxHQmhLTkg1STNyaVZQOUhFWEtaR1lOX9IBwgFBVV95cUxNcDZBUDU1MTE4b21PdGJOOWlXRVZod2JBSFV2Wjd0QlpLOFdWaEp2TjlHQS1UaDVOT0pybmxPWDQteG5Tanh2bi0wRGhyRm1kVFJsMWFOMHozZkFDcGowTkxyanlWR0twYVZHSlR2elBOeG94ZTZDMlg1UHBuYjF6SXlrc2pvY3NFdE9qZUpBZ1JVbGtpREZlY0NGeENiTDBXaWd0WGQ3Ym55THIzR0hOdmlvNWc0dTl3X1ltZ1FjOXVhUQ?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "नगर निगम की लापरवाही के कारण वार्ड 56 में समस्याओं का समाधान नहीं हो रहा, शिकायतों के बावजूद।",
-      "title": "वार्ड 56 में नगर निगम की लापरवाही से लोग परेशान",
+      "summary": "वार्ड 56 में नगर निगम की लापरवाही से नागरिकों को परेशानी।",
+      "title": "वार्ड 56 में नगर निगम की लापरवाही से लोग परेशान: शिकायतों के बावजूद समस्याओं का समाधान नहीं, कार्यशैली पर उ...",
       "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQOWJhLUdnNkR6UGdPZUtTeThGWUlTRFFkdDBWMWxmYTZRZTNpV1dBdUxrbUx6ZnRpQ19NRWpqTnVqUEtaRi1XY09XaV9MOTIzNzczQURaR2Y0bVRmSDVjUFFzdm5JT0czbkxlengwRUpwZnlPUllXWmV0Tm1DOFBaUjJzVVJFZkplUHFhcG84QnM4R2lKVldaSVZqZVM1Q0FTT09KWTBDVzdGRWVhLXk3d21KRGtia3pveF91Y01sUUV5RV9hMy05ZUtsLVpBWlM4TWQwX1l6Z2x2clFmMnRtVlJSSE5VQkRKREx5djhHb0pkVEFacm1CT1BWY9IBgAJBVV95cUxNQTRZd3pxbk12S1BDZHk2Tk9oU3AxeVQ2cVhRNkdiZGVnbGNTSC1yNUxURk1OR1d1c1IzdVQxV0ZiS2wyYldaM2ZGbEtsbDRTYzREMVplUXFRbEg5UXB1LWE1eXZ5aXFjbGRxem9FeV9FTUs0QUtlVzZtX0NZZUN1TW1ZRC1JSUVuQkJRRVVqZXM5WUx5MEJ4ZmktSG8wSlpELU1SdFdMcVZPN05Ybkp5S1QxdjI4YURWbWF2RVF0c2d6bS0tWkp6TVZ5emoycG9waTlhbEJjZi1hX3RPLUg4aS1BcTdBcXdsLXBGOWlueThiTkt1ZnBfNFJFRGtiVTBB?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "पेवर ब्लॉक में घोटाले के बाद हाईकोर्ट ने निगम के इंजीनियरों से वसूली के नोटिस को रोक दिया।",
+      "summary": "पेवर ब्लॉक में निगम के इंजीनयरों से वसूली के नोटिस पर हाईकोर्ट ने रोक लगाई।",
       "title": "पेवर ब्लॉक घोटाला; निगम के इंजीनियरों से वसूली के नोटिस पर हाईकोर्ट की रोक",
       "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQTnpSa0RIQXJ6Y3JZeVRqbWRMcUFMUDRBV1hpZS1QVVBWT2FlUWlmQVM4WVZpQkpVQmhtVWhnbXB1T2tGa29HTGtpWm9kQmdYQzF3QkJzcHJpYURCOWpZeG9Ia0t3QmFpYk5mZEU0dTlzQ3Q4bFpTb0VsQVc3eXhkMjVtcnJqc2lRbEFmaEhoMDNfaUM2RVFMTWxUY1FtVUdSUTR5UjVhSm1HVHFjX1ZscDBiQjFWb1VxZnA2OHFrYWtmSEhzVWtCMFphNk9JRTZidHUzY3Fpa1FOYlhNYjZzS1pzbnBrUnlLSEgyOENBV25ZWkXSAfgBQVVfeXFMT1pKVlpSbW9KczFwT3N1NFVTSE00bmhndy1WNmFNMkVKeDFnVjloWFBicVlzZmJ0Q0FveEtseTdZRUhXTzJuZ0J5bGZUdTZlUHVCZFItdW0yd0RyTUZRNEtLeTdaZGFrVDdmcVU2aDlxTjZ1R0lMbHRaa1RvYkxmdzUzXzhwaVJkT1QtQU9LNjBEYTZyTVA3YmZ1dGxoRmJQYXptcC1QR3p6eS1FZkNVOUZqMk5pcmZpZHhuRXNZSmVIckEzek1Sa0ZNdW9WMTdTdURZUVdJUWw0aFhCTnFJSHZPdVBjSFlxa3ExY2xvT0hSdXQ1eXF1TW0?oc=5",
       "when": ""
@@ -489,13 +496,39 @@
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने बताया कि जयपुर में राज पुलिस डेटा ब्रीच की जांच शुरू हुई है।",
+      "title": "जयपुर पुलिस डेटा ब्रीच की जांच शुरू।",
       "url": "https://timesofindia.indiatimes.com/city/jaipur/probe-begins-into-raj-police-data-breach-in-jaipur/articleshow/135150334.cms",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-23T22:37:07.093734+00:00",
+      "calls": 4,
+      "lead": "एसीबी ने खैरथल‑तिजारा में दो DST कांस्टेबलों को 2 लाख की रिश्वत लेते रंगे हाथ गिरफ्तार…",
+      "lead_id": "a2a0e4742f4b",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “बांसवाड़ा में बीएड कॉलेज के निदेशक व व्याख्याता को गिरफ्तार कर जेल भेजा गया, जबकि खैरथल‑तिजारा में दो डिपार्टमेंट ऑफ़…”",
+          "sentence": "बांसवाड़ा में बीएड कॉलेज के निदेशक व व्याख्याता को गिरफ्तार कर जेल भेजा गया, जबकि खैरथल‑तिजारा में दो डिपार्टमेंट ऑफ़ स्टेट टैक्टिकल (DST) कांस्टेबलों को 2 लाख रुपये की रिश्वत लेते पकड़ा गया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 150,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 3.9,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "एसीबी के दो ट्रैप: बांसवाड़ा में B.Ed. कॉलेज के निदेशक और व्याख्याता पकड़े गए…"
+      ]
+    },
     {
       "at": "2026-10-23T22:09:42.282717+00:00",
       "calls": 4,
@@ -1746,37 +1779,6 @@
       "tried": [
         "टाइगर श्रॉफ पर फायरिंग मामले में बड़ी कार्रवाई, तीनों शूटर राजस्थान के कोटा से गिरफ्तार"
       ]
-    },
-    {
-      "at": "2026-10-19T05:17:39.844410+00:00",
-      "calls": 4,
-      "lead": "सरकारी अस्पताल में बेड की कमी और लापरवाही से दो प्रसूता मौतें, जिम्मेदारी पर सवाल",
-      "lead_id": "b1e360030460",
-      "outcome": "kept",
-      "reason": "headline asserts an uncited number (13)",
-      "rejections": [
-        {
-          "reason": "headline asserts an uncited number (13)",
-          "sentence": "बिरधवाल हेड कूच में पुलिस ने 13 किसान को हिरासत में लिया, जल मांग पर झड़प जारी",
-          "stage": "writer"
-        },
-        {
-          "reason": "headline asserts an uncited number (13)",
-          "sentence": "बिरधवाल हेड कूच में पुलिस ने 13 किसान को हिरासत में लिया, जल मांग पर झड़प जारी",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 147,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 4.1,
-        "why": "no AI verdict — code check: new reporting adds new detail (novelty 0.58)"
-      },
-      "tried": [
-        "सिंचाई पानी की मांग को लेकर घड़साना-रावला के किसानों का बिरधवाल हेड कूच, पुलिस से झड़प के…"
-      ]
     }
   ],
   "schema": 1,
@@ -1802,6 +1804,7 @@
     "01a7f0b4301b": "2026-10-20T16:57:13.540882+00:00",
     "01b9cfd7f028": "2026-10-21T04:39:01.686969+00:00",
     "01bf48f81566": "2026-10-18T14:08:54.163237+00:00",
+    "01e2ee77f789": "2026-10-23T22:37:07.093734+00:00",
     "01fd8c2c9116": "2026-10-18T14:08:54.163237+00:00",
     "0215d145f6c5": "2026-10-19T11:14:10.509979+00:00",
     "023570969d74": "2026-10-19T11:14:10.509979+00:00",
@@ -4338,6 +4341,7 @@
     "c408381ccb6c": "2026-10-22T18:47:10.718648+00:00",
     "c42156488ec3": "2026-10-18T05:06:10.818550+00:00",
     "c44eecffbcd6": "2026-10-19T11:14:10.509979+00:00",
+    "c4585112c77a": "2026-10-23T22:37:07.093734+00:00",
     "c45ec4bff004": "2026-10-20T20:33:11.973870+00:00",
     "c4887b3df09f": "2026-10-18T09:52:43.448284+00:00",
     "c4dfc119920e": "2026-10-17T11:10:09.402247+00:00",

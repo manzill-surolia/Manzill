@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-24T18:05:39.175055+00:00",
-  "feed_hash": "793ebce01eae85a9",
+  "checked_at": "2026-10-24T18:21:05.402874+00:00",
+  "feed_hash": "116589818ae10f7d",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 502,
+      "ok": 503,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 556,
+      "ok": 557,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 556,
+      "ok": 557,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 556,
+      "ok": 557,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 502,
+      "ok": 503,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 498,
+      "ok": 499,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 502,
+      "ok": 503,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T18:05:39.175557+00:00",
+      "last_ok": "2026-10-24T18:21:05.403345+00:00",
       "note": "",
-      "ok": 807,
+      "ok": 808,
       "streak": 0
     },
     "zee-raj": {
@@ -283,111 +283,99 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-24T18:05:39.175055+00:00",
+  "generated_at": "2026-10-24T18:21:05.402874+00:00",
   "last_snapshot_date": "2026-10-24",
   "lead": {
     "accountability_questions": [
-      "क्या दिल्ली पुलिस ने इमरान मसूद की हिरासत के कारणों को सार्वजनिक किया है?",
-      "जामिया में प्रदर्शन के दौरान पुलिस ने लाठीचार्ज या अन्य बल प्रयोग किया या नहीं?",
-      "क्या पुलिस ने विवादित नारों की सामग्री की जाँच की और उसके आधार पर कार्रवाई की?"
+      "क्या जिला चुनाव अधिकारी ने मतदान के बाद मतपेटी सीलिंग की प्रक्रिया में पर्याप्त सुरक्षा सुनिश्चित की?",
+      "पोलिस आयुक्तालय ने लाठीचार्ज के बाद हिरासत में लिए गए 12 व्यक्तियों के खिलाफ कौन-सी प्रक्रिया अपनाई?",
+      "राज्य चुनाव आयोग ने इस घटना पर त्वरित जांच का आदेश दिया है या नहीं?"
     ],
     "against_state": true,
-    "analysis": "जामिया में छात्र संघ चुनाव की मांग पर इमरान मसूद को पुलिस हिरासत में ले जाने के बाद प्रदर्शनकारियों ने विरोध किया। दोनों स्रोतों के अनुसार, प्रदर्शन के दौरान विवादित नारों को लेकर हंगामा हुआ, जिससे पुलिस को भी हस्तक्षेप करना पड़ा। अब मामला पुलिस की हिरासत प्रक्रिया और प्रदर्शन के प्रबंधन पर अटका है, जबकि पुलिस ने हिरासत के कारणों को स्पष्ट नहीं किया है।",
+    "analysis": "राजस्थान पत्रिका के अनुसार, 24 अक्टूबर 2026 को जयपुर जिले की मोरीजा ग्राम पंचायत में मतदान के बाद मतपेटी सील करने के दौरान ग्रामीणों ने पथराव किया। पुलिस ने लाठीचार्ज किया और 12 से अधिक लोगों को हिरासत में ले लिया। घटना के बाद भी कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही। अब यह सवाल उठता है कि सुरक्षा व्यवस्था और चुनाव प्रक्रिया की निगरानी किस विभाग की जिम्मेदारी है और इस प्रकार की हिंसा को रोकने के लिए क्या कदम उठाए जाएंगे।",
     "beat": "state_excess",
     "developments": [
       {
-        "at": "2026-10-24T12:18:26+00:00",
-        "date_label": "24 अक्टूबर, शाम 5:48 बजे",
-        "key": "d079bcfc81e2",
-        "source_hi": "",
-        "text": "प्रदर्शन के बाद पुलिस ने इमरान मसूद को हिरासत में रखने की पुष्टि की"
+        "at": "2026-10-24T17:20:00+00:00",
+        "date_label": "24 अक्टूबर, रात 10:50 बजे",
+        "key": "2e099bd465d8",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखा, लाठीचार्ज के बाद स्थिति स्थिर हुई"
       },
       {
-        "at": "2026-10-24T03:39:27+00:00",
-        "date_label": "24 अक्टूबर, सुबह 9:09 बजे",
-        "key": "c212c0d8f20c",
-        "source_hi": "",
-        "text": "विरोधी नारों को लेकर प्रदर्शन में हंगामा हुआ, कुछ प्रदर्शनकारियों को गिरफ्तार किया गया"
-      },
-      {
-        "at": "2026-10-24T03:39:27+00:00",
-        "date_label": "24 अक्टूबर, सुबह 9:09 बजे",
-        "key": "d1d16ffc8b91",
-        "source_hi": "",
-        "text": "जामिया में छात्र संघ चुनाव की मांग से पहले कई बार छोटे‑छोटे प्रदर्शन हुए थे"
+        "at": "2026-10-24T17:20:00+00:00",
+        "date_label": "24 अक्टूबर, रात 10:50 बजे",
+        "key": "64fea02824d6",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "मतगणना समाप्त होने के बाद भी कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही"
       }
     ],
     "general": false,
-    "headline": "दिल्ली पुलिस की हिरासत में इमरान मसूद पर जामिया प्रदर्शन में विवादित नारों को लेकर बवाल",
-    "id": "755a4de0b303",
+    "headline": "जयपुर पंचायत चुनाव में मतपेटी सीलिंग के दौरान पथराव, 12 से अधिक पुलिस हिरासत में",
+    "id": "90bd0ccc9017",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "इमरान मसूद को दिल्ली पुलिस ने हिरासत में लिया"
+        "text": "मोरीजा ग्राम पंचायत में मतदान के बाद मतपेटी सीलिंग के दौरान पथराव हुआ"
       },
       {
         "evidence_ids": [
           1
         ],
-        "text": "जामिया में छात्र संघ चुनाव की मांग पर प्रदर्शन हुआ"
+        "text": "पुलिस ने लाठीचार्ज किया और 12 से अधिक लोगों को हिरासत में ले लिया"
       },
       {
         "evidence_ids": [
           1
         ],
-        "text": "विवादित नारों को लेकर प्रदर्शन में हंगामा हुआ"
-      },
-      {
-        "evidence_ids": [
-          0,
-          1
-        ],
-        "text": "प्रदर्शन के समय दो अलग-अलग रिपोर्टों में अलग‑अलग समय बताया गया"
+        "text": "कड़ी सुरक्षा के बीच वोटों की गिनती जारी रही"
       }
     ],
-    "newest_evidence_at": "2026-10-24T12:18:26+00:00",
-    "severity": 5,
+    "newest_evidence_at": "2026-10-24T17:57:00+00:00",
+    "severity": 8,
     "sources": [
       {
-        "outlet": "",
-        "summary": "",
-        "title": "जामिया प्रदर्शन: दिल्ली पुलिस की हिरासत में इमरान मसूद",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYmFnaFNxd1B3M2V0SDl2Mjh6d2o3XzJsNTBzRVpvRTVLYWxLcWQyeWhCb3Z2Ynh1LXR1QlYzblRDQy1pREpkRjY1RW0tdWlqUDB4dkFFMUJVb3hjZTBIWS1xOXl1THZmTnFlbEdCZjVITUpxbGVRWm1fUzVrOHQyc09WR19zY2FtdVdZTmwwMUp2WXlBeWtEOEI4RTZub1NsU0lOcm9hM1dsUEcxRVBZcA?oc=5",
-        "when": "24 अक्टूबर, शाम 5:48 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "जामिया में छात्र संघ चुनाव की मांग पर बवाल: इमरान मसूद हिरासत में, विवादित नारों को लेकर हंगामा",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOFJKNmtyRTFFRnFNWGh6MGJpakQ4SkFPXzNwTkh6d0JSU19lOENRaWdHU090QmZmWlEzYTVmQVVoWVBQRzRJeVdnTTlwbTRRY2QtdXB1cGJFV3NhRjVSTjdLM2YxYThtQ1NCemF6NDVra1BGWEYweERtMmQxZER4eEtmNEZpV2NRZjFOeXYyZzJMUWVHRjFLZnRWR3BEbTVLYWJOLXFpamJ3S01yYURLRnAwVFJlczhv?oc=5",
-        "when": "24 अक्टूबर, सुबह 9:09 बजे"
+        "outlet": "राजस्थान पत्रिका",
+        "summary": "राजस्थान पत्रिका ने रिपोर्ट किया कि मोरीजा ग्राम पंचायत में मतदान के बाद मतपेटी सीलिंग के दौरान पथराव हुआ, पुलिस ने लाठीचार्ज किया और 12 से अधिक लोगों को हिरासत में लिया।",
+        "title": "जयपुर में मतगणना से पहले पथराव : 12 से अधिक पुलिस हिरासत में, कड़ी सुरक्षा के बीच वोटों की गिनती जारी",
+        "url": "https://www.patrika.com/jaipur-news/jaipur-chaumun-panchayat-election-stone-pelting-police-lathicharge-21006471",
+        "when": "24 अक्टूबर, रात 10:50 बजे"
       }
     ],
-    "started_at": "2026-10-24T18:05:39.175055+00:00",
-    "what_next": "हिरासत के कारणों और प्रदर्शन के प्रबंधन पर आगे की जांच रिपोर्ट पर नज़र रखें, साथ ही अदालत में संभावित सुनवाई की तिथियों की जानकारी रखें।",
+    "started_at": "2026-10-24T18:21:05.402874+00:00",
+    "what_next": "आगे की सुनवाई और जांच रिपोर्ट पर नज़र रखें, विशेषकर अगले दो दिनों में राज्य चुनाव आयोग की आधिकारिक टिप्पणी पर।",
     "words": [
-      "इमरान",
+      "अधिक",
+      "कड़ी",
+      "क्षेत्र",
+      "गिनती",
+      "ग्राम",
       "चुनाव",
-      "छात्र",
-      "जामिया",
-      "दिल्ली",
-      "नारों",
+      "चौमूं",
+      "जारी",
+      "जालौर",
+      "जिले",
+      "तहत",
+      "पंचायत",
+      "पंचायतों",
+      "पथराव",
+      "पहले",
       "पुलिस",
-      "प्रदर्शन",
-      "बवाल",
-      "मसूद",
-      "मांग",
-      "लेकर",
-      "विवादित",
-      "संघ",
-      "हंगामा",
+      "प्रक्रिया",
+      "बीच",
+      "मतगणना",
+      "मोरीजा",
+      "वोटों",
+      "शनिवार",
+      "शांतिपूर्ण",
+      "सुरक्षा",
       "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-24T18:05:39.175055+00:00",
+    "fetched_at": "2026-10-24T18:21:05.402874+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -405,35 +393,42 @@
   "other_stories": [
     {
       "outlet": "",
-      "summary": "",
+      "summary": "इमरान मसूद को दिल्ली पुलिस ने हिरासत में ले लिया, प्रदर्शन के दौरान तनाव बढ़ा।",
+      "title": "जामिया प्रदर्शन: दिल्ली पुलिस की हिरासत में इमरान मसूद",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYmFnaFNxd1B3M2V0SDl2Mjh6d2o3XzJsNTBzRVpvRTVLYWxLcWQyeWhCb3Z2Ynh1LXR1QlYzblRDQy1pREpkRjY1RW0tdWlqUDB4dkFFMUJVb3hjZTBIWS1xOXl1THZmTnFlbEdCZjVITUpxbGVRWm1fUzVrOHQyc09WR19zY2FtdVdZTmwwMUp2WXlBeWtEOEI4RTZub1NsU0lOcm9hM1dsUEcxRVBZcA?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "एबीपी न्यूज़",
+      "summary": "पहले चरण के मतदान के बाद विभिन्न स्थानों पर विरोध प्रदर्शन और झड़पें दर्ज हुईं।",
+      "title": "राजस्थान: पंचायत चुनाव के पहले चरण का मतदान खत्म, कहीं झड़प तो हुआ विरोध प्रदर्शन",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbVZ6LS1MQTlYWTh1UWFqRnAxclJ0RUlNdFltR19kckZRZnpXak5vT2hCVzRRdHB1anNvZmZBa0tBZEVYQ3Z4dDdzcGZjSWY1b2t4djRPRzF1bTFvb2VxTlRKOVlKUTloNXNxbzVfTTJJb3E4MF9hOUlJMUctQVAySFpnVXhiRVRyNGdDdUZrR3MyZ0wyRkl5WVBhdlh0NHgzUHNTTG5mX0gwWE8zMkdRVlB6Qk9yeHF5UUNoSTlVV3lzYl91NlNqedIBzgFBVV95cUxOWHplenF4VlNHRFpsbnpnVnhHaEVyLWVkQXF6eXNCVGtJRkNuUVo4MFdFQ1NlMFV2aEJEUkt5d1pUcVdTQ2Zua3QyLU9XamZGaTRZMG5KdjhvRUw3dHpoR1I5NHRZbmJQWXZiWGFRVTFlRlQwcGFMWWxvUGp3TE1wNnl5ZXRReVJGMUZHMnhDeVV6Tkd6NjJFaXpYTUJHS0psckpsVU1oOEJtNjFmMUVKUkVmMzFpczFuRHoza1pKYjRQa1NCak83bGdzRDlWQQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "दूसरे चरण में मतदान तेज़ी से चल रहा है, पाली और बीकानेर में लाठीचार्ज के साथ हंगामा हुआ।",
       "title": "राजस्थान में दूसरे चरण में 80% से ज्यादा मतदान, पाली और बीकानेर में हंगामा; पुलिस ने किया लाठीचार्ज",
       "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOWTl6ek5HZmJ4SGhEMXJvRlRqdTduSGlVQTlIT0hEWTg0YzBwSHJHbUVYQ1ZyTG5nZzgzVFcyYzlORExmSHB4dEVmRW9Gb0k0R1hXeXUxVF9XQmhpWTRLcVVqa2liVUNZSmkxSlUzWHNweGhrcFlvdkFZSXRyQVdXdEhaWkMwd0E0eWpUS2o4WWt5dEJQQkNtalFkVTltdzhlVl9KMTNybHdSb2pkWC16TjlNVmtoaHc5bG1lbi1XdlhkRFV2T1RsemdNQ0ZMUnpIU2lFZmVMc3c1WFFTQWdjblUzU251ajE3R3F0OTBweEhVQmE0emR4d1Bac2c1RExmSDZVcHJIekQ5bUc1WkZBZGFTSdIBkwJBVV95cUxOWTl6ek5HZmJ4SGhEMXJvRlRqdTduSGlVQTlIT0hEWTg0YzBwSHJHbUVYQ1ZyTG5nZzgzVFcyYzlORExmSHB4dEVmRW9Gb0k0R1hXeXUxVF9XQmhpWTRLcVVqa2liVUNZSmkxSlUzWHNweGhrcFlvdkFZSXRyQVdXdEhaWkMwd0E0eWpUS2o4WWt5dEJQQkNtalFkVTltdzhlVl9KMTNybHdSb2pkWC16TjlNVmtoaHc5bG1lbi1XdlhkRFV2T1RsemdNQ0ZMUnpIU2lFZmVMc3c1WFFTQWdjblUzU251ajE3R3F0OTBweEhVQmE0emR4d1Bac2c1RExmSDZVcHJIekQ5bUc1WkZBZGFTSQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने बताया कि हाईकोर्ट ने एसीबी की कार्रवाई को गंभीर बताया, जहाँ एफआईआर दर्ज नहीं हुई।",
-      "title": "भ्रष्टाचार की पुष्टि के बाद भी एफआईआर दर्ज नहीं करना गंभीर, एसीबी ने आरोपियों को बचाने का प्रयास किया : हाईकोर्ट",
-      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQjV6bjdCSmVqaXY0UEhmbnVBN1BTLUNWMmFiZXJwWXVUNy1YQlhHcmxnMFZVUkliYWlDOWpuQ3pGd0dmczFzZXpGbmRWSlpHV1ptRjhrUkhOc3F0aVRteGFncWdJR1NhVUJXUmNzZTNnTmFpSWJUVnN6SFljeHE1b3RkWUx5STExOFNvVXBCQnZOVGlTZmtJS05IWHRqTHRuTkVPYXpKdDlXMW1WemVLSXhnTXNRaUJrZi1oVnVtcWpSS21mSHhNUUNqSXNiUTJKS3VkMWZxVWp0STJfelBEWUVZWHM2OVg1bkkwMTRvSUlVOTBYRlFXSFRvNHFiNHJhRl9sNVZWWkhOVjdPdThaMWJtWdIBmAJBVV95cUxNNF9veTluQ2pjU2hKdVM3TjFUNDJPa1UtZk1KVEo1MzVMSTNybThDbHZlVXNLLW9KbENjZFM3WFdYWkV0QV9OeTNJOFpTdlVXUlJrRHcybVZRRzZRMGk0UmtGNmJJSFVKaFJaMDFvVHB3S09GeWFxVlR1cERfZ3lZeUcwSmliQUdNZEY5alhUakZ3bXN0VmlCVXhwcVdjaWJ2TkZYNjRsdHM3MTFLRWFDTnJoRWFnanBjeTJOd0o5aFBNVm1qOXRHckhoTjdyWUFtNjJ6dDlUekkybmFZRVZ1MVFna05qaXdvSzVaQ1M3R3Rsa08wNnp0YlNnZk5SWFFBNXk2TTJnaFdDYnVmMmxaZnB3bTIxbkFy?oc=5",
+      "outlet": "",
+      "summary": "",
+      "title": "राज्य में भ्रष्टाचार के मामलों में 27 अधिकारियों के खिलाफ केस दायर किया गया।",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWUo1cWRjX1M2UWI3V3k0TmRBblNYRU5CWWRyY1oxZUEwLVBhV2U2OFQ5ME50RFlPQWFQWUg5UUZocUpnZ2ZOMENlUlgxX2hscG5NaGg5TmY1LUZEZm5STFdiZmhtVGxRSVRGYWRadHBDRXAtaVN6SG1XS05pME9yU1ZnOVIxd0tBS21sa2RFUm11TVY5dU4yd3QwbExHWl9uNEpveEhEbU5wVkVCOUhCa081TnpEQ0dVb2tCaWkzLTlOY2hEbUNZMGVXNDl1QWRVcEHSAdIBQVVfeXFMT1lKNXFkY19TNlFiN1d5NE5kQW5TWEVOQllkcmNaMWVBMC1QYVdlNjhUOTBOdERZT0FhUFlIOVFGaHFKZ2dmTjBDZVJYMV9obHBuTWhoOU5mNS1GRGZuUkxXYmZobVRsUUlURmFkWnRwQ0VwLWlTekhtV0tOaTBPclNWZzlSMXdLQUttbGtkRVJtdU1WOXVOMnd0MGxMR1pfbjRKb3hIRG1OcFZFQjlIQmtPNU56RENHVW9rQmlpMy05TmNoRG1DWTBlVzQ5dUFkVXBB?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "",
-      "title": "जालौर में मतगणना से पहले पथराव: 12 से अधिक पुलिस हिरासत में, कड़ी सुरक्षा के बीच वोटों की गिनती जारी",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MQWI4Mm9oTFU1UFQ2eHpqN3NpUTI3alFYRUE5NkhTbmZ2Q2FPdXREbElPRmJPdjVUUWR6S01oMWNqX1JGeDFPNGE4djN5LWhZOTYyamJ6dTQ0bHdGTnhrVFdLN1NaUEc3ZzBaTw?oc=5",
+      "summary": "मुख्य अधिकारियों पर भ्रष्टाचार के आरोपों में कार्रवाई की गई, मुख्यमंत्री ने मंजूरी दी।",
+      "title": "राजस्थान में एसडीएम, डीएसपी समेत 27 अधिकारियों पर बड़ा एक्शन, भ्रष्टाचार मामलों में चलेगा केस, सीएम ने दी मंजूरी",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSTRWb0NINTY0bVRkUVZwMzJ4aVNBUkJsRjc5LWZ5UTR2cXVmcWRJQ2VmWDFfUjZYN0xVVVhZYXBqSVRvM1MtUHlRS2hZRnVjcmxxVThKU0g5YVFzX2JzR0tkalphT1RvbXlsMDZBZmZEUEQ3ZEtMR0NvR3JiYzc5bUNjNWdUTWJjbEVlMTVBWjJxS21iR2VyVjZxZnBNWXdLaHZ2MElqUE9nRWhqTmliNTVub3p2TjV6TkVJQ3NhTjVLMHV0YUdvVm5HN0l0X0l0QkZaVWg2M1JKU3M1b3ZLVXhzNGxUNjBwZ2c?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "",
-      "title": "राजस्थान पंचायत चुनाव: पहले चरण में 63% मतदान, आरक्षण और परिसीमन के विरोध में कुछ जगह बहिष्कार",
-      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNemVPQ2xhRkJOODQ5RG80RUxmbTNyN0RsUk0wYXZEUmdUVzlGSDBTOHBMYnNwSHAtT2ZqX0NwbXhSOTd4Y2JiSDh1NjU0R2d0bkZrbUVTWFJnNFEzVE91NEYwcFdvQV9STkNfYWE3RUozM0U4a014eW5KTC16VWtQc2l1dGsxQ0M5b2xQaHQwdkl1WUpnc2ZDWnVRQm94c3BXTmVPQzRCWTZLMy10el9mSnJiZnItOTdfaXVTWjU0NC03SGw5ZENxQUtGbThsWmRWYi1ZZ1FCVVRuTVBxWDdyT1V5MTEzZDBWX1RRaEN0Q2EwTkc0d095MzlIRTV1clUwa0dMTzl30gGMAkFVX3lxTE1COS1EemxIaWE2d1ZmMmQ2bGIydldtNnY3MGlkRXoxSUtGQ0xFMXV4cmQzcDFyak4wSEQxcURDUHlGRUdOc0xfd2U1VWNFT01TaldpY3ZncUZRV2VIQUlpRm0xNWo2UDBaVmhZSjRmZmoxQ3Awd214T1BBSmxORFNDSzlncV9vZmdWOUZieEFzLUpKQ3NTNkhaVmRJSUQ3M181cFBibUhMNVJMOHB2Z2JiVGtMYWJVODBJeTB2bElVeS1zRThyTXMzYThOdTZVdnI3cDlNNWZ5UkhHMXo5dVRIcHJqV3lGMk1yWWQzMWlNcnJvY1VjVWFUQzRhRzI1RjY3cjdIUC0yVFdtdko?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
+      "summary": "मतगणना के दौरान मोरीजा में वोट चोरी के आरोप पर पथराव और लाठीचार्ज हुआ।",
       "title": "जयपुर में पंचायत चुनाव की मतगणना के दौरान मोरीजा में बवाल : वोट चोरी के आरोप पर पथराव, पुलिस का लाठीचार्ज",
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOOHdNa2diQmlraFdzREJPTE5iMWxpdWc0S1hZQWp3MjVyYjluMzRNWHlGYzA1T0x1N3A0R3ZwVGdVOUdISzZqOXBQbTZ4NVlURzU1YVZfUm1Qakt4LVhZbXFobVBPMTdwWmo5U3NleUdwYThmSHE1MmNaZTJGTTJrNU9VMGZ2ejV1b0ZVMWtCclZSR1dlM190aDVKTFVQTlN6NTRERVY4S216Z0RRaFVzUDhGNUpMeXdNaGFFWXpUZExma0hOUFlmNTdEc3FHdWNHWXpEQ3VHYmQ4S0NVU1c0U1J3UmVOTWVtWmlobl9SMA?oc=5",
       "when": ""
@@ -441,6 +436,26 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-24T18:21:05.402874+00:00",
+      "calls": 3,
+      "lead": "जयपुर पंचायत चुनाव में मतपेटी सीलिंग के दौरान पथराव, 12 से अधिक पुलिस हिरासत में",
+      "lead_id": "90bd0ccc9017",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 102,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "जालौर में मतगणना से पहले पथराव: 12 से अधिक पुलिस हिरासत में, कड़ी सुरक्षा के बीच वोटों की…"
+      ]
+    },
     {
       "at": "2026-10-24T18:05:39.175055+00:00",
       "calls": 3,
@@ -1675,26 +1690,6 @@
       "tried": [
         "मुंबई से सूरत, फिर जयपुर ट्रेन: टाइगर श्रॉफ पर फायरिंग के 3 आरोपी ऐसे हुए गिरफ्तार"
       ]
-    },
-    {
-      "at": "2026-10-20T06:34:41.166272+00:00",
-      "calls": 3,
-      "lead": "कोटा पुलिस ने टाइगर श्रॉफ फायरिंग के तीन संदिग्धों को हिरासत में लिया, कार्रवाई में…",
-      "lead_id": "00b8d7d014cf",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [],
-      "seconds": 111,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 0.6,
-        "why": "no AI verdict — code check: new development: आंदोलन, एफआईआर, कार्रवाई, धरना"
-      },
-      "tried": [
-        "टाइगर श्रॉफ फायरिंग केस में बड़ी कार्रवाई, कोटा से तीन संदिग्ध हिरासत में; नेपाल भागने की…"
-      ]
     }
   ],
   "schema": 1,
@@ -1765,6 +1760,7 @@
     "04e1031d36b6": "2026-10-21T05:16:59.701079+00:00",
     "04e7adf1b65c": "2026-10-23T10:03:08.848964+00:00",
     "04e81c4fc830": "2026-10-19T15:33:28.385454+00:00",
+    "04ed50848977": "2026-10-24T18:21:05.402874+00:00",
     "04f1284a3845": "2026-10-22T14:06:51.644487+00:00",
     "04fd5bfa5ccc": "2026-10-21T10:04:46.795819+00:00",
     "05233a001e17": "2026-10-18T17:33:07.879204+00:00",
@@ -1971,6 +1967,7 @@
     "152b548eedd3": "2026-10-22T10:07:03.648264+00:00",
     "153ab145c87a": "2026-10-22T22:44:30.507187+00:00",
     "1560a7b616a7": "2026-10-20T06:34:41.166272+00:00",
+    "156c25b97206": "2026-10-24T18:21:05.402874+00:00",
     "15ab4f088ad3": "2026-10-20T05:59:25.343144+00:00",
     "15b966e9028c": "2026-10-20T11:29:16.147736+00:00",
     "15d087c9bb16": "2026-10-24T11:36:00.422851+00:00",
@@ -2058,6 +2055,7 @@
     "1bb864410651": "2026-10-19T07:42:56.666871+00:00",
     "1bbbaf75e7e1": "2026-10-23T13:47:56.125479+00:00",
     "1bd1c8e6bdbd": "2026-10-22T04:36:18.450620+00:00",
+    "1bdce9bda0e1": "2026-10-24T18:21:05.402874+00:00",
     "1becbdea187e": "2026-10-23T07:55:43.853827+00:00",
     "1bee42b6b0ca": "2026-10-23T01:58:18.161657+00:00",
     "1c068bf213a1": "2026-10-22T14:06:51.644487+00:00",
@@ -2156,6 +2154,7 @@
     "225cffdac5fa": "2026-10-24T14:28:46.688067+00:00",
     "225f693359a8": "2026-10-20T11:29:16.147736+00:00",
     "22647af43a5c": "2026-10-18T05:06:10.818550+00:00",
+    "2282b0d6f0f6": "2026-10-24T18:21:05.402874+00:00",
     "22a6173aa4b3": "2026-10-21T04:39:01.686969+00:00",
     "22b6ba68ad98": "2026-10-18T17:33:07.879204+00:00",
     "22b7c41467c1": "2026-10-22T04:36:18.450620+00:00",
@@ -2174,6 +2173,7 @@
     "239d9c4bf11b": "2026-10-18T05:06:10.818550+00:00",
     "23b73f106fd6": "2026-10-19T11:14:10.509979+00:00",
     "23de807ca104": "2026-10-22T10:07:03.648264+00:00",
+    "23e9e85dafa5": "2026-10-24T18:21:05.402874+00:00",
     "242f05e7b74b": "2026-10-22T04:36:18.450620+00:00",
     "243563859994": "2026-10-23T07:55:43.853827+00:00",
     "24663f63f124": "2026-10-23T04:41:45.975547+00:00",
@@ -2562,6 +2562,7 @@
     "407b443b4cee": "2026-10-24T10:52:00.458310+00:00",
     "40b43cfe56f9": "2026-10-19T15:33:28.385454+00:00",
     "40bd09cddb89": "2026-10-19T05:17:39.844410+00:00",
+    "40d22d702163": "2026-10-24T18:21:05.402874+00:00",
     "40e99a574986": "2026-10-18T17:33:07.879204+00:00",
     "40f039198c85": "2026-10-19T07:42:56.666871+00:00",
     "40f226d56079": "2026-10-18T00:18:29.558360+00:00",
@@ -3111,6 +3112,7 @@
     "6b1e54b9a457": "2026-10-23T15:01:09.731971+00:00",
     "6b40905840ae": "2026-10-18T05:50:39.631208+00:00",
     "6b44ee19b0a3": "2026-10-23T13:47:56.125479+00:00",
+    "6b4ee4f9ca22": "2026-10-24T18:21:05.402874+00:00",
     "6b6d0ee5ea68": "2026-10-22T14:06:51.644487+00:00",
     "6b6ec4d71620": "2026-10-24T10:52:00.458310+00:00",
     "6b76ec5854e1": "2026-10-21T10:34:01.446838+00:00",
@@ -3129,6 +3131,7 @@
     "6c97214f6f38": "2026-10-24T05:46:52.126736+00:00",
     "6c9b1767856b": "2026-10-24T18:05:39.175055+00:00",
     "6cca89fdb9ef": "2026-10-24T10:52:00.458310+00:00",
+    "6ccaeb1de1af": "2026-10-24T18:21:05.402874+00:00",
     "6cd814fd67f4": "2026-10-21T15:12:01.228144+00:00",
     "6cde6a23a83a": "2026-10-23T10:03:08.848964+00:00",
     "6cdef1c1ab9d": "2026-10-19T00:28:12.434312+00:00",
@@ -3439,6 +3442,7 @@
     "82f1b399120e": "2026-10-19T15:33:28.385454+00:00",
     "8337e8ac8efc": "2026-10-22T15:13:52.617501+00:00",
     "83453d4ef263": "2026-10-23T13:47:56.125479+00:00",
+    "83549dc5d886": "2026-10-24T18:21:05.402874+00:00",
     "837bce884a8e": "2026-10-24T05:46:52.126736+00:00",
     "839bc356417b": "2026-10-24T05:46:52.126736+00:00",
     "83a44d0d9e9d": "2026-10-19T07:42:56.666871+00:00",
@@ -3500,6 +3504,7 @@
     "882f4286fe2e": "2026-10-19T15:33:28.385454+00:00",
     "88458a701027": "2026-10-22T04:36:18.450620+00:00",
     "885146aea929": "2026-10-21T23:15:37.193304+00:00",
+    "88753658c18d": "2026-10-24T18:21:05.402874+00:00",
     "887bb8edfb98": "2026-10-21T10:34:01.446838+00:00",
     "8887ff744bc2": "2026-10-19T15:33:28.385454+00:00",
     "8890ba930bfb": "2026-10-21T20:06:43.780461+00:00",
@@ -3548,6 +3553,7 @@
     "8b4924958e19": "2026-10-20T16:57:13.540882+00:00",
     "8b5f1673227b": "2026-10-24T11:36:00.422851+00:00",
     "8b740fa047bb": "2026-10-21T15:12:01.228144+00:00",
+    "8b823b9774cc": "2026-10-24T18:21:05.402874+00:00",
     "8b84e62bd147": "2026-10-24T10:52:00.458310+00:00",
     "8b90aee64788": "2026-10-22T18:47:10.718648+00:00",
     "8ba2ebd68f2c": "2026-10-19T05:17:39.844410+00:00",
@@ -4460,6 +4466,7 @@
     "ce816ea856d2": "2026-10-18T17:33:07.879204+00:00",
     "ce81a7c2866d": "2026-10-18T17:33:07.879204+00:00",
     "ce90fd8bc2ad": "2026-10-20T17:30:46.864610+00:00",
+    "ce9abba63a0e": "2026-10-24T18:21:05.402874+00:00",
     "ce9c4a5d1b0f": "2026-10-22T18:47:10.718648+00:00",
     "ce9d240846e2": "2026-10-23T10:03:08.848964+00:00",
     "ceabb5132649": "2026-10-19T15:33:28.385454+00:00",
@@ -4736,6 +4743,7 @@
     "e3ce716c92a8": "2026-10-22T04:36:18.450620+00:00",
     "e3db8cd5d383": "2026-10-18T17:33:07.879204+00:00",
     "e3df7a217daf": "2026-10-21T19:35:19.736912+00:00",
+    "e4012fea0bb5": "2026-10-24T18:21:05.402874+00:00",
     "e426c23920b3": "2026-10-18T05:06:10.818550+00:00",
     "e4418dad75ca": "2026-10-23T13:47:56.125479+00:00",
     "e44d2f387424": "2026-10-23T18:45:20.147810+00:00",
@@ -4777,6 +4785,7 @@
     "e839a70d5ee0": "2026-10-19T15:33:28.385454+00:00",
     "e8429b48698d": "2026-10-23T07:55:43.853827+00:00",
     "e84e9b02bf62": "2026-10-23T13:47:56.125479+00:00",
+    "e84ec87662ce": "2026-10-24T18:21:05.402874+00:00",
     "e862554315a4": "2026-10-19T11:14:10.509979+00:00",
     "e86437e0c369": "2026-10-19T21:01:39.610216+00:00",
     "e878de447805": "2026-10-18T14:08:54.163237+00:00",
@@ -4784,6 +4793,7 @@
     "e89cc158b75b": "2026-10-22T14:06:51.644487+00:00",
     "e89d8774d455": "2026-10-19T11:14:10.509979+00:00",
     "e8a08381ac9b": "2026-10-18T05:06:10.818550+00:00",
+    "e8a3596e3720": "2026-10-24T18:21:05.402874+00:00",
     "e8ae058f836d": "2026-10-18T21:53:08.022225+00:00",
     "e8ca9f9aedfa": "2026-10-19T05:17:39.844410+00:00",
     "e8cb1f87e451": "2026-10-24T18:05:39.175055+00:00",
@@ -4791,6 +4801,7 @@
     "e94ef0bb0ab3": "2026-10-18T14:08:54.163237+00:00",
     "e95fb57e3546": "2026-10-22T04:36:18.450620+00:00",
     "e9870a881444": "2026-10-22T22:44:30.507187+00:00",
+    "e9956302d8d3": "2026-10-24T18:21:05.402874+00:00",
     "e9a592f1162b": "2026-10-19T05:17:39.844410+00:00",
     "e9a65877672e": "2026-10-24T10:52:00.458310+00:00",
     "e9baf86730f4": "2026-10-22T18:47:10.718648+00:00",
@@ -4887,6 +4898,7 @@
     "effa76cb766b": "2026-10-22T15:13:52.617501+00:00",
     "f00212ec6dad": "2026-10-19T15:33:28.385454+00:00",
     "f00fc898bf75": "2026-10-22T14:06:51.644487+00:00",
+    "f0196dc50f9e": "2026-10-24T18:21:05.402874+00:00",
     "f0206bcc31b9": "2026-10-19T11:14:10.509979+00:00",
     "f04443188197": "2026-10-21T04:39:01.686969+00:00",
     "f04a66ca2358": "2026-10-20T12:07:51.317390+00:00",
@@ -5012,6 +5024,7 @@
     "f8b76b9b63b2": "2026-10-17T22:38:23.380175+00:00",
     "f8bb792cb517": "2026-10-23T22:09:42.282717+00:00",
     "f8d31470446e": "2026-10-18T09:52:43.448284+00:00",
+    "f8e89bceb27b": "2026-10-24T18:21:05.402874+00:00",
     "f9140969efe9": "2026-10-23T04:41:45.975547+00:00",
     "f917d96bf61a": "2026-10-23T13:47:56.125479+00:00",
     "f91f2e8e10f6": "2026-10-23T18:45:20.147810+00:00",
@@ -5094,6 +5107,56 @@
     "fff0c3808f49": "2026-10-22T18:47:10.718648+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "state_excess",
+      "developments": [
+        {
+          "at": "2026-10-24T12:18:26+00:00",
+          "date_label": "24 अक्टूबर, शाम 5:48 बजे",
+          "key": "d079bcfc81e2",
+          "source_hi": "",
+          "text": "प्रदर्शन के बाद पुलिस ने इमरान मसूद को हिरासत में रखने की पुष्टि की"
+        },
+        {
+          "at": "2026-10-24T03:39:27+00:00",
+          "date_label": "24 अक्टूबर, सुबह 9:09 बजे",
+          "key": "c212c0d8f20c",
+          "source_hi": "",
+          "text": "विरोधी नारों को लेकर प्रदर्शन में हंगामा हुआ, कुछ प्रदर्शनकारियों को गिरफ्तार किया गया"
+        },
+        {
+          "at": "2026-10-24T03:39:27+00:00",
+          "date_label": "24 अक्टूबर, सुबह 9:09 बजे",
+          "key": "d1d16ffc8b91",
+          "source_hi": "",
+          "text": "जामिया में छात्र संघ चुनाव की मांग से पहले कई बार छोटे‑छोटे प्रदर्शन हुए थे"
+        }
+      ],
+      "headline": "दिल्ली पुलिस की हिरासत में इमरान मसूद पर जामिया प्रदर्शन में विवादित नारों को लेकर बवाल",
+      "id": "755a4de0b303",
+      "led_from": "2026-10-24T18:05:39.175055+00:00",
+      "led_to": "2026-10-24T18:21:05.402874+00:00",
+      "severity": 5,
+      "words": [
+        "इमरान",
+        "चुनाव",
+        "छात्र",
+        "जामिया",
+        "दिल्ली",
+        "नारों",
+        "पुलिस",
+        "प्रदर्शन",
+        "बवाल",
+        "मसूद",
+        "मांग",
+        "लेकर",
+        "विवादित",
+        "संघ",
+        "हंगामा",
+        "हिरासत"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -5231,78 +5294,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-10-23T15:06:40+00:00",
-          "date_label": "23 अक्टूबर, शाम 8:36 बजे",
-          "key": "d0c6c655b09f",
-          "source_hi": "",
-          "text": "एसीबी ने बांसवाड़ा में बीएड कॉलेज के निदेशक व व्याख्याता को गिरफ्तार कर जेल भेजा"
-        },
-        {
-          "at": "2026-10-23T15:06:40+00:00",
-          "date_label": "23 अक्टूबर, शाम 8:36 बजे",
-          "key": "4a2b9295b056",
-          "source_hi": "",
-          "text": "एसीबी ने बांसवाड़ा में गिरफ्तार किए गए निदेशक‑व्याख्याता को जेल भेजा"
-        },
-        {
-          "at": "2026-10-23T15:06:40+00:00",
-          "date_label": "23 अक्टूबर, शाम 8:36 बजे",
-          "key": "6fadfc3e985f",
-          "source_hi": "",
-          "text": "एसीबी ने पहले भी शिक्षा और पुलिस क्षेत्र में भ्रष्टाचार के मामलों में कार्रवाई की थी"
-        },
-        {
-          "at": "2026-10-23T15:06:40+00:00",
-          "date_label": "23 अक्टूबर, शाम 8:36 बजे",
-          "key": "8840d659c4a7",
-          "source_hi": "",
-          "text": "बांसवाड़ा में बीएड कॉलेज के निदेशक‑व्याख्याता को जेल भेजने के बाद अतिरिक्त साक्ष्य एकत्रित किए जा रहे हैं"
-        },
-        {
-          "at": "2026-10-23T10:27:42+00:00",
-          "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
-          "key": "44301a02bb04",
-          "source_hi": "",
-          "text": "भर्ती के बाद एसीबी ने दोनों मामलों में विस्तृत जाँच जारी रखने का संकेत दिया"
-        },
-        {
-          "at": "2026-10-23T10:27:42+00:00",
-          "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
-          "key": "2223db1de02c",
-          "source_hi": "",
-          "text": "खैरथल‑तिजारा में दो कांस्टेबलों के खिलाफ अतिरिक्त साक्ष्य एकत्रित किए जा रहे हैं"
-        },
-        {
-          "at": "2026-10-23T10:27:42+00:00",
-          "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
-          "key": "377f7f781372",
-          "source_hi": "",
-          "text": "एसीबी ने दोनों मामलों में विस्तृत जाँच जारी रखने का संकेत दिया"
-        },
-        {
-          "at": "2026-10-23T10:27:42+00:00",
-          "date_label": "23 अक्टूबर, दोपहर 3:57 बजे",
-          "key": "afa6d4843167",
-          "source_hi": "",
-          "text": "एसीबी ने खैरथल‑तिजारा में दो कांस्टेबलों को गिरफ्तार कर जेल भेजा"
-        },
-        {
-          "at": "2026-10-23T10:04:49+00:00",
-          "date_label": "23 अक्टूबर, दोपहर 3:34 बजे",
-          "key": "8bda41bb6cb0",
-          "source_hi": "",
-          "text": "पहले भी एसीबी ने शिक्षा संस्थानों और पुलिस विभाग में भ्रष्टाचार के मामलों में कार्रवाई की है"
-        },
-        {
-          "at": "2026-10-23T10:04:49+00:00",
-          "date_label": "23 अक्टूबर, दोपहर 3:34 बजे",
-          "key": "4bc76c410751",
-          "source_hi": "",
-          "text": "एसीबी ने पहले भी शिक्षा संस्थानों और पुलिस विभाग में भ्रष्टाचार के मामलों में कार्रवाई की थी"
-        }
-      ],
       "headline": "एसीबी ने खैरथल‑तिजारा में दो DST कांस्टेबलों को 2 लाख की रिश्वत लेते रंगे हाथ गिरफ्तार किया",
       "id": "a2a0e4742f4b",
       "led_from": "2026-10-23T18:45:20.147810+00:00",
@@ -6775,15 +6766,6 @@
       "id": "fc6306f16cf8",
       "led_from": "2026-09-26T17:07:35.854296+00:00",
       "led_to": "2026-09-28T00:41:12.109720+00:00",
-      "severity": 8
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "एसीबी ने उदयपुर प्लॉट घोटाले में एसओजी के एडिशनल एसपी को 2 करोड़ की रिश्वत के आरोप में गिरफ्तार किया",
-      "id": "fc6306f16cf8",
-      "led_from": "2026-09-26T17:07:35.854296+00:00",
-      "led_to": "2026-09-27T22:06:01.256177+00:00",
       "severity": 8
     }
   ]

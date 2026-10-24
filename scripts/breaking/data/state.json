@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-24T20:43:21.025553+00:00",
-  "feed_hash": "15cf97062f371cfc",
+  "checked_at": "2026-10-24T21:10:28.331455+00:00",
+  "feed_hash": "a984c4ead36484dd",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 504,
+      "ok": 505,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 558,
+      "ok": 559,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 558,
+      "ok": 559,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 558,
+      "ok": 559,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 504,
+      "ok": 505,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 500,
+      "ok": 501,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 504,
+      "ok": 505,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-24T20:43:21.026077+00:00",
+      "last_ok": "2026-10-24T21:10:28.331869+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "zee-raj": {
@@ -283,139 +283,93 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-24T20:43:21.025553+00:00",
+  "generated_at": "2026-10-24T21:10:28.331455+00:00",
   "last_snapshot_date": "2026-10-24",
   "lead": {
     "accountability_questions": [
-      "क्या पंचायत चुनाव के दौरान पुलिस की सुरक्षा व्यवस्था का प्रोटोकॉल उचित था?",
-      "पोलिस आयुक्तालय इस लाठीचार्ज के लिए कौन से अनुशासनात्मक कदम उठाएगा?",
-      "जिला प्रशासन इस घटना की जाँच में किस समय सीमा के भीतर रिपोर्ट प्रस्तुत करेगा?"
+      "नगर निगम ने सिकर रोड की बंदी के निर्णय की प्रक्रिया को सार्वजनिक क्यों नहीं किया?",
+      "राजमार्ग विभाग इस बंदी के दौरान व्यापारियों के लिए वैकल्पिक मार्ग या सहायता कैसे प्रदान करेगा?",
+      "क्या इस बंदी से प्रभावित व्यापारियों को आर्थिक राहत के लिए कोई योजना तैयार की जाएगी?"
     ],
     "against_state": true,
-    "analysis": "पंचायत चुनाव के पहले चरण में जयपुर के मोरीजा ग्राम पंचायत में मतगणना के दौरान पथराव हुआ, जहाँ पुलिस ने लाठीचार्ज किया और 12 से अधिक व्यक्तियों को हिरासत में रखा। इस हिंसा के बावजूद कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही, जिससे चुनाव प्रक्रिया की पारदर्शिता और पुलिस की प्रतिक्रिया पर सवाल उठते हैं। विभिन्न समाचार स्रोतों ने बताया कि सुरक्षा के बावजूद मतगिनती जारी रही, जबकि स्थानीय लोगों ने पुलिस के कार्यों को अत्यधिक कठोर बताया। अब यह देखना बाकी है कि इस घटना की जाँच कैसे आगे बढ़ेगी और क्या पुलिस के कार्यों की जिम्मेदारी तय होगी।",
-    "beat": "police brutality",
+    "analysis": "सिकर रोड को छह महीने के लिए बंद करने के निर्णय के बाद, स्थानीय व्यापारी अपनी दुकानों को बंद कर रहे हैं और विरोध प्रदर्शन कर रहे हैं। टाइम्स ऑफ़ इंडिया के अनुसार, 24 अक्टूबर को व्यापारी ने सड़क बंदी के विरोध में दुकानें बंद कर दीं, जबकि Urban Acres ने बताया कि यह बंदी व्यापारियों को कम से कम छह महीने तक आर्थिक संकट में धकेल रही है। दोनों स्रोतों में यह उल्लेख है कि व्यापारी इस कदम को अनपेक्षित और बिना वैकल्पिक मार्ग के बताया गया है। अब तक नगर निगम और राजमार्ग विभाग ने इस बंदी के कारणों या वैकल्पिक रूट की जानकारी नहीं दी है, जिससे प्रशासनिक जवाबदेही का सवाल उठता है। इस मुद्दे पर आगे की जाँच और सार्वजनिक सुनवाई की मांग बढ़ रही है।",
+    "beat": "policy",
     "developments": [
       {
-        "at": "2026-10-24T17:57:00+00:00",
-        "date_label": "24 अक्टूबर, रात 11:27 बजे",
-        "key": "20f3084ac343",
+        "at": "2026-10-24T19:52:59+00:00",
+        "date_label": "25 अक्टूबर, रात 1:22 बजे",
+        "key": "977d7b19d1c6",
         "source_hi": "",
-        "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखने के बाद स्थिति को स्थिर बताया"
+        "text": "नगर निगम और राजमार्ग विभाग ने बंदी के कारण या वैकल्पिक मार्ग की कोई आधिकारिक घोषणा नहीं की है"
       },
       {
-        "at": "2026-10-24T17:52:44+00:00",
-        "date_label": "24 अक्टूबर, रात 11:22 बजे",
-        "key": "96aa6990e8c7",
-        "source_hi": "दैनिक भास्कर",
-        "text": "वोटों की गिनती कड़ी सुरक्षा के तहत जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "2e099bd465d8",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखा, लाठीचार्ज के बाद स्थिति स्थिर हुई"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "64fea02824d6",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "मतगणना समाप्त होने के बाद भी कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "b151bc48037a",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "मतगणना के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
+        "at": "2026-10-24T17:04:16+00:00",
+        "date_label": "24 अक्टूबर, रात 10:34 बजे",
+        "key": "0b0089b9ad3f",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "व्यापारी ने सिकर रोड की बंदी के विरोध में दुकानें बंद कर दीं और स्थानीय मीडिया को सूचना दी"
       }
     ],
     "general": false,
-    "headline": "पोलिस द्वारा पथराव के बाद भी पंचायत वोट गिनती जारी, सुरक्षा में सवाल उठे",
-    "id": "9567a60be155",
+    "headline": "सिकर रोड पर छह महीने की बंदी से जयपुर के व्यापारियों को आर्थिक संकट का सामना",
+    "id": "a809ea96e501",
     "key_facts": [
       {
         "evidence_ids": [
-          1,
-          2
+          0
         ],
-        "text": "पथराव के दौरान पुलिस ने लाठीचार्ज किया और 12 से अधिक व्यक्तियों को हिरासत में रखा"
+        "text": "सिकर रोड को छह महीने के लिए बंद किया गया है"
       },
       {
         "evidence_ids": [
-          0,
-          2
+          1
         ],
-        "text": "कड़ी सुरक्षा के बावजूद मतदान के बाद वोटों की गिनती जारी रही"
+        "text": "व्यापारी ने विरोध में अपनी दुकानों को बंद कर दिया"
       },
       {
         "evidence_ids": [
-          2
+          0
         ],
-        "text": "घटना जयपुर की मोरीजा ग्राम पंचायत में हुई"
+        "text": "बंदी से व्यापारियों को कम से कम छह महीने का आर्थिक संकट होगा"
+      },
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "व्यापारी ने सड़क बंदी को बिना वैकल्पिक मार्ग के बताया"
       }
     ],
-    "newest_evidence_at": "2026-10-24T17:57:00+00:00",
+    "newest_evidence_at": "2026-10-24T19:52:59+00:00",
     "severity": 7,
     "sources": [
       {
-        "outlet": "",
-        "summary": "पथराव के बाद पुलिस ने कई लोगों को हिरासत में रखा, फिर भी कड़ी सुरक्षा के तहत वोट गिनती जारी रही।",
-        "title": "जालौर में मतगणना से पहले पथराव: 12 से अधिक पुलिस हिरासत में, कड़ी सुरक्षा के बीच वोटों की गिनती जारी",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MQWI4Mm9oTFU1UFQ2eHpqN3NpUTI3alFYRUE5NkhTbmZ2Q2FPdXREbElPRmJPdjVUUWR6S01oMWNqX1JGeDFPNGE4djN5LWhZOTYyamJ6dTQ0bHdGTnhrVFdLN1NaUEc3ZzBaTw?oc=5",
-        "when": "24 अक्टूबर, रात 11:27 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "पोलिस ने लाठीचार्ज किया, कई लोगों को हिरासत में रखा, फिर भी मतदान प्रक्रिया जारी रही।",
-        "title": "जयपुर में मतगणना के दौरान पथराव, पुलिस ने लाठीचार्ज किया: 212 ग्राम पंचायतों में वोटों की गिनती शुरू; 83.33...",
-        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZXQ0MjU1Z1cwSEhEcmJoSXJQYkxlQnJTVF9CbGQ0MkxVMXhfeGxUcUdGODNkVkpYWWZOYmFTWlJSWGRzOFJDVnBGOEJWOXd3X3hoYXM0YjF6cTJYTnZGQldtYlgwSmNUOFBJUVgyTk9RSm0xS1N2ZnpiM3c4SF9BQVdoZFN4dkJBZ01BREU3UGV4b2kxY29nbjl3NjdxeVp5VE1aQmZ4Umw0czlfUEh2cjFVRVM3aWl0S0VvSEZvVkdFcl9PbFBwRGt30gHPAUFVX3lxTE8xSTVrR0lkdTAyNHBrdDFDOHJ5YUFaQWdYYW9DektTVjNQMmVZUUl0NktEWjQ5LUYyNk1aSXhKdkRfblpZRmdZRnVqNFM1VlFmNUxmV3pTRmMtWmRRcVBLU1hUeF93NGxpc3VvalNHNThtMkpVM1J2UkRra29famlvSy1RZTNWem9pd2xlR0VlSmp6SzItQUVLOXpDQ0w4VkxiOVlvbWNzOFFNQUE3ZXZOYVdFcnVWUE0wektqX3FXMzRUVklGT1EzZTJham5LMA?oc=5",
-        "when": "24 अक्टूबर, रात 11:22 बजे"
-      },
-      {
-        "outlet": "राजस्थान पत्रिका",
-        "summary": "मोरीजा ग्राम पंचायत में शांतिपूर्ण मतदान के बाद मतपेटी सील करने पर हंगामा और पुलिस का कठोर जवाब।",
-        "title": "जयपुर में मतगणना से पहले पथराव : 12 से अधिक पुलिस हिरासत में, कड़ी सुरक्षा के बीच वोटों की गिनती जारी",
-        "url": "https://www.patrika.com/jaipur-news/jaipur-chaumun-panchayat-election-stone-pelting-police-lathicharge-21006471",
-        "when": "24 अक्टूबर, रात 10:50 बजे"
+        "outlet": "टाइम्स ऑफ़ इंडिया",
+        "summary": "",
+        "title": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि व्यापारी ने सड़क बंदी के विरोध में अपनी दुकानों को बंद कर दिया और…",
+        "url": "https://timesofindia.indiatimes.com/city/jaipur/traders-shut-shops-protest-closure-of-sikar-road-cut-for-six-months/articleshow/135174552.cms",
+        "when": "24 अक्टूबर, रात 10:34 बजे"
       }
     ],
-    "started_at": "2026-10-24T18:21:05.402874+00:00",
-    "what_next": "अगले सप्ताह में जिला चुनाव आयोग की रिपोर्ट की सुनवाई होगी, जिसमें पुलिस की कार्रवाई और सुरक्षा उपायों की समीक्षा की जाएगी। इसके बाद न्यायिक निरीक्षण टीम की रिपोर्ट पर भी नज़र रखनी होगी।",
+    "started_at": "2026-10-24T21:10:28.331455+00:00",
+    "what_next": "आगे के दिनों में नगर निगम और राजमार्ग विभाग की आधिकारिक बयान की प्रतीक्षा है, साथ ही व्यापारियों के हित में संभावित राहत पैकेज की घोषणा पर नज़र रखनी होगी।",
     "words": [
-      "अधिक",
-      "कड़ी",
-      "क्षेत्र",
-      "गिनती",
-      "ग्राम",
-      "चुनाव",
-      "चौमूं",
-      "जारी",
-      "जालौर",
-      "जिले",
-      "तहत",
-      "दौरान",
-      "पंचायत",
-      "पंचायतों",
-      "पथराव",
-      "पहले",
-      "पुलिस",
-      "प्रक्रिया",
-      "बीच",
-      "मतगणना",
-      "मोरीजा",
-      "लाठीचार्ज",
-      "वोटों",
-      "शनिवार",
-      "शांतिपूर्ण",
-      "शुरू",
-      "सुरक्षा",
-      "हिरासत"
+      "closure",
+      "crisis",
+      "cut",
+      "month",
+      "months",
+      "protest",
+      "pushes",
+      "road",
+      "shops",
+      "shut",
+      "sikar",
+      "six",
+      "traders"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-24T20:43:21.025553+00:00",
+    "fetched_at": "2026-10-24T21:10:28.331455+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -434,48 +388,68 @@
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "पहले चरण में उच्च मतदान प्रतिशत और कुछ गांवों में हिंसा की रिपोर्ट।",
+      "title": "पहले चरण में 80.2% मतदान हुआ, लेकिन चोमु गांव में गिनती के दौरान हिंसा की रिपोर्टें आईं।",
       "url": "https://timesofindia.indiatimes.com/city/jaipur/80-2-turnout-in-first-phase-of-panchayat-polls-violence-erupts-in-a-chomu-village-during-counting/articleshow/135177516.cms",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "",
-      "title": "सिकर रोड बंद होने से जयपुर के व्यापारियों को आर्थिक संकट का सामना।",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQX0lRSzFTNmlydEtMd3QwSzI4cFFrZWZuNEpLVGtoWW5FRV9oSGJMd3ROQ0Z1RWQ0VjFvSlFMdkI3aV9kS05SV0xwNmZFd1ptX1Zlcl9HMHhyV21zbUdQNVJtNGJDbTBWQkljOWl5c3M2dTk5MDhjWTJzNUZNb25zSVhIOUtvM01XUXlKM3p3?oc=5",
+      "summary": "जालौर में मतगणना से पहले पथराव की घटनाओं में 12 से अधिक लोगों को पुलिस ने हिरासत में लिया।",
+      "title": "जालौर में मतगणना से पहले पथराव: 12 से अधिक पुलिस हिरासत में, कड़ी सुरक्षा के बीच वोटों की गिनती जारी",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MQWI4Mm9oTFU1UFQ2eHpqN3NpUTI3alFYRUE5NkhTbmZ2Q2FPdXREbElPRmJPdjVUUWR6S01oMWNqX1JGeDFPNGE4djN5LWhZOTYyamJ6dTQ0bHdGTnhrVFdLN1NaUEc3ZzBaTw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "दूसरे चरण में 80% से अधिक मतदान हुआ, पर पाली और बीकानेर में हंगामा हुआ, पुलिस ने लाठीचार्ज किया।",
+      "title": "राजस्थान में दूसरे चरण में 80% से ज्यादा मतदान, पाली और बीकानेर में हंगामा; पुलिस ने किया लाठीचार्ज",
+      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOWTl6ek5HZmJ4SGhEMXJvRlRqdTduSGlVQTlIT0hEWTg0YzBwSHJHbUVYQ1ZyTG5nZzgzVFcyYzlORExmSHB4dEVmRW9Gb0k0R1hXeXUxVF9XQmhpWTRLcVVqa2liVUNZSmkxSlUzWHNweGhrcFlvdkFZSXRyQVdXdEhaWkMwd0E0eWpUS2o4WWt5dEJQQkNtalFkVTltdzhlVl9KMTNybHdSb2pkWC16TjlNVmtoaHc5bG1lbi1XdlhkRFV2T1RsemdNQ0ZMUnpIU2lFZmVMc3c1WFFTQWdjblUzU251ajE3R3F0OTBweEhVQmE0emR4d1Bac2c1RExmSDZVcHJIekQ5bUc1WkZBZGFTSdIBkwJBVV95cUxOWTl6ek5HZmJ4SGhEMXJvRlRqdTduSGlVQTlIT0hEWTg0YzBwSHJHbUVYQ1ZyTG5nZzgzVFcyYzlORExmSHB4dEVmRW9Gb0k0R1hXeXUxVF9XQmhpWTRLcVVqa2liVUNZSmkxSlUzWHNweGhrcFlvdkFZSXRyQVdXdEhaWkMwd0E0eWpUS2o4WWt5dEJQQkNtalFkVTltdzhlVl9KMTNybHdSb2pkWC16TjlNVmtoaHc5bG1lbi1XdlhkRFV2T1RsemdNQ0ZMUnpIU2lFZmVMc3c1WFFTQWdjblUzU251ajE3R3F0OTBweEhVQmE0emR4d1Bac2c1RExmSDZVcHJIekQ5bUc1WkZBZGFTSQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "बीकानेर में रेहान-वाड्रा की फोटो-प्रदर्शनी से हटाई गई तस्वीरों को लेकर गहलोत और डोटासरा ने सरकार की आलोचना की।",
+      "title": "बीकानेर हाउस से रेहान-वाड्रा की फोटो-प्रदर्शनी से हटवाईं तस्वीरें: गहलोत, डोटासरा बोले- सरकार के इशारे पर ह...",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOOG40eW1aSUUtRVAxVVNxeW5vVWt6OEp0SE5wX0ZDN3QyYVdWWlU0Z05OeVd5dGJBOG5xSDNoa2dNVGs5VzB0V0hRTDJ4Q1l6aUMxV0k4WGxBX1ktUk54MVJycFU3OGZRXzNyS1NXQlZLb2lTSFJ2OEhzOFlHQy1UeUhFZlBIUXhETnhtanNSODZIY0cxTnl5bHdJR2xNNDFBbVQ0eFlUcVJQd2pXcnJWM3VNNlBPMWN3ZzBNTDZTRWNzbzctanc2VnhmaGk4ZXctNHfSAdcBQVVfeXFMT2FQdmttVUdQc182UlFPQ21DNnVtZ1YxMWF5MjdjMW5Da0J2NG9DUjdYeGxXbklFaXhpSU53Y0x3TV95Tjl4RnNVTk1VZjMzaXo3N3FUbEtrY0M4WkUwcEdBVGtfdTJuQUJTLTVjSl9JSzlVT1VxRjFZZ1lrUF80RlBtbWlBSGZOM3IyLW9PQ1RPREdwMzY3LXJmTlM2LWFuZEstWHpPS0VTb0VxVEt1cFpfTERKUVo0WG9zUnZjZ0s3ZXRTWk56dTBlaTdSZkhHRkstMmpKZ0E?oc=5",
       "when": ""
     },
     {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "जयपुर-अजमेर हाईवे पर बस दुर्घटना में तीन नासिक तीर्थयात्री मारे गए।",
+      "title": "जयपुर-अजमेर हाईवे पर एक बस ने ट्रेलर से टकराकर 3 नासिक यात्रियों की मौत हो गई।",
       "url": "https://timesofindia.indiatimes.com/city/jaipur/3-nashik-pilgrims-killed-as-bus-hits-trailer-on-jaipur-ajmer-highway/articleshow/135176485.cms",
       "when": ""
     },
     {
       "outlet": "एबीपी न्यूज़",
-      "summary": "पहले चरण के मतदान के बाद विभिन्न स्थानों पर झड़प और विरोध प्रदर्शन।",
+      "summary": "पहले चरण के मतदान के बाद कुछ क्षेत्रों में झड़प और विरोध प्रदर्शन हुए।",
       "title": "राजस्थान: पंचायत चुनाव के पहले चरण का मतदान खत्म, कहीं झड़प तो हुआ विरोध प्रदर्शन",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbVZ6LS1MQTlYWTh1UWFqRnAxclJ0RUlNdFltR19kckZRZnpXak5vT2hCVzRRdHB1anNvZmZBa0tBZEVYQ3Z4dDdzcGZjSWY1b2t4djRPRzF1bTFvb2VxTlRKOVlKUTloNXNxbzVfTTJJb3E4MF9hOUlJMUctQVAySFpnVXhiRVRyNGdDdUZrR3MyZ0wyRkl5WVBhdlh0NHgzUHNTTG5mX0gwWE8zMkdRVlB6Qk9yeHF5UUNoSTlVV3lzYl91NlNqedIBzgFBVV95cUxOWHplenF4VlNHRFpsbnpnVnhHaEVyLWVkQXF6eXNCVGtJRkNuUVo4MFdFQ1NlMFV2aEJEUkt5d1pUcVdTQ2Zua3QyLU9XamZGaTRZMG5KdjhvRUw3dHpoR1I5NHRZbmJQWXZiWGFRVTFlRlQwcGFMWWxvUGp3TE1wNnl5ZXRReVJGMUZHMnhDeVV6Tkd6NjJFaXpYTUJHS0psckpsVU1oOEJtNjFmMUVKUkVmMzFpczFuRHoza1pKYjRQa1NCak83bGdzRDlWQQ?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "डूडू में सोलर प्लांट में आग लगने पर कोई चोट नहीं।",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/solar-plant-fire-in-dudu-extinguished-no-casualties/articleshow/135176496.cms",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "राजस्थान में नासिक तीर्थयात्रियों की दुर्घटना में 3 मौतें और 25 घायल।",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORmZFWkMyV0UwOEllYl96SHVnODlvZDV0RWZCM0l1MFVTNTA3bkEyRi1ZTVJnbk40Y1cwZmVZSXNycnFBaHBlTzdWcVQyYmRvR2FWZ1d3VndfZ19ZOXFTMVF0RjBVT0dRX0RwWnNwYVZ2bF9PMUtkbU03UDA0WjZ1eDRxdC1uMm5BVE1DcFF2bw?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-24T21:10:28.331455+00:00",
+      "calls": 3,
+      "lead": "सिकर रोड पर छह महीने की बंदी से जयपुर के व्यापारियों को आर्थिक संकट का सामना",
+      "lead_id": "a809ea96e501",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 127,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 2.8,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "Sikar Road Closure Pushes Jaipur Traders Into Six-Month Crisis"
+      ]
+    },
     {
       "at": "2026-10-24T20:43:21.025553+00:00",
       "calls": 4,
@@ -1706,24 +1680,6 @@
       "tried": [
         "मुंबई से सूरत, फिर जयपुर ट्रेन: टाइगर श्रॉफ पर फायरिंग के 3 आरोपी ऐसे हुए गिरफ्तार"
       ]
-    },
-    {
-      "at": "2026-10-20T12:07:51.317390+00:00",
-      "calls": 4,
-      "lead": "राजस्थान कोटा से मुंबई तक टाइगर श्रॉफ फायरिंग के आरोपियों को ले जाने में पुलिस की…",
-      "lead_id": "285a007a7577",
-      "outcome": "kept",
-      "reason": "the running story is no longer trending, and nothing else against the state qualified",
-      "rejections": [],
-      "seconds": 84,
-      "trend": {
-        "ai": false,
-        "code": true,
-        "final": false,
-        "hours_led": 6.1,
-        "why": "AI said not trending; code disagrees (new development: एफआईआर, प्रदर्शन) — AI stands"
-      },
-      "tried": []
     }
   ],
   "schema": 1,
@@ -1952,6 +1908,7 @@
     "119cd67d5df3": "2026-10-23T10:03:08.848964+00:00",
     "119e6f59bd04": "2026-10-24T05:46:52.126736+00:00",
     "11a03568a470": "2026-10-22T18:47:10.718648+00:00",
+    "11a783a9d631": "2026-10-24T21:10:28.331455+00:00",
     "11c7826550ff": "2026-10-24T10:52:00.458310+00:00",
     "11c9adae4c15": "2026-10-19T17:45:50.212520+00:00",
     "11d798424e7c": "2026-10-23T07:55:43.853827+00:00",
@@ -2685,6 +2642,7 @@
     "479225162780": "2026-10-23T22:09:42.282717+00:00",
     "47995e8c20c5": "2026-10-19T11:14:10.509979+00:00",
     "479afa46c571": "2026-10-19T07:42:56.666871+00:00",
+    "47ad836268c8": "2026-10-24T21:10:28.331455+00:00",
     "47b6f6799b99": "2026-10-19T15:33:28.385454+00:00",
     "47c3789bc0ec": "2026-10-24T10:52:00.458310+00:00",
     "47ff208389cb": "2026-10-24T18:05:39.175055+00:00",
@@ -3390,6 +3348,7 @@
     "7c9abe8a904f": "2026-10-24T18:05:39.175055+00:00",
     "7c9efcf2b116": "2026-10-19T05:17:39.844410+00:00",
     "7ca9999ae569": "2026-10-24T18:05:39.175055+00:00",
+    "7cb4eba92694": "2026-10-24T21:10:28.331455+00:00",
     "7cc13036c890": "2026-10-20T20:33:11.973870+00:00",
     "7d02bf0102c9": "2026-10-19T07:42:56.666871+00:00",
     "7d2ab5ad3404": "2026-10-18T14:32:42.892509+00:00",
@@ -4650,12 +4609,14 @@
     "daf5cc2cea20": "2026-10-24T05:46:52.126736+00:00",
     "db0d69b2a2e0": "2026-10-22T15:13:52.617501+00:00",
     "db1beb7c5a62": "2026-10-23T15:01:09.731971+00:00",
+    "db2029055453": "2026-10-24T21:10:28.331455+00:00",
     "db2431f3d006": "2026-10-21T15:12:01.228144+00:00",
     "db39609d055e": "2026-10-18T17:33:07.879204+00:00",
     "db42f3cb1cf8": "2026-10-19T11:14:10.509979+00:00",
     "db4e3404cd2f": "2026-10-19T15:33:28.385454+00:00",
     "db746b119dfd": "2026-10-24T14:28:46.688067+00:00",
     "db7ff21410f6": "2026-10-22T14:06:51.644487+00:00",
+    "db92bac52bd6": "2026-10-24T21:10:28.331455+00:00",
     "db980421d867": "2026-10-20T16:57:13.540882+00:00",
     "dba95ca7bbe0": "2026-10-18T09:52:43.448284+00:00",
     "dbb63a831a57": "2026-10-22T04:36:18.450620+00:00",
@@ -4734,6 +4695,7 @@
     "e1f698580987": "2026-10-24T11:36:00.422851+00:00",
     "e207e2d939c9": "2026-10-22T04:36:18.450620+00:00",
     "e20a6a902a5e": "2026-10-18T00:18:29.558360+00:00",
+    "e218b54c3b19": "2026-10-24T21:10:28.331455+00:00",
     "e2228253db95": "2026-10-23T04:41:45.975547+00:00",
     "e245a2551d25": "2026-10-20T20:33:11.973870+00:00",
     "e249497e35a2": "2026-10-21T10:04:46.795819+00:00",
@@ -4822,6 +4784,7 @@
     "e95fb57e3546": "2026-10-22T04:36:18.450620+00:00",
     "e9870a881444": "2026-10-22T22:44:30.507187+00:00",
     "e9956302d8d3": "2026-10-24T18:21:05.402874+00:00",
+    "e9a18ebbea63": "2026-10-24T21:10:28.331455+00:00",
     "e9a592f1162b": "2026-10-19T05:17:39.844410+00:00",
     "e9a65877672e": "2026-10-24T10:52:00.458310+00:00",
     "e9baf86730f4": "2026-10-22T18:47:10.718648+00:00",
@@ -4944,6 +4907,7 @@
     "f21e503b9c51": "2026-10-24T14:28:46.688067+00:00",
     "f22b43be6517": "2026-10-21T15:12:01.228144+00:00",
     "f22f95082e4f": "2026-10-22T18:47:10.718648+00:00",
+    "f24ae8bf9c50": "2026-10-24T21:10:28.331455+00:00",
     "f24ce283ed80": "2026-10-22T18:47:10.718648+00:00",
     "f25718da312a": "2026-10-22T07:56:30.342036+00:00",
     "f258306dc63c": "2026-10-22T14:06:51.644487+00:00",
@@ -5128,6 +5092,82 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "police brutality",
+      "developments": [
+        {
+          "at": "2026-10-24T17:57:00+00:00",
+          "date_label": "24 अक्टूबर, रात 11:27 बजे",
+          "key": "20f3084ac343",
+          "source_hi": "",
+          "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखने के बाद स्थिति को स्थिर बताया"
+        },
+        {
+          "at": "2026-10-24T17:52:44+00:00",
+          "date_label": "24 अक्टूबर, रात 11:22 बजे",
+          "key": "96aa6990e8c7",
+          "source_hi": "दैनिक भास्कर",
+          "text": "वोटों की गिनती कड़ी सुरक्षा के तहत जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "2e099bd465d8",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखा, लाठीचार्ज के बाद स्थिति स्थिर हुई"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "64fea02824d6",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "मतगणना समाप्त होने के बाद भी कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "b151bc48037a",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "मतगणना के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
+        }
+      ],
+      "headline": "पोलिस द्वारा पथराव के बाद भी पंचायत वोट गिनती जारी, सुरक्षा में सवाल उठे",
+      "id": "9567a60be155",
+      "led_from": "2026-10-24T18:21:05.402874+00:00",
+      "led_to": "2026-10-24T21:10:28.331455+00:00",
+      "severity": 7,
+      "words": [
+        "अधिक",
+        "कड़ी",
+        "क्षेत्र",
+        "गिनती",
+        "ग्राम",
+        "चुनाव",
+        "चौमूं",
+        "जारी",
+        "जालौर",
+        "जिले",
+        "तहत",
+        "दौरान",
+        "पंचायत",
+        "पंचायतों",
+        "पथराव",
+        "पहले",
+        "पुलिस",
+        "प्रक्रिया",
+        "बीच",
+        "मतगणना",
+        "मोरीजा",
+        "लाठीचार्ज",
+        "वोटों",
+        "शनिवार",
+        "शांतिपूर्ण",
+        "शुरू",
+        "सुरक्षा",
+        "हिरासत"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "state_excess",
       "developments": [
         {
@@ -5270,29 +5310,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-10-23T17:33:48+00:00",
-          "date_label": "23 अक्टूबर, रात 11:03 बजे",
-          "key": "a1fdd14fd8b4",
-          "source_hi": "दैनिक भास्कर",
-          "text": "हाईकोर्ट ने वसूली नोटिस पर रोक का आदेश सुनाया, जिससे नोटिस लागू नहीं हो पाए।"
-        },
-        {
-          "at": "2026-10-23T17:33:48+00:00",
-          "date_label": "23 अक्टूबर, रात 11:03 बजे",
-          "key": "5fb57527fe1e",
-          "source_hi": "दैनिक भास्कर",
-          "text": "नगर निगम ने बताया कि नोटिस आधिकारिक प्रक्रिया के तहत जारी किए गए थे।"
-        },
-        {
-          "at": "2026-10-23T17:33:48+00:00",
-          "date_label": "23 अक्टूबर, रात 11:03 बजे",
-          "key": "acdcead50c82",
-          "source_hi": "दैनिक भास्कर",
-          "text": "इंजीनियरों ने नोटिस को दबाव और भ्रष्टाचार का संकेत बताया।"
-        }
-      ],
       "headline": "हाईकोर्ट ने पेवर ब्लॉक घोटाले में निगम के इंजीनियरों को वसूली नोटिस पर रोक लगाई",
       "id": "a3270837c400",
       "led_from": "2026-10-24T00:42:49.298036+00:00",
@@ -6777,15 +6794,6 @@
       "led_from": "2026-09-28T00:41:12.109720+00:00",
       "led_to": "2026-09-28T15:22:55.074231+00:00",
       "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "एसीबी ने उदयपुर प्लॉट घोटाले में एसओजी के एडिशनल एसपी को 2 करोड़ की रिश्वत के आरोप में गिरफ्तार किया",
-      "id": "fc6306f16cf8",
-      "led_from": "2026-09-26T17:07:35.854296+00:00",
-      "led_to": "2026-09-28T00:41:12.109720+00:00",
-      "severity": 8
     }
   ]
 }

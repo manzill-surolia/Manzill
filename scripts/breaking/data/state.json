@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-25T21:43:33.604658+00:00",
-  "feed_hash": "03b73374a8f03880",
+  "checked_at": "2026-10-25T22:48:21.764589+00:00",
+  "feed_hash": "c298467073180af8",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 518,
+      "ok": 519,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 572,
+      "ok": 573,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 572,
+      "ok": 573,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 572,
+      "ok": 573,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 518,
+      "ok": 519,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 514,
+      "ok": 515,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 518,
+      "ok": 519,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T21:43:33.605150+00:00",
+      "last_ok": "2026-10-25T22:48:21.764991+00:00",
       "note": "",
-      "ok": 823,
+      "ok": 824,
       "streak": 0
     },
     "zee-raj": {
@@ -283,201 +283,99 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-25T21:43:33.604658+00:00",
+  "generated_at": "2026-10-25T22:48:21.764589+00:00",
   "last_snapshot_date": "2026-10-25",
   "lead": {
     "accountability_questions": [
-      "क्या जिला प्रशासन ने इस घटना पर तुरंत स्वतंत्र जांच का आदेश दिया है?",
-      "पुलिस आयुक्तालय ने लाठीचार्ज के कारणों और वैधता पर कौन‑सी रिपोर्ट तैयार की है?",
-      "जिला निर्वाचन अधिकारी ने मतपेटी बदलने की अफवाह की जाँच के लिए कौन‑से कदम उठाए हैं?",
-      "हिरासत में लिये गये 7‑8 लोगों की कानूनी प्रक्रिया और उनके अधिकारों की रक्षा कौन‑से विभाग करेंगे?"
+      "जामिया विश्वविद्यालय में हुए विरोध के दौरान पुलिस ने अवैध प्रवेश के आरोप की जांच किस विभाग को सौंपी है?",
+      "हिरासत में लिए गए इमरान मसूद के खिलाफ आगे की कानूनी प्रक्रिया कौन सी है और किस अधिकारी की देखरेख में होगी?",
+      "विश्वविद्यालय प्रशासन ने इस विवाद में शांति बहाल करने के लिए कौन से कदम उठाए और उनकी प्रभावशीलता का मूल्यांकन कौन करेगा?"
     ],
     "against_state": true,
-    "analysis": "चौमूं के मोरीजा गांव में 24‑25 अक्टूबर 2026 को सरपंच चुनाव की मतगणना के दौरान मतपेटी बदलने की अफवाह पर स्थानीय निवासियों ने पुलिस पर पथराव किया, जिसके बाद पुलिस ने लाठीचार्ज किया। विभिन्न समाचार स्रोतों ने बताया कि 7‑8 लोग हिरासत में ले लिये गये और कई जगह लाठीचार्ज व बवाल हुआ। अब तक कोई आधिकारिक रिपोर्ट या जांच का आदेश नहीं आया, जिससे पुलिस की कार्यवाही की वैधता और चुनाव प्रक्रिया की पारदर्शिता पर सवाल उठ रहे हैं।",
+    "analysis": "जामिया विश्वविद्यालय में हुए विरोध के बाद कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस ने अवैध प्रवेश का आरोप लगाते हुए शिकायत दर्ज की, पुलिस के अनुसार। उसी विवाद के दौरान इमरान मसूद को दिल्ली पुलिस ने हिरासत में ले लिया। दोनों घटनाओं ने विश्वविद्यालय में शांति बहाल करने के उपायों और सांसदों की जिम्मेदारी को लेकर सवाल उठाए हैं। अब यह स्पष्ट नहीं है कि शिकायत के आगे की जांच किस स्तर पर होगी और हिरासत के कारणों की पूरी जानकारी कब सार्वजनिक होगी।",
     "beat": "state_excess",
     "developments": [
       {
-        "at": "2026-10-25T06:36:47+00:00",
-        "date_label": "25 अक्टूबर, दोपहर 12:06 बजे",
-        "key": "34366fe19474",
+        "at": "2026-10-25T15:56:54+00:00",
+        "date_label": "25 अक्टूबर, रात 9:26 बजे",
+        "key": "85052d6370c4",
+        "source_hi": "पत्रिका",
+        "text": "पुलिस ने इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ अवैध प्रवेश की शिकायत दर्ज की"
+      },
+      {
+        "at": "2026-10-24T12:18:26+00:00",
+        "date_label": "24 अक्टूबर, शाम 5:48 बजे",
+        "key": "c89f9a8b1026",
         "source_hi": "",
-        "text": "पोलिस ने हंगामे में शामिल 7‑8 लोगों को हिरासत में लेकर पूछताछ शुरू की"
-      },
-      {
-        "at": "2026-10-25T04:45:14+00:00",
-        "date_label": "25 अक्टूबर, सुबह 10:15 बजे",
-        "key": "b3241c62bb4c",
-        "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "text": "पंचायत चुनाव के पहले चरण के परिणाम लाइव अपडेट होते दिखे, विभिन्न गांवों में विजेताओं की घोषणा शुरू"
-      },
-      {
-        "at": "2026-10-25T00:30:02+00:00",
-        "date_label": "25 अक्टूबर, सुबह 6:00 बजे",
-        "key": "61510d59b496",
-        "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "text": "राजस्थान में पहले चरण के सरपंच और वार्ड पंच के परिणाम आने शुरू हुए"
-      },
-      {
-        "at": "2026-10-24T17:57:00+00:00",
-        "date_label": "24 अक्टूबर, रात 11:27 बजे",
-        "key": "20f3084ac343",
-        "source_hi": "",
-        "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखने के बाद स्थिति को स्थिर बताया"
-      },
-      {
-        "at": "2026-10-24T17:57:00+00:00",
-        "date_label": "24 अक्टूबर, रात 11:27 बजे",
-        "key": "df61730bf99f",
-        "source_hi": "",
-        "text": "पथराव के बाद पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में ले लिया और लाठीचार्ज किया"
-      },
-      {
-        "at": "2026-10-24T17:57:00+00:00",
-        "date_label": "24 अक्टूबर, रात 11:27 बजे",
-        "key": "6797ec3a215e",
-        "source_hi": "",
-        "text": "कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
-      },
-      {
-        "at": "2026-10-24T17:52:44+00:00",
-        "date_label": "24 अक्टूबर, रात 11:22 बजे",
-        "key": "96aa6990e8c7",
-        "source_hi": "दैनिक भास्कर",
-        "text": "वोटों की गिनती कड़ी सुरक्षा के तहत जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
-      },
-      {
-        "at": "2026-10-24T17:22:21+00:00",
-        "date_label": "24 अक्टूबर, रात 10:52 बजे",
-        "key": "910aacd451d4",
-        "source_hi": "एबीपी न्यूज़",
-        "text": "पहले चरण के मतदान के बाद कुछ क्षेत्रों में झड़प और विरोध प्रदर्शन की रिपोर्टें आईं"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "2e099bd465d8",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखा, लाठीचार्ज के बाद स्थिति स्थिर हुई"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "64fea02824d6",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "मतगणना समाप्त होने के बाद भी कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "b151bc48037a",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "मतगणना के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "c97ba1f4012c",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "पोलिस ने लाठीचार्ज करने के बाद भी वोटों की गिनती जारी रखी"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "b1881bd5814d",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "मतगणना समाप्त होने के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
-      },
-      {
-        "at": "2026-10-24T17:20:00+00:00",
-        "date_label": "24 अक्टूबर, रात 10:50 बजे",
-        "key": "1096710252d7",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "पथराव के बाद पुलिस ने लाठीचार्ज किया और 12 से अधिक व्यक्तियों को हिरासत में ले लिया"
+        "text": "दिल्ली पुलिस ने इमरान मसूद को हिरासत में ले लिया"
       }
     ],
     "general": false,
-    "headline": "मोरीजा गांव में सरपंच चुनाव के दौरान पुलिस पर पथराव, लाठीचार्ज के बाद जवाबदेही की मांग",
-    "id": "e642d0082dd4",
+    "headline": "जामिया विश्वविद्यालय विवाद में कांग्रेस सांसदों के खिलाफ पुलिस में दर्ज शिकायत और हिरासत",
+    "id": "534237f45a27",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "मोरीजा में मतपेटी सील करने पर पथराव और लाठीचार्ज हुआ"
+        "text": "कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस में अवैध प्रवेश का आरोप लगाते हुए शिकायत दर्ज हुई"
       },
       {
         "evidence_ids": [
           1
         ],
-        "text": "पोलिस पर पथराव के बाद 7‑8 लोगों को हिरासत में लिया गया"
+        "text": "इमरान मसूद को दिल्ली पुलिस ने हिरासत में ले लिया"
       },
       {
         "evidence_ids": [
-          2
+          0
         ],
-        "text": "मतगणना के दौरान वोट चोरी के आरोपों पर पथराव हुआ"
+        "text": "शिकायत में बताया गया कि दोनों ने विश्वविद्यालय परिसर में अनधिकृत रूप से प्रवेश किया था।"
       }
     ],
-    "newest_evidence_at": "2026-10-25T13:51:34+00:00",
-    "severity": 8,
+    "newest_evidence_at": "2026-10-25T15:56:54+00:00",
+    "severity": 5,
     "sources": [
       {
-        "outlet": "",
+        "outlet": "पत्रिका",
         "summary": "",
-        "title": "चौमूं के मोरीजा में सरपंच चुनाव की मतगणना के दौरान हंगामा: मतपेटी बदलने की अफवाह पर पुलिस पर पथराव, लाठीचार्ज; 7-8 लोग हिरासत में",
-        "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxPY0FzY0VOUkhwVXpITTA3YWMwTms5OFpCb1MxcURockVqeVlfSTNpMzBraExXTS1OM2RlaXlTNmVMYmdMRlk0dTdhMW9zc2hmLVJna01pcHF1X1hhVlYxdnpqVmYwc2RIbEJMenRWYW1ITkszT2F0NW5CcmljWHM1R3oxTWJTX0NWcmNSNVdEOW1SSFBjeUdGLUdhX2g2eE1oZHQ1ZTlsRjlEYUwwRVgzQ1dzQlpNeGlFOTZzNzloM2pHajYxYnpYaXhIRGdiV0tJbkxjVDV3bWwzdUJwQnVyT1NsNEhwdjdCZUI1bkhfSFFlTXBpUVVmMWFZSUFzVTlxQjh2RUxzZ2dhX3lialhmNFhfTnBnbU93NzNxYzF4UGNiLTNkaUFWQjZCQnJVOHU0NHhB?oc=5",
-        "when": "25 अक्टूबर, दोपहर 12:06 बजे"
+        "title": "जामिया यूनिवर्सिटी विवाद: कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस में दर्ज हुई शिकायत, अवैध प्रवेेश का आरोप",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZ1A1R1lxendKNEtaeXhZTHRHT0RRRzM2cUp5Wk9aMGV6UXcxcHZBbTFlbjRrOWhYZzd1WW85S1V5S1g5eVYxaUh6alRWdkt2VDhZZGd3SC1sblh5d3VDZkpmcXdNbzRSaUt3ZUtDUU9WenBtQWFuaURSNTdtYlhQaThXSEh6Ri1VdGdJSHprTXktV0xrZG1DM1VoZUx2R1JtSEJ0MTJmaHBwakJKa2VIYjZWb1hzZ9IBtgFBVV95cUxNZ1A1R1lxendKNEtaeXhZTHRHT0RRRzM2cUp5Wk9aMGV6UXcxcHZBbTFlbjRrOWhYZzd1WW85S1V5S1g5eVYxaUh6alRWdkt2VDhZZGd3SC1sblh5d3VDZkpmcXdNbzRSaUt3ZUtDUU9WenBtQWFuaURSNTdtYlhQaThXSEh6Ri1VdGdJSHprTXktV0xrZG1DM1VoZUx2R1JtSEJ0MTJmaHBwakJKa2VIYjZWb1hzZw?oc=5",
+        "when": "25 अक्टूबर, रात 9:26 बजे"
       },
       {
         "outlet": "",
         "summary": "",
-        "title": "जयपुर में पंचायत चुनाव की मतगणना के दौरान मोरीजा में बवाल : वोट चोरी के आरोप पर पथराव, पुलिस का लाठीचार्ज",
-        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOOHdNa2diQmlraFdzREJPTE5iMWxpdWc0S1hZQWp3MjVyYjluMzRNWHlGYzA1T0x1N3A0R3ZwVGdVOUdISzZqOXBQbTZ4NVlURzU1YVZfUm1Qakt4LVhZbXFobVBPMTdwWmo5U3NleUdwYThmSHE1MmNaZTJGTTJrNU9VMGZ2ejV1b0ZVMWtCclZSR1dlM190aDVKTFVQTlN6NTRERVY4S216Z0RRaFVzUDhGNUpMeXdNaGFFWXpUZExma0hOUFlmNTdEc3FHdWNHWXpEQ3VHYmQ4S0NVU1c0U1J3UmVOTWVtWmlobl9SMA?oc=5",
-        "when": "24 अक्टूबर, रात 10:54 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "पंचायत चुनाव में वोट की चोट, कई जगह लाठीचार्ज और बवाल",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOejdpdWpjR2ZOUzJ2S0tUcjI3YVZZS3M3aDlza2RRYjlMLXMwTW52c0NlcDFmRUV2YmFSRU1uWl9oaVJSV1FjU1NQLW41aUQyQ3JuZHQ3ZDVXYnRkUW9kVEtBQTRXM3M2RWVhWWpfc3FST3hNWnRLQjZmbWdLaW0wcDJ0dXdLRTZPWDJMMjZLb01pWEllYkNMbEdhS0xOUC1neWwyNHFkb2djak1nSDl5QVB2ckFTVlZTcGJv?oc=5",
+        "title": "जामिया प्रदर्शन: दिल्ली पुलिस की हिरासत में इमरान मसूद",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYmFnaFNxd1B3M2V0SDl2Mjh6d2o3XzJsNTBzRVpvRTVLYWxLcWQyeWhCb3Z2Ynh1LXR1QlYzblRDQy1pREpkRjY1RW0tdWlqUDB4dkFFMUJVb3hjZTBIWS1xOXl1THZmTnFlbEdCZjVITUpxbGVRWm1fUzVrOHQyc09WR19zY2FtdVdZTmwwMUp2WXlBeWtEOEI4RTZub1NsU0lOcm9hM1dsUEcxRVBZcA?oc=5",
         "when": "24 अक्टूबर, शाम 5:48 बजे"
       }
     ],
-    "started_at": "2026-10-25T21:43:33.604658+00:00",
-    "what_next": "अगले सप्ताह जिला प्रशासन द्वारा स्वतंत्र जांच रिपोर्ट की सार्वजनिक सुनवाई की तिथि पर नज़र रखें।",
+    "started_at": "2026-10-25T22:48:21.764589+00:00",
+    "what_next": "जमा की गई शिकायत की प्रगति और इमरान मसूद की हिरासत से संबंधित न्यायिक सुनवाई की तिथि पर नज़र रखें।",
     "words": [
-      "election",
-      "sarpanch",
-      "violence",
-      "अफवाह",
+      "अवैध",
       "आरोप",
-      "आरोपों",
-      "गांव",
-      "चुनाव",
-      "चोट",
-      "चोरी",
-      "चौमूं",
-      "जगह",
-      "दौरान",
-      "पंचायत",
-      "पथराव",
+      "इमरान",
+      "कांग्रेस",
+      "खिलाफ",
+      "जामिया",
+      "दर्ज",
+      "दिल्ली",
       "पुलिस",
-      "बदलने",
-      "बवाल",
-      "मतगणना",
-      "मतपेटी",
-      "मोरीजा",
-      "लाठीचार्ज",
-      "लोग",
-      "वोट",
-      "सरपंच",
-      "सील",
-      "हंगामा",
+      "प्रतापगढ़ी",
+      "प्रदर्शन",
+      "प्रवेेश",
+      "मसूद",
+      "यूनिवर्सिटी",
+      "विवाद",
+      "शिकायत",
+      "सांसद",
       "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-25T21:43:33.604658+00:00",
+    "fetched_at": "2026-10-25T22:48:21.764589+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -495,7 +393,7 @@
   "other_stories": [
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने हाईकोर्ट के निर्णय पर एसीबी के कार्यों को उजागर किया।",
+      "summary": "",
       "title": "भ्रष्टाचार की पुष्टि के बाद भी एफआईआर दर्ज नहीं करना गंभीर, एसीबी ने आरोपियों को बचाने का प्रयास किया : हाईकोर्ट",
       "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQjV6bjdCSmVqaXY0UEhmbnVBN1BTLUNWMmFiZXJwWXVUNy1YQlhHcmxnMFZVUkliYWlDOWpuQ3pGd0dmczFzZXpGbmRWSlpHV1ptRjhrUkhOc3F0aVRteGFncWdJR1NhVUJXUmNzZTNnTmFpSWJUVnN6SFljeHE1b3RkWUx5STExOFNvVXBCQnZOVGlTZmtJS05IWHRqTHRuTkVPYXpKdDlXMW1WemVLSXhnTXNRaUJrZi1oVnVtcWpSS21mSHhNUUNqSXNiUTJKS3VkMWZxVWp0STJfelBEWUVZWHM2OVg1bkkwMTRvSUlVOTBYRlFXSFRvNHFiNHJhRl9sNVZWWkhOVjdPdThaMWJtWdIBmAJBVV95cUxNNF9veTluQ2pjU2hKdVM3TjFUNDJPa1UtZk1KVEo1MzVMSTNybThDbHZlVXNLLW9KbENjZFM3WFdYWkV0QV9OeTNJOFpTdlVXUlJrRHcybVZRRzZRMGk0UmtGNmJJSFVKaFJaMDFvVHB3S09GeWFxVlR1cERfZ3lZeUcwSmliQUdNZEY5alhUakZ3bXN0VmlCVXhwcVdjaWJ2TkZYNjRsdHM3MTFLRWFDTnJoRWFnanBjeTJOd0o5aFBNVm1qOXRHckhoTjdyWUFtNjJ6dDlUekkybmFZRVZ1MVFna05qaXdvSzVaQ1M3R3Rsa08wNnp0YlNnZk5SWFFBNXk2TTJnaFdDYnVmMmxaZnB3bTIxbkFy?oc=5",
       "when": ""
@@ -508,6 +406,13 @@
       "when": ""
     },
     {
+      "outlet": "दैनिक भास्कर",
+      "summary": "",
+      "title": "बरेली में एसओजी ने दो लोगों को हिरासत में लिया: राजस्थान के भट्ठे से रुपए लेकर भागने का आरोप, परिजनों ने था...",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNV1N5WnRBQkVFd1FFaFNwYkJBNUxyeHRBWkJaLXFVX1dxYWNxXzYwdXV3UW9JeE9EQ3F2QjRnT2ZMSS0ycDZXT0NmQVNCTXhGNlk3YnJ5VmFLYlNUUzFMYVhGZG83UXNDYWtCUWdySDI5dDRmekRLVGV0eGluNUlkU2ltVTB1eVVKZkVYaTYwdFBkdlBCNUlZV295b3J3M0xqMEM2c19HU1VyY0xQNzdLMFRzMTI4RUJkaWM3ZzFtY3IzejJKSG1BejZRWmFBbXdGS3EzU0FhSFdFVzFJdWJoR2Fhd3VMZ9IB5gFBVV95cUxNV1N5WnRBQkVFd1FFaFNwYkJBNUxyeHRBWkJaLXFVX1dxYWNxXzYwdXV3UW9JeE9EQ3F2QjRnT2ZMSS0ycDZXT0NmQVNCTXhGNlk3YnJ5VmFLYlNUUzFMYVhGZG83UXNDYWtCUWdySDI5dDRmekRLVGV0eGluNUlkU2ltVTB1eVVKZkVYaTYwdFBkdlBCNUlZV295b3J3M0xqMEM2c19HU1VyY0xQNzdLMFRzMTI4RUJkaWM3ZzFtY3IzejJKSG1BejZRWmFBbXdGS3EzU0FhSFdFVzFJdWJoR2Fhd3VMZw?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "",
       "summary": "",
       "title": "परविंदर सिंह झोटा हत्याकांड को लेकर पंजाब में विरोध-प्रदर्शन, कई जिलों में फूंके गए ‘आप’ सरकार के पुतले",
@@ -516,28 +421,47 @@
     },
     {
       "outlet": "",
-      "summary": "भास्कर डिजिटल ने एसआईआर के खिलाफ प्रदर्शन और चुनाव रद्दीकरण की मांगों को रिपोर्ट किया।",
-      "title": "मल्लिकार्जुन खड़गे : एसआईआर के खिलाफ प्रदर्शन ‘आजादी की दूसरी लड़ाई’, पिछले दो साल के विधानसभा चुनाव रद्द करने की मांग",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwMWdKam9DcW81WUZyYzNuYjFaWnJZODdXZi05bHM0OFVyU1VudTlwaHJoY2xieTJ6UVpTYlk2QlpFNHJ4UWNTTzlYUVVkeWlYTmpmWjg3d21zV2VlZmF2aW1EWUJIcVBLNWZ2Nk5rb1dudzlOY3RuRWR0LWZNQQ?oc=5",
+      "summary": "",
+      "title": "जयपुर: राज्यपाल हरिभाऊ बागडे ने राजस्थानी फिल्म ‘माँ’ के ग्रैंड रिलीज का किया शुभारंभ",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQY1VnRkFtakxacUV1SlpaRkpHWjc4bTRiV3RHc2JVUmFFTkZjeFcxS1ItWEVqRUNSWkFfOGMtdV8wQUZBZWxDZnJYS1Qwdk9uWjV1MGlIcWJKTkV3WFVjcHBqSlFKTW5rT0VrUDBZQS1JZ0txQVFDTGxBV3JZOVlPSmdTTjhfNDZLNjBoZWJVN1VfQUJCVXZBbmd4Um1COGE0R0xoWVlSUmdTNXRYd0JyYmZObXg3QdIBtgFBVV95cUxQY1VnRkFtakxacUV1SlpaRkpHWjc4bTRiV3RHc2JVUmFFTkZjeFcxS1ItWEVqRUNSWkFfOGMtdV8wQUZBZWxDZnJYS1Qwdk9uWjV1MGlIcWJKTkV3WFVjcHBqSlFKTW5rT0VrUDBZQS1JZ0txQVFDTGxBV3JZOVlPSmdTTjhfNDZLNjBoZWJVN1VfQUJCVXZBbmd4Um1COGE0R0xoWVlSUmdTNXRYd0JyYmZObXg3QQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
+      "outlet": "दैनिक भास्कर",
       "summary": "",
-      "title": "अखिल भारतीय पुलिस तीरंदाजी प्रतियोगिता में राजस्थान और यूपी पुलिस का शानदार प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZnZsWEh5RkEtU2NfMzVPcVBtV2tEalJqU2VfN29zWFN0dlZtUmxWcWZaVkxPbTZvd0VyT2dncjlYSEQtV1phV1d2cV9fQzFTaTFSaWZFRE9PaUxZSjBfdzY5dzFQRW9jbmdpRjhLOUF0eUdhS0c5enJoZmxjNjgxaFVR?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "भाजपा सरकार पर कांग्रेस का हल्लाबोल! जीतू पटवारी गरजे, उमंग सिंघार ने उठाया महानदी पुल का मुद्दा",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBUV2dWNDJ3LXZWQTVEMWdfRDl2cjdKbzFNRXVlZXRaWmFaUzFWdy1zbWZFTGc3ckJua1R4aWt3R1dFaUVIVGxxUlBjczVacU15WTRIVg?oc=5",
+      "title": "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZTh5ZXdNdnhsSzBpbFQyN3F0eGlwMmxqbmkyXy1FbHc3cUIzci1SSk1iazB1Ry1SZ1dMY2ZzUk5zc3NjNU41aVlGOWx0TzI2YzdQWjBCdFdLc1ZRREdKaHQza2NTempvcWxXYmZhSFA1S19KUjBjTUhhRFRvREdlNnp4QUcwdnpLOHJjRWNuY2JDdGZvVUc1UXhsOEUyNElNRGVyYW9NblR1cTVNZndHdFpUTUJ6YVJYeXZQYWZydkV0d0IySmF6M0JhbENhNVdvQ2lNMzRhUkhybEFM0gHiAUFVX3lxTE9hVEdPMmNVWXJuZkZiaGFPUUwyWGxURXo3RElVOTg0ZTFFRUN3a29iOTdlUGdnaElUd3RmbWtOMjloLUpxTTc0RGFzSGFNTi1tV3cwQnVYWVAtM3g5S1VQTnhOdndTa2RPcTZ4Y1NHMUlMU2NxNEJQbV9KRVdkR0N3akpYSnoybl83cEozeHhzRVdIX1lrTnZTbDV6azgyR0NRcFBEQ1ZjMWJCQWZsZmQwOHhRSlBkZFlHUkRPQ1BEMkpvbnUyWUFwbW8zX2VMd0ZlSDk5aUdCRjVVSG9adG8yclE?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-25T22:48:21.764589+00:00",
+      "calls": 4,
+      "lead": "जामिया विश्वविद्यालय विवाद में कांग्रेस सांसदों के खिलाफ पुलिस में दर्ज शिकायत और हिरासत",
+      "lead_id": "534237f45a27",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “जामिया विश्वविद्यालय में हुए विरोध के बाद कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस ने अवैध प्रवेश…”",
+          "sentence": "जामिया विश्वविद्यालय में हुए विरोध के बाद कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस ने अवैध प्रवेश का आरोप लगाते हुए शिकायत दर्ज की।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 157,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 1.1,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "जामिया यूनिवर्सिटी विवाद: कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस…"
+      ]
+    },
     {
       "at": "2026-10-25T21:43:33.604658+00:00",
       "calls": 4,
@@ -1707,32 +1631,6 @@
       "tried": [
         "Rajasthan High Court Says Anti-Corruption Bureau Tried To Shield SBI Officials By Not…"
       ]
-    },
-    {
-      "at": "2026-10-21T20:06:43.780461+00:00",
-      "calls": 4,
-      "lead": "राजस्थान हाई कोर्ट ने एसीबी को 40 लाख की रिश्वत के मामले में एफआईआर दर्ज करने का आदेश दिया",
-      "lead_id": "ec7f1fd2c98c",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 165,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 4.9,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "Rajasthan High Court Says Anti-Corruption Bureau Tried To Shield SBI Officials By Not…"
-      ]
     }
   ],
   "schema": 1,
@@ -1790,6 +1688,7 @@
     "03b8df026e3e": "2026-10-22T14:06:51.644487+00:00",
     "03c18a5b9c16": "2026-10-20T05:59:25.343144+00:00",
     "03e004aa8f7f": "2026-10-20T05:59:25.343144+00:00",
+    "03e8c739d20f": "2026-10-25T22:48:21.764589+00:00",
     "04030f041942": "2026-10-21T10:04:46.795819+00:00",
     "0432ed57511c": "2026-10-20T11:29:16.147736+00:00",
     "044d5cede153": "2026-10-22T07:56:30.342036+00:00",
@@ -1844,6 +1743,7 @@
     "078617e86c4b": "2026-10-25T16:09:10.324165+00:00",
     "079ba3d4bf2d": "2026-10-23T01:58:18.161657+00:00",
     "07a9cc15051a": "2026-10-22T07:56:30.342036+00:00",
+    "07b8bfa19118": "2026-10-25T22:48:21.764589+00:00",
     "07bb0354bca4": "2026-10-25T19:02:32.439843+00:00",
     "07be7309a158": "2026-10-23T07:55:43.853827+00:00",
     "07ca9fc585e5": "2026-10-19T17:45:50.212520+00:00",
@@ -2399,6 +2299,7 @@
     "30b1657add43": "2026-10-21T10:04:46.795819+00:00",
     "30d2aa00045a": "2026-10-22T18:47:10.718648+00:00",
     "30d381fad724": "2026-10-22T15:13:52.617501+00:00",
+    "30d5f12567c4": "2026-10-25T22:48:21.764589+00:00",
     "31247f4729e1": "2026-10-22T14:06:51.644487+00:00",
     "3143f09b5937": "2026-10-23T18:45:20.147810+00:00",
     "315dc46e7651": "2026-10-20T05:59:25.343144+00:00",
@@ -2412,10 +2313,12 @@
     "31ce0135a6c0": "2026-10-24T10:52:00.458310+00:00",
     "31d9082860ec": "2026-10-21T04:39:01.686969+00:00",
     "31ef63b8ed25": "2026-10-25T16:09:10.324165+00:00",
+    "320145b18def": "2026-10-25T22:48:21.764589+00:00",
     "3207dd6479b8": "2026-10-24T23:09:04.608966+00:00",
     "320c926a1965": "2026-10-20T05:59:25.343144+00:00",
     "3212437c8a5d": "2026-10-22T14:06:51.644487+00:00",
     "321603dd2656": "2026-10-19T15:33:28.385454+00:00",
+    "3229820f464d": "2026-10-25T22:48:21.764589+00:00",
     "32423a6d6d74": "2026-10-22T18:47:10.718648+00:00",
     "325e45e5f5f1": "2026-10-19T07:42:56.666871+00:00",
     "32705eafc62f": "2026-10-20T16:57:13.540882+00:00",
@@ -2479,6 +2382,7 @@
     "383e7c4c1d74": "2026-10-19T21:01:39.610216+00:00",
     "384e6dc7f9a2": "2026-10-24T18:05:39.175055+00:00",
     "3858ba7eaf0d": "2026-10-25T06:06:07.275626+00:00",
+    "388bede5809d": "2026-10-25T22:48:21.764589+00:00",
     "3895a4add411": "2026-10-25T06:06:07.275626+00:00",
     "38c59866790b": "2026-10-19T07:42:56.666871+00:00",
     "38ca0c46b2c6": "2026-10-19T05:17:39.844410+00:00",
@@ -3453,6 +3357,7 @@
     "804409678ba6": "2026-10-22T14:06:51.644487+00:00",
     "804b87fa6389": "2026-10-24T14:28:46.688067+00:00",
     "80534d738fd3": "2026-10-23T18:45:20.147810+00:00",
+    "8056db07f80b": "2026-10-25T22:48:21.764589+00:00",
     "805ef2112f0a": "2026-10-20T01:15:44.060643+00:00",
     "8071796cf913": "2026-10-21T15:12:01.228144+00:00",
     "80b748c2ca1b": "2026-10-23T13:47:56.125479+00:00",
@@ -3639,6 +3544,7 @@
     "8d48614bd348": "2026-10-24T06:26:28.357747+00:00",
     "8d5523f75472": "2026-10-19T21:01:39.610216+00:00",
     "8d79e631765c": "2026-10-23T18:45:20.147810+00:00",
+    "8d8997afa574": "2026-10-25T22:48:21.764589+00:00",
     "8d8c38b8cc6c": "2026-10-23T10:03:08.848964+00:00",
     "8d963705e60e": "2026-10-23T07:55:43.853827+00:00",
     "8db833be462b": "2026-10-20T12:07:51.317390+00:00",
@@ -4873,7 +4779,6 @@
     "e89cc158b75b": "2026-10-22T14:06:51.644487+00:00",
     "e89d8774d455": "2026-10-19T11:14:10.509979+00:00",
     "e8a3596e3720": "2026-10-24T18:21:05.402874+00:00",
-    "e8ae058f836d": "2026-10-18T21:53:08.022225+00:00",
     "e8ca9f9aedfa": "2026-10-19T05:17:39.844410+00:00",
     "e8cb1f87e451": "2026-10-24T18:05:39.175055+00:00",
     "e8e4b135805b": "2026-10-19T15:33:28.385454+00:00",
@@ -5112,6 +5017,7 @@
     "f9ba5f41deb7": "2026-10-21T10:04:46.795819+00:00",
     "f9da009d7c61": "2026-10-24T18:05:39.175055+00:00",
     "f9dc55f3740d": "2026-10-22T14:06:51.644487+00:00",
+    "f9deb3b6d4ea": "2026-10-25T22:48:21.764589+00:00",
     "f9e705a761dd": "2026-10-20T11:29:16.147736+00:00",
     "f9fedfa1acde": "2026-10-19T11:14:10.509979+00:00",
     "fa1a48d13668": "2026-10-20T16:57:13.540882+00:00",
@@ -5190,6 +5096,145 @@
     "fff0c3808f49": "2026-10-22T18:47:10.718648+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "state_excess",
+      "developments": [
+        {
+          "at": "2026-10-25T06:36:47+00:00",
+          "date_label": "25 अक्टूबर, दोपहर 12:06 बजे",
+          "key": "34366fe19474",
+          "source_hi": "",
+          "text": "पोलिस ने हंगामे में शामिल 7‑8 लोगों को हिरासत में लेकर पूछताछ शुरू की"
+        },
+        {
+          "at": "2026-10-25T04:45:14+00:00",
+          "date_label": "25 अक्टूबर, सुबह 10:15 बजे",
+          "key": "b3241c62bb4c",
+          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
+          "text": "पंचायत चुनाव के पहले चरण के परिणाम लाइव अपडेट होते दिखे, विभिन्न गांवों में विजेताओं की घोषणा शुरू"
+        },
+        {
+          "at": "2026-10-25T00:30:02+00:00",
+          "date_label": "25 अक्टूबर, सुबह 6:00 बजे",
+          "key": "61510d59b496",
+          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
+          "text": "राजस्थान में पहले चरण के सरपंच और वार्ड पंच के परिणाम आने शुरू हुए"
+        },
+        {
+          "at": "2026-10-24T17:57:00+00:00",
+          "date_label": "24 अक्टूबर, रात 11:27 बजे",
+          "key": "20f3084ac343",
+          "source_hi": "",
+          "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखने के बाद स्थिति को स्थिर बताया"
+        },
+        {
+          "at": "2026-10-24T17:57:00+00:00",
+          "date_label": "24 अक्टूबर, रात 11:27 बजे",
+          "key": "df61730bf99f",
+          "source_hi": "",
+          "text": "पथराव के बाद पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में ले लिया और लाठीचार्ज किया"
+        },
+        {
+          "at": "2026-10-24T17:57:00+00:00",
+          "date_label": "24 अक्टूबर, रात 11:27 बजे",
+          "key": "6797ec3a215e",
+          "source_hi": "",
+          "text": "कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
+        },
+        {
+          "at": "2026-10-24T17:52:44+00:00",
+          "date_label": "24 अक्टूबर, रात 11:22 बजे",
+          "key": "96aa6990e8c7",
+          "source_hi": "दैनिक भास्कर",
+          "text": "वोटों की गिनती कड़ी सुरक्षा के तहत जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
+        },
+        {
+          "at": "2026-10-24T17:22:21+00:00",
+          "date_label": "24 अक्टूबर, रात 10:52 बजे",
+          "key": "910aacd451d4",
+          "source_hi": "एबीपी न्यूज़",
+          "text": "पहले चरण के मतदान के बाद कुछ क्षेत्रों में झड़प और विरोध प्रदर्शन की रिपोर्टें आईं"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "2e099bd465d8",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखा, लाठीचार्ज के बाद स्थिति स्थिर हुई"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "64fea02824d6",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "मतगणना समाप्त होने के बाद भी कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "b151bc48037a",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "मतगणना के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "c97ba1f4012c",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "पोलिस ने लाठीचार्ज करने के बाद भी वोटों की गिनती जारी रखी"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "b1881bd5814d",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "मतगणना समाप्त होने के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
+        },
+        {
+          "at": "2026-10-24T17:20:00+00:00",
+          "date_label": "24 अक्टूबर, रात 10:50 बजे",
+          "key": "1096710252d7",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "पथराव के बाद पुलिस ने लाठीचार्ज किया और 12 से अधिक व्यक्तियों को हिरासत में ले लिया"
+        }
+      ],
+      "headline": "मोरीजा गांव में सरपंच चुनाव के दौरान पुलिस पर पथराव, लाठीचार्ज के बाद जवाबदेही की मांग",
+      "id": "e642d0082dd4",
+      "led_from": "2026-10-25T21:43:33.604658+00:00",
+      "led_to": "2026-10-25T22:48:21.764589+00:00",
+      "severity": 8,
+      "words": [
+        "election",
+        "sarpanch",
+        "violence",
+        "अफवाह",
+        "आरोप",
+        "आरोपों",
+        "गांव",
+        "चुनाव",
+        "चोट",
+        "चोरी",
+        "चौमूं",
+        "जगह",
+        "दौरान",
+        "पंचायत",
+        "पथराव",
+        "पुलिस",
+        "बदलने",
+        "बवाल",
+        "मतगणना",
+        "मतपेटी",
+        "मोरीजा",
+        "लाठीचार्ज",
+        "लोग",
+        "वोट",
+        "सरपंच",
+        "सील",
+        "हंगामा",
+        "हिरासत"
+      ]
+    },
     {
       "against_state": true,
       "beat": "state_excess",
@@ -5353,106 +5398,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-10-25T04:45:14+00:00",
-          "date_label": "25 अक्टूबर, सुबह 10:15 बजे",
-          "key": "b3241c62bb4c",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "पंचायत चुनाव के पहले चरण के परिणाम लाइव अपडेट होते दिखे, विभिन्न गांवों में विजेताओं की घोषणा शुरू"
-        },
-        {
-          "at": "2026-10-25T00:30:02+00:00",
-          "date_label": "25 अक्टूबर, सुबह 6:00 बजे",
-          "key": "61510d59b496",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "राजस्थान में पहले चरण के सरपंच और वार्ड पंच के परिणाम आने शुरू हुए"
-        },
-        {
-          "at": "2026-10-24T17:57:00+00:00",
-          "date_label": "24 अक्टूबर, रात 11:27 बजे",
-          "key": "20f3084ac343",
-          "source_hi": "",
-          "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखने के बाद स्थिति को स्थिर बताया"
-        },
-        {
-          "at": "2026-10-24T17:57:00+00:00",
-          "date_label": "24 अक्टूबर, रात 11:27 बजे",
-          "key": "df61730bf99f",
-          "source_hi": "",
-          "text": "पथराव के बाद पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में ले लिया और लाठीचार्ज किया"
-        },
-        {
-          "at": "2026-10-24T17:57:00+00:00",
-          "date_label": "24 अक्टूबर, रात 11:27 बजे",
-          "key": "6797ec3a215e",
-          "source_hi": "",
-          "text": "कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
-        },
-        {
-          "at": "2026-10-24T17:52:44+00:00",
-          "date_label": "24 अक्टूबर, रात 11:22 बजे",
-          "key": "96aa6990e8c7",
-          "source_hi": "दैनिक भास्कर",
-          "text": "वोटों की गिनती कड़ी सुरक्षा के तहत जारी रही, जिससे प्रक्रिया की वैधता पर चर्चा बढ़ी"
-        },
-        {
-          "at": "2026-10-24T17:22:21+00:00",
-          "date_label": "24 अक्टूबर, रात 10:52 बजे",
-          "key": "910aacd451d4",
-          "source_hi": "एबीपी न्यूज़",
-          "text": "पहले चरण के मतदान के बाद कुछ क्षेत्रों में झड़प और विरोध प्रदर्शन की रिपोर्टें आईं"
-        },
-        {
-          "at": "2026-10-24T17:20:00+00:00",
-          "date_label": "24 अक्टूबर, रात 10:50 बजे",
-          "key": "2e099bd465d8",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "पुलिस ने 12 से अधिक व्यक्तियों को हिरासत में रखा, लाठीचार्ज के बाद स्थिति स्थिर हुई"
-        },
-        {
-          "at": "2026-10-24T17:20:00+00:00",
-          "date_label": "24 अक्टूबर, रात 10:50 बजे",
-          "key": "64fea02824d6",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "मतगणना समाप्त होने के बाद भी कड़ी सुरक्षा के तहत वोटों की गिनती जारी रही"
-        },
-        {
-          "at": "2026-10-24T17:20:00+00:00",
-          "date_label": "24 अक्टूबर, रात 10:50 बजे",
-          "key": "b151bc48037a",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "मतगणना के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
-        },
-        {
-          "at": "2026-10-24T17:20:00+00:00",
-          "date_label": "24 अक्टूबर, रात 10:50 बजे",
-          "key": "72392a6e74ac",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "मतगणना के बाद मतपेटी सील करने के दौरान ग्रामीणों ने एजेंट को बाहर निकालने का आरोप लगाते हुए हिंसा भड़काई"
-        },
-        {
-          "at": "2026-10-24T17:20:00+00:00",
-          "date_label": "24 अक्टूबर, रात 10:50 बजे",
-          "key": "c97ba1f4012c",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "पोलिस ने लाठीचार्ज करने के बाद भी वोटों की गिनती जारी रखी"
-        },
-        {
-          "at": "2026-10-24T17:20:00+00:00",
-          "date_label": "24 अक्टूबर, रात 10:50 बजे",
-          "key": "b1881bd5814d",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "मतगणना समाप्त होने के बाद ग्राम पंचायत में शांतिपूर्ण मतदान के दौरान मतपेटी सील करने पर हंगामा छिड़ा"
-        },
-        {
-          "at": "2026-10-24T17:20:00+00:00",
-          "date_label": "24 अक्टूबर, रात 10:50 बजे",
-          "key": "1096710252d7",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "पथराव के बाद पुलिस ने लाठीचार्ज किया और 12 से अधिक व्यक्तियों को हिरासत में ले लिया"
-        }
-      ],
       "headline": "राजस्थान पंचायत चुनाव में वोट गिनती के दौरान जयपुर मोरीजा में वोट चोरी के आरोप पर हंगामा",
       "id": "ac26b7be7f4e",
       "led_from": "2026-10-24T23:09:04.608966+00:00",
@@ -6825,15 +6770,6 @@
       "id": "dbccde577f7d",
       "led_from": "2026-09-28T00:41:12.109720+00:00",
       "led_to": "2026-09-30T13:38:46.988927+00:00",
-      "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "police misconduct",
-      "headline": "जयपुर में दो पुलिस कांस्टेबलों पर महिला से छेड़छाड़ के आरोप, थाने के लॉकअप में बंद",
-      "id": "25320bbd3f53",
-      "led_from": "2026-09-28T00:41:12.109720+00:00",
-      "led_to": "2026-09-29T15:45:47.161546+00:00",
       "severity": 7
     }
   ]

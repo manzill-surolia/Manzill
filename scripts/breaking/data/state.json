@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-25T22:48:21.764589+00:00",
-  "feed_hash": "c298467073180af8",
+  "checked_at": "2026-10-26T00:19:20.932011+00:00",
+  "feed_hash": "8098ea4e4d276df1",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 519,
+      "ok": 520,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 573,
+      "ok": 574,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "etv-raj": {
@@ -109,137 +109,137 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 573,
+      "ok": 574,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 573,
+      "ok": 574,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "ie-jaipur": {
-      "disabled_until": "2026-10-25T23:09:04.609358+00:00",
-      "fail": 63,
+      "disabled_until": "2026-10-27T00:19:20.932431+00:00",
+      "fail": 64,
       "last_ok": null,
       "note": "HTTP 403",
       "ok": 0,
-      "streak": 63
+      "streak": 64
     },
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 519,
+      "ok": 520,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 515,
+      "ok": 516,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 519,
+      "ok": 520,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-25T22:48:21.764991+00:00",
+      "last_ok": "2026-10-26T00:19:20.932431+00:00",
       "note": "",
-      "ok": 824,
+      "ok": 825,
       "streak": 0
     },
     "zee-raj": {
@@ -283,99 +283,163 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-25T22:48:21.764589+00:00",
+  "generated_at": "2026-10-26T00:19:20.932011+00:00",
   "last_snapshot_date": "2026-10-25",
   "lead": {
     "accountability_questions": [
-      "जामिया विश्वविद्यालय में हुए विरोध के दौरान पुलिस ने अवैध प्रवेश के आरोप की जांच किस विभाग को सौंपी है?",
-      "हिरासत में लिए गए इमरान मसूद के खिलाफ आगे की कानूनी प्रक्रिया कौन सी है और किस अधिकारी की देखरेख में होगी?",
-      "विश्वविद्यालय प्रशासन ने इस विवाद में शांति बहाल करने के लिए कौन से कदम उठाए और उनकी प्रभावशीलता का मूल्यांकन कौन करेगा?"
+      "क्या पुलिस ने सभी गिरफ्तारियों के लिए उचित प्रक्रिया का पालन किया?",
+      "क्या जांच के दौरान सभी संदिग्धों से पूर्ण बयान लिया गया है?",
+      "क्या राज्य सरकार ने इस मामले की प्रगति पर समय-समय पर रिपोर्ट जारी की है?"
     ],
     "against_state": true,
-    "analysis": "जामिया विश्वविद्यालय में हुए विरोध के बाद कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस ने अवैध प्रवेश का आरोप लगाते हुए शिकायत दर्ज की, पुलिस के अनुसार। उसी विवाद के दौरान इमरान मसूद को दिल्ली पुलिस ने हिरासत में ले लिया। दोनों घटनाओं ने विश्वविद्यालय में शांति बहाल करने के उपायों और सांसदों की जिम्मेदारी को लेकर सवाल उठाए हैं। अब यह स्पष्ट नहीं है कि शिकायत के आगे की जांच किस स्तर पर होगी और हिरासत के कारणों की पूरी जानकारी कब सार्वजनिक होगी।",
+    "analysis": "राजस्थान पुलिस ने अतर सिंह भड़ाना हत्याकांड में तीन अतिरिक्त आरोपियों को गिरफ्तार किया, जिनमें 5 हजार रुपए का इनामी दानवीर भी शामिल है। इससे अब तक कुल पंद्रह लोगों को हिरासत में ले लिया गया है, जैसा कि अमर उजाला की रिपोर्ट में बताया गया है। पुलिस ने कहा कि पूछताछ जारी है और सभी संदिग्धों से विस्तृत बयान लिये जाएंगे। वर्तमान में मामले की जाँच में कई मोड़ हैं, और आगे की कार्रवाई के लिए पुलिस को अतिरिक्त निर्देशों की आवश्यकता है।",
     "beat": "state_excess",
     "developments": [
       {
-        "at": "2026-10-25T15:56:54+00:00",
-        "date_label": "25 अक्टूबर, रात 9:26 बजे",
-        "key": "85052d6370c4",
-        "source_hi": "पत्रिका",
-        "text": "पुलिस ने इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ अवैध प्रवेश की शिकायत दर्ज की"
+        "at": "2026-10-25T17:27:33+00:00",
+        "date_label": "25 अक्टूबर, रात 10:57 बजे",
+        "key": "5c26c7c613cf",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "राजस्थान पत्रिका के अनुसार, पुलिस ने वैर थाना क्षेत्र के भौंडा गांव के तीन आरोपियों को गिरफ्तार किया, जिसमें 5 हजार रुपए का इनामी दानवीर भी शामिल है"
       },
       {
-        "at": "2026-10-24T12:18:26+00:00",
-        "date_label": "24 अक्टूबर, शाम 5:48 बजे",
-        "key": "c89f9a8b1026",
+        "at": "2026-10-25T12:50:00+00:00",
+        "date_label": "25 अक्टूबर, शाम 6:20 बजे",
+        "key": "18c22cc5e177",
         "source_hi": "",
-        "text": "दिल्ली पुलिस ने इमरान मसूद को हिरासत में ले लिया"
+        "text": "पुलिस ने दो निलंबित कांस्टेबलों के खिलाफ अनुशासनात्मक कार्रवाई की शुरुआत की"
+      },
+      {
+        "at": "2026-10-25T11:55:05+00:00",
+        "date_label": "25 अक्टूबर, शाम 5:25 बजे",
+        "key": "4a553b70be74",
+        "source_hi": "",
+        "text": "धौलपुर में थाने की खिड़की तोड़कर फरार हुए आरोपी पर पुलिस महकमे में हड़कंप, दो कॉन्स्टेबल निलंबित"
+      },
+      {
+        "at": "2026-10-25T11:55:05+00:00",
+        "date_label": "25 अक्टूबर, शाम 5:25 बजे",
+        "key": "5f1939b7a7d8",
+        "source_hi": "",
+        "text": "पुलिस ने कस्टडी के दौरान सुरक्षा उपायों की कमी को उजागर किया और जांच टीम गठित की"
+      },
+      {
+        "at": "2026-10-25T11:55:05+00:00",
+        "date_label": "25 अक्टूबर, शाम 5:25 बजे",
+        "key": "6130bc6d71d4",
+        "source_hi": "",
+        "text": "पुलिस महकमे में हड़कंप, दो कांस्टेबल निलंबित किए गए"
+      },
+      {
+        "at": "2026-10-25T11:55:05+00:00",
+        "date_label": "25 अक्टूबर, शाम 5:25 बजे",
+        "key": "b6708c376d7b",
+        "source_hi": "",
+        "text": "कस्टडी के दौरान सुरक्षा उपायों की कमी को उजागर किया और जांच टीम गठित की"
+      },
+      {
+        "at": "2026-10-25T00:33:35+00:00",
+        "date_label": "25 अक्टूबर, सुबह 6:03 बजे",
+        "key": "6bf69bfb5cd4",
+        "source_hi": "न्यूज डेस्क, अमर उजाला, धौलपुर",
+        "text": "पुलिस थाने में कस्टडी के दौरान आरोपी ने खिड़की तोड़कर फरार हो गया, वह आठ दिन पहले 261 किलोग्राम गांजा बरामदगी के मामले में गिरफ्तार था"
+      },
+      {
+        "at": "2026-10-25T00:33:35+00:00",
+        "date_label": "25 अक्टूबर, सुबह 6:03 बजे",
+        "key": "6cf885a4a992",
+        "source_hi": "न्यूज डेस्क, अमर उजाला, धौलपुर",
+        "text": "अभियुक्त को राष्ट्रीय राजमार्ग‑44 पर 261 किलोग्राम गांजा बरामदगी के मामले में गिरफ्तार किया गया था"
+      },
+      {
+        "at": "2026-10-25T00:33:35+00:00",
+        "date_label": "25 अक्टूबर, सुबह 6:03 बजे",
+        "key": "5e46b4e0a058",
+        "source_hi": "न्यूज डेस्क, अमर उजाला, धौलपुर",
+        "text": "आरोपी को राष्ट्रीय राजमार्ग‑44 पर 261 किलोग्राम गांजा बरामदगी के मामले में गिरफ्तार किया गया था"
+      },
+      {
+        "at": "2026-10-23T05:15:49+00:00",
+        "date_label": "23 अक्टूबर, सुबह 10:45 बजे",
+        "key": "3620703907c2",
+        "source_hi": "अमर उजाला",
+        "text": "अमर उजाला ने रिपोर्ट किया कि दो और आरोपी हिरासत में ले लिए गए, जिससे कुल गिरफ्तार 15 हो गया"
       }
     ],
     "general": false,
-    "headline": "जामिया विश्वविद्यालय विवाद में कांग्रेस सांसदों के खिलाफ पुलिस में दर्ज शिकायत और हिरासत",
-    "id": "534237f45a27",
+    "headline": "राजस्थान में पूर्व विधायक अतर सिंह भड़ाना हत्याकांड में पुलिस ने तीन नए आरोपी गिरफ्तार किए",
+    "id": "b9fd5ec94533",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस में अवैध प्रवेश का आरोप लगाते हुए शिकायत दर्ज हुई"
+        "text": "पुलिस ने तीन नए आरोपी गिरफ्तार किए, जिनमें 5 हजार रुपए का इनामी दानवीर शामिल है"
       },
       {
         "evidence_ids": [
           1
         ],
-        "text": "इमरान मसूद को दिल्ली पुलिस ने हिरासत में ले लिया"
+        "text": "अब तक कुल पंद्रह लोगों को हत्याकांड में गिरफ्तार किया गया है"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "शिकायत में बताया गया कि दोनों ने विश्वविद्यालय परिसर में अनधिकृत रूप से प्रवेश किया था।"
+        "text": "दो अतिरिक्त आरोपी 23 अक्टूबर को हिरासत में ले लिए गए"
       }
     ],
-    "newest_evidence_at": "2026-10-25T15:56:54+00:00",
-    "severity": 5,
+    "newest_evidence_at": "2026-10-25T17:27:33+00:00",
+    "severity": 4,
     "sources": [
       {
-        "outlet": "पत्रिका",
+        "outlet": "राजस्थान पत्रिका",
         "summary": "",
-        "title": "जामिया यूनिवर्सिटी विवाद: कांग्रेस सांसद इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ पुलिस में दर्ज हुई शिकायत, अवैध प्रवेेश का आरोप",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZ1A1R1lxendKNEtaeXhZTHRHT0RRRzM2cUp5Wk9aMGV6UXcxcHZBbTFlbjRrOWhYZzd1WW85S1V5S1g5eVYxaUh6alRWdkt2VDhZZGd3SC1sblh5d3VDZkpmcXdNbzRSaUt3ZUtDUU9WenBtQWFuaURSNTdtYlhQaThXSEh6Ri1VdGdJSHprTXktV0xrZG1DM1VoZUx2R1JtSEJ0MTJmaHBwakJKa2VIYjZWb1hzZ9IBtgFBVV95cUxNZ1A1R1lxendKNEtaeXhZTHRHT0RRRzM2cUp5Wk9aMGV6UXcxcHZBbTFlbjRrOWhYZzd1WW85S1V5S1g5eVYxaUh6alRWdkt2VDhZZGd3SC1sblh5d3VDZkpmcXdNbzRSaUt3ZUtDUU9WenBtQWFuaURSNTdtYlhQaThXSEh6Ri1VdGdJSHprTXktV0xrZG1DM1VoZUx2R1JtSEJ0MTJmaHBwakJKa2VIYjZWb1hzZw?oc=5",
-        "when": "25 अक्टूबर, रात 9:26 बजे"
+        "title": "भरतपुर में पुलिस ने तीन नए आरोपी गिरफ्तार किए, जिनमें 5 हजार रुपए का इनामी दानवीर शामिल है।",
+        "url": "https://www.patrika.com/bharatpur-news/atar-singh-bhadana-murder-case-update-three-more-arrested-21008220",
+        "when": "25 अक्टूबर, रात 10:57 बजे"
       },
       {
-        "outlet": "",
-        "summary": "",
-        "title": "जामिया प्रदर्शन: दिल्ली पुलिस की हिरासत में इमरान मसूद",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYmFnaFNxd1B3M2V0SDl2Mjh6d2o3XzJsNTBzRVpvRTVLYWxLcWQyeWhCb3Z2Ynh1LXR1QlYzblRDQy1pREpkRjY1RW0tdWlqUDB4dkFFMUJVb3hjZTBIWS1xOXl1THZmTnFlbEdCZjVITUpxbGVRWm1fUzVrOHQyc09WR19zY2FtdVdZTmwwMUp2WXlBeWtEOEI4RTZub1NsU0lOcm9hM1dsUEcxRVBZcA?oc=5",
-        "when": "24 अक्टूबर, शाम 5:48 बजे"
+        "outlet": "अमर उजाला",
+        "summary": "पुलिस ने दो अतिरिक्त आरोपी हिरासत में ले लिए, जिससे कुल गिरफ्तार 15 हो गया।",
+        "title": "राजस्थान: पूर्व विधायक अतर सिंह भड़ाना हत्याकांड में दो और आरोपी हिरासत में, अब तक 15 गिरफ्तार; पूछताछ जारी",
+        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNOUZPSTZOc010R1NvZXpDOU9Yd3E0UlVTcVNBTHdDREZlRGZSM0RVWVRPbnVRUGc3UHBnZjZKXzdfMGZWMGpUZVJZS1BGeS1pSW5yaFBKRmxwSW5BMHMxeVd2MS1pa0pWOElFVDNhQl9fOVZuemt5NXZXMWZwbXo5ZUpWZjZJZW1ienRNMjVQS3hsWGk4bmVIckJuOS1ReThOd2s2aW1pOWJBc2tKamxRWnpLSVZyYU9XdGR4Z2VuaC1ad0VTeURycnYta19GRDlwdkVMS0k4VW5BelpkVUJJTHZHZ1dINjFtNHlXSFlHU05wd9IB9wFBVV95cUxOQkxYNHZRS3ROTXBfVkxrOEROUWFkS0VCOUlvVG9lamtZbzJRMWlBb29ObGlCTnNIaWNMQ3Z6VHF2dHBoSnRfZUgydERYZVpPeFVlcWswODlQTjU4Tm1GYXl3UGFFZ3BKWkhIVG1xLTJtMUlSN1JiUXQyQVNTbjVLajdkdld0Y3lrNUMzNEIzNTdzeW1nX25EYnA1T2FvTEsxU1RTOXNSY1phQXltSTNnZzZlT2RKZ2xkSDFKa2VXNjFMV3dzOUtMa2xzVmZsaW5ybTlha3JSb0RqcUZCVk5RMmpseWFXc3R5NXJHb0lWYjE3T2dfbzl3?oc=5",
+        "when": "23 अक्टूबर, सुबह 10:45 बजे"
       }
     ],
-    "started_at": "2026-10-25T22:48:21.764589+00:00",
-    "what_next": "जमा की गई शिकायत की प्रगति और इमरान मसूद की हिरासत से संबंधित न्यायिक सुनवाई की तिथि पर नज़र रखें।",
+    "started_at": "2026-10-26T00:19:20.932011+00:00",
+    "what_next": "अगले सप्ताह में पुलिस द्वारा आगे की पूछताछ की रिपोर्ट और न्यायालय में संभावित सुनवाई पर नज़र रखें।",
     "words": [
-      "अवैध",
-      "आरोप",
-      "इमरान",
-      "कांग्रेस",
-      "खिलाफ",
-      "जामिया",
-      "दर्ज",
-      "दिल्ली",
+      "mla",
+      "अतर",
+      "आरोपियों",
+      "आरोपी",
+      "इनमें",
+      "इनामी",
+      "कार्रवाई",
+      "गिरफ्तार",
+      "जारी",
+      "जिले",
+      "तीन",
+      "तीनों",
+      "दानवीर",
       "पुलिस",
-      "प्रतापगढ़ी",
-      "प्रदर्शन",
-      "प्रवेेश",
-      "मसूद",
-      "यूनिवर्सिटी",
-      "विवाद",
-      "शिकायत",
-      "सांसद",
+      "पूछताछ",
+      "पूर्व",
+      "भड़ाना",
+      "भरतपुर",
+      "मामले",
+      "रुपए",
+      "विधायक",
+      "शामिल",
+      "सिंह",
+      "हजार",
+      "हत्याकांड",
       "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-25T22:48:21.764589+00:00",
+    "fetched_at": "2026-10-26T00:19:20.932011+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -393,23 +457,9 @@
   "other_stories": [
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "",
-      "title": "भ्रष्टाचार की पुष्टि के बाद भी एफआईआर दर्ज नहीं करना गंभीर, एसीबी ने आरोपियों को बचाने का प्रयास किया : हाईकोर्ट",
-      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQjV6bjdCSmVqaXY0UEhmbnVBN1BTLUNWMmFiZXJwWXVUNy1YQlhHcmxnMFZVUkliYWlDOWpuQ3pGd0dmczFzZXpGbmRWSlpHV1ptRjhrUkhOc3F0aVRteGFncWdJR1NhVUJXUmNzZTNnTmFpSWJUVnN6SFljeHE1b3RkWUx5STExOFNvVXBCQnZOVGlTZmtJS05IWHRqTHRuTkVPYXpKdDlXMW1WemVLSXhnTXNRaUJrZi1oVnVtcWpSS21mSHhNUUNqSXNiUTJKS3VkMWZxVWp0STJfelBEWUVZWHM2OVg1bkkwMTRvSUlVOTBYRlFXSFRvNHFiNHJhRl9sNVZWWkhOVjdPdThaMWJtWdIBmAJBVV95cUxNNF9veTluQ2pjU2hKdVM3TjFUNDJPa1UtZk1KVEo1MzVMSTNybThDbHZlVXNLLW9KbENjZFM3WFdYWkV0QV9OeTNJOFpTdlVXUlJrRHcybVZRRzZRMGk0UmtGNmJJSFVKaFJaMDFvVHB3S09GeWFxVlR1cERfZ3lZeUcwSmliQUdNZEY5alhUakZ3bXN0VmlCVXhwcVdjaWJ2TkZYNjRsdHM3MTFLRWFDTnJoRWFnanBjeTJOd0o5aFBNVm1qOXRHckhoTjdyWUFtNjJ6dDlUekkybmFZRVZ1MVFna05qaXdvSzVaQ1M3R3Rsa08wNnp0YlNnZk5SWFFBNXk2TTJnaFdDYnVmMmxaZnB3bTIxbkFy?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "राजस्थान पंचायत चुनाव में नतीजे आते ही बवाल, 34 वोटों से हार के बाद पत्थरबाजी; 50 से ज्यादा हिरासत में",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPalVEMVBEWjQ2M0VMWnBXSV9Dcks4N3FXU09tc0NJVDJkbzdWRmJvc0ktLUltWFcyd0N2SWJ1WjNCVkQ4Z1FaNTN6eFBvS2dpNjhDdkc2UkFFOVpVQy1odnVVQlpjSGNjLW42SFRzZHo2Y0dnOUkzMERybHlzb0EzWEdDRVB5ZkVtWTJESmZIdmhxd2lsb3pQMWxXcjhyMzgzZ3VuOWlXaWhNWml5QXRtMUlmeEVKcmxjUWIyS0lkWm1haWlISXQzbDh0UWh0ZzNPX0ItYVpRY3p5dE9F?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "",
-      "title": "बरेली में एसओजी ने दो लोगों को हिरासत में लिया: राजस्थान के भट्ठे से रुपए लेकर भागने का आरोप, परिजनों ने था...",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNV1N5WnRBQkVFd1FFaFNwYkJBNUxyeHRBWkJaLXFVX1dxYWNxXzYwdXV3UW9JeE9EQ3F2QjRnT2ZMSS0ycDZXT0NmQVNCTXhGNlk3YnJ5VmFLYlNUUzFMYVhGZG83UXNDYWtCUWdySDI5dDRmekRLVGV0eGluNUlkU2ltVTB1eVVKZkVYaTYwdFBkdlBCNUlZV295b3J3M0xqMEM2c19HU1VyY0xQNzdLMFRzMTI4RUJkaWM3ZzFtY3IzejJKSG1BejZRWmFBbXdGS3EzU0FhSFdFVzFJdWJoR2Fhd3VMZ9IB5gFBVV95cUxNV1N5WnRBQkVFd1FFaFNwYkJBNUxyeHRBWkJaLXFVX1dxYWNxXzYwdXV3UW9JeE9EQ3F2QjRnT2ZMSS0ycDZXT0NmQVNCTXhGNlk3YnJ5VmFLYlNUUzFMYVhGZG83UXNDYWtCUWdySDI5dDRmekRLVGV0eGluNUlkU2ltVTB1eVVKZkVYaTYwdFBkdlBCNUlZV295b3J3M0xqMEM2c19HU1VyY0xQNzdLMFRzMTI4RUJkaWM3ZzFtY3IzejJKSG1BejZRWmFBbXdGS3EzU0FhSFdFVzFJdWJoR2Fhd3VMZw?oc=5",
+      "summary": "दैनिक भास्कर द्वारा रिपोर्ट किया गया।",
+      "title": "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZTh5ZXdNdnhsSzBpbFQyN3F0eGlwMmxqbmkyXy1FbHc3cUIzci1SSk1iazB1Ry1SZ1dMY2ZzUk5zc3NjNU41aVlGOWx0TzI2YzdQWjBCdFdLc1ZRREdKaHQza2NTempvcWxXYmZhSFA1S19KUjBjTUhhRFRvREdlNnp4QUcwdnpLOHJjRWNuY2JDdGZvVUc1UXhsOEUyNElNRGVyYW9NblR1cTVNZndHdFpUTUJ6YVJYeXZQYWZydkV0d0IySmF6M0JhbENhNVdvQ2lNMzRhUkhybEFM0gHiAUFVX3lxTE9hVEdPMmNVWXJuZkZiaGFPUUwyWGxURXo3RElVOTg0ZTFFRUN3a29iOTdlUGdnaElUd3RmbWtOMjloLUpxTTc0RGFzSGFNTi1tV3cwQnVYWVAtM3g5S1VQTnhOdndTa2RPcTZ4Y1NHMUlMU2NxNEJQbV9KRVdkR0N3akpYSnoybl83cEozeHhzRVdIX1lrTnZTbDV6azgyR0NRcFBEQ1ZjMWJCQWZsZmQwOHhRSlBkZFlHUkRPQ1BEMkpvbnUyWUFwbW8zX2VMd0ZlSDk5aUdCRjVVSG9adG8yclE?oc=5",
       "when": ""
     },
     {
@@ -420,22 +470,56 @@
       "when": ""
     },
     {
-      "outlet": "",
+      "outlet": "मोहम्मद मोईन",
       "summary": "",
-      "title": "जयपुर: राज्यपाल हरिभाऊ बागडे ने राजस्थानी फिल्म ‘माँ’ के ग्रैंड रिलीज का किया शुभारंभ",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQY1VnRkFtakxacUV1SlpaRkpHWjc4bTRiV3RHc2JVUmFFTkZjeFcxS1ItWEVqRUNSWkFfOGMtdV8wQUZBZWxDZnJYS1Qwdk9uWjV1MGlIcWJKTkV3WFVjcHBqSlFKTW5rT0VrUDBZQS1JZ0txQVFDTGxBV3JZOVlPSmdTTjhfNDZLNjBoZWJVN1VfQUJCVXZBbmd4Um1COGE0R0xoWVlSUmdTNXRYd0JyYmZObXg3QdIBtgFBVV95cUxQY1VnRkFtakxacUV1SlpaRkpHWjc4bTRiV3RHc2JVUmFFTkZjeFcxS1ItWEVqRUNSWkFfOGMtdV8wQUZBZWxDZnJYS1Qwdk9uWjV1MGlIcWJKTkV3WFVjcHBqSlFKTW5rT0VrUDBZQS1JZ0txQVFDTGxBV3JZOVlPSmdTTjhfNDZLNjBoZWJVN1VfQUJCVXZBbmd4Um1COGE0R0xoWVlSUmdTNXRYd0JyYmZObXg3QQ?oc=5",
+      "title": "मोहम्मद मोईन द्वारा रिपोर्ट किया गया।",
+      "url": "https://www.abplive.com/states/rajasthan/jaipur-12-tehsils-declared-drought-affected-farmers-hope-for-relief-cm-bhajan-lal-sharma-ann-3206746",
+      "when": ""
+    },
+    {
+      "outlet": "मोहम्मद मोईन",
+      "summary": "मोहम्मद मोईन द्वारा रिपोर्ट किया गया।",
+      "title": "1 नवंबर को रामलीला मैदान कांग्रेस दिखाएगी ताकत, राजस्थान से पहुंचेंगे 1 लाख लोग!",
+      "url": "https://www.abplive.com/states/rajasthan/rajasthan-former-cm-ashok-gehlot-meeting-for-mega-rally-at-ramlila-maidan-on-1-november-ann-3206759",
+      "when": ""
+    },
+    {
+      "outlet": "जागरण",
+      "summary": "जागरण द्वारा रिपोर्ट किया गया।",
+      "title": "क्रिप्टो-ट्रेडिंग में फंसा महाराष्ट्र का छात्र हरियाणा से बरामद, 7 लाख की फिरौती के लिए जयपुर से हुआ था अपहरण",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcDJfbTQ5WThTNGJsUlNHaXZxTGFwYlRjdU0wMGZvRVR4M3Y5Vkkwemhma2lESmFzbHBPOW8yaU9XNTItcmFUVGM1bmxuSGJKdFpMbkpiNFVkTnN4aDhUUUt6MFo2ZnBGUTVtUVNBTEhUQmNBTGdqYXRFTzNRQzhWQ2FVdUZNUkdDYTIxYW9ULUViRHllOXJ4TFgySjNRX2xKVkNVYVF4ZmFFVFZTMTV3Mg?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
       "summary": "",
-      "title": "पांच माह बाद एक और प्रसूता की मौत, परिजनों का आरोप-लापरवाही बरती गई",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZTh5ZXdNdnhsSzBpbFQyN3F0eGlwMmxqbmkyXy1FbHc3cUIzci1SSk1iazB1Ry1SZ1dMY2ZzUk5zc3NjNU41aVlGOWx0TzI2YzdQWjBCdFdLc1ZRREdKaHQza2NTempvcWxXYmZhSFA1S19KUjBjTUhhRFRvREdlNnp4QUcwdnpLOHJjRWNuY2JDdGZvVUc1UXhsOEUyNElNRGVyYW9NblR1cTVNZndHdFpUTUJ6YVJYeXZQYWZydkV0d0IySmF6M0JhbENhNVdvQ2lNMzRhUkhybEFM0gHiAUFVX3lxTE9hVEdPMmNVWXJuZkZiaGFPUUwyWGxURXo3RElVOTg0ZTFFRUN3a29iOTdlUGdnaElUd3RmbWtOMjloLUpxTTc0RGFzSGFNTi1tV3cwQnVYWVAtM3g5S1VQTnhOdndTa2RPcTZ4Y1NHMUlMU2NxNEJQbV9KRVdkR0N3akpYSnoybl83cEozeHhzRVdIX1lrTnZTbDV6azgyR0NRcFBEQ1ZjMWJCQWZsZmQwOHhRSlBkZFlHUkRPQ1BEMkpvbnUyWUFwbW8zX2VMd0ZlSDk5aUdCRjVVSG9adG8yclE?oc=5",
+      "title": "दैनिक भास्कर द्वारा रिपोर्ट किया गया।",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPb2NkZHdBaGxBcWJNZkpCdEcyWkw0a0xiVVRfT3c0R19fUjNOMW5HeTZPUHR1MHNKRHdlMXh4VjRsR0RjZW1TWHBvU0s3VVVhdENXMEc5TV9xYmlwUGxHR1FqS1U3TEtKbmV5TEZQZVpZOHM5OUt2d1FwMkY4NVV4X295Tk56M2QzSnFEV0p4bFpGSGpGTnNEblJWcy1EMFJSbGZGb3U3N0ZoZldPWk1kbi1NaEpYNVBvMDRhcEtfRURPcTlUT29KYVJsQTnSAdIBQVVfeXFMTXVuc2NWSm5aWHNmV013Um96ZkMwM25sSjJFS3FkSEVDSDJZeTRMNVYzLUhiWFVFbThudjhoRk5LSTEyeFUzR3BIS2M2YVdRNkx4TWdLTndWQmd3LV94UWV4WjJkUHo0bUhRLWI1ZzBpMFJpSUpGTFpkMWFkYkhLWTVPSkNrYVRrQ19WbDg0cDJHWm16a2NfWk04NU9zUjNMR1Z5SnYtSTF1REhXTmdfSmYyNVlCSkpvbi1ESWptbXQzcGJub2NEQUJBdm1XaGVxRzN3?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-26T00:19:20.932011+00:00",
+      "calls": 3,
+      "lead": "राजस्थान में पूर्व विधायक अतर सिंह भड़ाना हत्याकांड में पुलिस ने तीन नए आरोपी गिरफ्तार किए",
+      "lead_id": "b9fd5ec94533",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 95,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 1.5,
+        "why": "no AI verdict — code check: 1 new report(s) re-tell what is already published (novelty 0.46)"
+      },
+      "tried": [
+        "Rajasthan: पूर्व MLA अतर सिंह भड़ाना हत्याकांड में तीन आरोपी और गिरफ्तार, 5 हजार का इनामी…"
+      ]
+    },
     {
       "at": "2026-10-25T22:48:21.764589+00:00",
       "calls": 4,
@@ -1605,32 +1689,6 @@
       "tried": [
         "Cong ends sit-in after Jaipur police refuse zero FIR"
       ]
-    },
-    {
-      "at": "2026-10-21T22:42:57.277386+00:00",
-      "calls": 4,
-      "lead": "राजस्थान हाईकोर्ट ने एसीबी को एसबीआई अधिकारियों को बचाने के लिए एफआईआर न दर्ज करने पर रोक…",
-      "lead_id": "ec7f1fd2c98c",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (8)",
-          "sentence": "यह आदेश हाईकोर्ट के 21 अक्टूबर 2026 को शाम 8:51 बजे जारी किए गए निर्णय पर आधारित है, जहाँ एसीबी के कार्यों को शासकीय जवाबदेही के तहत जांच के दायरे में लाया गया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 162,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 7.5,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "Rajasthan High Court Says Anti-Corruption Bureau Tried To Shield SBI Officials By Not…"
-      ]
     }
   ],
   "schema": 1,
@@ -1818,6 +1876,7 @@
     "0d77d8567912": "2026-10-20T11:29:16.147736+00:00",
     "0d788b89605c": "2026-10-23T04:41:45.975547+00:00",
     "0d92881035ca": "2026-10-19T11:14:10.509979+00:00",
+    "0dda1a2887c2": "2026-10-26T00:19:20.932011+00:00",
     "0ddf0b90df85": "2026-10-21T15:35:59.230244+00:00",
     "0de385c4d8ab": "2026-10-24T00:42:49.298036+00:00",
     "0df0fabb0b4a": "2026-10-25T19:56:02.176064+00:00",
@@ -2278,6 +2337,7 @@
     "2f444feed702": "2026-10-24T05:46:52.126736+00:00",
     "2f4d812ce58e": "2026-10-22T07:56:30.342036+00:00",
     "2f5777f1a968": "2026-10-25T12:45:38.907769+00:00",
+    "2f5cd1d1dbc0": "2026-10-26T00:19:20.932011+00:00",
     "2f768adab9b3": "2026-10-23T15:01:09.731971+00:00",
     "2f7be069fb43": "2026-10-24T14:28:46.688067+00:00",
     "2f8673f2e486": "2026-10-20T05:59:25.343144+00:00",
@@ -2355,6 +2415,7 @@
     "366561798b34": "2026-10-23T04:41:45.975547+00:00",
     "366a42e97a26": "2026-10-25T12:45:38.907769+00:00",
     "36856e123951": "2026-10-22T10:07:03.648264+00:00",
+    "36a04d5c434f": "2026-10-26T00:19:20.932011+00:00",
     "36ac8b8c8346": "2026-10-24T20:43:21.025553+00:00",
     "36d8beed3130": "2026-10-23T07:55:43.853827+00:00",
     "370073b206a5": "2026-10-19T07:42:56.666871+00:00",
@@ -2376,12 +2437,12 @@
     "380e98ef1429": "2026-10-23T15:01:09.731971+00:00",
     "38184110a3e7": "2026-10-23T18:45:20.147810+00:00",
     "3824a5319612": "2026-10-19T00:28:12.434312+00:00",
-    "38318cc0e984": "2026-10-18T23:07:05.426649+00:00",
     "38370e1c9f6f": "2026-10-21T15:12:01.228144+00:00",
     "3839b088bf97": "2026-10-21T15:12:01.228144+00:00",
     "383e7c4c1d74": "2026-10-19T21:01:39.610216+00:00",
     "384e6dc7f9a2": "2026-10-24T18:05:39.175055+00:00",
     "3858ba7eaf0d": "2026-10-25T06:06:07.275626+00:00",
+    "3886678c0b2e": "2026-10-26T00:19:20.932011+00:00",
     "388bede5809d": "2026-10-25T22:48:21.764589+00:00",
     "3895a4add411": "2026-10-25T06:06:07.275626+00:00",
     "38c59866790b": "2026-10-19T07:42:56.666871+00:00",
@@ -2635,6 +2696,7 @@
     "4a14f60ad926": "2026-10-25T17:12:52.792372+00:00",
     "4a2ca812c681": "2026-10-21T05:16:59.701079+00:00",
     "4a7b989a23bf": "2026-10-24T23:41:14.088981+00:00",
+    "4a82ac02de15": "2026-10-26T00:19:20.932011+00:00",
     "4a8625dc8a71": "2026-10-19T15:33:28.385454+00:00",
     "4a942374634f": "2026-10-19T00:28:12.434312+00:00",
     "4a966b89d78f": "2026-10-21T10:04:46.795819+00:00",
@@ -2697,6 +2759,7 @@
     "4fb3039e963b": "2026-10-21T04:39:01.686969+00:00",
     "4fc5aa6d0e80": "2026-10-19T17:45:50.212520+00:00",
     "4fd921d1c90b": "2026-10-24T05:46:52.126736+00:00",
+    "4feb234ed836": "2026-10-26T00:19:20.932011+00:00",
     "4fec1d450eda": "2026-10-19T07:42:56.666871+00:00",
     "4ff809752b91": "2026-10-23T18:45:20.147810+00:00",
     "4ff9b216838f": "2026-10-21T04:39:01.686969+00:00",
@@ -2968,6 +3031,7 @@
     "6394809d62b2": "2026-10-25T01:09:14.264375+00:00",
     "63ad2f2eafa3": "2026-10-20T20:33:11.973870+00:00",
     "63ba26693d56": "2026-10-22T18:47:10.718648+00:00",
+    "63bf5d3a6667": "2026-10-26T00:19:20.932011+00:00",
     "63d72270e7ba": "2026-10-20T11:29:16.147736+00:00",
     "63fcb150509b": "2026-10-20T12:07:51.317390+00:00",
     "640e8e93fc04": "2026-10-25T19:56:02.176064+00:00",
@@ -3044,6 +3108,7 @@
     "69f15e366666": "2026-10-25T19:02:32.439843+00:00",
     "69fd5e3a3f8e": "2026-10-19T22:37:47.719414+00:00",
     "6a027be7281e": "2026-10-24T10:52:00.458310+00:00",
+    "6a033cb5e12b": "2026-10-26T00:19:20.932011+00:00",
     "6a1d9637b1ff": "2026-10-25T11:18:33.081017+00:00",
     "6a262785b578": "2026-10-21T04:39:01.686969+00:00",
     "6a3c2667c801": "2026-10-20T11:29:16.147736+00:00",
@@ -3318,6 +3383,7 @@
     "7d7cd77799b9": "2026-10-21T23:15:37.193304+00:00",
     "7d7daadd341c": "2026-10-23T13:47:56.125479+00:00",
     "7d909887b366": "2026-10-25T12:45:38.907769+00:00",
+    "7d9b7a0ed5fa": "2026-10-26T00:19:20.932011+00:00",
     "7da5f8c965b9": "2026-10-23T01:58:18.161657+00:00",
     "7dd0523016ce": "2026-10-23T07:55:43.853827+00:00",
     "7ddaf0c722e2": "2026-10-22T04:36:18.450620+00:00",
@@ -3668,6 +3734,7 @@
     "95cc02e5908a": "2026-10-22T07:56:30.342036+00:00",
     "95da7b51ee98": "2026-10-19T17:45:50.212520+00:00",
     "95e7bdd1a958": "2026-10-19T17:45:50.212520+00:00",
+    "95f8839983d6": "2026-10-26T00:19:20.932011+00:00",
     "9604dd242c2f": "2026-10-23T13:47:56.125479+00:00",
     "960a41bc28e8": "2026-10-19T11:14:10.509979+00:00",
     "961a0cb7524a": "2026-10-23T07:55:43.853827+00:00",
@@ -3691,6 +3758,7 @@
     "97afdbd68534": "2026-10-25T12:45:38.907769+00:00",
     "97be77b5bbba": "2026-10-21T10:04:46.795819+00:00",
     "97c3fd25b6ac": "2026-10-21T10:04:46.795819+00:00",
+    "97cc6fa2082e": "2026-10-26T00:19:20.932011+00:00",
     "97ce9f8f8e93": "2026-10-20T11:29:16.147736+00:00",
     "97d78a18add4": "2026-10-20T16:57:13.540882+00:00",
     "97e20f500407": "2026-10-21T15:12:01.228144+00:00",
@@ -3807,6 +3875,7 @@
     "9e95f479b1ac": "2026-10-25T19:02:32.439843+00:00",
     "9eb65ffc0164": "2026-10-24T14:28:46.688067+00:00",
     "9ec1ec40874f": "2026-10-24T10:52:00.458310+00:00",
+    "9ecd0c35591d": "2026-10-26T00:19:20.932011+00:00",
     "9ed14bb9d24e": "2026-10-23T07:55:43.853827+00:00",
     "9ed61d353586": "2026-10-21T10:04:46.795819+00:00",
     "9f06f05275fd": "2026-10-24T10:52:00.458310+00:00",
@@ -3993,6 +4062,7 @@
     "acc2c1594c4d": "2026-10-25T11:18:33.081017+00:00",
     "acc892ba40e7": "2026-10-22T14:06:51.644487+00:00",
     "acebd09cc1ac": "2026-10-22T04:36:18.450620+00:00",
+    "acec4f19106f": "2026-10-26T00:19:20.932011+00:00",
     "acf9e6df8436": "2026-10-22T07:56:30.342036+00:00",
     "ad152ebe1fa5": "2026-10-25T16:09:10.324165+00:00",
     "ad19223ed0c6": "2026-10-20T06:34:41.166272+00:00",
@@ -4239,6 +4309,7 @@
     "be292602f2c8": "2026-10-23T22:09:42.282717+00:00",
     "be4b878e78f4": "2026-10-24T23:09:04.608966+00:00",
     "be57ab891e27": "2026-10-22T04:36:18.450620+00:00",
+    "be5961ce8791": "2026-10-26T00:19:20.932011+00:00",
     "be721ae40838": "2026-10-19T07:42:56.666871+00:00",
     "bee80ca54157": "2026-10-25T16:09:10.324165+00:00",
     "beecb3176b1d": "2026-10-22T14:06:51.644487+00:00",
@@ -4323,6 +4394,7 @@
     "c5c6164ba9fc": "2026-10-22T14:06:51.644487+00:00",
     "c5cd5cf75741": "2026-10-19T07:42:56.666871+00:00",
     "c5e4145d04f6": "2026-10-25T19:02:32.439843+00:00",
+    "c5e4e6e5eb75": "2026-10-26T00:19:20.932011+00:00",
     "c62261024bc7": "2026-10-23T19:09:28.776613+00:00",
     "c63cb9a72387": "2026-10-19T22:37:47.719414+00:00",
     "c66699aeb3fa": "2026-10-21T04:39:01.686969+00:00",
@@ -4487,6 +4559,7 @@
     "d30bd670523c": "2026-10-24T10:52:00.458310+00:00",
     "d3112ab7b9b0": "2026-10-22T10:07:03.648264+00:00",
     "d313571bc4b1": "2026-10-22T15:13:52.617501+00:00",
+    "d32ccc1f5c9a": "2026-10-26T00:19:20.932011+00:00",
     "d3337f12e9c9": "2026-10-22T14:06:51.644487+00:00",
     "d3432bd5291b": "2026-10-21T05:16:59.701079+00:00",
     "d345691eeee3": "2026-10-22T07:56:30.342036+00:00",
@@ -4842,6 +4915,7 @@
     "ed70a10a2c37": "2026-10-21T04:39:01.686969+00:00",
     "ed7198da2d4a": "2026-10-21T15:12:01.228144+00:00",
     "ed73d1b14189": "2026-10-19T11:14:10.509979+00:00",
+    "ed80b55ab902": "2026-10-26T00:19:20.932011+00:00",
     "edadad2dfa19": "2026-10-19T11:14:10.509979+00:00",
     "edba7e3a4ad4": "2026-10-21T15:12:01.228144+00:00",
     "edcb1539be3a": "2026-10-24T14:28:46.688067+00:00",
@@ -4934,7 +5008,6 @@
     "f34dfddd53c6": "2026-10-20T00:17:39.622188+00:00",
     "f35c13602519": "2026-10-24T18:05:39.175055+00:00",
     "f3978c502b1c": "2026-10-20T05:59:25.343144+00:00",
-    "f3b9ef203143": "2026-10-18T23:07:05.426649+00:00",
     "f3c6ef832e3d": "2026-10-24T10:52:00.458310+00:00",
     "f3e6acf83f3d": "2026-10-19T21:01:39.610216+00:00",
     "f3f510030d9c": "2026-10-22T10:07:03.648264+00:00",
@@ -4973,6 +5046,7 @@
     "f654a9a71c8f": "2026-10-19T15:33:28.385454+00:00",
     "f677a0331d22": "2026-10-19T15:33:28.385454+00:00",
     "f69266001a31": "2026-10-20T05:59:25.343144+00:00",
+    "f6b6f1017a96": "2026-10-26T00:19:20.932011+00:00",
     "f6bce66d2f35": "2026-10-23T18:45:20.147810+00:00",
     "f6ceecd8d69d": "2026-10-21T04:39:01.686969+00:00",
     "f6dc7226d9db": "2026-10-19T21:01:39.610216+00:00",
@@ -5009,6 +5083,7 @@
     "f917d96bf61a": "2026-10-23T13:47:56.125479+00:00",
     "f91f2e8e10f6": "2026-10-23T18:45:20.147810+00:00",
     "f937cfa5a7f7": "2026-10-19T17:45:50.212520+00:00",
+    "f9594d90fe13": "2026-10-26T00:19:20.932011+00:00",
     "f95fb33c8fe8": "2026-10-25T01:40:14.068184+00:00",
     "f9634f7ea458": "2026-10-25T01:40:14.068184+00:00",
     "f96662013cbd": "2026-10-19T17:45:50.212520+00:00",
@@ -5096,6 +5171,51 @@
     "fff0c3808f49": "2026-10-22T18:47:10.718648+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "state_excess",
+      "developments": [
+        {
+          "at": "2026-10-25T15:56:54+00:00",
+          "date_label": "25 अक्टूबर, रात 9:26 बजे",
+          "key": "85052d6370c4",
+          "source_hi": "पत्रिका",
+          "text": "पुलिस ने इमरान मसूद और इमरान प्रतापगढ़ी के खिलाफ अवैध प्रवेश की शिकायत दर्ज की"
+        },
+        {
+          "at": "2026-10-24T12:18:26+00:00",
+          "date_label": "24 अक्टूबर, शाम 5:48 बजे",
+          "key": "c89f9a8b1026",
+          "source_hi": "",
+          "text": "दिल्ली पुलिस ने इमरान मसूद को हिरासत में ले लिया"
+        }
+      ],
+      "headline": "जामिया विश्वविद्यालय विवाद में कांग्रेस सांसदों के खिलाफ पुलिस में दर्ज शिकायत और हिरासत",
+      "id": "534237f45a27",
+      "led_from": "2026-10-25T22:48:21.764589+00:00",
+      "led_to": "2026-10-26T00:19:20.932011+00:00",
+      "severity": 5,
+      "words": [
+        "अवैध",
+        "आरोप",
+        "इमरान",
+        "कांग्रेस",
+        "खिलाफ",
+        "जामिया",
+        "दर्ज",
+        "दिल्ली",
+        "पुलिस",
+        "प्रतापगढ़ी",
+        "प्रदर्शन",
+        "प्रवेेश",
+        "मसूद",
+        "यूनिवर्सिटी",
+        "विवाद",
+        "शिकायत",
+        "सांसद",
+        "हिरासत"
+      ]
+    },
     {
       "against_state": true,
       "beat": "state_excess",
@@ -5337,22 +5457,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-10-25T06:09:06+00:00",
-          "date_label": "25 अक्टूबर, सुबह 11:39 बजे",
-          "key": "8b5de3e8102b",
-          "source_hi": "दैनिक भास्कर",
-          "text": "दैनिक भास्कर ने पुष्टि की कि सरकार ने 21 मामलों में केस चलाने की मंजूरी दी है"
-        },
-        {
-          "at": "2026-10-25T06:09:06+00:00",
-          "date_label": "25 अक्टूबर, सुबह 11:39 बजे",
-          "key": "0b52ac0b8298",
-          "source_hi": "दैनिक भास्कर",
-          "text": "राजस्थान सरकार ने 27 अधिकारियों के खिलाफ 21 मामलों में अभियोजन की मंजूरी के बाद, अगले सप्ताह में प्रथम सुनवाई की तिथि तय करने का प्रस्ताव रखा।"
-        }
-      ],
       "headline": "राजस्थान सरकार ने 27 अधिकारियों के खिलाफ 21 भ्रष्टाचार मामलों में अभियोजन की मंजूरी दी",
       "id": "b738e82ca3fb",
       "led_from": "2026-10-25T11:18:33.081017+00:00",
@@ -6761,15 +6865,6 @@
       "id": "dbccde577f7d",
       "led_from": "2026-09-28T00:41:12.109720+00:00",
       "led_to": "2026-09-30T18:17:14.511847+00:00",
-      "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "police abuse",
-      "headline": "जयपुर पुलिस के दो कॉन्स्टेबल पर महिला के साथ छेड़छाड़ का आरोप, जनता ने उन्हें पीटा",
-      "id": "dbccde577f7d",
-      "led_from": "2026-09-28T00:41:12.109720+00:00",
-      "led_to": "2026-09-30T13:38:46.988927+00:00",
       "severity": 7
     }
   ]

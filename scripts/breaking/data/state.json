@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-27T04:57:20.651270+00:00",
-  "feed_hash": "a1ff1c36f24630d5",
+  "checked_at": "2026-10-27T05:34:17.642626+00:00",
+  "feed_hash": "109b6c425e62d4f0",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 530,
+      "ok": 531,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 584,
+      "ok": 585,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 584,
+      "ok": 585,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 584,
+      "ok": 585,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 530,
+      "ok": 531,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 526,
+      "ok": 527,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 530,
+      "ok": 531,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T04:57:20.652100+00:00",
+      "last_ok": "2026-10-27T05:34:17.643067+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "zee-raj": {
@@ -283,86 +283,105 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-27T04:57:20.651270+00:00",
+  "generated_at": "2026-10-27T05:34:17.642626+00:00",
   "last_snapshot_date": "2026-10-26",
   "lead": {
     "accountability_questions": [
-      "क्या पुलिस ने हिरासत में गोलीबारी के नियमों का पालन किया?",
-      "हिरासत के दौरान सुरक्षा कर्मियों की कार्रवाई की जाँच कौन करेगा?",
-      "परिवार द्वारा मांगी गई स्वतंत्र जांच कब शुरू होगी?"
+      "क्या पुलिस ने प्रदर्शन के दौरान उचित प्रोटोकॉल का पालन किया?",
+      "क्या कांग्रेस कार्यालय के रास्ते को रोकने का आदेश किस विभाग ने जारी किया?",
+      "क्या BJYM के प्रदेश अध्यक्ष शंकर गोरा के कार्यों पर कोई अनुशासनात्मक कार्रवाई होगी?"
     ],
     "against_state": true,
-    "analysis": "अहमदाबाद क्राइम ब्रांच ने ड्रग्स तस्करी के आरोपी कफील अहमद को हिरासत से भागते हुए गोली मार दी, प्रभासाक्षी के अनुसार। पुलिस ने बताया कि आरोपी ने सुरक्षा कर्मियों को मारने की कोशिश की, जिससे गोलीबारी हुई। परिवार ने मौत को असहज बताया और जांच की मांग की। अब मामला पुलिस आयुक्तालय और राज्य पुलिस के जवाबदेही विभाग में अटका है, जहाँ से यह स्पष्ट होना चाहिए कि गोलीबारी के नियम और प्रक्रिया का पालन हुआ या नहीं।",
-    "beat": "state_excess",
+    "analysis": "जयपुर में कांग्रेस राष्ट्रीय अध्यक्ष मल्लिकार्जुन खरगे के बयान पर बीजेडीपी कार्यकर्ताओं ने प्रदर्शन किया। बीजेडी युवा मोर्चा (BJYM) के प्रदेश अध्यक्ष शंकर गोरा ने पुलिस का कॉलर खींचा, जिससे पुलिस और प्रदर्शनकारियों के बीच झड़प हुई। ईटीवी भारत के अनुसार, प्रदर्शन के दौरान पुलिस ने कांग्रेस कार्यालय के रास्ते को रोका, जिससे दोनों पक्षों में टकराव बढ़ा। अब इस घटना की जाँच किस विभाग द्वारा की जाएगी, यह स्पष्ट नहीं है, और पुलिस कार्रवाई की सीमा पर सवाल उठ रहे हैं।",
+    "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-10-26T16:53:00+00:00",
-        "date_label": "26 अक्टूबर, रात 10:23 बजे",
-        "key": "b11442054044",
-        "source_hi": "",
-        "text": "पुलिस ने बताया कि कफील अहमद ने सुरक्षा कर्मियों को मारने की कोशिश की, जिससे गोलीबारी हुई।"
+        "at": "2026-10-27T02:33:18+00:00",
+        "date_label": "27 अक्टूबर, सुबह 8:03 बजे",
+        "key": "8034ad4ec256",
+        "source_hi": "मोहम्मद मोईन",
+        "text": "झड़प के बाद दोनों पक्षों ने एक-दूसरे पर आरोप लगाते हुए स्थिति तनावपूर्ण बनी हुई है"
       },
       {
-        "at": "2026-10-26T16:53:00+00:00",
-        "date_label": "26 अक्टूबर, रात 10:23 बजे",
-        "key": "aa8d1191ed24",
-        "source_hi": "",
-        "text": "परिवार ने मौत को असहज कहा और स्वतंत्र जांच की मांग की।"
+        "at": "2026-10-26T13:25:21+00:00",
+        "date_label": "26 अक्टूबर, शाम 6:55 बजे",
+        "key": "81d639145796",
+        "source_hi": "ईटीवी भारत",
+        "text": "पुलिस ने कांग्रेस कार्यालय के रास्ते को रोका, प्रदर्शनकारियों को आगे बढ़ने से रोका"
       }
     ],
     "general": false,
-    "headline": "अहमदाबाद क्राइम ब्रांच की हिरासत में गोलीबारी, आरोपी कफील अहमद की मौत का सवाल",
-    "id": "af3dbdd583e6",
+    "headline": "जयपुर में खरगे के खिलाफ प्रदर्शन, पुलिस और कार्यकर्ताओं में झड़प की रिपोर्ट",
+    "id": "d67052d87244",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "कफील अहमद ड्रग्स तस्करी के आरोपी थे और हिरासत से भागने की कोशिश में मारे गए।"
+        "text": "प्रदर्शन के दौरान पुलिस ने कांग्रेस कार्यालय का रास्ता रोका"
       },
       {
         "evidence_ids": [
-          0
+          0,
+          1
         ],
-        "text": "हिरासत के दौरान गोलीबारी हुई, पुलिस ने कहा आरोपी ने सुरक्षा कर्मियों को मारने की कोशिश की।"
+        "text": "प्रदर्शन का कारण खरगे के बयान को लेकर विरोध था"
       },
       {
         "evidence_ids": [
-          0
+          0,
+          1
         ],
-        "text": "परिवार ने मौत को असहज बताया और स्वतंत्र जांच की मांग की।"
+        "text": "झड़प में पुलिस और कार्यकर्ताओं के बीच टकराव हुआ"
       }
     ],
-    "newest_evidence_at": "2026-10-26T16:53:00+00:00",
-    "severity": 4,
+    "newest_evidence_at": "2026-10-27T02:33:18+00:00",
+    "severity": 5,
     "sources": [
       {
-        "outlet": "",
-        "summary": "",
-        "title": "प्रब्हासाक्षी ने बताया कि कफील अहमद को हिरासत से भागते समय गोली मार दी गई, परिवार ने मौत को असहज कहा।",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdVNzd2tGWkJzQ0puaXRXSlIyeHlXWmRQWURwUHdEOExkd3BscHdqd2NaVVdmWE4yZEw5WXRycXBDNUtpWDU5eXB0dnNya2lOUGJfVFRXdDBSWnVpa3dCbHN0YXBjOWJ4bEt5NFFtRlBnMGhCR3lZU2g5eUstazNrMkcwcEpjWnpRTDUwVENPMXYyblJyUmpNWUlrb2xPaHVmZDFpc0xNUWNnUUM40gGsAUFVX3lxTE91U3N3a0ZaQnNDSm5pdFdKUjJ4eVdaZFBZRHBQd0Q4TGR3cGxwd2p3Y1pVV2ZYTjJkTDlZdHJxcEM1S2lYNTl5cHR2c3JraU5QYl9UVFd0MFJadWlrd0Jsc3RhcGM5YnhsS3k0UW1GUGcwaEJHeVlTaDl5Sy1rM2syRzBwSmNaelFMNTBUQ08xdjJuUnJSak1ZSWtvbE9odWZkMWlzTE1RY2dRQzg?oc=5",
-        "when": "26 अक्टूबर, रात 10:23 बजे"
+        "outlet": "ईटीवी भारत",
+        "summary": "प्रदर्शन के दौरान पुलिस ने कांग्रेस कार्यालय का रास्ता रोका, जिससे पुलिस और कार्यकर्ताओं के बीच झड़प हुई।",
+        "title": "खरगे के बयान पर बीजेपी का प्रदर्शन, जयपुर में कांग्रेस कार्यालय जाने से रोका तो पुलिस और कार्यकर्ताओं में झड़प",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTGkzVEZDX1NkRGdoaENjZlR5TF82d29LMWE3UGZ3TmpTdHR6Q2VUclExMnNrSTJfUVlDSEtKQ2xZQjRGeHh0elRaUTEyRWN0eUtPZmMxVnA0VnJoaUxiZnpHdEZGX3UteGVtNnpBcWxaRHpqUnNQRlQwZk9HRVhSa0RvVTVGNDM5bTdiWUpXZ1J2WWhCMnB5b25qekc0MGd6OU5zQVBmTVVJNmJPLVFlVWFGeTJPcDZKaDZfUnAxYUoyc1dUXzRTUm94U0FycUZqMVpLYdIB2gFBVV95cUxQSWgwY1RlYzctT2FZUWNYUUFjYjJJQVFlNUxPZ0F2bXd4V2dLNmI1SFVSdTg3VW83LTJqTlVRb2NkbmRQUjlBOHp3ZGFSUVhmUHQzb2ZEQkkyNFV5ejBwX3dvcEo1LVhlVzQzakJYalVsUGlIelNSVTRtWGEzeUwxRkNTYmZKMW9GeER0b2F1S2pVbG44em1rN2RnMmlKQ3Nfc1pocThiUGt3bGpzMnNtaTlxcXd1TG5VbGJhN1ktQ3pXLWZVWmhxOFVlczM3dm9NR0E1TkVSZGRrUQ?oc=5",
+        "when": "26 अक्टूबर, शाम 6:55 बजे"
       }
     ],
-    "started_at": "2026-10-27T04:57:20.651270+00:00",
-    "what_next": "आगे की सुनवाई या जांच रिपोर्ट पर नज़र रखनी होगी, विशेषकर पुलिस आयुक्तालय की आधिकारिक टिप्पणी।",
+    "started_at": "2026-10-27T05:34:17.642626+00:00",
+    "what_next": "अगले दिन की जाँच रिपोर्ट और पुलिस विभाग की आधिकारिक बयान पर नज़र रखें।",
     "words": [
-      "ahmedabad",
-      "branch",
-      "crime",
-      "अहमद",
-      "आरोपी",
-      "कफील",
-      "गोली",
-      "ड्रग्स",
-      "तस्करी",
-      "भाग",
-      "लगी",
-      "हिरासत"
+      "align",
+      "bjym",
+      "justify",
+      "quot",
+      "style",
+      "text",
+      "अध्यक्ष",
+      "उतरकर",
+      "कांग्रेस",
+      "कार्यकर्ताओं",
+      "कार्यालय",
+      "कॉलर",
+      "खरगे",
+      "खिलाफ",
+      "खींचा",
+      "जाने",
+      "झड़प",
+      "दौरान",
+      "पार्टी",
+      "पुलिस",
+      "प्रदर्शन",
+      "बयान",
+      "बीजेपी",
+      "भारतीय",
+      "मल्लिकार्जुन",
+      "राष्ट्रीय",
+      "रोका",
+      "सड़कों",
+      "सोमवार"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-27T04:57:20.651270+00:00",
+    "fetched_at": "2026-10-27T05:34:17.642626+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -381,20 +400,34 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "जयपुर में भाजपा के प्रदर्शन को रोकने के लिए पुलिस ने कार्रवाई की।",
+      "title": "भाजपा ने खरगे के बयान पर जयपुर में प्रदर्शन किया, पुलिस ने कांग्रेस कार्यालय का रास्ता रोका।",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE56a2VLc184bXQwNnlmSXJQWlJXVndjM256dC16d0NFdGlRbDZELWJqRUNUaEMzM1dhRnVySmFscDcxRU1HSzZ5U2F2dGtCdW90emRYdklaaTJZUFNvZTVrbTBZa2lwZExSSWZFTEkxN1NYNmNORjZ4dWdqbWw?oc=5",
       "when": ""
     },
     {
+      "outlet": "",
+      "summary": "",
+      "title": "एक इंस्पेक्टर को 20,000 रुपये की रिश्वत लेते हुए पकड़ा गया।",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMFAtZDFQVGE4T21ETnIxRDNILWtudmFBVTVZN2dJbTNmQkNHRzF6NExNRHp1eTllT0RwVkxVY3pqeEpSOXgzRDROclVRYzBSY1lNR2lTSEE3OC1EU0pray1JOFc0V1A1UnhJaWJ0bXFWZEpEcVZ4d2d4ZnhqOWtvRFFNcUtSajZsY0NFOW5vZjlBLUFpRlpIWHNRNUtZZmtQVkc5VVJLVXd4S2l5V1N4RndxaktSdTJ2U2JqMmprM0lMR1Vf?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "ईटीवी भारत",
-      "summary": "गैरसैंण में विधानसभा सत्र शुरू, विपक्ष घेराव की तैयारी कर रहा है।",
+      "summary": "गैरसैंण में विधानसभा सत्र शुरू, विपक्ष घेराव की तैयारी में।",
       "title": "गैरसैंण में विधानसभा सत्र आज से शुरू, विपक्ष के घेराव की तैयारी, हंगामे के आसार",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWFhWOFpqUDJGSGNucUE5TWtvZTJBV1JETGFBT0NWUVBpVWtyZWk2R0VtZzdQaXJYdEoxSC1seXllbHVWa3JZWjFCbkxyMXVTX1JYcEZpcHk1UDU2cUxWR281RjJFdU92Wm5RaS1SanQwQXIwMEx4X3NSWlZ0bENZZjhrdFpjUi1IWnUyaXRodW1RWmUwVmg0NEloSEtjTkpYUE1hYVk3NDJyN1B0bUMzYlVRTkNsVEN2cmFZ0gHAAUFVX3lxTE5zMXRtTmZaTnRJczR3NkczTTdtdmFRVnZuTFcwYUc3czZiR1k3M3JreHBiQjl4eDJVYkVzRGRaSlhlOFR2MDNoSXpPX1RPc1pVMzRIOUtsN1Y1VVNORW9ienh5dlMxbFd1YW1oUG44UFp1OHpPZ0FYZnItd3J6eTEwdzlYZHBoQS10MWtrSGpiWHQ3TXhWVnBneHJBZ0trOU12TEl3YXhuX180bGg0RDRxVUozdnpBaGs1em9kNUYyNQ?oc=5",
       "when": ""
     },
     {
+      "outlet": "अमर उजाला",
+      "summary": "पंजाब विधानसभा के विशेष सत्र का अंतिम दिन, पानी के मुद्दे पर प्रस्ताव।",
+      "title": "पंजाब विधानसभा: विशेष सत्र का अंतिम दिन, पानी के मुद्दे पर आएंगे प्रस्ताव; विपक्ष करेगा सरकार का घेराव",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQUFN2LVluNGFsV3FPaVlLbjJKQXYzTGdSdXZLeFB2cGlkOEJ2SWY2a1J5bGhxNFVWdDhXakFKMFpxU2FuRFc5Z00waU92SG8zQXlXenYwMDhGblpkS1o1aDFEVHpIWWh3cmtKOGh1MVNkRzVOOEM4eVFBVnRKU3dlQUl2ZldzN1k0S0VWWG93a2JWdHFqV1o1YTR4MGlicXNleTMwU3Q5N0JkXzJWaC01SUxESzI3TEdqOUx4RTdaN0hFQnBaeTczbl9xT251cTR1OVVkZGk5VHp0Z2fSAeABQVVfeXFMUHk2NHNMM1E0cVFOU0luMDFGZ1JIRUNoRGM2YnQ1NjF3Y2lBanB1TW94dzl6dklkQVdfVjdfOHJGM1NXeWE1bmNtN2g1SS1KeW5TQmlnVTVTcHRXdzNlTmhreGtvQVA0Q2ZOdXl1cjJVZXdjTW5RRXdVVUNYcDFZRUZIbDdlakpMaDB1N3ZLbTVqSVJzM1dtOHFzVS1aMm9vTzZuU3hJX1pMQUUwRnM2NzBGaEl5OXJMU2drYWpjWlY2R1JCUlVxX09yMkZodWtlX2tLZldpbUpMdDhNTjhBdFY?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "दैनिक भास्कर",
-      "summary": "मथुरा में विकास कार्य रुक गया, वरिष्ठ अधिकारियों को पत्र भेजा गया।",
+      "summary": "मथुरा नगर निगम में विकास कार्य ठप, वरिष्ठ पदाधिकारियों को पत्र भेजा गया।",
       "title": "मथुरा नगर निगम में विकास कार्य ठप: मुख्यमंत्री समेत वरिष्ठ पदाधिकारियों को भेजा पत्र, 6 महीने से सीवर का का...",
       "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPd3Z3eGNZN2Z2cTJTbVJ5ajZWLUlxMzZVeER4YVhvSC1HcXk4eFFDLUc1amg5OUEwRUtqeVdadHM3MVBpM0wxaEZ4SDlBZXZUX0o1OTFob3RFQUpveHhGVnN6TlNKX1Jic0JxbGJlYkRtODNkemRIcGJRYUN2a2N0bVpnNWd1aE5xV01BQ1dqZmZueWk3SHBsbTBxbXlFSEtlenpfMWRQdC1aMnZzOGFWMkhBM0RBYjZDNGVuZTJ6cTFQMFN3ZldSLUw4OEduSURYcDFTaGpNblFVUzdDOHZ0UWltcUdTc2ZOVE8wMUEyZFo1SWswWkHSAfsBQVVfeXFMUDNRZWNLZHN3a094Z25zLVBKWWx1b1dnZkFSQUN1SU9wSWJSZlBqYmswTU9fNGxDNmhPQm5lTWRFVHZodmRTRnIwOF9LVlFSdVRZNmVrVEt5S3hJaDVsdGRCTFZrUVphT2NLTlBxUmlHZTVNQ0hobVRWdWpnd25ZUFpQN19VOWprUEdhVDFDR05Ja09veHNIMjdsdjJXNm44MXVLZXAtRzh2QVMxQVNWbzMwdnY2YXFocWNVejQtS25oM3RqLVlEaGVFbUJJM1U4NUlQTnprOG5CeWpZa3VnWWZDT2FISjlSTE1zSFEwaG5TRFFrYUp1aWlHYnc?oc=5",
       "when": ""
@@ -402,27 +435,33 @@
     {
       "outlet": "फ़र्स्ट इंडिया न्यूज़",
       "summary": "",
-      "title": "जयपुर में खड़गे के बयान पर भाजपा ने विरोध किया, पुलिस के साथ टकराव हुआ।",
+      "title": "भाजपा ने खरगे के बयान पर जयपुर में प्रदर्शन किया, पुलिस के साथ टकराव हुआ।",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZ0M3ZzVmS25DbFFILWRUOGhEdWdDODYxT1ppZkZvLTRJckdDTzJFQ0RKUTEtV3RzZVVKMzFSR0pRSEc0a3FWTFN5dk5Gcklwa0J4cDFPMnU3dElZREZOam9fTjFITk5PdDF3RkRlUjVtUDgzaVRPMU9LdW5ROFluTTZ6TVpQbG10ZnZzTG9PU3pJNnp2YmhVUDZodGF1dTBFaU5IUmhZOFhYVlJya01JdHA1VWpqMkRlVWc1ZzYxcmY3Mms?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "एबीपी न्यूज़",
-      "summary": "",
-      "title": "जयपुर में खड़गे के खिलाफ प्रदर्शन, पुलिस के साथ टकराव हुआ।",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQcDI3RVRGVzRUSExDN3M5VldlMnh1SWhhcWlrN2NhUGRrSGNiUWxYaXYxc0dtOGtDSFVOLXJpTUtHeVR1MUQzT20zOFVIcEZjRW9MbkN6TVdDczgwanZBQ2V5T012N0lubVpHYTlRcnUydjdFWTRmTVZTenA5SWZ0TEJrRk9GbkRnMVFXVHhjMnE0cDRXMklpUnljc21mVENKZEN3Q20tRno3M2lzcEd0X1FVSllHOFpnWXc3NUt0UDB4V0dOelpjVENVblNFTWF4MF9hVC1yVGpaWFM3c3lua2drSWnSAeQBQVVfeXFMUHAyN0VURlc0VEhMQzdzOVZXZTJ4dUloYXFpazdjYVBka0hjYlFsWGl2MXNHbThrQ0hVTi1yaU1LR3lUdTFEM09tMzhVSHBGY0VvTG5Dek1XQ3M4MGp2QUNleU9NdjdJbm1aR2E5UXJ1MnY3RVk0Zk1WU3pwOUlmdExCa0ZPRm5EZzFRV1R4YzJxNHA0VzJJaVJ5Y3NtZlRDSmRDd0NtLUZ6NzNpc3BHdF9RVUpZRzhaZ1l3NzVLdFAweFdHTnpaY1RDVW5TRU1heDBfYVQtclRqWlhTN3N5bmtna0lp?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "सरकारी वेबसाइट हैकिंग के केस में जयपुर में जांच टीम आई, 59 हजार ई-मेल ठप।",
-      "title": "सरकारी वेबसाइट हैकिंग पर केस दर्ज, जांच के लिए जयपुर पहुंची टीम; 59 हजार ई-मेल 3 दिन से ठप",
-      "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxPNkEzbDNoVmxINXVXNE5GeGV0aHBWNmRqQmR1ZHA3Z2FVZXZ2UVZIaVRjUVRKc2NPMGdpcjdMTF9jcGpKUUxtaThIM1hGOHJQb1ozcHJ4dnVIOHRxNWxfRlYzUmUzOXVHdEhMUlRzMXgxX1VobHVZbERQazJYWk5mWlRKcXB2Rmx6YUhyMkgxaXBjcVVtWUd4WS0xWFpna1ZMMlEwM00tTTZUTTY4Z2lwZGNvcVdUeHNDbHdadXlTbTF5bVcwLU0tTk91QXVTYTRlS1poMVY0UDV5NTJ3dmVodDRESkZObmxKczk0dGZHQVpKb0JhaTF5WHVpYmNuUDQ2WVJUNURDZ0pRbzR2aFBOU0dBNWRRazg3bXc4SENTMHRJVDdlS2dlUUppSTRSZDBoY2JPeE00VDFDR2R50gHCAkFVX3lxTE1aWE5ZZjgzRzRMbk5IYnZ0ZlMxVlZYLXlGeXBObTBLS1hIQlJJdVEtZkxTZE1vY0laeEtIcGFhdmV0a1ZGN2JIRG1NaHk2X0x1SzZoSlZKejRLd3NmR095aHhTN2NuajlDVWh6cjl0azlFcHFyeVJLSFZlcXRkd0pCekJuQ1hyeEhsdU9Yd3dFSUpCRDE3VnBlYTl0cFBmU2dXclF4QjFaTW94MDZna200ZjdUOVNFa3hveHpaTTVKYkZQWnlBLVNXNmI2cm5jTTJ2Ynl4cmdQNXMzbkJEUEVQZi1uZFVDYTR5bGJVZVRXTEs1cHp0eUJJNkI2NWhfdGM2SzVDRU02MDFDeUlQVW5KYm0wX01kR0RzZ3pUWUN0Z2ZYM0RGaHJlSmEza051TFFsTTNiTlhsQ3VKSUNUMmdQUlE?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-27T05:34:17.642626+00:00",
+      "calls": 3,
+      "lead": "जयपुर में खरगे के खिलाफ प्रदर्शन, पुलिस और कार्यकर्ताओं में झड़प की रिपोर्ट",
+      "lead_id": "d67052d87244",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 96,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.6,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "जयपुर में खरगे के खिलाफ प्रदर्शन, BJYM अध्यक्ष ने खींचा पुलिस का कॉलर"
+      ]
+    },
     {
       "at": "2026-10-27T04:57:20.651270+00:00",
       "calls": 4,
@@ -1619,32 +1658,6 @@
         "Rajasthan: 2 die, 5 sustain injuries in Jaipur gold jewellery factory fire",
         "सांड की टक्कर से मरे व्यक्ति के आश्रितों को ब्याज सहित दें 61.35 लाख रुपए की क्षतिपूर्ति"
       ]
-    },
-    {
-      "at": "2026-10-22T23:19:22.798635+00:00",
-      "calls": 5,
-      "lead": "राजस्थान पुलिस ने टाइगर श्रॉफ फायरिंग के चार आरोपी को 26 अक्टूबर तक हिरासत में रखने की…",
-      "lead_id": "dc4afa01ede9",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “टाइगर श्रॉफ फायरिंग मामले में चार आरोपी को 26 अक्टूबर तक पुलिस हिरासत में रखने का आदेश जारी किया गया है।”",
-          "sentence": "टाइगर श्रॉफ फायरिंग मामले में चार आरोपी को 26 अक्टूबर तक पुलिस हिरासत में रखने का आदेश जारी किया गया है।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 266,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 4.5,
-        "why": "no AI verdict — code check: 1 new report(s) re-tell what is already published (novelty 0.12)"
-      },
-      "tried": [
-        "टाइगर श्रॉफ फायरिंग मामला: 26 अक्टूबर तक पुलिस हिरासत में 4 आरोपी"
-      ]
     }
   ],
   "schema": 1,
@@ -1764,6 +1777,7 @@
     "0819f7bcc21e": "2026-10-23T07:55:43.853827+00:00",
     "082b7d5e91b4": "2026-10-25T16:09:10.324165+00:00",
     "082b8c9b5628": "2026-10-23T07:55:43.853827+00:00",
+    "082ff64cfde0": "2026-10-27T05:34:17.642626+00:00",
     "08471c0be8b7": "2026-10-24T20:43:21.025553+00:00",
     "08619ce7c902": "2026-10-23T13:47:56.125479+00:00",
     "08708d2ce8b2": "2026-10-20T20:51:55.571104+00:00",
@@ -1832,6 +1846,7 @@
     "0d788b89605c": "2026-10-23T04:41:45.975547+00:00",
     "0d883a68ddb3": "2026-10-27T04:57:20.651270+00:00",
     "0db314a1159c": "2026-10-26T12:52:52.088840+00:00",
+    "0dc640b07303": "2026-10-27T05:34:17.642626+00:00",
     "0dda1a2887c2": "2026-10-26T00:19:20.932011+00:00",
     "0ddf0b90df85": "2026-10-21T15:35:59.230244+00:00",
     "0de385c4d8ab": "2026-10-24T00:42:49.298036+00:00",
@@ -1928,6 +1943,7 @@
     "141b37cdfdce": "2026-10-21T22:42:57.277386+00:00",
     "1426ece47c7f": "2026-10-21T19:35:19.736912+00:00",
     "1436d40f1a87": "2026-10-22T22:44:30.507187+00:00",
+    "14387545a4a8": "2026-10-27T05:34:17.642626+00:00",
     "144e5cffdbd2": "2026-10-26T06:06:50.387410+00:00",
     "1475d492c6ff": "2026-10-20T05:59:25.343144+00:00",
     "147c4a95fa08": "2026-10-20T16:57:13.540882+00:00",
@@ -1941,11 +1957,13 @@
     "156c25b97206": "2026-10-24T18:21:05.402874+00:00",
     "1575783766b9": "2026-10-26T01:41:07.406170+00:00",
     "1597f3425230": "2026-10-27T04:57:20.651270+00:00",
+    "15a756ecb9e4": "2026-10-27T05:34:17.642626+00:00",
     "15ab4f088ad3": "2026-10-20T05:59:25.343144+00:00",
     "15ae5f4abf96": "2026-10-24T20:43:21.025553+00:00",
     "15b2f50d09c3": "2026-10-25T16:09:10.324165+00:00",
     "15b966e9028c": "2026-10-20T11:29:16.147736+00:00",
     "15d087c9bb16": "2026-10-24T11:36:00.422851+00:00",
+    "16053d535fa9": "2026-10-27T05:34:17.642626+00:00",
     "1616b09be895": "2026-10-25T19:56:02.176064+00:00",
     "16222236b321": "2026-10-20T12:07:51.317390+00:00",
     "16449e41695a": "2026-10-24T18:05:39.175055+00:00",
@@ -2009,6 +2027,7 @@
     "1a5f5a3c4393": "2026-10-22T22:44:30.507187+00:00",
     "1a667b753ece": "2026-10-24T14:51:39.748482+00:00",
     "1a7d24645af2": "2026-10-23T18:45:20.147810+00:00",
+    "1a988a70e531": "2026-10-27T05:34:17.642626+00:00",
     "1aa344475697": "2026-10-23T01:58:18.161657+00:00",
     "1ab212df5e51": "2026-10-25T06:53:23.120227+00:00",
     "1ab23878a7c5": "2026-10-22T14:06:51.644487+00:00",
@@ -2091,6 +2110,7 @@
     "1f471483a077": "2026-10-23T13:47:56.125479+00:00",
     "1f6c729d2d09": "2026-10-26T12:52:52.088840+00:00",
     "1f791ae730b1": "2026-10-24T14:28:46.688067+00:00",
+    "1f93c0adacd3": "2026-10-27T05:34:17.642626+00:00",
     "1faa137a033b": "2026-10-26T12:52:52.088840+00:00",
     "1fad1ab71c69": "2026-10-25T11:18:33.081017+00:00",
     "1fb2edee1c5e": "2026-10-26T14:32:47.939896+00:00",
@@ -2186,6 +2206,7 @@
     "255da92d71e0": "2026-10-22T10:07:03.648264+00:00",
     "2560c53a2cfd": "2026-10-22T04:36:18.450620+00:00",
     "256cfa311b1f": "2026-10-26T06:06:50.387410+00:00",
+    "25790740bf4e": "2026-10-27T05:34:17.642626+00:00",
     "257f75d9f2a9": "2026-10-23T04:41:45.975547+00:00",
     "259df2054032": "2026-10-23T01:58:18.161657+00:00",
     "25b2940dcac7": "2026-10-26T19:14:16.398731+00:00",
@@ -2398,6 +2419,7 @@
     "3605ee10976d": "2026-10-24T10:52:00.458310+00:00",
     "36086f6dd679": "2026-10-23T07:55:43.853827+00:00",
     "3636f7413166": "2026-10-25T16:09:10.324165+00:00",
+    "365c57d92912": "2026-10-27T05:34:17.642626+00:00",
     "366561798b34": "2026-10-23T04:41:45.975547+00:00",
     "366a42e97a26": "2026-10-25T12:45:38.907769+00:00",
     "36856e123951": "2026-10-22T10:07:03.648264+00:00",
@@ -2508,6 +2530,7 @@
     "3e43ee46250d": "2026-10-26T12:52:52.088840+00:00",
     "3e526ddae975": "2026-10-22T15:13:52.617501+00:00",
     "3e593d9f7953": "2026-10-24T14:28:46.688067+00:00",
+    "3e6a3bbca362": "2026-10-27T05:34:17.642626+00:00",
     "3e7c33ba84f7": "2026-10-20T16:57:13.540882+00:00",
     "3eb4f489243a": "2026-10-24T05:46:52.126736+00:00",
     "3eb929d0d86d": "2026-10-24T14:28:46.688067+00:00",
@@ -2515,6 +2538,7 @@
     "3ebcee78403d": "2026-10-20T06:34:41.166272+00:00",
     "3ec7e823d439": "2026-10-22T07:56:30.342036+00:00",
     "3edb91d43e15": "2026-10-20T11:29:16.147736+00:00",
+    "3eddf4324d34": "2026-10-27T05:34:17.642626+00:00",
     "3ee6c18cb65d": "2026-10-24T18:05:39.175055+00:00",
     "3ee9df980174": "2026-10-20T16:57:13.540882+00:00",
     "3efdf6ee0798": "2026-10-22T15:13:52.617501+00:00",
@@ -2583,6 +2607,7 @@
     "4425b4140fff": "2026-10-25T11:18:33.081017+00:00",
     "4429b7ca01f0": "2026-10-24T18:05:39.175055+00:00",
     "4437829a936a": "2026-10-27T04:57:20.651270+00:00",
+    "4447dab90ae7": "2026-10-27T05:34:17.642626+00:00",
     "4451ab1c8bcd": "2026-10-23T15:01:09.731971+00:00",
     "4453bf4874d2": "2026-10-25T16:09:10.324165+00:00",
     "4473bc9416ef": "2026-10-23T10:03:08.848964+00:00",
@@ -2671,6 +2696,7 @@
     "4a08868a3c8e": "2026-10-25T06:06:07.275626+00:00",
     "4a14f60ad926": "2026-10-25T17:12:52.792372+00:00",
     "4a2ca812c681": "2026-10-21T05:16:59.701079+00:00",
+    "4a455688afc0": "2026-10-27T05:34:17.642626+00:00",
     "4a4f51729e70": "2026-10-26T06:06:50.387410+00:00",
     "4a5029167df9": "2026-10-26T14:32:47.939896+00:00",
     "4a7b989a23bf": "2026-10-24T23:41:14.088981+00:00",
@@ -3083,6 +3109,7 @@
     "686caebd9d48": "2026-10-21T10:04:46.795819+00:00",
     "68960f6871df": "2026-10-26T14:32:47.939896+00:00",
     "6898a8216c18": "2026-10-25T11:18:33.081017+00:00",
+    "689dd571549c": "2026-10-27T05:34:17.642626+00:00",
     "68ce31567d4f": "2026-10-26T19:14:16.398731+00:00",
     "690f2b281fb3": "2026-10-24T18:05:39.175055+00:00",
     "69275edc950d": "2026-10-24T10:52:00.458310+00:00",
@@ -3248,6 +3275,7 @@
     "7438da64a5a6": "2026-10-26T19:14:16.398731+00:00",
     "74421a356834": "2026-10-25T16:09:10.324165+00:00",
     "7446f09c004e": "2026-10-26T12:52:52.088840+00:00",
+    "744f16a37966": "2026-10-27T05:34:17.642626+00:00",
     "744f9ea5043f": "2026-10-20T16:57:13.540882+00:00",
     "7464944b640f": "2026-10-23T13:47:56.125479+00:00",
     "7472c90351fa": "2026-10-20T16:57:13.540882+00:00",
@@ -3327,6 +3355,7 @@
     "792d6effa6dc": "2026-10-22T14:06:51.644487+00:00",
     "792decf7e3b1": "2026-10-26T06:06:50.387410+00:00",
     "79307969a231": "2026-10-23T07:55:43.853827+00:00",
+    "7937a822cecd": "2026-10-27T05:34:17.642626+00:00",
     "79a0b1b7e59a": "2026-10-24T14:28:46.688067+00:00",
     "79c8ee613b9b": "2026-10-25T12:45:38.907769+00:00",
     "79d539d5e097": "2026-10-22T07:56:30.342036+00:00",
@@ -3356,6 +3385,7 @@
     "7bd06234f80d": "2026-10-26T06:06:50.387410+00:00",
     "7bf6cc7e8a95": "2026-10-22T18:47:10.718648+00:00",
     "7bf81cd36938": "2026-10-26T06:06:50.387410+00:00",
+    "7bfa1389eb83": "2026-10-27T05:34:17.642626+00:00",
     "7bfcb72312a1": "2026-10-25T19:02:32.439843+00:00",
     "7c191de194c6": "2026-10-21T15:12:01.228144+00:00",
     "7c19b2b217f3": "2026-10-26T06:06:50.387410+00:00",
@@ -3407,6 +3437,7 @@
     "7feb7235b1c1": "2026-10-20T16:57:13.540882+00:00",
     "7fef78f4301a": "2026-10-25T06:06:07.275626+00:00",
     "8026e1434617": "2026-10-22T22:44:30.507187+00:00",
+    "80365649287d": "2026-10-27T05:34:17.642626+00:00",
     "804409678ba6": "2026-10-22T14:06:51.644487+00:00",
     "8049af89cacc": "2026-10-27T04:57:20.651270+00:00",
     "804b87fa6389": "2026-10-24T14:28:46.688067+00:00",
@@ -3795,6 +3826,7 @@
     "9ac86bbb4b4b": "2026-10-20T06:34:41.166272+00:00",
     "9ad739c8da83": "2026-10-22T04:36:18.450620+00:00",
     "9af286c670c4": "2026-10-23T10:03:08.848964+00:00",
+    "9b1ab7b818a9": "2026-10-27T05:34:17.642626+00:00",
     "9b23f8197853": "2026-10-25T06:06:07.275626+00:00",
     "9b4459c87784": "2026-10-23T04:41:45.975547+00:00",
     "9b4bd623c1f7": "2026-10-25T19:56:02.176064+00:00",
@@ -3828,6 +3860,7 @@
     "9d15f3e4bb91": "2026-10-23T07:55:43.853827+00:00",
     "9d221075f9a1": "2026-10-21T10:04:46.795819+00:00",
     "9d248a60cca7": "2026-10-25T21:43:33.604658+00:00",
+    "9d2e84b2950c": "2026-10-27T05:34:17.642626+00:00",
     "9d43e45013ee": "2026-10-22T10:07:03.648264+00:00",
     "9d49149527cf": "2026-10-21T15:35:59.230244+00:00",
     "9d57e1bd9da5": "2026-10-22T14:06:51.644487+00:00",
@@ -3936,6 +3969,7 @@
     "a56a085ad6aa": "2026-10-26T12:52:52.088840+00:00",
     "a56ccfebf9a3": "2026-10-23T13:47:56.125479+00:00",
     "a5750b0c31fb": "2026-10-25T06:53:23.120227+00:00",
+    "a57a1d534dc9": "2026-10-27T05:34:17.642626+00:00",
     "a586b1512ad9": "2026-10-25T16:09:10.324165+00:00",
     "a58de0c41e59": "2026-10-24T14:28:46.688067+00:00",
     "a59982918781": "2026-10-21T19:35:19.736912+00:00",
@@ -4011,6 +4045,7 @@
     "aaadc561cbb4": "2026-10-26T01:41:07.406170+00:00",
     "aad3b68a1bcf": "2026-10-25T12:45:38.907769+00:00",
     "aadbcddc1487": "2026-10-23T04:41:45.975547+00:00",
+    "aaea995717c4": "2026-10-27T05:34:17.642626+00:00",
     "aaf9c0f24f92": "2026-10-22T14:06:51.644487+00:00",
     "ab0924de1de7": "2026-10-24T14:28:46.688067+00:00",
     "ab36e0b7acf7": "2026-10-22T10:07:03.648264+00:00",
@@ -4292,6 +4327,7 @@
     "bdee17033bce": "2026-10-26T14:32:47.939896+00:00",
     "be0c5e191e78": "2026-10-21T19:35:19.736912+00:00",
     "be292602f2c8": "2026-10-23T22:09:42.282717+00:00",
+    "be40818d0eaf": "2026-10-27T05:34:17.642626+00:00",
     "be4b878e78f4": "2026-10-24T23:09:04.608966+00:00",
     "be57ab891e27": "2026-10-22T04:36:18.450620+00:00",
     "be5961ce8791": "2026-10-26T00:19:20.932011+00:00",
@@ -4337,7 +4373,9 @@
     "c1e5632d25e4": "2026-10-23T18:45:20.147810+00:00",
     "c1ee6d4b0042": "2026-10-25T16:09:10.324165+00:00",
     "c217a603d6c1": "2026-10-25T21:43:33.604658+00:00",
+    "c218e5d0d59f": "2026-10-27T05:34:17.642626+00:00",
     "c218e61d71d1": "2026-10-26T06:06:50.387410+00:00",
+    "c23f2d91ac09": "2026-10-27T05:34:17.642626+00:00",
     "c25000ea01b5": "2026-10-23T01:58:18.161657+00:00",
     "c2646794b6a3": "2026-10-26T06:06:50.387410+00:00",
     "c27076ac2786": "2026-10-20T16:57:13.540882+00:00",
@@ -4580,6 +4618,7 @@
     "d46131b78b49": "2026-10-23T07:55:43.853827+00:00",
     "d471ba54577f": "2026-10-22T22:44:30.507187+00:00",
     "d476e7b0aaa2": "2026-10-23T07:55:43.853827+00:00",
+    "d47b8fa6efff": "2026-10-27T05:34:17.642626+00:00",
     "d48d9d77c765": "2026-10-22T15:13:52.617501+00:00",
     "d48e07c4a941": "2026-10-22T04:36:18.450620+00:00",
     "d49aadec4df4": "2026-10-24T14:28:46.688067+00:00",
@@ -4919,6 +4958,7 @@
     "edcb1539be3a": "2026-10-24T14:28:46.688067+00:00",
     "edce7312a79e": "2026-10-26T01:41:07.406170+00:00",
     "edd394455b9f": "2026-10-21T10:04:46.795819+00:00",
+    "edd427123cb0": "2026-10-27T05:34:17.642626+00:00",
     "ede843d506ee": "2026-10-23T10:03:08.848964+00:00",
     "ee18fd2e0798": "2026-10-20T17:30:46.864610+00:00",
     "ee3bfe28f8b0": "2026-10-23T04:41:45.975547+00:00",
@@ -5049,6 +5089,7 @@
     "f6bce66d2f35": "2026-10-23T18:45:20.147810+00:00",
     "f6c676ecce67": "2026-10-26T01:41:07.406170+00:00",
     "f6ceecd8d69d": "2026-10-21T04:39:01.686969+00:00",
+    "f7097c8e1411": "2026-10-27T05:34:17.642626+00:00",
     "f711f117ffc0": "2026-10-24T05:46:52.126736+00:00",
     "f718c3b77ecc": "2026-10-22T04:36:18.450620+00:00",
     "f7288b97bb61": "2026-10-22T18:47:10.718648+00:00",
@@ -5091,6 +5132,7 @@
     "f9deb3b6d4ea": "2026-10-25T22:48:21.764589+00:00",
     "f9e705a761dd": "2026-10-20T11:29:16.147736+00:00",
     "f9f005856bed": "2026-10-26T19:14:16.398731+00:00",
+    "fa0bbb1bb70f": "2026-10-27T05:34:17.642626+00:00",
     "fa1a48d13668": "2026-10-20T16:57:13.540882+00:00",
     "fa1ca5a9abe4": "2026-10-25T11:18:33.081017+00:00",
     "fa26535bf2d0": "2026-10-20T11:29:16.147736+00:00",
@@ -5098,6 +5140,7 @@
     "fa339ce306c4": "2026-10-23T07:55:43.853827+00:00",
     "fa53d0646fe7": "2026-10-21T15:12:01.228144+00:00",
     "fa5d0926e5e4": "2026-10-22T14:06:51.644487+00:00",
+    "fa77616363b9": "2026-10-27T05:34:17.642626+00:00",
     "fa7c89de4973": "2026-10-25T06:06:07.275626+00:00",
     "faa84be975cb": "2026-10-20T05:59:25.343144+00:00",
     "faac4264dbe7": "2026-10-21T10:04:46.795819+00:00",
@@ -5119,6 +5162,7 @@
     "fb904336f41f": "2026-10-25T16:09:10.324165+00:00",
     "fb9bea06d255": "2026-10-25T11:18:33.081017+00:00",
     "fba9cf57e001": "2026-10-23T13:47:56.125479+00:00",
+    "fbb4b78376d9": "2026-10-27T05:34:17.642626+00:00",
     "fbfdaa8ec202": "2026-10-20T16:57:13.540882+00:00",
     "fbfe1374dcfb": "2026-10-23T13:47:56.125479+00:00",
     "fc118595d980": "2026-10-22T15:13:52.617501+00:00",
@@ -5170,6 +5214,45 @@
     "fff0c3808f49": "2026-10-22T18:47:10.718648+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "state_excess",
+      "developments": [
+        {
+          "at": "2026-10-26T16:53:00+00:00",
+          "date_label": "26 अक्टूबर, रात 10:23 बजे",
+          "key": "b11442054044",
+          "source_hi": "",
+          "text": "पुलिस ने बताया कि कफील अहमद ने सुरक्षा कर्मियों को मारने की कोशिश की, जिससे गोलीबारी हुई।"
+        },
+        {
+          "at": "2026-10-26T16:53:00+00:00",
+          "date_label": "26 अक्टूबर, रात 10:23 बजे",
+          "key": "aa8d1191ed24",
+          "source_hi": "",
+          "text": "परिवार ने मौत को असहज कहा और स्वतंत्र जांच की मांग की।"
+        }
+      ],
+      "headline": "अहमदाबाद क्राइम ब्रांच की हिरासत में गोलीबारी, आरोपी कफील अहमद की मौत का सवाल",
+      "id": "af3dbdd583e6",
+      "led_from": "2026-10-27T04:57:20.651270+00:00",
+      "led_to": "2026-10-27T05:34:17.642626+00:00",
+      "severity": 4,
+      "words": [
+        "ahmedabad",
+        "branch",
+        "crime",
+        "अहमद",
+        "आरोपी",
+        "कफील",
+        "गोली",
+        "ड्रग्स",
+        "तस्करी",
+        "भाग",
+        "लगी",
+        "हिरासत"
+      ]
+    },
     {
       "against_state": true,
       "beat": "scam",
@@ -5276,15 +5359,6 @@
     {
       "against_state": true,
       "beat": "service_failure",
-      "developments": [
-        {
-          "at": "2026-10-25T23:44:12+00:00",
-          "date_label": "26 अक्टूबर, सुबह 5:14 बजे",
-          "key": "8030895deabe",
-          "source_hi": "दैनिक भास्कर",
-          "text": "दैनिक भास्कर ने रिपोर्ट किया कि मथुरा नगर निगम में विकास कार्य ठप है और वरिष्ठ अधिकारियों को पत्र भेजा गया"
-        }
-      ],
       "headline": "मथुरा नगर निगम में विकास कार्य ठप, वरिष्ठ अधिकारियों को भेजा 6 महीने पुराना पत्र",
       "id": "70faab6207d5",
       "led_from": "2026-10-26T01:41:07.406170+00:00",
@@ -6653,15 +6727,6 @@
       "led_from": "2026-10-02T02:14:58.994255+00:00",
       "led_to": "2026-10-02T06:09:54.956833+00:00",
       "severity": 5
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "सांगानेर सदर थाने के एएसआई को 10,000 रुपये की रिश्वत लेते एसीबी ने रंगे हाथों गिरफ्तार किया",
-      "id": "b31fdf9898a9",
-      "led_from": "2026-10-01T05:45:36.321337+00:00",
-      "led_to": "2026-10-02T02:14:58.994255+00:00",
-      "severity": 10
     }
   ]
 }

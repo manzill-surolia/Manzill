@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-27T21:16:57.911059+00:00",
-  "feed_hash": "86a5803b0f6cb6c8",
+  "checked_at": "2026-10-27T21:28:35.280407+00:00",
+  "feed_hash": "33ac716d77564b8d",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 536,
+      "ok": 537,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 590,
+      "ok": 591,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 590,
+      "ok": 591,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 590,
+      "ok": 591,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 536,
+      "ok": 537,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 532,
+      "ok": 533,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 536,
+      "ok": 537,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-27T21:16:57.911541+00:00",
+      "last_ok": "2026-10-27T21:28:35.280791+00:00",
       "note": "",
-      "ok": 841,
+      "ok": 842,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-27T21:16:57.911059+00:00",
+  "generated_at": "2026-10-27T21:28:35.280407+00:00",
   "last_snapshot_date": "2026-10-27",
   "lead": {
     "accountability_questions": [
-      "क्या राज्य सरकार इस भ्रष्टाचार के आरोपों की स्वतंत्र जाँच के लिए किसी एजेंसी को नियुक्त करेगी?",
-      "विरोध ने इस मामले को सरकार के खिलाफ कैसे उपयोग किया, और क्या यह राजनीतिक दबाव बनता है?",
-      "क्या आईएएस‑आईपीएस दंपत्ति को इस आरोप के बाद निलंबित या पदस्थ किया गया है?"
+      "क्या राज्य सरकार ने इस भ्रष्टाचार मामले की जांच के लिए विशेष एजेंसी नियुक्त करने का आदेश दिया है?",
+      "विरोधी दल के इस मुद्दे को राजनीतिक उपयोग में लाने के पीछे क्या कोई आधिकारिक दस्तावेज़ या बयान है?",
+      "क्या दंपत्ति के खिलाफ प्रारम्भिक जांच रिपोर्ट में कोई ठोस सबूत सामने आया है?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान में एक आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप लगे हैं, एबीपी न्यूज़ के अनुसार। एबीपी न्यूज़ के अनुसार, यह मामला 27 अक्टूबर 2026 को प्रकाशित हुआ, जिसमें विपक्ष ने इस आरोप को सरकार के खिलाफ राजनीतिक हथियार बना लिया है। दंपत्ति के खिलाफ जांच की मांग की जा रही है, जबकि सरकार ने अभी तक कोई औपचारिक टिप्पणी नहीं की है। इस मुद्दे पर अब तक स्पष्ट तथ्य उपलब्ध हैं, परंतु आगे की जाँच और संभावित कार्रवाई का इंतज़ार है।",
+    "analysis": "राजस्थान में एक सीनियर आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप लगे हैं, रिपोर्ट के मुताबिक। स्रोत लेख के अनुसार, आरोप अभी तक पुष्टि नहीं हुए हैं, परंतु विरोध ने इस मुद्दे को सरकार के खिलाफ उपयोग करने की घोषणा की है। आरोपों की जाँच के लिए अभी तक कोई एजेंसी नियुक्त नहीं हुई है, जिससे जांच प्रक्रिया में देरी का सवाल उठता है, रिपोर्ट के मुताबिक। इस बीच, विरोधी दल इस मुद्दे को राजनीतिक लाभ के लिए उठा रहा है, जबकि प्रशासनिक जवाबदेही की मांग बढ़ रही है।",
     "beat": "corruption",
     "developments": [
       {
@@ -315,65 +315,86 @@
         "key": "f8527ebb5dae",
         "source_hi": "एबीपी न्यूज़",
         "text": "आरोपों की जाँच के लिए कौन-सी एजेंसी को नियुक्त किया गया, इस पर अभी कोई सूचना नहीं मिली"
+      },
+      {
+        "at": "2026-10-27T17:22:37+00:00",
+        "date_label": "27 अक्टूबर, रात 10:52 बजे",
+        "key": "56385580298e",
+        "source_hi": "मोहम्मद मोईन",
+        "text": "अभियोजन की जाँच के लिए कौन‑सी एजेंसी को नियुक्त किया गया, इस पर अभी कोई सूचना नहीं मिली"
       }
     ],
     "general": false,
-    "headline": "राजस्थान में आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप, विपक्ष ने सरकार को निशाना बनाया",
-    "id": "5fe289f18c9d",
+    "headline": "राज्य में सीनियर आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप, विपक्ष ने सरकार को निशाना बनाया",
+    "id": "908d2f468e13",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप लगाए गए हैं"
+        "text": "सिनियर आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप लगे हैं"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "विरोध ने इस मामले को सरकार के खिलाफ राजनीतिक मुद्दा बना दिया है"
+        "text": "अभियोजन की पुष्टि अभी तक नहीं हुई है"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "आरोपों की रिपोर्ट एबीपी न्यूज़ ने 27 अक्टूबर 2026 को प्रकाशित की"
+        "text": "विरोध ने इस मुद्दे को सरकार के खिलाफ उपयोग करने की घोषणा की"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "विरोध के निशाने पर सरकार का उल्लेख किया गया है"
+        "text": "अभियोजन की जाँच के लिए अभी तक कोई एजेंसी नियुक्त नहीं हुई"
       }
     ],
     "newest_evidence_at": "2026-10-27T17:22:37+00:00",
-    "severity": 3,
+    "severity": 4,
     "sources": [
       {
-        "outlet": "एबीपी न्यूज़",
-        "summary": "",
+        "outlet": "मोहम्मद मोईन",
+        "summary": "राजस्थान में सीनियर आईएएस और आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के गंभीर आरोपों पर राजनीतिक बहस शुरू, लेकिन आरोपों की पुष्टि नहीं हुई और जांच एजेंसी अभी तय नहीं हुई।",
         "title": "राजस्थान में आईएएस-आईपीएस दंपत्ति पर भ्रष्टाचार के आरोप, 40 विला खरीदे, विपक्ष के निशाने पर सरकार",
-        "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbHJkSXRzemYxU2lweXM4dXR6OS1PRDRDaGp1YzZwbTJsUmFCX3BhT0ZvRzJtZG9pVmJtTUN5T1FCRVhzT2pCd3VXMmdtd2hIaUU4N0xKeUJweXh0dmZfNFB6bzJBTXdnR21mc2JRTUVQME5xU2NfVVpYaGNHRDNhNXdxemdJUm1yWVhGbGY0ei1tRk50WjBzY3pkX3UzOV9pcHZ3Z3I5RDk4ajQ4T3Boc2xLSHdnNW5ScDBPcUZNSTFaaDNRZWF6SEwycG1HYWIwWUladjJmUFRaazJrV3ZELWd0MmpUeTU3Zm9ObERmTFpSU1hQdU930gH8AUFVX3lxTE5TaWRzSUcyWl9sR3h5YWNwQV9hdk1FYl9UTUVQQUQ5cFg4eXBoa0VnVzdKck80RDNITlVQaFhIQXUwTjZNc1dTT0RIRjkyRlRoWVJ3My1JZjQ1UTNVa3o3MG5SNHZHZnJROU43dlZMMWZFZWo1emtMMzA0MU1FRlNvZkdqUFZMN19OWThGMGRQUzVnQ2F3VFdOVWVGUkNWazdwQ1dCUDZMTlZ2X1dFeTZUb2FQNGN5dERNUjhSdGRGYTBlbWszZ1U2T3haaFpjMGUxQXJuSGkwSlBQdF9ZUlN2X1F6UTU3NERQVmw5cEdDdndxdnpkNXVzZUIxcw?oc=5",
+        "url": "https://www.abplive.com/states/rajasthan/rajasthan-ias-ips-couple-bought-40-villas-corruption-allegations-opposition-target-bhajan-lal-sharma-government-ann-3207711",
         "when": "27 अक्टूबर, रात 10:52 बजे"
       }
     ],
     "started_at": "2026-10-27T21:16:57.911059+00:00",
-    "what_next": "आगे की जाँच रिपोर्ट, संभावित सुनवाई या कार्रवाई की तिथि पर नज़र रखें, विशेषकर यदि कोई आधिकारिक आदेश जारी होता है।",
+    "what_next": "जांच एजेंसी की नियुक्ति या रिपोर्ट पर नज़र रखें, तथा आगामी विधानसभा सत्र में इस मुद्दे पर चर्चा की स्थिति देखें।",
     "words": [
+      "align",
       "ias",
       "ips",
+      "justify",
+      "quot",
+      "style",
+      "text",
+      "आईएएस",
+      "आईपीएस",
       "आरोप",
+      "आरोपों",
       "खरीदे",
+      "गंभीर",
       "दंपत्ति",
       "निशाने",
       "भ्रष्टाचार",
+      "राज्य",
+      "लगे",
       "विपक्ष",
       "विला",
-      "सरकार"
+      "शुरू",
+      "सरकार",
+      "सियासत",
+      "सीनियर"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-27T21:16:57.911059+00:00",
+    "fetched_at": "2026-10-27T21:28:35.280407+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -390,15 +411,22 @@
   },
   "other_stories": [
     {
-      "outlet": "ईटीवी भारत",
+      "outlet": "फ़र्स्ट इंडिया न्यूज़",
       "summary": "",
-      "title": "पंजाब विधानसभा सत्र के अंतिम दिन हाई वोल्टेज हंगामा: कांग्रेस विधायकों का सदन में प्रवेश से रोकने का आरोप",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQeVlLTXpnQVl5anFHOWk4cldlQlQyMjdnV04tR1UtdEV0LW4ybkpCZ19oOWZxRHEzS3M3YkJGYzZiZWV5elpaYVRyS01VaTVGRVRrcWJGUVdCb1M4ZUlnTXRzV2h3dHVmWnpQODE3cnJCOGU1OVFyS2R0Y3lhZ1drdTdlM0NXOWkwZkpJRTBqZGRoSl9rSmVnc3ZNNGNBVkxXWGZLcHBEX3hCQVAtNHIzUGZvakFneUdKZ3FkUWRueXNQNWZ0M3dqN0V3OVhOSE5OcS1VVUNWZXY1eFFMd0l1cHlnONIB6AFBVV95cUxNWVVGbjBLS010SnhZSU1SMDNzNGNrVHdubVlYOThIcDhVR3FTWlFEaGd3VVgzRVB2cW1CaC1WMDU5TlhRb1NDVHA5MTd2TTB3elAyeVFkSTVmR3E4LU1jTDhrSDl3MWhHaU5rczcxTUpIc1RNYlhwazkyTjhlV3BaMmt6UWM0VVEwQ3k4emh0VGZNUDBvekdmNDd2cWs5SVJmZTgwVS02QXFjUWVCaS1ZOU5MRzQ4aXFQSngxSkdWVmtVZHVNYWFsbERwNXJJT3dYbjFieWw0R180c09zNkJpOWNyMUthR1Nw?oc=5",
+      "title": "राजस्थान में एसीबी ने महँगे दीवाली उपहारों को स्कैन किया, सरकारी अधिकारियों के खिलाफ कार्रवाई की संभावना।",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONkJPNWNnaGE5ZEU0ZGpBMFlLeHBkRkNXTDV6alEtd3NMcVFLWUViN1hpV21YbmdwcUQwdGVyU2VVWURLZXhYcVFkSzNvNlhKc2gyWDVDSWhUWGluMzkxeGRBTkllTTJjc2xibllBN1hPbUc3NWRGeElPTjlPb1NHbFYyYzNCblV3UlFnUE51RGw1S2o3d1JzNFByQnRUZmN0S3VmY3lZMHVDUmdZ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "झखरा पंचायत के वार्ड छह में पेयजल संकट के कारण ग्रामीणों ने प्रदर्शन किया।",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPcXpublBlMVZFVndPbFpra3JZazUxUVNseGVuUEVUOFlLaVRrdHFBMXdPN0xKYkR1ek5JSERrYlowQmhDdjFhb2Z0VzVuSDJJODNKZ0NvZmtFVVNGVGZreEVPRlR4emk0b0NuUFZTYmVxZXNGZ1NlSkh3ZHJqOFpZZkd1Zkw5bDJiRWVJNmVBZUdCc3dUSmZFYWxyMVFDTW9JTlZhMXlublFlVnVrbVFoNW5JaTd5ZW0tRE16N2V3dW9CN0NfekVXNklkWXB3WF80VTMweWdHODk2NWhU0gHcAUFVX3lxTE9xem5uUGUxVkVWd09sWmtrcllrNTFRU2x4ZW5QRVQ4WUtpVGt0cUExd083TEpiRHV6TklIRGtiWjBCaEN2MWFvZnRXNW5IMkk4M0pnQ29ma0VVU0ZUZmt4RU9GVHh6aTRvQ25QVlNiZXFlc0ZnU2VKSHdkcmo4WllmR3VmTDlsMmJFZUk2ZUFlR0Jzd1RKZkVhbHIxUUNNb0lOVmExeW5uUWVWdWttUWg1bklpN3llbS1ETXo3ZXd1b0I3Q196RVc2SWRZcHdYXzRVMzB5Z0c4OTY1aFQ?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "",
+      "summary": "पंजाब विधानसभा में प्रस्ताव पेश हुए, जबकि राजस्थान सरकार ने मार्च में ही कुछ मांगों को ठुकरा दिया।",
       "title": "पंजाब विधानसभा में प्रस्ताव पेश; राजस्थान सरकार मार्च में ही ठुकरा चुकी मांग",
       "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQZE94WmgzUGRwWk5KMXYtRXhTeVRxNDBqeHVBQWJDWTA5bEYwM0NtOHkwT1o3b2VENjQ5MUVWVEVWeXVTWlVYR0dtSTNDOGFYSU9LV0hzNHFRWEdabUVhbWFFSVNPamVUSnVxUGhwNUszU2VXdG8xWEFUOXFkV3ZTbHpzV0RZWmJwVEZRaVFoYWVsSHZwVnFpTUcyMl94anJkRE9DTnBrQlRUV3ZUX1J3YmxzY0RSZkliZi1VamU5RlZHVFVQYVRuS2FRTVplek1uM1c3S3BjbEhfRHhibHFBdA?oc=5",
       "when": ""
@@ -406,20 +434,46 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "वोट बचाओ, देश बचाओ आंदोलन को धार देगी कांग्रेस, 1 नवंबर को दिल्ली में प्रदर्शन की तैयारी",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZVVkZFJtLXEyamR1U0E0VDZrUUc0V3l6OE9XU242cm5GMGQ4d3Z3RW1FcFJqUHZTd3EzbHBBOTVucHRpdlQ0VF9yTS1OT1ZQTlRzSXJ3VmtxMVlaUllxSkRDdnBZaGk2ZXZyUUtfb3lCWkE5M0pySUk2aWh5Z2ZSTk9acGEtWEpBQWpGYWs0Z05qUFlBOXZyNdIBmAFBVV95cUxQZVVkZFJtLXEyamR1U0E0VDZrUUc0V3l6OE9XU242cm5GMGQ4d3Z3RW1FcFJqUHZTd3EzbHBBOTVucHRpdlQ0VF9yTS1OT1ZQTlRzSXJ3VmtxMVlaUllxSkRDdnBZaGk2ZXZyUUtfb3lCWkE5M0pySUk2aWh5Z2ZSTk9acGEtWEpBQWpGYWs0Z05qUFlBOXZyNQ?oc=5",
+      "title": "राजस्थान पुलिस ने ड्रग सिंडिकेट्स पर बड़े पैमाने पर कार्रवाई की, हजारों लोगों को गिरफ्तार किया।",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWnhYMWlqRGFVLWIyMTdjTG5WaWtBT1ZOXzRUMjgzLVlxV3ZZMDRPa3J0Q3dhWUY0dV9ZU0hsb2l0am5ibGRiUDRRVGJOTEpTazh2MjdyNHdLdXI4S0JvMjZqY0p3RURIbmFNZ2F4Vnktb21fbm5BSW9WeHZZN0lCWmtzd2JlczRCcjZKX3FfcnFXUm5oRndEaW1IS2RadlFHUnNXdGFIa01KamhZX05ZOTdFb193Tmt4QkgyUXYtSEI3QVk?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "",
-      "title": "हिमाचल हाईकोर्ट की सरकार को फटकार, अदालती आदेश पालन के लिए 3 हफ्ते की मोहलत",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQanhQSEhhQkpaUUtmYkxnamRaZjgyTE1QS09CSWdpd2dmWVpoMUVKZHM5Q3RMWFRTc3NZS2lxVmx5MWJPeDNmaElfSDNfaW9VVDY5bmpYYzJ5VGN3NkhxNGVjVk5ER1BaRU5rcXE0NWthWXFxeW5NWllfTGRpdlJNLWhjdnNXQXVuVkJMWTU4ZWVmTnR3Vk90LU56cF84OW5qdTExcGR0UEvSAa4BQVVfeXFMTVhBVnNoWG9lR3d4U3QzVHZVVTdhclIyclQ3SlliUjdROHQtVUhTaktWYnAxdjQxbkpmWFBZYnhXcHZucWlRS3FwNVNTcWZqWTRLeHhTR25nWkM0T2VtSzZ0bzQ4UUVDdlY5dWVUTFVyMnByR2lzNF9XT21MaVh5cjVtY1hFLWlGVlVoUlRiNFQtR2V3WjVLZ3Z1RVdxejFPZUpsVk1iUVdlM21IRlpR?oc=5",
+      "summary": "कांग्रेस ने 'वोट बचाओ, देश बचाओ' आंदोलन को तेज़ किया, 1 नवंबर को दिल्ली में प्रदर्शन की तैयारी।",
+      "title": "वोट बचाओ, देश बचाओ आंदोलन को धार देगी कांग्रेस, 1 नवंबर को दिल्ली में प्रदर्शन की तैयारी",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZVVkZFJtLXEyamR1U0E0VDZrUUc0V3l6OE9XU242cm5GMGQ4d3Z3RW1FcFJqUHZTd3EzbHBBOTVucHRpdlQ0VF9yTS1OT1ZQTlRzSXJ3VmtxMVlaUllxSkRDdnBZaGk2ZXZyUUtfb3lCWkE5M0pySUk2aWh5Z2ZSTk9acGEtWEpBQWpGYWs0Z05qUFlBOXZyNdIBmAFBVV95cUxQZVVkZFJtLXEyamR1U0E0VDZrUUc0V3l6OE9XU242cm5GMGQ4d3Z3RW1FcFJqUHZTd3EzbHBBOTVucHRpdlQ0VF9yTS1OT1ZQTlRzSXJ3VmtxMVlaUllxSkRDdnBZaGk2ZXZyUUtfb3lCWkE5M0pySUk2aWh5Z2ZSTk9acGEtWEpBQWpGYWs0Z05qUFlBOXZyNQ?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-27T21:28:35.280407+00:00",
+      "calls": 4,
+      "lead": "राज्य में सीनियर आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप, विपक्ष ने…",
+      "lead_id": "908d2f468e13",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “राजस्थान में एक सीनियर आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप लगे हैं।”",
+          "sentence": "राजस्थान में एक सीनियर आईएएस‑आईपीएस दंपत्ति पर 40 विला खरीदने के भ्रष्टाचार के आरोप लगे हैं।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 157,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.2,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "राजस्थान में IAS-IPS दंपत्ति पर भ्रष्टाचार के आरोप, 40 विला खरीदे, विपक्ष के निशाने पर…"
+      ]
+    },
     {
       "at": "2026-10-27T21:16:57.911059+00:00",
       "calls": 4,
@@ -1577,32 +1631,6 @@
       "tried": [
         "एसीबी के दो ट्रैप: बांसवाड़ा में B.Ed. कॉलेज के निदेशक और व्याख्याता पकड़े गए…"
       ]
-    },
-    {
-      "at": "2026-10-23T15:01:09.731971+00:00",
-      "calls": 5,
-      "lead": "टाइगर श्रॉफ फायरिंग मामले में महिला ब्रिगेड की भूमिका और तीन प्रमुख आरोपी की हिरासत पर…",
-      "lead_id": "b8d1d664653a",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “टाइगर श्रॉफ फायरिंग मामले में महिला ब्रिगेड ने प्रमुख भूमिका निभाई, जबकि तीन प्रमुख आरोपी को 31 अक्टूबर तक पुलिस हिरासत…”",
-          "sentence": "टाइगर श्रॉफ फायरिंग मामले में महिला ब्रिगेड ने प्रमुख भूमिका निभाई, जबकि तीन प्रमुख आरोपी को 31 अक्टूबर तक पुलिस हिरासत में भेजने का निर्णय लिया गया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 253,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 10.3,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "टाइगर श्रॉफ फायरिंग मामले में महिला ब्रिगेड का अहम रोल, तीसरी आरोपी भी क्राइम ब्रांच की…"
-      ]
     }
   ],
   "schema": 1,
@@ -1701,6 +1729,7 @@
     "078617e86c4b": "2026-10-25T16:09:10.324165+00:00",
     "079ba3d4bf2d": "2026-10-23T01:58:18.161657+00:00",
     "07a9cc15051a": "2026-10-22T07:56:30.342036+00:00",
+    "07b21fa251c2": "2026-10-27T21:28:35.280407+00:00",
     "07b8bfa19118": "2026-10-25T22:48:21.764589+00:00",
     "07bb0354bca4": "2026-10-25T19:02:32.439843+00:00",
     "07be7309a158": "2026-10-23T07:55:43.853827+00:00",
@@ -1832,6 +1861,7 @@
     "119e6f59bd04": "2026-10-24T05:46:52.126736+00:00",
     "11a03568a470": "2026-10-22T18:47:10.718648+00:00",
     "11a783a9d631": "2026-10-24T21:10:28.331455+00:00",
+    "11b33f802d58": "2026-10-27T21:28:35.280407+00:00",
     "11c7826550ff": "2026-10-24T10:52:00.458310+00:00",
     "11d0d3f775db": "2026-10-26T12:52:52.088840+00:00",
     "11d798424e7c": "2026-10-23T07:55:43.853827+00:00",
@@ -1944,6 +1974,7 @@
     "19bb73f88ff6": "2026-10-26T12:52:52.088840+00:00",
     "19cf817319e5": "2026-10-26T14:32:47.939896+00:00",
     "19f198546ba1": "2026-10-25T19:02:32.439843+00:00",
+    "19fb5f3dcfaf": "2026-10-27T21:28:35.280407+00:00",
     "1a16d5113eb2": "2026-10-21T10:34:01.446838+00:00",
     "1a173d644e2e": "2026-10-24T18:05:39.175055+00:00",
     "1a17d9545992": "2026-10-27T04:57:20.651270+00:00",
@@ -2109,6 +2140,7 @@
     "236b087da2f2": "2026-10-24T00:42:49.298036+00:00",
     "2398a8d67645": "2026-10-26T12:52:52.088840+00:00",
     "239b974c5c2e": "2026-10-22T14:06:51.644487+00:00",
+    "23b3719d825e": "2026-10-27T21:28:35.280407+00:00",
     "23b413dcb2f0": "2026-10-26T01:41:07.406170+00:00",
     "23de807ca104": "2026-10-22T10:07:03.648264+00:00",
     "23e9e85dafa5": "2026-10-24T18:21:05.402874+00:00",
@@ -2811,6 +2843,7 @@
     "5552a6cfc178": "2026-10-21T15:35:59.230244+00:00",
     "5568208acd32": "2026-10-22T10:07:03.648264+00:00",
     "55940e3d082e": "2026-10-27T04:57:20.651270+00:00",
+    "55fe1616e80b": "2026-10-27T21:28:35.280407+00:00",
     "56132eb6f179": "2026-10-27T10:29:56.238427+00:00",
     "56401e0ad77a": "2026-10-21T15:12:01.228144+00:00",
     "5642a30f65bb": "2026-10-24T23:09:04.608966+00:00",
@@ -3442,6 +3475,7 @@
     "859b220f18b6": "2026-10-27T10:29:56.238427+00:00",
     "85b448663c96": "2026-10-26T12:52:52.088840+00:00",
     "85ccbd1df22c": "2026-10-26T06:06:50.387410+00:00",
+    "8614c2e1f6cf": "2026-10-27T21:28:35.280407+00:00",
     "861558e26b17": "2026-10-25T16:09:10.324165+00:00",
     "86254fac87e9": "2026-10-24T23:41:14.088981+00:00",
     "862599be1da2": "2026-10-22T20:06:40.439045+00:00",
@@ -3564,6 +3598,7 @@
     "8d48614bd348": "2026-10-24T06:26:28.357747+00:00",
     "8d79e631765c": "2026-10-23T18:45:20.147810+00:00",
     "8d82c3a129dc": "2026-10-26T12:52:52.088840+00:00",
+    "8d855a0a5747": "2026-10-27T21:28:35.280407+00:00",
     "8d8997afa574": "2026-10-25T22:48:21.764589+00:00",
     "8d8c38b8cc6c": "2026-10-23T10:03:08.848964+00:00",
     "8d963705e60e": "2026-10-23T07:55:43.853827+00:00",
@@ -3782,6 +3817,7 @@
     "9c4e2e02355e": "2026-10-21T15:12:01.228144+00:00",
     "9c702fe4f1a6": "2026-10-22T15:13:52.617501+00:00",
     "9c745951d378": "2026-10-24T05:46:52.126736+00:00",
+    "9c7c1249aee1": "2026-10-27T21:28:35.280407+00:00",
     "9c80e576731d": "2026-10-24T11:36:00.422851+00:00",
     "9c95b9f192ae": "2026-10-25T16:09:10.324165+00:00",
     "9caadab44310": "2026-10-24T05:46:52.126736+00:00",
@@ -4405,6 +4441,7 @@
     "c8d7bec80849": "2026-10-22T10:07:03.648264+00:00",
     "c8d8faa9ac42": "2026-10-24T14:28:46.688067+00:00",
     "c8e6092cae87": "2026-10-22T04:36:18.450620+00:00",
+    "c9029918714d": "2026-10-27T21:28:35.280407+00:00",
     "c904cb080a7c": "2026-10-27T16:34:40.416814+00:00",
     "c912d7ce49ca": "2026-10-21T10:04:46.795819+00:00",
     "c929955fe22a": "2026-10-21T15:12:01.228144+00:00",
@@ -4511,6 +4548,7 @@
     "d1082571eb0e": "2026-10-26T07:00:32.603722+00:00",
     "d1124dac9afc": "2026-10-25T06:53:23.120227+00:00",
     "d118fb07acef": "2026-10-25T16:09:10.324165+00:00",
+    "d11930f03100": "2026-10-27T21:28:35.280407+00:00",
     "d129f44353d8": "2026-10-21T23:15:37.193304+00:00",
     "d12a3d3e22b1": "2026-10-26T06:06:50.387410+00:00",
     "d144f6d90de0": "2026-10-26T07:00:32.603722+00:00",
@@ -4786,6 +4824,7 @@
     "e3ed47e25049": "2026-10-27T16:51:27.824005+00:00",
     "e4012fea0bb5": "2026-10-24T18:21:05.402874+00:00",
     "e408edb8e01f": "2026-10-24T23:41:14.088981+00:00",
+    "e4293b6f9588": "2026-10-27T21:28:35.280407+00:00",
     "e42f06c8c911": "2026-10-26T07:00:32.603722+00:00",
     "e4418dad75ca": "2026-10-23T13:47:56.125479+00:00",
     "e44d2f387424": "2026-10-23T18:45:20.147810+00:00",
@@ -4973,6 +5012,7 @@
     "f0e046893fd2": "2026-10-26T19:14:16.398731+00:00",
     "f0f4d91e3428": "2026-10-25T11:18:33.081017+00:00",
     "f11335368f51": "2026-10-21T19:35:19.736912+00:00",
+    "f123c1337cf4": "2026-10-27T21:28:35.280407+00:00",
     "f16249890b8d": "2026-10-23T07:55:43.853827+00:00",
     "f1b1b1045359": "2026-10-21T10:04:46.795819+00:00",
     "f1e051ad1ad8": "2026-10-22T14:06:51.644487+00:00",

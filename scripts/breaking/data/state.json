@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-10-29T00:22:57.547165+00:00",
-  "feed_hash": "c2473e1023c366a9",
+  "checked_at": "2026-10-29T00:52:13.369993+00:00",
+  "feed_hash": "2aebc7a912d45e2d",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 546,
+      "ok": 547,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 600,
+      "ok": 601,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 546,
+      "ok": 547,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 542,
+      "ok": 543,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 546,
+      "ok": 547,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-10-29T00:22:57.547633+00:00",
+      "last_ok": "2026-10-29T00:52:13.370462+00:00",
       "note": "",
-      "ok": 851,
+      "ok": 852,
       "streak": 0
     },
     "zee-raj": {
@@ -283,160 +283,90 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-10-29T00:22:57.547165+00:00",
+  "generated_at": "2026-10-29T00:52:13.369993+00:00",
   "last_snapshot_date": "2026-10-28",
   "lead": {
     "accountability_questions": [
-      "सीबीआई की इस कार्रवाई के बाद आयकर विभाग ने भ्रष्टाचार रोकथाम के लिए कौन से कदम उठाएंगे?",
-      "एसीबी की कोटा इंटेलिजेंस टीम ने तालेड़ा पंचायत समिति में भविष्य में ऐसी घटनाओं को रोकने हेतु कौन सी निगरानी व्यवस्था स्थापित की है?",
-      "जांच के दौरान फरार हुए सहायक अभियंता को पकड़ने के लिए कौन सी एजेंसियों को जिम्मेदार ठहराया जाएगा?",
-      "रिपोर्ट के अनुसार महिला जेईएन के मामले में क्या विभागीय अनुशासनात्मक कार्रवाई की जाएगी?"
+      "क्या जल विभाग राज्य के जल संकट समाधान निधि आवंटन की प्रक्रिया को सार्वजनिक रूप से प्रकाशित करेगा?",
+      "क्या नगर निगम के जल प्रबंधन विभाग को शेष 4.27 करोड़ रुपये की मंजूरी के लिए समयसीमा तय करनी होगी?",
+      "क्या जल आपूर्ति में बाधित 9 तहसीलों के स्थानीय प्रशासन को तत्काल राहत उपायों का आदेश मिलेगा?"
     ],
     "against_state": true,
-    "analysis": "दैनिक भास्कर हिन्दी के अनुसार, आयकर निरीक्षक ने 15 लाख की रिश्वत ली और सीबीआई ने उसे गिरफ्तार किया। उसी दिन, राजस्थान पत्रिका ने बताया कि एसीबी की कोटा इंटेलिजेंस टीम ने बूंदी के तालेड़ा पंचायत समिति में कनिष्ठ अभियंता (जेईएन) भानुप्रताप को 70 हजार रुपए की रिश्वत लेते रंगे हाथों पकड़ा। ईटीवी भारत की रिपोर्ट में बताया गया कि इस गिरफ्तारी के बाद सहायक अभियंता फरार हो गया और जाँच जारी है। विकल्प टाइम्स ने एक अलग महिला जेईएन को 25 हजार की डिमांड को 15 हजार में घटाकर रिश्वत लेते पकड़ा, रिपोर्ट के मुताबिक। सभी घटनाएँ 28 अक्टूबर को शाम के विभिन्न समयों पर हुईं, जिससे भ्रष्टाचार रोकथाम एजेंसियों की कार्यप्रणाली और जवाबदेही पर प्रश्न उठते हैं, रिपोर्ट के मुताबिक। अब जांच की प्रगति, पुनरावृत्ति रोकथाम और संबंधित विभागों की निगरानी में अटकाव है।",
-    "beat": "corruption",
+    "analysis": "राज्य ने 4.50 करोड़ रुपये के जल संकट समाधान प्रस्ताव को मंजूरी देने का वादा किया, परन्तु केवल 23 लाख रुपये ही जारी किए। दैनिक भास्कर के अनुसार, यह राशि 9 तहसीलों में जल आपूर्ति में बाधा उत्पन्न कर रही है। प्रस्ताव की कमी से जल वितरण में असमानता बढ़ी है और स्थानीय प्रशासन को जवाबदेही के सवालों का सामना करना पड़ रहा है। अब यह स्पष्ट नहीं है कि शेष निधि कब और कैसे आवंटित होगी, और कौन-से विभाग इस प्रक्रिया की निगरानी करेंगे।",
+    "beat": "water‑crisis",
     "developments": [
       {
-        "at": "2026-10-28T16:30:17+00:00",
-        "date_label": "28 अक्टूबर, रात 10:00 बजे",
-        "key": "68b70ee1ddbe",
-        "source_hi": "दैनिक भास्कर हिन्दी",
-        "text": "सीबीआई ने आयकर निरीक्षक को 15 लाख की रिश्वत लेते रंगे हाथों गिरफ्तार किया"
+        "at": "2026-10-29T00:19:13+00:00",
+        "date_label": "29 अक्टूबर, सुबह 5:49 बजे",
+        "key": "9b8843ac88ee",
+        "source_hi": "दैनिक भास्कर",
+        "text": "जल विभाग ने 23 लाख रुपये की मंजूरी की पुष्टि की"
       },
       {
-        "at": "2026-10-28T13:21:55+00:00",
-        "date_label": "28 अक्टूबर, शाम 6:51 बजे",
-        "key": "ea7edc204b10",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "एसीबी ने गिरफ्तार किए गए जेईएन को 70 हजार रुपए की रिश्वत लेते रंगे हाथों पकड़ा"
+        "at": "2026-10-29T00:19:13+00:00",
+        "date_label": "29 अक्टूबर, सुबह 5:49 बजे",
+        "key": "5574d7a95432",
+        "source_hi": "दैनिक भास्कर",
+        "text": "प्रस्ताव में 4.50 करोड़ रुपये की आवश्यकता बताई गई थी"
       },
       {
-        "at": "2026-10-28T13:21:55+00:00",
-        "date_label": "28 अक्टूबर, शाम 6:51 बजे",
-        "key": "68ebaa9d351a",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "एसीबी ने जेईएन भानुप्रताप को 70 हजार रुपए की रिश्वत लेते रंगे हाथों पकड़ा"
-      },
-      {
-        "at": "2026-10-28T13:10:30+00:00",
-        "date_label": "28 अक्टूबर, शाम 6:40 बजे",
-        "key": "996e092855c8",
-        "source_hi": "ईटीवी भारत",
-        "text": "सहायक अभियंता फरार हो गया, आगे की जाँच जारी है"
-      },
-      {
-        "at": "2026-10-28T13:10:30+00:00",
-        "date_label": "28 अक्टूबर, शाम 6:40 बजे",
-        "key": "ab07b8c3e00c",
-        "source_hi": "ईटीवी भारत",
-        "text": "जेईएन भानुप्रताप की गिरफ्तारी के बाद सहायक अभियंता फरार हो गया, जाँच जारी"
-      },
-      {
-        "at": "2026-10-28T03:13:09+00:00",
-        "date_label": "28 अक्टूबर, सुबह 8:43 बजे",
-        "key": "b436edb053b5",
-        "source_hi": "",
-        "text": "विकल्प टाइम्स ने महिला जेईएन को 25 हजार की डिमांड को 15 हजार में घटाकर रिश्वत लेते पकड़ा"
+        "at": "2026-10-29T00:19:13+00:00",
+        "date_label": "29 अक्टूबर, सुबह 5:49 बजे",
+        "key": "6b7b8b970f6e",
+        "source_hi": "दैनिक भास्कर",
+        "text": "9 तहसीलों में जल आपूर्ति में व्यवधान दर्ज किया गया"
       }
     ],
     "general": false,
-    "headline": "आयकर निरीक्षक और तालेड़ा जेईएन पर भ्रष्टाचार के दो बड़े मामलों में एजेंसियों की कार्रवाई पर सवाल",
-    "id": "d5d08934786c",
+    "headline": "जयपुर में जल संकट: 4.50 करोड़ के प्रस्ताव पर केवल 23 लाख की मंजूरी, सप्लाई बाधित",
+    "id": "3d5551038501",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "आयकर निरीक्षक ने 15 लाख की रिश्वत ली और सीबीआई ने उसे गिरफ्तार किया"
+        "text": "राज्य ने 4.50 करोड़ रुपये का जल संकट समाधान प्रस्ताव रखा"
       },
       {
         "evidence_ids": [
-          1
+          0
         ],
-        "text": "बूंदी के तालेड़ा पंचायत समिति में जेईएन भानुप्रताप ने 70 हजार रुपए की रिश्वत ली"
+        "text": "जयपुर से केवल 23 लाख रुपये ही मंजूर हुए"
       },
       {
         "evidence_ids": [
-          2
+          0
         ],
-        "text": "जेईएन भानुप्रताप की गिरफ्तारी के बाद सहायक अभियंता फरार हो गया"
-      },
-      {
-        "evidence_ids": [
-          3
-        ],
-        "text": "महिला जेईएन ने 25 हजार की डिमांड को 15 हजार में घटाकर रिश्वत ली"
+        "text": "9 तहसीलों में जल सप्लाई बाधित"
       }
     ],
-    "newest_evidence_at": "2026-10-28T16:30:17+00:00",
-    "severity": 8,
+    "newest_evidence_at": "2026-10-29T00:19:13+00:00",
+    "severity": 7,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर हिन्दी",
-        "summary": "दैनिक भास्कर हिन्दी ने बताया कि आयकर निरीक्षक ने 15 लाख की रिश्वत ली और सीबीआई ने उसे गिरफ्तार किया।",
-        "title": "सीबीआई की कार्रवाई, 15 लाख की रिश्वत लेते आयकर निरीक्षक गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPV0ZlTXFDY1dHY1JYeERCX2lYb1B3WXBha3VfMm5KRXFtS2YzTjlaNEhGYUhFVkFmVGRmY253UXFFWnlhQnRXLUNidTBvS2p6aXd1ajFFMW1QM3dCM2lYOXI3cEVMT01QX2ltVDRaWngyTXFSNWtYRlVqUGN4d3hDZlZCQWlQbHBaUlhUX243U3hIM1V0Zk44enhET1JMejVjb3RqSTJwajBFMFFRaEtZR3JjbkwwM254M3NZ?oc=5",
-        "when": "28 अक्टूबर, रात 10:00 बजे"
-      },
-      {
-        "outlet": "राजस्थान पत्रिका",
-        "summary": "",
-        "title": "राजस्थान पत्रिका ने एसीबी की तालेड़ा पंचायत समिति में जेईएन भानुप्रताप को 70 हजार रुपए की रिश्वत लेते पकड़े…",
-        "url": "https://www.patrika.com/bundi-news/bill-payment-commission-trap-engineer-arrested-rajasthan-21014934",
-        "when": "28 अक्टूबर, शाम 6:51 बजे"
-      },
-      {
-        "outlet": "ईटीवी भारत",
-        "summary": "ईटीवी भारत ने बताया कि गिरफ्तारी के बाद सहायक अभियंता फरार हो गया और जाँच जारी है।",
-        "title": "बूंदी के तालेड़ा पंचायत समिति के जेईएन को 70 हजार रिश्वत के साथ पकड़ा, सहायक अभियंता फरार",
-        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQSlVSeVRnc1VyWVRtLW9PNTdlNWFUX0lvV19MQ3RmTTBHZGc5NG5SZFZ3TGl3RGdtWWo3YWl2VnJQblNaRFVxZEFqVTJiU0syaHc4dDZFeXBRS0hMbGEtUE9xSXpOUlZ2a1NTOGxkYktKSWhtQk5DeFlxbzhCZmRfQnhBNlMyMF9hMVZIOVAxVU84SjBZZy0zbmxSWHB4WkFKbjE4NFVpa1lsbFRTSlJwTWlaSWFUenFSd0RxckpCRHBlN0ZEMUFjaEFqaURPTEk1cU1HTy10WGpOSnJ0VkVqNNIB4AFBVV95cUxQSlVSeVRnc1VyWVRtLW9PNTdlNWFUX0lvV19MQ3RmTTBHZGc5NG5SZFZ3TGl3RGdtWWo3YWl2VnJQblNaRFVxZEFqVTJiU0syaHc4dDZFeXBRS0hMbGEtUE9xSXpOUlZ2a1NTOGxkYktKSWhtQk5DeFlxbzhCZmRfQnhBNlMyMF9hMVZIOVAxVU84SjBZZy0zbmxSWHB4WkFKbjE4NFVpa1lsbFRTSlJwTWlaSWFUenFSd0RxckpCRHBlN0ZEMUFjaEFqaURPTEk1cU1HTy10WGpOSnJ0VkVqNA?oc=5",
-        "when": "28 अक्टूबर, शाम 6:40 बजे"
+        "outlet": "दैनिक भास्कर",
+        "summary": "दैनिक भास्कर ने बताया कि राज्य ने 4.50 करोड़ रुपये का जल संकट समाधान प्रस्ताव रखा, पर केवल 23 लाख रुपये ही मंजूर हुए, जिससे 9 तहसीलों में जल आपूर्ति बाधित हुई।",
+        "title": "जल संकट: 4.50 करोड़ के प्रस्ताव पर जयपुर से मिले सिर्फ 23 लाख, 9 तहसीलों में सप्लाई बाधित",
+        "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQXzNoSmt6TkxrdUZuS0NwOWVvMGFvN2JxT2VWNWw0d0tlSzFyekxHYkxpSjBRUmJlcEp0dFVDODR2Z01RdEc3THBvendadUhpU3BLamMxNkpRMGNtdjVCM3VEUEhZbVlrTm5FLUx0QWZOdks4R0ZqQzE4TWhfNXZpcjRuWDdGX0pzWU12b2M3TzlqRVRCVlpTZHB6bklhQVBiZ2dybm1nakFhMmtISEp1NV9ORVktMFNMUlV5bVlhQkc4QzVkWkc2N2d2RWQ3OTJ3OFpuR1poNlN0NVdaRnd0VUhhZEgteGgzOGtvSF9uNGVhcVpTajZ4a1V2LWV1ZmlROHc1OGRrZWxhSEpPODhRRGxn0gGXAkFVX3lxTE5TLV9sYlNDZDRsQ1B4QlFsQ1NBeDVfZXdHQl92MjNFX0xwam92cWZiOHhDQmtVUlFtdFVfcVVtbnJuQUZpQWlJR1loNlcyd3dCUTFoMkoxTllBYnlhZXJSRXFIa2xXMXptRG9GSFBYT3ZkQWVLY2xFRU91RWlFYU1VSTMyV3Fia0diNE1mNUJvVWlMUVhQU3FXQUZFODdvQXR0UjdyQk1MU2dqbWZTMEFfUGdfVzNMamVaRFdjc29Qc2tTVlJCbHB6ZnpnbGNQR29rMThVemJIb01uT05QQkxYaXFfQmJ2cjZKWExTZHNKRC1pRVJGamdHMXhmTnBMSVZfMGR2bkZsM1RNU2NXaksyMXZ2VGFIVQ?oc=5",
+        "when": "29 अक्टूबर, सुबह 5:49 बजे"
       }
     ],
-    "started_at": "2026-10-28T21:01:11.350919+00:00",
-    "what_next": "आगामी दो हफ्तों में सीबीआई और एसीबी की विस्तृत जाँच रिपोर्टों की सुनवाई पर नज़र रखें, तथा आयकर विभाग की अनुशासनात्मक कार्रवाई की घोषणा का इंतजार करें।",
+    "started_at": "2026-10-29T00:52:13.369993+00:00",
+    "what_next": "आगे की रिपोर्ट में शेष निधि के आवंटन की तिथि और संबंधित विभाग की कार्यवाही पर नज़र रखनी होगी।",
     "words": [
-      "acb",
-      "arrest",
-      "bhanu",
-      "bundi",
-      "jen",
-      "pratap",
-      "अभियंता",
-      "आयकर",
-      "कमीशन",
-      "कार्रवाई",
-      "गिरफ्तार",
-      "जेईएन",
-      "डिमांड",
-      "डील",
-      "तालेड़ा",
-      "निरीक्षक",
-      "निरोधक",
-      "पंचायत",
-      "पकड़ा",
-      "फरार",
-      "बड़ी",
-      "बदले",
-      "बिल",
-      "बूंदी",
-      "ब्यूरो",
-      "भुगतान",
-      "भ्रष्टाचार",
-      "महिला",
-      "मांगा",
-      "रि_श्वत",
-      "रिश्वत",
+      "करोड़",
+      "तहसीलों",
+      "प्रस्ताव",
+      "बाधित",
+      "मिले",
       "लाख",
-      "लेते",
-      "समिति",
-      "सहायक",
-      "सीबीआई",
-      "हजार"
+      "संकट",
+      "सप्लाई",
+      "सिर्फ"
     ]
   },
   "models": {
-    "fetched_at": "2026-10-29T00:22:57.547165+00:00",
+    "fetched_at": "2026-10-29T00:52:13.369993+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -453,43 +383,63 @@
   },
   "other_stories": [
     {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "",
-      "title": "राजस्थान पत्रिका ने नाचना में जल संकट और बुनियादी सुविधाओं की कमी को चुनावी मुद्दा बताया।",
-      "url": "https://www.patrika.com/jaisalmer-news/water-and-fodder-crisis-poor-civic-facilities-emerge-as-election-issues-21015085",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "जयपुर में अतिक्रमण पर नगर निगम का एक्शन, 5 कैंटर सामान जब्त",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOMVRqdDlNRjI1Vkd5b0J5LVZyQ0s2YklCU250M0Q4bkVaTGJTX09XWUtpREFQYndFUEZ2MFJIMW82OTNJWkRPa3dIUkRidXJDVWU3WmMtYjk2YXFCLVoxRk1yeXJ2RWdzYkYxMi1YcnpmdHZmSUI4RE5fMjg0OWZGME1CQVMyb3hYck5ReGNxNXN2c2J2Z2Nhd2I4R3RsTXpCLUxJQ21OR01ZT1VnNVFXSS1BZUFsZXNhRHBGNFkzVXhQaXZfakk2WUx0ZzNsajAzM3U3YkJVaHV5czY4QURtMVVtZ0l0azE0b01Mb1NES0hSNkwt?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "नवभारत टाइम्स",
-      "summary": "नवभारत टाइम्स ने ग्रामीणों द्वारा मंत्री के विरोध को दर्शाया।",
-      "title": "चुनाव प्रचार में पहुंचे राजस्थान के मंत्री को ग्रामीणों ने घेरा, टोंक में पंचायत चुनाव के बीच दिखी ये नाराजगी",
-      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNYXVtSjh1ZmVYZmQ1OG01ajYxd2xBWmlaMUZxd0RXc0RiT1E4LWZfcTBNYjFVUDlyZV9oRkpGaWFTaG44c0xRb0NRNUt6NnF5WWwwV1Q0Y3ltV2g5bVltME4zSzJ1V0poZDdfVXkzeEZVYnQ2d2pIbTlrMlZxelVud0RYTmwzSmlXazJZcU9pRXkzM3NmY2FOMkhVRll6VW5CUkJiNEZua0NqampoQTRCZUQzdW5uRUI5NmxoS2Q4dFRBS3R1OXllaGNjQU5jOGh0bU96ZUs5X1Zwdk8wVWg0NWZVdDZKN0Y5ZDBrS2tyVXlndkprcFc1R2NfZHItVnJHR2xyanZiLUluYzF1OFM4UFl5WUh4RVhUTzdXcVZkVnRVeUnSAagCQVVfeXFMTjVNdzEwdDJMNHpXSllDdVI3VWJYb2dWMDQyR1dvLXFuRTRxSlRCUlB3RjNuVEJGWnNWblVheEw1WEZZRG1sa2kzQW4weS1takt1bDNaaDVWeFM2YTJKaFlST0dMbHR5TXF5cm5qMUJydDRGSlg2LU04eFAtTkdhSzBCUkREM05OREVKY3ZwQVI3b1NDU0paVTBtaFhXYi1RZ3hpVUk3SF8zV1MwaVhBU2lpVVVWV0JCQkRJb2w4cHJaSVhGWXZsZGN6ZXphU3NtVVZtNC1JbU5ZVkMtdTVIaDhLNlZHR1BSZ1ZfN0I5VnZCYk8tMTBjQklaOHVaTUZBam9pTnJLSVV0QUNxUFUwZU9VZGZHbzZ1Uk5oeHhmVmcyX2t2bWp0YmM?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने बताया कि एक घरेलू नौकर ने चांदी के बर्तन चोरी कर बिहार भागा, अब गिरफ्तार किया गया।",
+      "title": "घर से चांदी के बर्तन चुरा बिहार भाग रहा घरेलू नौकर गिरफ्तार",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQV1FGVTJ2MzJOUjdpUDJIS0lFVkxrbFpvaUF6WlIxUWNBMW1lSlZFYkJ1QlRnbHRsR0pISXdlZk5TeFpMSWIzcExsS25TUHBIOF8yd2kwckNkNHcxd2lEd0RPVmx1d0M3aUNyNHFHYzByLTlwVjY3d21TQXJhNlVNUk0wZ1BWVl9mcm5YMFFPNnZjajNzVG9VZHYtRnZJV2FLODBuRkNjbEZiMTB2VFdXd010X0tDbXNELUJwc2hFZkgzTVFadW5NdGFzRVlIcFF5ZDVIUWg4TzdHU2lQUWJoSnVCOUQxQdIB6wFBVV95cUxOekJQRV9UQU05SW1aaURpVnNxNUJQQ25zZkpCb1RDLVM3SkJfU2NkVlQ0ZlI5MjdJaVY4MFJVLXFKOVBUZ2dhZ2t1RzFqRUs0SmlSdzRYMnU5RU92a3ZaeFVUaGNLYS0wNmUyUzhaNjZKSVU4dWRDa29mdXVrTS1UVzVBcTVqTkNybUQ0QzBIRU5qZklnOGd3V2FXVXZHX3Zkc01sT3R3V0U1MXhwc3p1NGN0MU92a1lCSGRheHpnT0drcGRnRHNBZ2hLTlZvS0MtdXpXM1l5cHZialJwcG9nWVNjdkJpRVJyRzF3?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने नगर निगम की शुल्क वृद्धि पर जनता के विरोध को कवर किया।",
-      "title": "नगर निगम की शुल्क बढ़ोतरी पर जताया विरोध",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY1dkREFLVDdHN3MzenlEN1phZmZtaHpHQktSM1lGMmxEcjVDZGR6LTUwOHhEMHJVOER6SktqMGk5d3NzNUJfNE4xaGhZd3htaU5yaUxrLTQtc3Q3bjV4blp6YThaVEM5SThXNWh2TWFrUzdBd2tuWGR6WWxfSmNIM2R6ZG9GbjMzRk8xcVZqMlI0Nll4TlBOVHc0R0RLYkhPZm9jUmFYYXF0YXFoUktyQkJ1bXgzMmE10gG-AUFVX3lxTE4tNXhGOGM0TTQ4Z2JoXzBrM2tFaHJxSmdocWRNVWFpd1F4YUV3V1FTRk5XZ3E2ZkpsclM0UEJwSk82QlNnSFZrb3Raamh6QjVzV0R6NmFYR1VNbEpTaWx6dVFzeEk3clZvVmF4aXJyVFRtb1AyaGphS19QRnBrNk5teFNMcXFpMkd3VWFSdFpDenEwNDNNY0x4N3F6cEpkbGpVaXhtczJhdzR6V0NkWUMxUUFTOUUzb096S3EwdFE?oc=5",
+      "summary": "दैनिक भास्कर ने बताया कि तूफान अर्नब के कारण 27 जिलों में यलो अलर्ट जारी, मौसम में ठंड और बारिश की संभावना।",
+      "title": "राजस्थान-तूफान अर्नब का असर, आज 27 जिलों में यलो अलर्ट: बारिश से सर्दी तेज, दिन-रात के तापमान में गिरावट, प...",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNYlhPM3NTbC1OSFUybXJjR0xvbXlzOEZOallGcnBUeGJuS2ZlMjFmZTNZNTlQNlRndEdXZVFTWnR0enV5dUpVSHJ0WE5WU25hVTJLeFpJYzBDbE85alpUeVBMNjl6a0FpS1J6Z2RjcWRtOU9xYWRLU2R2cWhkZ2lRV0oyMXd0Tno2X0RKMTFUYnM5eHVTYXJPeHhVWmZ6U2lsQi1lSm5SSWt6ZE9Gd0tlZ01tb1B0VXBCWjcyUk5hYXpDR20tZFhBRGtNONIB0AFBVV95cUxQemZHZWpVZWRUd0dVWTVJQ19lMkNGeUVqZm5GVDE0SFhDdTZfNmU0TWdka0dhQmN5S3pMTE9iZTVTNXVyeWViWmNDNzBiWUczUERySWtKMW9iQU80cnhmczlmXzVNTTU3bWktTnlRX2xjNDRMdENTNmdHVlBDb2xhZ2ZCVnRRM2VqN3JJUFd6WkpTaFJVcGZ0VU83TEJaaU1CajVMQm81ZWNSanltNkJDc3FSaHJyM3Q2QkRuTl9kbEcyY0h6LVludWxibDIydTZ0?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने शराब पीकर गाड़ी चलाने पर पुलिस की कार्रवाई की जानकारी दी।",
-      "title": "जयपुर में शराब पीकर गाड़ी चलाने पर पुलिस की सख्ती: दो दिन में पकड़ी 557 गाड़ियां; 271 ड्राइवरों पर लिया एक्शन",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNXV4RWV0b0xiZ2hvVnhCdFZOejVMU1RGcFJaYjBNSnpOaHdLcWJXYzFDeEhlTThYcUcwekFxY1ZqbmpUWXozNTRuQTVVZWhFSThQaTUydmZKUFg4MXIyT183Zjd1QVZNZjVvUG93cmJpT1E1YUNCbXpIRG9OYTZTM0hqWEdjbXBYd080VnJvZW5JcTdqSFFhaU1aLUp3MjYzcURFYWUzSUxDUzNhaTJPLUhmNThOVzVUal9XTzJyUHZIQmdz0gHKAUFVX3lxTE1jdW5vdG5Uc2tZdVdRb3RrSHdMS0o3STdqMVk3UFFtdEFRbTVlZXVIcjQtRkxINWRUM2lJbjRCb0xiVnFsaGxnQmlKNWNWWnhpV0Z0US1EWlNSYWRMbUNOaUVxMzdjV3BfcEVWcUh4TGRuTXVoNl9rVU1Hc0ZmQWcxck5tenhXNmlSTVlYQmFoMU05a3RYcnk2aHJRaWxIX3piRXVXckxZeFM2M08tTlRwYjl0Nm02YXRPblZHcmZPdm1uUVA3WVdLWGc?oc=5",
+      "summary": "दैनिक भास्कर ने बताया कि जयपुर में 4.84 लाख असंगठित गैर‑कृषि प्रतिष्ठान हैं, जिनमें 25% हिस्सेदार महिला हैं।",
+      "title": "जयपुर में 4.84 लाख प्रतिष्ठान, 25 प्रतिशत हिस्सेदार महिला: प्रदेश के असंगठित गैर कृषि क्षेत्र की जिलेवार तस...",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNURrZVZMeGNMSU1VV1hXUmxxWjhEUW1uem1oQW0wdm1DRXEydWtRcFFIelgwdzdDSHNuMENmeS15dUtrZE9kdFRIMXhyUXZNTFVEdG80RkVrRHhJaFlyYmljcTI3Z3k1Ry1MM1BZSGtlUzVvVUhQanllN3hVYkVlZmsybTBLRU1TdWlqVUZRVWxPRXlTenJtSUY1TGFtUGU4QjVTUm0xbkFRMnJNUW9nMHJKV0lxeEl6MGlHSkhvMGZIT1ZhY0NsZlN1cEg4UDFN0gHWAUFVX3lxTFB6ZUhDM3lOVm81MGF0QWZoUU9JY09hbGZIcnREdENOcHNYczY5RWpzME1ZVXptLTlOaUdvM1hFN2paUzltS04yOVFOdDNDQWFJLWtBcHV1ZmdVM2c5RGpDS2JtMnZ2akJQaXVnTUpqclFvRW9DUUx1d0FXRExvR1N5dGNGRTBMMFZQMjBvcUczaXBXVC1WWktFWW9iYVVQbnBiMmpKemw1bVY2dllickNpVHg2aG54RmlRTkUxXzJDVzBROHZqNGxDZUp0MldwUmVMMjhpckE?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने उजागर किया कि एक कंपनी ने जानकारी छिपाई, जिससे वह ब्लैकलिस्ट हुई।",
+      "title": "कंपनी ने छिपाई जानकारी: राजस्थान में डिबार हुई कंपनी को बिहार में मिला ठेका, ब्लैकलिस्ट",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQNnExNEplUmRLWC1GZjEwaUVBMnFPaUlSQVU1SUx1d09kWWx4V3lvQnB6bEdOdERPdUU4dS1PNWltYzdyQWVfemwyMjNHY2w4ckxpTnh6RUxmU0dHMlRKMDltN1BTQ0MwZm1Ld0RhVm1vVFhZNmgxN2sydXg0dTBKM3E0WkNuVDVWenZqNGN6YXZmbF8xNXlxWkctYnJCWjdialF5QjNjaktBdUhXSEloVkxiSHo5djFNX29MSVBqZnBmc2F2SVJDTnBLMTJTLWduRVNEMXV5VXFNajY5eE82YV9IbWdOd9IB6wFBVV95cUxQaDQ0ZzA3VlJ5S3R3UF9KcHhfTmYxYjJ6b3E5MGctblJkQ1ljdmNmLWNvMUloRUZPU09GRndLS19NTWxnN1Z1MDBnc0ZBNThxbTMxcFZpN1N4T2pRSDM2d0d6c0NvQm1laThQRXVvZ0dMajRYUXpfM2pFUFUyVGRDLWFGT1BuVUpaVXJaLTBRZVVxYTJOdVcza0kxUmh4c2wyUUItV1dxeGV3MnVYQ0VxLW1yRWw2S0JrX3dISF81QXFfd2R2T2Q3UDVOUUhaTFp6RlM2d2VGdVFhZFVidDBUb0lyOW92Rm1pWTBn?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने बताया कि सर्राफा ट्रेडर्स कमेटी ने जयपुर में सोने‑चांदी के सिक्के जारी किए, महापौर ने उनका लोकार्पण किया।",
+      "title": "सर्राफा ट्रेडर्स कमेटी जयपुर के सोने-चांदी के सिक्के जारी, महापौर ने किया लोकार्पण",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPUGdzTWoybkZiZHY3X2VuT1ZESVRQYXNYS3V0b1Y1T2FMeUg5LVdUendzQ0hnUUNIemF1UG11b1RYal90a1Ewa3BTUHVlVjZNdDNMT2pZay1mdmpFUXlQREg4bnVxaGhRYk5KV1B5YVRoUlZVWjl5dEZqY3RYeUk5aC1uZHdUN3RycjFId1hJNEVLRjBaMEdXRVFMS0pIUEstc2RZb1lzQ2pjUmJDaXZlR3E5M2pqblBJVjZYZEtseWtiSTVDLXVkNFJKVk5PWTJpdnZSYTV4NHpUcTdzVVlPcC1EaGt1U0RCR09IV3g1MDfSAfYBQVVfeXFMTUdOYkRJQkpwNldnTEdMNVc0ZXV0NmpjLUl2VTZpaHhiVHZiQWk3bUU3M0FoVlRIaEJwdVZXd1pHRTR4b0t3STZySzhRUWRuNkNVWnJWM1d0TFlTUjZfWktObVhrbG5hOG9LWDVfb0dXMTRwSkQ4QVQtSktVRnI3d00zN1B3Nkp4MVViLVRXTlVvb2RRVnRwbjBTcmNEdkluQTBtTEJocEpLbzJVVkN1a2pEa0xkU3lEUVVZd0NKZlZ4VjlLVXBFR1l3VXhVYTNaYVUxVzl6dGdxY2ZkVHEtdW5PX3c1RXJaMGJGQ2xFS0Z4a0gtcnpn?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-10-29T00:52:13.369993+00:00",
+      "calls": 4,
+      "lead": "जयपुर में जल संकट: 4.50 करोड़ के प्रस्ताव पर केवल 23 लाख की मंजूरी, सप्लाई बाधित",
+      "lead_id": "3d5551038501",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 161,
+      "trend": {
+        "ai": true,
+        "code": false,
+        "final": true,
+        "hours_led": 3.9,
+        "why": "AI said trending; code disagrees (no new reports since the page last published) but the story is young"
+      },
+      "tried": [
+        "जल संकट: 4.50 करोड़ के प्रस्ताव पर जयपुर से मिले सिर्फ 23 लाख, 9 तहसीलों में सप्लाई बाधित"
+      ]
+    },
     {
       "at": "2026-10-29T00:22:57.547165+00:00",
       "calls": 4,
@@ -1627,32 +1577,6 @@
       "tried": [
         "जामिया प्रदर्शन: दिल्ली पुलिस की हिरासत में इमरान मसूद"
       ]
-    },
-    {
-      "at": "2026-10-24T11:36:00.422851+00:00",
-      "calls": 4,
-      "lead": "राजस्थान सरकार ने 27 अधिकारियों के खिलाफ 21 मामलों में अभियोजन की मंजूरी दी",
-      "lead_id": "7a9273006f51",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “राजस्थान के मुख्यमंत्री भजनलाल शर्मा ने भ्रष्टाचार, पद दुरुपयोग, भूमि रूपांतरण अनियमितता और आय से अधिक संपत्ति के…”",
-          "sentence": "राजस्थान के मुख्यमंत्री भजनलाल शर्मा ने भ्रष्टाचार, पद दुरुपयोग, भूमि रूपांतरण अनियमितता और आय से अधिक संपत्ति के मामलों में 27 अधिकारियों के खिलाफ 21 प्रकरणों में अभियोजन की स्वीकृति दी।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 196,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 5.2,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "राजस्थान में भ्रष्टाचार पर बड़ा एक्शन : 27 अधिकारियों के खिलाफ 21 मामलों में अभियोजन की…"
-      ]
     }
   ],
   "schema": 1,
@@ -1679,6 +1603,7 @@
     "015eaa18e9b5": "2026-10-27T04:57:20.651270+00:00",
     "017e2bbed269": "2026-10-26T12:52:52.088840+00:00",
     "018fabe6eda7": "2026-10-24T20:43:21.025553+00:00",
+    "019881a545ca": "2026-10-29T00:52:13.369993+00:00",
     "01998ee19446": "2026-10-26T20:08:11.014002+00:00",
     "019fd2893ece": "2026-10-27T10:29:56.238427+00:00",
     "01b073066452": "2026-10-28T14:29:27.286608+00:00",
@@ -1738,6 +1663,7 @@
     "0617aa585910": "2026-10-26T14:32:47.939896+00:00",
     "062341a9765d": "2026-10-28T07:22:28.946153+00:00",
     "06295ad4b61c": "2026-10-22T22:44:30.507187+00:00",
+    "062f413e3a03": "2026-10-29T00:52:13.369993+00:00",
     "0632bc720769": "2026-10-28T19:51:35.373766+00:00",
     "06418ae771cf": "2026-10-26T19:14:16.398731+00:00",
     "064848c8be83": "2026-10-24T10:52:00.458310+00:00",
@@ -1767,6 +1693,7 @@
     "07bb0354bca4": "2026-10-25T19:02:32.439843+00:00",
     "07be7309a158": "2026-10-23T07:55:43.853827+00:00",
     "07c91990219d": "2026-10-26T06:06:50.387410+00:00",
+    "07cc942c6223": "2026-10-29T00:52:13.369993+00:00",
     "07d695bf5563": "2026-10-28T15:58:46.663791+00:00",
     "07dad0b95787": "2026-10-23T01:58:18.161657+00:00",
     "07ef1400c598": "2026-10-23T07:55:43.853827+00:00",
@@ -2034,6 +1961,7 @@
     "1ab212df5e51": "2026-10-25T06:53:23.120227+00:00",
     "1ab23878a7c5": "2026-10-22T14:06:51.644487+00:00",
     "1ad6dea8471b": "2026-10-25T06:06:07.275626+00:00",
+    "1ad95651b9a1": "2026-10-29T00:52:13.369993+00:00",
     "1ae9d4dc4530": "2026-10-25T11:18:33.081017+00:00",
     "1aec43b4833a": "2026-10-25T16:09:10.324165+00:00",
     "1afb4eb65a2a": "2026-10-24T10:52:00.458310+00:00",
@@ -2115,6 +2043,7 @@
     "1f791ae730b1": "2026-10-24T14:28:46.688067+00:00",
     "1f93c0adacd3": "2026-10-27T05:34:17.642626+00:00",
     "1faa137a033b": "2026-10-26T12:52:52.088840+00:00",
+    "1faa99d8bf30": "2026-10-29T00:52:13.369993+00:00",
     "1fad1ab71c69": "2026-10-25T11:18:33.081017+00:00",
     "1fb2edee1c5e": "2026-10-26T14:32:47.939896+00:00",
     "1fb8fb826c8b": "2026-10-23T04:41:45.975547+00:00",
@@ -2281,6 +2210,7 @@
     "29ce0740a72b": "2026-10-28T14:29:27.286608+00:00",
     "29d5f275fd61": "2026-10-28T19:51:35.373766+00:00",
     "29df7e063acb": "2026-10-24T10:52:00.458310+00:00",
+    "2a21a4048feb": "2026-10-29T00:52:13.369993+00:00",
     "2a2b765f80fb": "2026-10-23T04:41:45.975547+00:00",
     "2a36ec61e574": "2026-10-25T01:09:14.264375+00:00",
     "2a6105a2651a": "2026-10-25T12:45:38.907769+00:00",
@@ -2439,6 +2369,7 @@
     "34e4bfeaf3f3": "2026-10-27T21:16:57.911059+00:00",
     "34ff51ff115f": "2026-10-28T14:29:27.286608+00:00",
     "352473db5f6c": "2026-10-22T10:07:03.648264+00:00",
+    "35314fc8634e": "2026-10-29T00:52:13.369993+00:00",
     "35494cb716cd": "2026-10-28T07:22:28.946153+00:00",
     "3570a8170cdd": "2026-10-26T19:14:16.398731+00:00",
     "357f66cd4f45": "2026-10-27T04:57:20.651270+00:00",
@@ -3059,6 +2990,7 @@
     "5fe65e81e50b": "2026-10-28T19:51:35.373766+00:00",
     "5feeb021703a": "2026-10-28T19:51:35.373766+00:00",
     "5ff3216a7257": "2026-10-25T11:18:33.081017+00:00",
+    "600832d4634e": "2026-10-29T00:52:13.369993+00:00",
     "600b0f05e4e0": "2026-10-22T10:07:03.648264+00:00",
     "600bedf0f96f": "2026-10-26T14:32:47.939896+00:00",
     "601b089a7a79": "2026-10-29T00:22:57.547165+00:00",
@@ -3247,6 +3179,7 @@
     "6cca89fdb9ef": "2026-10-24T10:52:00.458310+00:00",
     "6ccaeb1de1af": "2026-10-24T18:21:05.402874+00:00",
     "6cd22b975427": "2026-10-28T19:51:35.373766+00:00",
+    "6cdac03cd679": "2026-10-29T00:52:13.369993+00:00",
     "6cde6a23a83a": "2026-10-23T10:03:08.848964+00:00",
     "6ce6f68808ab": "2026-10-28T07:22:28.946153+00:00",
     "6cf7ae5b405f": "2026-10-25T06:06:07.275626+00:00",
@@ -3368,6 +3301,7 @@
     "753f894c792e": "2026-10-27T16:34:40.416814+00:00",
     "7544723fdb17": "2026-10-23T01:58:18.161657+00:00",
     "755462f1ed08": "2026-10-27T04:57:20.651270+00:00",
+    "7568e0a13f3e": "2026-10-29T00:52:13.369993+00:00",
     "75793815ac07": "2026-10-22T18:47:10.718648+00:00",
     "757a2f7b4a86": "2026-10-22T18:47:10.718648+00:00",
     "758c99885657": "2026-10-22T22:44:30.507187+00:00",
@@ -3705,6 +3639,7 @@
     "8cc10033fc55": "2026-10-27T10:29:56.238427+00:00",
     "8cc43c6867bf": "2026-10-24T10:52:00.458310+00:00",
     "8ccaa3a70939": "2026-10-27T10:29:56.238427+00:00",
+    "8cd7d0217951": "2026-10-29T00:52:13.369993+00:00",
     "8ce54c485fd9": "2026-10-25T11:18:33.081017+00:00",
     "8d050e573f4a": "2026-10-24T10:52:00.458310+00:00",
     "8d10462dc437": "2026-10-27T16:34:40.416814+00:00",
@@ -3851,6 +3786,7 @@
     "971339d6a466": "2026-10-28T08:23:28.602373+00:00",
     "97222ca95507": "2026-10-26T12:52:52.088840+00:00",
     "9738e9224f66": "2026-10-23T19:09:28.776613+00:00",
+    "9766c89ec859": "2026-10-29T00:52:13.369993+00:00",
     "97702437128e": "2026-10-23T13:47:56.125479+00:00",
     "977066630191": "2026-10-28T21:01:11.350919+00:00",
     "978f41688e44": "2026-10-24T14:51:39.748482+00:00",
@@ -3987,6 +3923,7 @@
     "a00e3d0e5aff": "2026-10-24T10:52:00.458310+00:00",
     "a01cba60297e": "2026-10-24T05:46:52.126736+00:00",
     "a0432ef1be71": "2026-10-22T14:06:51.644487+00:00",
+    "a04b953bbd1f": "2026-10-29T00:52:13.369993+00:00",
     "a0781c281a5e": "2026-10-28T19:51:35.373766+00:00",
     "a08ab8b8ca76": "2026-10-27T10:29:56.238427+00:00",
     "a0d04809a9ad": "2026-10-28T19:51:35.373766+00:00",
@@ -4374,6 +4311,7 @@
     "bac9f43a1470": "2026-10-24T18:05:39.175055+00:00",
     "bad21db3f08e": "2026-10-22T10:07:03.648264+00:00",
     "badb86bbdef9": "2026-10-25T17:12:52.792372+00:00",
+    "bae083decf8c": "2026-10-29T00:52:13.369993+00:00",
     "bae4bab1fb41": "2026-10-27T10:29:56.238427+00:00",
     "bb050fdc0e20": "2026-10-24T10:52:00.458310+00:00",
     "bb0d826d00fd": "2026-10-26T14:32:47.939896+00:00",
@@ -4734,6 +4672,7 @@
     "d42f4c3726db": "2026-10-25T12:45:38.907769+00:00",
     "d4563eb7a8d4": "2026-10-28T08:23:28.602373+00:00",
     "d46131b78b49": "2026-10-23T07:55:43.853827+00:00",
+    "d46c11e76155": "2026-10-29T00:52:13.369993+00:00",
     "d471ba54577f": "2026-10-22T22:44:30.507187+00:00",
     "d4744fc47d8c": "2026-10-28T08:23:28.602373+00:00",
     "d476e7b0aaa2": "2026-10-23T07:55:43.853827+00:00",
@@ -4901,6 +4840,7 @@
     "dea847bdf5a2": "2026-10-29T00:22:57.547165+00:00",
     "deb095067c59": "2026-10-27T16:34:40.416814+00:00",
     "deb10d2eed97": "2026-10-27T16:34:40.416814+00:00",
+    "deb3276c284d": "2026-10-29T00:52:13.369993+00:00",
     "deb814087bee": "2026-10-23T04:41:45.975547+00:00",
     "debf1b920ccc": "2026-10-25T06:53:23.120227+00:00",
     "decd19151edb": "2026-10-28T01:17:44.170905+00:00",
@@ -4913,6 +4853,7 @@
     "dfa7a7844229": "2026-10-26T19:14:16.398731+00:00",
     "dfaa5e977d5a": "2026-10-23T10:03:08.848964+00:00",
     "dfb0e2ca9982": "2026-10-23T13:47:56.125479+00:00",
+    "dfc10684a11d": "2026-10-29T00:52:13.369993+00:00",
     "dffa03b6614b": "2026-10-25T06:06:07.275626+00:00",
     "e0163884560e": "2026-10-22T14:06:51.644487+00:00",
     "e027f0d5b28e": "2026-10-23T13:47:56.125479+00:00",
@@ -4993,6 +4934,7 @@
     "e695f7c870a5": "2026-10-23T07:55:43.853827+00:00",
     "e6a996404247": "2026-10-28T15:58:46.663791+00:00",
     "e6e5336c06ef": "2026-10-25T12:45:38.907769+00:00",
+    "e6e822bfb886": "2026-10-29T00:52:13.369993+00:00",
     "e6f0aac4525c": "2026-10-26T01:41:07.406170+00:00",
     "e6ff55f53bbc": "2026-10-22T14:06:51.644487+00:00",
     "e7264a8a2fa2": "2026-10-25T16:09:10.324165+00:00",
@@ -5027,6 +4969,7 @@
     "e8cdbb616f75": "2026-10-26T12:52:52.088840+00:00",
     "e90d35934af7": "2026-10-25T11:18:33.081017+00:00",
     "e92add896e43": "2026-10-26T14:32:47.939896+00:00",
+    "e94bd5e9dfb3": "2026-10-29T00:52:13.369993+00:00",
     "e94ef0bb0ab3": "2026-10-26T19:14:16.398731+00:00",
     "e9511e9c38c5": "2026-10-27T16:34:40.416814+00:00",
     "e95fb57e3546": "2026-10-22T04:36:18.450620+00:00",
@@ -5136,6 +5079,7 @@
     "f0196dc50f9e": "2026-10-24T18:21:05.402874+00:00",
     "f0243aa35d25": "2026-10-26T19:14:16.398731+00:00",
     "f035500831eb": "2026-10-26T14:32:47.939896+00:00",
+    "f03de6717b73": "2026-10-29T00:52:13.369993+00:00",
     "f0458e6807fd": "2026-10-27T10:29:56.238427+00:00",
     "f046201a3dd1": "2026-10-25T11:18:33.081017+00:00",
     "f048597f038a": "2026-10-26T12:52:52.088840+00:00",
@@ -5358,6 +5302,98 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-10-28T16:30:17+00:00",
+          "date_label": "28 अक्टूबर, रात 10:00 बजे",
+          "key": "68b70ee1ddbe",
+          "source_hi": "दैनिक भास्कर हिन्दी",
+          "text": "सीबीआई ने आयकर निरीक्षक को 15 लाख की रिश्वत लेते रंगे हाथों गिरफ्तार किया"
+        },
+        {
+          "at": "2026-10-28T13:21:55+00:00",
+          "date_label": "28 अक्टूबर, शाम 6:51 बजे",
+          "key": "ea7edc204b10",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "एसीबी ने गिरफ्तार किए गए जेईएन को 70 हजार रुपए की रिश्वत लेते रंगे हाथों पकड़ा"
+        },
+        {
+          "at": "2026-10-28T13:21:55+00:00",
+          "date_label": "28 अक्टूबर, शाम 6:51 बजे",
+          "key": "68ebaa9d351a",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "एसीबी ने जेईएन भानुप्रताप को 70 हजार रुपए की रिश्वत लेते रंगे हाथों पकड़ा"
+        },
+        {
+          "at": "2026-10-28T13:10:30+00:00",
+          "date_label": "28 अक्टूबर, शाम 6:40 बजे",
+          "key": "996e092855c8",
+          "source_hi": "ईटीवी भारत",
+          "text": "सहायक अभियंता फरार हो गया, आगे की जाँच जारी है"
+        },
+        {
+          "at": "2026-10-28T13:10:30+00:00",
+          "date_label": "28 अक्टूबर, शाम 6:40 बजे",
+          "key": "ab07b8c3e00c",
+          "source_hi": "ईटीवी भारत",
+          "text": "जेईएन भानुप्रताप की गिरफ्तारी के बाद सहायक अभियंता फरार हो गया, जाँच जारी"
+        },
+        {
+          "at": "2026-10-28T03:13:09+00:00",
+          "date_label": "28 अक्टूबर, सुबह 8:43 बजे",
+          "key": "b436edb053b5",
+          "source_hi": "",
+          "text": "विकल्प टाइम्स ने महिला जेईएन को 25 हजार की डिमांड को 15 हजार में घटाकर रिश्वत लेते पकड़ा"
+        }
+      ],
+      "headline": "आयकर निरीक्षक और तालेड़ा जेईएन पर भ्रष्टाचार के दो बड़े मामलों में एजेंसियों की कार्रवाई पर सवाल",
+      "id": "d5d08934786c",
+      "led_from": "2026-10-28T21:01:11.350919+00:00",
+      "led_to": "2026-10-29T00:52:13.369993+00:00",
+      "severity": 8,
+      "words": [
+        "acb",
+        "arrest",
+        "bhanu",
+        "bundi",
+        "jen",
+        "pratap",
+        "अभियंता",
+        "आयकर",
+        "कमीशन",
+        "कार्रवाई",
+        "गिरफ्तार",
+        "जेईएन",
+        "डिमांड",
+        "डील",
+        "तालेड़ा",
+        "निरीक्षक",
+        "निरोधक",
+        "पंचायत",
+        "पकड़ा",
+        "फरार",
+        "बड़ी",
+        "बदले",
+        "बिल",
+        "बूंदी",
+        "ब्यूरो",
+        "भुगतान",
+        "भ्रष्टाचार",
+        "महिला",
+        "मांगा",
+        "रि_श्वत",
+        "रिश्वत",
+        "लाख",
+        "लेते",
+        "समिति",
+        "सहायक",
+        "सीबीआई",
+        "हजार"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "minister protest",
       "developments": [
         {
@@ -5456,43 +5492,6 @@
     {
       "against_state": true,
       "beat": "state_excess",
-      "developments": [
-        {
-          "at": "2026-10-28T04:22:31+00:00",
-          "date_label": "28 अक्टूबर, सुबह 9:52 बजे",
-          "key": "eb2e21422d5c",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "न्यूज डेस्क, अमर उजाला ने हाईकोर्ट के आदेश को रिपोर्ट किया और योजना के तीन महीने के भीतर लागू होने की बात दोहराई"
-        },
-        {
-          "at": "2026-10-27T12:04:28+00:00",
-          "date_label": "27 अक्टूबर, शाम 5:34 बजे",
-          "key": "5b96966e7d66",
-          "source_hi": "",
-          "text": "हाईकोर्ट ने आदेश जारी किया और जेल प्रबंधन को कार्यान्वयन की रूपरेखा तैयार करने का निर्देश दिया"
-        },
-        {
-          "at": "2026-10-27T12:04:28+00:00",
-          "date_label": "27 अक्टूबर, शाम 5:34 बजे",
-          "key": "523fb21967c9",
-          "source_hi": "",
-          "text": "हिरासत में मौत की घटनाओं पर पहले भी कई शिकायतें दर्ज हुई थीं, जिससे अदालत ने हस्तक्षेप किया"
-        },
-        {
-          "at": "2026-10-27T12:04:28+00:00",
-          "date_label": "27 अक्टूबर, शाम 5:34 बजे",
-          "key": "9aa6bc741a67",
-          "source_hi": "",
-          "text": "जेल प्रबंधन को योजना की विस्तृत शर्तें और पात्रता मानदंड तय करने के लिए निर्देशित किया गया"
-        },
-        {
-          "at": "2026-10-27T12:04:28+00:00",
-          "date_label": "27 अक्टूबर, शाम 5:34 बजे",
-          "key": "a4932b223f06",
-          "source_hi": "",
-          "text": "राजस्थान हाईकोर्ट ने हिरासत में मौत पर राहत योजना के कार्यान्वयन के लिए निर्देश जारी किए"
-        }
-      ],
       "headline": "राजस्थान हाईकोर्ट ने हिरासत मौतों के लिए मुआवजा योजना तीन महीने में लागू करने का आदेश दिया",
       "id": "c236bd28f678",
       "led_from": "2026-10-28T08:23:28.602373+00:00",
@@ -5843,27 +5842,7 @@
       "id": "534237f45a27",
       "led_from": "2026-10-25T22:48:21.764589+00:00",
       "led_to": "2026-10-26T00:19:20.932011+00:00",
-      "severity": 5,
-      "words": [
-        "अवैध",
-        "आरोप",
-        "इमरान",
-        "कांग्रेस",
-        "खिलाफ",
-        "जामिया",
-        "दर्ज",
-        "दिल्ली",
-        "पुलिस",
-        "प्रतापगढ़ी",
-        "प्रदर्शन",
-        "प्रवेेश",
-        "मसूद",
-        "यूनिवर्सिटी",
-        "विवाद",
-        "शिकायत",
-        "सांसद",
-        "हिरासत"
-      ]
+      "severity": 5
     },
     {
       "against_state": true,
@@ -5872,37 +5851,7 @@
       "id": "e642d0082dd4",
       "led_from": "2026-10-25T21:43:33.604658+00:00",
       "led_to": "2026-10-25T22:48:21.764589+00:00",
-      "severity": 8,
-      "words": [
-        "election",
-        "sarpanch",
-        "violence",
-        "अफवाह",
-        "आरोप",
-        "आरोपों",
-        "गांव",
-        "चुनाव",
-        "चोट",
-        "चोरी",
-        "चौमूं",
-        "जगह",
-        "दौरान",
-        "पंचायत",
-        "पथराव",
-        "पुलिस",
-        "बदलने",
-        "बवाल",
-        "मतगणना",
-        "मतपेटी",
-        "मोरीजा",
-        "लाठीचार्ज",
-        "लोग",
-        "वोट",
-        "सरपंच",
-        "सील",
-        "हंगामा",
-        "हिरासत"
-      ]
+      "severity": 8
     },
     {
       "against_state": true,
@@ -5911,39 +5860,7 @@
       "id": "1be8b4f5cffa",
       "led_from": "2026-10-25T12:45:38.907769+00:00",
       "led_to": "2026-10-25T21:43:33.604658+00:00",
-      "severity": 6,
-      "words": [
-        "आरोपी",
-        "एक्ट",
-        "एनडीपीएस",
-        "कस्टडी",
-        "कांस्टेबल",
-        "किलो",
-        "किलोग्राम",
-        "कॉन्स्टेबल",
-        "खिड़की",
-        "गांजा",
-        "जिले",
-        "तस्करी",
-        "तोड़कर",
-        "थाने",
-        "दिन",
-        "दिहौली",
-        "धौलपुर",
-        "निलंबित",
-        "पहले",
-        "पुलिस",
-        "फरार",
-        "बरामदगी",
-        "महकमे",
-        "मामले",
-        "राजमार्ग",
-        "राष्ट्रीय",
-        "श्रीनिवासन",
-        "हड़कंप",
-        "हवालात",
-        "हिरासत"
-      ]
+      "severity": 6
     },
     {
       "against_state": true,
@@ -6862,15 +6779,6 @@
       "led_from": "2026-10-03T21:10:59.885237+00:00",
       "led_to": "2026-10-04T02:51:25.611592+00:00",
       "severity": 3
-    },
-    {
-      "against_state": true,
-      "beat": "negligence",
-      "headline": "महदियुल में जलभराव पर स्थानीय प्रशासन की लापरवाही पर ग्रामीणों ने उठाया सवाल",
-      "id": "191805948dba",
-      "led_from": "2026-10-03T17:35:54.744853+00:00",
-      "led_to": "2026-10-03T21:10:59.885237+00:00",
-      "severity": 5
     }
   ]
 }

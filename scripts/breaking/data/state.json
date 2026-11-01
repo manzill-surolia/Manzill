@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-01T23:02:30.443504+00:00",
-  "feed_hash": "630354cb73bbc98c",
+  "checked_at": "2026-11-01T23:33:05.411527+00:00",
+  "feed_hash": "a4543a0b587d4e8e",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 580,
+      "ok": 581,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 634,
+      "ok": 635,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 634,
+      "ok": 635,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 634,
+      "ok": 635,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 580,
+      "ok": 581,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 576,
+      "ok": 577,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 580,
+      "ok": 581,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-01T23:02:30.443915+00:00",
+      "last_ok": "2026-11-01T23:33:05.411829+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "zee-raj": {
@@ -283,17 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-01T23:02:30.443504+00:00",
+  "generated_at": "2026-11-01T23:33:05.411527+00:00",
   "last_snapshot_date": "2026-11-01",
   "lead": {
     "accountability_questions": [
-      "एसबीआई भिवाड़ी शाखा के प्रबंधन को फर्जी लोन की रोकथाम के लिए कौन से आंतरिक नियंत्रण लागू करने चाहिए?",
-      "राज्य बैंक नियामक एसीबी को दो वरिष्ठ अधिकारियों पर भ्रष्टाचार के आरोपों की पूरी जांच कब तक पूरी करनी चाहिए?",
-      "हाईकोर्ट द्वारा कार्रवाई की सिफारिश रद्द करने के पीछे क्या कानूनी या प्रक्रियात्मक कारण थे?",
-      "बैंक के कर्मचारियों को भ्रष्टाचार रोकथाम के लिए कौन से प्रशिक्षण या निगरानी उपायों की आवश्यकता है?"
+      "एसबीआई भिवाड़ी शाखा के प्रबंधन को इस फर्जी लोन की रोकथाम में किस हद तक चूक का आरोप है?",
+      "हाईकोर्ट की कार्रवाई की सिफारिश रद्द करने का कारण क्या है, और क्या यह न्यायिक प्रक्रिया में पारदर्शिता को प्रभावित करता है?",
+      "एसीबी द्वारा दर्ज किए गए दो वरिष्ठ अधिकारियों के खिलाफ केस में कौन-से विभागीय निरीक्षण या अनुशासनात्मक कदम उठाए जाएंगे?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान हाईकोर्ट ने 51 लाख रुपये के फर्जी आवास ऋण को उजागर करने वाले पूर्व शाखा प्रबंधक विवेक शर्मा के खिलाफ कार्रवाई की सिफारिश रद्द कर दी। उसी समय एसीबी ने दो वरिष्ठ अधिकारियों पर रिश्वत मांगने का केस दर्ज किया, रिपोर्ट के मुताबिक। पहले इस घोटाले को उजागर करने पर प्रबंधक को निलंबित किया गया था। अब चार साल बाद दो अधिकारियों पर कानूनी कार्रवाई के साथ मामला पुनः उभरा है, जिससे बैंक की आंतरिक नियंत्रण और न्यायिक निगरानी पर सवाल उठते हैं। यह विकास प्रशासनिक जवाबदेही और भ्रष्टाचार के खिलाफ संस्थागत उपायों की प्रभावशीलता को चुनौती देता है, रिपोर्ट के मुताबिक।",
+    "analysis": "राजस्थान हाईकोर्ट ने पूर्व शाखा प्रबंधक विवेक शर्मा के खिलाफ 51 लाख रुपये के फर्जी आवास ऋण के मामले में कार्रवाई की सिफारिश रद्द कर दी, जबकि एसीबी ने दो वरिष्ठ अधिकारियों पर रिश्वत मांगने का केस दर्ज किया। यह उलटफेर बैंकिंग प्रशासन की जवाबदेही को प्रश्नवाचक बनाता है, क्योंकि प्रबंधक को निलंबित करने के बाद भी उच्च स्तर पर भ्रष्टाचार के आरोप सामने आए हैं, रिपोर्ट के मुताबिक। अब मामला किस विभागीय या न्यायिक प्राधिकरण के समक्ष आगे बढ़ेगा, इस पर स्पष्टता नहीं है, और जांच के दौरान संभावित दायित्वों की पहचान अभी बाकी है।",
     "beat": "corruption",
     "developments": [
       {
@@ -302,6 +301,13 @@
         "key": "ee6555239243",
         "source_hi": "दैनिक भास्कर",
         "text": "फर्जी लोन उजागर करने पर प्रबंधक को निलंबित किया गया, अब चार साल बाद दो अधिकारियों पर केस"
+      },
+      {
+        "at": "2026-11-01T19:16:05+00:00",
+        "date_label": "2 नवंबर, रात 12:46 बजे",
+        "key": "0dabee1560fd",
+        "source_hi": "दैनिक भास्कर",
+        "text": "फर्जी लोन उजागर करने पर प्रबंधक को निलंबित किया गया"
       },
       {
         "at": "2026-10-31T09:12:48+00:00",
@@ -319,41 +325,41 @@
       }
     ],
     "general": false,
-    "headline": "एसबीआई भिवाड़ी शाखा में 51 लाख का फर्जी लोन, दो वरिष्ठ अधिकारियों पर रिश्वत केस और शाखा प्रबंधक पर कार्रवाई रद्द",
+    "headline": "एसबीआई भिवाड़ी शाखा में 51 लाख फर्जी लोन मामला, हाईकोर्ट की सिफारिश रद्द, दो अधिकारियों पर केस दर्ज",
     "id": "99b542f42019",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "51 लाख रुपये का फर्जी आवास ऋण एसबीआई भिवाड़ी शाखा में उजागर किया गया"
+        "text": "भिवाड़ी शाखा में 51 लाख रुपये का फर्जी आवास ऋण उजागर किया गया"
       },
       {
         "evidence_ids": [
-          1
+          0
         ],
-        "text": "शाखा प्रबंधक विवेक शर्मा को निलंबित किया गया, पर हाईकोर्ट ने कार्रवाई की सिफारिश रद्द कर दी"
-      },
-      {
-        "evidence_ids": [
-          2
-        ],
-        "text": "एसीबी ने दो वरिष्ठ अधिकारियों पर रिश्वत मांगने का केस दर्ज किया"
+        "text": "पूर्व शाखा प्रबंधक विवेक शर्मा को निलंबित किया गया"
       },
       {
         "evidence_ids": [
           1,
           2
         ],
-        "text": "केस के खुलने के चार साल बाद दो अधिकारियों पर कानूनी कार्रवाई शुरू हुई"
+        "text": "हाईकोर्ट ने प्रबंधक के खिलाफ कार्रवाई की सिफारिश रद्द कर दी"
+      },
+      {
+        "evidence_ids": [
+          2
+        ],
+        "text": "एसीबी ने दो वरिष्ठ अधिकारियों पर रिश्वत मांगने का केस दर्ज किया"
       }
     ],
     "newest_evidence_at": "2026-11-01T19:16:05+00:00",
-    "severity": 8,
+    "severity": 9,
     "sources": [
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "दैनिक भास्कर ने बताया कि फर्जी लोन उजागर करने पर शाखा प्रबंधक निलंबित हुआ, अब दो वरिष्ठ अधिकारियों पर केस दर्ज",
+        "summary": "दैनिक भास्कर ने बताया कि फर्जी लोन उजागर करने पर शाखा प्रबंधक निलंबित हुआ, अब दो वरिष्ठ अधिकारियों पर केस दर्ज हुआ।",
         "title": "51 लाख का फर्जी लोन उजागर किया तो मुख्य प्रबंधक खुद निलंबित, अब 4 साल बाद दो अधिकारियों पर केस",
         "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNR3ZNN3pOTmVLZWNteDA1N2EwQ1paRzE5a1M3ajdWWXJKWVBTUmUwQ25ZUmNjVU5QVzFuLXRYWVRJU0wtTFJYYzJQVjJtSGhSWmg5b0w0ZHlIaEJkT09WTEZJRU5MV0xLdmhVVEZsMmdkcXVTOWxDWGVqTWoxVTFsdGtOVk5aaFFDU3BPYUoySTFTMVRKVmdacTJlUThnZjdqZnlyQ2ZpRmt1ZjVTRmNCYXhYSW03Q21QdEN4eFdHVkJKakI3Z0VHcExDSnJtWU9YMkg4ODRvaFZFZ0ZwOFVQQ182NG9rdWM4aXpmbmhud0VBbDk2TXpYam5mTUVndkJsMUROVUJicjVjQdIBjwJBVV95cUxQbjFqMkptdjRHSnFNN3VaemVNekNzSUN5V0tFRUhxQzQ4ZEE2RHlBWVdLNk1mRVBwVXdxaUJwSFAtdXYwN3Jjc1F4dnJQWXREQWFxSDNzWDMwUTdjTF9PaDM5TVdRb2ZZbjNEaTFMMUViTnVmWTJsanNFUnoxREJBMU5HNENXRDBFSWF1anJYRXJTOVBrZFROZUxFZVU1amRndGdXV201V3Z1bXlWdjFvelM4aENJT2xud1FKT19oc3J3Q3FfSm1vRlVZcXhhWE4xSWJDWW1iaUVvTU1ScUpGdjV6dG5zYnVWWjBmVlFDZDIyOGctQ3hwbFJ4dTRmNWh4cUlIRXJqcnh5LVJoMjlj?oc=5",
         "when": "2 नवंबर, रात 12:46 बजे"
@@ -361,20 +367,20 @@
       {
         "outlet": "",
         "summary": "",
-        "title": "51 लाख का फर्जी लोन मामले में 4 साल हाईकोर्ट ने शाखा प्रबंधक शर्मा के खिलाफ कार्रवाई की सिफारिश रद्द, दो अधिकारियों पर गिरी गाज",
+        "title": "51 लाख का फर्जी लोन मामले में 4 साल हाईकोर्ट ने शाखा प्रबंधक शर्मा के खिलाफ कार्रवाई की सिफारिश की रद्द, दो अधिकारियों पर गिरी गाज",
         "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPa2FoY3FuWS1zV1VSRkR1aVByNlBjYkNLbXY0dGlkTE5teWFiX3BDRTc5Q2J3dnNzYU1jMG0xNTVyeGQtdGs5dXZhUTVncTRtRkZhMnAxNnVGZXRDTDBwRzBhOVdSTUNTbzlxX0hVeHFMV0JhQ1FWUmwya2RIYzB6dHJlOVZSUlprOG40VkxUV1BUc2hnVzRXb1dfcXN5aDBTUkZkbmNBeThET3FXeVdfSE1iakRiSG9MNTJXT0tQdmJIR3RCenVualFNZ19heUhkano1WkpuRHNFak9MSEZFQnk0czlRTHVFOWdRaUZHSXpTc1NEY2NOeWJvWXlEQWYxNDlrMFZXdDVRTXdfbjhLb0xFZ0tSclU4d2c?oc=5",
         "when": "31 अक्टूबर, दोपहर 2:42 बजे"
       },
       {
         "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "summary": "न्यूज़ डेस्क, अमर उजाला ने बताया कि एसीबी ने दो वरिष्ठ अधिकारियों पर रिश्वत केस दर्ज किया",
+        "summary": "अमर उजाला ने बताया कि हाईकोर्ट ने सिफारिश रद्द की, एसीबी ने दो वरिष्ठ अधिकारियों पर रिश्वत के केस दर्ज किया।",
         "title": "राजस्थान: 51 लाख का बैंक घोटाला उजागर करने वाले मैनेजर को मिली राहत, दो वरिष्ठ अधिकारियों पर केस",
         "url": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-relief-for-manager-who-exposed-a-51-lakh-bank-fraud-case-registered-against-two-senior-officials-2026-10-31",
         "when": "31 अक्टूबर, सुबह 5:19 बजे"
       }
     ],
     "started_at": "2026-11-01T23:02:30.443504+00:00",
-    "what_next": "हाईकोर्ट की रद्दीकरण पर अपील दायर होने की संभावना है; एसीबी की जांच रिपोर्ट अगले दो महीनों में पेश की जा सकती है। इन प्रक्रियाओं की प्रगति पर नज़र रखनी होगी।",
+    "what_next": "आगे हाईकोर्ट की पुनः सुनवाई या अपील की तिथि, तथा एसीबी की जांच रिपोर्ट पर नज़र रखें।",
     "words": [
       "अधिकारियों",
       "आवास",
@@ -413,7 +419,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-11-01T23:02:30.443504+00:00",
+    "fetched_at": "2026-11-01T23:33:05.411527+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -430,50 +436,62 @@
   },
   "other_stories": [
     {
-      "outlet": "न्यूज़18 हिंदी",
-      "summary": "78 साल की उम्र में महंत अंजन कुमार गोस्वामी का निधन, स्थानीय समुदाय में शोक",
-      "title": "गोविंद देवजी मंदिर के महंत अंजन कुमार गोस्वामी का निधन",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbDFpUE5kNXFRaHdNR1FjMVA3b0dfTTZQenk1dDA0XzJORXpmSWhzVWFndDh5T1k0OTNPLVpDcU5mZjdmbkZIY0xZMHRtYWE5Q2lUOVhjY01ESEZlSklFUFdoNkhNNm14a0JDWXVJNWJqRUxLbWpEZmdWOHl6T2F0Yjg2T3ljcTFzcUJSenFBNm5QcTl5RkUtSmc4UDRmZHJ1WmNOc3ZhdGg3N1RCTUJNOEtETF9GT1REZndtNUZDU1JGbHBZ0gHEAUFVX3lxTFBsMWlQTmQ1cVFod01HUWMxUDdvR19NNlB6eTV0MDRfMk5FemZJaHNVYWd0OHlPWTQ5M08tWkNxTmZmN2ZuRkhjTFkwdG1hYTlDaVQ5WGNjTURIRmVKSUVQV2g2SE02bXhrQkNZdUk1YmpFTEttakRmZ1Y4eXpPYXRiODZPeWNxMXNxQlJ6cUE2blBxOXlGRS1KZzhQNGZkcnVaY05zdmF0aDc3VEJNQk04S0RMX0ZPVERmd201RkNTUkZscFk?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "कोटा में 290 करोड़ रुपए से अधिक लागत वाला हाईटेक जिला न्यायालय परिसर बन रहा है",
-      "title": "राजस्थान में हाईटेक कोर्ट कॉम्प्लेक्स का शिलान्यास",
-      "url": "https://www.patrika.com/kota-news/kota-high-tech-district-court-complex-om-birla-foundation-stone-21024058",
-      "when": ""
-    },
-    {
       "outlet": "दैनिक भास्कर",
-      "summary": "‘रंग दे बसंती’ के बाद अभिनेता कुणाल कपूर ने जयपुर में नई फिल्म की शूटिंग शुरू की",
-      "title": "कुणाल कपूर जयपुर लौटे, नई प्रोजेक्ट की शूटिंग के लिए",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSC01TXNKdExDRjIyaVVQT2FCRHFoSDJvbm54M3Z5RDNZWF9lYlE2cVlnU2tCTmZURkRZNHl2Ynl4UnBzcWlrUXhZbGZXTmY5T1hmQ284cUJJM0cySG56TjJ5Uzd1d2pnVzlLSVp2NEpjUXRtd3JvcjQxZWRVZVJGQ0wyMERFNndrWFpnN3hVdFJ5VFJ0am0tTGlhQzQtck11Z0ZNai1PVmNHUnc1LVUyMUNPd1Vna3JPNjFvSFR2V1kzS2puV0HSAcsBQVVfeXFMT04tckwzN1UxeEg0SmlieGl2NFcyMDdNS2twaV9vS2pmcVk1aGppaGlRaEc2ZTR3YWpob1JTOU14UWVQeFV3cUR0Qk1Hd1ZGV0ktc0lMZnJ0Q21leXVha0doQnowU2xXemdoTHJxX241S3FISEZuUFFvLThpSXhZMHI3WExOc3hVSFlObTI4dlE0d2lHQ1YwMDNqOWVIZWg4eVhmRTVYTXdmY3BMWWtfWmk2S1hEZnRVaWxyQTVNRlk3clQxNks4OEJkMDA?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दुर्घटना में 27 यात्रियों वाली बस टकराई, कई लोग घायल हुए",
-      "title": "जयपुर हाईवे पर बस दुर्घटना, कई घायल",
+      "summary": "दैनिक भास्कर ने रिपोर्ट किया कि हाईवे पर बस का टकराव हुआ, कई लोग घायल।",
+      "title": "जयपुर हाईवे पर क्षतिग्रस्त 2 डंपरों से टकराई रोडवेज बस: 27 यात्री थे सवार, कई घायल; दृश्यता कम होने के कारण...",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPejIyUWhWQVlvaFR3Z2l6d0Z3eVFaMkJMYnYyQ1pxU3hkcnF2QzV6T2pveDktcnZEQlpDZlRoVTZVcjhBT25DMnZmS0owVlBMbnFHUVNBT3FSaFFfOXJjSFl2WlVzbkNXcnJMZUZDREgyem95dnhWUnJrdlAydG9RZjNWMDlqSERlVlJvVVNndWxzcnU3aDNUVi1paFMwb0FKMTRscGd2OXdLSmVzTm5DNjdndG9GT1ZoUS1PQkU4TdIBxAFBVV95cUxNUHk1OGdscHBIUjR2SkNrYm85TjZpTHJNSTRLWVp3NWVsemRPbXFxNzhIWEFhMzFrbG44NzBxN3JBSmV6VV9ZeXQ3blhTcVJ2bEw1SVZMLXlFS3ZwZU5WSjQzMWloeXpYQXNrdnBZNDZPczM5UXAxcnVHVUVqUWRIb0tFd1F1R01wd2Nfd1dtUFhQeHpfdVdITzNqT2dselQ0dGdwVWJRX2RCSlVwX3hjTUdjVVpkWkl4SzRZZEs1MlVuM0My?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "जयपुर और उदयपुर क्रमशः पहले और दूसरे स्थान पर, पर्यटन में बढ़ोतरी",
-      "title": "दिवाली पर राजस्थान के टॉप-10 पर्यटन स्थल",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPVlVvd3cyQ0VWS2IzMEI5b0M0YnpQZVBlOFN6UWFKbzZuY1hFczhMTEtHVUVCNVhYcElKN09zSFZmalo3UUNYMWVUWERUczZCT1hZX3F2SXpqTkYtc0JPdWhvajRVYWhEalI3eUlBSTFOTjZGMnpqQ0xRYk1ZdVFhc0FBdnlCaHY5NW9yY1dEMnk4MUM3SUtGY0xpVFNleXlHUUh2R2dDVFBud1I4bFJWNTNfaEdmeHVicUk0ODZJakhxTWpsRXNR0gHMAUFVX3lxTE5tVnlXdl9NSnFuYmhoLUdLQ3dVNlNWZmwySUZUMG40SHJpd2prYWNGUzhQLVhzMVFsNHR5eVhZV0kyM04zVmFCWFFWaW5tZXpJNm56MmdtS2p2Zzl0UFRoVXAxcXlqMjUtOVRrUzlTZ3h4dVh1WXlRU29jWnZWbTFCQ0RobEdjUW50Q3BLVHVNMDhYaWc3SzQ4bGNtMU1leVk4Ni1tRkVIcXAydThYeERZTzZIMnN5eGE5bEczU2trczBtS0xGbllWek9PYw?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "राजस्थान के अंडर-13 बॉयज़ डबल्स टीम ने राष्ट्रीय खिताब जीता",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/back-to-back-all-india-under-13-boys-doubles-titles-for-rajasthan-pair-rakshit-singh-mehra-lokesh-gurjar/articleshow/135436519.cms",
+      "title": "40 विला की खरीद मामले में राजस्थान के आईएएस-आईपीएस दंपती पर गिरी गाज, शिखर अग्रवाल के बाद पत्नी प्रशाखा माथुर...",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNMWx4Tk1KLWgzUERCX3lRbExQeS1yWDhKR00zaHgtajBnbWtOUnNkaVE3ckNRanNNUEJFTHpac1IwVU13bVdURUtTdmRLRnhiQmtQQVNrNk5rX0lwTkFuRWwxLVhxLWthdnhYNFJyTGhYc1lvaTROSlVmYXR1QTUwcXlRd1M5eXRHVVBNVktEU1Jia0wtdUFJNkVGWHZ3TWxsR2VxWGcySEp0THlubGpmMEtqWnBWek1Vb0piVVRtLW_SAcYBQVVfeXFMUFJBVUx0U0lfb01fWVp6Y0tXR2tCeFZMWnFUSmpuRjJ2ZnRETVdPNkdnYmdESHU1NXZybGtiSk02bFlYTTJXcnNjc1Q1SUwwc0o2MzNPUjZGUDBYMVBhTGtBYWVtOHo5OFRjSF9nWDJOa2R6VmRrTzlzLUhWNzNiMFRUbWFlcmZ3QWphTWZJWDZTZUdBcTRkOFJmc1E4YTI4eFNRcFNNWFk0WFd2WHFGY0VmQ2VpMTUtbzJNQU5vczJsUkd1WFpn?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने कवरेज किया कि नगर आयुक्त की बैठक छोड़ने पर धरना हुआ।",
+      "title": "नगर आयुक्त के बैठक छोड़ने पर पार्षदों का धरना: कानपुर के वार्ड 37 में नगर निगम की कार्यकारिणी बैठक के दौरान...",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNdnc3eUFZMlJZMmVJUDFPS1d4N3gwSXlDT1phSF9kaUlSREx2U01QV3g1NURrVlplWUdKb0JXNnBVTTZITktBclZuN0NSeFM0NzAzSUZ2LVRBd2tOU1YxS2w3LThaZlN5bEVQZTVKcW5ZMW9yZklhWnl6aWVSRUltVFplUjVrbVoxaEJqTjBMemFvQjlPMEpWeUxBYk1Id3JidDYwekR1YkU3LUNPRzhBb0xTSnVvSlJIQ3JzQ1k1c2dsQks0WmVxdjRna3IwZ2QxVERxUHhVOVVORFRUT2tOcHJObk5BYWJ3SGdaeHlqQW00cDI2Mk45bTFVSXTSAYICQVVfeXFMUExYZG1La0xSclRaZTZyYVRieGs5bGVxTEFuSHlqLUN3NWZOSzlYS0JQWm1WVUM5d1JkUmFzdW0yTHdNN25BOXFrYWhianhwTUZmcGpzd0ZKZFlRb1kyN2YwOHlTQjR1Skd1ZzBfX0ZqdWtaTmg3SFdFMlVkTWxUR3dmdVAwWWtYTHAyVTJ3ZjFlSEN4WHdidkZJU1hONmNPVW1ET3hXUXlSS1NiRFdabTEwRmFnVmZ4ZmNnWnlyNWJ0STB2aTRSN3AzUUhZUDJrUVg3ZVh1RTh0bGstZDJvVUdoUFBYUzVnV2E1Vl9LdDRndmtreUdoY3hnbVNpYjNBUU9B?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "summary": "",
+      "title": "टाइम्स ऑफ़ इंडिया ने खेल प्रतियोगिता के विजेताओं की घोषणा की।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/jaipur-girls-churu-boys-emerge-champions-as-45th-rajasthan-junior-state-shootingball-championship-ends-in-kishangarh/articleshow/135436261.cms",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-11-01T23:33:05.411527+00:00",
+      "calls": 4,
+      "lead": "एसबीआई भिवाड़ी शाखा में 51 लाख फर्जी लोन मामला, हाईकोर्ट की सिफारिश रद्द, दो अधिकारियों…",
+      "lead_id": "99b542f42019",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “यह उलटफेर बैंकिंग प्रशासन की जवाबदेही को प्रश्नवाचक बनाता है, क्योंकि प्रबंधक को निलंबित करने के बाद भी उच्च स्तर पर…”",
+          "sentence": "यह उलटफेर बैंकिंग प्रशासन की जवाबदेही को प्रश्नवाचक बनाता है, क्योंकि प्रबंधक को निलंबित करने के बाद भी उच्च स्तर पर भ्रष्टाचार के आरोप सामने आए हैं।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 159,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.5,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "51 लाख का फर्जी लोन उजागर किया तो मुख्य प्रबंधक खुद निलंबित, अब 4 साल बाद दो अधिकारियों…"
+      ]
+    },
     {
       "at": "2026-11-01T23:02:30.443504+00:00",
       "calls": 4,
@@ -1679,26 +1697,6 @@
       "tried": [
         "राजस्थान हाईकोर्ट के निर्देश, तीन महीने में लागू हो हिरासत में मौत पर राहत योजना"
       ]
-    },
-    {
-      "at": "2026-10-27T10:59:58.362601+00:00",
-      "calls": 3,
-      "lead": "पोलिस ने कांग्रेस कार्यालय के रास्ते पर भाजपा प्रदर्शन को रोका, खड़गे के बयान पर तनाव बढ़ा",
-      "lead_id": "fdddb9336d51",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 81,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 0.5,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "Kharge Remark Row: जयपुर में भाजपा का प्रदर्शन, पुलिस ने रोका कांग्रेस कार्यालय का रास्ता"
-      ]
     }
   ],
   "schema": 1,
@@ -2555,6 +2553,7 @@
     "3af3d50967d7": "2026-10-29T13:41:59.041042+00:00",
     "3b233de6184a": "2026-10-29T19:50:05.113423+00:00",
     "3b24fd92a796": "2026-11-01T15:03:15.861582+00:00",
+    "3b36645448bf": "2026-11-01T23:33:05.411527+00:00",
     "3b3efde94f7a": "2026-10-29T13:41:59.041042+00:00",
     "3b573983f8d7": "2026-10-26T12:52:52.088840+00:00",
     "3b575145dc29": "2026-10-27T10:29:56.238427+00:00",
@@ -3370,6 +3369,7 @@
     "724e0ad38a2f": "2026-10-29T06:26:20.168519+00:00",
     "724f7b471c70": "2026-10-29T00:22:57.547165+00:00",
     "7268167eb37a": "2026-10-31T12:17:48.152328+00:00",
+    "72741ac745b3": "2026-11-01T23:33:05.411527+00:00",
     "7288809e0fa5": "2026-10-29T13:41:59.041042+00:00",
     "7295ece42ee0": "2026-10-31T15:51:54.092113+00:00",
     "7299eb292906": "2026-10-26T06:06:50.387410+00:00",
@@ -3705,6 +3705,7 @@
     "8a995e8947cb": "2026-10-27T16:34:40.416814+00:00",
     "8aa3292d34cd": "2026-10-29T14:13:05.025984+00:00",
     "8aa40761bcaf": "2026-10-29T20:15:54.562599+00:00",
+    "8aadbcb770dd": "2026-11-01T23:33:05.411527+00:00",
     "8ab3ab14f3c6": "2026-11-01T14:29:40.846480+00:00",
     "8ab4b629d8f8": "2026-10-30T06:25:08.593027+00:00",
     "8abc0740bb6a": "2026-10-31T15:51:54.092113+00:00",
@@ -4258,6 +4259,7 @@
     "b33328177135": "2026-10-26T23:51:27.143687+00:00",
     "b33c20ff6e84": "2026-10-29T13:41:59.041042+00:00",
     "b33f5733d303": "2026-10-29T19:50:05.113423+00:00",
+    "b3462ddfe591": "2026-11-01T23:33:05.411527+00:00",
     "b36d7e7fba99": "2026-10-27T21:16:57.911059+00:00",
     "b380811c481b": "2026-10-31T09:56:38.326010+00:00",
     "b3812bd61e39": "2026-10-30T13:31:18.776659+00:00",
@@ -4641,6 +4643,7 @@
     "ce859edbea56": "2026-10-29T00:22:57.547165+00:00",
     "ce9288d8aac0": "2026-10-29T14:13:05.025984+00:00",
     "ce9a337ab854": "2026-10-29T06:26:20.168519+00:00",
+    "ced189b729a8": "2026-11-01T23:33:05.411527+00:00",
     "cee3a078edf4": "2026-10-30T00:55:19.100022+00:00",
     "cef846ebbb9b": "2026-10-30T18:49:51.665498+00:00",
     "cf16cce578b6": "2026-10-29T19:50:05.113423+00:00",
@@ -4802,6 +4805,7 @@
     "d9958d065498": "2026-10-29T19:50:05.113423+00:00",
     "d9cb5f770f06": "2026-10-30T06:25:08.593027+00:00",
     "d9ccd8f1e7bd": "2026-10-26T19:14:16.398731+00:00",
+    "d9e325269344": "2026-11-01T23:33:05.411527+00:00",
     "d9e763742e73": "2026-10-31T15:51:54.092113+00:00",
     "da0b1a8e7d9c": "2026-10-30T13:31:18.776659+00:00",
     "da34acc2b2ba": "2026-10-31T05:31:25.100681+00:00",

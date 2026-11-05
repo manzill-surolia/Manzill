@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-05T20:38:01.198936+00:00",
-  "feed_hash": "16153db36be326e0",
+  "checked_at": "2026-11-05T22:16:08.720298+00:00",
+  "feed_hash": "83dd8028cf30a899",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 607,
+      "ok": 608,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 661,
+      "ok": 662,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 661,
+      "ok": 662,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 6,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 661,
+      "ok": 662,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 607,
+      "ok": 608,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 603,
+      "ok": 604,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 607,
+      "ok": 608,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-05T20:38:01.199505+00:00",
+      "last_ok": "2026-11-05T22:16:08.720786+00:00",
       "note": "",
-      "ok": 912,
+      "ok": 913,
       "streak": 0
     },
     "zee-raj": {
@@ -283,101 +283,113 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-05T20:38:01.198936+00:00",
+  "generated_at": "2026-11-05T22:16:08.720298+00:00",
   "last_snapshot_date": "2026-11-05",
   "lead": {
     "accountability_questions": [
-      "जेल प्रबंधन ने इस अनधिकृत यात्रा को कैसे अनुमति दी?",
-      "जेल वार्डर के वरिष्ठ अधिकारियों को इस घटना की जानकारी कब मिली?",
-      "राज्य सरकार जेल सुरक्षा में सुधार के लिए कौन से कदम उठाएगी?"
+      "क्या ट्रैफ़िक पुलिस ने तेज रफ्तार वाहनों की निगरानी के लिए पर्याप्त उपाय किए हैं?",
+      "क्या ट्रांसपोर्ट विभाग ने इन वाहनों के रूट और लोड की जाँच में कोई चूक की है?",
+      "क्या शहर के ट्रैफ़िक नियंत्रण केंद्र ने इन घटनाओं के बाद आपातकालीन प्रतिक्रिया में सुधार के लिए कोई योजना बनाई है?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान के एक ओपन जेल में सजा काट रहे हत्यारे को जेल वार्डर ने थाईलैंड भेज दिया, जैसा कि पीटीआई रिपोर्ट (6 नवंबर 2026) में बताया गया है। जेल वार्डर की इस कार्रवाई पर सवाल उठते हैं कि कैसे ऐसी अनधिकृत यात्रा संभव हुई और जेल प्रशासन ने इस पर कोई रोक नहीं लगाई। अब इस मामले में जेल प्रबंधन, जेल वार्डर के वरिष्ठ अधिकारी और राज्य सरकार को जवाबदेह ठहराया जा रहा है, जबकि जांच अभी प्रारम्भिक चरण में है।",
-    "beat": "jail negligence",
+    "analysis": "जयपुर में दो अलग‑अलग घटनाओं में तेज रफ्तार वाहनों ने कई गाड़ियों को टक्कर मार दी। पहले घटना में बांदीकुई के बाजार में तेज ट्रेलर ने चार लोगों को मार गिराया, पुलिस ने तुरंत पीछा कर ड्राइवर को हिरासत में लिया। दूसरी घटना में तेज‑रफ्तार स्विफ्ट ने कई गाड़ियों को टक्कर मारने के बाद रिवर्स गाड़ी भगा ली, फिर पुलिस ने पीछा कर ड्राइवर को पकड़ लिया। दोनों मामलों में ट्रैफ़िक नियमों की उल्लंघन और सार्वजनिक सुरक्षा पर प्रश्न उठते हैं, जबकि अभी तक कारणों की पूरी जाँच नहीं हुई है।",
+    "beat": "state_excess",
     "developments": [
       {
-        "at": "2026-11-05T19:57:37+00:00",
-        "date_label": "6 नवंबर, रात 1:27 बजे",
-        "key": "0f109efba009",
-        "source_hi": "पीटीआई, जयपुर",
-        "text": "पीटीआई ने बताया कि जेल वार्डर ने हत्यारे को थाईलैंड भेजा"
+        "at": "2026-11-05T15:46:31+00:00",
+        "date_label": "5 नवंबर, रात 9:16 बजे",
+        "key": "661cfe519985",
+        "source_hi": "दैनिक भास्कर",
+        "text": "बांदीकुई में ट्रेलर टक्कर के बाद पुलिस ने तुरंत स्थान पर पहुंच कर ड्राइवर को गिरफ्तार किया"
       },
       {
-        "at": "2026-11-05T19:57:37+00:00",
-        "date_label": "6 नवंबर, रात 1:27 बजे",
-        "key": "81e4ee97d0f8",
-        "source_hi": "पीटीआई, जयपुर",
-        "text": "जेल प्रशासन ने इस अनधिकृत यात्रा की अनुमति देने में चूक की, जैसा कि रिपोर्ट में संकेत मिला"
+        "at": "2026-11-05T15:46:31+00:00",
+        "date_label": "5 नवंबर, रात 9:16 बजे",
+        "key": "1a9b6b6be6d0",
+        "source_hi": "दैनिक भास्कर",
+        "text": "दोनों मामलों में जाँच जारी है, कोई आधिकारिक कारण या वाहन की तकनीकी खराबी की पुष्टि नहीं हुई"
       },
       {
-        "at": "2026-11-05T19:57:37+00:00",
-        "date_label": "6 नवंबर, रात 1:27 बजे",
-        "key": "5b033b320c50",
-        "source_hi": "पीटीआई, जयपुर",
-        "text": "जेल वार्डर के खिलाफ प्रशासनिक कार्रवाई की मांग बढ़ी है"
+        "at": "2026-11-05T12:38:24+00:00",
+        "date_label": "5 नवंबर, शाम 6:08 बजे",
+        "key": "eb28ee2e804f",
+        "source_hi": "दैनिक भास्कर",
+        "text": "स्विफ्ट टक्कर के बाद पुलिस ने रिवर्स गाड़ी को रोकते हुए ड्राइवर को हिरासत में लिया"
       }
     ],
     "general": false,
-    "headline": "राजस्थान की ओपन जेल में वार्डर ने हत्यारे को विदेश यात्रा करवाई, प्रशासन की चूक उजागर",
-    "id": "c520a86c29f1",
+    "headline": "जयपुर में तेज रफ्तार ट्रक व स्विफ्ट टक्कर, पुलिस ने दो ड्राइवरों को हिरासत में",
+    "id": "3d69d69fb0a6",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "हत्यारे को जेल वार्डर ने थाईलैंड भेजा"
+        "text": "बांदीकुई के बाजार में तेज ट्रेलर ने 4 लोगों को मार गिराया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "जेल वार्डर ने अनधिकृत विदेश यात्रा करवाई"
+        "text": "पुलिस ने ट्रेलर के ड्राइवर को हिरासत में लिया"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "समाचार पीटीआई, जयपुर ने 6 नवंबर 2026 को प्रकाशित किया"
+        "text": "जयपुर में तेज‑रफ्तार स्विफ्ट ने कई गाड़ियों को टक्कर मार दी"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "जेल ओपन है, फिर भी यात्रा संभव हुई"
+        "text": "स्विफ्ट के ड्राइवर को पुलिस ने पीछा कर हिरासत में लिया"
       }
     ],
-    "newest_evidence_at": "2026-11-05T19:57:37+00:00",
-    "severity": 7,
+    "newest_evidence_at": "2026-11-05T15:46:31+00:00",
+    "severity": 6,
     "sources": [
       {
-        "outlet": "पीटीआई, जयपुर",
-        "summary": "",
-        "title": "राजस्थान: ओपन जेल में सजा काट रहा हत्यारा पहुंच गया थाईलैंड, जेल वार्डर ने कराई विदेश यात्रा; कैसे खुला मामला?",
-        "url": "https://www.amarujala.com/rajasthan/murderer-serving-sentence-open-prison-rajasthan-reached-thailand-with-prison-warden-facilitating-trip-abroad-2026-11-06",
-        "when": "6 नवंबर, रात 1:27 बजे"
+        "outlet": "दैनिक भास्कर",
+        "summary": "बांदीकुई में तेज ट्रेलर ने चार लोगों को मार गिराया, पुलिस ने तुरंत ड्राइवर को गिरफ्तार किया।",
+        "title": "बांदीकुई के बाजार में तेज रफ्तार ट्रेलर घुसा: 4 लोगों को मारी टक्कर, पुलिस ने पीछा कर ड्राइवर को हिरासत में...",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTkRiaGF2cnA1eG90SW0wRmlQbmV0R1l6cFJNdjY3QUtWYkZVV0lsSkZpWGFaTUJFTjc2OUVRLTlaR0hzMmEzUDZCNGF4UTk3cGlyNGJacjdCT1dadmZrSW9IckYwOUxMOHFGQU1ZR2JlOEF6NmZlNTRiWHRQUFI5VUpOV1YzNFNlR1ZteUx1LWJjSW5xZ0ZiN3ExdVdmLU5BT0lhZFMxd2tFM3o4eDdOYjQ0bmFZaHptbDFKS0xlTWJEX2g2OVg0bjRGN01yTWJzdUhaaUhvcW5uZ9IB2gFBVV95cUxPTkRiaGF2cnA1eG90SW0wRmlQbmV0R1l6cFJNdjY3QUtWYkZVV0lsSkZpWGFaTUJFTjc2OUVRLTlaR0hzMmEzUDZCNGF4UTk3cGlyNGJacjdCT1dadmZrSW9IckYwOUxMOHFGQU1ZR2JlOEF6NmZlNTRiWHRQUFI5VUpOV1YzNFNlR1ZteUx1LWJjSW5xZ0ZiN3ExdVdmLU5BT0lhZFMxd2tFM3o4eDdOYjQ0bmFZaHptbDFKS0xlTWJEX2g2OVg0bjRGN01yTWJzdUhaaUhvcW5uZw?oc=5",
+        "when": "5 नवंबर, रात 9:16 बजे"
+      },
+      {
+        "outlet": "दैनिक भास्कर",
+        "summary": "जयपुर में तेज स्विफ्ट ने कई गाड़ियों को टक्कर मारने के बाद रिवर्स गाड़ी भगा ली, पुलिस ने ड्राइवर को हिरासत में लिया।",
+        "title": "जयपुर में तेज-रफ्तार स्विफ्ट ने कई गाड़ियों को मारी टक्कर: लोगों के पीछा करने पर रिवर्स गाड़ी भगा ले गया; स्क...",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPT1E0UVU2TGdUbnZqaG9ONDBaZnVGSG5mcTZpSmNnMWRZa0sxODFUUF9SX0Zyc0dRbEVrNEdGdlU4X0VzWUVYd2JiR0hCSFRaVW4tTm0wUTRmdUxPQWpJLXZySHNNT1M3Q2o2UWpacUdNQ0pIM2VwbV9NVWJQZ1ptWFNNS1pEb3pXZHQwbWs3ZlZtOGpIaUdTQ1N1dlBBZ2VIRWY0UndUcmNJOWhoQldqUHFKM3BHdVFPNEVsQ3Y2YjdxR2hLdE9JedIBzgFBVV95cUxOWmVfNWxiOWpRdzk5T1NQcEtxOVQ5LU1GYUkyRDVvQzV5QUpBT3F3UGFHYndsc09VQ3NnVmJnYmhIamI1YzExY0Q1dHhIUklSWkdIcmtkQy1ocWJQbUlTN0k5QzZyZjJkbXdxTng1X1VQekNVZmhXa3hIQzhRTzI4WWIybGhBc3lRNzhUczY5b2x4YS1ZWnVqeXRZTUNlNzROMGhKN3lINFFQZThqY3hqNzA1bkxBcjZGa3RoQTNKLTlTUVJwSFBwc1pWYk01UQ?oc=5",
+        "when": "5 नवंबर, शाम 6:08 बजे"
       }
     ],
-    "started_at": "2026-11-05T20:38:01.198936+00:00",
-    "what_next": "जांच के प्रारम्भिक चरण के बाद आगे की सुनवाई या रिपोर्ट पर नज़र रखें।",
+    "started_at": "2026-11-05T22:16:08.720298+00:00",
+    "what_next": "आगामी सप्ताह में ट्रैफ़िक पुलिस की रिपोर्ट और ट्रांसपोर्ट विभाग की जाँच परिणामों पर नज़र रखें।",
     "words": [
-      "ओपन",
-      "कराई",
-      "काट",
-      "कैसे",
-      "खुला",
-      "जेल",
-      "थाईलैंड",
-      "पहुंच",
-      "मामला",
-      "यात्रा",
-      "वार्डर",
-      "विदेश",
-      "सजा",
-      "हत्यारा"
+      "गाड़ियों",
+      "गाड़ी",
+      "घुसा",
+      "टक्कर",
+      "ट्रेलर",
+      "ड्राइवर",
+      "तेज",
+      "पीछा",
+      "पुलिस",
+      "बांदीकुई",
+      "बाजार",
+      "भगा",
+      "मारी",
+      "रफ्तार",
+      "रिवर्स",
+      "लोगों",
+      "स्क",
+      "स्विफ्ट",
+      "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-05T20:38:01.198936+00:00",
+    "fetched_at": "2026-11-05T22:16:08.720298+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -395,28 +407,69 @@
   "other_stories": [
     {
       "outlet": "राजस्थान पत्रिका",
-      "summary": "",
-      "title": "झुंझुनूं में सरपंच चुनाव के बीच आधी रात क्या हुआ? खूनी जंग देख हिम्मत नहीं जुटा पाए ग्रामीण, 7-8 गाड़ियों से आए थे हमलावर",
-      "url": "https://www.patrika.com/jhunjhunu-news/jhunjhunu-sarpanch-election-clash-delsar-kalan-punjab-youth-killed-21033078",
+      "summary": "बाड़मेर की पॉक्सो कोर्ट के न्यायाधीश ने बलात्कार के दोषी को सजा सुनाते समय माफी मांगी, जिम्मेदारियों की चर्चा।",
+      "title": "प्रसंगवशः सजा ही काफी नहीं, जवाबदेही भी तय हो",
+      "url": "https://www.patrika.com/opinion/punishment-alone-is-not-enough-accountability-must-also-be-fixed-21033037",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "",
+      "summary": "राजस्थान युवा कांग्रेस ने दिल्ली रैली में न भाग लेने वाले 43 पदाधिकारियों को निलंबित किया।",
+      "title": "दिल्ली रैली से दूरी पड़ी भारी, राजस्थान युवा कांग्रेस ने 12 जिला अध्यक्षों समेत 43 पदाधिकारी किए निलंबित",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPeE83ZUVneXhpdDhxbXlZbkFDU0Z4TV9fVTBrUmhMbGlEY0dDWjg2YVJ3ZXpZQzdiaHM0aEhYS2hvX3Q2RWNRa0JLaWdMajlrbzdUOXgwZkd1Xzl3bUZacld2WnZlWlFrMVY1cVpoUUdxX2Z6N3VwT2hMYldEYUN1aG1FSEpIRmt2TWY3ZzhNVzlUTThhX1ByanpmUVdlTU1pU0stUk54bXN5aGxGdDhEOE1sRm9ILTRZUTRvd2g5MnkwMl9Tbkw2THh4VWsyQUlrSWhDWlNVYy1Rdzl0TVhaNzgyRVVOOUxrRVNOa01Ja1Q2RS1vMm9uQ1RxTzZDS0hValFN?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "सुप्रीम कोर्ट ने हिरासत के समय की गिनती के नए नियम निर्धारित किए।",
+      "title": "हिरासत के समय को लेकर सुप्रीम कोर्ट का अहम फैसला, गिरफ्तारी के 24 घंटे की गिनती पकड़े जाने के समय से ही होगी शुरू",
+      "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxON1c1S2c4N0dteVZWOTUwN2hPVXFzdTRJNENoRi1kZW1LWkIwVTZLMW96V1JKSVRhS2lPYmY0UnZCT3U1S0tBb3lRS2g2SURCOHR3a0QxUVR0cHo0UGI1QUZneUptX3F1ZDFvTXcxdUZUTUFNU2pYeVpYWU5hZzliWFdDSEl3U01JZDhSTWxlQUtIQzJNdGVXVk1CbWVPc0o0NjQ3ZDVwVTBIOUY3VlgzZXhwelE4MkpsUnFfQ2NNWWhRamlMdHo0ZlV5NUdwcGNpOTNnZGtNQ2tPaDQxY3ltSW96WmVUcktsdFNqNm9wbF9tNDh4NmtYZEVTR2tDTnBlUW9NNUp3UGxBc1FFMUhiUVRpb0RINlM5N0NScjI2R0hoTFhwbTVKRHl2LUZTaW1semxtMHdaa3ZKYTFfN0RfYXVXbHg?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "नगर निगम ने अतिक्रमण के खिलाफ कार्रवाई की, दो कैंटर सामान जब्त किए।",
       "title": "जयपुर में अतिक्रमण पर नगर निगम का शिकंजा, दो कैंटर सामान जब्त, अवैध कब्जाधारियों को दी चेतावनी",
       "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOWkUta1h3cUFIMzFacndTblJNLVlqMDZJdmlaQVJaT1NLbVloWDJuY3BPcWxza1E2cllXLUdxeGxwY3ZHdTJaaWlIajZpYXJxRFZvWTZCSFRCTjh4Y182OXZLT1lXcXBfMzdZaFZiVWdFbFlpN2ZGd05VUUhpVjREZkphcnZXRlFkT0MtMElXQ2FlYjA3X0NJOTVuNEVVbXRDMlBpMzhZbGJTVGMzMWRiNktOYmVGWS1JYXhmelBGYlhwaW4xWDRvTG00aHAyZlR6czRhbmIxMlFLODhHMXdHMkNKd2dwSi14bHVMRVJR?oc=5",
       "when": ""
     },
     {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "तीसरे चरण में 82.32% मतदान, कई स्थानों पर निर्विरोध जीत।",
+      "url": "https://www.patrika.com/jaipur-news/rajasthan-panchayat-election-2026-phase-3-voting-27-districts-and-3716-panchayats-live-updates-21031247",
+      "when": ""
+    },
+    {
       "outlet": "",
       "summary": "",
-      "title": "दिल्ली रैली से दूरी पड़ी भारी, राजस्थान युवा कांग्रेस ने 12 जिला अध्यक्षों समेत 43 पदाधिकारी किए निलंबित",
-      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPeE83ZUVneXhpdDhxbXlZbkFDU0Z4TV9fVTBrUmhMbGlEY0dDWjg2YVJ3ZXpZQzdiaHM0aEhYS2hvX3Q2RWNRa0JLaWdMajlrbzdUOXgwZkd1Xzl3bUZacld2WnZlWlFrMVY1cVpoUUdxX2Z6N3VwT2hMYldEYUN1aG1FSEpIRmt2TWY3ZzhNVzlUTThhX1ByanpmUVdlTU1pU0stUk54bXN5aGxGdDhEOE1sRm9ILTRZUTRvd2g5MnkwMl9Tbkw2THh4VWsyQUlrSWhDWlNVYy1Rdzl0TVhaNzgyRVVOOUxrRVNOa01Ja1Q2RS1vMm9uQ1RxTzZDS0hValFN?oc=5",
+      "title": "दिल्ली रैली में न जाने वाले 43 यूथ-कांग्रेस पदाधिकारियों को निलंबित किया गया।",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPeUxyWG10VHZRZ2JjdXk3bURjcXBtaExhdk1jc2RQQ0dsTjhLSF9ZdTdaSjZuWmdNNzZuZV9NdmFBRWRsTWRQcXlXMGpqTHgxRmkxbXVxUDZZZWFlRTR3ZW5xNTJaTTF3YkI2aGJpSnA5cG9YVjlKQzRiQkdsVGN2eXhEM0xvODByamxDWU9xaDhNRkdzQ1JKNEZ1dUNubWh3WlI0UEM3VEF2VlV2UVcwdnFRU1ZnT1cxa3BVaGg3Sy1NN0NQeXBlMFBKV3luTmN0ZTlIOHd3RdIB3AFBVV95cUxPMGNSUmU1ZjVndUFZUkdLUDdTM04xa0s1cVVsN2tIQ3M1T0pMUURyQm9JUjJlN3ZKRzNZMHJkanB6NlI1RkYwTzJkNW9MTjUzdmxwY3htYmxBb2szd1djUDJ5U3gwOVQ5R0xhNlZqSHBZMVoxMFg2QkhzZk5zaERTVWpTOW5sSFRxWkhTeUw2OFk4cWlFZTluUHY3ZVNqR3Q5WEtXX1dIWDdYS0RhSV9RMW9FbGJwR3FiTEZUMEVaSVVOZVd2ZDVRcTlfRUIzNDVIS1JZWWw1NE1tRXlU?oc=5",
       "when": ""
     }
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-11-05T22:16:08.720298+00:00",
+      "calls": 3,
+      "lead": "जयपुर में तेज रफ्तार ट्रक व स्विफ्ट टक्कर, पुलिस ने दो ड्राइवरों को हिरासत में",
+      "lead_id": "3d69d69fb0a6",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 90,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 1.6,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "बांदीकुई के बाजार में तेज रफ्तार ट्रेलर घुसा: 4 लोगों को मारी टक्कर, पुलिस ने पीछा कर…"
+      ]
+    },
     {
       "at": "2026-11-05T20:38:01.198936+00:00",
       "calls": 4,
@@ -1599,37 +1652,6 @@
       "tried": [
         "क्या अब खुलेगा 40 विला का राज ? IAS शिखर अग्रवाल की बढ़ी मुश्किलें, ACB को सरकार ने दी…"
       ]
-    },
-    {
-      "at": "2026-10-30T18:49:51.665498+00:00",
-      "calls": 4,
-      "lead": "राज्य सरकार पर शिखर अग्रवाल भ्रष्टाचार मामले में ईडी‑सीबीआई जांच की मांग, गहलोत ने कहा यह…",
-      "lead_id": "1080faba743d",
-      "outcome": "kept",
-      "reason": "write-up asserts an uncited number (16)",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (16)",
-          "sentence": "भास्कर इंग्लिश (30 अक्टूबर 2026, रात 10:16) और टाइम्स ऑफ़ इंडिया (30 अक्टूबर 2026, रात 12:54) के अनुसार, अधिकारियों ने उन्हें समन करने की तैयारी की है।",
-          "stage": "writer"
-        },
-        {
-          "reason": "write-up asserts an uncited number (16)",
-          "sentence": "भास्कर इंग्लिश (30 अक्टूबर 2026, रात 10:16) और टाइम्स ऑफ़ इंडिया (30 अक्टूबर 2026, रात 12:54) के अनुसार, अधिकारियों ने उन्हें समन करने की तैयारी की है।",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 147,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 4.8,
-        "why": "no AI verdict — code check: new development: acb, एसीबी"
-      },
-      "tried": [
-        "IAS Shikhar Agrawal faces ACB probe in 40-villa purchase case: Officials prepare to…"
-      ]
     }
   ],
   "schema": 1,
@@ -2340,6 +2362,7 @@
     "3121effba639": "2026-11-05T07:22:36.001146+00:00",
     "314dd5a16394": "2026-11-02T15:40:46.082187+00:00",
     "3171ddfd6984": "2026-10-31T15:51:54.092113+00:00",
+    "317680a6bf43": "2026-11-05T22:16:08.720298+00:00",
     "317e897a694e": "2026-10-30T06:25:08.593027+00:00",
     "3187a3f49990": "2026-10-31T17:41:43.290199+00:00",
     "31b1f1088a44": "2026-10-31T20:17:33.618693+00:00",
@@ -3112,6 +3135,7 @@
     "68511621b553": "2026-11-05T20:38:01.198936+00:00",
     "6853480880d3": "2026-11-01T14:29:40.846480+00:00",
     "6857916cd7cc": "2026-11-01T14:29:40.846480+00:00",
+    "685b1d4f55b1": "2026-11-05T22:16:08.720298+00:00",
     "685b4b17c9a1": "2026-11-03T18:39:46.689035+00:00",
     "6866d6a70d0f": "2026-10-31T20:17:33.618693+00:00",
     "687aa8b38dc1": "2026-11-03T03:03:30.052857+00:00",
@@ -3132,6 +3156,7 @@
     "695b80c0e6a5": "2026-11-04T18:52:26.888780+00:00",
     "69777666bf78": "2026-11-04T09:04:21.181089+00:00",
     "6987ef080a57": "2026-11-05T12:14:55.361753+00:00",
+    "69987201b0a3": "2026-11-05T22:16:08.720298+00:00",
     "69b7f2c722e4": "2026-11-04T17:10:35.876931+00:00",
     "69c00614c508": "2026-11-04T11:33:00.170805+00:00",
     "69fa7752ad93": "2026-11-02T05:55:30.027711+00:00",
@@ -3336,6 +3361,7 @@
     "78e50d71e631": "2026-10-31T05:31:25.100681+00:00",
     "78f4d6cfa6ce": "2026-11-04T11:33:00.170805+00:00",
     "790310b164a3": "2026-11-04T17:10:35.876931+00:00",
+    "793f465b0088": "2026-11-05T22:16:08.720298+00:00",
     "79475dc40278": "2026-10-30T00:19:05.012428+00:00",
     "7957555d40a4": "2026-10-31T12:17:48.152328+00:00",
     "796245396a95": "2026-11-03T03:03:30.052857+00:00",
@@ -3401,6 +3427,7 @@
     "7de63c22c65c": "2026-11-05T15:47:44.092713+00:00",
     "7ded46fdd3a4": "2026-11-02T05:55:30.027711+00:00",
     "7e08e4fdbb96": "2026-11-02T11:40:19.955849+00:00",
+    "7e34f7a24f14": "2026-11-05T22:16:08.720298+00:00",
     "7e47177c33f0": "2026-10-31T12:17:48.152328+00:00",
     "7e496ae7c8b0": "2026-11-01T14:29:40.846480+00:00",
     "7e4e6678943a": "2026-11-04T09:04:21.181089+00:00",
@@ -4553,6 +4580,7 @@
     "d48f43dab8fd": "2026-11-05T20:38:01.198936+00:00",
     "d497e5785ab4": "2026-11-02T20:52:43.391845+00:00",
     "d49c539fbdaa": "2026-11-02T05:55:30.027711+00:00",
+    "d4ac9394d48f": "2026-11-05T22:16:08.720298+00:00",
     "d4afab19130c": "2026-10-30T00:55:19.100022+00:00",
     "d4f69c119827": "2026-11-02T20:52:43.391845+00:00",
     "d4fac1228149": "2026-11-03T11:19:13.285108+00:00",
@@ -4676,6 +4704,7 @@
     "def56a8626a6": "2026-11-01T06:48:57.117603+00:00",
     "def989f24349": "2026-11-04T11:33:00.170805+00:00",
     "df0ca3633e41": "2026-11-02T15:40:46.082187+00:00",
+    "df0ce91e4cd1": "2026-11-05T22:16:08.720298+00:00",
     "df5246b86622": "2026-11-03T11:19:13.285108+00:00",
     "df55a2257476": "2026-10-31T02:42:20.545338+00:00",
     "df56c7a9020a": "2026-11-01T14:29:40.846480+00:00",
@@ -4843,6 +4872,7 @@
     "eb4d3a795c7d": "2026-11-02T20:52:43.391845+00:00",
     "eb51c22e1912": "2026-11-05T12:14:55.361753+00:00",
     "eb5754e2e685": "2026-10-31T05:31:25.100681+00:00",
+    "eb5f6b6221ba": "2026-11-05T22:16:08.720298+00:00",
     "eb769b1ed10f": "2026-10-31T15:51:54.092113+00:00",
     "eb7a1eed9ab8": "2026-10-30T13:31:18.776659+00:00",
     "eb87376bf867": "2026-11-04T03:19:16.614767+00:00",
@@ -5094,6 +5124,7 @@
     "fef0982f98e7": "2026-11-05T03:28:07.009139+00:00",
     "fefea2e1ae30": "2026-11-02T15:40:46.082187+00:00",
     "ff053a31dc93": "2026-11-01T14:29:40.846480+00:00",
+    "ff075c77947a": "2026-11-05T22:16:08.720298+00:00",
     "ff170adee2e2": "2026-10-31T21:28:59.905395+00:00",
     "ff256f273d4e": "2026-11-04T17:10:35.876931+00:00",
     "ff66725e668d": "2026-11-01T01:08:44.334632+00:00",
@@ -5110,6 +5141,54 @@
     "ffff0847a6eb": "2026-11-05T20:38:01.198936+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "jail negligence",
+      "developments": [
+        {
+          "at": "2026-11-05T19:57:37+00:00",
+          "date_label": "6 नवंबर, रात 1:27 बजे",
+          "key": "0f109efba009",
+          "source_hi": "पीटीआई, जयपुर",
+          "text": "पीटीआई ने बताया कि जेल वार्डर ने हत्यारे को थाईलैंड भेजा"
+        },
+        {
+          "at": "2026-11-05T19:57:37+00:00",
+          "date_label": "6 नवंबर, रात 1:27 बजे",
+          "key": "81e4ee97d0f8",
+          "source_hi": "पीटीआई, जयपुर",
+          "text": "जेल प्रशासन ने इस अनधिकृत यात्रा की अनुमति देने में चूक की, जैसा कि रिपोर्ट में संकेत मिला"
+        },
+        {
+          "at": "2026-11-05T19:57:37+00:00",
+          "date_label": "6 नवंबर, रात 1:27 बजे",
+          "key": "5b033b320c50",
+          "source_hi": "पीटीआई, जयपुर",
+          "text": "जेल वार्डर के खिलाफ प्रशासनिक कार्रवाई की मांग बढ़ी है"
+        }
+      ],
+      "headline": "राजस्थान की ओपन जेल में वार्डर ने हत्यारे को विदेश यात्रा करवाई, प्रशासन की चूक उजागर",
+      "id": "c520a86c29f1",
+      "led_from": "2026-11-05T20:38:01.198936+00:00",
+      "led_to": "2026-11-05T22:16:08.720298+00:00",
+      "severity": 7,
+      "words": [
+        "ओपन",
+        "कराई",
+        "काट",
+        "कैसे",
+        "खुला",
+        "जेल",
+        "थाईलैंड",
+        "पहुंच",
+        "मामला",
+        "यात्रा",
+        "वार्डर",
+        "विदेश",
+        "सजा",
+        "हत्यारा"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -5252,29 +5331,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-11-04T12:43:21+00:00",
-          "date_label": "4 नवंबर, शाम 6:13 बजे",
-          "key": "f341edb5030a",
-          "source_hi": "",
-          "text": "पवन खेरा ने सार्वजनिक सभा में सूखा राहत योजना में धन के दुरुपयोग का खुलासा किया।"
-        },
-        {
-          "at": "2026-11-04T12:43:21+00:00",
-          "date_label": "4 नवंबर, शाम 6:13 बजे",
-          "key": "2459c18ec33d",
-          "source_hi": "",
-          "text": "राजस्थान सरकार ने अभी तक इस आरोप पर आधिकारिक बयान जारी नहीं किया।"
-        },
-        {
-          "at": "2026-11-04T12:43:21+00:00",
-          "date_label": "4 नवंबर, शाम 6:13 बजे",
-          "key": "3d41bf44d1a2",
-          "source_hi": "",
-          "text": "विपक्ष ने उच्च स्तर की जांच और जवाबदेही की मांग की है।"
-        }
-      ],
       "headline": "राजस्थान सरकार पर सूखा राहत योजना में भ्रष्टाचार के आरोप, कांग्रेस नेता ने की कड़ी निंदा",
       "id": "a5a7e7c9fbea",
       "led_from": "2026-11-05T03:28:07.009139+00:00",
@@ -5707,26 +5763,7 @@
       "id": "dcfcca71ca2e",
       "led_from": "2026-11-02T11:40:19.955849+00:00",
       "led_to": "2026-11-02T20:52:43.391845+00:00",
-      "severity": 4,
-      "words": [
-        "अभ्यर्थियों",
-        "आरक्षण",
-        "ईको",
-        "गार्डन",
-        "जताया",
-        "पुलिस",
-        "प्रदर्शन",
-        "बसों",
-        "भर्ती",
-        "भेजा",
-        "लखनऊ",
-        "लेटकर",
-        "विधानसभा",
-        "विरोध",
-        "विसंगति",
-        "शिक्षक",
-        "सामने"
-      ]
+      "severity": 4
     },
     {
       "against_state": true,
@@ -6654,15 +6691,6 @@
       "led_from": "2026-10-10T19:30:31.658611+00:00",
       "led_to": "2026-10-10T22:55:09.122997+00:00",
       "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "state_excess",
-      "headline": "राजस्थान पुलिस की हिरासत में एमपी युवक की मौत, सिर में गंभीर चोट के आरोप पर मानवाधिकार आयोग की जांच",
-      "id": "ef4fdcbcd3f0",
-      "led_from": "2026-10-10T18:32:01.006855+00:00",
-      "led_to": "2026-10-10T19:30:31.658611+00:00",
-      "severity": 6
     }
   ]
 }

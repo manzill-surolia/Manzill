@@ -131,17 +131,24 @@ back into the repo, which Pages then serves) — everything else is hand-authore
     - **Same story shown once:** a story that led several days in a row appears once, judged by
       same-story overlap within `RELATED_SAME_STORY_DAYS`, because ACB headlines share a formula.
     - **Links are followed:** these are internal links, so they are not `nofollow`.
-  - **`साइट मैप`**, in the footer: the live page, the archive, and one month's dated days (on
-    the live page the month of the newest snapshot; on a dated page its own month), followed by
-    the RSS link. Other months are reached through the archive link, so the footer stays short.
-    It covers `/breaking/*` only, which keeps the page fully Hindi.
+  - **`साइट मैप`** — **the whole footer** (`render.sitemap_html`, the same block on the live
+    page, every dated page and `/breaking/archive`). In order: the live page · the archive ·
+    जयपुर न्यूज़ हिंदी में │ `फ़ीड:` RSS │ the disclaimer │ `© <year> जयपुर न्यूज़ · सुधार/आपत्ति:
+    X.com/Manzill` │ one month's dated days (on the live page and the archive the month of the
+    newest snapshot; on a dated page its own month). **Fixed groups first, the days last**,
+    because the days grow every day. Other months are reached through the archive link.
     - **Looks the same as the news.manzill.com footer:** a faint `--border` rule above the
-      heading, then all groups in **one paragraph that wraps across the full width**, split by a
-      thin `│`; each `·`/`│` is glued to the item before it with `&nbsp;` (a label to its first
-      link) and multi-word links are `nowrap`, so a wrapped line never starts with a separator.
+      heading, then **everything inline in one paragraph that wraps across the full width** —
+      nothing stacked under it — split by a thin `│`; each `·`/`│` is glued to the item before
+      it with `&nbsp;` (a label to its first link) and multi-word links are `nowrap`, so a
+      wrapped line never starts with a separator.
     - Because `style.css` is frozen, that look rides in **inline `style` attributes** inside the
       `<!--SITEMAP-->` block (`render._SM_*`), which the daily job rewrites on every page. Change
       it there and run `build_breaking_archive.py --refresh-pages`.
+    - The © year is the page's own: a refresh keeps the year the page already shows.
+    - The disclaimer, link line and © line that pages once carried *below* the block (two exact
+      published forms, `render._OLD_FOOTER_TAIL_RE`) are folded into it on refresh; anything
+      else after the block is left alone.
   - Both blocks sit between anchors (`<!--RELATED-->`, `<!--SITEMAP-->`). `keep_last_page`
     rewrites the live page's sitemap, and the daily snapshot rewrites both blocks on every dated
     page (`render.refresh_page_blocks`), writing only pages whose blocks changed.
@@ -150,8 +157,9 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `python scripts/build_breaking.py --probe-feeds` from a `workflow_dispatch` (a runner has real
   internet; most dev sandboxes do not), then promote what answers and delete what does not.
 - **The dated pages under `breaking/2026/` are frozen published snapshots; leave them alone,**
-  except for the two anchored blocks above, which the daily job maintains on every one of them.
-  Nothing else on a dated page is ever rewritten. The oldest 13 predate this generator and do not
+  except for the two anchored blocks above, which the daily job maintains on every one of them
+  (the sitemap block being the whole footer, the old lines under it folded in once). Nothing
+  else on a dated page is ever rewritten. The oldest 13 predate this generator and do not
   satisfy today's page contract, so `check_breaking_page.py` detects them by the absent
   `<!--CHECKED-->` anchor and holds them to a reduced skeleton check instead.
 - **`/breaking` enters the sitemap by itself.** `build_sitemap.py` skips any page declaring

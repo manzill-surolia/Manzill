@@ -305,9 +305,9 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
     """The whole page footer: the live page, the archive, the feed, the
     disclaimer, the © line and one month's days.
 
-    Only one month is listed, one link per day; every other day is one click
-    away through the archive link, so the footer stays a single short line
-    instead of a wall of dates that grows every day.
+    Only one month is listed, and only its newest `config.SITEMAP_DAYS` (7)
+    days, one link each; every other day is one click away through the archive
+    link, so the footer stays short instead of a wall of dates.
 
     On the live page that month is the month of the newest dated page, so on
     the 1st, before noon's snapshot, it still shows the month just ended rather
@@ -324,7 +324,8 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
     every day, last. Each " · " / "│" is glued to the item before it with
     &nbsp; (a label to its first link), and multi-word links and the month
     label are nowrap, so a wrapped line never starts with a separator, strands
-    a label or splits a link.
+    a label or splits a link. The © line is plain text, free to wrap, so it
+    fills the end of a line instead of jumping whole to the next one.
 
     Lives inside <footer>, where `footer a` already styles links. style.css is a
     byte-for-byte contract with every published page, so no new rules: the
@@ -355,6 +356,8 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
         tip = f"{name} — {headline}" if headline else name
         links.append(f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
                      f'title="{esc(tip)}">{ist.day}</a>')
+        if len(links) >= config.SITEMAP_DAYS:
+            break
 
     if year is None:
         year = month_of[:4] if month_of else to_ist(now_utc()).year
@@ -365,8 +368,8 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
         f'<strong>फ़ीड:</strong>&nbsp;'
         f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>',
         _DISCLAIMER,
-        f'<span style="{_SM_NOWRAP}">&copy; {esc(str(year))} जयपुर न्यूज़{_SM_DOT}'
-        'सुधार/आपत्ति: <a href="https://x.com/manzill">X.com/Manzill</a></span>',
+        f'&copy; {esc(str(year))} जयपुर न्यूज़{_SM_DOT}'
+        'सुधार/आपत्ति: <a href="https://x.com/manzill">X.com/Manzill</a>',
     ]
     if links:
         # The month's days grow every day, so they close the block.

@@ -293,6 +293,33 @@ class SitemapTest(unittest.TestCase):
         self.assertEqual(re.findall(r'href="/breaking/2026/10/(\d\d)"', footer),
                          sorted((d.slug[-2:] for d in october), reverse=True))
 
+    def test_only_the_newest_seven_days_are_linked(self):
+        # "सितंबर 2026 — 30 · 29 · 28 · 27 · 26 · 25 · 24": a full month shows
+        # its newest SITEMAP_DAYS days, newest first; the rest are a click away
+        # through the archive link.
+        september = [day(f"2026/09/{d:02d}", f"खबर {d}") for d in range(1, 31)]
+        for slug in ("", "2026/09/25", "2026/09/03"):
+            with self.subTest(month_of=slug or "live"):
+                block = render.sitemap_html(september, month_of=slug, year=2026)
+                self.assertEqual(MONTH_LABEL_RE.findall(block), ["सितंबर 2026"])
+                self.assertEqual(re.findall(r'href="/breaking/2026/09/(\d\d)"', block),
+                                 ["30", "29", "28", "27", "26", "25", "24"])
+        self.assertEqual(config.SITEMAP_DAYS, 7)
+
+    def test_a_short_month_lists_all_its_days(self):
+        november = [day(f"2026/11/{d:02d}", f"खबर {d}") for d in range(1, 4)]
+        block = render.sitemap_html(november, year=2026)
+        self.assertEqual(re.findall(r'href="/breaking/2026/11/(\d\d)"', block),
+                         ["03", "02", "01"])
+
+    def test_the_copyright_line_is_free_to_wrap(self):
+        # Kept whole (nowrap) it jumped to the next line and left a gap; as
+        # plain text it fills the end of a line like the rest of the paragraph.
+        block = render.sitemap_html(ALL, year=2026)
+        start = block.index("&copy;")
+        self.assertNotIn("nowrap", block[block.rfind("<", 0, start):start])
+        self.assertIn("&copy; 2026 जयपुर न्यूज़", block)
+
     def test_a_dated_page_lists_its_own_month(self):
         html = render.render_page(self.state, mode="archive", slug="2026/10/02",
                                   days=ALL)

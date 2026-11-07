@@ -80,6 +80,38 @@ class Runner:
         target.write_text(text, encoding="utf-8")
         wrote.append(relative)
 
+    def archive_days(self) -> list:
+        """The published dated pages, for संबंधित खबरें and the footer sitemap.
+
+        A run redirected with --out (a dry run, the offline preview) starts from
+        a tree with no snapshots in it; it reads the repo's archive instead, the
+        same way it reads the repo's state, so the preview shows what the real
+        page would link to.
+        """
+        days = syndicate.scan_archive(self.path("breaking"))
+        if not days and self.out != config.ROOT:
+            days = syndicate.scan_archive(config.BREAKING_DIR)
+        return days
+
+    def refresh_live_sitemap(self, wrote: list[str]) -> None:
+        """Bring the live page's footer sitemap up to date without re-rendering.
+
+        A story can keep the page for days, and the daily snapshot adds a dated
+        page under it each noon; this keeps the sitemap listing every one.
+        """
+        path = self.path("breaking", "index.html")
+        if not path.exists():
+            return
+        html = path.read_text(encoding="utf-8")
+        updated = render.refresh_sitemap(html, self.archive_days())
+        if updated is None:
+            self.log("  no <!--SITEMAP--> anchor in the live page — sitemap "
+                     "left as it is")
+        elif updated != html:
+            path.write_text(updated, encoding="utf-8")
+            if "breaking/index.html" not in wrote:
+                wrote.append("breaking/index.html")
+
     # ------------------------------------------------------------------ feeds
     def gather(self) -> tuple[list[feeds.Item], dict]:
         specs, _ = feeds.load_registry()
@@ -660,7 +692,8 @@ class Runner:
     # ------------------------------------------------------------------- emit
     def publish(self, *, regenerate_og: bool) -> list[str]:
         wrote: list[str] = []
-        html = render.render_page(self.state, mode="live")
+        html = render.render_page(self.state, mode="live",
+                                  days=self.archive_days())
         findings = contract.check(html, mode="live")
         if not contract.report(findings, log=self.log):
             raise RuntimeError("the rendered page failed its contract check")
@@ -767,13 +800,29 @@ class Runner:
         return newsrepetitioncheck.running_cluster(items, lead)
 
     def keep_last_page(self, reason: str) -> Outcome:
-        """Refresh only the checked stamp on the page that is already live."""
+        """Refresh only the checked stamp on the page that is already live.
+
+        The one exception is a template change (RENDER_VERSION bumped): the
+        kept story is re-rendered from state, so new page structure reaches
+        the live page on the next run instead of waiting for the story to move.
+        """
         self.log(f"  keeping the published page — {reason}")
         self.state["checked_at"] = iso(self.now)
 
         path = self.path("breaking", "index.html")
         wrote: list[str] = []
-        if path.exists():
+        if (self.state.get("render_version") != config.RENDER_VERSION
+                and (self.state.get("lead") or {}).get("headline")):
+            try:
+                wrote = self.publish(regenerate_og=False)
+                self.state["render_version"] = config.RENDER_VERSION
+                self.log("  re-rendered the kept story with the current template")
+            except RuntimeError as exc:
+                # The same guards as any publish refused it, and nothing was
+                # written; fall through to the stamp-only refresh.
+                self.log(f"  re-render refused ({exc}) — refreshing the stamp only")
+                wrote = []
+        if not wrote and path.exists():
             generated = parse_iso(self.state.get("generated_at"))
             updated = render.refresh_checked(
                 path.read_text(encoding="utf-8"), self.now,
@@ -784,6 +833,7 @@ class Runner:
             else:
                 path.write_text(updated, encoding="utf-8")
                 wrote.append("breaking/index.html")
+            self.refresh_live_sitemap(wrote)
         self._ledger("kept", reason)
         store.save(self.state, self.state_path)
         return Outcome(False, reason, wrote)
@@ -919,7 +969,8 @@ class Runner:
 
         wrote: list[str] = []
         html = render.render_page(self.state, mode="archive", slug=slug,
-                                  prev_slug=prev_slug, next_slug=next_slug)
+                                  prev_slug=prev_slug, next_slug=next_slug,
+                                  days=self.archive_days())
         if not contract.report(contract.check(html, mode="archive"), log=self.log):
             raise RuntimeError("the snapshot failed its contract check")
 
@@ -938,6 +989,8 @@ class Runner:
         self.state["last_snapshot_date"] = ist_today.strftime("%Y-%m-%d")
         self.emit_feeds(wrote)
         wrote.extend(self.build_archive_index())
+        # Today's page now exists, so the live page's sitemap can link it.
+        self.refresh_live_sitemap(wrote)
         store.save(self.state, self.state_path)
         return Outcome(True, f"snapshot {slug}", wrote)
 

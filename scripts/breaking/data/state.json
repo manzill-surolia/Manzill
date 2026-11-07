@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-07T20:29:22.014182+00:00",
-  "feed_hash": "a4449292e128fe4c",
+  "checked_at": "2026-11-07T20:51:08.098025+00:00",
+  "feed_hash": "36dee0010a8a06a2",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 624,
+      "ok": 625,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 678,
+      "ok": 679,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 678,
+      "ok": 679,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 678,
+      "ok": 679,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 624,
+      "ok": 625,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 620,
+      "ok": 621,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 624,
+      "ok": 625,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-07T20:29:22.014737+00:00",
+      "last_ok": "2026-11-07T20:51:08.098413+00:00",
       "note": "",
-      "ok": 929,
+      "ok": 930,
       "streak": 0
     },
     "zee-raj": {
@@ -495,6 +495,37 @@
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-07T20:51:08.098025+00:00",
+      "calls": 4,
+      "lead": "राजस्थान हाईकोर्ट ने निलंबित ASP मुकेश सोनी की दो करोड़ घूसकांड में जमानत खारिज कर दी",
+      "lead_id": "43dd2501406b",
+      "outcome": "kept",
+      "reason": "only 2 sourced facts survived",
+      "rejections": [
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "writer"
+        },
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "fixer"
+        }
+      ],
+      "seconds": 144,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 4.2,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "जयपुर: पुलिस ने जबरन कराया CRPF के सब इंस्पेक्टर का अंतिम संस्कार, प्रदर्शनकारियों पर…"
+      ]
+    },
     {
       "at": "2026-11-07T20:29:22.014182+00:00",
       "calls": 8,
@@ -1666,32 +1697,6 @@
       "tried": [
         "अलीगढ़-मथुरा मार्ग पर राजस्थान रोडवेज की बस ने बाइक में मारी टक्कर, एक की मौत"
       ]
-    },
-    {
-      "at": "2026-11-01T19:11:44.200819+00:00",
-      "calls": 4,
-      "lead": "राजस्थान एसीबी ने शिखर अग्रवाल के विला सौदे की जांच का आदेश जारी, प्रक्रिया में सरकारी…",
-      "lead_id": "1fc7d4f724f4",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “सरकार और एसीबी के बीच जांच की स्वतंत्रता को लेकर गहलोत और डोटासरा ने दबाव के आरोप दोहराए, जबकि जेडीए पर रिसॉर्ट केस में…”",
-          "sentence": "सरकार और एसीबी के बीच जांच की स्वतंत्रता को लेकर गहलोत और डोटासरा ने दबाव के आरोप दोहराए, जबकि जेडीए पर रिसॉर्ट केस में प्रशासनिक चूक के सवाल भी उठे।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 171,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 4.7,
-        "why": "no AI verdict — code check: 1 new report(s) re-tell what is already published (novelty 0.17)"
-      },
-      "tried": [
-        "Delhi News: राजस्थान : एसीबी ने शुरू की आईएएस अग्रवाल की जांच"
-      ]
     }
   ],
   "schema": 1,
@@ -2231,6 +2236,7 @@
     "2641f4f4198b": "2026-11-06T09:18:50.785032+00:00",
     "2643a9dc421d": "2026-11-03T18:39:46.689035+00:00",
     "2643bbe4ac24": "2026-11-06T17:27:34.585142+00:00",
+    "2657d30bfc4a": "2026-11-07T20:51:08.098025+00:00",
     "265aed6a1fe0": "2026-11-05T15:47:44.092713+00:00",
     "26628e542b24": "2026-11-06T11:27:29.219496+00:00",
     "26649484e438": "2026-11-03T06:41:03.519693+00:00",
@@ -3582,6 +3588,7 @@
     "8e52bf127da7": "2026-11-07T09:59:02.228750+00:00",
     "8e5613ae4568": "2026-11-01T15:03:15.861582+00:00",
     "8e77fec4b8ac": "2026-11-06T09:18:50.785032+00:00",
+    "8e85b65424ba": "2026-11-07T20:51:08.098025+00:00",
     "8e868a2c63dc": "2026-11-01T19:11:44.200819+00:00",
     "8e8b7ccde0cf": "2026-11-06T02:48:42.874502+00:00",
     "8e9ca0cf7068": "2026-11-06T09:18:50.785032+00:00",

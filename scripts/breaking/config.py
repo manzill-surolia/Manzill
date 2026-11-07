@@ -347,6 +347,12 @@ RELATED_FALLBACK = 3
 # cannot tell two ACB arrests apart, since their headlines share a formula.
 RELATED_SAME_STORY_DAYS = 3
 
+# The footer sitemap lists one month's days, only its newest SITEMAP_DAYS of them
+# ("सितंबर 2026 — 30 · 29 · 28 · 27 · 26 · 25 · 24"); every other day is reached
+# through the archive link. news.manzill.com's footer uses the same cap
+# (DAY_LINKS_MAX in its scripts/gen-daily.js), so the two stay consistent.
+SITEMAP_DAYS = 7
+
 # Auto-refresh on the live page only. The frozen archive pages never carry it.
 LIVE_REFRESH_SECONDS = 900
 

@@ -12,11 +12,12 @@ import json
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from html import unescape
 from pathlib import Path
 
 from . import (agents, cluster as clustering, config, contract, feeds,
-               groqclient, newsrepetitioncheck, ogcard, prompts, render, score,
-               store, syndicate, tools, trendingnewscheck, validate)
+               groqclient, newsrepetitioncheck, ogcard, prompts, related, render,
+               score, store, syndicate, tools, trendingnewscheck, validate)
 from .hindi import is_hindi_only, timeline_label
 from .util import iso, now_utc, parse_iso, truncate
 
@@ -111,6 +112,32 @@ class Runner:
             path.write_text(updated, encoding="utf-8")
             if "breaking/index.html" not in wrote:
                 wrote.append("breaking/index.html")
+
+    def refresh_dated_pages(self, wrote: list[str]) -> None:
+        """Bring every dated page's संबंधित खबरें and sitemap up to date.
+
+        A dated page links to related days on both sides of it, so a follow-up
+        published today belongs on the page of the case it follows; and its
+        sitemap lists its own month, which fills in day by day. Only those two
+        anchored blocks are rewritten (render.refresh_page_blocks), and only
+        pages whose blocks actually changed are written, so a quiet day touches
+        nothing. Each page is read as its own lead: its headline and its meta
+        description, the same text the live page compares with.
+        """
+        days = syndicate.scan_archive(self.path("breaking"))
+        for day in days:
+            path = self.path("breaking", *day.slug.split("/"), "index.html")
+            html = path.read_text(encoding="utf-8", errors="replace")
+            cards = related.pick({"headline": unescape(day.headline),
+                                  "analysis": unescape(day.description)},
+                                 days, page_slug=day.slug)
+            updated = render.refresh_page_blocks(html, related_cards=cards,
+                                                 days=days, month_of=day.slug)
+            if updated is None:
+                self.log(f"  breaking/{day.slug}: no </main> or <footer> — left as it is")
+            elif updated != html:
+                path.write_text(updated, encoding="utf-8")
+                wrote.append(f"breaking/{day.slug}/index.html")
 
     # ------------------------------------------------------------------ feeds
     def gather(self) -> tuple[list[feeds.Item], dict]:
@@ -989,7 +1016,9 @@ class Runner:
         self.state["last_snapshot_date"] = ist_today.strftime("%Y-%m-%d")
         self.emit_feeds(wrote)
         wrote.extend(self.build_archive_index())
-        # Today's page now exists, so the live page's sitemap can link it.
+        # Today's page now exists: link it from the other dated pages it is
+        # related to, from its month's sitemaps, and from the live page.
+        self.refresh_dated_pages(wrote)
         self.refresh_live_sitemap(wrote)
         store.save(self.state, self.state_path)
         return Outcome(True, f"snapshot {slug}", wrote)

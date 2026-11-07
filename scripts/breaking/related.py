@@ -1,4 +1,4 @@
-"""संबंधित खबरें: past /breaking pages on the same subject as this page's lead.
+"""संबंधित खबरें: other /breaking pages on the same subject as this page's lead.
 
 A corruption lead should point at the earlier corruption days, a custodial death
 at the earlier custodial deaths. "Same subject" is measured the way the rest of
@@ -23,7 +23,9 @@ allowed to block the whole page from publishing.
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import timedelta
+from html import unescape
 
 from . import config
 from .cluster import MERGE_THRESHOLD, similarity
@@ -48,16 +50,29 @@ def pick(lead: dict | None, days, *, page_slug: str = "",
          limit: int = config.RELATED_LIMIT) -> list[dict]:
     """Up to `limit` past pages related to `lead`, most related first.
 
-    `page_slug` ("YYYY/MM/DD") is the dated page being rendered: it is never its
-    own related page, and the days after it are left out too, so a snapshot only
-    ever links backwards in time. Empty for the live page. Returns card dicts for
+    `page_slug` ("YYYY/MM/DD") is the dated page being rendered, which is never
+    its own related page; empty for the live page. A dated page links both
+    ways: to earlier days, and to later ones such as a follow-up on the same
+    case, which the daily job adds as they are published. Returns card dicts for
     render.related_html.
     """
     lead = lead or {}
     headline = (lead.get("headline") or "").strip()
     if not headline or not days:
         return []
-    words, beat = _profile(headline, truncate(lead.get("analysis") or "", 200))
+    # A description that several pages share word for word is template text,
+    # not a summary: the pages published before this generator all carry the
+    # same "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें…" line, and counting it as
+    # vocabulary made every one of them "related" to every other.
+    seen = Counter(normalize(unescape(day_field(day, "description") or ""))
+                   for day in days)
+    boilerplate = {text for text, n in seen.items() if text and n > 1}
+
+    def summary(text: str) -> str:
+        return "" if normalize(text) in boilerplate else text
+
+    words, beat = _profile(headline,
+                           summary(truncate(lead.get("analysis") or "", 200)))
     if not words:
         return []
     own = normalize(headline)
@@ -65,11 +80,11 @@ def pick(lead: dict | None, days, *, page_slug: str = "",
     scored: list[tuple[float, float, dict, set[str]]] = []
     for day in days:
         slug = day_field(day, "slug") or ""
-        title = (day_field(day, "headline") or "").strip()
+        # Read off a published page, so HTML entities are still escaped.
+        title = unescape(day_field(day, "headline") or "").strip()
         date = day_field(day, "date")
         url = day_field(day, "url") or f"{config.SITE}/breaking/{slug}"
-        # Slugs are zero-padded YYYY/MM/DD, so string order is date order.
-        if not title or (page_slug and slug >= page_slug):
+        if not title or slug == page_slug:
             continue
         # The same story frozen on an earlier day under the same headline is the
         # page itself, not a related one.
@@ -77,7 +92,8 @@ def pick(lead: dict | None, days, *, page_slug: str = "",
             continue
         if has_latin(title):
             continue
-        their_words, their_beat = _profile(title, day_field(day, "description") or "")
+        their_words, their_beat = _profile(
+            title, summary(unescape(day_field(day, "description") or "")))
         score = similarity(words, their_words)
         if beat and beat == their_beat:
             score += config.RELATED_BEAT_BONUS

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-07T02:45:11.222906+00:00",
+  "checked_at": "2026-11-07T03:11:39.269906+00:00",
   "feed_hash": "b6cb06bb4cd54f6c",
   "feed_health": {
     "abp-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-assembly": {
       "disabled_until": null,
-      "fail": 6,
+      "fail": 7,
       "last_ok": "2026-11-07T02:45:11.223219+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 671,
-      "streak": 0
+      "streak": 1
     },
     "hi-broad": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 9,
+      "fail": 10,
       "last_ok": "2026-11-07T02:45:11.223219+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 922,
-      "streak": 0
+      "streak": 1
     },
     "hi-court": {
       "disabled_until": null,
@@ -164,19 +164,19 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 9,
+      "fail": 10,
       "last_ok": "2026-11-07T02:45:11.223219+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 922,
-      "streak": 0
+      "streak": 1
     },
     "hi-opposition": {
       "disabled_until": null,
-      "fail": 6,
+      "fail": 7,
       "last_ok": "2026-11-07T02:45:11.223219+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 671,
-      "streak": 0
+      "streak": 1
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -196,11 +196,11 @@
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 9,
+      "fail": 10,
       "last_ok": "2026-11-07T02:45:11.223219+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 922,
-      "streak": 0
+      "streak": 1
     },
     "hi-rajasthan": {
       "disabled_until": null,
@@ -458,6 +458,18 @@
   ],
   "render_version": "4",
   "run_log": [
+    {
+      "at": "2026-11-07T03:11:39.269906+00:00",
+      "calls": 0,
+      "lead": "जिला स्वास्थ्य विभाग ने केसर स्वीट्स पर कार्रवाई के बाद भी लाइसेंसधारी मिठाइयों को बेचना…",
+      "lead_id": "6cdb497eefb2",
+      "outcome": "kept",
+      "reason": "every core feed failed",
+      "rejections": [],
+      "seconds": 130,
+      "trend": null,
+      "tried": []
+    },
     {
       "at": "2026-11-07T02:45:11.222906+00:00",
       "calls": 4,
@@ -1600,26 +1612,6 @@
       },
       "tried": [
         "Rajasthan IPS officer removed after ACB probe ordered against IAS husband"
-      ]
-    },
-    {
-      "at": "2026-10-31T20:17:33.618693+00:00",
-      "calls": 3,
-      "lead": "जयपुर जे.डी.ए. पर शिखर अग्रवाल रिसॉर्ट केस में प्रशासनिक लापरवाही के सवाल",
-      "lead_id": "dcf4adbaab1c",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 95,
-      "trend": {
-        "ai": false,
-        "code": true,
-        "final": false,
-        "hours_led": 10.3,
-        "why": "AI said not trending; code disagrees (new development: कोर्ट, हाईकोर्ट) — AI stands"
-      },
-      "tried": [
-        "Jaipur JDA Faces Questions After Shikhar Agrawal Resort Case"
       ]
     }
   ],

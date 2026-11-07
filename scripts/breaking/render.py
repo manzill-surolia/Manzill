@@ -278,12 +278,16 @@ SITEMAP_RE = re.compile(r"<!--SITEMAP-->.*?<!--/SITEMAP-->", re.S)
 
 
 def sitemap_html(days, *, current: dict | None = None) -> str:
-    """Links to every /breaking page: the live page, the archive, each dated day.
+    """The footer sitemap: the live page, the archive, and this month's days.
 
-    Days are grouped by month, newest first, one line per month with the day
-    numbers as links. `current` ({slug, headline, date}) is a snapshot being
-    written right now, so a frozen page lists itself even though it is not on
-    disk yet. The RSS link closes the block.
+    Only the newest month is listed, one link per day; every earlier day is one
+    click away through the archive link, so the footer stays a single short
+    line instead of a wall of dates that grows every day. "This month" is the
+    month of the newest dated page, so on the 1st, before noon's snapshot, it
+    still shows the month just ended rather than an empty line. `current`
+    ({slug, headline, date}) is a snapshot being written right now, so a frozen
+    page lists itself even though it is not on disk yet. The RSS link closes
+    the block.
 
     Lives inside <footer>, where `footer a` already styles links: style.css is a
     byte-for-byte contract with every published page, so no new rules.
@@ -296,28 +300,28 @@ def sitemap_html(days, *, current: dict | None = None) -> str:
             continue
         entries[slug] = (date, related.day_field(day, "headline") or "")
 
-    months: list[tuple[str, list[str]]] = []
+    month_label = ""
+    links: list[str] = []
     for slug, (date, headline) in sorted(entries.items(),
                                          key=lambda kv: kv[0], reverse=True):
         ist = to_ist(date)
         label = f"{HINDI_MONTHS[ist.month - 1]} {ist.year}"
-        if not months or months[-1][0] != label:
-            months.append((label, []))
+        if month_label and label != month_label:
+            break
+        month_label = label
         name = hindi_date(date)
         tip = f"{name} — {headline}" if headline else name
-        months[-1][1].append(
-            f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
-            f'title="{esc(tip)}">{ist.day}</a>')
+        links.append(f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
+                     f'title="{esc(tip)}">{ist.day}</a>')
 
     lines = [
         '<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप">',
-        '        <div class="section-head"><h2>साइट मैप</h2>'
-        f'<span class="count">{len(entries) + 2} पन्ने</span></div>',
+        '        <div class="section-head"><h2>साइट मैप</h2></div>',
         '        <p><a href="/breaking">लाइव ब्रेकिंग न्यूज़</a> &middot; '
         '<a href="/breaking/archive">पुरालेख — सभी दिन</a></p>',
     ]
-    for label, links in months:
-        lines.append(f"        <p><strong>{esc(label)}</strong> &mdash; "
+    if links:
+        lines.append(f"        <p><strong>{esc(month_label)}</strong> &mdash; "
                      + " &middot; ".join(links) + "</p>")
     lines.append('        <p>ताज़ा खबरें सीधे पाने के लिए: '
                  '<a href="/breaking/rss.xml">आरएसएस फ़ीड</a></p>')

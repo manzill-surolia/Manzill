@@ -170,22 +170,37 @@ class SitemapTest(unittest.TestCase):
     def footer(self, html: str) -> str:
         return html.split("<footer>", 1)[1]
 
-    def test_every_breaking_page_is_linked(self):
-        html = render.render_page(self.state, mode="live", days=ALL)
-        footer = self.footer(html)
+    def test_this_months_days_are_linked(self):
+        footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
         self.assertIn(">साइट मैप<", footer)
         self.assertIn('href="/breaking"', footer)
         self.assertIn('href="/breaking/archive"', footer)
-        for entry in ALL:
-            self.assertIn(f'href="/breaking/{entry.slug}"', footer)
+        # LATER (1 Nov) is the newest page, so November is "this month".
+        self.assertIn(f'href="/breaking/{LATER.slug}"', footer)
 
-    def test_days_are_grouped_by_month_newest_first(self):
+    def test_only_the_newest_month_is_listed(self):
+        # Every earlier day is reached through the archive link instead, so
+        # the footer stays one short line however long the archive grows.
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
-        months = re.findall(r"<p><strong>(.*?)</strong>", footer)
-        self.assertEqual(months, ["नवंबर 2026", "अक्टूबर 2026", "सितंबर 2026"])
-        october = re.search(r"<strong>अक्टूबर 2026</strong>(.*?)</p>", footer).group(1)
-        days = re.findall(r'href="/breaking/2026/10/(\d\d)"', october)
-        self.assertEqual(days, ["05", "02", "01"])
+        self.assertEqual(re.findall(r"<p><strong>(.*?)</strong>", footer),
+                         ["नवंबर 2026"])
+        for entry in ALL:
+            if entry is not LATER:
+                self.assertNotIn(f'href="/breaking/{entry.slug}"', footer)
+
+    def test_a_month_lists_its_days_newest_first(self):
+        october = [d for d in ALL if d.slug.startswith("2026/10/")]
+        footer = self.footer(render.render_page(self.state, mode="live",
+                                                days=ALL[1:]))
+        self.assertEqual(re.findall(r"<p><strong>(.*?)</strong>", footer),
+                         ["अक्टूबर 2026"])
+        self.assertEqual(re.findall(r'href="/breaking/2026/10/(\d\d)"', footer),
+                         sorted((d.slug[-2:] for d in october), reverse=True))
+
+    def test_the_count_of_all_pages_is_gone(self):
+        footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
+        block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
+        self.assertNotIn("पन्ने", block)
 
     def test_the_rss_link_closes_the_sitemap(self):
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))

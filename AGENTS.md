@@ -111,9 +111,10 @@ back into the repo, which Pages then serves) — everything else is hand-authore
     story that led several days in a row is shown once: same-story overlap counts only within
     `RELATED_SAME_STORY_DAYS`, because ACB headlines share a formula and overlap alone merges
     different cases. These are internal links, so they are not `nofollow`.
-  - **`साइट मैप`**, in the footer: the live page, the archive, and every dated day grouped by
-    month, followed by the RSS link. It covers `/breaking/*` only, which keeps the page fully
-    Hindi. It sits between `<!--SITEMAP-->` anchors, and `keep_last_page` and the daily snapshot
+  - **`साइट मैप`**, in the footer: the live page, the archive, and the current month's dated
+    days (the month of the newest snapshot), followed by the RSS link. Earlier months are reached
+    through the archive link, so the footer stays one short line. It covers `/breaking/*` only,
+    which keeps the page fully Hindi. It sits between `<!--SITEMAP-->` anchors, and `keep_last_page` and the daily snapshot
     rewrite just that block (`render.refresh_sitemap`), so the live page lists a new day without
     re-rendering the story.
 - **Tune the news, not the code:** feed queries and outlet URLs live in

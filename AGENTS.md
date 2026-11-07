@@ -249,3 +249,14 @@ Note that most dev sandboxes cannot reach `news.google.com` or `api.groq.com` at
 why the offline path exists and why the network path is proven with a `workflow_dispatch` run
 (`dry_run: true` builds against the real feeds and real Groq, commits nothing, and uploads the
 page as an artifact).
+
+## PR workflow (owner's standing instruction)
+
+The repo owner has asked Claude to **merge its own PRs without waiting for approval** — in this
+repo and in every other repo of theirs (e.g. `manzill-surolia/News`). After pushing a change:
+open the PR, run the checks above (the breaking-news unit tests, `check_breaking_page.py --all`,
+an idempotent `build_breaking_archive.py --refresh-pages` re-run when pages were regenerated, a
+Playwright look at the affected pages), confirm the PR is mergeable (no conflicts) and CI is
+green, mark it ready for review and merge it with a **merge commit** (the repo's existing
+convention). If something is red or conflicted, fix it first — never merge a broken or
+conflicting PR. A change spanning repos gets one PR per repo, each merged after its own checks.

@@ -41,6 +41,18 @@ class ArchiveDay:
                 "url": self.url}
 
 
+def snapshot_date(slug: str) -> datetime | None:
+    """12:00 IST on the day a "YYYY/MM/DD" slug names, or None if it names none."""
+    if not _SLUG_RE.match(slug or ""):
+        return None
+    try:
+        year, month, day = (int(p) for p in slug.split("/"))
+        return datetime.combine(datetime(year, month, day), SNAPSHOT_HOUR,
+                                tzinfo=config.IST)
+    except ValueError:
+        return None
+
+
 def scan_archive(root=None) -> list[ArchiveDay]:
     """Every breaking/YYYY/MM/DD/index.html on disk, newest first."""
     root = root or config.BREAKING_DIR
@@ -50,13 +62,8 @@ def scan_archive(root=None) -> list[ArchiveDay]:
 
     for path in sorted(root.glob("*/*/*/index.html")):
         slug = "/".join(path.parent.relative_to(root).parts)
-        if not _SLUG_RE.match(slug):
-            continue
-        try:
-            year, month, day = (int(p) for p in slug.split("/"))
-            stamp = datetime.combine(datetime(year, month, day), SNAPSHOT_HOUR,
-                                     tzinfo=config.IST)
-        except ValueError:
+        stamp = snapshot_date(slug)
+        if stamp is None:
             continue
 
         # errors="replace": one of the pre-existing frozen pages contains a

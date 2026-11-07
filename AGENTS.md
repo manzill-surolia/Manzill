@@ -23,7 +23,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
 | `breaking/` | `/breaking` | **Live Hindi Jaipur accountability news**, regenerated hourly by `scripts/breaking/`. Holds the generated `index.html`, `archive/index.html`, `rss.xml`, `news-sitemap.xml`, `og.png`, `favicon.svg`, `icon-512.png`, and the dated snapshots under `breaking/2026/`. Groq API keys live in Settings → Secrets. |
-| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
+| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`, `related.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
 | `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
@@ -98,6 +98,24 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 - **`scripts/breaking/templates/style.css` is a contract.** It is the stylesheet the section
   structure was written against, and a unit test asserts every rendered page carries it
   byte-for-byte. Change it only together with the markup that depends on it.
+  In practice it is frozen: every committed snapshot carries it, and `check_breaking_page.py
+  --all` holds each one to the current file, so a new rule would fail ~100 published pages. New
+  sections reuse existing classes instead (the footer sitemap leans on `footer a` for its link
+  colour).
+- **The bottom of every generated `/breaking` page** carries two things after `यह भी ब्रेकिंग`:
+  - **`संबंधित खबरें`**: up to `RELATED_LIMIT` past dated pages on the same subject as the lead,
+    picked by `related.pick`. The score is headline + description vocabulary overlap
+    (`cluster.similarity`) plus a bonus when `score.beat_for` puts both on the same beat, so a
+    bribery lead finds the earlier ACB days. A snapshot links only to days before it, a headline
+    with Latin is skipped (it would trip the publish-time Hindi guard in the `<h3>`), and one
+    story that led several days in a row is shown once: same-story overlap counts only within
+    `RELATED_SAME_STORY_DAYS`, because ACB headlines share a formula and overlap alone merges
+    different cases. These are internal links, so they are not `nofollow`.
+  - **`साइट मैप`**, in the footer: the live page, the archive, and every dated day grouped by
+    month, followed by the RSS link. It covers `/breaking/*` only, which keeps the page fully
+    Hindi. It sits between `<!--SITEMAP-->` anchors, and `keep_last_page` and the daily snapshot
+    rewrite just that block (`render.refresh_sitemap`), so the live page lists a new day without
+    re-rendering the story.
 - **Tune the news, not the code:** feed queries and outlet URLs live in
   `scripts/breaking/data/feeds.json`. Outlets are tier `probe` until verified — run
   `python scripts/build_breaking.py --probe-feeds` from a `workflow_dispatch` (a runner has real

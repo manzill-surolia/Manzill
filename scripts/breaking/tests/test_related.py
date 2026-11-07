@@ -14,10 +14,26 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from breaking import config, contract, pipeline, related, render, syndicate
+from unittest import mock
+
+from breaking import config, contract, pipeline, related, render, syndicate, topics
 from breaking.syndicate import ArchiveDay
 
 from . import support
+
+# The fixtures below reuse real dates (2026/10/01, …), and the real hand labels
+# in data/topics.json would decide their topics. These tests are about the
+# picking rules, so every fixture is classified from its own text instead; the
+# hand labels have their own tests in test_topics.py.
+_NO_LABELS = mock.patch.object(topics, "labels", lambda: {})
+
+
+def setUpModule():
+    _NO_LABELS.start()
+
+
+def tearDownModule():
+    _NO_LABELS.stop()
 
 LEAD = {
     "headline": "एसीबी ने नगर निगम के अधिकारी को रिश्वत लेते रंगे हाथ गिरफ्तार किया",
@@ -58,82 +74,124 @@ def urls(cards: list[dict]) -> list[str]:
     return [c["url"] for c in cards]
 
 
+def picked(*args, **kwargs) -> list[str]:
+    return urls(related.pick(*args, **kwargs)[1])
+
+
 class PickTest(unittest.TestCase):
-    def test_a_bribery_lead_finds_the_earlier_corruption_days(self):
-        picked = urls(related.pick(LEAD, ALL))
-        self.assertTrue({BRIBERY.url, BRIBERY_NEXT_DAY.url} & set(picked))
-        self.assertIn(SCAM.url, picked)
-        self.assertNotIn(WATERLOGGING.url, picked)
-        self.assertNotIn(ASSEMBLY.url, picked)
+    def test_a_bribery_lead_finds_the_other_corruption_days(self):
+        topic, cards = related.pick(LEAD, ALL)
+        self.assertEqual(topic, "corruption")
+        found = urls(cards)
+        self.assertTrue({BRIBERY.url, BRIBERY_NEXT_DAY.url} & set(found))
+        self.assertIn(SCAM.url, found)
+        self.assertNotIn(WATERLOGGING.url, found)
+        self.assertNotIn(ASSEMBLY.url, found)
+
+    def test_only_the_same_topic_counts_however_many_words_are_shared(self):
+        # A hospital death and a school canteen death share "मौत" and
+        # "लापरवाही"; under the old beat rule both were "negligence".
+        hospital = {"headline": "सरकारी अस्पताल में प्रसूता की मौत, लापरवाही का आरोप",
+                    "analysis": ""}
+        canteen = day("2026/08/14", "स्कूल के कैंटीन में छात्र की मौत, लापरवाही का आरोप")
+        maternal = day("2026/08/10", "अस्पताल में प्रसूति के बाद माँ की मृत्यु")
+        topic, cards = related.pick(hospital, [canteen, maternal])
+        self.assertEqual(topic, "health")
+        self.assertEqual(urls(cards), [maternal.url])
 
     def test_the_closest_story_comes_first(self):
-        picked = urls(related.pick(LEAD, [SCAM, BRIBERY]))
-        self.assertEqual(picked, [BRIBERY.url, SCAM.url])
+        self.assertEqual(picked(LEAD, [SCAM, BRIBERY]), [BRIBERY.url, SCAM.url])
 
     def test_a_story_that_led_two_days_is_linked_once(self):
-        picked = urls(related.pick(LEAD, ALL))
-        self.assertEqual(len({BRIBERY.url, BRIBERY_NEXT_DAY.url} & set(picked)), 1)
+        self.assertEqual(len({BRIBERY.url, BRIBERY_NEXT_DAY.url}
+                             & set(picked(LEAD, ALL))), 1)
 
     def test_two_different_arrests_with_the_same_formula_are_both_linked(self):
         # ACB headlines share "रिश्वत लेते रंगे हाथ गिरफ्तार"; a month apart,
         # they are two cases, not one story told twice.
-        picked = urls(related.pick(LEAD, [BRIBERY, LATER]))
-        self.assertEqual(sorted(picked), sorted([BRIBERY.url, LATER.url]))
+        self.assertEqual(sorted(picked(LEAD, [BRIBERY, LATER])),
+                         sorted([BRIBERY.url, LATER.url]))
 
     def test_the_page_never_links_its_own_story_under_the_same_headline(self):
-        self.assertNotIn(SAME_STORY.url, urls(related.pick(LEAD, ALL)))
+        self.assertNotIn(SAME_STORY.url, picked(LEAD, ALL))
 
     def test_a_latin_headline_is_skipped(self):
         # Its title would render in an <h3>, and Latin there blocks publishing.
-        self.assertNotIn(LATIN.url, urls(related.pick(LEAD, ALL)))
+        self.assertNotIn(LATIN.url, picked(LEAD, ALL))
 
     def test_a_dated_page_links_both_ways_but_never_itself(self):
-        picked = urls(related.pick(LEAD, ALL, page_slug="2026/10/02"))
-        self.assertNotIn(BRIBERY_NEXT_DAY.url, picked)   # itself
-        self.assertIn(LATER.url, picked)                 # a later case
-        self.assertIn(BRIBERY.url, picked)               # an earlier one
+        found = picked(LEAD, ALL, page_slug="2026/10/02")
+        self.assertNotIn(BRIBERY_NEXT_DAY.url, found)   # itself
+        self.assertIn(LATER.url, found)                 # a later case
+        self.assertIn(BRIBERY.url, found)               # an earlier one
 
     def test_a_description_shared_by_several_pages_is_ignored(self):
         # The pre-generator pages all carry one template description; it must
-        # not make unrelated stories look alike.
+        # not decide a topic or make unrelated stories look alike.
         template = "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में। दिन की प्रमुख खबर।"
         roof = day("2026/07/25", "वन विभाग की इमारत की छत गिरने से 11 घायल", template)
         metro = day("2026/07/26", "मेट्रो फेज-2 का निर्माण शुरू, लागत बढ़ी", template)
         lead = {"headline": "राजसमंद में डॉक्टर पर रिश्वत का मामला, एसीबी ने पकड़ा",
                 "analysis": template}
-        picked = urls(related.pick(lead, [roof, metro, BRIBERY]))
-        self.assertEqual(picked, [BRIBERY.url])
+        self.assertEqual(picked(lead, [roof, metro, BRIBERY]), [BRIBERY.url])
 
     def test_entities_from_a_published_page_are_read_as_text(self):
         quoted = day("2026/10/03", "एसीबी का &quot;ट्रैप&quot;: पटवारी रिश्वत लेते "
                                    "रंगे हाथ गिरफ्तार", BRIBERY.description)
-        card = related.pick(LEAD, [quoted])[0]
-        self.assertIn('"ट्रैप"', card["title"])
-        html = render.related_html([card])
+        topic, cards = related.pick(LEAD, [quoted])
+        self.assertIn('"ट्रैप"', cards[0]["title"])
+        html = render.related_html(cards, topic)
         self.assertIn("&quot;ट्रैप&quot;", html)
         self.assertNotIn("&amp;quot;", html)
 
     def test_the_live_page_may_link_any_day(self):
-        self.assertIn(LATER.url, urls(related.pick(LEAD, ALL)))
+        self.assertIn(LATER.url, picked(LEAD, ALL))
 
     def test_the_limit_is_respected(self):
-        self.assertLessEqual(len(related.pick(LEAD, ALL, limit=1)), 1)
+        self.assertLessEqual(len(picked(LEAD, ALL, limit=1)), 1)
 
-    def test_nothing_related_means_nothing_picked(self):
-        self.assertEqual(related.pick(LEAD, [WATERLOGGING, ASSEMBLY]), [])
+    def test_no_day_on_the_topic_falls_back_to_the_latest_days(self):
+        topic, cards = related.pick(LEAD, [ASSEMBLY, WATERLOGGING])
+        self.assertIsNone(topic)
+        self.assertEqual(urls(cards), [WATERLOGGING.url, ASSEMBLY.url])  # newest first
+
+    def test_the_fallback_is_capped(self):
+        stories = ["मेट्रो फेज-2 का काम शुरू", "बिजली कटौती से गांव परेशान",
+                   "फ्लाइट छह घंटे लेट", "जेडीए ने अतिक्रमण हटाया",
+                   "पानी की पाइपलाइन फटी", "रोडवेज बस स्टॉप बंद", "सड़क धंसी"]
+        unrelated = [day(f"2026/08/{n:02d}", story)
+                     for n, story in enumerate(stories, start=1)]
+        topic, cards = related.pick(LEAD, unrelated)
+        self.assertIsNone(topic)
+        self.assertEqual(len(cards), config.RELATED_FALLBACK)
 
     def test_no_lead_or_no_archive_picks_nothing(self):
-        self.assertEqual(related.pick({}, ALL), [])
-        self.assertEqual(related.pick(LEAD, []), [])
+        self.assertEqual(related.pick({}, ALL), (None, []))
+        self.assertEqual(related.pick(LEAD, []), (None, []))
 
     def test_days_given_as_dicts_work_too(self):
         self.assertEqual(related.pick(LEAD, [d.as_dict() for d in ALL]),
                          related.pick(LEAD, ALL))
 
     def test_cards_carry_a_hindi_date(self):
-        card = related.pick(LEAD, [BRIBERY])[0]
+        card = related.pick(LEAD, [BRIBERY])[1][0]
         self.assertEqual(card["title"], BRIBERY.headline)
         self.assertIn("अक्टूबर", card["when"])
+
+    def test_a_hand_label_overrides_the_classifier(self):
+        with mock.patch.object(topics, "labels",
+                               lambda: {WATERLOGGING.slug: "corruption"}):
+            self.assertIn(WATERLOGGING.url, picked(LEAD, ALL))
+
+    def test_a_dated_page_takes_its_own_hand_label(self):
+        # Labelled civic, the bribery page's related days are the civic ones.
+        with mock.patch.object(topics, "labels", lambda: {
+                BRIBERY.slug: "civic", WATERLOGGING.slug: "civic"}):
+            topic, cards = related.pick(
+                {"headline": BRIBERY.headline, "analysis": BRIBERY.description},
+                ALL, page_slug=BRIBERY.slug)
+        self.assertEqual(topic, "civic")
+        self.assertEqual(urls(cards), [WATERLOGGING.url])
 
 
 class RenderRelatedTest(unittest.TestCase):
@@ -141,13 +199,18 @@ class RenderRelatedTest(unittest.TestCase):
         self.state = support.sample_state()
         self.state["lead"].update(LEAD)
 
-    def test_the_section_is_on_both_pages(self):
+    def section(self, html: str) -> str:
+        return re.search(r"<!--RELATED-->(.*?)<!--/RELATED-->", html, re.S).group(1)
+
+    def test_the_section_is_on_both_pages_with_its_topic(self):
         for mode, slug in (("live", ""), ("archive", "2026/10/20")):
             with self.subTest(mode=mode):
                 html = render.render_page(self.state, mode=mode, slug=slug, days=ALL)
-                self.assertIn(">संबंधित खबरें<", html)
+                section = self.section(html)
+                self.assertIn("<h2>संबंधित खबरें</h2>", section)
+                self.assertIn('<span class="count">भ्रष्टाचार</span>', section)
                 # One of the two days of the same bribery case, whichever ranks.
-                self.assertTrue(BRIBERY.url in html or BRIBERY_NEXT_DAY.url in html)
+                self.assertTrue(BRIBERY.url in section or BRIBERY_NEXT_DAY.url in section)
 
     def test_related_links_are_followed(self):
         html = render.render_page(self.state, mode="live", days=ALL)
@@ -159,10 +222,18 @@ class RenderRelatedTest(unittest.TestCase):
         html = render.render_page(self.state, mode="live", days=ALL)
         self.assertIn('rel="nofollow noopener"', html)
 
-    def test_an_empty_section_points_at_the_archive(self):
+    def test_no_day_on_the_topic_shows_more_news_not_related_news(self):
         html = render.render_page(self.state, mode="live",
                                   days=[WATERLOGGING, ASSEMBLY])
-        section = html.split(">संबंधित खबरें<", 1)[1].split("</section>", 1)[0]
+        section = self.section(html)
+        self.assertIn("<h2>और खबरें</h2>", section)
+        self.assertNotIn("संबंधित खबरें", section)
+        self.assertNotIn("empty-note", section)
+        self.assertIn(WATERLOGGING.url, section)
+
+    def test_the_empty_note_is_left_for_an_archive_with_no_other_page(self):
+        html = render.render_page(self.state, mode="live", days=[SAME_STORY])
+        section = self.section(html)
         self.assertIn("empty-note", section)
         self.assertIn('href="/breaking/archive"', section)
 
@@ -292,9 +363,10 @@ class DatedPageBlocksTest(unittest.TestCase):
             encoding="utf-8", errors="replace")
 
     def refresh(self, html: str, slug: str, days=ALL) -> str:
-        return render.refresh_page_blocks(
-            html, related_cards=related.pick(LEAD, days, page_slug=slug),
-            days=days, month_of=slug)
+        topic, cards = related.pick(LEAD, days, page_slug=slug)
+        return render.refresh_page_blocks(html, related_cards=cards,
+                                          related_topic=topic, days=days,
+                                          month_of=slug)
 
     def test_a_published_page_gains_both_blocks_and_keeps_the_rest(self):
         before = self.page("2026/10/08")
@@ -377,7 +449,7 @@ class PipelineSitemapTest(unittest.TestCase):
             runner.state["render_version"] = "an older template"
             runner.keep_last_page("test")
             html = live.read_text(encoding="utf-8")
-            self.assertIn(">संबंधित खबरें<", html)
+            self.assertIn("<!--RELATED-->", html)
             self.assertIn('href="/breaking/2026/10/01"', html)
             self.assertEqual(runner.state["render_version"], config.RENDER_VERSION)
 

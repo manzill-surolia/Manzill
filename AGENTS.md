@@ -57,8 +57,10 @@ back into the repo, which Pages then serves) — everything else is hand-authore
     consecutive runs while a protest march sat in `यह भी ब्रेकिंग`.
   - `scripts/build_breaking_archive.py` → `.github/workflows/breaking-archive.yml`
     (`30 6 * * *` = **12:00 IST**). Freezes the live page as `breaking/YYYY/MM/DD/index.html`,
-    rebuilds `breaking/archive/`, the feeds and the root sitemap. It runs `build_sitemap.py`
-    itself because its own `GITHUB_TOKEN` commit cannot trigger `sitemap.yml`.
+    rebuilds `breaking/archive/`, the feeds and the root sitemap, and refreshes the
+    `संबंधित खबरें` and sitemap blocks on every dated page (`Runner.refresh_dated_pages`; run it
+    on its own with `--refresh-pages`). It runs `build_sitemap.py` itself because its own
+    `GITHUB_TOKEN` commit cannot trigger `sitemap.yml`.
   - `scripts/build_sitemap.py` → `.github/workflows/sitemap.yml` (push to any `**/index.html`,
     daily cron, or dispatch). Auto-discovers routes (**any folder containing `index.html`**;
     `EXCLUDE_DIRS = {.github, scripts, docs, node_modules}`, `REDIRECT_SLUGS` — retired paths that
@@ -103,27 +105,35 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   sections reuse existing classes instead (the footer sitemap leans on `footer a` for its link
   colour).
 - **The bottom of every generated `/breaking` page** carries two things after `यह भी ब्रेकिंग`:
-  - **`संबंधित खबरें`**: up to `RELATED_LIMIT` past dated pages on the same subject as the lead,
-    picked by `related.pick`. The score is headline + description vocabulary overlap
+  - **`संबंधित खबरें`**: up to `RELATED_LIMIT` other dated pages on the same subject as the
+    lead, picked by `related.pick`. The score is headline + description vocabulary overlap
     (`cluster.similarity`) plus a bonus when `score.beat_for` puts both on the same beat, so a
-    bribery lead finds the earlier ACB days. A snapshot links only to days before it, a headline
-    with Latin is skipped (it would trip the publish-time Hindi guard in the `<h3>`), and one
-    story that led several days in a row is shown once: same-story overlap counts only within
-    `RELATED_SAME_STORY_DAYS`, because ACB headlines share a formula and overlap alone merges
-    different cases. These are internal links, so they are not `nofollow`.
-  - **`साइट मैप`**, in the footer: the live page, the archive, and every dated day grouped by
-    month, followed by the RSS link. It covers `/breaking/*` only, which keeps the page fully
-    Hindi. It sits between `<!--SITEMAP-->` anchors, and `keep_last_page` and the daily snapshot
-    rewrite just that block (`render.refresh_sitemap`), so the live page lists a new day without
-    re-rendering the story.
+    bribery lead finds the other ACB days.
+    - A dated page links both ways, so an old page also points at a later follow-up on the same
+      case; the daily snapshot job adds those as they are published.
+    - A description shared word for word by several pages is ignored as template text (the 13
+      pre-generator pages all carry the same one).
+    - A headline with Latin is skipped (it would trip the publish-time Hindi guard in the `<h3>`).
+    - A story that led several days in a row is shown once: same-story overlap counts only
+      within `RELATED_SAME_STORY_DAYS`, because ACB headlines share a formula and overlap alone
+      merges different cases.
+    - These are internal links, so they are not `nofollow`.
+  - **`साइट मैप`**, in the footer: the live page, the archive, and one month's dated days (on
+    the live page the month of the newest snapshot; on a dated page its own month), followed by
+    the RSS link. Other months are reached through the archive link, so the footer stays one
+    short line. It covers `/breaking/*` only, which keeps the page fully Hindi.
+  - Both blocks sit between anchors (`<!--RELATED-->`, `<!--SITEMAP-->`). `keep_last_page`
+    rewrites the live page's sitemap, and the daily snapshot rewrites both blocks on every dated
+    page (`render.refresh_page_blocks`), writing only pages whose blocks changed.
 - **Tune the news, not the code:** feed queries and outlet URLs live in
   `scripts/breaking/data/feeds.json`. Outlets are tier `probe` until verified — run
   `python scripts/build_breaking.py --probe-feeds` from a `workflow_dispatch` (a runner has real
   internet; most dev sandboxes do not), then promote what answers and delete what does not.
-- **The dated pages under `breaking/2026/` are frozen published snapshots; leave them alone.**
-  They predate this generator and do not satisfy today's page contract, so
-  `check_breaking_page.py` detects them by the absent `<!--CHECKED-->` anchor and holds them to
-  a reduced skeleton check instead.
+- **The dated pages under `breaking/2026/` are frozen published snapshots; leave them alone,**
+  except for the two anchored blocks above, which the daily job maintains on every one of them.
+  Nothing else on a dated page is ever rewritten. The oldest 13 predate this generator and do not
+  satisfy today's page contract, so `check_breaking_page.py` detects them by the absent
+  `<!--CHECKED-->` anchor and holds them to a reduced skeleton check instead.
 - **`/breaking` enters the sitemap by itself.** `build_sitemap.py` skips any page declaring
   `robots: noindex`, so the placeholder stays out and the real page is listed the moment the
   generator first writes one — there is no manual flip to remember.

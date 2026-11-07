@@ -67,6 +67,11 @@ jobs:
             echo "No snapshot was written (no story in state yet) — nothing to validate."
           fi
 
+      - name: Validate every dated page
+        # The snapshot run also refreshes संबंधित खबरें and the sitemap on every
+        # dated page, so all of them are re-checked before anything is committed.
+        run: python scripts/check_breaking_page.py --all
+
       - name: Rebuild the root sitemap
         # Our own commit uses GITHUB_TOKEN, which cannot trigger sitemap.yml's
         # push event, so the new dated page is added here rather than waiting

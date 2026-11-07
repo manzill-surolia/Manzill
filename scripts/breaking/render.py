@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from html import unescape
 
 from . import config, related, syndicate
 from .hindi import HINDI_MONTHS, hindi_date, hindi_datetime, hindi_day_label
@@ -260,15 +261,28 @@ def cards_html(cards: list[dict], *, empty: str) -> str:
     return "\n".join(rows)
 
 
+RELATED_RE = re.compile(r"<!--RELATED-->.*?<!--/RELATED-->", re.S)
+
+
 def related_html(cards: list[dict]) -> str:
-    """संबंधित खबरें: past dated pages of this site, so the links are followed."""
+    """The संबंधित खबरें section, between <!--RELATED--> anchors.
+
+    The cards are dated pages of this site, so the links are followed. The
+    anchors let the daily job rewrite just this section on every dated page as
+    later related days appear (see refresh_page_blocks).
+    """
     rows = [_card(c.get("url", ""), c.get("title", ""), "", "", c.get("when", ""),
                   rel="") for c in cards]
     if not rows:
-        return ('          <p class="empty-note">इस खबर से जुड़े पिछले पन्ने अभी नहीं '
+        rows = ['          <p class="empty-note">इस खबर से जुड़े दूसरे पन्ने अभी नहीं '
                 'मिले। सभी दिनों की खबरें <a href="/breaking/archive">पुरालेख</a> '
-                'में देखें।</p>')
-    return "\n".join(rows)
+                'में देखें।</p>']
+    return ('<!--RELATED--><section class="feed">\n'
+            '        <div class="section-head"><h2>संबंधित खबरें</h2></div>\n'
+            '        <div class="grid-text">\n'
+            + "\n".join(rows) + "\n"
+            "        </div>\n"
+            "      </section><!--/RELATED-->")
 
 
 # --------------------------------------------------------------------------- #
@@ -277,12 +291,18 @@ def related_html(cards: list[dict]) -> str:
 SITEMAP_RE = re.compile(r"<!--SITEMAP-->.*?<!--/SITEMAP-->", re.S)
 
 
-def sitemap_html(days, *, current: dict | None = None) -> str:
-    """Links to every /breaking page: the live page, the archive, each dated day.
+def sitemap_html(days, *, current: dict | None = None, month_of: str = "") -> str:
+    """The footer sitemap: the live page, the archive, and one month's days.
 
-    Days are grouped by month, newest first, one line per month with the day
-    numbers as links. `current` ({slug, headline, date}) is a snapshot being
-    written right now, so a frozen page lists itself even though it is not on
+    Only one month is listed, one link per day; every other day is one click
+    away through the archive link, so the footer stays a single short line
+    instead of a wall of dates that grows every day.
+
+    On the live page that month is the month of the newest dated page, so on
+    the 1st, before noon's snapshot, it still shows the month just ended rather
+    than an empty line. On a dated page, `month_of` is its own slug and the
+    month is its own. `current` ({slug, headline, date}) is a snapshot being
+    written right now, so a dated page lists itself even though it is not on
     disk yet. The RSS link closes the block.
 
     Lives inside <footer>, where `footer a` already styles links: style.css is a
@@ -294,30 +314,33 @@ def sitemap_html(days, *, current: dict | None = None) -> str:
         date = related.day_field(day, "date")
         if not slug or date is None or slug in entries:
             continue
-        entries[slug] = (date, related.day_field(day, "headline") or "")
+        entries[slug] = (date, unescape(related.day_field(day, "headline") or ""))
 
-    months: list[tuple[str, list[str]]] = []
+    month_label = ""
+    links: list[str] = []
     for slug, (date, headline) in sorted(entries.items(),
                                          key=lambda kv: kv[0], reverse=True):
+        # Slugs are YYYY/MM/DD, so the first seven characters are the month.
+        if month_of and slug[:7] != month_of[:7]:
+            continue
         ist = to_ist(date)
         label = f"{HINDI_MONTHS[ist.month - 1]} {ist.year}"
-        if not months or months[-1][0] != label:
-            months.append((label, []))
+        if month_label and label != month_label:
+            break
+        month_label = label
         name = hindi_date(date)
         tip = f"{name} — {headline}" if headline else name
-        months[-1][1].append(
-            f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
-            f'title="{esc(tip)}">{ist.day}</a>')
+        links.append(f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
+                     f'title="{esc(tip)}">{ist.day}</a>')
 
     lines = [
         '<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप">',
-        '        <div class="section-head"><h2>साइट मैप</h2>'
-        f'<span class="count">{len(entries) + 2} पन्ने</span></div>',
+        '        <div class="section-head"><h2>साइट मैप</h2></div>',
         '        <p><a href="/breaking">लाइव ब्रेकिंग न्यूज़</a> &middot; '
         '<a href="/breaking/archive">पुरालेख — सभी दिन</a></p>',
     ]
-    for label, links in months:
-        lines.append(f"        <p><strong>{esc(label)}</strong> &mdash; "
+    if links:
+        lines.append(f"        <p><strong>{esc(month_label)}</strong> &mdash; "
                      + " &middot; ".join(links) + "</p>")
     lines.append('        <p>ताज़ा खबरें सीधे पाने के लिए: '
                  '<a href="/breaking/rss.xml">आरएसएस फ़ीड</a></p>')
@@ -325,7 +348,7 @@ def sitemap_html(days, *, current: dict | None = None) -> str:
     return "\n".join(lines)
 
 
-def refresh_sitemap(html: str, days) -> str | None:
+def refresh_sitemap(html: str, days, *, month_of: str = "") -> str | None:
     """Rewrite only the sitemap block of an already-published page.
 
     The keep-last-page path and the daily snapshot use this so a new dated page
@@ -334,8 +357,46 @@ def refresh_sitemap(html: str, days) -> str | None:
     """
     if not SITEMAP_RE.search(html):
         return None
-    block = sitemap_html(days)
+    block = sitemap_html(days, month_of=month_of)
     return SITEMAP_RE.sub(lambda _m: block, html, count=1)
+
+
+# The footer link line every generated page carried before the sitemap block
+# took over the RSS link; dropped when the block is first added, so a page never
+# shows two RSS links.
+_OLD_FOOTER_RSS = ' &middot; <a href="/breaking/rss.xml">आरएसएस फ़ीड</a>'
+
+
+def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
+                        month_of: str) -> str | None:
+    """Bring a published dated page's संबंधित खबरें and sitemap up to date.
+
+    These two anchored blocks are the only part of a dated page that is ever
+    rewritten after it is frozen; everything else stays byte-for-byte as it
+    was published. A page from before the blocks existed has them added: the
+    section just before </main>, the sitemap at the top of <footer>. Returns
+    None when a page has neither the anchors nor those insertion points.
+    """
+    section = related_html(related_cards)
+    sitemap = sitemap_html(days, month_of=month_of)
+
+    if RELATED_RE.search(html):
+        html = RELATED_RE.sub(lambda _m: section, html, count=1)
+    elif "</main>" in html:
+        head, tail = html.rsplit("</main>", 1)
+        html = f"{head.rstrip()}\n\n      {section}\n    </main>{tail}"
+    else:
+        return None
+
+    if SITEMAP_RE.search(html):
+        html = SITEMAP_RE.sub(lambda _m: sitemap, html, count=1)
+    elif "<footer>" in html:
+        head, tail = html.split("<footer>", 1)
+        tail = tail.replace(_OLD_FOOTER_RSS, "", 1)
+        html = f"{head}<footer>\n      {sitemap}{tail}"
+    else:
+        return None
+    return html
 
 
 def date_strip(*, mode: str, generated: datetime, archive_href: str = "/breaking/archive",
@@ -413,6 +474,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     # On a snapshot, related.pick links only to the days before it.
     related_cards = related.pick(lead, days,
                                  page_slug=slug if mode == "archive" else "")
+    sitemap_month = slug if mode == "archive" else ""
 
     slots = {
         "STYLE": _style(),
@@ -445,7 +507,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         "OTHER_STORIES": cards_html(state.get("other_stories", []),
                                     empty="इस समय जयपुर से कोई अन्य ब्रेकिंग खबर नहीं।"),
         "RELATED": related_html(related_cards),
-        "SITEMAP": sitemap_html(days, current=current),
+        "SITEMAP": sitemap_html(days, current=current, month_of=sitemap_month),
         "YEAR": str(to_ist(generated).year),
     }
     return fill(_template("page.html"), slots)

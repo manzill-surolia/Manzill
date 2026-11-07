@@ -11,6 +11,7 @@ auto-refresh behind.
     python scripts/build_breaking_archive.py                  # today (IST)
     python scripts/build_breaking_archive.py --date 2026/08/04
     python scripts/build_breaking_archive.py --index-only     # just rebuild /breaking/archive
+    python scripts/build_breaking_archive.py --refresh-pages  # related + sitemap on every page
 """
 
 from __future__ import annotations
@@ -35,6 +36,9 @@ def main(argv: list[str]) -> int:
                         help="write into this directory instead of the repo root")
     parser.add_argument("--index-only", action="store_true",
                         help="rebuild the archive index and feeds, take no snapshot")
+    parser.add_argument("--refresh-pages", action="store_true",
+                        help="update संबंधित खबरें and the sitemap on every dated page "
+                             "and the live page, take no snapshot")
     args = parser.parse_args(argv[1:])
 
     slug = args.date.strip().strip("/")
@@ -43,6 +47,13 @@ def main(argv: list[str]) -> int:
         return 2
 
     runner = pipeline.Runner(out_root=args.out or None)
+
+    if args.refresh_pages:
+        wrote: list[str] = []
+        runner.refresh_dated_pages(wrote)
+        runner.refresh_live_sitemap(wrote)
+        print(f"  {len(wrote)} page(s) updated")
+        return 0
 
     if args.index_only:
         wrote = runner.build_archive_index()

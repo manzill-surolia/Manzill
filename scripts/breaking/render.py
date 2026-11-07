@@ -300,8 +300,10 @@ def related_html(cards: list[dict], topic: str | None = None) -> str:
 SITEMAP_RE = re.compile(r"<!--SITEMAP-->.*?<!--/SITEMAP-->", re.S)
 
 
-def sitemap_html(days, *, current: dict | None = None, month_of: str = "") -> str:
-    """The footer sitemap: the live page, the archive, and one month's days.
+def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
+                 year: int | str | None = None) -> str:
+    """The whole page footer: the live page, the archive, the feed, the
+    disclaimer, the © line and one month's days.
 
     Only one month is listed, one link per day; every other day is one click
     away through the archive link, so the footer stays a single short line
@@ -312,14 +314,17 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "") -> st
     than an empty line. On a dated page, `month_of` is its own slug and the
     month is its own. `current` ({slug, headline, date}) is a snapshot being
     written right now, so a dated page lists itself even though it is not on
-    disk yet. The RSS link closes the block.
+    disk yet. `year` is the © year (default: the month's, or the current IST
+    year).
 
     Looks the same as the news.manzill.com footer: a faint rule above the
-    heading, then every group in ONE paragraph that wraps across the full
-    width, groups split by a thin "│". Each " · " / "│" is glued to the item
-    before it with &nbsp; (a label to its first link), and multi-word links and
-    the month label are nowrap, so a wrapped line never starts with a separator,
-    strands a label or splits a link.
+    heading, then EVERYTHING in ONE paragraph that wraps across the full width,
+    groups split by a thin "│" and nothing stacked under it. The fixed groups
+    come first (pages · feed · disclaimer · ©) and the month's days, which grow
+    every day, last. Each " · " / "│" is glued to the item before it with
+    &nbsp; (a label to its first link), and multi-word links and the month
+    label are nowrap, so a wrapped line never starts with a separator, strands
+    a label or splits a link.
 
     Lives inside <footer>, where `footer a` already styles links. style.css is a
     byte-for-byte contract with every published page, so no new rules: the
@@ -351,15 +356,22 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "") -> st
         links.append(f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
                      f'title="{esc(tip)}">{ist.day}</a>')
 
+    if year is None:
+        year = month_of[:4] if month_of else to_ist(now_utc()).year
     groups = [
         f'<a href="/breaking" style="{_SM_NOWRAP}">लाइव ब्रेकिंग न्यूज़</a>{_SM_DOT}'
-        f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरालेख — सभी दिन</a>',
+        f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरालेख — सभी दिन</a>{_SM_DOT}'
+        f'<a href="https://news.manzill.com/" style="{_SM_NOWRAP}">जयपुर न्यूज़ हिंदी में</a>',
+        f'<strong>फ़ीड:</strong>&nbsp;'
+        f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>',
+        _DISCLAIMER,
+        f'<span style="{_SM_NOWRAP}">&copy; {esc(str(year))} जयपुर न्यूज़{_SM_DOT}'
+        'सुधार/आपत्ति: <a href="https://x.com/manzill">X.com/Manzill</a></span>',
     ]
     if links:
+        # The month's days grow every day, so they close the block.
         groups.append(f'<strong style="{_SM_NOWRAP}">{esc(month_label)}</strong>'
                       f"&nbsp;&mdash;&nbsp;" + _SM_DOT.join(links))
-    groups.append(f'<strong>फ़ीड:</strong>&nbsp;'
-                  f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>')
     return "\n".join([
         f'<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप" style="{_SM_NAV}">',
         '        <div class="section-head"><h2>साइट मैप</h2></div>',
@@ -378,19 +390,53 @@ _SM_NOWRAP = "white-space:nowrap"
 _SM_DOT = "&nbsp;&middot; "
 _SM_SEP = ('&nbsp;<span aria-hidden="true" style="color:var(--muted);opacity:.45;'
            'margin:0 .55em;font-weight:400">│</span>\n          ')
+_DISCLAIMER = ("जयपुर की ब्रेकिंग खबरें सार्वजनिक न्यूज़ फ़ीड से संकलित। रिपोर्टें प्रारंभिक "
+               "हो सकती हैं &mdash; महत्वपूर्ण जानकारी की पुष्टि आधिकारिक स्रोतों से करें।")
+
+# The three footer lines every page carried below the sitemap block before the
+# block took over the whole footer: the disclaimer, a link line, and the © line,
+# in the two exact forms published (generator pages; the 13 pre-generator
+# pages). Matched exactly and only directly between <!--/SITEMAP--> and
+# </footer>, so nothing else on a frozen page can be touched.
+_OLD_FOOTER_TAIL_RE = re.compile(
+    r"(<!--/SITEMAP-->)\s*"
+    r"<p>जयपुर की ब्रेकिंग खबरें सार्वजनिक न्यूज़ फ़ीड से संकलित। रिपोर्टें प्रारंभिक हो सकती हैं "
+    r"&mdash; महत्वपूर्ण जानकारी की पुष्टि आधिकारिक स्रोतों से करें।</p>\s*"
+    r'<p><a href="/breaking/(?:archive">पुरालेख|rss\.xml">आरएसएस फ़ीड)</a> &middot; '
+    r'<a href="https://news\.manzill\.com/?">जयपुर न्यूज़ हिंदी में</a></p>\s*'
+    r"<p>&copy; \d{4} जयपुर न्यूज़(?: &middot; सुधार/आपत्ति: "
+    r'<a href="https://x\.com/manzill">X\.com/Manzill</a>)?</p>\s*'
+    r"(</footer>)")
+# The © year a page already shows — in the block (&nbsp;) or an old tail (space).
+_COPY_YEAR_RE = re.compile(r"&copy;(?:&nbsp;| )(\d{4})(?:&nbsp;| )जयपुर")
+
+
+def _page_year(html: str, month_of: str = "") -> str | None:
+    """Keep a refreshed page's © year: the one it shows, else its slug's year."""
+    footer = html.rsplit("<footer>", 1)[-1]
+    found = _COPY_YEAR_RE.search(footer)
+    if found:
+        return found.group(1)
+    return month_of[:4] or None
+
+
+def _drop_old_footer_tail(html: str) -> str:
+    return _OLD_FOOTER_TAIL_RE.sub(lambda m: f"{m.group(1)}\n    {m.group(2)}", html, count=1)
 
 
 def refresh_sitemap(html: str, days, *, month_of: str = "") -> str | None:
-    """Rewrite only the sitemap block of an already-published page.
+    """Rewrite only the sitemap block (the whole footer) of a published page.
 
     The keep-last-page path and the daily snapshot use this so a new dated page
-    is linked from the live page without re-rendering the story. Returns None
-    when the anchor is missing (a page from before the block existed).
+    is linked from the live page without re-rendering the story. The old
+    footer lines below the block, if still there, are dropped (the block now
+    carries them). Returns None when the anchor is missing (a page from before
+    the block existed).
     """
     if not SITEMAP_RE.search(html):
         return None
-    block = sitemap_html(days, month_of=month_of)
-    return SITEMAP_RE.sub(lambda _m: block, html, count=1)
+    block = sitemap_html(days, month_of=month_of, year=_page_year(html, month_of))
+    return _drop_old_footer_tail(SITEMAP_RE.sub(lambda _m: block, html, count=1))
 
 
 # The footer link line every generated page carried before the sitemap block
@@ -404,13 +450,14 @@ def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
     """Bring a published dated page's संबंधित खबरें and sitemap up to date.
 
     These two anchored blocks are the only part of a dated page that is ever
-    rewritten after it is frozen; everything else stays byte-for-byte as it
-    was published. A page from before the blocks existed has them added: the
+    rewritten after it is frozen (the sitemap block is the whole footer; the
+    old footer lines below it are dropped once); everything else stays
+    byte-for-byte as it was published. A page from before the blocks existed has them added: the
     section just before </main>, the sitemap at the top of <footer>. Returns
     None when a page has neither the anchors nor those insertion points.
     """
     section = related_html(related_cards, related_topic)
-    sitemap = sitemap_html(days, month_of=month_of)
+    sitemap = sitemap_html(days, month_of=month_of, year=_page_year(html, month_of))
 
     if RELATED_RE.search(html):
         html = RELATED_RE.sub(lambda _m: section, html, count=1)
@@ -428,7 +475,7 @@ def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
         html = f"{head}<footer>\n      {sitemap}{tail}"
     else:
         return None
-    return html
+    return _drop_old_footer_tail(html)
 
 
 def date_strip(*, mode: str, generated: datetime, archive_href: str = "/breaking/archive",
@@ -538,8 +585,8 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         "OTHER_STORIES": cards_html(state.get("other_stories", []),
                                     empty="इस समय जयपुर से कोई अन्य ब्रेकिंग खबर नहीं।"),
         "RELATED": related_html(related_cards, related_topic),
-        "SITEMAP": sitemap_html(days, current=current, month_of=sitemap_month),
-        "YEAR": str(to_ist(generated).year),
+        "SITEMAP": sitemap_html(days, current=current, month_of=sitemap_month,
+                                year=to_ist(generated).year),
     }
     return fill(_template("page.html"), slots)
 
@@ -618,6 +665,6 @@ def render_archive_index(days: list[dict]) -> str:
         "TOTAL": str(len(days)),
         "MONTHS": "\n".join(months) or
                   '      <p class="empty-note">अभी कोई सहेजा हुआ पन्ना नहीं है।</p>',
-        "YEAR": str(to_ist(newest).year),
+        "SITEMAP": sitemap_html(days, year=to_ist(newest).year),
     }
     return fill(_template("archive_index.html"), slots)

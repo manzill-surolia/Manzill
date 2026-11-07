@@ -306,11 +306,14 @@ class SitemapTest(unittest.TestCase):
         block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
         self.assertNotIn("पन्ने", block)
 
-    def test_the_rss_link_closes_the_sitemap(self):
+    def test_the_days_close_the_footer(self):
+        # The month's days grow every day, so they come last: the fixed groups
+        # (pages, feed, disclaimer, ©) never move as the month fills in.
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
         block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
-        self.assertGreater(block.index('href="/breaking/rss.xml"'),
-                           block.rindex('href="/breaking/2026/'))
+        first_day = block.index('href="/breaking/2026/')
+        for fixed in ('href="/breaking/rss.xml"', "संकलित", "&copy;", "X.com/Manzill"):
+            self.assertLess(block.index(fixed), first_day, fixed)
         # One RSS link in the footer, not two.
         self.assertEqual(footer.count('href="/breaking/rss.xml"'), 1)
 
@@ -336,7 +339,10 @@ class SitemapTest(unittest.TestCase):
         block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
         self.assertIn("border-top:1px solid var(--border)", block)
         self.assertEqual(block.count("<p"), 1)
-        self.assertEqual(block.count("│"), 2)
+        # pages │ feed │ disclaimer │ © │ days
+        self.assertEqual(block.count("│"), 4)
+        # Everything is inline: nothing is stacked under the block.
+        self.assertRegex(footer, r"(?s)^\s*<!--SITEMAP-->.*<!--/SITEMAP-->\s*</footer>")
         # Every separator is glued to the item before it, so no wrapped line
         # starts with one.
         self.assertEqual(block.count("&middot;"), block.count("&nbsp;&middot;"))
@@ -371,6 +377,50 @@ class RefreshSitemapTest(unittest.TestCase):
                                                  ALL))
 
 
+class OldFooterLinesTest(unittest.TestCase):
+    """The three footer lines once stacked under the block fold into it."""
+
+    TAILS = {
+        "generator": ('      <p><a href="/breaking/archive">पुरालेख</a> &middot; '
+                      '<a href="https://news.manzill.com/">जयपुर न्यूज़ हिंदी में</a></p>\n'
+                      '      <p>&copy; 2025 जयपुर न्यूज़ &middot; सुधार/आपत्ति: '
+                      '<a href="https://x.com/manzill">X.com/Manzill</a></p>\n'),
+        "pre-generator": ('      <p><a href="/breaking/rss.xml">आरएसएस फ़ीड</a> &middot; '
+                          '<a href="https://news.manzill.com">जयपुर न्यूज़ हिंदी में</a></p>\n'
+                          '      <p>&copy; 2025 जयपुर न्यूज़</p>\n'),
+    }
+
+    def old_page(self, tail: str) -> str:
+        html = render.render_page(support.sample_state(), mode="live", days=[BRIBERY])
+        # A published page's block from before it carried the © line.
+        html = render.SITEMAP_RE.sub(
+            '<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप"></nav><!--/SITEMAP-->',
+            html, count=1)
+        disclaimer = f"      <p>{render._DISCLAIMER}</p>\n"
+        return html.replace("<!--/SITEMAP-->\n    </footer>",
+                            f"<!--/SITEMAP-->\n{disclaimer}{tail}    </footer>", 1)
+
+    def test_both_published_forms_fold_into_the_block(self):
+        for name, tail in self.TAILS.items():
+            with self.subTest(name):
+                old = self.old_page(tail)
+                self.assertIn("संकलित", old.split("<!--/SITEMAP-->", 1)[1])
+                new = render.refresh_sitemap(old, ALL)
+                self.assertRegex(new.split("<footer>", 1)[1],
+                                 r"(?s)^\s*<!--SITEMAP-->.*<!--/SITEMAP-->\s*</footer>")
+                # The page keeps the © year it showed.
+                self.assertIn("&copy; 2025 जयपुर", new)
+                # The disclaimer is in the footer once (the byline up top has
+                # its own "संकलित").
+                self.assertEqual(new.split("<footer>", 1)[1].count("संकलित"), 1)
+                self.assertEqual(render.refresh_sitemap(new, ALL), new)
+
+    def test_an_unknown_footer_line_is_left_alone(self):
+        old = self.old_page('      <p>कुछ और</p>\n')
+        new = render.refresh_sitemap(old, ALL)
+        self.assertIn("<p>कुछ और</p>", new)
+
+
 class DatedPageBlocksTest(unittest.TestCase):
     """Old dated pages gain the two blocks; nothing else on them moves."""
 
@@ -393,11 +443,15 @@ class DatedPageBlocksTest(unittest.TestCase):
         self.assertIn(">साइट मैप<", after)
         self.assertLess(after.index("<!--RELATED-->"), after.index("</main>"))
         self.assertLess(after.index("<footer>"), after.index("<!--SITEMAP-->"))
-        # Only the two blocks were added, and the old footer RSS link removed
-        # because the sitemap block now carries it.
-        stripped = self.BLOCKS.sub("", after)
-        self.assertEqual(stripped, self.BLOCKS.sub("", before).replace(
-            render._OLD_FOOTER_RSS, "", 1).replace("\n\n    </main>", "\n    </main>"))
+        # The sitemap block is the whole footer now: nothing stacked under it.
+        self.assertRegex(after.split("<footer>", 1)[1],
+                         r"(?s)^\s*<!--SITEMAP-->.*<!--/SITEMAP-->\s*</footer>")
+        # Outside the two blocks and the footer, nothing moved.
+        no_footer = lambda h: re.sub(r"<footer>.*?</footer>", "<footer></footer>",
+                                     h, count=1, flags=re.S)
+        stripped = no_footer(self.BLOCKS.sub("", after))
+        self.assertEqual(stripped, no_footer(self.BLOCKS.sub("", before)).replace(
+            "\n\n    </main>", "\n    </main>"))
         self.assertEqual(len(re.findall(r'<a href="/breaking/rss\.xml"[\s>]', after)), 1)
         fails = [str(f) for f in contract.check(after, mode="archive")
                  if f.level == "FAIL"]

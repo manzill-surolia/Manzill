@@ -314,8 +314,17 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "") -> st
     written right now, so a dated page lists itself even though it is not on
     disk yet. The RSS link closes the block.
 
-    Lives inside <footer>, where `footer a` already styles links: style.css is a
-    byte-for-byte contract with every published page, so no new rules.
+    Looks the same as the news.manzill.com footer: a faint rule above the
+    heading, then every group in ONE paragraph that wraps across the full
+    width, groups split by a thin "│". Each " · " / "│" is glued to the item
+    before it with &nbsp; (a label to its first link), and multi-word links and
+    the month label are nowrap, so a wrapped line never starts with a separator,
+    strands a label or splits a link.
+
+    Lives inside <footer>, where `footer a` already styles links. style.css is a
+    byte-for-byte contract with every published page, so no new rules: the
+    layout rides in inline styles on this block, which the daily job rewrites
+    on every dated page.
     """
     entries: dict[str, tuple] = {}
     for day in list(days or []) + ([current] if current else []):
@@ -342,19 +351,33 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "") -> st
         links.append(f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
                      f'title="{esc(tip)}">{ist.day}</a>')
 
-    lines = [
-        '<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप">',
-        '        <div class="section-head"><h2>साइट मैप</h2></div>',
-        '        <p><a href="/breaking">लाइव ब्रेकिंग न्यूज़</a> &middot; '
-        '<a href="/breaking/archive">पुरालेख — सभी दिन</a></p>',
+    groups = [
+        f'<a href="/breaking" style="{_SM_NOWRAP}">लाइव ब्रेकिंग न्यूज़</a>{_SM_DOT}'
+        f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरालेख — सभी दिन</a>',
     ]
     if links:
-        lines.append(f"        <p><strong>{esc(month_label)}</strong> &mdash; "
-                     + " &middot; ".join(links) + "</p>")
-    lines.append('        <p>ताज़ा खबरें सीधे पाने के लिए: '
-                 '<a href="/breaking/rss.xml">आरएसएस फ़ीड</a></p>')
-    lines.append("      </nav><!--/SITEMAP-->")
-    return "\n".join(lines)
+        groups.append(f'<strong style="{_SM_NOWRAP}">{esc(month_label)}</strong>'
+                      f"&nbsp;&mdash;&nbsp;" + _SM_DOT.join(links))
+    groups.append(f'<strong>फ़ीड:</strong>&nbsp;'
+                  f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>')
+    return "\n".join([
+        f'<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप" style="{_SM_NAV}">',
+        '        <div class="section-head"><h2>साइट मैप</h2></div>',
+        f'        <p style="{_SM_FLOW}">',
+        "          " + _SM_SEP.join(groups),
+        "        </p>",
+        "      </nav><!--/SITEMAP-->",
+    ])
+
+
+# The footer sitemap's look, inline (see sitemap_html): the same rules as
+# news.manzill.com's /site-links.css, coloured by each page's own tokens.
+_SM_NAV = "border-top:1px solid var(--border);padding-top:24px"
+_SM_FLOW = "line-height:2;margin:0 0 12px"
+_SM_NOWRAP = "white-space:nowrap"
+_SM_DOT = "&nbsp;&middot; "
+_SM_SEP = ('&nbsp;<span aria-hidden="true" style="color:var(--muted);opacity:.45;'
+           'margin:0 .55em;font-weight:400">│</span>\n          ')
 
 
 def refresh_sitemap(html: str, days, *, month_of: str = "") -> str | None:

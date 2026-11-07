@@ -133,8 +133,15 @@ back into the repo, which Pages then serves) — everything else is hand-authore
     - **Links are followed:** these are internal links, so they are not `nofollow`.
   - **`साइट मैप`**, in the footer: the live page, the archive, and one month's dated days (on
     the live page the month of the newest snapshot; on a dated page its own month), followed by
-    the RSS link. Other months are reached through the archive link, so the footer stays one
-    short line. It covers `/breaking/*` only, which keeps the page fully Hindi.
+    the RSS link. Other months are reached through the archive link, so the footer stays short.
+    It covers `/breaking/*` only, which keeps the page fully Hindi.
+    - **Looks the same as the news.manzill.com footer:** a faint `--border` rule above the
+      heading, then all groups in **one paragraph that wraps across the full width**, split by a
+      thin `│`; each `·`/`│` is glued to the item before it with `&nbsp;` (a label to its first
+      link) and multi-word links are `nowrap`, so a wrapped line never starts with a separator.
+    - Because `style.css` is frozen, that look rides in **inline `style` attributes** inside the
+      `<!--SITEMAP-->` block (`render._SM_*`), which the daily job rewrites on every page. Change
+      it there and run `build_breaking_archive.py --refresh-pages`.
   - Both blocks sit between anchors (`<!--RELATED-->`, `<!--SITEMAP-->`). `keep_last_page`
     rewrites the live page's sitemap, and the daily snapshot rewrites both blocks on every dated
     page (`render.refresh_page_blocks`), writing only pages whose blocks changed.

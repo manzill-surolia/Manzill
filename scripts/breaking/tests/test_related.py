@@ -255,6 +255,10 @@ class RenderRelatedTest(unittest.TestCase):
                                   if f.level == "FAIL"], [])
 
 
+# The month label in the footer sitemap: "<strong …>नवंबर 2026</strong>&nbsp;&mdash; …".
+MONTH_LABEL_RE = re.compile(r"<strong[^>]*>([^<]*)</strong>&nbsp;&mdash;")
+
+
 class SitemapTest(unittest.TestCase):
     def setUp(self):
         self.state = support.sample_state()
@@ -274,7 +278,7 @@ class SitemapTest(unittest.TestCase):
         # Every earlier day is reached through the archive link instead, so
         # the footer stays one short line however long the archive grows.
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
-        self.assertEqual(re.findall(r"<p><strong>(.*?)</strong>", footer),
+        self.assertEqual(MONTH_LABEL_RE.findall(footer),
                          ["नवंबर 2026"])
         for entry in ALL:
             if entry is not LATER:
@@ -284,7 +288,7 @@ class SitemapTest(unittest.TestCase):
         october = [d for d in ALL if d.slug.startswith("2026/10/")]
         footer = self.footer(render.render_page(self.state, mode="live",
                                                 days=ALL[1:]))
-        self.assertEqual(re.findall(r"<p><strong>(.*?)</strong>", footer),
+        self.assertEqual(MONTH_LABEL_RE.findall(footer),
                          ["अक्टूबर 2026"])
         self.assertEqual(re.findall(r'href="/breaking/2026/10/(\d\d)"', footer),
                          sorted((d.slug[-2:] for d in october), reverse=True))
@@ -293,7 +297,7 @@ class SitemapTest(unittest.TestCase):
         html = render.render_page(self.state, mode="archive", slug="2026/10/02",
                                   days=ALL)
         footer = self.footer(html)
-        self.assertEqual(re.findall(r"<p><strong>(.*?)</strong>", footer),
+        self.assertEqual(MONTH_LABEL_RE.findall(footer),
                          ["अक्टूबर 2026"])
         self.assertNotIn(f'href="/breaking/{LATER.slug}"', footer)
 
@@ -321,9 +325,23 @@ class SitemapTest(unittest.TestCase):
         self.state["generated_at"] = "2026-09-01T06:00:00+00:00"
         html = render.render_page(self.state, mode="archive", slug="2026/11/02",
                                   days=[])
-        november = re.search(r"<strong>नवंबर 2026</strong>(.*?)</p>",
-                             self.footer(html)).group(1)
+        november = re.search(r"<strong[^>]*>नवंबर 2026</strong>(.*?)</p>",
+                             self.footer(html), re.S).group(1)
         self.assertIn('href="/breaking/2026/11/02"', november)
+
+    def test_the_groups_flow_in_one_paragraph_under_a_faint_rule(self):
+        # Same look as the news.manzill.com footer: a rule above the heading,
+        # then one paragraph that wraps across the width, groups split by "│".
+        footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
+        block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
+        self.assertIn("border-top:1px solid var(--border)", block)
+        self.assertEqual(block.count("<p"), 1)
+        self.assertEqual(block.count("│"), 2)
+        # Every separator is glued to the item before it, so no wrapped line
+        # starts with one.
+        self.assertEqual(block.count("&middot;"), block.count("&nbsp;&middot;"))
+        self.assertEqual(block.count('<span aria-hidden="true"'),
+                         block.count('&nbsp;<span aria-hidden="true"'))
 
     def test_no_archive_still_links_the_live_page_and_the_archive(self):
         footer = self.footer(render.render_page(self.state, mode="live"))
@@ -380,7 +398,7 @@ class DatedPageBlocksTest(unittest.TestCase):
         stripped = self.BLOCKS.sub("", after)
         self.assertEqual(stripped, self.BLOCKS.sub("", before).replace(
             render._OLD_FOOTER_RSS, "", 1).replace("\n\n    </main>", "\n    </main>"))
-        self.assertEqual(after.count('<a href="/breaking/rss.xml">'), 1)
+        self.assertEqual(len(re.findall(r'<a href="/breaking/rss\.xml"[\s>]', after)), 1)
         fails = [str(f) for f in contract.check(after, mode="archive")
                  if f.level == "FAIL"]
         self.assertEqual(fails, [])

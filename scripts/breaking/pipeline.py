@@ -128,10 +128,11 @@ class Runner:
         for day in days:
             path = self.path("breaking", *day.slug.split("/"), "index.html")
             html = path.read_text(encoding="utf-8", errors="replace")
-            cards = related.pick({"headline": unescape(day.headline),
-                                  "analysis": unescape(day.description)},
-                                 days, page_slug=day.slug)
+            topic, cards = related.pick({"headline": unescape(day.headline),
+                                         "analysis": unescape(day.description)},
+                                        days, page_slug=day.slug)
             updated = render.refresh_page_blocks(html, related_cards=cards,
+                                                 related_topic=topic,
                                                  days=days, month_of=day.slug)
             if updated is None:
                 self.log(f"  breaking/{day.slug}: no </main> or <footer> — left as it is")

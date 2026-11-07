@@ -14,7 +14,7 @@ import re
 from datetime import datetime
 from html import unescape
 
-from . import config, related, syndicate
+from . import config, related, syndicate, topics
 from .hindi import HINDI_MONTHS, hindi_date, hindi_datetime, hindi_day_label
 from .util import (esc, iso, ld_json, now_utc, parse_iso, safe_url, to_ist,
                    truncate)
@@ -264,21 +264,30 @@ def cards_html(cards: list[dict], *, empty: str) -> str:
 RELATED_RE = re.compile(r"<!--RELATED-->.*?<!--/RELATED-->", re.S)
 
 
-def related_html(cards: list[dict]) -> str:
+def related_html(cards: list[dict], topic: str | None = None) -> str:
     """The संबंधित खबरें section, between <!--RELATED--> anchors.
 
-    The cards are dated pages of this site, so the links are followed. The
-    anchors let the daily job rewrite just this section on every dated page as
-    later related days appear (see refresh_page_blocks).
+    With a `topic` (topics.TOPICS key) the cards are pages on that subject, and
+    its label sits beside the heading so the reader sees why they are related.
+    Without one they are only the latest days (related.pick found nothing on
+    the same subject), so the heading says "और खबरें" instead. The cards are
+    dated pages of this site, so the links are followed. The anchors let the
+    daily job rewrite just this section on every dated page.
     """
     rows = [_card(c.get("url", ""), c.get("title", ""), "", "", c.get("when", ""),
                   rel="") for c in cards]
-    if not rows:
+    if topic and rows:
+        head = ('<h2>संबंधित खबरें</h2>'
+                f'<span class="count">{esc(topics.TOPICS.get(topic, ""))}</span>')
+    elif rows:
+        head = "<h2>और खबरें</h2>"
+    else:
+        head = "<h2>संबंधित खबरें</h2>"
         rows = ['          <p class="empty-note">इस खबर से जुड़े दूसरे पन्ने अभी नहीं '
                 'मिले। सभी दिनों की खबरें <a href="/breaking/archive">पुरालेख</a> '
                 'में देखें।</p>']
     return ('<!--RELATED--><section class="feed">\n'
-            '        <div class="section-head"><h2>संबंधित खबरें</h2></div>\n'
+            f'        <div class="section-head">{head}</div>\n'
             '        <div class="grid-text">\n'
             + "\n".join(rows) + "\n"
             "        </div>\n"
@@ -368,7 +377,7 @@ _OLD_FOOTER_RSS = ' &middot; <a href="/breaking/rss.xml">आरएसएस फ�
 
 
 def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
-                        month_of: str) -> str | None:
+                        month_of: str, related_topic: str | None = None) -> str | None:
     """Bring a published dated page's संबंधित खबरें and sitemap up to date.
 
     These two anchored blocks are the only part of a dated page that is ever
@@ -377,7 +386,7 @@ def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
     section just before </main>, the sitemap at the top of <footer>. Returns
     None when a page has neither the anchors nor those insertion points.
     """
-    section = related_html(related_cards)
+    section = related_html(related_cards, related_topic)
     sitemap = sitemap_html(days, month_of=month_of)
 
     if RELATED_RE.search(html):
@@ -471,9 +480,8 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         # for three days was generated three days before today's snapshot.
         current = {"slug": slug, "headline": headline,
                    "date": syndicate.snapshot_date(slug) or generated}
-    # On a snapshot, related.pick links only to the days before it.
-    related_cards = related.pick(lead, days,
-                                 page_slug=slug if mode == "archive" else "")
+    related_topic, related_cards = related.pick(
+        lead, days, page_slug=slug if mode == "archive" else "")
     sitemap_month = slug if mode == "archive" else ""
 
     slots = {
@@ -506,7 +514,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         "SOURCES": cards_html(sources, empty="स्रोत लेख अभी उपलब्ध नहीं हैं।"),
         "OTHER_STORIES": cards_html(state.get("other_stories", []),
                                     empty="इस समय जयपुर से कोई अन्य ब्रेकिंग खबर नहीं।"),
-        "RELATED": related_html(related_cards),
+        "RELATED": related_html(related_cards, related_topic),
         "SITEMAP": sitemap_html(days, current=current, month_of=sitemap_month),
         "YEAR": str(to_ist(generated).year),
     }

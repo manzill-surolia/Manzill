@@ -1,19 +1,21 @@
 """संबंधित खबरें: other /breaking pages on the same subject as this page's lead.
 
-A corruption lead should point at the earlier corruption days, a custodial death
-at the earlier custodial deaths. "Same subject" is measured the way the rest of
-the harness already compares stories, so there is one notion of similarity, not
-two that drift apart:
+Related means **the same topic** (topics.py): a fixed list of subjects such as
+भ्रष्टाचार, स्वास्थ्य or चुनाव, one per day. Matching on vocabulary plus the
+editorial beat used to do this, and it only worked for corruption, where the
+beat and the subject happen to coincide. Under the "negligence" beat a hospital
+death, a school canteen death and an overcrowded hostel all came out related.
 
-* the vocabulary overlap of headline + description (`cluster.similarity` over
-  `util.keywords`), the measure the clusterer merges stories with;
-* plus a bonus when `score.beat_for` puts both on the same beat, so two bribery
-  arrests with different names and places still find each other.
+Within a topic, the days are ordered by how much they share with the page — the
+vocabulary overlap of headline + description (`cluster.similarity` over
+`util.keywords`), the measure the clusterer merges stories with — then by
+recency. Each side is read in the same shape: a dated page contributes its <h1>
+and its meta description, the lead its headline and the first 200 characters
+of its analysis, which is exactly what its own meta description holds.
 
-Each side is read in the same shape: a dated page contributes its <h1> and its
-meta description, and the lead contributes its headline and the first 200
-characters of its analysis, which is exactly what its own meta description
-holds. Comparing like with like keeps the scores honest.
+When no other day shares the page's topic, the section becomes "और खबरें" and
+shows the latest days instead, under that heading so nobody takes them for
+related stories.
 
 The section is Hindi-only like the rest of the page, and its titles render in
 the <h3> slot that the publish-time Latin guard scans. So a past headline that
@@ -27,10 +29,9 @@ from collections import Counter
 from datetime import timedelta
 from html import unescape
 
-from . import config
+from . import config, topics
 from .cluster import MERGE_THRESHOLD, similarity
 from .hindi import has_latin, hindi_day_label
-from .score import beat_for
 from .util import keywords, normalize, truncate
 
 _KEYWORDS = 40
@@ -41,29 +42,27 @@ def day_field(day, name: str):
     return day.get(name) if isinstance(day, dict) else getattr(day, name, None)
 
 
-def _profile(headline: str, description: str) -> tuple[set[str], str | None]:
-    text = f"{headline} {description}"
-    return keywords(text, _KEYWORDS), beat_for(headline, description)
-
-
 def pick(lead: dict | None, days, *, page_slug: str = "",
-         limit: int = config.RELATED_LIMIT) -> list[dict]:
-    """Up to `limit` past pages related to `lead`, most related first.
+         limit: int = config.RELATED_LIMIT) -> tuple[str | None, list[dict]]:
+    """(topic, cards): up to `limit` other pages on the lead's topic.
 
     `page_slug` ("YYYY/MM/DD") is the dated page being rendered, which is never
-    its own related page; empty for the live page. A dated page links both
-    ways: to earlier days, and to later ones such as a follow-up on the same
-    case, which the daily job adds as they are published. Returns card dicts for
-    render.related_html.
+    its own related page, and whose hand label (topics.json) decides its topic;
+    empty for the live page, whose topic is classified from the lead. A dated
+    page links both ways: to earlier days, and to later ones such as a
+    follow-up on the same case, which the daily job adds as they are published.
+
+    When no other day shares the topic, returns (None, the latest
+    RELATED_FALLBACK days) for the "और खबरें" section. Returns (None, []) only
+    when there is no other page at all.
     """
     lead = lead or {}
     headline = (lead.get("headline") or "").strip()
     if not headline or not days:
-        return []
+        return None, []
     # A description that several pages share word for word is template text,
     # not a summary: the pages published before this generator all carry the
-    # same "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें…" line, and counting it as
-    # vocabulary made every one of them "related" to every other.
+    # same "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें…" line.
     seen = Counter(normalize(unescape(day_field(day, "description") or ""))
                    for day in days)
     boilerplate = {text for text, n in seen.items() if text and n > 1}
@@ -71,13 +70,14 @@ def pick(lead: dict | None, days, *, page_slug: str = "",
     def summary(text: str) -> str:
         return "" if normalize(text) in boilerplate else text
 
-    words, beat = _profile(headline,
-                           summary(truncate(lead.get("analysis") or "", 200)))
-    if not words:
-        return []
+    lead_summary = summary(truncate(lead.get("analysis") or "", 200))
+    topic = (topics.topic_for(page_slug, headline, lead_summary) if page_slug
+             else topics.classify(headline, lead_summary))
+    words = keywords(f"{headline} {lead_summary}", _KEYWORDS)
     own = normalize(headline)
 
-    scored: list[tuple[float, float, dict, set[str]]] = []
+    same_topic: list[tuple[float, float, dict, set[str]]] = []
+    others: list[tuple[float, float, dict, set[str]]] = []
     for day in days:
         slug = day_field(day, "slug") or ""
         # Read off a published page, so HTML entities are still escaped.
@@ -86,33 +86,42 @@ def pick(lead: dict | None, days, *, page_slug: str = "",
         url = day_field(day, "url") or f"{config.SITE}/breaking/{slug}"
         if not title or slug == page_slug:
             continue
-        # The same story frozen on an earlier day under the same headline is the
+        # The same story frozen on another day under the same headline is the
         # page itself, not a related one.
-        if normalize(title) == own:
+        if normalize(title) == own or has_latin(title):
             continue
-        if has_latin(title):
-            continue
-        their_words, their_beat = _profile(
-            title, summary(unescape(day_field(day, "description") or "")))
-        score = similarity(words, their_words)
-        if beat and beat == their_beat:
-            score += config.RELATED_BEAT_BONUS
-        if score < config.RELATED_MIN_SCORE:
-            continue
+        description = summary(unescape(day_field(day, "description") or ""))
+        when = date.timestamp() if date else 0.0
         card = {"url": url, "title": title,
                 "when": hindi_day_label(date) if date else ""}
-        scored.append((score, date.timestamp() if date else 0.0, card,
-                       keywords(title)))
+        if topic and topics.topic_for(slug, title, description) == topic:
+            overlap = similarity(words, keywords(f"{title} {description}", _KEYWORDS))
+            same_topic.append((overlap, when, card, keywords(title)))
+        else:
+            others.append((0.0, when, card, keywords(title)))
 
-    # Most related first; between equals, the more recent day.
-    scored.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    if same_topic:
+        # Closest first; between equals, the more recent day.
+        same_topic.sort(key=lambda row: (row[0], row[1]), reverse=True)
+        return topic, _distinct(same_topic, limit)
+    # Nothing shares the topic: the latest days, for "और खबरें".
+    others.sort(key=lambda row: row[1], reverse=True)
+    return None, _distinct(others, config.RELATED_FALLBACK)
 
+
+def _distinct(rows, limit: int) -> list[dict]:
+    """The first `limit` cards, one page per story.
+
+    A story that led several days in a row left a snapshot on each and would
+    otherwise fill the section with copies of itself. "The same story" is the
+    clusterer's merge threshold on the headlines, within
+    RELATED_SAME_STORY_DAYS of each other: overlap alone cannot tell two ACB
+    arrests apart, since their headlines share a formula.
+    """
     window = timedelta(days=config.RELATED_SAME_STORY_DAYS).total_seconds()
     picked: list[dict] = []
     seen: list[tuple[float, set[str]]] = []
-    for _score, when, card, title_words in scored:
-        # One page per story: a story that led several days in a row would
-        # otherwise fill the section with copies of itself.
+    for _score, when, card, title_words in rows:
         if any(abs(when - seen_when) <= window
                and similarity(title_words, seen_words) >= MERGE_THRESHOLD
                for seen_when, seen_words in seen):

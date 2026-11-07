@@ -336,13 +336,11 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # story itself has not moved.
 RENDER_VERSION = "5"
 
-# संबंधित खबरें — past dated pages on the same subject as the page's lead (see
-# related.py). A shared beat adds RELATED_BEAT_BONUS to the vocabulary overlap;
-# anything scoring under RELATED_MIN_SCORE is not related enough to show, so the
-# section can be empty rather than padded with unrelated days.
+# संबंधित खबरें — other dated pages with the same topic as the page's lead (see
+# related.py and topics.py), at most RELATED_LIMIT. When no other day shares the
+# topic, the section is "और खबरें" with the latest RELATED_FALLBACK days.
 RELATED_LIMIT = 6
-RELATED_BEAT_BONUS = 0.15
-RELATED_MIN_SCORE = 0.15
+RELATED_FALLBACK = 3
 # A story that held the page for several days left a snapshot on each, and only
 # one of them is shown. "The same story" is the clusterer's merge threshold on
 # the headlines, within this many days of each other: headline overlap alone

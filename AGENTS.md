@@ -23,7 +23,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
 | `breaking/` | `/breaking` | **Live Hindi Jaipur accountability news**, regenerated hourly by `scripts/breaking/`. Holds the generated `index.html`, `archive/index.html`, `rss.xml`, `news-sitemap.xml`, `og.png`, `favicon.svg`, `icon-512.png`, and the dated snapshots under `breaking/2026/`. Groq API keys live in Settings → Secrets. |
-| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`, `related.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
+| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`, `related.py`, `topics.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
 | `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
@@ -105,19 +105,32 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   sections reuse existing classes instead (the footer sitemap leans on `footer a` for its link
   colour).
 - **The bottom of every generated `/breaking` page** carries two things after `यह भी ब्रेकिंग`:
-  - **`संबंधित खबरें`**: up to `RELATED_LIMIT` other dated pages on the same subject as the
-    lead, picked by `related.pick`. The score is headline + description vocabulary overlap
-    (`cluster.similarity`) plus a bonus when `score.beat_for` puts both on the same beat, so a
-    bribery lead finds the other ACB days.
-    - A dated page links both ways, so an old page also points at a later follow-up on the same
-      case; the daily snapshot job adds those as they are published.
-    - A description shared word for word by several pages is ignored as template text (the 13
-      pre-generator pages all carry the same one).
-    - A headline with Latin is skipped (it would trip the publish-time Hindi guard in the `<h3>`).
-    - A story that led several days in a row is shown once: same-story overlap counts only
-      within `RELATED_SAME_STORY_DAYS`, because ACB headlines share a formula and overlap alone
-      merges different cases.
-    - These are internal links, so they are not `nofollow`.
+  - **`संबंधित खबरें`**: up to `RELATED_LIMIT` other dated pages with **the same topic**,
+    picked by `related.pick`. The topic's label sits beside the heading.
+    - **Topics** are a fixed list of subjects in `topics.py`: भ्रष्टाचार, पुलिस ज्यादती व हिरासत,
+      प्रदर्शन, चुनाव, स्वास्थ्य, शिक्षा व भर्ती, अदालत, अपराध, राजनीति, नगर व जन सेवाएँ. A story is
+      labelled by what it is about, not its form: a NEET protest is शिक्षा, a bail hearing in a
+      bribery case is भ्रष्टाचार.
+    - **`scripts/breaking/data/topics.json`** holds a hand label for every page published before
+      topics existed, and it is authoritative. **To correct a page's topic, edit that file** and
+      run `build_breaking_archive.py --refresh-pages`.
+    - **New days and the live page** are labelled by `topics.classify`, keyword rules in
+      priority order (subject first, प्रदर्शन last). `test_topics.py` holds them to ≥ 85%
+      agreement with the hand labels; they agree on 103 of 108.
+    - **Why not the beat:** the old matching used word overlap plus `score.beat_for`'s beat. It
+      only worked for corruption: under "negligence" a hospital death, a school canteen death and
+      an overcrowded hostel all came out related.
+    - **Ordering:** within a topic, by word overlap (`cluster.similarity`), then recency.
+    - **Fallback:** when no other day shares the topic, the section is headed **"और खबरें"** and
+      shows the latest `RELATED_FALLBACK` days, so nobody takes them for related stories.
+    - **Both directions:** a dated page links earlier and later days, so an old page also points
+      at a later follow-up; the daily snapshot job adds those as they are published.
+    - **Skipped:** a description shared word for word by several pages, which is template text
+      (the 13 pre-generator pages carry the same one), and a headline with Latin, which would
+      trip the publish-time Hindi guard in the `<h3>`.
+    - **Same story shown once:** a story that led several days in a row appears once, judged by
+      same-story overlap within `RELATED_SAME_STORY_DAYS`, because ACB headlines share a formula.
+    - **Links are followed:** these are internal links, so they are not `nofollow`.
   - **`साइट मैप`**, in the footer: the live page, the archive, and one month's dated days (on
     the live page the month of the newest snapshot; on a dated page its own month), followed by
     the RSS link. Other months are reached through the archive link, so the footer stays one

@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-08T15:07:42.706471+00:00",
-  "feed_hash": "21c8cb2e13d7531d",
+  "checked_at": "2026-11-08T19:06:14.972985+00:00",
+  "feed_hash": "55dc334d8614a55a",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 631,
+      "ok": 632,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 685,
+      "ok": 686,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 685,
+      "ok": 686,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 685,
+      "ok": 686,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 631,
+      "ok": 632,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 627,
+      "ok": 628,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 631,
+      "ok": 632,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-08T15:07:42.706820+00:00",
+      "last_ok": "2026-11-08T19:06:14.973743+00:00",
       "note": "",
-      "ok": 936,
+      "ok": 937,
       "streak": 0
     },
     "zee-raj": {
@@ -283,137 +283,90 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-08T15:07:42.706471+00:00",
+  "generated_at": "2026-11-08T19:06:14.972985+00:00",
   "last_snapshot_date": "2026-11-08",
   "lead": {
     "accountability_questions": [
-      "क्या विदेश मंत्रालय ने अमेरिकी अधिकारियों के साथ प्रत्यर्पण की समयसीमा तय की है?",
-      "क्या अंतरराष्ट्रीय सहयोगी एजेंसियों ने बॉक्सर से जुड़े वित्तीय और लॉजिस्टिक नेटवर्क को बाधित करने के लिए कोई कार्रवाई की है?",
-      "क्या पुलिस आयुक्तालय ने इस मामले में संभावित सुरक्षा जोखिमों की मूल्यांकन रिपोर्ट तैयार की है?"
+      "नगर निगम के किस विभाग ने लापरवाही की जाँच की?",
+      "निलंबित कर्मचारियों के खिलाफ आगे की जांच कब तक पूरी होगी?",
+      "लापरवाही के कारण हुए नुकसान की भरपाई के लिए कौन जिम्मेदार होगा?"
     ],
     "against_state": true,
-    "analysis": "अमेरिका में हैरी बॉक्सर को गिरफ्तार किया गया है, जिसे लॉरेंस बिश्नोई गैंग का सक्रिय सदस्य बताया गया है। विभिन्न भारतीय मीडिया ने इस गिरफ्तारी और भारत लाने के प्रयासों को रिपोर्ट किया है, परंतु अभी तक प्रत्यर्पण की औपचारिक प्रक्रिया स्पष्ट नहीं हुई है। इस बीच, गैंग के अंतरराष्ट्रीय समर्थन और पिछले दिन की रिपोर्टों में रोहित शेट्टी के घर पर फायरिंग में बॉक्सर की भागीदारी का उल्लेख है, जिससे मामले की जटिलता बढ़ रही है। अब सवाल यह है कि भारतीय विदेश मंत्रालय और अंतरराष्ट्रीय सहयोगी एजेंसियां इस प्रत्यर्पण को कैसे तेज़ करेंगे और क्या सुरक्षा एजेंसियों ने इस गिरफ्तारी से जुड़े संभावित नेटवर्क को बाधित किया है।",
-    "beat": "state_excess",
+    "analysis": "दैनिक भास्कर के अनुसार, नगर निगम के कुछ विभागों में लापरवाही के कारण छह सरकारी कर्मचारियों को निलंबित किया गया। निलंबन का कारण प्रशासनिक लापरवाही बताया गया है, परंतु निलंबित कर्मचारियों के खिलाफ कोई औपचारिक जांच अभी तक पूरी नहीं हुई, रिपोर्ट के मुताबिक। रिपोर्ट में यह भी उल्लेख है कि निलंबन के बाद विभागीय कार्यों में अस्थायी व्यवधान उत्पन्न हुआ है और आगे की कार्रवाई की प्रतीक्षा है। अब सवाल यह है कि इस लापरवाही के मूल कारण क्या हैं और जिम्मेदारियों का निर्धारण कब होगा, रिपोर्ट के मुताबिक।",
+    "beat": "negligence",
     "developments": [
       {
-        "at": "2026-11-08T07:29:00+00:00",
-        "date_label": "8 नवंबर, दोपहर 12:59 बजे",
-        "key": "f17aa141e5ea",
-        "source_hi": "आर्यावर्त",
-        "text": "आर्यावर्त ने बताया कि बॉक्सर को गिरफ्तार किया गया और भारत लाने के प्रयास जारी हैं"
+        "at": "2026-11-08T15:53:49+00:00",
+        "date_label": "8 नवंबर, रात 9:23 बजे",
+        "key": "6b8244bf4450",
+        "source_hi": "दैनिक भास्कर",
+        "text": "निलंबन के बाद विभागीय कार्यों में अस्थायी व्यवधान जारी है"
       },
       {
-        "at": "2026-11-07T10:54:30+00:00",
-        "date_label": "7 नवंबर, दोपहर 4:24 बजे",
-        "key": "c74b42ed489e",
-        "source_hi": "अमर उजाला",
-        "text": "अमर उजाला ने पुष्टि की कि बॉक्सर की गिरफ्तारी में लॉरेंस बिश्नोई गैंग से कनेक्शन है"
+        "at": "2026-11-08T15:53:49+00:00",
+        "date_label": "8 नवंबर, रात 9:23 बजे",
+        "key": "ced90187f042",
+        "source_hi": "दैनिक भास्कर",
+        "text": "लापरवाही के आरोपों के बाद नगरपालिका ने तत्काल निलंबन का आदेश दिया"
       },
       {
-        "at": "2026-11-07T08:36:10+00:00",
-        "date_label": "7 नवंबर, दोपहर 2:06 बजे",
-        "key": "d0a6402259fe",
-        "source_hi": "",
-        "text": "भिलवाड़ा हलचल ने बताया कि बॉक्सर बिश्नोई गैंग को विदेश से समर्थन दे रहा था।"
-      },
-      {
-        "at": "2026-11-07T08:28:12+00:00",
-        "date_label": "7 नवंबर, दोपहर 1:58 बजे",
-        "key": "ab07dd261cb3",
-        "source_hi": "ईटीवी भारत",
-        "text": "ईटीवी भारत ने रिपोर्ट किया कि रोहित शेट्टी के घर पर फायरिंग में बॉक्सर शामिल था।"
+        "at": "2026-11-08T15:53:49+00:00",
+        "date_label": "8 नवंबर, रात 9:23 बजे",
+        "key": "939ce720c9fb",
+        "source_hi": "दैनिक भास्कर",
+        "text": "जाँच अभी तक पूरी नहीं हुई, आगे की कार्रवाई की प्रतीक्षा है"
       }
     ],
     "general": false,
-    "headline": "लॉरेंस बिश्नोई गैंग के सदस्य हैरी बॉक्सर की अमेरिकी हिरासत पर भारत‑लाने की प्रक्रिया में देरी",
-    "id": "e810c9c71aeb",
+    "headline": "नगर निगम ने लापरवाही पर छह सरकारी कर्मचारियों को निलंबित किया",
+    "id": "602aca87fc97",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1,
-          2,
-          3,
-          4
+          0
         ],
-        "text": "हैरी बॉक्सर को अमेरिका में गिरफ्तार किया गया, उसे लॉरेंस बिश्नोई गैंग का सदस्य कहा गया"
+        "text": "छह सरकारी कर्मचारियों को लापरवाही के कारण निलंबित किया गया"
       },
       {
         "evidence_ids": [
-          0,
-          1
+          0
         ],
-        "text": "भारत लाने के प्रयास जारी हैं, लेकिन अभी तक प्रत्यर्पण की औपचारिक प्रक्रिया स्पष्ट नहीं"
+        "text": "निलंबन का निर्णय नगर निगम ने लिया"
       },
       {
         "evidence_ids": [
-          2
+          0
         ],
-        "text": "हैरी बॉक्सर को अमेरिकी अधिकारियों ने हिरासत में रखा है"
+        "text": "निलंबन की सूचना दैनिक भास्कर ने 8 नवंबर 2026 को प्रकाशित की"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "निलंबन के बाद विभागीय कार्यों में अस्थायी व्यवधान आया"
       }
     ],
-    "newest_evidence_at": "2026-11-08T07:29:00+00:00",
-    "severity": 4,
+    "newest_evidence_at": "2026-11-08T15:53:49+00:00",
+    "severity": 6,
     "sources": [
       {
-        "outlet": "आर्यावर्त",
-        "summary": "आर्यावर्त ने बताया कि हैरी बॉक्सर को गिरफ्तार किया गया और भारत लाने के प्रयास जारी हैं।",
-        "title": "जयपुर : लॉरेंस बिश्नोई गैंग सदस्य हैरी बॉक्सर अमेरिका में गिरफ्तार, भारत लाने के प्रयास",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5hM29SNnBGTV83blRwdVJkQkw2VWhTU3FaV0d0RHFESkx4SDF0VC0taGZNa29VbFVZUzhnb3JpTGcwSWQ5ZFhuNlZjcTRjWUFOTlExaFZNcWY2N0h4OFFuZjMzUUoxZlg3MEFDeEtGcFFXaXlwWGFQNw?oc=5",
-        "when": "8 नवंबर, दोपहर 12:59 बजे"
-      },
-      {
-        "outlet": "",
+        "outlet": "दैनिक भास्कर",
         "summary": "",
-        "title": "लॉरेंस बिश्नोई गिरोह का सदस्य हैरी बॉक्सर अमेरिका में हिरासत में लिया गया, भारत लाने के प्रयास जारी",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPWEYzX0NIU2h1eW1uRFFIQThDLXE3dUY0ZURNWGhTLXYxOVVEOGY1bUYwTG0zZXNmYTNwaG9oMUpobFNWaUVwN1YwY3ljakZGWU9rVEx3c3FqOUxxSjZzZHNBb05wQi1CUE5aOGJNalpIbjQ4MEs1Uy14alBMU0hCZW5iVVlyYlUyNDR5QmJ4b00zWTNQclU3WTV4ZEJJOGFhOXVXQWZQRFdwVlgtcy1CUWFSZVpjMEdsNHhhdl9Wb0JTUHNETmtwTFlaeUVjaHBu0gHWAUFVX3lxTE9qS245ZGd0TFEtTlFmT2d4N3dLSHJlbTZRR204enhXQm1GLW9aZUZRdzBsT1VFdG9YMjdDZjNoUDhjeW5sa1V2QlNjN3JybEVVdzlIaGlubWEzV25mel9DVWl5d0FmUDZkUEVkMEFudHNQMnp0RXBmR2Zia3dCLUpPRXNnX0RwbFhWX3Y2TjFkd3RVREh4TGhKdFhnZk9Ta19QdGZySlZiOXdwTV9PNkxJUkhqcHVXd3hYY2c1Xy1mVTdYaHZVY2xId05HRG0xemNzZVhJYkE?oc=5",
-        "when": "8 नवंबर, सुबह 11:33 बजे"
-      },
-      {
-        "outlet": "अमर उजाला",
-        "summary": "अमर उजाला ने पुष्टि की कि बॉक्सर की गिरफ्तारी में गैंग से कनेक्शन है।",
-        "title": "हैरी बॉक्सर अमेरिका में हिरासत में, लॉरेंस बिश्नोई गैंग से कनेक्शन",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUnM0VVg4WThPbU1EX2tDY25BOXh2R0NHMjVUVEFBcHZrNS12RE5qS1ZYa0lEYzhVZUVFOUpEc2JtelBtdmtKZUdtRTZYbEttUFBVWXI1dTA2WXpNZGJ0U0x0UjdNMUljS2xQNm52Z3FORU5qX3hiY2RWb0lWdVFxeEZuYWtIenlRMGlaQmcyTlNrR21XNjh1dHNRRDVyRzJtSHFrVVRmZW96NUJzWjlwWGlQelJyYWRPMG1MUGZJQjFoNnVZOWfSAcsBQVVfeXFMUFA3UlJ0MkZJMzUtUWE0VVpJUDJQZFB3WGF3UU9jY2JTVW5TU2JIczVlb3oxVG1XYUxfcHpTUzY3YnhFMzVwUjZQMnhHTzBTNEVHWWdzNVBJWFlDY0VHeXNYQ09nSHNYcVdpSS14ME1KMjRldnJVOEVVX3M2SzFFTTNSRlRQYTZSVktlWXhHVmtyajUxcDk0Y2t3bTQtdVNtRGczcE5WelFzSnlvM003UDhuSW96UGhXQVRCMUIwMlB4SVVOWFhTS3VTU1E?oc=5",
-        "when": "7 नवंबर, दोपहर 4:24 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "लॉरेंस बिश्नोई गैंग का सक्रिय सदस्य हरि बॉक्सर अमेरिका में हिरासत में",
-        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUmFFVjJpenpWOWM2clUtOURvQlF4T3I1Z052dnZXNTdWY3JmbTk4SjV1MkZBVVZRRnZ5V1hSWVVPMU1jX25uNXdSQjBkTXdVendtdUd6aWlXRzUteWE4MDBUMXlkXzNwQ1NiRnl1U0lPZEJGOUZsRGRKWktEU0p5aUlRWnVSTEh5ZnotZXhPNzNPZ2NhSXZ1MXVHeExlRzdDWm5DUGhxY2NRb0FuczNn?oc=5",
-        "when": "7 नवंबर, दोपहर 4:10 बजे"
+        "title": "लापरवाही पर 6 कार्मिक निलंबित",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTXhhVW9Gam5ET2s1UlJfVktCTzRrNXV6bEtMS280NzZNQXYxeW5KUjJZRUxZeS1zTGg1djFfeDQxTVhaaUhUVkhEd2NnV29lOTFCeVJYU0NWdmdlUHlFTFBmdVNmcS12Rzh4aExFRWVJazlaT0pYNlZoV2Rla0hxSHpWekh6YkpxazhrNEpLY0JkeTByeXJXNl9xYVZuT3U3enJHa2xlV3Z0Z9IBrwFBVV95cUxPaW01TEg4ajNWRk8xMklDUFVpQ3dXYmIxTHRmNkI1eG1tOWRiRGt2b3dNaExzX3pLb1Y1SklKbnlkdjNGd2E3dkpYQTdpQW1mQzlBaDlyTE9SMThOb2FESUV1NGdRQzZmd1lNOW9mVmZ0bFJGd1Vjd2t5cUp1dVlGTVVleEtBTjhSdTFWWkFzWE13UmxVeW5VOTRxeGRPY0tOMlZuVFI0NjVtaUg2Vm1j?oc=5",
+        "when": "8 नवंबर, रात 9:23 बजे"
       }
     ],
-    "started_at": "2026-11-08T13:52:55.338498+00:00",
-    "what_next": "आगामी हफ्तों में भारत‑अमेरिका द्विपक्षीय संवाद में प्रत्यर्पण प्रक्रिया की प्रगति पर नज़र रखनी होगी।",
+    "started_at": "2026-11-08T19:06:14.972985+00:00",
+    "what_next": "आगे की जाँच रिपोर्ट और संभावित कार्यवाही की तिथि पर नज़र रखें।",
     "words": [
-      "अमेरिका",
-      "कनेक्शन",
-      "गिरफ्तार",
-      "गिरोह",
-      "गैंग",
-      "जारी",
-      "तैयारी",
-      "धमकाने",
-      "प्रयास",
-      "बिश्नोई",
-      "बॉक्सर",
-      "बॉलीवुड",
-      "भारत",
-      "राइट",
-      "लाने",
-      "लॉरेंस",
-      "वाला",
-      "सक्रिय",
-      "सदस्य",
-      "हरि",
-      "हिरासत",
-      "हैंड",
-      "हैरी"
+      "कार्मिक",
+      "निलंबित",
+      "लापरवाही"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-08T15:07:42.706471+00:00",
+    "fetched_at": "2026-11-08T19:06:14.972985+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -432,48 +385,67 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "लॉरेंस बिश्नोई गैंग का गुर्गा हरि बॉक्सर अमेरिका में हिरासत में, प्रत्यर्पण की प्रक्रिया जारी",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUnFfampucms0WEtEd1FwOGllcXhkSGh4M1Iwb3BpQ21uTWZVakpQelh0NkcxVXoyYU1fNVVjZnctVjRTaXF6MEpnWFg3OV96ckJQX3FiVDVNZE8yaVRpOHpST1l5ZGJTM2hQaUdacTJ0UXZwVjdQLW04V2Q5YUFDaFJWSEZkWUQtMFlNSTRpSVI4dGVMRy1LbC1qWm1FR2JfMWVUMnhOR3V6dFRRQXlpS1Q5UnpvdC11dmJHbGpiYUxZalpRNllIMTNjUm9iVGQxLUhN0gHYAUFVX3lxTE1WcGczVC1udVE4b3dibG9KRk1SQTJPRnFaV0tMeDduMW5QWDIybnEwaEd6LUc0YWtoaVFRTFlBOEtLVDEzXzVVbHNQcmYwVl82RUdCeUNwSURqdHZkdTd5OEQ0NWVJYVRZcHlVWWV3eGNLOFEyak5zaTZLNW9Ndlc1X0g4VEJHRmFLXzJkWXF5T3NoaERlSVRHVU1fOHlrdFQ4cHBtRkRueXRvOGEwbTdHd2FENHZkVElKZXZDZTR4ZUNyWVZaOXgxRWQxTDRCYTM5bE1zaHpoYw?oc=5",
+      "title": "दिवाली के अवसर पर अमर जवान ज्योति पर भव्य आतिशबाज़ी का आयोजन।",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdUtEYWNkT0x5UUplZTdXZE1UVmV4SThEejAzYVYxeUVXRmpVQlJtcDVvazN4ejZwellwanVzdnZ3d1hrRlRJTUYwby1XTm5PMnNkVGdtOFlHb1Nua3RBbkN2bFNSNDRfZ1VJNkctM1ltTGp4b2tCT3dDajVobGhJV0w1TFA0bW1mQk1ZTHZZTU85UjVJTklhWG5yeUVrQdIBngFBVV95cUxNdUtEYWNkT0x5UUplZTdXZE1UVmV4SThEejAzYVYxeUVXRmpVQlJtcDVvazN4ejZwellwanVzdnZ3d1hrRlRJTUYwby1XTm5PMnNkVGdtOFlHb1Nua3RBbkN2bFNSNDRfZ1VJNkctM1ltTGp4b2tCT3dDajVobGhJV0w1TFA0bW1mQk1ZTHZZTU85UjVJTklhWG5yeUVrQQ?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने पुलिस कमिश्नर के पैदल मार्च की रिपोर्ट दी।",
-      "title": "जयपुर में पुलिस कमिश्नर ने किया पैदल मार्च: बड़ी चौपड़ से सांगानेरी गेट तक देखी सुरक्षा व्यवस्था, कहा- जरूर...",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSjFTTjFEU3FTc0FHTnl2MXg0QjBYVVhrVmFGdmxwX3IxU0g1ZUhfN0lSUE5tRE9kbDJvbEZkV1JBeTU0bU1PMHo5djFNVGNWcjlOY0Jfd0Q0b19LMW9rd0RPWnhKYWhjUE1VenY5ZVBfb2NpNlZKb0Vrc1R2eklPOGRNMUkzZGM1Xzd1cjBLbFF5NjRFaG5jX3pqRVptbWk4bmxzRXpSczJPVkFhR1JaMzVwS2liOXhUTWN5YW1qM3ZNZnpELTAxNVZkdljSAdIBQVVfeXFMUDQ4UUE5VV9QRFpxT2FnYTJsTmItdXpPSWdZcXUzdlpBeTBoVkIxUHVaUmxJZHJ6UTduVVZkLUJObWNFc2JGRVQ1THROQ3ZGQU1IakIwYVZsUVpyZnZEWE9UYnJfWGQtVE9sOVJBdG9OS3B5MVZ5WlVqWTJVaTljb0pEUmxyVFNSV1Q3cUZ6MnZVdnVNOEZWSTBIWUVIMTRBTldOeXk0TFF5TG16V3NnNWE2ZmxOVnhmTTBpQ19ENFQ3RENaVm5pUkZBMUUydW5QVlhn?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
       "summary": "",
-      "title": "राजस्थान पत्रिका ने दीपावली के दौरान अस्पतालों की तैयारियों की जानकारी दी।",
-      "url": "https://www.patrika.com/jaipur-news/diwali-firecracker-safety-hospital-emergency-preparations-rajasthan-21037307",
+      "title": "कैफ़े संचालक पर लाठी-डंडे से हमला, वीडियो सोशल मीडिया पर वायरल।",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNUhSVmF6MjhhbnBZSW0xVjNVMktxZGNGcm1WVVJFRWRxSEIxQ2lVaktZZGZPc1BaNzNhN3VFUTJraWZQZEc3Rm5HZmF5SlZUeHViWGw5Y0JuSXlTTUxOeU1MTV9zVHhqLW90cW1pcVJST1lPbHUxVnRPa3U5Z1F6STBMYzNPQ0kwS2VrVGZSTFI3dW5fRTVjNTB2a2t2VkUtMUNRZ2tLUldVTVdRZGQzZXdaWUZKd0xta29RTlFwOThYVmV3NEFMbElJbkrSAdIBQVVfeXFMTkhJc29sSVZvNU11N3o4ejhWMmctbFk2OGtWREFtSHBFZkF5UWoyZXN2X1h0OTNTRGRQSldKejlCQm5pTm9oOEZZZmJTWmN3bnM2OG44SVA4SlhFd1ZBd1VqdVNiajQtT3o4SnZXcXFBTHhjWnBaRl9McDRHal9XZzE0SEJKczJ2anRjX1BaSzZ3TkNWVTE1ZjdDcXczTGRlQkFheFIzTFZ6VGxkZEFqVlZGb3BYei1zOXVJWmlPcy1zUVJ1TUM3bnM2Um9peXhSOUp3?oc=5",
       "when": ""
     },
     {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "राजस्थान पत्रिका ने डॉ. जसवंत यादव के जीवन परिचय पर लेख प्रकाशित किया।",
-      "title": "कौन थे डॉ. जसवंत यादव? चार बार विधायक, एक बार सांसद और राजस्थान सरकार में रहे श्रम मंत्री, जानिए पूरा सफर",
-      "url": "https://www.patrika.com/alwar-news/who-was-dr-jaswant-yadav-alwar-bjp-leader-political-career-21037033",
+      "outlet": "न्यूज़18 हिंदी",
+      "summary": "दिवाली के दौरान अमर जवान ज्योति पर बर्फ से बनी मूर्तियों की सजावट।",
+      "title": "जयपुर में दिवाली की रौनक, अमर जवान ज्योति पर बर्फ से बनी गणेश-लक्ष्मी की प्रतिमाएं, जगमगाया शहर",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNb2hBTC1MUWpLV2tycjhZejI4eHJ1eE9fYU1zR2dVOUhpOU1EdzRfRlY1Vmd3WU9lcm1TY2t3OUlCcGJmWVV1MkoyV0pPT2JDMGRhOWI2Z1RETGEwRnBYTmg5MEo5MGZZcmlYZEVMOUZPUEFaOXcwV0k1aU1kaGptOTFkUDFscFZoSVRiTkxWcjFOWi1rc1BQeVFpTGozdVVQVWFSZkcxUDVzUHA3cEczZldzNGdremkyRFNoa1hSVURLOVJJRVV1M1dVc3h3T3FwbUEzT05ZWG9NVnl4WnhFMGdQTjVUVVlnRnfSAe8BQVVfeXFMT05VcWpDSGFkR3V6aGZReXdPQkVwX2cxbGpYUkFHSUJUekFtTjFXcDdvZ0pWUDZodTBRYmlSc1NOaTduTDlGUGpUbk5vMEFQTHB0dVhxLXZMSGZfejdPWW14YmhiZC1sVXdrLVpKbnBxUWFlOUl0TzBOdVJvdnNHbDAxNFlyNF9PTXpWUWhqa1JGMlNRSWVNNnVMeUJNdS1pTzBBeGJyOTZWMUpkcGw5amdsTmZHNkVCRGgzWXF5RGxkcGlUbEJXOFZRN1pWd1lxUmNJeDNwT1J0TFZmanhIbXAxeXQ3WkdiSklBMkcxRGc?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने रोडवेज ड्राइवर के खिलाफ हिंसा की घटना की रिपोर्ट दी।",
-      "title": "रोडवेज ड्राइवर को थप्पड़ मारा, गालियां दीं: 2 घंटे तक कमरे में बंद कर पीटा; ट्रैफिक इंस्पेक्टर बोला- मुझे क...",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN182WkR4bEhDZFNJVXNSSkpEVFZSNGR0VEMybW1QaUdSUnBxQ0lpeF9TZlY3RC1oYWlzUURTMlk4dXNKSzBfSVNKVE02bkhHX3diOHdyMEJlVUUxdEdjc0x0YWFuUDEyeFhvaGgwNnJaMkV3OGJsOEE3WlBsaV81VkVXOEpVamdXc25CMjZXVk93bGVIaDBqdTl2MGMtbjlwbXVVa2VENE1vQkJZaVk3aGhXTGNJTnVOdTZVVDd0NEljYmE3SlhLcVN3b2tnZ9IB0wFBVV95cUxNb0JuMGhVX2g2THRZc3pKT3c1MDJCXzFXTEhVNk1BMXFCaVZhWTNwYURaSWRqaTRSaWFFU2JRNmxVWGtHNUdOVGhJYm01SXlBWDRzbDlKaGRXTXc3aE15Tl9EU1FTNzE2b2tmWGczQnJpTDdHUUtZVzM3Q2xWNUhOUzV5YklKVEp5eFlZWGEzZTBhTERUYUpGWEgxV1NrekZYZUFVZm5OZWluZmF5NlFDNHFpNTJJUS14VmFUTkRkV0tzUUxrTXAzWHMwOXB1RTBmME9v?oc=5",
+      "summary": "रामायण के राम के मुकुट की कीमत और जयपुर में बने गहनों की जानकारी।",
+      "title": "'रामायण' में राम का मुकुट कितना खास, कितनी है कीमत?: जयपुर में बने रणबीर-साई पल्लवी-यश के गहने; 18 महीने क्...",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaHE1aUVHZWJGeUtiR3FxRFE2UVhoa1pya204Um1ndVVwZkFqai1ZUC01eENhOEZLd2dtWG5keTFoU051UTQ0a0ItUlBGbGZiUWl0MlVvQnpRSEd5T0JVdld1VnQyWm56RFJZRVRZWFpjUFNNMXROWFMtaVB5eVYtb0IzeUVLZkV5VHp3elVtRHFvQ21nVjMxeXlBN0xiaTZ0bkhaVXkyZ0RSelhNcFk5Z2FrZ0lOTWZuVUh6NDhn0gHDAUFVX3lxTE9WVW1FZEwwcmFEUG84d0pLcHR4Z0FNb2UzVnI5dmE4M3hXeG5NWEZfRFUxX3NUMVktSDA0UzI1M1p3bDY0UC1BTnRuVzRWUEpUVVd1d1BtRmhPOUFIVGZhRTQ2TWhsRERmdkw3MTFMSGt5VVhObWFmakJHUUh2UllESjVGTGx2VlJSQ3lBQWppd3E4RDZ1UFJobkd1ajlwZHQyTGZqSG4tc1NTekoyNklJdkdacWtLRkVOaExORHlTNmdxOA?oc=5",
       "when": ""
     },
     {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "राजस्थान पत्रिका ने डॉ. जसवंत यादव के निधन पर प्रतिक्रियाओं को संकलित किया।",
-      "title": "‘दुखद… पीड़ादायक… अपूरणीय क्षति’; भरोसेमंद विधायक डॉ. जसवंत यादव के निधन पर भावुक हुईं वसुंधरा राजे, जानिए क्या कहा?",
-      "url": "https://www.patrika.com/jaipur-news/vasundhara-raje-emotional-post-on-death-of-trusted-mla-jaswant-singh-yadav-behror-21037257",
+      "outlet": "",
+      "summary": "",
+      "title": "दिवाली से पहले फूलों के बाजार की भीड़ और सजावट।",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWDlMOTM3MTNrMjQ2bVdjNFg3b1MtMGJxWUZ6RG1fMmhkSFppR3p3VXBTRFkxNXE2YnBkY0loZGtld213ejNiQ19URzgxdzh0eVdxT2o1U1hxQ3pkZnk4TkRJSEJhaG5GR3hLMUdTSDBubWJYRlRMdExnTk9DSXJnOEtKc2ZiQnhtN09Qd0NZQ05CX2hZVmttZU1NUWXSAZwBQVVfeXFMTVg5TDkzNzEzazI0Nm1XYzRYN29TLTBicVlGekRtXzJoZEhaaUd6d1VwU0RZMTVxNmJwZGNJaGRrZXdtd3ozYkNfVEc4MXc4dHlXcU9qNVNYcUN6ZGZ5OE5ESUhCYWhuRkd4SzFHU0gwbm1iWEZUTHRMZ05PQ0lyZzhLSnNmYkJ4bTdPUHdDWUNOQl9oWVZrbWVNTVFl?oc=5",
       "when": ""
     }
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-08T19:06:14.972985+00:00",
+      "calls": 4,
+      "lead": "नगर निगम ने लापरवाही पर छह सरकारी कर्मचारियों को निलंबित किया",
+      "lead_id": "602aca87fc97",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “निलंबन का कारण प्रशासनिक लापरवाही बताया गया है, परंतु निलंबित कर्मचारियों के खिलाफ कोई औपचारिक जांच अभी तक पूरी नहीं…”",
+          "sentence": "निलंबन का कारण प्रशासनिक लापरवाही बताया गया है, परंतु निलंबित कर्मचारियों के खिलाफ कोई औपचारिक जांच अभी तक पूरी नहीं हुई।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 183,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 5.2,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "लापरवाही पर 6 कार्मिक निलंबित"
+      ]
+    },
     {
       "at": "2026-11-08T15:07:42.706471+00:00",
       "calls": 4,
@@ -1656,26 +1628,6 @@
       "tried": [
         "आईएएस शिखर मामला भ्रष्टाचार पर जीरो टॉलरेंस, राजस्थान सरकार ने गोयल फैशंस को मिलने वाले…"
       ]
-    },
-    {
-      "at": "2026-11-02T15:40:46.082187+00:00",
-      "calls": 3,
-      "lead": "शिक्षक भर्ती आरक्षण विवाद पर प्रदर्शन, पुलिस ने ईको‑गार्डन बसें भेजी",
-      "lead_id": "dcfcca71ca2e",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [],
-      "seconds": 94,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 4.0,
-        "why": "no AI verdict — code check: new reporting adds new detail (novelty 0.54)"
-      },
-      "tried": [
-        "68,500 शिक्षक भर्ती: आरक्षण विसंगति पर अभ्यर्थियों का विधानसभा के सामने प्रदर्शन, पुलिस…"
-      ]
     }
   ],
   "schema": 1,
@@ -1704,6 +1656,7 @@
     "0125a30a9414": "2026-11-05T20:38:01.198936+00:00",
     "016b19530bc9": "2026-11-06T17:27:34.585142+00:00",
     "01752a1d3d03": "2026-11-03T03:03:30.052857+00:00",
+    "01866b2632cd": "2026-11-08T19:06:14.972985+00:00",
     "018c474b2ed7": "2026-11-03T03:03:30.052857+00:00",
     "018dbf7fb01d": "2026-11-05T12:14:55.361753+00:00",
     "01d177a4506a": "2026-11-04T17:10:35.876931+00:00",
@@ -1711,6 +1664,7 @@
     "01eeb8f8d42f": "2026-11-05T12:14:55.361753+00:00",
     "01f19378602a": "2026-11-04T17:10:35.876931+00:00",
     "01f99623dff7": "2026-11-04T17:10:35.876931+00:00",
+    "020764bd14a2": "2026-11-08T19:06:14.972985+00:00",
     "0214939b9d01": "2026-11-04T01:18:09.354491+00:00",
     "0233ae0cb499": "2026-11-07T15:29:04.787310+00:00",
     "0243128a29c0": "2026-11-01T19:37:28.971442+00:00",
@@ -1903,6 +1857,7 @@
     "111894b7a199": "2026-11-03T03:03:30.052857+00:00",
     "11457505e623": "2026-11-03T06:41:03.519693+00:00",
     "114a7c022d62": "2026-11-03T15:03:44.549833+00:00",
+    "1153e56a5cfd": "2026-11-08T19:06:14.972985+00:00",
     "115a3d2824ab": "2026-11-04T11:33:00.170805+00:00",
     "1183575a3947": "2026-11-06T09:18:50.785032+00:00",
     "11928ddae5d0": "2026-11-04T17:10:35.876931+00:00",
@@ -2044,6 +1999,7 @@
     "1be14cf2a73a": "2026-11-02T11:40:19.955849+00:00",
     "1be233456bca": "2026-11-02T15:40:46.082187+00:00",
     "1becc22ef4b8": "2026-11-03T11:19:13.285108+00:00",
+    "1bf9f03f5d60": "2026-11-08T19:06:14.972985+00:00",
     "1c0c4ab5dbfa": "2026-11-04T17:10:35.876931+00:00",
     "1c221a84f143": "2026-11-01T19:11:44.200819+00:00",
     "1c371d80be78": "2026-11-05T12:14:55.361753+00:00",
@@ -2194,6 +2150,7 @@
     "27caec72f8b6": "2026-11-03T20:58:44.898766+00:00",
     "27df302de7b6": "2026-11-02T02:43:46.272708+00:00",
     "280c75721c92": "2026-11-05T00:31:41.424832+00:00",
+    "280c7f09a278": "2026-11-08T19:06:14.972985+00:00",
     "281d589a6a68": "2026-11-06T17:27:34.585142+00:00",
     "282583a70b62": "2026-11-03T03:03:30.052857+00:00",
     "28a56cd5176f": "2026-11-03T18:39:46.689035+00:00",
@@ -2209,6 +2166,7 @@
     "296f52b42aab": "2026-11-05T15:47:44.092713+00:00",
     "29771951a23d": "2026-11-05T12:14:55.361753+00:00",
     "2977e96ffea5": "2026-11-03T20:58:44.898766+00:00",
+    "29d2d3133608": "2026-11-08T19:06:14.972985+00:00",
     "2a0bd11e7b6a": "2026-11-04T01:18:09.354491+00:00",
     "2a2a2e70296a": "2026-11-04T01:18:09.354491+00:00",
     "2a4a065240cc": "2026-11-07T16:23:13.740723+00:00",
@@ -2226,6 +2184,7 @@
     "2b08b4332a54": "2026-11-04T09:04:21.181089+00:00",
     "2b0ea46fda9a": "2026-11-04T17:10:35.876931+00:00",
     "2b10e2f2bcd2": "2026-11-05T20:38:01.198936+00:00",
+    "2b1503b986a8": "2026-11-08T19:06:14.972985+00:00",
     "2b2288ae1fb5": "2026-11-04T17:10:35.876931+00:00",
     "2b419108862f": "2026-11-04T22:37:55.351674+00:00",
     "2b4ab84fb35b": "2026-11-02T15:40:46.082187+00:00",
@@ -2409,6 +2368,7 @@
     "39b7a9bb457e": "2026-11-04T17:10:35.876931+00:00",
     "39ca2fe81473": "2026-11-04T17:10:35.876931+00:00",
     "39e0500c8255": "2026-11-08T06:41:14.758179+00:00",
+    "39e21f96171f": "2026-11-08T19:06:14.972985+00:00",
     "3a0ae80210c4": "2026-11-03T11:19:13.285108+00:00",
     "3a104b5ef224": "2026-11-04T18:52:26.888780+00:00",
     "3a2554159796": "2026-11-03T11:19:13.285108+00:00",
@@ -2450,6 +2410,7 @@
     "3d31b76b22a4": "2026-11-01T19:11:44.200819+00:00",
     "3d3413129b13": "2026-11-06T17:27:34.585142+00:00",
     "3d3f4092801b": "2026-11-05T15:47:44.092713+00:00",
+    "3d4f64e22f23": "2026-11-08T19:06:14.972985+00:00",
     "3da0b8e662a6": "2026-11-07T09:59:02.228750+00:00",
     "3da0e93946b5": "2026-11-03T15:03:44.549833+00:00",
     "3da7568857eb": "2026-11-04T17:10:35.876931+00:00",
@@ -2512,6 +2473,7 @@
     "4302d9013749": "2026-11-07T09:59:02.228750+00:00",
     "4359cbabef2d": "2026-11-02T02:43:46.272708+00:00",
     "438e7b25494d": "2026-11-06T11:27:29.219496+00:00",
+    "43989b4dbfa2": "2026-11-08T19:06:14.972985+00:00",
     "43c161abbfa7": "2026-11-02T11:40:19.955849+00:00",
     "43d08c9dafff": "2026-11-06T11:27:29.219496+00:00",
     "43f6172bf8fa": "2026-11-07T15:29:04.787310+00:00",
@@ -2801,6 +2763,7 @@
     "5a115a60d281": "2026-11-06T23:29:56.773158+00:00",
     "5a47dd02df8d": "2026-11-04T17:10:35.876931+00:00",
     "5a759360f5c1": "2026-11-05T12:14:55.361753+00:00",
+    "5ab6fd21280a": "2026-11-08T19:06:14.972985+00:00",
     "5ac8bd869525": "2026-11-04T09:04:21.181089+00:00",
     "5aca65ae278f": "2026-11-01T19:11:44.200819+00:00",
     "5acaf3e90455": "2026-11-04T18:52:26.888780+00:00",
@@ -3205,6 +3168,7 @@
     "7aad7396941d": "2026-11-04T17:10:35.876931+00:00",
     "7ae6d2b08593": "2026-11-03T11:19:13.285108+00:00",
     "7ae7b705b838": "2026-11-08T13:52:55.338498+00:00",
+    "7b0abfb21903": "2026-11-08T19:06:14.972985+00:00",
     "7b0bed9bedb7": "2026-11-06T09:18:50.785032+00:00",
     "7b0d2383d71c": "2026-11-02T05:55:30.027711+00:00",
     "7b3a12ea3626": "2026-11-08T06:41:14.758179+00:00",
@@ -3266,6 +3230,7 @@
     "7fd6598e5154": "2026-11-02T05:55:30.027711+00:00",
     "7fde5cb5b290": "2026-11-03T11:19:13.285108+00:00",
     "7fe94056a204": "2026-11-05T15:47:44.092713+00:00",
+    "7fec08821018": "2026-11-08T19:06:14.972985+00:00",
     "80423b7e0ff5": "2026-11-08T06:41:14.758179+00:00",
     "806480b1b5a6": "2026-11-06T17:27:34.585142+00:00",
     "80720083028a": "2026-11-05T20:38:01.198936+00:00",
@@ -3437,6 +3402,7 @@
     "8fc8fece3d8c": "2026-11-07T15:29:04.787310+00:00",
     "8fd59d86e29d": "2026-11-07T09:59:02.228750+00:00",
     "8fe857d41f01": "2026-11-07T15:29:04.787310+00:00",
+    "8fe9c6f51758": "2026-11-08T19:06:14.972985+00:00",
     "8ffd3f875424": "2026-11-04T17:10:35.876931+00:00",
     "9006027e8334": "2026-11-05T03:28:07.009139+00:00",
     "9012b55d903d": "2026-11-07T16:23:13.740723+00:00",
@@ -3546,6 +3512,7 @@
     "9709dcd8d16d": "2026-11-06T18:25:25.577370+00:00",
     "971f49233a84": "2026-11-01T19:11:44.200819+00:00",
     "974330e7554a": "2026-11-06T09:18:50.785032+00:00",
+    "97483ddf6034": "2026-11-08T19:06:14.972985+00:00",
     "975b7e7c72ff": "2026-11-02T20:52:43.391845+00:00",
     "9763e21ec958": "2026-11-07T09:59:02.228750+00:00",
     "977a2032ae60": "2026-11-04T03:19:16.614767+00:00",
@@ -3582,6 +3549,7 @@
     "995de2eeb89e": "2026-11-01T19:11:44.200819+00:00",
     "9965530365b3": "2026-11-03T03:03:30.052857+00:00",
     "99884ce9a28e": "2026-11-07T15:29:04.787310+00:00",
+    "998ba10c25a9": "2026-11-08T19:06:14.972985+00:00",
     "99d68c899e14": "2026-11-02T20:52:43.391845+00:00",
     "99f997091848": "2026-11-06T09:18:50.785032+00:00",
     "9a01a41fffc4": "2026-11-04T03:19:16.614767+00:00",
@@ -3847,6 +3815,7 @@
     "b01dca7b930c": "2026-11-05T12:14:55.361753+00:00",
     "b025eeda1cfa": "2026-11-07T02:45:11.222906+00:00",
     "b04d091eb18f": "2026-11-02T11:40:19.955849+00:00",
+    "b0678536c9a0": "2026-11-08T19:06:14.972985+00:00",
     "b0838b93b3c6": "2026-11-02T15:40:46.082187+00:00",
     "b0907c05352f": "2026-11-04T11:33:00.170805+00:00",
     "b0998599c7a3": "2026-11-02T20:52:43.391845+00:00",
@@ -3956,6 +3925,7 @@
     "b857a83682d9": "2026-11-05T12:14:55.361753+00:00",
     "b858458adf28": "2026-11-03T18:39:46.689035+00:00",
     "b8637fa639fa": "2026-11-08T06:41:14.758179+00:00",
+    "b865cbefbfce": "2026-11-08T19:06:14.972985+00:00",
     "b86f8594a3f2": "2026-11-02T15:40:46.082187+00:00",
     "b87c8e2ee401": "2026-11-05T12:14:55.361753+00:00",
     "b88166fb4544": "2026-11-03T23:40:45.423532+00:00",
@@ -4196,6 +4166,7 @@
     "cc6ad933fc1c": "2026-11-04T17:10:35.876931+00:00",
     "ccb72a3762b8": "2026-11-03T18:39:46.689035+00:00",
     "ccb881fd03c8": "2026-11-03T15:03:44.549833+00:00",
+    "ccbb882aa6c6": "2026-11-08T19:06:14.972985+00:00",
     "ccc01e74c2bf": "2026-11-05T15:47:44.092713+00:00",
     "ccd6accda968": "2026-11-03T03:03:30.052857+00:00",
     "ccd96a4f95bf": "2026-11-07T09:59:02.228750+00:00",
@@ -4295,6 +4266,7 @@
     "d4fcdfc0e8f5": "2026-11-08T13:52:55.338498+00:00",
     "d5025273954f": "2026-11-06T09:18:50.785032+00:00",
     "d507b7bd8001": "2026-11-04T11:33:00.170805+00:00",
+    "d54658a5db9e": "2026-11-08T19:06:14.972985+00:00",
     "d56a97ce596a": "2026-11-02T15:40:46.082187+00:00",
     "d571816dbcc1": "2026-11-08T06:41:14.758179+00:00",
     "d57d58d6aa2b": "2026-11-05T12:14:55.361753+00:00",
@@ -4534,14 +4506,17 @@
     "ea89aed02298": "2026-11-05T15:47:44.092713+00:00",
     "eab01a46da7b": "2026-11-03T15:03:44.549833+00:00",
     "eabf2a2a998e": "2026-11-03T11:19:13.285108+00:00",
+    "eadb76f7727d": "2026-11-08T19:06:14.972985+00:00",
     "eb116dd662bf": "2026-11-05T12:14:55.361753+00:00",
     "eb264eba6ead": "2026-11-01T19:11:44.200819+00:00",
     "eb4d3a795c7d": "2026-11-02T20:52:43.391845+00:00",
     "eb51c22e1912": "2026-11-05T12:14:55.361753+00:00",
     "eb5f6b6221ba": "2026-11-05T22:16:08.720298+00:00",
+    "eb832d7ff83d": "2026-11-08T19:06:14.972985+00:00",
     "eb87376bf867": "2026-11-04T03:19:16.614767+00:00",
     "ebb9ba8a5d66": "2026-11-02T15:40:46.082187+00:00",
     "ebb9f16589b5": "2026-11-06T11:27:29.219496+00:00",
+    "ebc4d4504b20": "2026-11-08T19:06:14.972985+00:00",
     "ebdd26f0c43b": "2026-11-02T05:55:30.027711+00:00",
     "ebeae5115762": "2026-11-07T09:59:02.228750+00:00",
     "ebeb0a7a3613": "2026-11-06T01:30:19.514033+00:00",
@@ -4562,6 +4537,7 @@
     "ed3813691808": "2026-11-03T15:03:44.549833+00:00",
     "ed3909e9d303": "2026-11-05T07:22:36.001146+00:00",
     "ed418fc07250": "2026-11-03T15:03:44.549833+00:00",
+    "edbee67fcee7": "2026-11-08T19:06:14.972985+00:00",
     "edcacb563505": "2026-11-07T09:59:02.228750+00:00",
     "edd427123cb0": "2026-11-03T11:19:13.285108+00:00",
     "eddebff24007": "2026-11-04T17:10:35.876931+00:00",
@@ -4723,6 +4699,7 @@
     "f9f3cfbc3d08": "2026-11-08T00:31:10.784594+00:00",
     "f9f4f0b5e318": "2026-11-06T11:27:29.219496+00:00",
     "f9fc2383ca7f": "2026-11-04T01:18:09.354491+00:00",
+    "fa03d77e08a4": "2026-11-08T19:06:14.972985+00:00",
     "fa06ac8b5a2d": "2026-11-03T06:41:03.519693+00:00",
     "fa2931225fad": "2026-11-05T15:47:44.092713+00:00",
     "fa84a72b610a": "2026-11-03T03:03:30.052857+00:00",
@@ -4741,6 +4718,7 @@
     "fb2ab413e58e": "2026-11-06T01:30:19.514033+00:00",
     "fb2ecbf6d85b": "2026-11-04T01:18:09.354491+00:00",
     "fb5dea0efc77": "2026-11-02T11:40:19.955849+00:00",
+    "fb5ec2f4e19a": "2026-11-08T19:06:14.972985+00:00",
     "fb611b5e0394": "2026-11-07T09:59:02.228750+00:00",
     "fb6e3e286429": "2026-11-07T15:29:04.787310+00:00",
     "fb6fdc557b61": "2026-11-04T11:33:00.170805+00:00",
@@ -4794,6 +4772,70 @@
     "ffff0847a6eb": "2026-11-05T20:38:01.198936+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "state_excess",
+      "developments": [
+        {
+          "at": "2026-11-08T07:29:00+00:00",
+          "date_label": "8 नवंबर, दोपहर 12:59 बजे",
+          "key": "f17aa141e5ea",
+          "source_hi": "आर्यावर्त",
+          "text": "आर्यावर्त ने बताया कि बॉक्सर को गिरफ्तार किया गया और भारत लाने के प्रयास जारी हैं"
+        },
+        {
+          "at": "2026-11-07T10:54:30+00:00",
+          "date_label": "7 नवंबर, दोपहर 4:24 बजे",
+          "key": "c74b42ed489e",
+          "source_hi": "अमर उजाला",
+          "text": "अमर उजाला ने पुष्टि की कि बॉक्सर की गिरफ्तारी में लॉरेंस बिश्नोई गैंग से कनेक्शन है"
+        },
+        {
+          "at": "2026-11-07T08:36:10+00:00",
+          "date_label": "7 नवंबर, दोपहर 2:06 बजे",
+          "key": "d0a6402259fe",
+          "source_hi": "",
+          "text": "भिलवाड़ा हलचल ने बताया कि बॉक्सर बिश्नोई गैंग को विदेश से समर्थन दे रहा था।"
+        },
+        {
+          "at": "2026-11-07T08:28:12+00:00",
+          "date_label": "7 नवंबर, दोपहर 1:58 बजे",
+          "key": "ab07dd261cb3",
+          "source_hi": "ईटीवी भारत",
+          "text": "ईटीवी भारत ने रिपोर्ट किया कि रोहित शेट्टी के घर पर फायरिंग में बॉक्सर शामिल था।"
+        }
+      ],
+      "headline": "लॉरेंस बिश्नोई गैंग के सदस्य हैरी बॉक्सर की अमेरिकी हिरासत पर भारत‑लाने की प्रक्रिया में देरी",
+      "id": "e810c9c71aeb",
+      "led_from": "2026-11-08T13:52:55.338498+00:00",
+      "led_to": "2026-11-08T19:06:14.972985+00:00",
+      "severity": 4,
+      "words": [
+        "अमेरिका",
+        "कनेक्शन",
+        "गिरफ्तार",
+        "गिरोह",
+        "गैंग",
+        "जारी",
+        "तैयारी",
+        "धमकाने",
+        "प्रयास",
+        "बिश्नोई",
+        "बॉक्सर",
+        "बॉलीवुड",
+        "भारत",
+        "राइट",
+        "लाने",
+        "लॉरेंस",
+        "वाला",
+        "सक्रिय",
+        "सदस्य",
+        "हरि",
+        "हिरासत",
+        "हैंड",
+        "हैरी"
+      ]
+    },
     {
       "against_state": true,
       "beat": "citizen_demand",
@@ -4909,71 +4951,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-11-07T08:48:44+00:00",
-          "date_label": "7 नवंबर, दोपहर 2:18 बजे",
-          "key": "8bb663407554",
-          "source_hi": "",
-          "text": "उदयपुर नगर निगम ने फर्जी पट्टा प्रकरण की पूरी जांच शुरू कर दी और सभी संबंधित अधिकारियों को बर्खास्त करने का आदेश दिया"
-        },
-        {
-          "at": "2026-11-07T08:48:44+00:00",
-          "date_label": "7 नवंबर, दोपहर 2:18 बजे",
-          "key": "6610eda594bc",
-          "source_hi": "",
-          "text": "उदयपुर नगर निगम ने जांच शुरू कर सभी संबंधित अधिकारियों को बर्खास्त करने का आदेश दिया"
-        },
-        {
-          "at": "2026-11-07T08:48:44+00:00",
-          "date_label": "7 नवंबर, दोपहर 2:18 बजे",
-          "key": "f4a91173dbe0",
-          "source_hi": "",
-          "text": "उदयपुर नगर निगम ने फर्जी पट्टा प्रकरण की पूरी जांच शुरू कर सभी संबंधित अधिकारियों को बर्खास्त करने का आदेश दिया"
-        },
-        {
-          "at": "2026-11-07T08:48:44+00:00",
-          "date_label": "7 नवंबर, दोपहर 2:18 बजे",
-          "key": "460a5167760f",
-          "source_hi": "",
-          "text": "हाईकोर्ट के आदेश के बाद सोनी को जेल में दिवाली मनाने का निर्देश दिया गया"
-        },
-        {
-          "at": "2026-11-07T08:48:44+00:00",
-          "date_label": "7 नवंबर, दोपहर 2:18 बजे",
-          "key": "e3c7c8490a2c",
-          "source_hi": "",
-          "text": "हाईकोर्ट ने जमानत याचिका खारिज कर दी और सोनी को जेल में भेज दिया"
-        },
-        {
-          "at": "2026-11-07T08:48:44+00:00",
-          "date_label": "7 नवंबर, दोपहर 2:18 बजे",
-          "key": "b0f65bf895f0",
-          "source_hi": "",
-          "text": "उदयपुर नगर निगम के 272 भूखंडों के फर्जी पट्टा प्रकरण में रिश्वत की मांग का आरोप"
-        },
-        {
-          "at": "2026-11-07T08:48:44+00:00",
-          "date_label": "7 नवंबर, दोपहर 2:18 बजे",
-          "key": "50ebf0549057",
-          "source_hi": "",
-          "text": "साक्ष्य प्रस्तुत करने के बाद कोर्ट ने आरोपों की गंभीरता को मान्यता दी"
-        },
-        {
-          "at": "2026-11-06T20:37:35+00:00",
-          "date_label": "7 नवंबर, रात 2:07 बजे",
-          "key": "2009322d7ee1",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "राजस्थान हाईकोर्ट ने जमानत याचिका खारिज करने का आधिकारिक आदेश जारी किया, जिससे सोनी की जमानत रद्द हो गई"
-        },
-        {
-          "at": "2026-11-06T20:37:35+00:00",
-          "date_label": "7 नवंबर, रात 2:07 बजे",
-          "key": "d662f930a377",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "हाईकोर्ट ने आधिकारिक आदेश जारी किया, जिससे सोनी की जमानत खारिज हो गई"
-        }
-      ],
       "headline": "राजस्थान हाईकोर्ट ने निलंबित ASP मुकेश सोनी की दो करोड़ घूसकांड में जमानत खारिज कर दी",
       "id": "43dd2501406b",
       "led_from": "2026-11-07T16:37:55.644095+00:00",
@@ -5327,30 +5304,7 @@
       "id": "b542ebf58fc9",
       "led_from": "2026-11-05T12:14:55.361753+00:00",
       "led_to": "2026-11-05T15:47:44.092713+00:00",
-      "severity": 4,
-      "words": [
-        "अराजकता",
-        "अश्विनी",
-        "कांग्रेस",
-        "पदयात्रा",
-        "पैदल",
-        "बचाओ",
-        "भजनलाल",
-        "भाजपा",
-        "भाजपाइयों",
-        "मंत्री",
-        "मार्च",
-        "रेल",
-        "रैली",
-        "लोकतंत्र",
-        "वैष्णव",
-        "शामिल",
-        "सहित",
-        "सीएम",
-        "हटाओ",
-        "हमला",
-        "होंगे"
-      ]
+      "severity": 4
     },
     {
       "against_state": true,
@@ -6305,15 +6259,6 @@
       "led_from": "2026-10-12T17:50:05.146575+00:00",
       "led_to": "2026-10-13T03:50:38.692973+00:00",
       "severity": 6
-    },
-    {
-      "against_state": true,
-      "beat": "citizen_demand",
-      "headline": "भीलवाड़ा में वकील पर चाकू हमला, न्यायिक कामकाज पर डिस्ट्रिक्ट बार एसोसिएशन का पूर्ण बहिष्कार",
-      "id": "c86029517d06",
-      "led_from": "2026-10-12T16:04:21.371721+00:00",
-      "led_to": "2026-10-12T17:50:05.146575+00:00",
-      "severity": 8
     }
   ]
 }

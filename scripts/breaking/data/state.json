@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-14T17:02:01.743340+00:00",
-  "feed_hash": "d215af4ebe5bd432",
+  "checked_at": "2026-11-14T19:28:05.237549+00:00",
+  "feed_hash": "4ddd5e8a38711f1d",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 673,
+      "ok": 674,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 727,
+      "ok": 728,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 727,
+      "ok": 728,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 727,
+      "ok": 728,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 673,
+      "ok": 674,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 669,
+      "ok": 670,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 673,
+      "ok": 674,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-14T17:02:01.743701+00:00",
+      "last_ok": "2026-11-14T19:28:05.238276+00:00",
       "note": "",
-      "ok": 978,
+      "ok": 979,
       "streak": 0
     },
     "zee-raj": {
@@ -283,133 +283,167 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-14T17:02:01.743340+00:00",
+  "generated_at": "2026-11-14T19:28:05.237549+00:00",
   "last_snapshot_date": "2026-11-14",
   "lead": {
     "accountability_questions": [
-      "क्या पुलिस आयुक्तालय ने इस प्रदर्शन में उपयोग किए गए बल के बारे में विस्तृत रिपोर्ट तैयार की है?",
-      "महापंचायत ने चेतावनी जारी करने के बाद कौन से अनुशासनात्मक कदम उठाने की योजना बनाई है?",
-      "विधानसभा सुरक्षा विभाग ने बैरिकेडिंग तोड़ने की घटना पर कौन सी सुरक्षा उपायों की समीक्षा की है?"
+      "क्या राज्य निर्वाचन आयोग ने सभी मतदान केंद्रों में बुनियादी सुविधाओं की उपलब्धता सुनिश्चित करने के लिए निर्देश जारी किए हैं?",
+      "क्या मतदान कर्मचारियों को आयुक्त की फटकार के बाद आवश्यक सुविधाओं की पूर्ति के लिए समय सीमा दी गई है?",
+      "क्या चुनाव प्रक्रिया के दौरान किसी भी मतदान केंद्र में फिर से ऐसी लापरवाही देखी गई है?"
     ],
     "against_state": true,
-    "analysis": "लखनऊ में अधिवक्ता सुरक्षा अधिनियम की मांग पर वकीयों ने विधानसभा के बाहर प्रदर्शन किया, जहाँ कई बैरिकेडिंग टूटे। प्रदर्शन के दौरान पुलिस ने हस्तक्षेप किया, लेकिन वकीयों ने घेराव तोड़ कर विधानसभा के पास धरना दिया। महापंचायत ने इस कार्रवाई को अवैध बताया और चेतावनी जारी की। अब तक इस घटना पर पुलिस रिपोर्ट और महापंचायत के नोटिस दोनों उपलब्ध हैं, लेकिन आगे की कार्रवाई अभी स्पष्ट नहीं है।",
-    "beat": "citizen_demand",
+    "analysis": "पंचायती राज चुनाव के चौथे चरण के मतदान के दौरान राज्य निर्वाचन आयुक्त राजेश्वर सिंह ने धौलपुर के एक मतदान केंद्र में शौचालय बंद मिलने पर कड़ी प्रतिक्रिया दी। राज्य निर्वाचन आयुक्त ने मतदान केंद्र के प्रबंधक को “क्या मालिक बने बैठे हो” कहकर लापरवाही पर सवाल उठाया और व्यवस्था सुधारने का आदेश दिया, न्यूज डेस्क, अमर उजाला, धौलपुर के अनुसार। उसी समय, विभिन्न स्रोतों ने बताया कि मतदान के पहले तीन घंटे में 15.81 % से 39.15 % तक मतदान दर में वृद्धि हुई, जिससे चुनाव प्रक्रिया की गति स्पष्ट हुई। अब सवाल यह है कि आयुक्त की फटकार के बाद मतदान केंद्रों में सुधार हुआ है या नहीं, और क्या मतदान कर्मचारियों को आवश्यक सुविधाएँ प्रदान की जा रही हैं।",
+    "beat": "oversight",
     "developments": [
       {
-        "at": "2026-11-14T14:47:25+00:00",
-        "date_label": "14 नवंबर, शाम 8:17 बजे",
-        "key": "701341d96993",
-        "source_hi": "आज तक",
-        "text": "वकीयों ने बैरिकेडिंग तोड़ कर विधानसभा के पास धरना दिया"
-      },
-      {
-        "at": "2026-11-14T10:08:47+00:00",
-        "date_label": "14 नवंबर, दोपहर 3:38 बजे",
-        "key": "344a05cb52a1",
-        "source_hi": "आज तक",
-        "text": "वकीयों ने कई बैरिकेडिंग तोड़ी, पुलिस ने हस्तक्षेप किया"
-      },
-      {
-        "at": "2026-11-14T02:27:00+00:00",
-        "date_label": "14 नवंबर, सुबह 7:57 बजे",
-        "key": "4303872f3388",
+        "at": "2026-11-14T09:19:14+00:00",
+        "date_label": "14 नवंबर, दोपहर 2:49 बजे",
+        "key": "372e4a4345cf",
         "source_hi": "",
-        "text": "महापंचायत ने प्रदर्शन को अवैध घोषित कर चेतावनी जारी की"
+        "text": "एक बजे तक कुल मतदान 39.15 % तक पहुंची"
+      },
+      {
+        "at": "2026-11-14T07:18:57+00:00",
+        "date_label": "14 नवंबर, दोपहर 12:48 बजे",
+        "key": "737880e85633",
+        "source_hi": "",
+        "text": "चौथे चरण के शुरुआती तीन घंटे में 15.81 % मतदान दर्ज हुआ"
+      },
+      {
+        "at": "2026-11-14T06:36:49+00:00",
+        "date_label": "14 नवंबर, दोपहर 12:06 बजे",
+        "key": "12b85e03cc55",
+        "source_hi": "",
+        "text": "भरतपुर में सुबह 10 बजे तक 17.92 % मतदान हुआ, आयुक्त ने जायजा लिया"
+      },
+      {
+        "at": "2026-11-14T02:35:07+00:00",
+        "date_label": "14 नवंबर, सुबह 8:05 बजे",
+        "key": "b81cc50756e0",
+        "source_hi": "न्यूज डेस्क, अमर उजाला, धौलपुर",
+        "text": "धौलपुर में मतदान केंद्र पर शौचालय बंद मिला, आयुक्त ने वी.डी.ओ. से फटकार की"
       }
     ],
     "general": false,
-    "headline": "लखनऊ में वकीयों ने विधानसभा के बाहर बैरिकेडिंग तोड़ी, महापंचायत ने चेतावनी जारी की",
-    "id": "b443ce387baf",
+    "headline": "राज्य निर्वाचन आयुक्त ने धौलपुर में मतदान केंद्र की बुनियादी सुविधाओं पर कड़ी फटकार दी",
+    "id": "c3ff1bb1abdb",
     "key_facts": [
+      {
+        "evidence_ids": [
+          0,
+          4
+        ],
+        "text": "राज्य निर्वाचन आयुक्त ने धौलपुर में शौचालय बंद मिलने पर \"क्या मालिक बने बैठे हो\" कहा"
+      },
+      {
+        "evidence_ids": [
+          2
+        ],
+        "text": "चौथे चरण के मतदान के पहले तीन घंटे में 15.81 % मतदान दर्ज हुआ"
+      },
       {
         "evidence_ids": [
           1
         ],
-        "text": "वकीयों ने अधिवक्ता सुरक्षा अधिनियम की मांग पर प्रदर्शन किया"
-      },
-      {
-        "evidence_ids": [
-          0,
-          2,
-          3
-        ],
-        "text": "वकीयों ने विधानसभा के बाहर कई बैरिकेडिंग तोड़ी"
+        "text": "एक बजे तक मतदान दर 39.15 % तक पहुंची"
       },
       {
         "evidence_ids": [
           3
         ],
-        "text": "महापंचायत ने प्रदर्शन को अवैध घोषित कर चेतावनी जारी की"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "पुलिस ने प्रदर्शन को रोकने की कोशिश की, लेकिन वकीयों ने घेराव तोड़ दिया"
+        "text": "भरतपुर में सुबह 10 बजे तक 17.92 % मतदान हुआ"
       }
     ],
-    "newest_evidence_at": "2026-11-14T14:47:25+00:00",
+    "newest_evidence_at": "2026-11-14T14:21:03+00:00",
     "severity": 5,
     "sources": [
       {
-        "outlet": "आज तक",
-        "summary": "वकीयों ने अधिवक्ता सुरक्षा कानून की मांग पर प्रदर्शन किया, बैरिकेडिंग तोड़ कर विधानसभा के पास धरना दिया।",
-        "title": "लखनऊ में वकीलों का प्रदर्शन, बैरिकेडिंग तोड़ विधानसभा गेट पर दिया धरना, देखें बवाल",
-        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQaWNBbHowc2xmQzNpVVJ4SjgyZlI1eWhnTnc3NktXYnNfYUZSQVhMbFFSQ0t4eHlSRHYxN2taY3RHdEltam16OUZ0MlRNUFpKajY1bTNQaDloOVE3M0JxOGdQX0lnek1jT3R4VFk4ZF9tYzk5amYwMm1xZ19wYk9NeVhUNmsyWXBnM0JHY05mcERnU01JQ1U2SjFxY1RzX05OdUlGQUVId2Z3dFJfYTV4cTgxX2F1QVlTRnlNcTVhUVhRY0FhaGt2ZFBwc3hxeV9oMjRNN0p1TFYwYXcySHhWcTRFSjlTWDgzOFVGTWNLVGk5X0p3Wm5qTWY3WVlmTXNaYWRv0gGIAkFVX3lxTE16NzhLQkdKQTBmTExVWUNZcElGWkNGOXZKXzY5SVh3T09RSjFrVzUwaUxiMDlrVmJBUGczbHRpNWQ1N0JIZjlfVlMxanNRbC1JMm1BRmQ4RE9DMmFTVEpzUGMwRG9WYWR0T2VHcjV0dWJlT2NtZlFIeFQwdFJ5OF9PMDh1c1BNa0pra2t1WS1ZeUpzUDBiWWd5b2FWN01XcnpTQ05YX3NxZngtaHhEWW1GR2lXcXVld0lOeXFORnJfZ0hhSWdyQUZjUmpUcjZ5cmhCTzB4bzNRVm1KVkVpUy1vMkFPXzBIRWxIRVR4T0lKeWNWVjlVQkJJbkJqY1c5cXVKZkJrZ083NA?oc=5",
-        "when": "14 नवंबर, शाम 8:17 बजे"
-      },
-      {
-        "outlet": "हिन्दुस्थान समाचार",
-        "summary": "वकीयों ने अधिवक्ता सुरक्षा अधिनियम की मांग पर विधानसभा की ओर बढ़ते हुए बैरिकेडिंग तोड़ी।",
-        "title": "अधिवक्ता सुरक्षा कानून की मांग पर लखनऊ में वकीलों का प्रदर्शन, बैरिकेडिंग तोड़ विधानसभा की ओर बढ़े",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNd1ZFbXJmcERmUy1JNEhpYlNyRWZNVHdMNzVtZFlXMkhLcUFiaFlELWw0STAwdUk2YndGQlhscVNBUVU3ck9JTHQ2NW5ZWUgxaE92Nzh6QlU4R0pIVFFWWTFDN2lkTGlNLUlXMkRpOE9PalhfcW16ek5mQkNuY21ta21QVXU?oc=5",
-        "when": "14 नवंबर, शाम 5:42 बजे"
-      },
-      {
-        "outlet": "आज तक",
-        "summary": "वकीयों ने प्रदर्शन के दौरान कई बैरिकेडिंग तोड़ी, पुलिस ने हस्तक्षेप किया।",
-        "title": "लखनऊ में वकीलों का विधानसभा के बाहर प्रदर्शन, कई बैरिकेडिंग टूटे",
-        "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNLWRoSzRBMEpOYzM2aUVZVnp5c1EzVkM2VlJWUndVWXo3ZTkyMFdsbnpOc0dQelBubnRpUkt3bDNRbjZyQTUtSFE5Mlp6UVV6d2Y2RnNQUEhKczl4YUV3U2xqd25Jd2h2dHF1bnFDVEFCdHFJQjBwZTNWRWRqajYtaUFtSkNzZ0VJOFVsMmw1ckNCN21uYkl0SDR5eUlJNjBlMWNZcDFuZk5tbjdmWEJ5c3oyaUNpTjBsUFlFdjdFcmdSVEZ2Q2w4bkZsRGttUG4zQzRIT19IUkV0WUduclZZQkNPaUV4QlBCa184enhYT2VuQ242NW9vTk9jRklhVDF10gGAAkFVX3lxTE0tZGhLNEEwSk5jMzZpRVlWenlzUTNWQzZWUlZSd1VZejdlOTIwV2xuek5zR1B6UG5udGlSS3dsM1FuNnJBNS1IUTkyWnpRVXp3ZjZGc1BQSEpzOXhhRXdTbGp3bkl3aHZ0cXVucUNUQUJ0cUlCMHBlM1ZFZGpqNi1pQW1KQ3NnRUk4VWwybDVyQ0I3bW5iSXRINHl5SUk2MGUxY1lwMW5mTm1uN2ZYQnlzejJpQ2lOMGxQWUV2N0VyZ1JURnZDbDhuRmxEa21QbjNDNEhPX0hSRXRZR25yVllCQ09pRXhCUEJrXzh6eFhPZW5DbjY1b29OT2NGSWFUMXU?oc=5",
-        "when": "14 नवंबर, दोपहर 3:38 बजे"
+        "outlet": "राजस्थान पत्रिका",
+        "summary": "",
+        "title": "धौलपुर में चुनाव आयुक्त ने मतदान केंद्र की बुनियादी सुविधाओं पर फटकार की।",
+        "url": "https://www.patrika.com/dholpur-news/rajasthan-election-commissioner-rajeshwar-singh-rebukes-vdo-dholpur-21051929",
+        "when": "14 नवंबर, शाम 7:51 बजे"
       },
       {
         "outlet": "",
-        "summary": "वकीयों ने अधिवक्ता सुरक्षा अधिनियम की मांग पर बैरिकेडिंग तोड़ी, महापंचायत ने चेतावनी जारी की।",
-        "title": "लखनऊ में अधिवक्ता सुरक्षा अधिनियम की मांग को लेकर वकीयों का प्रदर्शन, विधानसभा के बाहर तोड़ी बैरिकेडिंग; महापंचायत की चेतावनी",
-        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNWJRdWplcjBHSDRrVGJ2SlFTZFU3WG9qNllGQjk4eDRlX0R2cXpfeUxYcGMwSWVvZU43b1pOTXhDTVRJMkhoY1VJc2FYMXI4eWlzdVpnRWtSLTg5MVp6MXVNVzd1Z2pnNTltZkU3cUU4WkYtNFp6YzM1RkhvQl9WZ09mclVxNC0xZFE?oc=5",
-        "when": "14 नवंबर, सुबह 7:57 बजे"
+        "summary": "चौथे चरण के मतदान में एक बजे तक 39.15 % मतदान दर्ज हुआ।",
+        "title": "राजस्थान: पंचायत चुनाव के चौथे चरण में एक बजे तक 39.15 प्रतिशत मतदान",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPeWRpenRNcExqZzRHNEVVLWpIUE1tb1otRmM5N1JoVkFkaV9lenlsMFdvREt1WGdJMnlKNVdRdjVJUDk5TWNZblFJTEVRMVZYbnIwbzhnNFB4eXNjQ043WTBxa3czWGxKODAwQkxETXc5bjhjX3RqbUFBSEtqZjNSUVU5UXJxOWU2dF9UVlRDZkRQbzZleTV5MjIwS041Rm5TOGxfY2RzM3JpX2E1TW1NeUVaZ1hZVkdFdW5zUUEzb2N5UQ?oc=5",
+        "when": "14 नवंबर, दोपहर 2:49 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "मतदान के शुरुआती तीन घंटे में 15.81 % मतदान हुआ।",
+        "title": "राजस्थान में पंचायत चुनाव के चौथे चरण का मतदान जारी, शुरुआती तीन घंटे में 15.81 प्रतिशत मतदान",
+        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOTG9qc2pMWkRiMnVUVXNhR3dKNDMwM0h4MUhKMXlDdHhmQjNlNnFjTkRudHJ2REpmZHlOWUQzZHk4TmJLZlhBWTZBbFNXa2V3X1dUUWFocW5HbVlMRnZDc25pT0xELXpQRnQySi1iWHlxYnpSTnFCZDlKUVc1OURkcUJOcGJkUkNGeVBoNEV0cHZGaW1ISkRCanNJMXRjOUFGX183MlExWjVUUUs0SnpLM3h6NGk2cXQzQWxVc3JwQkk5aHpKUXFNUUlmUlp6aHVOcm52Q0lvaG93Q1AyNFkyMzZleVdsRDNSV3FBSWF3SjV2UdIB9wFBVV95cUxOMDNLT24yel90MTVVOG9malh4NkxhUkZCNk85THk1UERhY3FrUTVEOThWcnBuTjNOQmcwNjF6R19reUpCWGs2VnNFblZqcU1ySDdVaDBzZmRsX0N4aW9TQm1HNktxSlJfMlJhQW5scGU2SkR5WVJtRHFmVzNBNU80eVdiRVRZV0ltblkyWkN2eU1MZUNBRlp0MUdmcC13Y0FtQXZSdm9iVXNYTzlFbl83Z0I4UW9va1JtQno1N1JTY3Z1M1ZtTWxJaEpZbXM3LVk5TXVjYnhvQ1lSS2VzOGZJbGxGZ2xNMUlsbldwNUZPYWJpaTIyX0ZR?oc=5",
+        "when": "14 नवंबर, दोपहर 12:48 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "भरतपुर में सुबह 10 बजे तक 17.92 % मतदान हुआ।",
+        "title": "भरतपुर पंचायत चुनाव: सुबह 10 बजे तक 17.92 प्रतिशत मतदान, निर्वाचन आयुक्त ने लिया जायजा",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdlFsbUJTajVJakZNdGZrSS1pb3RidzBOcjdCMENLN1ViTkVaZjNJTzludnZ6VlFPYjRrOHpzV05FRTVveWdNY2RiWW9zdm4zakFINzlyYkdfdWU0dGc3WDNZNDh2Q3NmeDJBbEdiR085UEgxQTRVdFhzODlJMlhWeHdwM3hTeTByQUh3OF9IM0dKaXAwX0Q3M2UzWm1XYjZ0MnZBMDVUby1PU0JJY1dINGVEdjFDM2pWUTNYSWpYQlZZUQ?oc=5",
+        "when": "14 नवंबर, दोपहर 12:06 बजे"
+      },
+      {
+        "outlet": "न्यूज डेस्क, अमर उजाला, धौलपुर",
+        "summary": "धौलपुर में शौचालय बंद मिलने पर आयुक्त ने कड़ी फटकार की।",
+        "title": "धौलपुर में मतदान केंद्र पर शौचालय बंद मिला तो भड़के चुनाव आयुक्त, वीडीओ से बोले- क्या मालिक बने बैठे हो?",
+        "url": "https://www.amarujala.com/video/rajasthan/dholpur/state-election-commissioner-takes-a-strict-stance-in-dholpur-reprimands-officials-over-arrangements-at-polling-stations-dholpur-news-c-1-1-noi1576-4934417-2026-11-14",
+        "when": "14 नवंबर, सुबह 8:05 बजे"
       }
     ],
-    "started_at": "2026-11-14T17:02:01.743340+00:00",
-    "what_next": "अगले सप्ताह में पुलिस रिपोर्ट और महापंचायत के नोटिस की सार्वजनिक सुनवाई की तिथि पर नज़र रखें।",
+    "started_at": "2026-11-14T19:28:05.237549+00:00",
+    "what_next": "आगामी चरण में मतदान केंद्रों की स्थिति की जाँच के परिणाम और आयुक्त की फटकार के बाद सुधार कार्यों की रिपोर्ट पर नज़र रखें।",
     "words": [
-      "अधिनियम",
-      "अधिवक्ता",
-      "कानून",
-      "गेट",
-      "चेतावनी",
-      "टूटे",
-      "तोड़",
-      "तोड़ी",
-      "तोड़",
-      "देखें",
-      "धरना",
-      "प्रदर्शन",
-      "बढ़े",
-      "बवाल",
-      "बाहर",
-      "बैरिकेडिंग",
-      "महापंचायत",
-      "मांग",
-      "लखनऊ",
-      "लेकर",
-      "वकीलों",
-      "विधानसभा",
-      "सुरक्षा"
+      "vdo",
+      "आयुक्त",
+      "आयोग",
+      "केंद्र",
+      "केंद्रों",
+      "क्या",
+      "घंटे",
+      "चरण",
+      "चुनाव",
+      "चौथे",
+      "जायजा",
+      "जारी",
+      "तीन",
+      "दूंगा",
+      "धौलपुर",
+      "निर्वाचन",
+      "पंचायत",
+      "पंचायती",
+      "प्रतिशत",
+      "फटकार",
+      "बंद",
+      "बजे",
+      "बने",
+      "बीच",
+      "बैठा",
+      "बैठे",
+      "बोले",
+      "भड़के",
+      "भरतपुर",
+      "मतदान",
+      "मालिक",
+      "मिला",
+      "राज",
+      "राजेश्वर",
+      "राज्य",
+      "लगाई",
+      "लताड़",
+      "वीडीओ",
+      "व्यवस्थाओं",
+      "शुरुआती",
+      "शौचालय",
+      "सख्ती",
+      "सस्पेंड",
+      "सुबह"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-14T17:02:01.743340+00:00",
+    "fetched_at": "2026-11-14T19:28:05.237549+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -426,36 +460,76 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "",
-      "title": "वकीयों ने बैरिकेडिंग तोड़ कर विधानसभा के पास पहुंचे, महापंचायत ने चेतावनी जारी की।",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLTJwcEktNWVWMHMwa0dldnBvUjY4MmJLSEpZWXRicW43Si14c3BpODNyeHd0bkJpa2xWRU5iYzU1LV9qckNIOUh6dWlkYTdNeDBoT19xdnluQmtQMGV4ckVHeTBYU2QwQTB3YkdneF80Ykdva2ozQ1JVOU16aEYwZ1Y2MDd0MGF3a2dJX1BKSXJPUjlCdzdPTkpQT1dUMW1EZXZnMjJMcWVwZFU?oc=5",
+      "outlet": "आज तक",
+      "summary": "वकीयों ने विधानसभा के सामने धरना दिया, पुलिस ने बैरिकेड तोड़ी।",
+      "title": "लखनऊ में वकीलों का प्रदर्शन, बैरिकेडिंग तोड़ विधानसभा गेट पर दिया धरना",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQaWNBbHowc2xmQzNpVVJ4SjgyZlI1eWhnTnc3NktXYnNfYUZSQVhMbFFSQ0t4eHlSRHYxN2taY3RHdEltam16OUZ0MlRNUFpKajY1bTNQaDloOVE3M0JxOGdQX0lnek1jT3R4VFk4ZF9tYzk5amYwMm1xZ19wYk9NeVhUNmsyWXBnM0JHY05mcERnU01JQ1U2SjFxY1RzX05OdUlGQUVId2Z3dFJfYTV4cTgxX2F1QVlTRnlNcTVhUVhRY0FhaGt2ZFBwc3hxeV9oMjRNN0p1TFYwYXcySHhWcTRFSjlTWDgzOFVGTWNLVGk5X0p3Wm5qTWY3WVlmTXNaYWRv0gGIAkFVX3lxTE16NzhLQkdKQTBmTExVWUNZcElGWkNGOXZKXzY5SVh3T09RSjFrVzUwaUxiMDlrVmJBUGczbHRpNWQ1N0JIZjlfVlMxanNRbC1JMm1BRmQ4RE9DMmFTVEpzUGMwRG9WYWR0T2VHcjV0dWJlT2NtZlFIeFQwdFJ5OF9PMDh1c1BNa0pra2t1WS1ZeUpzUDBiWWd5b2FWN01XcnpTQ05YX3NxZngtaHhEWW1GR2lXcXVld0lOeXFORnJfZ0hhSWdyQUZjUmpUcjZ5cmhCTzB4bzNRVm1KVkVpUy1vMkFPXzBIRWxIRVR4T0lKeWNWVjlVQkJJbkJqY1c5cXVKZkJrZ083NA?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "पंजाब के गुरुदासपुर से दो मुख्य आरोपियों को गिरफ्तार किया गया।",
+      "title": "राजस्थान में रेलवे ट्रैक ब्लास्ट मामले में बड़ा खुलासा, दो मुख्य आरोपी पंजाब से गिरफ्तार",
+      "url": "https://www.patrika.com/sri-ganganagar-news/rajasthan-sriganganagar-railway-track-blast-main-accused-arrested-punjab-21052227",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "राजस्थान में जल जीवन मिशन को लेकर राजनीतिक विवाद उभरा।",
+      "summary": "",
+      "title": "राज्य मंत्री ने जल जीवन मिशन में भ्रष्टाचार का आरोप लगाया।",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQLXg1cmJvaUp3UFplSHhwWDdtaXhuNDZOVXNKSHNYSUNBSzdjZ01tNmtSdm43WkVJRm9FWXpHYS1xU2pjNTZiU0pLN1NaRUtSNGg2WFVYODU5SV82ZTR6YlEtVDBkY3VhcXZTR1RBOGZhVU5IVWRUUXBnaTJuYUdnT2NGam9OMWZsS0Y3dGQ5ZWpRZ0xPRXJBUi1PYnFFOE53ekNzYXVHRFZES09oM1ZKblh0ajlTOFJzenM1OHlRTVRmMXQyWWZibdIByAFBVV95cUxQLXg1cmJvaUp3UFplSHhwWDdtaXhuNDZOVXNKSHNYSUNBSzdjZ01tNmtSdm43WkVJRm9FWXpHYS1xU2pjNTZiU0pLN1NaRUtSNGg2WFVYODU5SV82ZTR6YlEtVDBkY3VhcXZTR1RBOGZhVU5IVWRUUXBnaTJuYUdnT2NGam9OMWZsS0Y3dGQ5ZWpRZ0xPRXJBUi1PYnFFOE53ekNzYXVHRFZES09oM1ZKblh0ajlTOFJzenM1OHlRTVRmMXQyWWZibQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "ईटीवी भारत",
+      "summary": "कोर्ट ने एसीबी की नियुक्ति प्रक्रिया पर सवाल उठाए।",
+      "title": "जेडीए का प्रवर्तन अधिकारी बरी, कोर्ट ने एसीबी की कार्यप्रणाली पर उठाए सवाल",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQa000V3JCQmtfQXBmTVlhNy11WDltVk5UQUVrc2RqczFtRG11WkdkTE1lVERuN01pNmVPNTl4ZVdjcDBiMWMwWHpPa0NHZlpOT0FFY1Q1ZTBLRHVEcmdwQ0o1OGlNbXF4eHpyb1BRMzhPemlUa01hY2JXZVFtNE5yZlUwak13T05zdGVrS1A2Z2JhcS1vLV9SN2xTUzVxdmNkdDVKd003VUpXTjgyV0hndzZLWko4Rk12V0JrMWJCcEZITlpJ0gHKAUFVX3lxTFBPN1ZBa21rTFFzNXFqdEZHYi1hZ1B3U3hXNnJrR1gxbG9mOWtaZHpuX0JGa1ltUjBtS1haUW5xNU1kTDlSRDRHRmRJdUNnWWlsbERGWWZ0UEl0elNrclkxRFBuY1Nsck0yc1BjbDdEajdmalNNcGNHVndER0RwbXBvRFhnRjdhZXBLbWppREt6RHZXQzlNc3BWM0d5TlM3VDdsUjZnbi1jRHBTRk9JVDhSSlZ5WTdxX0JOSU5nNG9UYnJWZ0tqejIxMlE?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "मंत्री ने जल जीवन मिशन को भ्रष्टाचार का अड्डा कहा।",
       "title": "राजस्थान के मंत्री का गहलोत पर पलटवार: 'जल जीवन मिशन' कांग्रेस के राज में भ्रष्टाचार का अड्डा बना",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOc3NqQ3hsU1hzT3F6dkZZZGU2UlkwOUVLRUZGNWJGTGVzZ1Z0ck9VQTJNenp5UF9RZnhCNlE4MU5NWWE0S0c2THN3OWl3M21RYW9nNFhkRWhzXzJyWnFBUHYyS3BCbEZvNElwMlFvRnJ2cmpKQkNPZlhmQkRBemEzdGZCSmc3MmZyZC1VZ0drN2hIWU5wNXZLX0dIbGV3QWZKY0lxa2pkR1J6MDAzcUxsbUhPRzFLb3FRaTdJRDIzWnd3VElzMWQyYWZPZjQ3QdIB0wFBVV95cUxQYzhHdUhVSS1mYnFzZkNCV1l0UFdJWjcweE5TdkxwQ2RYU1Fsd1NuOUtQa3BSckRzeEtmLThsbG85b0pnMzlFcjZadEZseTlMUzdLNHQyWGtpMUZDWWdaQ1dxaEJyZXRzNUsyUlJnYWJDWVFsSm4yY1VlaUttLUJ6RVd4dGt6aWcwZmN0dHRQTzVJaGpBbDdvOXNLWGxyT0lSWFczSGFTNjJWRmQ4bVJ0cGw4OHJodkdkTEdURERJa2lVMHlMaGRzQl9ROG0yMU5tSUxV?oc=5",
       "when": ""
     },
     {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "",
-      "title": "राजस्थान में परिवहन विभाग के चेकपोस्ट पर भ्रष्टाचार के आरोप सामने आए।",
-      "url": "https://www.patrika.com/jaipur-news/rajasthan-transport-department-fake-checkposts-hoarding-scam-illegal-extortion-200-crore-21050917",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "",
-      "title": "राजस्थान में पंचायती राज विभाग में नई भर्ती की योजना तैयार की गई।",
-      "url": "https://www.patrika.com/jaipur-news/rajasthan-panchayati-raj-new-recruitment-vacancy-details-2028-21051037",
+      "outlet": "",
+      "summary": "पंजाब से दो मुख्य आरोपियों को गिरफ्तार किया गया, सहयोगियों को हिरासत में रखा गया।",
+      "title": "श्रीगंगानगर रेलवे धमाका: पंजाब से दो मुख्य आरोपियों की गिरफ्तारी और सहयोगियों की हिरासत",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5BOXFyMGFHNEsxazZKeGIxQURIVE1reGV6NkxkTkY4QXlYeGlDelNBMDlIeEdOZFpROXNrbEtSZ2V3aDdfVjZsdWY4NkpiQUNMQ1pOSkhHUk9TdDM1U0luaFJmNFRWbkZoTFVXdmxR?oc=5",
       "when": ""
     }
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-14T19:28:05.237549+00:00",
+      "calls": 4,
+      "lead": "राज्य निर्वाचन आयुक्त ने धौलपुर में मतदान केंद्र की बुनियादी सुविधाओं पर कड़ी फटकार दी",
+      "lead_id": "c3ff1bb1abdb",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “उन्होंने मतदान केंद्र के प्रबंधक को \"क्या मालिक बने बैठे हो\" कहकर लापरवाही पर सवाल उठाए और व्यवस्था सुधारने का आदेश…”",
+          "sentence": "उन्होंने मतदान केंद्र के प्रबंधक को \"क्या मालिक बने बैठे हो\" कहकर लापरवाही पर सवाल उठाए और व्यवस्था सुधारने का आदेश दिया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 162,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 2.4,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "Rajasthan: ‘मालिक बने बैठे हो क्या? सस्पेंड कर घर बैठा दूंगा..,’ पंचायत चुनाव के बीच…"
+      ]
+    },
     {
       "at": "2026-11-14T17:02:01.743340+00:00",
       "calls": 3,
@@ -1578,26 +1652,6 @@
       "tried": [
         "जयपुर: पुलिस ने जबरन कराया CRPF के सब इंस्पेक्टर का अंतिम संस्कार, प्रदर्शनकारियों पर…"
       ]
-    },
-    {
-      "at": "2026-11-07T23:56:32.623490+00:00",
-      "calls": 3,
-      "lead": "पुलिस ने CRPF सब‑इंस्पेक्टर का जबरन अंतिम संस्कार करवाया, प्रदर्शनकारियों पर लाठीचार्ज",
-      "lead_id": "166260670051",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 93,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 7.3,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "जयपुर: पुलिस ने जबरन कराया CRPF के सब इंस्पेक्टर का अंतिम संस्कार, प्रदर्शनकारियों पर…"
-      ]
     }
   ],
   "schema": 1,
@@ -1656,10 +1710,12 @@
     "05f660164f81": "2026-11-11T14:13:47.255039+00:00",
     "0605fa8519eb": "2026-11-14T14:29:24.188967+00:00",
     "0616319b9f33": "2026-11-10T12:57:21.790799+00:00",
+    "061cb3568316": "2026-11-14T19:28:05.237549+00:00",
     "06313dce03a2": "2026-11-11T00:53:25.014853+00:00",
     "0661b72ab6c2": "2026-11-12T18:52:33.544926+00:00",
     "067540a6eab4": "2026-11-13T16:15:29.978737+00:00",
     "067864eb0a7c": "2026-11-12T10:58:00.283642+00:00",
+    "06a0604413e3": "2026-11-14T19:28:05.237549+00:00",
     "06ba9261d28a": "2026-11-12T18:52:33.544926+00:00",
     "06cab7743040": "2026-11-13T22:34:20.137942+00:00",
     "06e1c00c0e5c": "2026-11-14T14:29:24.188967+00:00",
@@ -1787,6 +1843,7 @@
     "14ddc1bc6041": "2026-11-08T13:52:55.338498+00:00",
     "14e54ad74da4": "2026-11-10T09:43:21.680243+00:00",
     "14fee16fcef7": "2026-11-13T07:53:06.511695+00:00",
+    "1505e00fe2a6": "2026-11-14T19:28:05.237549+00:00",
     "1546feec3cc8": "2026-11-10T12:57:21.790799+00:00",
     "1557b57ee27e": "2026-11-10T12:57:21.790799+00:00",
     "15a2cac5eedc": "2026-11-09T17:26:05.541522+00:00",
@@ -2072,6 +2129,7 @@
     "31a27f51cc73": "2026-11-10T20:36:18.098790+00:00",
     "31cf226d728c": "2026-11-13T07:53:06.511695+00:00",
     "31d86c147628": "2026-11-09T12:05:34.858468+00:00",
+    "31fa3ef9bf16": "2026-11-14T19:28:05.237549+00:00",
     "320c7f9e4f00": "2026-11-10T09:43:21.680243+00:00",
     "320ec1e2ef59": "2026-11-13T18:01:53.237495+00:00",
     "3276a5e30ef1": "2026-11-09T12:05:34.858468+00:00",
@@ -2218,6 +2276,7 @@
     "3fd59a85d796": "2026-11-09T12:05:34.858468+00:00",
     "3fe67c42df00": "2026-11-10T12:57:21.790799+00:00",
     "400b6fc44819": "2026-11-13T16:15:29.978737+00:00",
+    "400bfa17bc71": "2026-11-14T19:28:05.237549+00:00",
     "4011d6d3e21e": "2026-11-14T10:23:45.623336+00:00",
     "403dc24101c9": "2026-11-09T17:26:05.541522+00:00",
     "405268335bd9": "2026-11-11T06:04:20.577058+00:00",
@@ -2287,6 +2346,7 @@
     "46f28644368b": "2026-11-10T01:29:00.889376+00:00",
     "46fbbfd615cc": "2026-11-13T16:15:29.978737+00:00",
     "4704fdf68534": "2026-11-10T20:36:18.098790+00:00",
+    "4718d790bd1e": "2026-11-14T19:28:05.237549+00:00",
     "4720231e52f7": "2026-11-12T13:14:00.359972+00:00",
     "473c174393bf": "2026-11-11T08:22:16.853708+00:00",
     "477f8dce58cf": "2026-11-10T09:43:21.680243+00:00",
@@ -2503,6 +2563,7 @@
     "5e2b80cf2c17": "2026-11-12T21:05:36.078966+00:00",
     "5e2c776759c1": "2026-11-14T17:02:01.743340+00:00",
     "5e55737115ff": "2026-11-10T12:57:21.790799+00:00",
+    "5e665f0f6f2c": "2026-11-14T19:28:05.237549+00:00",
     "5e80f9ad7791": "2026-11-11T14:13:47.255039+00:00",
     "5e8fc889e30c": "2026-11-14T17:02:01.743340+00:00",
     "5ea879045fcd": "2026-11-10T23:15:17.023348+00:00",
@@ -2554,8 +2615,10 @@
     "634c1115fb4e": "2026-11-10T17:45:07.927899+00:00",
     "634daeb0bde0": "2026-11-09T12:05:34.858468+00:00",
     "634dba3246f7": "2026-11-11T21:25:56.422865+00:00",
+    "635a8477a765": "2026-11-14T19:28:05.237549+00:00",
     "6368624a211c": "2026-11-11T21:25:56.422865+00:00",
     "63924c608c06": "2026-11-14T03:09:20.262146+00:00",
+    "639330b3aadf": "2026-11-14T19:28:05.237549+00:00",
     "639ea509f6f0": "2026-11-10T09:43:21.680243+00:00",
     "63c595fa73df": "2026-11-13T07:53:06.511695+00:00",
     "63ce7ec06cfe": "2026-11-10T12:57:21.790799+00:00",
@@ -2670,6 +2733,7 @@
     "6ec2e2a43686": "2026-11-07T23:56:32.623490+00:00",
     "6ed871fff01f": "2026-11-10T12:57:21.790799+00:00",
     "6eea633bb521": "2026-11-14T14:29:24.188967+00:00",
+    "6efc7e1a8f25": "2026-11-14T19:28:05.237549+00:00",
     "6f18c598ecc5": "2026-11-14T06:59:35.923494+00:00",
     "6f39fbf4b293": "2026-11-09T17:26:05.541522+00:00",
     "6f41483cf844": "2026-11-12T02:55:48.255404+00:00",
@@ -2700,6 +2764,7 @@
     "7191b9b2b8eb": "2026-11-08T06:41:14.758179+00:00",
     "71afd3e682e7": "2026-11-09T06:14:54.671591+00:00",
     "71c2346d83f9": "2026-11-13T07:53:06.511695+00:00",
+    "71eff1461481": "2026-11-14T19:28:05.237549+00:00",
     "722b8452d0c3": "2026-11-13T07:53:06.511695+00:00",
     "726e4e3cc82a": "2026-11-09T22:41:16.963212+00:00",
     "727dfece55b9": "2026-11-12T02:55:48.255404+00:00",
@@ -2713,6 +2778,7 @@
     "735fea02227d": "2026-11-14T10:23:45.623336+00:00",
     "73a133fc1976": "2026-11-12T21:05:36.078966+00:00",
     "73c1e6368458": "2026-11-13T22:34:20.137942+00:00",
+    "73d0d6908126": "2026-11-14T19:28:05.237549+00:00",
     "73f06f5f2791": "2026-11-07T20:29:22.014182+00:00",
     "7418c406c9d8": "2026-11-12T02:55:48.255404+00:00",
     "742f94ddf3ca": "2026-11-09T12:05:34.858468+00:00",
@@ -2731,6 +2797,7 @@
     "75b6a5b3e404": "2026-11-10T09:43:21.680243+00:00",
     "75b80ac658d2": "2026-11-12T02:55:48.255404+00:00",
     "75ca6ab20d1b": "2026-11-07T20:29:22.014182+00:00",
+    "75ef0ce226d2": "2026-11-14T19:28:05.237549+00:00",
     "7600858f0b6b": "2026-11-13T16:15:29.978737+00:00",
     "76051d3a9a2b": "2026-11-12T18:52:33.544926+00:00",
     "7606dc7b590c": "2026-11-10T20:36:18.098790+00:00",
@@ -2756,6 +2823,7 @@
     "77ca46342cb1": "2026-11-07T20:29:22.014182+00:00",
     "77cfa7348454": "2026-11-11T21:25:56.422865+00:00",
     "77d484efcde1": "2026-11-12T10:58:00.283642+00:00",
+    "781d94007cfa": "2026-11-14T19:28:05.237549+00:00",
     "787283f9e56c": "2026-11-14T10:23:45.623336+00:00",
     "78858a2e2a81": "2026-11-12T10:58:00.283642+00:00",
     "7897f89b5fdf": "2026-11-08T00:31:10.784594+00:00",
@@ -2861,6 +2929,7 @@
     "8275618587c3": "2026-11-11T14:13:47.255039+00:00",
     "827bebea393f": "2026-11-13T07:53:06.511695+00:00",
     "82dc0483dc3e": "2026-11-10T12:57:21.790799+00:00",
+    "82eda7100233": "2026-11-14T19:28:05.237549+00:00",
     "834279be7a3e": "2026-11-14T10:23:45.623336+00:00",
     "8384334e6199": "2026-11-11T08:22:16.853708+00:00",
     "838ff2319eb5": "2026-11-10T20:36:18.098790+00:00",
@@ -2930,11 +2999,14 @@
     "89a8396cd5d9": "2026-11-14T03:09:20.262146+00:00",
     "89b22cc7ffa3": "2026-11-12T13:14:00.359972+00:00",
     "89b8b1e82320": "2026-11-11T21:25:56.422865+00:00",
+    "8a4bae3d124f": "2026-11-14T19:28:05.237549+00:00",
     "8a58e17037fb": "2026-11-14T17:02:01.743340+00:00",
     "8a646bffa088": "2026-11-13T18:01:53.237495+00:00",
     "8a6859b5d583": "2026-11-12T02:55:48.255404+00:00",
     "8a6da87cd466": "2026-11-09T12:05:34.858468+00:00",
     "8a8518c24f33": "2026-11-10T09:43:21.680243+00:00",
+    "8a9d445e1fd6": "2026-11-14T19:28:05.237549+00:00",
+    "8af37290e55f": "2026-11-14T19:28:05.237549+00:00",
     "8b1468528892": "2026-11-14T14:29:24.188967+00:00",
     "8b321424c0c6": "2026-11-13T09:57:20.993142+00:00",
     "8b37e3e5a752": "2026-11-11T08:22:16.853708+00:00",
@@ -3001,6 +3073,7 @@
     "912846cd0244": "2026-11-14T17:02:01.743340+00:00",
     "91332abca32e": "2026-11-08T13:52:55.338498+00:00",
     "914bb434c980": "2026-11-14T03:09:20.262146+00:00",
+    "91624a8764d4": "2026-11-14T19:28:05.237549+00:00",
     "9170baf45854": "2026-11-13T09:57:20.993142+00:00",
     "917c79cafa77": "2026-11-10T09:43:21.680243+00:00",
     "9197d6929abb": "2026-11-14T06:59:35.923494+00:00",
@@ -3045,6 +3118,7 @@
     "9630e22a832a": "2026-11-14T17:02:01.743340+00:00",
     "964927b612af": "2026-11-09T17:26:05.541522+00:00",
     "9668a1c437fd": "2026-11-12T10:58:00.283642+00:00",
+    "966de91f8d72": "2026-11-14T19:28:05.237549+00:00",
     "968c29c9a40d": "2026-11-11T08:22:16.853708+00:00",
     "96f6dc4d2e6d": "2026-11-11T08:22:16.853708+00:00",
     "96fbff68987f": "2026-11-11T21:25:56.422865+00:00",
@@ -3067,6 +3141,7 @@
     "989ae27dfbd9": "2026-11-09T02:57:38.286025+00:00",
     "9913f9b68efd": "2026-11-08T13:52:55.338498+00:00",
     "9918e7188084": "2026-11-13T07:53:06.511695+00:00",
+    "995247c4504b": "2026-11-14T19:28:05.237549+00:00",
     "997c141c2ad9": "2026-11-14T03:09:20.262146+00:00",
     "997e92e9af19": "2026-11-11T08:22:16.853708+00:00",
     "99845030750f": "2026-11-14T10:23:45.623336+00:00",
@@ -3111,6 +3186,7 @@
     "9d20fbaef4ac": "2026-11-09T17:26:05.541522+00:00",
     "9d37fab44fc9": "2026-11-12T10:58:00.283642+00:00",
     "9d9ee433151c": "2026-11-09T12:05:34.858468+00:00",
+    "9dc38418276a": "2026-11-14T19:28:05.237549+00:00",
     "9dd326c82af1": "2026-11-13T16:15:29.978737+00:00",
     "9dd78c80879a": "2026-11-09T06:14:54.671591+00:00",
     "9ddb5d929873": "2026-11-10T17:45:07.927899+00:00",
@@ -3164,6 +3240,7 @@
     "a1aceae33272": "2026-11-11T14:13:47.255039+00:00",
     "a1b464649e82": "2026-11-13T16:15:29.978737+00:00",
     "a1d2f96e29c3": "2026-11-13T16:15:29.978737+00:00",
+    "a1e3a6144d4b": "2026-11-14T19:28:05.237549+00:00",
     "a1ed267282bf": "2026-11-11T14:13:47.255039+00:00",
     "a1f1fb396806": "2026-11-12T18:52:33.544926+00:00",
     "a1fd79055e7c": "2026-11-14T03:09:20.262146+00:00",
@@ -3172,6 +3249,7 @@
     "a22465ad4c4c": "2026-11-07T23:56:32.623490+00:00",
     "a231358ccee7": "2026-11-12T21:05:36.078966+00:00",
     "a256a9265d9d": "2026-11-10T20:36:18.098790+00:00",
+    "a25de2c993bd": "2026-11-14T19:28:05.237549+00:00",
     "a28268ee0ad5": "2026-11-14T14:29:24.188967+00:00",
     "a2b1f6b4fb55": "2026-11-13T09:57:20.993142+00:00",
     "a2ce6059d684": "2026-11-14T06:59:35.923494+00:00",
@@ -3212,6 +3290,7 @@
     "a77b64e41f19": "2026-11-10T12:57:21.790799+00:00",
     "a77f7a830118": "2026-11-09T06:14:54.671591+00:00",
     "a784c37b54ed": "2026-11-14T17:02:01.743340+00:00",
+    "a7c014321dee": "2026-11-14T19:28:05.237549+00:00",
     "a7d58f46e038": "2026-11-11T06:04:20.577058+00:00",
     "a81ffc25f46b": "2026-11-13T22:34:20.137942+00:00",
     "a829d74417d6": "2026-11-13T09:57:20.993142+00:00",
@@ -3250,6 +3329,7 @@
     "ac499eac1b93": "2026-11-12T13:14:00.359972+00:00",
     "acabcaf61df8": "2026-11-13T16:15:29.978737+00:00",
     "acccd1f82e39": "2026-11-08T15:07:42.706471+00:00",
+    "acd5ec78f6f0": "2026-11-14T19:28:05.237549+00:00",
     "acfe96ddc262": "2026-11-10T09:43:21.680243+00:00",
     "ad27511ef4be": "2026-11-12T21:05:36.078966+00:00",
     "ad2f2779abe6": "2026-11-11T06:04:20.577058+00:00",
@@ -3295,6 +3375,7 @@
     "b100a140a53e": "2026-11-13T16:15:29.978737+00:00",
     "b1011067bf5a": "2026-11-10T23:15:17.023348+00:00",
     "b10b2fa6de50": "2026-11-10T09:43:21.680243+00:00",
+    "b1497f9c0fb4": "2026-11-14T19:28:05.237549+00:00",
     "b14fc29412c9": "2026-11-14T14:29:24.188967+00:00",
     "b1569411e919": "2026-11-12T04:10:29.781370+00:00",
     "b1920d763c17": "2026-11-14T06:59:35.923494+00:00",
@@ -3303,6 +3384,7 @@
     "b1b5e0203cef": "2026-11-08T13:52:55.338498+00:00",
     "b1bbbf0d941f": "2026-11-11T08:22:16.853708+00:00",
     "b1e6b67763d6": "2026-11-11T14:13:47.255039+00:00",
+    "b1ee02d7ae81": "2026-11-14T19:28:05.237549+00:00",
     "b1fd80327719": "2026-11-10T12:57:21.790799+00:00",
     "b20eab8855d8": "2026-11-12T13:14:00.359972+00:00",
     "b214302d9b5e": "2026-11-12T18:52:33.544926+00:00",
@@ -3380,12 +3462,14 @@
     "ba96132c50b9": "2026-11-09T22:41:16.963212+00:00",
     "ba9ceab92c7b": "2026-11-13T16:15:29.978737+00:00",
     "bab52033edfd": "2026-11-13T09:57:20.993142+00:00",
+    "babb97cb3988": "2026-11-14T19:28:05.237549+00:00",
     "babc01d44e2e": "2026-11-12T02:55:48.255404+00:00",
     "baf9a8a1e0ee": "2026-11-09T06:14:54.671591+00:00",
     "bb203b5b6741": "2026-11-14T17:02:01.743340+00:00",
     "bb340f018c6a": "2026-11-14T10:23:45.623336+00:00",
     "bb3b0a75e307": "2026-11-11T08:22:16.853708+00:00",
     "bb5113bf2f33": "2026-11-14T10:23:45.623336+00:00",
+    "bb514e9c38af": "2026-11-14T19:28:05.237549+00:00",
     "bb5da6b7e930": "2026-11-13T22:34:20.137942+00:00",
     "bb977e726210": "2026-11-13T16:15:29.978737+00:00",
     "bba501a586fb": "2026-11-14T06:59:35.923494+00:00",
@@ -3488,6 +3572,7 @@
     "c69fa52d6681": "2026-11-07T20:29:22.014182+00:00",
     "c71b9b5f7634": "2026-11-10T17:45:07.927899+00:00",
     "c725e0a8afcd": "2026-11-14T17:02:01.743340+00:00",
+    "c726fad21773": "2026-11-14T19:28:05.237549+00:00",
     "c73d206a1106": "2026-11-13T16:15:29.978737+00:00",
     "c74e2da6917a": "2026-11-12T10:58:00.283642+00:00",
     "c7a006425882": "2026-11-09T12:05:34.858468+00:00",
@@ -3649,6 +3734,7 @@
     "d858e29a21fa": "2026-11-13T02:07:49.210085+00:00",
     "d8665260a01d": "2026-11-10T17:45:07.927899+00:00",
     "d877bfd07a6f": "2026-11-14T10:23:45.623336+00:00",
+    "d88cdd3a2ba3": "2026-11-14T19:28:05.237549+00:00",
     "d89dbc4f0781": "2026-11-13T22:34:20.137942+00:00",
     "d8b42a963747": "2026-11-09T12:05:34.858468+00:00",
     "d8c0db95a269": "2026-11-10T12:57:21.790799+00:00",
@@ -3673,6 +3759,7 @@
     "db6acf570da3": "2026-11-12T10:58:00.283642+00:00",
     "db7459e72d4f": "2026-11-11T00:53:25.014853+00:00",
     "dbaee99f68e5": "2026-11-08T07:16:06.999832+00:00",
+    "dbd53003de0b": "2026-11-14T19:28:05.237549+00:00",
     "dbdf491d47cd": "2026-11-09T17:26:05.541522+00:00",
     "dc1177b34dce": "2026-11-10T12:57:21.790799+00:00",
     "dc440f15cbdb": "2026-11-14T14:29:24.188967+00:00",
@@ -3765,6 +3852,7 @@
     "e4ba44f8e1e1": "2026-11-10T17:45:07.927899+00:00",
     "e4dcd18e8552": "2026-11-12T18:52:33.544926+00:00",
     "e4e19d169286": "2026-11-10T01:29:00.889376+00:00",
+    "e4fcf136f7b8": "2026-11-14T19:28:05.237549+00:00",
     "e524f47c2402": "2026-11-13T02:07:49.210085+00:00",
     "e54a29dc162d": "2026-11-07T20:29:22.014182+00:00",
     "e555b6703682": "2026-11-10T01:29:00.889376+00:00",
@@ -3909,6 +3997,7 @@
     "f25c46e5354b": "2026-11-11T06:04:20.577058+00:00",
     "f2773b44fe98": "2026-11-11T14:13:47.255039+00:00",
     "f28071c03bb9": "2026-11-14T17:02:01.743340+00:00",
+    "f2a2e62a13ce": "2026-11-14T19:28:05.237549+00:00",
     "f2a3ee39c5ea": "2026-11-11T06:04:20.577058+00:00",
     "f2c72bdcda1a": "2026-11-14T06:59:35.923494+00:00",
     "f2d178c436d9": "2026-11-11T06:04:20.577058+00:00",
@@ -3948,6 +4037,7 @@
     "f6524421897e": "2026-11-14T10:23:45.623336+00:00",
     "f65d823f5a72": "2026-11-12T10:58:00.283642+00:00",
     "f66cfccd1f40": "2026-11-13T07:53:06.511695+00:00",
+    "f6bc25beba6f": "2026-11-14T19:28:05.237549+00:00",
     "f6c0cce5502a": "2026-11-12T13:14:00.359972+00:00",
     "f6c21e4dbf0b": "2026-11-13T16:15:29.978737+00:00",
     "f6c97c45502a": "2026-11-09T17:26:05.541522+00:00",
@@ -3983,7 +4073,9 @@
     "f986b2c87b01": "2026-11-12T18:52:33.544926+00:00",
     "f9e459ea8986": "2026-11-10T12:57:21.790799+00:00",
     "f9f3cfbc3d08": "2026-11-08T00:31:10.784594+00:00",
+    "fa03b4be8094": "2026-11-14T19:28:05.237549+00:00",
     "fa03d77e08a4": "2026-11-08T19:06:14.972985+00:00",
+    "fa3d599c0cb5": "2026-11-14T19:28:05.237549+00:00",
     "fa414a62fe53": "2026-11-14T10:23:45.623336+00:00",
     "fa630d33539f": "2026-11-09T22:41:16.963212+00:00",
     "fa7c6e7bbe00": "2026-11-10T12:57:21.790799+00:00",
@@ -3996,6 +4088,7 @@
     "fbdd65ed19ab": "2026-11-13T16:15:29.978737+00:00",
     "fbf7e7e71444": "2026-11-11T14:13:47.255039+00:00",
     "fbfa696af398": "2026-11-12T13:14:00.359972+00:00",
+    "fc02d795b6a7": "2026-11-14T19:28:05.237549+00:00",
     "fc03495ebc79": "2026-11-12T21:05:36.078966+00:00",
     "fc1a9092f6bb": "2026-11-13T16:15:29.978737+00:00",
     "fc23483388ed": "2026-11-13T22:34:20.137942+00:00",
@@ -4050,6 +4143,63 @@
     "fff629df2769": "2026-11-13T07:53:06.511695+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "citizen_demand",
+      "developments": [
+        {
+          "at": "2026-11-14T14:47:25+00:00",
+          "date_label": "14 नवंबर, शाम 8:17 बजे",
+          "key": "701341d96993",
+          "source_hi": "आज तक",
+          "text": "वकीयों ने बैरिकेडिंग तोड़ कर विधानसभा के पास धरना दिया"
+        },
+        {
+          "at": "2026-11-14T10:08:47+00:00",
+          "date_label": "14 नवंबर, दोपहर 3:38 बजे",
+          "key": "344a05cb52a1",
+          "source_hi": "आज तक",
+          "text": "वकीयों ने कई बैरिकेडिंग तोड़ी, पुलिस ने हस्तक्षेप किया"
+        },
+        {
+          "at": "2026-11-14T02:27:00+00:00",
+          "date_label": "14 नवंबर, सुबह 7:57 बजे",
+          "key": "4303872f3388",
+          "source_hi": "",
+          "text": "महापंचायत ने प्रदर्शन को अवैध घोषित कर चेतावनी जारी की"
+        }
+      ],
+      "headline": "लखनऊ में वकीयों ने विधानसभा के बाहर बैरिकेडिंग तोड़ी, महापंचायत ने चेतावनी जारी की",
+      "id": "b443ce387baf",
+      "led_from": "2026-11-14T17:02:01.743340+00:00",
+      "led_to": "2026-11-14T19:28:05.237549+00:00",
+      "severity": 5,
+      "words": [
+        "अधिनियम",
+        "अधिवक्ता",
+        "कानून",
+        "गेट",
+        "चेतावनी",
+        "टूटे",
+        "तोड़",
+        "तोड़ी",
+        "तोड़",
+        "देखें",
+        "धरना",
+        "प्रदर्शन",
+        "बढ़े",
+        "बवाल",
+        "बाहर",
+        "बैरिकेडिंग",
+        "महापंचायत",
+        "मांग",
+        "लखनऊ",
+        "लेकर",
+        "वकीलों",
+        "विधानसभा",
+        "सुरक्षा"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -4196,29 +4346,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-11-13T20:28:49+00:00",
-          "date_label": "14 नवंबर, रात 1:58 बजे",
-          "key": "06d37f3f8c98",
-          "source_hi": "",
-          "text": "हिंदुस्तान ने मोर्चा के चेहरों को प्रमुख उम्मीदवार बनाकर विधानसभा में बेहतर प्रदर्शन का लक्ष्य रखा"
-        },
-        {
-          "at": "2026-11-13T20:28:49+00:00",
-          "date_label": "14 नवंबर, रात 1:58 बजे",
-          "key": "a339b6103cbf",
-          "source_hi": "",
-          "text": "रणनीति के बारे में विस्तृत विवरण गोरखपुर समाचार में प्रकाशित हुआ"
-        },
-        {
-          "at": "2026-11-13T20:28:49+00:00",
-          "date_label": "14 नवंबर, रात 1:58 बजे",
-          "key": "9e6ac5724e44",
-          "source_hi": "",
-          "text": "हिंदुस्तान ने रिपोर्ट किया कि सरकार ने इस रणनीति को लागू करने के लिए अतिरिक्त संसाधन आवंटित किए हैं।"
-        }
-      ],
       "headline": "मोर्चा के चेहरों के भरोसे विधानसभा में बेहतर प्रदर्शन की कोशिश में सरकार की चूक",
       "id": "74de034cff38",
       "led_from": "2026-11-14T03:09:20.262146+00:00",
@@ -5450,15 +5577,6 @@
       "led_from": "2026-10-18T00:18:29.558360+00:00",
       "led_to": "2026-10-18T05:06:10.818550+00:00",
       "severity": 6
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "सुप्रीम कोर्ट ने पूर्व जलदाय मंत्री महेश जोशी को जमानत दी, जेल से बाहर आए पाँच महीने बाद",
-      "id": "2ed8a51dc5fa",
-      "led_from": "2026-10-17T22:15:13.628547+00:00",
-      "led_to": "2026-10-18T00:18:29.558360+00:00",
-      "severity": 9
     }
   ]
 }

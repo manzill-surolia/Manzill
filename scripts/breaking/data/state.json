@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-15T21:44:06.635810+00:00",
-  "feed_hash": "3e8467d49e1b5c23",
+  "checked_at": "2026-11-15T23:09:40.578924+00:00",
+  "feed_hash": "50c09b0a40685f76",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 683,
+      "ok": 684,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 737,
+      "ok": 738,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 683,
+      "ok": 684,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 679,
+      "ok": 680,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 683,
+      "ok": 684,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-15T21:44:06.636065+00:00",
+      "last_ok": "2026-11-15T23:09:40.579205+00:00",
       "note": "",
-      "ok": 988,
+      "ok": 989,
       "streak": 0
     },
     "zee-raj": {
@@ -283,18 +283,25 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-15T21:44:06.635810+00:00",
+  "generated_at": "2026-11-15T23:09:40.578924+00:00",
   "last_snapshot_date": "2026-11-15",
   "lead": {
     "accountability_questions": [
-      "क्या नगर निगम के वित्त विभाग ने बजट आवंटन के बाद कार्यान्वयन की निगरानी की?",
-      "क्या नगर निगम के प्रमुख को इस परियोजना के लिए जिम्मेदार ठहराया जाएगा?",
-      "क्या जिला परिषद को इस घोटाले की जांच के लिए स्वतंत्र आयोग स्थापित करने का अधिकार है?"
+      "क्या नगर निगम के वित्तीय विभाग ने स्वच्छता खर्च के विवरण को सार्वजनिक करने में देरी की है?",
+      "परिषद द्वारा जारी नोटिस के जवाब में नगर निगम के कौन से अधिकारी जिम्मेदार ठहराए जाएंगे?",
+      "क्या स्वच्छता कर्मचारियों के विरोध को लेकर कोई स्वतंत्र जांच की जाएगी?"
     ],
     "against_state": true,
-    "analysis": "जिला परिषद के सदस्यों ने नगर निगम पर 2.94 करोड़ रुपये के स्वच्छता परियोजना में धन का दुरुपयोग करने का आरोप लगाया है, टाइम्स ऑफ़ इंडिया के अनुसार। उन्होंने कहा कि अनुबंधित कार्यकर्ता कभी नहीं भेजे गये, जबकि भुगतान जारी किया गया। नगर निगम ने इस पर कोई आधिकारिक टिप्पणी नहीं दी, जबकि वित्त विभाग के अनुसार परियोजना के लिए बजट आवंटन हुआ था। अब इस मुद्दे पर जांच की मांग की जा रही है और यह स्पष्ट नहीं है कि किस विभाग को जवाबदेह ठहराया जाएगा।",
-    "beat": "sanitation scam",
+    "analysis": "जैपुर नगर निगम ने स्वच्छता कार्य हेतु ₹2.94 करोड़ खर्च किए, परन्तु कार्यान्वयन रिपोर्ट और विस्तृत वित्तीय विवरण अभी तक प्रस्तुत नहीं किए हैं। स्वच्छता कर्मचारियों के बीच इस खर्च को लेकर विरोध बढ़ा, जिससे कार्यस्थल में तनाव उत्पन्न हुआ। नगर निगम को 16 नवंबर को लिखित नोटिस जारी कर विवरण माँगा गया, पर अभी तक कोई आधिकारिक प्रतिक्रिया नहीं मिली। अब सवाल यह है कि क्या निगम इस खर्च की वैधता सिद्ध कर पाएगा और कर्मचारियों के दावे को कैसे सुलझाएगा।",
+    "beat": "corruption",
     "developments": [
+      {
+        "at": "2026-11-15T22:43:50+00:00",
+        "date_label": "16 नवंबर, सुबह 4:13 बजे",
+        "key": "36c747647fb2",
+        "source_hi": "",
+        "text": "परिषद ने 16 नवंबर को नगर निगम को लिखित नोटिस जारी किया, जिसमें वित्तीय विवरण और कार्यान्वयन रिपोर्ट की माँग की गई"
+      },
       {
         "at": "2026-11-15T18:59:58+00:00",
         "date_label": "16 नवंबर, रात 12:29 बजे",
@@ -307,73 +314,69 @@
         "date_label": "16 नवंबर, रात 12:29 बजे",
         "key": "4952aaeb3574",
         "source_hi": "टाइम्स ऑफ़ इंडिया",
-        "text": "स्वच्छता परियोजना का प्रारंभिक घोषणा पिछले वर्ष के बजट में की गई थी।"
+        "text": "स्वच्छता परियोजना का प्रारंभिक घोषणा पिछले वर्ष के बजट में की गई थी"
       },
       {
         "at": "2026-11-15T18:59:58+00:00",
         "date_label": "16 नवंबर, रात 12:29 बजे",
         "key": "ac508358022b",
         "source_hi": "टाइम्स ऑफ़ इंडिया",
-        "text": "नगर निगम ने अभी तक इस आरोप पर कोई आधिकारिक प्रतिक्रिया नहीं दी।"
+        "text": "नगर निगम ने अभी तक इस आरोप पर कोई आधिकारिक प्रतिक्रिया नहीं दी"
       }
     ],
     "general": false,
-    "headline": "नगर निगम पर 2.94 करोड़ रुपये की स्वच्छता घोटाले की शिकायत, कार्यान्वयन में अनियमितता का आरोप",
-    "id": "084848a3da13",
+    "headline": "नगर निगम के ₹2.94 करोड़ स्वच्छता खर्च पर पारदर्शिता की माँग, वित्तीय विवरण का अभाव उजागर",
+    "id": "4fb986f3d708",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "परियोजना के लिए कुल 2.94 करोड़ रुपये का बजट आवंटित किया गया था।"
+        "text": "स्वच्छता कार्य हेतु ₹2.94 करोड़ का खर्च किया गया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "परिषद के सदस्यों का कहना है कि अनुबंधित सफाई कर्मचारियों को कभी नहीं भेजा गया।"
+        "text": "स्वच्छता कर्मचारियों ने खर्च पर सवाल उठाते हुए विरोध किया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "भुगतान जारी किया गया, पर कार्यान्वयन नहीं हुआ।"
+        "text": "परिषद ने नगर निगम को वित्तीय विवरण और कार्यान्वयन रिपोर्ट माँगते हुए लिखित नोटिस जारी किया"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "शिकायत का स्रोत टाइम्स ऑफ़ इंडिया का लेख है, प्रकाशित 16 नवंबर 2026 को।"
+        "text": "नगर निगम ने अभी तक नोटिस का कोई उत्तर नहीं दिया"
       }
     ],
-    "newest_evidence_at": "2026-11-15T18:59:58+00:00",
+    "newest_evidence_at": "2026-11-15T22:43:50+00:00",
     "severity": 7,
     "sources": [
       {
-        "outlet": "टाइम्स ऑफ़ इंडिया",
+        "outlet": "",
         "summary": "",
-        "title": "परिषद के सदस्यों ने 2.94 करोड़ रुपये के स्वच्छता घोटाले का आरोप लगाया, कहा कि नियुक्त कार्यकर्ता कभी नहीं…",
-        "url": "https://timesofindia.indiatimes.com/city/jaipur/councillors-allege-2-94cr-sanitation-scam-say-promised-workers-never-deployed/articleshow/135864581.cms",
-        "when": "16 नवंबर, रात 12:29 बजे"
+        "title": "स्वच्छता कर्मचारियों ने नगर निगम के ₹2.94 करोड़ खर्च को लेकर विरोध किया; परिषद ने वित्तीय विवरण की माँग की।",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOaERGcEZ2VmdGdkNKZjY1d1Fka3VIT244dWhfOVJQVHZ4OXRpM0puY0FxTHB5NWRSWkp3YjdFdDdWTm5IRURuS0J1Q3pHenhhdGRRT095M1BfclNhaGtkYkhTTWZMM3VoVjNCMlJQUEJpRk9YU3ZsOUNmQmliZUZmSUZxQU1QdXNTeXhodlJIQ29WVjU3LWlqRg?oc=5",
+        "when": "16 नवंबर, सुबह 4:13 बजे"
       }
     ],
     "started_at": "2026-11-15T21:44:06.635810+00:00",
-    "what_next": "जिला परिषद द्वारा जारी नोटिस के जवाब में नगर निगम की प्रतिक्रिया और संभावित जांच आयोग की रिपोर्ट पर नज़र रखें।",
+    "what_next": "नगर निगम की लिखित नोटिस के जवाब की नियत तिथि और संभावित सुनवाई की तिथियों पर नज़र रखें। यदि उत्तर नहीं मिलता तो परिषद द्वारा आगे की कार्यवाही या उच्चाधिकारियों को रिपोर्ट करने की संभावना को ट्रैक करें।",
     "words": [
-      "94cr",
-      "allege",
-      "councillors",
-      "deployed",
-      "never",
-      "promised",
+      "crore",
+      "escalates",
+      "row",
       "sanitation",
-      "say",
-      "scam",
+      "spend",
       "workers"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-15T21:44:06.635810+00:00",
+    "fetched_at": "2026-11-15T23:09:40.578924+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -390,20 +393,6 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "",
-      "title": "राजस्थान के मुख्यमंत्री ने ट्राइबल प्राइड डे कार्यक्रम में सरकार की युवा समर्थन की घोषणा की।",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQNmE0UTE3VDBIY0wtRVd5ZlhFbXhaMkFlc3dWbWwzX05OMURZODZyWm9pZnBZOWlmUmhfcGVubkhUZTRtUFpQcnZzY1B5aGtpNF93YmEtdFVlbTZiUFVrVnFQNUxlUnBDR1E1Y1AyWFlFbTVaU1RHLWVaUzVPX3B2cGg4eU8tVktnNzkzOVpfYTJkbTZUaTRXYi1BcmZyX0JqcWpFajhaTzl5cmh4Z1hJWmlCVGRyRlN3bjdfOWVSOTFfd0hTZFk5bVF4NC12LXd3clNlb3pjX2NxbktJaGFPeVFJbVpHRWVH?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "टाइम्स ऑफ़ इंडिया",
-      "summary": "",
-      "title": "राजस्थानी उच्च न्यायालय ने 19 साल पुराने रिश्वत मामले में पूर्व एएसआई को दो साल की जेल की सजा को बरकरार रखा।",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/raj-hc-upholds-2-year-jail-term-for-ex-asi-in-19-year-old-bribery-case/articleshow/135864549.cms",
-      "when": ""
-    },
-    {
       "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
       "title": "एक शादी के बगीचे में झगड़े के बाद एक कुक को कैंची से चोट लगी।",
@@ -413,20 +402,54 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "जयपुर में छठ पूजा के दौरान भक्तों ने संध्या अर्घ्य अर्पित किया।",
+      "title": "जैपुर में छठ पूजा के दौरान भक्तों ने संध्या अर्घ्य अर्पित किया।",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOGtZTGFCSGhJQzV3RFhLY25MdkFGMGZyYTRLZWFFaE4zVXROcHduYXVGaFd3aEdZaFV5S3BSMTRUaXV1NHd5MlZLQzFkd0JtSkdJUGZEMkJfNU1rQ1ZGNEN0NVduNjBNYy1ranI5SUg4N25rOEJVeXA4dTdVM3ZyTWRlZVhXdlpWVzUwSEliZEhLQmhRNHRoTlB6bnlrZmNBVHZ6RtIBpAFBVV95cUxPOGtZTGFCSGhJQzV3RFhLY25MdkFGMGZyYTRLZWFFaE4zVXROcHduYXVGaFd3aEdZaFV5S3BSMTRUaXV1NHd5MlZLQzFkd0JtSkdJUGZEMkJfNU1rQ1ZGNEN0NVduNjBNYy1ranI5SUg4N25rOEJVeXA4dTdVM3ZyTWRlZVhXdlpWVzUwSEliZEhLQmhRNHRoTlB6bnlrZmNBVHZ6Rg?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "राजस्थान ने तीन वर्षों में जनजातीय विकास के लिए 3,200 करोड़ रुपये आवंटित किए।",
+      "title": "राजस्थान ने तीन साल में जनजातीय विकास के लिए 3,200 करोड़ रुपये आवंटित किए।",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQT2hYb1RmV09Ob2N3aWpER0VkRUphV3dOcXZka0FwZURhdUFJcGlhQnhiYVRwa2FJYlJVQUo5YTJaamNacWpQMEJXVktOVUxreHExbll4MHpTSmJpbjJCMGdYWEZPeVJJTFJEOEliODV1S2tjU1RFU1dOX09QTDlCZWpFZ1JXVXdqNGg4eVRxb3FhUWViakJXaF82OXBpcjNkY2R4NndOLUVnQ1Fvd2JxdkNRYXViZ1FQaFVUYXdsNXA0T3dtSWlQcGtmZmd6MzhaQW5r?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "खाचरियावास ने जयपुर में गैंगस्टरों की सक्रियता पर टिप्पणी की।",
+      "title": "खाचरियावास बोले-जयपुर में गैंगस्टरों का राज,40 से ज्यादा गैंग सक्रिय: जेलों से चल रहा नेटवर्क; मुख्यमंत्री...",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTzAzaFdYRWthQU5Fd3NfMUFuc0NoZlFwTlg5akZ5NTRHRWlPaWJrbXlZWjJPNm9QTnlXNHJvNEstZmwxMk9uUlR2SHJERWRkU1UyRUlhLTBZTjVEY1hoZkFsYU5QOTlOMGwtWFRScnB5ZHlteHF5ZTlwc09EY1lOckR2WXFmXzg5dlFZNjd4ZGVVWFlIam04dWlTazJFMHdJWXFGUUFmbFZaNlJJSlN1RG42dG9yWXN1SXhyZ19GWjBsQ3FXbjRVVNIBzgFBVV95cUxQR2ZnOVl1YXd1Y2JuOVFwR1NHVkg2NTRSaFJ2eGNZMk1CWjNXYUxSRkdzVHZ1d0l5R0NRaWJUQlg3V213cFpKTkZtLUZjMHA4UjJ1b1NmR3g2OTdRd1hlRkU5SVZubkEzekctOWgzWjgtRzFMVXVLNzlDUDFqLVczcFJSaENOUDFQODROUTRNYU1Sc0pMX09lb2RSNlRNLVJ0X0E2cnBJY0I3TTRoVTZodElaZ21xV1FteFBfWlNjSW9GTk9jd2xjZjNzOUFYQQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "उधना से जयपुर के बीच विशेष वन-वे ट्रेन चलाने की योजना घोषित हुई।",
+      "title": "त्योहारी सीजन में किशनगढ़ के यात्रियों को मिलेगी राहत: उधना से जयपुर के बीच चलेगी वन-वे स्पेशल ट्रेन, उधना...",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUm1ZXzl4ZmRwdTFEOGRGVV8zd1VLVXdYalFoS2t3WjlmRl9NVlVmNmRIUFBKeHlxaUF5MEQ4SmNoQU5JNUtRZFFIbjhiaW5vT0VoYmZ3M0FUNXdmTFZqVm1sOGpTbk8tY2NsXzIwT01xcHhrejVVYU0zNUdLOXYtek04d3FUM0hKSl83UHVZQzkzdFdxUFNVTFhRWm9tYm1Fd0FzYUhFd2wxaU5sLVdDMThVbnB2aEZSOXBGdzRndThjNERORDRxZ28tbHZuYklrYmY2RHFR0gHbAUFVX3lxTFBOempKMnRPWTBuR3ZJeDVRMk5FdkxGUlhXRmpsREV2SjRfRjJyUm1td3V4ZHNPMEFENVNUYm9Ia1BzbVRrdTg0WjNqWHZjWllIUXdnWVdwYUtESThQX3EwOFFVNGhRUm1nWXQ5U1VNTGZZRXp1TjFzZV9qWXIyZWRVbnVHZkRYdFN3cXVnQVN2OWtGOU04VUwtQjE0TndlTGpseXNVeWZvZGpYSFNFWXJ3WTJHU295cVYtWHM0RVlvTjVkSGp1SW5qdGkwRGxDUUpmQnRKZmZoT09oVQ?oc=5",
       "when": ""
     }
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-15T23:09:40.578924+00:00",
+      "calls": 4,
+      "lead": "नगर निगम के ₹2.94 करोड़ स्वच्छता खर्च पर पारदर्शिता की माँग, वित्तीय विवरण का अभाव उजागर",
+      "lead_id": "4fb986f3d708",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [],
+      "seconds": 159,
+      "trend": {
+        "ai": true,
+        "code": false,
+        "final": true,
+        "hours_led": 1.4,
+        "why": "AI said trending; code disagrees (only English reports to compare; activity says not trending) but the story is young"
+      },
+      "tried": [
+        "Jaipur Sanitation Workers Row Escalates Over ₹2.94 Crore Spend"
+      ]
+    },
     {
       "at": "2026-11-15T21:44:06.635810+00:00",
       "calls": 4,
@@ -1597,26 +1620,6 @@
       "tried": [
         "राजस्थान में हिरासत में मौत पर मिलेगा मुआवजा! सरकार बना रही नई पॉलिसी, परिजनों को 5 लाख…"
       ]
-    },
-    {
-      "at": "2026-11-09T02:57:38.286025+00:00",
-      "calls": 3,
-      "lead": "राजस्थान गृह विभाग ने हिरासत में मौत के मामलों के लिए 5 लाख की मुआवजा नीति का मसौदा तैयार…",
-      "lead_id": "fd7155f99e8f",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 96,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.3,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "जेल में पिटाई, दीवार-बिजली गिरने से मौत तो मिलेंगे 5-लाख: राजस्थान में अननैचुरल डेथ पर…"
-      ]
     }
   ],
   "schema": 1,
@@ -1834,7 +1837,6 @@
     "17325fc73dca": "2026-11-11T14:13:47.255039+00:00",
     "175a7f953f85": "2026-11-14T17:02:01.743340+00:00",
     "177a150dd88a": "2026-11-14T03:09:20.262146+00:00",
-    "179246161cfc": "2026-11-08T23:07:30.426201+00:00",
     "179d8db077b9": "2026-11-10T04:20:33.318037+00:00",
     "17ab4b9a901f": "2026-11-13T16:15:29.978737+00:00",
     "17ba02fcc4be": "2026-11-13T16:15:29.978737+00:00",
@@ -2153,8 +2155,8 @@
     "357782b9b51a": "2026-11-13T22:34:20.137942+00:00",
     "357e789ab025": "2026-11-14T14:29:24.188967+00:00",
     "358e98cc4d49": "2026-11-10T12:57:21.790799+00:00",
-    "35c1a08daf70": "2026-11-08T23:07:30.426201+00:00",
     "35d558672097": "2026-11-14T14:29:24.188967+00:00",
+    "3601590ee556": "2026-11-15T23:09:40.578924+00:00",
     "36185f678d01": "2026-11-12T10:58:00.283642+00:00",
     "363620c7b3e3": "2026-11-13T09:57:20.993142+00:00",
     "363641fd02af": "2026-11-14T06:59:35.923494+00:00",
@@ -2193,6 +2195,7 @@
     "3958862f8a34": "2026-11-12T18:52:33.544926+00:00",
     "395ce378083e": "2026-11-11T14:13:47.255039+00:00",
     "397bb106c980": "2026-11-15T09:16:21.240199+00:00",
+    "39ace9548bb5": "2026-11-15T23:09:40.578924+00:00",
     "39c327467ee0": "2026-11-12T18:52:33.544926+00:00",
     "39e8afe36098": "2026-11-13T16:15:29.978737+00:00",
     "39e99f6a6e09": "2026-11-13T16:15:29.978737+00:00",
@@ -2388,6 +2391,7 @@
     "4d12a3d7e38f": "2026-11-09T06:14:54.671591+00:00",
     "4d255577418e": "2026-11-09T17:26:05.541522+00:00",
     "4d26ff2a6666": "2026-11-12T18:52:33.544926+00:00",
+    "4d2b1c554e51": "2026-11-15T23:09:40.578924+00:00",
     "4d3addf34a2a": "2026-11-11T14:13:47.255039+00:00",
     "4d5bbccdff30": "2026-11-14T23:22:00.949631+00:00",
     "4d8bfbb05032": "2026-11-14T23:22:00.949631+00:00",
@@ -2482,6 +2486,7 @@
     "55d571bd9a3a": "2026-11-13T18:01:53.237495+00:00",
     "55e30ace2f18": "2026-11-13T18:01:53.237495+00:00",
     "55fff35de83a": "2026-11-12T02:55:48.255404+00:00",
+    "560d70e78b04": "2026-11-15T23:09:40.578924+00:00",
     "5624c1f5256a": "2026-11-10T01:29:00.889376+00:00",
     "562c4ab775e4": "2026-11-09T12:05:34.858468+00:00",
     "5641314f3d30": "2026-11-12T18:52:33.544926+00:00",
@@ -2927,6 +2932,7 @@
     "82eda7100233": "2026-11-14T19:28:05.237549+00:00",
     "82edb51ef008": "2026-11-15T17:03:10.073705+00:00",
     "82ff3d8b5993": "2026-11-15T09:16:21.240199+00:00",
+    "83091e80959d": "2026-11-15T23:09:40.578924+00:00",
     "83182260f8bd": "2026-11-15T11:28:25.355996+00:00",
     "834279be7a3e": "2026-11-14T10:23:45.623336+00:00",
     "8384334e6199": "2026-11-11T08:22:16.853708+00:00",
@@ -2942,7 +2948,6 @@
     "844f4b4d1501": "2026-11-11T08:22:16.853708+00:00",
     "845bcd5f0152": "2026-11-11T14:13:47.255039+00:00",
     "84b1f3791da0": "2026-11-14T17:02:01.743340+00:00",
-    "84c0231d39fa": "2026-11-08T23:07:30.426201+00:00",
     "84c08b039aaf": "2026-11-15T17:03:10.073705+00:00",
     "84c23e6ca409": "2026-11-14T17:02:01.743340+00:00",
     "84c424f5a06a": "2026-11-13T22:34:20.137942+00:00",
@@ -2961,7 +2966,6 @@
     "862c9774d35c": "2026-11-11T08:22:16.853708+00:00",
     "8633c6f27a24": "2026-11-15T03:03:36.749668+00:00",
     "86461725e4a9": "2026-11-11T21:25:56.422865+00:00",
-    "8647f6382495": "2026-11-08T23:07:30.426201+00:00",
     "8648bf953012": "2026-11-13T16:15:29.978737+00:00",
     "865eb6fe973d": "2026-11-15T11:28:25.355996+00:00",
     "866292451f0b": "2026-11-10T23:15:17.023348+00:00",
@@ -3256,6 +3260,7 @@
     "a2e70c6714d3": "2026-11-15T17:03:10.073705+00:00",
     "a317b95f2187": "2026-11-14T06:59:35.923494+00:00",
     "a3653d75ff2a": "2026-11-14T14:29:24.188967+00:00",
+    "a3ae6e6e4189": "2026-11-15T23:09:40.578924+00:00",
     "a3c3957371c3": "2026-11-13T16:15:29.978737+00:00",
     "a3c4b72fe815": "2026-11-13T16:15:29.978737+00:00",
     "a3ce811cede4": "2026-11-14T14:29:24.188967+00:00",
@@ -3329,6 +3334,7 @@
     "ab895ff9e0d8": "2026-11-11T21:25:56.422865+00:00",
     "aba2a7a486ad": "2026-11-14T17:02:01.743340+00:00",
     "abd6cb436557": "2026-11-14T14:29:24.188967+00:00",
+    "abe2b3cbcbd0": "2026-11-15T23:09:40.578924+00:00",
     "abea537956e7": "2026-11-13T16:15:29.978737+00:00",
     "ac499eac1b93": "2026-11-12T13:14:00.359972+00:00",
     "acabcaf61df8": "2026-11-13T16:15:29.978737+00:00",
@@ -3337,7 +3343,6 @@
     "acfe96ddc262": "2026-11-10T09:43:21.680243+00:00",
     "ad27511ef4be": "2026-11-12T21:05:36.078966+00:00",
     "ad2f2779abe6": "2026-11-11T06:04:20.577058+00:00",
-    "ad43ef3f1c21": "2026-11-08T23:07:30.426201+00:00",
     "ad5d4cee6f82": "2026-11-12T02:55:48.255404+00:00",
     "ad6c26eb860f": "2026-11-11T16:38:06.764291+00:00",
     "ad6e7b2700c2": "2026-11-13T02:07:49.210085+00:00",
@@ -3670,7 +3675,6 @@
     "d20ea1bb9d5b": "2026-11-14T14:29:24.188967+00:00",
     "d26f25ae475c": "2026-11-14T03:09:20.262146+00:00",
     "d27851dbcaf6": "2026-11-12T10:58:00.283642+00:00",
-    "d28f115d5bce": "2026-11-08T23:07:30.426201+00:00",
     "d2961141c8ca": "2026-11-15T09:16:21.240199+00:00",
     "d29a5eac64b7": "2026-11-09T12:05:34.858468+00:00",
     "d2c292877eb9": "2026-11-12T10:58:00.283642+00:00",
@@ -3683,6 +3687,7 @@
     "d33242b0be25": "2026-11-13T09:57:20.993142+00:00",
     "d3494a7d0a41": "2026-11-12T18:52:33.544926+00:00",
     "d35254a54537": "2026-11-15T17:03:10.073705+00:00",
+    "d3619e714856": "2026-11-15T23:09:40.578924+00:00",
     "d364eb794da7": "2026-11-09T12:05:34.858468+00:00",
     "d382447e4b89": "2026-11-15T09:16:21.240199+00:00",
     "d382ecd1e147": "2026-11-10T12:57:21.790799+00:00",
@@ -4030,6 +4035,7 @@
     "f337b42069f6": "2026-11-13T07:53:06.511695+00:00",
     "f33c8e61108a": "2026-11-10T20:36:18.098790+00:00",
     "f3499e45099b": "2026-11-14T23:22:00.949631+00:00",
+    "f35db0377e61": "2026-11-15T23:09:40.578924+00:00",
     "f38808a616b2": "2026-11-10T20:36:18.098790+00:00",
     "f3a13d72fb13": "2026-11-14T03:09:20.262146+00:00",
     "f3ac02771e69": "2026-11-13T18:01:53.237495+00:00",

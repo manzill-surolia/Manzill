@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-17T22:16:46.724207+00:00",
-  "feed_hash": "d9c9b1c382de5993",
+  "checked_at": "2026-11-17T23:08:17.685266+00:00",
+  "feed_hash": "c4a899e5ea41d0ba",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 749,
+      "ok": 750,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 749,
+      "ok": 750,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 749,
+      "ok": 750,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 999,
+      "ok": 1000,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 691,
+      "ok": 692,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 695,
+      "ok": 696,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-17T22:16:46.724819+00:00",
+      "last_ok": "2026-11-17T23:08:17.685655+00:00",
       "note": "",
-      "ok": 1000,
+      "ok": 1001,
       "streak": 0
     },
     "zee-raj": {
@@ -283,17 +283,17 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-17T22:16:46.724207+00:00",
+  "generated_at": "2026-11-17T23:08:17.685266+00:00",
   "last_snapshot_date": "2026-11-17",
   "lead": {
     "accountability_questions": [
-      "क्या राज्य सरकार ने एसीबी जांच की मंजूरी देने की प्रक्रिया में सभी पक्षों को सुना?",
-      "हाईकोर्ट के सामने एसीबी की प्रारम्भिक जांच की वैधता का मूल्यांकन किस विभाग द्वारा किया जाएगा?",
-      "यदि हाईकोर्ट मंजूरी को रद्द कर देती है तो एसीबी के आगे के कार्यों पर कौन जिम्मेदार होगा?"
+      "क्या राज्य सरकार ने एसीबी की जांच की मंजूरी देने से पहले शिखर अग्रवाल को सुनवाई का अवसर प्रदान किया?",
+      "हाईकोर्ट को इस मामले में एसीबी की प्रक्रिया की वैधता पर किस हद तक जांच करनी चाहिए?",
+      "एसीबी को शिखर से मांगी गई दस्तावेज़ी जानकारी किस विभागों से है और क्या यह जानकारी सार्वजनिक होनी चाहिए?"
     ],
     "against_state": true,
-    "analysis": "राज्य सरकार ने आईएएस शिखर अग्रवाल के खिलाफ भ्रष्टाचार निरोधक ब्यूरो (एसीबी) की प्रारम्भिक जांच को मंजूरी दी, परंतु शिखर ने बिना पक्ष सुने इस मंजूरी को चुनौती देते हुए राजस्थान हाईकोर्ट में याचिका दायर की। हाईकोर्ट ने 19 नवंबर को सुनवाई तय की है। शिखर ने जांच रद्द करने और एफआईआर सहित दंडात्मक कार्रवाई पर रोक लगाने की मांग की है। अब मामला अदालत में टिका है, जहाँ से यह तय होगा कि राज्य की मंजूरी वैध थी या नहीं।",
-    "beat": "court‑clash",
+    "analysis": "राजस्थान के आईएएस अधिकारी शिखर अग्रवाल ने अपने खिलाफ एंटी‑कोरप्शन ब्यूरो (एसीबी) की प्रारम्भिक जांच की मंजूरी को रद्द करने के लिए हाईकोर्ट में याचिका दायर की। शिखर का कहना है कि मंजूरी बिना पक्ष सुने दी गई, जिससे प्रक्रिया में पारदर्शिता और न्यायिक सिद्धांतों की उपेक्षा हुई। रिपोर्ट के मुताबिक, हाईकोर्ट ने याचिका स्वीकार कर 19 नवंबर को सुनवाई तय की, जबकि राज्य सरकार ने एसीबी को जांच शुरू करने की अनुमति दी थी। अब एसीबी ने शिखर से पूछताछ नोटिस जारी करने की घोषणा की, जिससे इस विवाद में नई परत जुड़ गई है। मुद्दा इस बात पर केंद्रित है कि क्या सरकार ने उचित प्रक्रिया का पालन किया या अधिकारिक शक्ति का दुरुपयोग किया, और इस पर न्यायिक समीक्षा कब होगी।",
+    "beat": "corruption",
     "developments": [
       {
         "at": "2026-11-17T17:24:16+00:00",
@@ -303,11 +303,25 @@
         "text": "शिखर ने हाईकोर्ट में पहुंचकर एसीबी जांच की मंजूरी को चुनौती दी।"
       },
       {
+        "at": "2026-11-17T17:24:16+00:00",
+        "date_label": "17 नवंबर, रात 10:54 बजे",
+        "key": "0e1c67e810d5",
+        "source_hi": "न्यूज़18 हिंदी",
+        "text": "शिखर ने याचिका में कहा कि एसीबी की मंजूरी बिना पक्ष सुने दी गई, जिससे प्रक्रिया में न्यायिक सिद्धांतों की उपेक्षा हुई।"
+      },
+      {
         "at": "2026-11-17T16:05:42+00:00",
         "date_label": "17 नवंबर, रात 9:35 बजे",
         "key": "4ee7e7412694",
         "source_hi": "",
         "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई तय की, शिखर ने याचिका दायर की।"
+      },
+      {
+        "at": "2026-11-17T16:05:42+00:00",
+        "date_label": "17 नवंबर, रात 9:35 बजे",
+        "key": "c30245d42db4",
+        "source_hi": "",
+        "text": "हाईकोर्ट ने शिखर की याचिका को स्वीकार कर 19 नवंबर को सुनवाई निर्धारित की।"
       },
       {
         "at": "2026-11-17T03:19:26+00:00",
@@ -318,36 +332,26 @@
       }
     ],
     "general": false,
-    "headline": "राज्य की एसीबी जांच मंजूरी पर हाईकोर्ट में आईएएस शिखर अग्रवाल की चुनौती",
+    "headline": "राजस्थान हाईकोर्ट में आईएएस शिखर अग्रवाल ने एसीबी जांच की मंजूरी को चुनौती दी",
     "id": "e24a1ea07419",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1,
           5
         ],
-        "text": "शिखर अग्रवाल ने एसीबी जांच की राज्य मंजूरी को हाईकोर्ट में चुनौती दी।"
+        "text": "राज्य सरकार ने शिखर के खिलाफ एसीबी की प्रारम्भिक जांच को मंजूरी दी।"
       },
       {
         "evidence_ids": [
-          2,
-          3,
-          5
+          0
         ],
-        "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई निर्धारित की।"
+        "text": "शिखर ने हाईकोर्ट में याचिका दायर की, मंजूरी बिना पक्ष सुने दी गई बताकर।"
       },
       {
         "evidence_ids": [
           2
         ],
-        "text": "शिखर ने बिना पक्ष सुने मंजूरी दी गई बताकर चुनौती दी।"
-      },
-      {
-        "evidence_ids": [
-          5
-        ],
-        "text": "शिखर ने जांच रद्द करने और दंडात्मक कार्रवाई पर रोक की मांग की।"
+        "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई तय की।"
       }
     ],
     "newest_evidence_at": "2026-11-17T17:24:16+00:00",
@@ -355,42 +359,28 @@
     "sources": [
       {
         "outlet": "न्यूज़18 हिंदी",
-        "summary": "शिखर ने एसीबी जांच की मंजूरी को चुनौती दी, हाईकोर्ट में याचिका दायर की।",
+        "summary": "शिखर ने हाईकोर्ट में एसीबी जांच की मंजूरी को चुनौती दी, याचिका में प्रमुख प्रश्न उठाए।",
         "title": "राजस्थान: एसीबी जांच पर रोक के लिए हाईकोर्ट पहुंचे आईएएस शिखर अग्रवाल, याचिका में उठाए ये बड़े सवाल",
         "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVWNhbnl1TFNYeXZiVWVtOVZ6MlZHaTlGNDNPcE9ZX3VKeEd4dERsRm1kU19RMDFMaV9aYWhXcEh5OGFMaU1jVFRwQWpvNkZBT2s3LWtQOHJhUFhYSjZRZ3RoeHlRWUlQMmhXUDNyTlIwWWp6VWNsdk5nOEVFLUFyZnRZbGlJYkpERUZ0MWFCWVBlc0VRdHcyOTIyLWV0ODRVSDRTZEczc0VxcVYtaXdHei1OSEJtUF8zaTE2VmtB0gHDAUFVX3lxTE04MmFrYm5US3dEU0RSbUxhYXl3eGxTVFRqQ1JmQTNfR0pBalFObVRmN2RZdnJWRjdGMTZTbEJQRl9UVUZESGV0MmtrQVA4WVRXS0JhTUVrOU04VzlhUlItaXNHdXFFZGgtZkQ3WHdrbDYtd1l3RS1mOFFJaElrUW42aUNubnNfbWRTTVVkWFFjV0FFZEFvZV9ab3dZVVMxcERkbm9kdlhzMHFzVUVqa1JwUlRZRXpxOEY4RmpxajEwaXZydw?oc=5",
         "when": "17 नवंबर, रात 10:54 बजे"
       },
       {
-        "outlet": "राजस्थान पत्रिका",
-        "summary": "",
-        "title": "शिखर ने एसीबी जांच की मंजूरी को हाईकोर्ट में चुनौती दी, 19 नवम्बर को सुनवाई होगी।",
-        "url": "https://www.patrika.com/jaipur-news/ias-shikhar-agrawal-challenge-rajasthan-high-court-acb-investigation-21060075",
-        "when": "17 नवंबर, रात 10:44 बजे"
-      },
-      {
         "outlet": "",
-        "summary": "शिखर ने बिना पक्ष सुने मंजूरी को चुनौती दी, सुनवाई 19 नवंबर को तय।",
+        "summary": "हाईकोर्ट ने 19 नवंबर को सुनवाई तय की, शिखर ने मंजूरी प्रक्रिया पर सवाल उठाए।",
         "title": "एसीबी जांच के खिलाफ हाईकोर्ट पहुंचे आईएएस शिखर अग्रवाल, बोले- बिना पक्ष सुने दी मंजूरी, 19 नवंबर को सुनवाई",
         "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOd0hfTDhzRW5EUjA3OW5CVl9XLVpkM1oyN3pEdHowUko5VG1tMHhoWGZfUldFR056X2NJazU2T3Rqc3dGRjNTR0V3MS1GdFVZdzNRakdEd012WVpVbU5kdHVBVE9sLXAtUHQ0ZE9rMlBsMWxrRDU4QjRNeGVSLTZtN1FMaDJ5WHVhUklINDJRX05VbGU4V3ppbF90YjVfV2JvSHVTTnNOLXpGQUkwUUVsQ25kZXh5WHBBWHlGeVlHV2VST3NkWmJocHJ3Z0l3djF6YjlVYUVyNmV3UdIB3wFBVV95cUxNdFNCVDU5Yk5SRnJ6MjZPZ0hTWjk4d2ZtZDZtMGVXajEyaGVmdF9pQXJYc1pWSWNUaldmeGc2WTl0VnFsdDIwMXJQN0lUVmx0SkRQOW03d0lPajhFOVdCWWQzMWxNdVpSN3JlM3ZPcDZtOTlob1RZQmJNd3FqcmxYZ3lXQ0hzZDRmSURKSXpnLUVsb3BfazZubXVCaFZvNDhGbjl3TjA2WGdfSzdhaHd5SnR5SVBPMDIybG91NG5SZ2ZORmtqc3p1b3hFNE81WlVDZFBPSlRNT2xyV3N4aHp3?oc=5",
         "when": "17 नवंबर, रात 9:35 बजे"
       },
       {
-        "outlet": "",
-        "summary": "हाईकोर्ट ने 19 नवंबर को सुनवाई निर्धारित की।",
-        "title": "आईएएस शिखर अग्रवाल ने एसीबी जांच को हाईकोर्ट में दी चुनौती, 19 नवंबर को सुनवाई!",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYkkyRnFGQ1BwLUozbHhlTlEwVFBDWTF6QWx6eERkRE1vVGNDQTdYMm0tYjNiYzI3MkVBRDFDbGZZVVc4dlpvcW1URVRnVEJXakR6R3Nxck9qUTJJSVlsRWxHVnRCZVJkZzRySDNCMmt3bXRwTVlSS2dka0ZnOS1HdUdxdXZnMjY4bi04T29pTHl3ZGJjUTRwQmlfM1dTb3RKbFFXa3VDXzlibU1D?oc=5",
-        "when": "17 नवंबर, शाम 7:32 बजे"
-      },
-      {
         "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "summary": "शिखर ने जांच रद्द करने और दंडात्मक कार्रवाई पर रोक की मांग की।",
+        "summary": "शिखर ने एसीबी की मंजूरी रद्द करने और दंडात्मक कार्रवाई पर रोक की मांग की।",
         "title": "राजस्थान: एसीबी जांच के खिलाफ हाईकोर्ट पहुंचे आईएएस शिखर अग्रवाल, सरकार की मंजूरी को दी चुनौती",
         "url": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-ias-officer-shikhar-agrawal-approaches-high-court-against-acb-probe-challenges-government-s-sanction-2026-11-17",
         "when": "17 नवंबर, सुबह 8:49 बजे"
       }
     ],
     "started_at": "2026-11-17T22:16:46.724207+00:00",
-    "what_next": "19 नवंबर को हाईकोर्ट में सुनवाई के परिणाम पर नज़र रखें, जिससे एसीबी जांच की वैधता तय होगी।",
+    "what_next": "19 नवंबर को हाईकोर्ट में सुनवाई होगी; सुनवाई के परिणाम और एसीबी के नोटिस के प्रभाव पर नज़र रखें।",
     "words": [
       "acb",
       "agrawal",
@@ -445,7 +435,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-11-17T22:16:46.724207+00:00",
+    "fetched_at": "2026-11-17T23:08:17.685266+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -462,50 +452,62 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "",
-      "title": "हाईकोर्ट ने राज्य को दस दिन का अतिरिक्त समय दिया, नहीं तो मुख्य सचिव को उपस्थित होना पड़ेगा।",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbjRnSmZFU3lINnFTVkxqclhwM1VZWl9MRlpJSkpDTi1ZV1J5d2RVY3h3US01RENVaXpWYk9CcnRlcjhQX3FBRkZIUDhnUVlOOHM2QnZqMTBCclgzUzNWQ0RkQ0UxVUk4dGk2WXdlcHVJNDZWYkZuN1pLZ2dOQnZDWk1wSzVKWGV5ZlFTeUI0YXRnRFlVUHkzclNKdVVFU1dRMU52UnRzaDBWWlZ5blZONGN6TjJMRFJCb1V0dG9aaEZCd0dvTDV4QURoQllyelZT?oc=5",
+      "outlet": "ईटीवी भारत",
+      "summary": "रेल ट्रैक पर धमाके के बाद पुलिस ने एक महिला को संदिग्ध के रूप में गिरफ्तार किया।",
+      "title": "स्रीगंगानगर रेल ट्रैक पर विस्फोट, हनुमानगढ़ जंक्शन पुलिस ने महिला संदिग्ध को हिरासत में लिया",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeWFOeF9xQlQzdVAzcDNuVXZWOXIwR1ZKSnEwcGltXzhld014YXVRdzN3S29nc1pPd3pqbkFzU0oxUkl0dGVJZXYxcmJoV3NIamswcDkxcEZEZG0zYzRZaGMzTHpXc0JVTnZIQlhiRmdVeDhyY1FnZTF0cUNqMVFCancxQ2psMUFwYWRRcVlEQU5rS25zckpmN3pfV2FkNzc0bjhHcjl5WVdlVEhTWWdkMGoyYndSRWpfekkyUEUwZ1BNT214akNfdNIByAFBVV95cUxPeWFOeF9xQlQzdVAzcDNuVXZWOXIwR1ZKSnEwcGltXzhld014YXVRdzN3S29nc1pPd3pqbkFzU0oxUkl0dGVJZXYxcmJoV3NIamswcDkxcEZEZG0zYzRZaGMzTHpXc0JVTnZIQlhiRmdVeDhyY1FnZTF0cUNqMVFCancxQ2psMUFwYWRRcVlEQU5rS25zckpmN3pfV2FkNzc0bjhHcjl5WVdlVEhTWWdkMGoyYndSRWpfekkyUEUwZ1BNT214akNfdA?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "स्थानीय प्रशासन की असफलता से जल संकट गहरा, लोगों को पानी की भारी समस्या का सामना।",
+      "title": "जैसलमेर में सातवें दिन जलापूर्ति बंद, घरों में पानी का भंडार खत्म",
+      "url": "https://www.patrika.com/jaisalmer-news/government-water-supply-disrupted-for-the-seventh-consecutive-day-household-water-reserves-exhausted-21060148",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "हाईकोर्ट ने परामर्श के बाद महिला की हाबियस याचिका खारिज कर दी।",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRm52dkVEMDJybGNzcVZUUHlYeGVFSjlYaXZZSzJ5STgzZFQwZFVpYUlfcFMxTG1xaWFsTEQ2ZTJpR1pteUpSZllvQWNxN2dETElEQUp4VlZwN0psMFhJTGtvVzFCekZkQjN1c3ZrTXBRUmlzYXk5TTAyLU9jMkdhVWpUNzJDZVlKbnp2Y3hkckxrRWxyNWd3Mk1wemhkSkx2a1J1RklxeFJ3U25jalJJemlpbkVBX2tGOWlBbjhTdEpEblBsVVNHQVhB?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "फ़र्स्ट इंडिया",
-      "summary": "",
-      "title": "जैपुर के बेकरी मालिक की हिंसक हमले के 11 दिन बाद मृत्यु, तीन आरोपी गिरफ्तार।",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSlNRN3hYd19GS3dfTU1rVGJNQnNzTkNXZnpnQ0UwbFY0T2l1MVZzWkx3M2E5SHJreWc5N2FKWl9GeVhzWWE0c2s0bmNocFBNa0l4NFRHX3BaMHVMazN5QTNjQVpuU2ZtamhtY1Ftby0tdVdwZWFWQUY1TVVVbS1UU1BISldvc0ttajNDRXRvNVhNV19Sd0t2ek1vNHNFRUFJN3ZzYjVhRXIyMHZhcUQ1Nms3NGhVYmg3T21oamVZX2E3dHU1OGNaaEZIREEzVjBO?oc=5",
+      "title": "दोनों दलों ने सरकारी संपत्तियों की बिक्री को लेकर तीखी बहस की।",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQc1Q3bGJ5VXBEdjBXZlN3V05uT3h5c2NRdzhkanRRWkhUSnYtbDUtcnlzVlZvOFRXN2VIelFhZ1lYcjBQME5jNGd1a2ZJRHF3a0txODhDaXBpOWk0TjdhZ2dwSTRmSkt3bk5WUUlrY3ZodjloMjlzSXVaU3Q2cEdKckZyajB3SXZaTG9oRkRBeFNCZkNoNDI5VEQ0Y1FISXJiSFQzTzlER2I1LVM3eDFSTWktdEXSAbgBQVVfeXFMTTdSMTh0NU51VXo0VWRMQktGTGRtNHhLX2FqQWl4LVVNN0ZuLWc5RXBRYTN1Q0oxb19JS2xvS01DZ2FYWkRmZjEtbm16NTZ5R2V6OXRCLUpZRGlkNERCb2xnMmxHb1EtdkRJUjVqdzJXN0tCNldrb1A3WDB0bkNCTWRlemZ5Vkg3OEo5Z3FvdVZ5X2NzMmJYcHk4MHlQbVlCdUJFU3JRMldvalllV3pIOE9Xdk9yM0NXQQ?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "राजस्थान मेडिकल काउंसिल ने फर्जी एमबीबीएस डिग्री वाले व्यक्ति का पंजीकरण रद्द किया।",
-      "title": "फर्जी एमबीबीएस डिग्री घोटाला राजस्थान मेडिकल काउंसिल ने एक व्यक्ति का रजिस्ट्रेशन रद्द किया",
-      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOdFdGM0tUaUpWazcxVk5nMFJHYUdha21FS0I3VTN0Q3oyNFBVWVo5N1NTRjNkcGpFUkVrYVV1eFhRSWZJWUswQzAxYXQyaHNTai02LUtidkpHaG5wX0tlV3pUYy1Eb0l3V2trZmhUeGhoNFRncmxJYUE1ZnVkMTBrc0FMVngtbW13dHA1R0FFZVpmSlVwSW5nSF9SOWZlSE1PQUdJTEcxbWtUOUZGai1wenVMeUltNVpVOGFKeUd3VXZLNWl2Q3J0SUx1YjJCTDhKdUFqVXhYVS1pb0xQa09IQlZSamp2eEdYd21NY0tOaTRkT2FncGNRSDZ0b3doLUZnNTNiSkZB?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "बारिश के कारण पारा तापमान 30 डिग्री से नीचे गिरा, सर्दी बढ़ेगी।",
-      "title": "राजस्थान में बारिश से पारा 30 डिग्री से नीचे आया: आज से रात में बढ़ेगी सर्दी; जानें- आगे कैसा रहेगा मौसम",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTVRkS0Jmbk0yVDl6X1luQjBCVnJNSmd2VTliZEtKU2llWXEtTGZfenJwYWQ5NW9TMnNudDEtRFdHblVZNURLcl9vdTFMS1R1ekVtOVNaOUU3dmFDZkw3dlZzOWxjdDZUQjVvcmNXTThmX1oxbWpqNHJhMHhRempxQ1lDeUxtNnJ0YUtmR2JfY295eUdveE1TU0l5eEVveGpwNklTYzhfRGFOdjZ3WGNmOE5NSGFtODlQbUVCUVZmclI0N0RGenYw0gHMAUFVX3lxTE83M0pZbjdJeG9fY2JOdkdfUnQ1WDRZTWdpWWpUdXdVdE0ybV9oM3FnWERsWU5LTE43MWVDN2RhLVAwQVFnMjF3V0xvN29oWGtWLWtGbVJjZTl5cGdLU1l3N3JGeUpFZlY0c2dUYXM0cXY2aEcxR283Wm9RTFZpdy1sekhTcmJpZzhVaVdnNFRMdFBQOXRhSVRaMlhGcUJOUjhCa3hIRmpQZkl3bEZxS0N6WmNROXVjZG52Xy05UTZ0UFMyRlhtOGhYY0d3dg?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "",
-      "title": "पेंशनभोगियों ने 19 नवंबर को हिमाचल प्रदेश विधानसभा में डिए के विरोध में प्रदर्शन करने की योजना बनाई।",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQkRNaGEyWGVwN0VWTVVPQU9SaE9xS0ZtSU4yQ1RGc25KVTF3YTBHVzVRbW5POVc1WERGcHk1aEZ6WXdwWEs4aGFMRnFHcHdZS04zcWlkQi1fUVdiMjVDNnRYclpFRHZHRFM4bEtuZnBNMUptT3A1SXdJWW5INUxJVXlBU2Y5a2Z6Mm5vOGpVTlBfMmUyUlgtaDMwdDV3WFJRMm5WVE4xc1Q3bkdoMnhCZnhsbGcxclZpdi1oc2JiM0d0aHZY0gHEAUFVX3lxTE1CRE1oYTJYZXA3RVZNVU9BT1JoT3FLRm1JTjJDVEZzbkpVMXdhMEdXNVFtbk85VzVYREZweTVoRnpZd3BYSzhoYUxGcUdwd1lLTjNxaWRCLV9RV2IyNUM2dFhyWkVEdkdEUzhsS25mcE0xSm1PcDVJd0lZbkg1TElVeUFTZjlrZnoybm84alVOUF8yZTJSWC1oMzB0NXdYUlEyblZUTjFzVDduR2gyeEJmeGxsZzFyVml2LWhzYmIzR3Rodlg?oc=5",
+      "summary": "नगर निगम में नई योजना के विरोध में ग्रामीणों ने प्रदर्शन किया।",
+      "title": "नगर निगम में सुगबुगाहट से श्यामतराई में ग्रामीणों ने जताया विरोध",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQS0hTOWtiU1N6b0cxQjQxVG94LWg5S0hmVHZrSTBmQVRUNTJOUDlNUFNvX2JOckNtZjBuQkxBMmhmUWFiVlZhUm9nQVVyNG1qb0NpRkdsems4LTZXVUlyRTdUZWJxVHUxbkJ0Y0VfdWtEQ2Npc3VJVHItMjhhYVR4Q1lTd21tb0VuRTVMZ2JHbw?oc=5",
       "when": ""
     }
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-17T23:08:17.685266+00:00",
+      "calls": 4,
+      "lead": "राजस्थान हाईकोर्ट में आईएएस शिखर अग्रवाल ने एसीबी जांच की मंजूरी को चुनौती दी",
+      "lead_id": "e24a1ea07419",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "write-up asserts an uncited number (49)",
+          "sentence": "हाईकोर्ट ने याचिका स्वीकार कर 19 नवंबर को सुनवाई तय की, जबकि राज्य सरकार ने पहले ही 8:49 बजे एसीबी को जांच शुरू करने की अनुमति दी थी।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 160,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.9,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "राजस्थान: ACB जांच पर रोक के लिए हाईकोर्ट पहुंचे IAS शिखर अग्रवाल, याचिका में उठाए ये…"
+      ]
+    },
     {
       "at": "2026-11-17T22:16:46.724207+00:00",
       "calls": 3,
@@ -1663,24 +1665,6 @@
       "tried": [
         "SSO ID चालू करने के लिए मांगी एक लाख की घूस, जूनियर अकाउंटेंट के खिलाफ एसीबी ने दर्ज किया…"
       ]
-    },
-    {
-      "at": "2026-11-11T00:53:25.014853+00:00",
-      "calls": 2,
-      "lead": "राज्य सरकार पर कर्ज बढ़ाने का आरोप, तीन साल में 1.90 लाख करोड़ का ऋण",
-      "lead_id": "2fb5f921b971",
-      "outcome": "kept",
-      "reason": "the running story is no longer trending, and nothing else against the state qualified",
-      "rejections": [],
-      "seconds": 15,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 1.6,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": []
     }
   ],
   "schema": 1,
@@ -2429,6 +2413,7 @@
     "451e160d526c": "2026-11-15T17:03:10.073705+00:00",
     "45320fb3fdb9": "2026-11-12T18:52:33.544926+00:00",
     "45329f61d6c5": "2026-11-11T21:25:56.422865+00:00",
+    "455c92e736f6": "2026-11-17T23:08:17.685266+00:00",
     "457609b02f3b": "2026-11-14T14:29:24.188967+00:00",
     "457c29de86e3": "2026-11-13T09:57:20.993142+00:00",
     "45a1950b6fcd": "2026-11-13T02:07:49.210085+00:00",
@@ -2710,6 +2695,7 @@
     "61627136e6fe": "2026-11-13T16:15:29.978737+00:00",
     "61666cdd3e06": "2026-11-15T17:03:10.073705+00:00",
     "617673fc2054": "2026-11-15T11:28:25.355996+00:00",
+    "618e4e9b929d": "2026-11-17T23:08:17.685266+00:00",
     "618ebe26d0d2": "2026-11-17T13:14:51.945382+00:00",
     "6190ca6bdd2a": "2026-11-11T16:38:06.764291+00:00",
     "619757c2bf76": "2026-11-16T03:05:43.919409+00:00",
@@ -3185,6 +3171,7 @@
     "8a4545900d8d": "2026-11-16T09:33:21.038959+00:00",
     "8a4bae3d124f": "2026-11-14T19:28:05.237549+00:00",
     "8a58e17037fb": "2026-11-14T17:02:01.743340+00:00",
+    "8a59a70579fd": "2026-11-17T23:08:17.685266+00:00",
     "8a646bffa088": "2026-11-13T18:01:53.237495+00:00",
     "8a6859b5d583": "2026-11-12T02:55:48.255404+00:00",
     "8a8e9161e521": "2026-11-15T09:16:21.240199+00:00",

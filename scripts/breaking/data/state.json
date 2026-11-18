@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-18T04:14:36.052298+00:00",
-  "feed_hash": "045343fe5678f08a",
+  "checked_at": "2026-11-18T04:42:25.555575+00:00",
+  "feed_hash": "f32db698fc5f67db",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 751,
+      "ok": 752,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 751,
+      "ok": 752,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 751,
+      "ok": 752,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1001,
+      "ok": 1002,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 693,
+      "ok": 694,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T04:14:36.052777+00:00",
+      "last_ok": "2026-11-18T04:42:25.556028+00:00",
       "note": "",
-      "ok": 1002,
+      "ok": 1003,
       "streak": 0
     },
     "zee-raj": {
@@ -283,130 +283,135 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-18T04:14:36.052298+00:00",
+  "generated_at": "2026-11-18T04:42:25.555575+00:00",
   "last_snapshot_date": "2026-11-17",
   "lead": {
     "accountability_questions": [
-      "राज्य सरकार ने एसीबी जांच की मंजूरी बिना पक्ष सुनाए क्यों दी?",
-      "हाईकोर्ट की सुनवाई में कौन‑से विभाग को एसीबी की प्रक्रिया की वैधता सिद्ध करनी होगी?",
-      "क्या शिखर की याचिका में उठाए गए न्यायिक सिद्धांतों की उपेक्षा को सुधारने के लिए कोई प्रशासनिक कदम उठाए जाएंगे?"
+      "जेडीए की इस कार्रवाई में किन विभागों की समन्वय जिम्मेदारी है?",
+      "हाईकोर्ट के आदेश के अनुपालन की निगरानी कौन करेगा?",
+      "अतिक्रमण हटाने के दौरान प्रभावित व्यापारियों को क्या वैध पुनर्वास उपाय प्रदान किए जा रहे हैं?"
     ],
     "against_state": true,
-    "analysis": "राज्य सरकार ने शिखर अग्रवाल के खिलाफ एसीबी की प्रारम्भिक जांच को मंजूरी दी, परंतु शिखर ने हाईकोर्ट में याचिका दायर कर इस फैसले को चुनौती दी। हाईकोर्ट ने 19 नवंबर को सुनवाई तय की, जहाँ शिखर ने कहा कि एसीबी की मंजूरी बिना पक्ष सुने दी गई, जिससे न्यायिक सिद्धांतों की उपेक्षा हुई। अब तक हाईकोर्ट ने याचिका को स्वीकार किया है, पर सुनवाई से पहले सरकार की प्रक्रिया में पारदर्शिता और जवाबदेही पर सवाल बने हुए हैं।",
-    "beat": "probe blockade",
+    "analysis": "राजस्थान उच्च न्यायालय के आदेश के बाद जयपुर के न्यू सांगानेर रोड पर अतिक्रमण हटाने के लिए जेडीए ने दूसरी चरण की बुलडोजर कार्रवाई शुरू की। इस चरण में मेट्रो पिलर नंबर 84 से सोडाला तक लगभग 800 मीटर के क्षेत्र में 80 से अधिक घर‑दुकानों को हटाया जा रहा है। कार्रवाई के दौरान कुछ दुकान मालिकों ने विरोध किया, परन्तु हाईकोर्ट की सख्ती के कारण जेडीए ने कार्य जारी रखा। अब तक हटाए गए निर्माण की सटीक संख्या और आगे की समय‑सीमा स्पष्ट नहीं हुई है, जिससे प्रक्रिया की पारदर्शिता पर सवाल उठते हैं।",
+    "beat": "due process denial",
     "developments": [
       {
-        "at": "2026-11-17T17:24:16+00:00",
-        "date_label": "17 नवंबर, रात 10:54 बजे",
-        "key": "575582ea5840",
-        "source_hi": "न्यूज़18 हिंदी",
-        "text": "शिखर ने हाईकोर्ट में पहुंचकर एसीबी जांच की मंजूरी को चुनौती दी"
+        "at": "2026-11-18T03:24:20+00:00",
+        "date_label": "18 नवंबर, सुबह 8:54 बजे",
+        "key": "01e566ffa1eb",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "जेडीए ने गुर्जर की थड़ी के पास से सोडाला तक के अतिक्रमण को हटाना शुरू किया"
       },
       {
-        "at": "2026-11-17T17:24:16+00:00",
-        "date_label": "17 नवंबर, रात 10:54 बजे",
-        "key": "0e1c67e810d5",
-        "source_hi": "न्यूज़18 हिंदी",
-        "text": "शिखर ने याचिका में कहा कि एसीबी की मंजूरी बिना पक्ष सुने दी गई, जिससे प्रक्रिया में न्यायिक सिद्धांतों की उपेक्षा हुई"
+        "at": "2026-11-18T03:24:20+00:00",
+        "date_label": "18 नवंबर, सुबह 8:54 बजे",
+        "key": "b267b62af6ad",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "पहले चरण में 90 से अधिक घर‑दुकानों से अवैध निर्माण हटाया गया था"
       },
       {
-        "at": "2026-11-17T16:05:42+00:00",
-        "date_label": "17 नवंबर, रात 9:35 बजे",
-        "key": "4ee7e7412694",
+        "at": "2026-11-18T03:08:00+00:00",
+        "date_label": "18 नवंबर, सुबह 8:38 बजे",
+        "key": "099a7a0f3f43",
         "source_hi": "",
-        "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई तय की, शिखर ने याचिका दायर की।"
-      },
-      {
-        "at": "2026-11-17T16:05:42+00:00",
-        "date_label": "17 नवंबर, रात 9:35 बजे",
-        "key": "c30245d42db4",
-        "source_hi": "",
-        "text": "हाईकोर्ट ने शिखर की याचिका को स्वीकार कर 19 नवंबर को सुनवाई निर्धारित की।"
-      },
-      {
-        "at": "2026-11-17T03:19:26+00:00",
-        "date_label": "17 नवंबर, सुबह 8:49 बजे",
-        "key": "c6b733946010",
-        "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-        "text": "राज्य सरकार ने शिखर के खिलाफ एसीबी की प्रारम्भिक जांच को मंजूरी दी थी।"
+        "text": "हाईकोर्ट ने अतिक्रमण हटाने के लिए सख्त निर्देश जारी किए"
       }
     ],
     "general": false,
-    "headline": "राज्य सरकार की बिना सुनवाई एसीबी जांच मंजूरी को हाईकोर्ट में शिखर अग्रवाल ने चुनौती दी",
-    "id": "3ecd73dd8961",
+    "headline": "जेडीए ने न्यू सांगानेर रोड पर अतिक्रमण हटाने की दूसरी चरण की कार्रवाई शुरू की",
+    "id": "00e81ab5df46",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          0,
+          1
         ],
-        "text": "शिखर अग्रवाल ने हाईकोर्ट में एसीबी जांच की मंजूरी को चुनौती दी"
+        "text": "जेडीए ने न्यू सांगानेर रोड पर अतिक्रमण हटाने की दूसरी चरण की कार्रवाई शुरू की"
       },
       {
         "evidence_ids": [
+          1,
           2
         ],
-        "text": "शिखर ने याचिका में कहा कि एसीबी की मंजूरी बिना पक्ष सुने दी गई"
+        "text": "हाईकोर्ट के आदेश के बाद कार्य तेज़ी से आगे बढ़ा"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "राज्य सरकार ने शिखर के खिलाफ एसीबी की प्रारम्भिक जांच को मंजूरी दी थी"
+        "text": "लगभग 800 मीटर के क्षेत्र में 80 से अधिक घर‑दुकानों का निर्माण हटाया जा रहा है"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "कार्रवाई मेट्रो पिलर नंबर 84 से सोडाला स्थित लजीज होटल तक फैली है"
       }
     ],
-    "newest_evidence_at": "2026-11-18T03:34:02+00:00",
+    "newest_evidence_at": "2026-11-18T03:24:20+00:00",
     "severity": 7,
     "sources": [
       {
+        "outlet": "राजस्थान पत्रिका",
+        "summary": "जेडीए ने न्यू सांगानेर रोड पर अतिक्रमण हटाने के दूसरे चरण में 80 से अधिक मकान‑दुकानों को हटाया।",
+        "title": "जयपुर के न्यू सांगानेर रोड पर बुलडोजर एक्शन शुरू, 90 से ज्यादा घर-दुकानों से हट रहे अवैध निर्माण",
+        "url": "https://www.patrika.com/jaipur-news/jaipur-bulldozer-action-demolition-drive-to-resume-on-new-sanganer-road-after-court-deadline-21060207",
+        "when": "18 नवंबर, सुबह 8:54 बजे"
+      },
+      {
         "outlet": "",
-        "summary": "शिखर अग्रवाल ने हाईकोर्ट में एसीबी जांच की मंजूरी को चुनौती दी।",
-        "title": "एसीबी जांच के खिलाफ हाईकोर्ट पहुंचे आईएएस शिखर अग्रवाल",
-        "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNUDNvMVk4V2FOdGYydHdqNGlLd1lhT2ZLRDZ6d1N0Z0Q1N082M0tvdVB5YS1HZFIyOFNPWEFKMGJKRHd4WUxEZVlrLXdEYTBtaXU5bGU2UGlMc1g1RHZfYVIzMFNPc0RCdWdnYnFycHRha2hWYVZ2MUFkOG9pV0x2Q1VDd1hURDdZcUk4Y3FfNG9HNlhQa3QybGNqSUZKYl93UkN0MlpvdW1XT09wSUh2MllqSG1KdzFPemNmc2EwUnJtM0VmXzVfRldIQlFZSUtSc1NTUDJBU3dBamhBTFppOXVYd052MHFlWVoyNVRIN2RoaGwzT2lBMGtR0gH_AUFVX3lxTFA3UU5Bczlhem10cEtuSVJHM3dDcmljZDJaTF9DUTh6UVlDSzd3MUw5SmNuM0FiVkZJMEx3dU5CRWRzR3Y5QmIteXV0c1lINjJ1czhTaTNzNGlZMjBUNFZEX1h5ZlJfM0dmcEtJdFVpbkNqZzRpVjJvdWJ2VUNydTFjQ2NmTFhDTHl3TjQwMXU4WFJrWVBRQlJJTndCMXcxUWZDdEEzMGtJX3B1b3NhLUZ5QjBvOW1oaVQwZktVMWxISzlDczlrM2YwX0NYc1QxbEVTdDFSTGhDVzU4dk1Fa1RsdmN5bXJLMzduZzhtaGliVERDWjdLQVVRNTNVNXRkQQ?oc=5",
-        "when": "18 नवंबर, सुबह 9:04 बजे"
+        "summary": "हाईकोर्ट के आदेश के बाद जेडीए ने बुलडोजर कार्रवाई दोबारा शुरू की।",
+        "title": "जयपुर में न्यू सांगानेर रोड पर फिर गरजा जेडीए का बुलडोजर : हाईकोर्ट की सख्ती के बाद दूसरे चरण की कार्रवाई शुरू",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNamROWU9HWUFFQjlzenJkam5BNVEyQ0ZiM2djQk5FZXVlNk1KcUE2dEdHWEZiUUlTS3RTOWNvQV9ReF9QRGFuUUFrdkVZQlpBVDRiUEZ5cjF0MFdpUVFTM1NGSk9Gc2FxQnB2VFI0RWtkVmUxMmxhdTI2ZlRTcnpfU3BwRHRmcGV1RGltRTB6QnQwdU82RGYyemVPUGswMENQTHRDeU9ldFptY1F2YTNsaE11QmlvWlo5MHpPcVJEeHdqWnFrTWxFUjJkN2tLeEtqNlZpNVVfcFFFa1MzdXByODB6cEJMQQ?oc=5",
+        "when": "18 नवंबर, सुबह 8:38 बजे"
       },
       {
-        "outlet": "नवभारत टाइम्स",
-        "summary": "शिखर ने एसीबी की मंजूरी को बिना सुनवाई के दी गई बताकर हाईकोर्ट में याचिका दायर की।",
-        "title": "विदेश दौरे पर गए थे आईएएस, इधर 3 दिन में हो गया 'खेला', अब शिखर अग्रवाल ने हाईकोर्ट में दी सरकार के फैसले को चुनौती",
-        "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPT2lCcDJkUEdyQnVzWDY3TmI3S2Vuano0T2FtOVhtMk4zMk8ycHFiVnF1SklmWWdMWjZJN041R1ZSMjB5dEtaLV9kQVVtTXcyNkZ6eFgxTWh5dlByTXJCZjYzeXhXMERMa1FFOFJrTlJHMHZPZHNVREpOU1RWQWVTSjBvQngxZTI1NU5BSWF4b1dlWFNqUEZyeUVyeVAyOTlEejVfMnR1MHE2U3dUdk5aT3RrSm9vbDlCbTQ4Y0M0UUdGSzVYcjJPWTFPbmR5ZjRJNkhndnJkT1RoOXR6amlMUG9LX0JzUkxJSnNjelJHMHdHbW5RZzJIRlV5WU90cFBzMEdtWNIBigJBVV95cUxPeTBhcEtlOFNLU2JORThRRWl3MHNyWVc3NFgya1g5cTNobVdjNnVOdlQ0b2tjMDljTFUzMHYxenJTSHJtNTZ6ejNlbC0xRjdYdUIzeHRtRThwOV9aYUtrQWVoOEREMWI0RkpydXVBVnFHQjQ5cmlyR0I0dFktQjBSZTV0SkZrbFoxN1ZsZFpiMnd3LVFtM0ozQzZWX0dQVVlpaTh3ZUZ6VmliakZ2V2I5NmFlaTViTk1NcHRXSXIxOUhmTDR0d1Q4WnB6dlB4X0k2RTQzaUdFRkhlZ1kxZ19MQ0h0Um5yZkJrcDFqdGpiSTZlTFJIa3BvcThjZlRCaERZc0FQaDlIeG44QQ?oc=5",
-        "when": "18 नवंबर, सुबह 7:00 बजे"
-      },
-      {
-        "outlet": "न्यूज़18 हिंदी",
-        "summary": "",
-        "title": "राजस्थान: एसीबी जांच पर रोक के लिए हाईकोर्ट पहुंचे आईएएस शिखर अग्रवाल, याचिका में उठाए ये बड़े सवाल",
-        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVWNhbnl1TFNYeXZiVWVtOVZ6MlZHaTlGNDNPcE9ZX3VKeEd4dERsRm1kU19RMDFMaV9aYWhXcEh5OGFMaU1jVFRwQWpvNkZBT2s3LWtQOHJhUFhYSjZRZ3RoeHlRWUlQMmhXUDNyTlIwWWp6VWNsdk5nOEVFLUFyZnRZbGlJYkpERUZ0MWFCWVBlc0VRdHcyOTIyLWV0ODRVSDRTZEczc0VxcVYtaXdHei1OSEJtUF8zaTE2VmtB0gHDAUFVX3lxTE04MmFrYm5US3dEU0RSbUxhYXl3eGxTVFRqQ1JmQTNfR0pBalFObVRmN2RZdnJWRjdGMTZTbEJQRl9UVUZESGV0MmtrQVA4WVRXS0JhTUVrOU04VzlhUlItaXNHdXFFZGgtZkQ3WHdrbDYtd1l3RS1mOFFJaElrUW42aUNubnNfbWRTTVVkWFFjV0FFZEFvZV9ab3dZVVMxcERkbm9kdlhzMHFzVUVqa1JwUlRZRXpxOEY4RmpxajEwaXZydw?oc=5",
-        "when": "17 नवंबर, रात 10:54 बजे"
+        "outlet": "दैनिक भास्कर",
+        "summary": "हाईकोर्ट के आदेश के बाद अतिक्रमण हटाने की संभावित कार्रवाई की जानकारी।",
+        "title": "जयपुर में सोडाला से गुर्जर की थड़ी तक हटाएंगे अतिक्रमण: हाईकोर्ट के आदेश के बाद कल हो सकती कार्रवाई; 40 से...",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQS3BabDdCdzFIem1HaGp0Z0dDOUNxWmhUZGZrYkhOMkYtTEZIWkVpTDhKb3o5VTl5TWp4Sk5jNExyQ0MxYXdEaVZpdGJXYnV4VS1DMHh3LTNnSWk0UWtTZWEwNGFBbzhJV1NIS3J0WF9mLWRRM2c0YXUwWXFCYjVQUXA1S0JtYUdJanNuUFdjQ2xjcUFZd0ZSVEdid3VvMkdncnVDdXozeUZkZlY0b2wyQXVEYjd4dFRHM3FhazdjOVJVUWZyVmF5RW9B0gHPAUFVX3lxTE5Qb0QzcTViQmwybHV2enM3dWh1LVdNYTV4R0hEdDVzOXpueTFSb0E1QU51enVwaGlDZTJSd0xpNkJxdWp0azRueGhkVFJaZVRBTTY0Wk9Beml3VzhuT3RidF9QSXp3eGNTN01kdXRJd2tLMVhacFQtdWJFTGYzV1d2TU1LdEI5TjFJRU8tU3gxQm5wQkVDQWpyZkwxOEFHT3VnUXh4NDNSRld6RldKcHh5a09LYTJCOVFJa0J1U3dOZDZLWG5XNkt1OHcydzgyRQ?oc=5",
+        "when": "17 नवंबर, दोपहर 4:35 बजे"
       }
     ],
-    "started_at": "2026-11-17T22:16:46.724207+00:00",
-    "what_next": "19 नवंबर को हाईकोर्ट में सुनवाई के परिणाम पर नज़र रखें, जिसमें एसीबी जांच की वैधता और सरकार की प्रक्रिया की पारदर्शिता पर निर्णय आएगा।",
+    "started_at": "2026-11-18T04:42:25.555575+00:00",
+    "what_next": "हाईकोर्ट की अगली सुनवाई की तिथि और जेडीए की अंतिम रिपोर्ट पर नज़र रखें।",
     "words": [
-      "acb",
-      "ias",
-      "अग्रवाल",
-      "इधर",
-      "उठाए",
+      "अतिक्रमण",
+      "अवैध",
+      "आदेश",
+      "एक्शन",
+      "कार्रवाई",
       "खिलाफ",
-      "खेला",
-      "चुनौती",
-      "जांच",
-      "दिन",
-      "दौरे",
-      "पहुंचे",
-      "फैसले",
-      "बड़े",
-      "याचिका",
-      "रोक",
-      "विदेश",
-      "शिखर",
-      "सरकार",
-      "सवाल",
+      "गरजा",
+      "गुर्जर",
+      "चरण",
+      "जारी",
+      "जेडीए",
+      "ज्यादा",
+      "थड़ी",
+      "दुकानों",
+      "दूसरे",
+      "नंबर",
+      "निर्माण",
+      "न्यू",
+      "पास",
+      "पिलर",
+      "फिर",
+      "बुधवार",
+      "बुलडोजर",
+      "मेट्रो",
+      "रोड",
+      "शुरू",
+      "सकती",
+      "सख्ती",
+      "सांगानेर",
+      "सोडाला",
+      "हटाएंगे",
       "हाईकोर्ट"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-18T04:14:36.052298+00:00",
+    "fetched_at": "2026-11-18T04:42:25.555575+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -423,50 +428,70 @@
   },
   "other_stories": [
     {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "जेडीए की कार्रवाई में अतिक्रमण हटाया जा रहा है।",
-      "title": "जयपुर के न्यू सांगानेर रोड पर बुलडोजर एक्शन शुरू, 90 से ज्यादा घर-दुकानों से हट रहे अवैध निर्माण",
-      "url": "https://www.patrika.com/jaipur-news/jaipur-bulldozer-action-demolition-drive-to-resume-on-new-sanganer-road-after-court-deadline-21060207",
+      "outlet": "",
+      "summary": "",
+      "title": "आईएएस शिखर अग्रवाल ने अंटा रिसॉर्ट के आरोपों को लेकर एसीबी जांच को रद्द करने के लिए उच्च न्यायालय में याचिका…",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPY05udjJqdEdfZW1INFh6ZjJORll5Wk9BY3N2MTcxUVAycHRWTUR6OFFXdmZUZ3Fwc19JbVdwLW44UThsNS1veWY3QkpENEpRbXlxVW1xdUpEZk1wUVJ5RWR5MlpJZGJkU1djR25FLV84Q09xZ0ZRQUpRcGswMFNHTXJ2Yk03aFo3NXYyYUJxZ2ZvT1YwaGo1Rg?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "फतेहपुर में ठंड का तापमान गिर रहा है।",
+      "summary": "आईएएस शिखर अग्रवाल ने एसीबी जांच को चुनौती देने के लिए हाईकोर्ट में उपस्थित हुए।",
+      "title": "एसीबी जांच के खिलाफ हाईकोर्ट पहुंचे आईएएस शिखर अग्रवाल",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNUDNvMVk4V2FOdGYydHdqNGlLd1lhT2ZLRDZ6d1N0Z0Q1N082M0tvdVB5YS1HZFIyOFNPWEFKMGJKRHd4WUxEZVlrLXdEYTBtaXU5bGU2UGlMc1g1RHZfYVIzMFNPc0RCdWdnYnFycHRha2hWYVZ2MUFkOG9pV0x2Q1VDd1hURDdZcUk4Y3FfNG9HNlhQa3QybGNqSUZKYl93UkN0MlpvdW1XT09wSUh2MllqSG1KdzFPemNmc2EwUnJtM0VmXzVfRldIQlFZSUtSc1NTUDJBU3dBamhBTFppOXVYd052MHFlWVoyNVRIN2RoaGwzT2lBMGtR0gH_AUFVX3lxTFA3UU5Bczlhem10cEtuSVJHM3dDcmljZDJaTF9DUTh6UVlDSzd3MUw5SmNuM0FiVkZJMEx3dU5CRWRzR3Y5QmIteXV0c1lINjJ1czhTaTNzNGlZMjBUNFZEX1h5ZlJfM0dmcEtJdFVpbkNqZzRpVjJvdWJ2VUNydTFjQ2NmTFhDTHl3TjQwMXU4WFJrWVBRQlJJTndCMXcxUWZDdEEzMGtJX3B1b3NhLUZ5QjBvOW1oaVQwZktVMWxISzlDczlrM2YwX0NYc1QxbEVTdDFSTGhDVzU4dk1Fa1RsdmN5bXJLMzduZzhtaGliVERDWjdLQVVRNTNVNXRkQQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "फतेहपुर में तापमान 7.4 डिग्री पारा तक गिरा, और आगे भी ठंड बढ़ने की संभावना है।",
       "title": "राजस्थान में बढ़ी ठंड की रफ्तार! फतेहपुर में 7.4° पारा, अगले दिनों में और गिरेगा तापमान",
       "url": "https://www.amarujala.com/video/rajasthan/cold-intensifies-in-rajasthan-mercury-hits-7-4-c-in-fatehpur-temperatures-expected-to-drop-further-in-the-co-2026-11-18",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "तीन भाई-बहनों की कार दुर्घटना में मौत।",
+      "summary": "तीन भाई-बहनों की तेज़ गति वाली कार से टक्कर में मौत, जबकि चौथी बहन बची।",
       "title": "शादी में मायरा भरकर लौट रहे तीन भाई-बहनों की दर्दनाक मौत, तेज रफ्तार कार ने बाइक को मारी टक्कर; चौथी बहन...",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1TcF9nVTkzbXMxUGpBY25iZlozT1hkMWVzSFpNVERsSmg4WGNodHBRcVBMQklURUIzak1ZeHk1VE53MFhWb21pclBmVFNYYUQ3Rm9YOE9Xc2hPbHd2RVJORlVxdXYteknSAWxBVV95cUxPbk5pZGZpSnU5WWFsbnoyN0hXd00tVjVKVXN3c1NyUDRSbzV1QXRhLVhURzRHblBYRVA5S0t5M1l4U0ljeUdVa0VseFRnMllaeUdjX2JLSUNLR3AzNXBPaFlMUG1FOTVMc2FHU3g?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "सुभाष चौक में चाकूबाजी की घटना।",
-      "title": "जयपुर के सुभाष चौक इलाके में चार दिन में दूसरी बार चाकूबाजी, पुरानी रंजिश में युवक पर जानलेवा हमला",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPdGxsZ2NTaUlaWmlpUjhxc3A2MnMtZE5HR19QRTc0WklzSEZrR1A1a3FFN1BhaEJKazJCSjBtVFJMSWloeU0tNG13aHpwb1BuYzJXV1ltNkFZYlAtWmo1VVFtblBaeDM1S0lMNk9jOXkxRVl4VUkzVk1MZG84YWhpeVlvaGk1YnhyNVcxN3J0cW1qQ2RpWHZDTFYxRzYzc1RxU1NwVlh0bGZOWWtfYUtEb0hwOU9iZXhfWkZnRXJXWDNDVXBiRlc2N3J5dl9jMHYyNlQyYmhzcnFSa0tLdHpqd1llN2hKNTRvOF9VV21hakU?oc=5",
+      "summary": "",
+      "title": "जयपुर में सोडाला से न्यू सांगानेर रोड तक अतिक्रमण हटाने की दूसरी चरण की कार्रवाई जारी है।",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNb1BwbGFsdmpzbW56NnBxU2RXaDR0Z0hjTEdzM3BVN0lhem9GSXdGeHVuSFpfQUwtczktQjNvY21iZE9pdElvRjlkTU9kUkJWZHR2T1BiWGJ2VUsxSjBTSmNoejVXYk1vaDhPQ1lVcTczdWdzcHBsMGZ2bHppVmt1dXJ1MkxsNnRhSFZhSWZzX3ExZ1VRdjc4a3UxdHZtX0xKUFZUdDc2al9KVzF1UThLUGthM2tFSzFTdWVDOG5sWFJWU1otODZRT2F0RmJSLXBCbTdpa3p4N2lXbV9ERW50emQyQmtEV0kxX3d5TFE1UHNPZGJiSUFNVXlpUXBxek9pYTkwaQ?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "",
-      "title": "शिखर अग्रवाल ने एसीबी जांच के खिलाफ हाईकोर्ट में याचिका दायर की।",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZHZNWUZkRnNUZmV2U2R6SFJuLXVEbDkzb01RNTVTdGFxLWxOaTl2SmIxdG1jTHByR1lFMEowTFZtMEFSaURveGFHX0x4Z1ZVT3UwM2VfNTIwdE9OMDA0bFcxNVd1cmhfY01IUXFsTGFwOE51dDVDVzk2a1Q1VGZ2eEdGNXMtek16d2hYZ1k3YTFTZTRSRUdYZkRpRmxYdw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "",
-      "title": "90‑ए के तहत भूमि उपयोग बदलने की नई प्रीमियम दरों की अधिसूचना।",
-      "url": "https://www.patrika.com/jaipur-news/rajasthan-90a-premium-rates-new-notification-land-use-conversion-21060585",
+      "summary": "सुभाष चौक में दो बार चाकूबाजी और एक जानलेवा हमला हुआ, जो पुरानी रंजिश से जुड़ा है।",
+      "title": "जयपुर के सुभाष चौक इलाके में चार दिन में दूसरी बार चाकूबाजी, पुरानी रंजिश में युवक पर जानलेवा हमला",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPdGxsZ2NTaUlaWmlpUjhxc3A2MnMtZE5HR19QRTc0WklzSEZrR1A1a3FFN1BhaEJKazJCSjBtVFJMSWloeU0tNG13aHpwb1BuYzJXV1ltNkFZYlAtWmo1VVFtblBaeDM1S0lMNk9jOXkxRVl4VUkzVk1MZG84YWhpeVlvaGk1YnhyNVcxN3J0cW1qQ2RpWHZDTFYxRzYzc1RxU1NwVlh0bGZOWWtfYUtEb0hwOU9iZXhfWkZnRXJXWDNDVXBiRlc2N3J5dl9jMHYyNlQyYmhzcnFSa0tLdHpqd1llN2hKNTRvOF9VV21hakU?oc=5",
       "when": ""
     }
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-18T04:42:25.555575+00:00",
+      "calls": 3,
+      "lead": "जेडीए ने न्यू सांगानेर रोड पर अतिक्रमण हटाने की दूसरी चरण की कार्रवाई शुरू की",
+      "lead_id": "00e81ab5df46",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 104,
+      "trend": {
+        "ai": false,
+        "code": true,
+        "final": false,
+        "hours_led": 6.4,
+        "why": "AI said not trending; code disagrees (only English reports to compare; activity says trending) — AI stands"
+      },
+      "tried": [
+        "जयपुर के न्यू सांगानेर रोड पर बुलडोजर एक्शन शुरू, 90 से ज्यादा घर-दुकानों से हट रहे अवैध…"
+      ]
+    },
     {
       "at": "2026-11-18T04:14:36.052298+00:00",
       "calls": 3,
@@ -1618,32 +1643,6 @@
       "tried": [
         "राजस्थान: पंचायत की आईडी से होल्ड हटाने के लिए मांगे एक लाख, एसीबी ने अधिकारी पर दर्ज…"
       ]
-    },
-    {
-      "at": "2026-11-11T08:22:16.853708+00:00",
-      "calls": 4,
-      "lead": "राजस्थान में AI‑वीडियो ब्लैकमेल और पुराने सिक्कों के नाम पर ठगी में महिला की मौत, पुलिस…",
-      "lead_id": "348c6d4ee50b",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “आरोपियों ने छोटे‑छोटे भुगतान लेकर भरोसा जीतने के बाद बड़ी रकम की माँग की, जिससे पीड़िता पर आर्थिक और मानसिक दबाव बना।”",
-          "sentence": "आरोपियों ने छोटे‑छोटे भुगतान लेकर भरोसा जीतने के बाद बड़ी रकम की माँग की, जिससे पीड़िता पर आर्थिक और मानसिक दबाव बना।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 173,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 2.3,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "Rajasthan Crime News: AI वीडियो से ब्लैकमेलिंग और पुराने सिक्कों के नाम पर ठगी, राजस्थान…"
-      ]
     }
   ],
   "schema": 1,
@@ -1677,10 +1676,12 @@
     "027643c294c9": "2026-11-17T03:46:57.565200+00:00",
     "0287ab38308c": "2026-11-18T04:14:36.052298+00:00",
     "028bd74a0f1b": "2026-11-17T13:14:51.945382+00:00",
+    "02dcf98fa582": "2026-11-18T04:42:25.555575+00:00",
     "0307ef460207": "2026-11-18T04:14:36.052298+00:00",
     "03201b86e4e0": "2026-11-12T02:55:48.255404+00:00",
     "03225f41f7e2": "2026-11-18T04:14:36.052298+00:00",
     "0373f5218c39": "2026-11-17T03:46:57.565200+00:00",
+    "0378e4afeb36": "2026-11-18T04:42:25.555575+00:00",
     "037faa8df2d7": "2026-11-11T14:13:47.255039+00:00",
     "03b2aafd6631": "2026-11-12T10:58:00.283642+00:00",
     "03b6d733df7e": "2026-11-15T09:16:21.240199+00:00",
@@ -2031,6 +2032,7 @@
     "2365c82fba11": "2026-11-17T03:46:57.565200+00:00",
     "236f1d1c31e9": "2026-11-16T12:01:21.338448+00:00",
     "236f5023041a": "2026-11-15T09:16:21.240199+00:00",
+    "23811c25ab7f": "2026-11-18T04:42:25.555575+00:00",
     "23862d85eee3": "2026-11-16T12:01:21.338448+00:00",
     "2388164e27d0": "2026-11-11T06:04:20.577058+00:00",
     "238d66b278ae": "2026-11-13T09:57:20.993142+00:00",
@@ -2483,6 +2485,7 @@
     "4c1b80e18583": "2026-11-16T12:01:21.338448+00:00",
     "4c249fd784eb": "2026-11-13T02:07:49.210085+00:00",
     "4c2c6a17c7a7": "2026-11-12T10:58:00.283642+00:00",
+    "4c2e50b2710f": "2026-11-18T04:42:25.555575+00:00",
     "4c531a1c09a0": "2026-11-11T14:13:47.255039+00:00",
     "4c5ee3954b5c": "2026-11-12T10:58:00.283642+00:00",
     "4c71a7b7eacc": "2026-11-11T06:04:20.577058+00:00",
@@ -2594,6 +2597,7 @@
     "5676431776a1": "2026-11-11T14:13:47.255039+00:00",
     "567ba56c1b45": "2026-11-13T00:16:46.852599+00:00",
     "567c5be689db": "2026-11-13T22:34:20.137942+00:00",
+    "568635e5f9b4": "2026-11-18T04:42:25.555575+00:00",
     "5695a2549a53": "2026-11-13T16:15:29.978737+00:00",
     "56ba2fa20521": "2026-11-12T04:10:29.781370+00:00",
     "5705e181e08f": "2026-11-13T16:15:29.978737+00:00",
@@ -2811,6 +2815,7 @@
     "6ac8d4f22a86": "2026-11-14T10:23:45.623336+00:00",
     "6af713956d89": "2026-11-14T17:02:01.743340+00:00",
     "6b0296d63d84": "2026-11-16T20:23:41.672593+00:00",
+    "6b05d004acab": "2026-11-18T04:42:25.555575+00:00",
     "6b1327799d74": "2026-11-16T22:29:35.205402+00:00",
     "6b2dc7b026f7": "2026-11-12T13:14:00.359972+00:00",
     "6b9c969b11a4": "2026-11-13T09:57:20.993142+00:00",
@@ -3216,6 +3221,7 @@
     "8cbaf669cd25": "2026-11-13T16:15:29.978737+00:00",
     "8cd6ea5568dd": "2026-11-16T09:33:21.038959+00:00",
     "8ce16d42e9e2": "2026-11-11T08:22:16.853708+00:00",
+    "8ce2414eddc4": "2026-11-18T04:42:25.555575+00:00",
     "8cf7fc75bbea": "2026-11-12T10:58:00.283642+00:00",
     "8d1edd7d4b65": "2026-11-18T04:14:36.052298+00:00",
     "8d49edbabbf7": "2026-11-13T22:34:20.137942+00:00",
@@ -3232,6 +3238,7 @@
     "8e03453b41aa": "2026-11-17T14:52:58.253057+00:00",
     "8e1ef13fcfbf": "2026-11-17T03:46:57.565200+00:00",
     "8e2a0bb0728a": "2026-11-15T21:44:06.635810+00:00",
+    "8e79d8fc988d": "2026-11-18T04:42:25.555575+00:00",
     "8e880732fd10": "2026-11-16T20:23:41.672593+00:00",
     "8eaaf7ff7dfc": "2026-11-14T17:02:01.743340+00:00",
     "8eef775c1943": "2026-11-17T14:52:58.253057+00:00",
@@ -3331,6 +3338,7 @@
     "9858e03f4573": "2026-11-13T22:34:20.137942+00:00",
     "9864be1198d9": "2026-11-14T10:23:45.623336+00:00",
     "986b6b38f612": "2026-11-13T09:57:20.993142+00:00",
+    "989a4537bbdb": "2026-11-18T04:42:25.555575+00:00",
     "989de8d8ca38": "2026-11-16T09:33:21.038959+00:00",
     "98c14957c82f": "2026-11-17T14:52:58.253057+00:00",
     "98c74e68f5dd": "2026-11-17T13:14:51.945382+00:00",
@@ -3341,6 +3349,7 @@
     "997d033409a7": "2026-11-17T14:52:58.253057+00:00",
     "997e92e9af19": "2026-11-11T08:22:16.853708+00:00",
     "99845030750f": "2026-11-14T10:23:45.623336+00:00",
+    "998585479f10": "2026-11-18T04:42:25.555575+00:00",
     "99b75092f761": "2026-11-17T13:14:51.945382+00:00",
     "99c3ddb185ce": "2026-11-12T02:55:48.255404+00:00",
     "9a0b9ddb0333": "2026-11-14T03:09:20.262146+00:00",
@@ -3506,6 +3515,7 @@
     "a829d74417d6": "2026-11-13T09:57:20.993142+00:00",
     "a8529f9f7ba1": "2026-11-17T14:52:58.253057+00:00",
     "a85720ab1437": "2026-11-11T06:04:20.577058+00:00",
+    "a876871d4c42": "2026-11-18T04:42:25.555575+00:00",
     "a893dcf6e5b1": "2026-11-11T14:13:47.255039+00:00",
     "a8d21d0ce315": "2026-11-15T11:28:25.355996+00:00",
     "a8e18601f567": "2026-11-11T16:38:06.764291+00:00",
@@ -3691,6 +3701,7 @@
     "bac253c27101": "2026-11-17T03:46:57.565200+00:00",
     "bb203b5b6741": "2026-11-14T17:02:01.743340+00:00",
     "bb246fe76d00": "2026-11-16T09:33:21.038959+00:00",
+    "bb2da6ebaae5": "2026-11-18T04:42:25.555575+00:00",
     "bb340f018c6a": "2026-11-14T10:23:45.623336+00:00",
     "bb3b0a75e307": "2026-11-11T08:22:16.853708+00:00",
     "bb5113bf2f33": "2026-11-14T10:23:45.623336+00:00",
@@ -3847,6 +3858,7 @@
     "ca6af3022c5b": "2026-11-16T09:33:21.038959+00:00",
     "ca79dc2d6286": "2026-11-17T13:14:51.945382+00:00",
     "ca8adf1d5021": "2026-11-15T01:51:15.732327+00:00",
+    "ca9cf794020d": "2026-11-18T04:42:25.555575+00:00",
     "cacb2e2b5fb5": "2026-11-11T08:22:16.853708+00:00",
     "cad8a27aa9b7": "2026-11-16T09:33:21.038959+00:00",
     "caef286ba6ca": "2026-11-16T01:58:45.108388+00:00",
@@ -3986,6 +3998,7 @@
     "d88cdd3a2ba3": "2026-11-14T19:28:05.237549+00:00",
     "d89dbc4f0781": "2026-11-13T22:34:20.137942+00:00",
     "d8c0f380d09f": "2026-11-18T04:14:36.052298+00:00",
+    "d8ca0e21892c": "2026-11-18T04:42:25.555575+00:00",
     "d8e66d682758": "2026-11-15T01:51:15.732327+00:00",
     "d963ee2759fd": "2026-11-11T21:25:56.422865+00:00",
     "d986a57fab67": "2026-11-15T17:03:10.073705+00:00",
@@ -4425,6 +4438,75 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "probe blockade",
+      "developments": [
+        {
+          "at": "2026-11-17T17:24:16+00:00",
+          "date_label": "17 नवंबर, रात 10:54 बजे",
+          "key": "575582ea5840",
+          "source_hi": "न्यूज़18 हिंदी",
+          "text": "शिखर ने हाईकोर्ट में पहुंचकर एसीबी जांच की मंजूरी को चुनौती दी"
+        },
+        {
+          "at": "2026-11-17T17:24:16+00:00",
+          "date_label": "17 नवंबर, रात 10:54 बजे",
+          "key": "0e1c67e810d5",
+          "source_hi": "न्यूज़18 हिंदी",
+          "text": "शिखर ने याचिका में कहा कि एसीबी की मंजूरी बिना पक्ष सुने दी गई, जिससे प्रक्रिया में न्यायिक सिद्धांतों की उपेक्षा हुई"
+        },
+        {
+          "at": "2026-11-17T16:05:42+00:00",
+          "date_label": "17 नवंबर, रात 9:35 बजे",
+          "key": "4ee7e7412694",
+          "source_hi": "",
+          "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई तय की, शिखर ने याचिका दायर की।"
+        },
+        {
+          "at": "2026-11-17T16:05:42+00:00",
+          "date_label": "17 नवंबर, रात 9:35 बजे",
+          "key": "c30245d42db4",
+          "source_hi": "",
+          "text": "हाईकोर्ट ने शिखर की याचिका को स्वीकार कर 19 नवंबर को सुनवाई निर्धारित की।"
+        },
+        {
+          "at": "2026-11-17T03:19:26+00:00",
+          "date_label": "17 नवंबर, सुबह 8:49 बजे",
+          "key": "c6b733946010",
+          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
+          "text": "राज्य सरकार ने शिखर के खिलाफ एसीबी की प्रारम्भिक जांच को मंजूरी दी थी।"
+        }
+      ],
+      "headline": "राज्य सरकार की बिना सुनवाई एसीबी जांच मंजूरी को हाईकोर्ट में शिखर अग्रवाल ने चुनौती दी",
+      "id": "3ecd73dd8961",
+      "led_from": "2026-11-17T22:16:46.724207+00:00",
+      "led_to": "2026-11-18T04:42:25.555575+00:00",
+      "severity": 7,
+      "words": [
+        "acb",
+        "ias",
+        "अग्रवाल",
+        "इधर",
+        "उठाए",
+        "खिलाफ",
+        "खेला",
+        "चुनौती",
+        "जांच",
+        "दिन",
+        "दौरे",
+        "पहुंचे",
+        "फैसले",
+        "बड़े",
+        "याचिका",
+        "रोक",
+        "विदेश",
+        "शिखर",
+        "सरकार",
+        "सवाल",
+        "हाईकोर्ट"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "citizen_demand",
       "developments": [
         {
@@ -4543,29 +4625,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-11-17T00:00:00+00:00",
-          "date_label": "17 नवंबर, सुबह 5:30 बजे",
-          "key": "8a7294051f97",
-          "source_hi": "दैनिक भास्कर",
-          "text": "कांग्रेस ने सरकार के तीन साल पूरे होने पर भ्रष्टाचार को लेकर गांव-गांव आंदोलन का आह्वान किया"
-        },
-        {
-          "at": "2026-11-17T00:00:00+00:00",
-          "date_label": "17 नवंबर, सुबह 5:30 बजे",
-          "key": "a01ec1d7f0ce",
-          "source_hi": "दैनिक भास्कर",
-          "text": "विरोध के दौरान कई गाँवों में प्रदर्शन हुए, लेकिन अभी तक कोई बड़ी हिंसा या सरकारी कार्रवाई रिपोर्ट नहीं हुई"
-        },
-        {
-          "at": "2026-11-17T00:00:00+00:00",
-          "date_label": "17 नवंबर, सुबह 5:30 बजे",
-          "key": "15593fe69c07",
-          "source_hi": "दैनिक भास्कर",
-          "text": "सरकार ने अभी तक इस आंदोलन पर कोई आधिकारिक बयान नहीं दिया"
-        }
-      ],
       "headline": "सरकार के 3 साल के विरुद्ध कांग्रेस का गांव-गांव आंदोलन, भ्रष्टाचार को प्रमुख मुद्दा बनाकर",
       "id": "baf8557442a8",
       "led_from": "2026-11-17T04:46:18.083013+00:00",
@@ -4808,19 +4867,7 @@
       "id": "de773e048f58",
       "led_from": "2026-11-15T01:51:15.732327+00:00",
       "led_to": "2026-11-15T03:03:36.749668+00:00",
-      "severity": 7,
-      "words": [
-        "खाचरियावास",
-        "गैंग",
-        "गैंगस्टरों",
-        "जेलों",
-        "ज्यादा",
-        "नेटवर्क",
-        "बोले",
-        "मुख्यमंत्री",
-        "राज",
-        "सक्रिय"
-      ]
+      "severity": 7
     },
     {
       "against_state": true,
@@ -4829,41 +4876,7 @@
       "id": "1e0ed597bbfe",
       "led_from": "2026-11-14T23:22:00.949631+00:00",
       "led_to": "2026-11-15T01:51:15.732327+00:00",
-      "severity": 4,
-      "words": [
-        "आरोपियों",
-        "आरोपी",
-        "एजेंसी",
-        "केंद्रीय",
-        "केन्द्रीय",
-        "खुफिया",
-        "खुलासा",
-        "गिरफ्तार",
-        "गुरदासपुर",
-        "ट्रैक",
-        "तीन",
-        "धमाका",
-        "धमाके",
-        "पंजाब",
-        "पास",
-        "पुलिस",
-        "बड़ा",
-        "बड़ी",
-        "ब्लास्ट",
-        "मदद",
-        "मामले",
-        "मालिक",
-        "मुख्य",
-        "रामसिंहपुर",
-        "रेलवे",
-        "वालों",
-        "श्रीगंगानगर",
-        "सफलता",
-        "समेत",
-        "हासिल",
-        "हिरासत",
-        "होटल"
-      ]
+      "severity": 4
     },
     {
       "against_state": true,
@@ -4872,53 +4885,7 @@
       "id": "c3ff1bb1abdb",
       "led_from": "2026-11-14T19:28:05.237549+00:00",
       "led_to": "2026-11-14T23:22:00.949631+00:00",
-      "severity": 5,
-      "words": [
-        "vdo",
-        "आयुक्त",
-        "आयोग",
-        "केंद्र",
-        "केंद्रों",
-        "क्या",
-        "घंटे",
-        "चरण",
-        "चुनाव",
-        "चौथे",
-        "जायजा",
-        "जारी",
-        "तीन",
-        "दूंगा",
-        "धौलपुर",
-        "निर्वाचन",
-        "पंचायत",
-        "पंचायती",
-        "प्रतिशत",
-        "फटकार",
-        "बंद",
-        "बजे",
-        "बने",
-        "बीच",
-        "बैठा",
-        "बैठे",
-        "बोले",
-        "भड़के",
-        "भरतपुर",
-        "मतदान",
-        "मालिक",
-        "मिला",
-        "राज",
-        "राजेश्वर",
-        "राज्य",
-        "लगाई",
-        "लताड़",
-        "वीडीओ",
-        "व्यवस्थाओं",
-        "शुरुआती",
-        "शौचालय",
-        "सख्ती",
-        "सस्पेंड",
-        "सुबह"
-      ]
+      "severity": 5
     },
     {
       "against_state": true,
@@ -5873,15 +5840,6 @@
       "led_from": "2026-10-22T07:56:30.342036+00:00",
       "led_to": "2026-10-22T10:07:03.648264+00:00",
       "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "citizen_demand",
-      "headline": "जयपुर पुलिस कमिश्नरेट में रितु बराला मामले पर कांग्रेस का धरना समाप्त, एफआईआर न दर्ज होने पर सवाल बढ़े",
-      "id": "dda8705b8f0c",
-      "led_from": "2026-10-22T04:36:18.450620+00:00",
-      "led_to": "2026-10-22T07:56:30.342036+00:00",
-      "severity": 5
     }
   ]
 }

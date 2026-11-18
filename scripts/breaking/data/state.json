@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-18T21:53:36.299739+00:00",
-  "feed_hash": "0ea44ef049f10af7",
+  "checked_at": "2026-11-18T22:18:42.900429+00:00",
+  "feed_hash": "919d6160e4cd92a1",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 701,
+      "ok": 702,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 755,
+      "ok": 756,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 755,
+      "ok": 756,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 755,
+      "ok": 756,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1005,
+      "ok": 1006,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 701,
+      "ok": 702,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 697,
+      "ok": 698,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 701,
+      "ok": 702,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-18T21:53:36.300170+00:00",
+      "last_ok": "2026-11-18T22:18:42.900866+00:00",
       "note": "",
-      "ok": 1006,
+      "ok": 1007,
       "streak": 0
     },
     "zee-raj": {
@@ -283,109 +283,179 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-18T21:53:36.299739+00:00",
+  "generated_at": "2026-11-18T22:18:42.900429+00:00",
   "last_snapshot_date": "2026-11-18",
   "lead": {
     "accountability_questions": [
-      "क्या राज्य कृषि विभाग फसल बीमा कंपनियों की गड़बड़ी की पूरी जाँच करेगा?",
-      "क्या बीमा कंपनियों को फर्जी फोटो लगाने और क्लेम में देरी के लिए दंडित किया जाएगा?",
-      "क्या किसानों को हुए वास्तविक नुकसान की भरपाई के लिए विशेष योजना बनाई जाएगी?"
+      "क्या राज्य सरकार ने एसीबी को मंजूरी देने की प्रक्रिया में किसी नियम का उल्लंघन किया?",
+      "हाईकोर्ट की सुनवाई में एसीबी की जांच की वैधता पर कौन से दस्तावेज़ प्रस्तुत किए जाएंगे?",
+      "क्या शिखर अग्रवाल के खिलाफ दर्ज एफआईआर में अनंता रिसोर्ट के साथ संभावित हितसंबंधों की जांच की जाएगी?"
     ],
     "against_state": true,
-    "analysis": "राज्य सरकार की रिपोर्ट और दो समाचार स्रोतों ने फसल बीमा कंपनियों में गड़बड़ियों को उजागर किया है। कंपनियों ने फर्जी फोटो लगाकर बीमा दावों को कम दिखाया और क्लेम भुगतान में देरी की, जिससे किसानों को पर्याप्त राहत नहीं मिली। दैनिक भास्कर (19 नवंबर) और Samacharnama (17 नवंबर) दोनों ने इस मुद्दे को समान रूप से बताया है। अब इस पर किस विभाग की जाँच चल रही है और क्या कोई सुधारात्मक कदम उठाए जाएंगे, यह स्पष्ट नहीं है।",
-    "beat": "abuse",
+    "analysis": "आईएएस शिखर अग्रवाल ने अपने खिलाफ एसीबी की प्रारम्भिक जांच और राज्य सरकार की मंजूरी को चुनौती देने के लिए राजस्थान हाईकोर्ट में याचिका दायर की है। एसीबी ने उनके खिलाफ भ्रष्टाचार के आरोपों पर मुकदमा दर्ज किया और याचिका में कोर्ट ने जांच की वैधता पर सवाल उठाए। अब कोर्ट की 19 नवंबर को निर्धारित सुनवाई तक मामला अटक गया है, जहाँ यह तय होगा कि एसीबी को मंजूरी देने की प्रक्रिया में कोई अनियमितता थी या नहीं, रिपोर्ट के मुताबिक.",
+    "beat": "corruption",
     "developments": [
       {
-        "at": "2026-11-18T18:34:09+00:00",
-        "date_label": "19 नवंबर, रात 12:04 बजे",
-        "key": "3ee6fabd5173",
-        "source_hi": "दैनिक भास्कर",
-        "text": "दैनिक भास्कर ने 19 नवंबर को फसल बीमा कंपनियों की धोखाधड़ी और क्लेम में देरी की विस्तृत रिपोर्ट प्रकाशित की।"
+        "at": "2026-11-18T16:35:29+00:00",
+        "date_label": "18 नवंबर, रात 10:05 बजे",
+        "key": "8fb3c7a0d03c",
+        "source_hi": "ईटीवी भारत",
+        "text": "एसीबी ने शिखर अग्रवाल के खिलाफ मुकदमा दर्ज करने की सूचना दी।"
       },
       {
-        "at": "2026-11-17T00:48:25+00:00",
-        "date_label": "17 नवंबर, सुबह 6:18 बजे",
-        "key": "2d3968eaf74a",
-        "source_hi": "दैनिक भास्कर",
-        "text": "सरकार की रिपोर्ट में 17 नवंबर को क्लेम भुगतान में गड़बड़ी का खुलासा हुआ।"
+        "at": "2026-11-18T08:33:32+00:00",
+        "date_label": "18 नवंबर, दोपहर 2:03 बजे",
+        "key": "70667357e291",
+        "source_hi": "",
+        "text": "शिखर अग्रवाल हाईकोर्ट पहुंचे, एसीबी जांच की मंजूरी को चुनौती दी"
+      },
+      {
+        "at": "2026-11-17T23:50:57+00:00",
+        "date_label": "18 नवंबर, सुबह 5:20 बजे",
+        "key": "94b18d5e0714",
+        "source_hi": "इंडियन एक्सप्रेस",
+        "text": "इंडियन एक्सप्रेस ने बताया कि शिखर ने याचिका में प्रक्रिया में न्यायिक सिद्धांतों की उपेक्षा का उल्लेख किया।"
+      },
+      {
+        "at": "2026-11-17T17:24:16+00:00",
+        "date_label": "17 नवंबर, रात 10:54 बजे",
+        "key": "575582ea5840",
+        "source_hi": "न्यूज़18 हिंदी",
+        "text": "शिखर ने हाईकोर्ट में पहुंचकर एसीबी जांच की मंजूरी को चुनौती दी"
+      },
+      {
+        "at": "2026-11-17T17:24:16+00:00",
+        "date_label": "17 नवंबर, रात 10:54 बजे",
+        "key": "0e1c67e810d5",
+        "source_hi": "न्यूज़18 हिंदी",
+        "text": "शिखर ने याचिका में कहा कि एसीबी की मंजूरी बिना पक्ष सुने दी गई, जिससे प्रक्रिया में न्यायिक सिद्धांतों की उपेक्षा हुई"
+      },
+      {
+        "at": "2026-11-17T17:14:51+00:00",
+        "date_label": "17 नवंबर, रात 10:44 बजे",
+        "key": "869a3d975e48",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "राजस्थान पत्रिका ने बताया कि 19 नवंबर को सुनवाई होगी"
+      },
+      {
+        "at": "2026-11-17T17:14:51+00:00",
+        "date_label": "17 नवंबर, रात 10:44 बजे",
+        "key": "2f196a32a227",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "शिखर अग्रवाल ने एसीबी जांच व मंजूरी को चुनौती देने के लिए हाईकोर्ट में याचिका दायर की।"
+      },
+      {
+        "at": "2026-11-17T17:14:51+00:00",
+        "date_label": "17 नवंबर, रात 10:44 बजे",
+        "key": "68b875c3eb6f",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई निर्धारित की, जिससे मामला आगे की न्यायिक समीक्षा के लिए तैयार है।"
+      },
+      {
+        "at": "2026-11-17T17:00:00+00:00",
+        "date_label": "17 नवंबर, रात 10:30 बजे",
+        "key": "8258cdac4833",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि राज्य सरकार ने एसीबी को प्रारम्भिक जांच की अनुमति दी थी, जिससे शिखर की चुनौती का आधार बना।"
+      },
+      {
+        "at": "2026-11-17T16:05:42+00:00",
+        "date_label": "17 नवंबर, रात 9:35 बजे",
+        "key": "4ee7e7412694",
+        "source_hi": "",
+        "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई तय की, शिखर ने याचिका दायर की।"
+      },
+      {
+        "at": "2026-11-17T16:05:42+00:00",
+        "date_label": "17 नवंबर, रात 9:35 बजे",
+        "key": "c30245d42db4",
+        "source_hi": "",
+        "text": "हाईकोर्ट ने शिखर की याचिका को स्वीकार कर 19 नवंबर को सुनवाई निर्धारित की।"
+      },
+      {
+        "at": "2026-11-17T03:19:26+00:00",
+        "date_label": "17 नवंबर, सुबह 8:49 बजे",
+        "key": "c6b733946010",
+        "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
+        "text": "राज्य सरकार ने शिखर के खिलाफ एसीबी की प्रारम्भिक जांच को मंजूरी दी थी।"
       }
     ],
     "general": false,
-    "headline": "फसल बीमा कंपनियों की धोखाधड़ी से किसानों को मिला कम नुकसान, फर्जी फोटो और क्लेम में देरी की रिपोर्ट",
-    "id": "229a907f0f25",
+    "headline": "राजस्थान हाईकोर्ट ने एसीबी की मंजूरी को चुनौती, शिखर अग्रवाल के खिलाफ जांच पर सवाल",
+    "id": "83ea169a38de",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "कंपनियों ने फर्जी फोटो लगाकर किसानों के नुकसान को कम दिखाया।"
+        "text": "एसीबी ने शिखर अग्रवाल के खिलाफ भ्रष्टाचार के आरोपों पर मुकदमा दर्ज किया।"
       },
       {
         "evidence_ids": [
-          2
+          1
         ],
-        "text": "क्लेम भुगतान में देरी की रिपोर्ट सरकार की रिपोर्ट में सामने आई।"
+        "text": "शिखर अग्रवाल ने एसीबी की प्रारम्भिक जांच और राज्य सरकार की मंजूरी को चुनौती देने के लिए हाईकोर्ट में याचिका दायर की।"
       },
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "दैनिक भास्कर ने 19 नवंबर को इस मुद्दे पर विस्तृत लेख प्रकाशित किया।"
+        "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई निर्धारित की है।"
       }
     ],
-    "newest_evidence_at": "2026-11-18T18:34:09+00:00",
-    "severity": 8,
+    "newest_evidence_at": "2026-11-18T16:35:29+00:00",
+    "severity": 6,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "फसल बीमा कंपनियों की धोखाधड़ी, किसानों का नुकसान दिखाया कम: फर्जी फोटाे लगाए, क्लेम भुगतान में देरी; सरकार क...",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRzdtVzZSUTBDUmI4NG00TXdPSDRiZ0JGZmxLWkl5VFlEMEJsSUxBb2lnajByS29BYTBRX1BpN0JPMm5MNk9NLWtHYnFoT0pYLXA0dHd0MFFBbU5sTWFMZnlLY2d5Z0lsRmZqT3dpckwzaVhkdUdQano0UGk3QUNzZVlxQ0xOeHFRbnZmSmc0SFJvM0VuQVZ5bWlQRmw5UmtzQlZPaGhqLXQxeTJMRkVuQ1dnS3hDdEcwZlppRDlQTHpndGdP0gHKAUFVX3lxTE1kX3daMEJPeHRtdkR3aVFBM2xxQURXNUhaZVlqTXBvRHlFNHU5dHQtck1SdTJ6SmtwVzRBNTJGMWRVUU1CclF0UEw4LWFWc0k4TnAwd29sNm0xRWdRV3RyR2VWb3pHcEc4TURLSTEwMU01dm4tcm9FZDBRQVZLSU5XXzlKaUxicjNQVXVLRWpMbVp1VHBpMVhFMVVCakJOUEZfNHFoN2V4ZFR1VnZNVkpCNlNNSFdSMkxZdXNpLWlHYWMxVjliakdCU0E?oc=5",
-        "when": "19 नवंबर, रात 12:04 बजे"
+        "outlet": "ईटीवी भारत",
+        "summary": "एसीबी ने शिखर अग्रवाल के खिलाफ भ्रष्टाचार के आरोपों पर मुकदमा दर्ज किया, जिससे उनकी कानूनी स्थिति जटिल हो गई।",
+        "title": "आईएएस अधिकारी शिखर अग्रवाल की मुश्किलें बढ़ीं, एसीबी में मुकदमा दर्ज",
+        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNdEFsaTJia2J6OXBCSjBvanJZOUYwRWVmbWYySS01YUVmUXJ2Y084c1BEUTYwT3R0eVNlVmZOQ0Z1ZmdwMXU5WHVCN2RzM0h2NUtjZGdvZmRTeE1SZzVUWTRuQ1BNUUlkWEZVakc2X19kNlBqS0UtMU93aWUwWFRGT3hiXzEwcUdGSkExaklVeFhoMXRHQ05qQnI5XzhjT29EVmc3eUF6cjNIbUFJcGdPQkJBRl9DSW5GU0g4M2h4Q1FDbWg3akhOaGN5TDVUZ1o1ZE9PRXotNHV0VEVsbEHSAeMBQVVfeXFMTU5Ba3RGMUxzN0tjRnN4ZXc5bW9xSVJwXzJYSml0cU5ZVTlDdXg4a2ZWT1V4YnlxR0NTZzVNSHF3enNSRG5UZkJwN1JISEEwd0NWZzR6QnlQT2NVbjBpS3ZFSWNUSS01X2l0aGR5Yl9aU1c0a3BKNG5rNXhfTmxYS3RZZEJqUnJHREJ5SHVjWEFZSzFhUFJVdEs1UnZ2NWhrQjJEbHE5RngwUmJ4NkxzRVJ2YV9qZEx1UDRpR0dsTEdpMktzQkhTTjNkSWFQMGgtSlN4UmM2bkhCODhBNnZlM2JmbW8?oc=5",
+        "when": "18 नवंबर, रात 10:05 बजे"
       },
       {
-        "outlet": "",
+        "outlet": "राजस्थान पत्रिका",
         "summary": "",
-        "title": "राजस्थान में फसल बीमा कंपनियों की गड़बड़ी उजागर, किसानों का नुकसान कम दिखाया और लगाई फर्जी तस्वीरें",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUU1lYzhkdDl6cDlCN0lBU0JpMjk1WTBJcUhTeGJfeVdGMDFKM2dwcFNhdUxZTW5MdTdLVmVMR0hxVlRFaDVibi1kZjJ5YzJWTWtCVHlUV2FMeDZGVFRTOGVhS0RCZ2tValpBNXFwaFR1SUpSXy1hSFZ2M1F6QjBYaURYS29fZ2hqVzNmX2pycy1NMlRNVlFoaW11WVVnYjZzY1E2d3EtbzBKVjJfcnF0TERCX083RVlxN0NERw?oc=5",
-        "when": "17 नवंबर, सुबह 11:05 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "फर्जी फोटाे लगाए, क्लेम भुगतान में देरी; सरकार की रिपोर्ट में गड़बड़ियों का खुलासा",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV0VYMEt1S2FYRnhNNFo2OTUxT3BJYU8tUXlHaEdxMnBBMjBBclUzTjBwbl91UTZZZGpQbVp5QVI0ZWFCRDBpWjdjWlhIQXJSUzRkTE9sY1dONGVrY0hCODh6QTBCdjFNNHl0elJTWjNhVF9ib1lQTC1sOC10aTFBM2J5amhpdjVQV01hbjlMVW02V3pXRGhLQ3Y4Rk9mQ05FNVBZV2VQQzVkYTY0TG5SdExzWFlxT2ExYzNxWlZVcjdvem8ycHc?oc=5",
-        "when": "17 नवंबर, सुबह 6:18 बजे"
+        "title": "शिखर अग्रवाल ने एसीबी की जांच और राज्य सरकार की मंजूरी को चुनौती देने के लिए हाईकोर्ट में याचिका दायर की…",
+        "url": "https://www.patrika.com/jaipur-news/ias-shikhar-agrawal-challenge-rajasthan-high-court-acb-investigation-21060075",
+        "when": "17 नवंबर, रात 10:44 बजे"
       }
     ],
-    "started_at": "2026-11-18T21:53:36.299739+00:00",
-    "what_next": "आगे के सप्ताह में राज्य कृषि विभाग की जाँच रिपोर्ट और संभावित सुधारात्मक आदेशों पर नज़र रखें।",
+    "started_at": "2026-11-18T22:18:42.900429+00:00",
+    "what_next": "19 नवंबर को हाईकोर्ट की सुनवाई पर नज़र रखें, जहाँ एसीबी की मंजूरी की वैधता पर निर्णय आएगा।",
     "words": [
-      "उजागर",
-      "कंपनियों",
-      "किसानों",
-      "क्लेम",
-      "खुलासा",
-      "गड़बड़ियों",
-      "गड़बड़ी",
-      "तस्वीरें",
-      "दिखाया",
-      "देरी",
-      "धोखाधड़ी",
-      "नुकसान",
-      "फर्जी",
-      "फसल",
-      "फोटाे",
-      "बीमा",
-      "भुगतान",
-      "रिपोर्ट",
-      "लगाई",
-      "लगाए",
-      "सरकार"
+      "agrawal",
+      "court",
+      "high",
+      "ias",
+      "shikhar",
+      "अग्रवाल",
+      "अधिकारी",
+      "अपने",
+      "आइएएस",
+      "उसकी",
+      "एसीबी",
+      "खिलाफ",
+      "चुनौती",
+      "जांच",
+      "दर्ज",
+      "निरोधक",
+      "पहुंचे",
+      "प्रशासनिक",
+      "बढ़ीं",
+      "ब्यूरो",
+      "भारतीय",
+      "भ्रष्टाचार",
+      "मंजूरी",
+      "मुकदमा",
+      "मुश्किलें",
+      "शिखर",
+      "सेवा",
+      "हाईकोर्ट"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-18T21:53:36.299739+00:00",
+    "fetched_at": "2026-11-18T22:18:42.900429+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -403,28 +473,75 @@
   "other_stories": [
     {
       "outlet": "",
-      "summary": "",
+      "summary": "शिखर अग्रवाल और अनंता रिसोर्ट के मालिक के बीच संभावित हितसंबंधों को लेकर एफआईआर दर्ज हुई।",
       "title": "आईएएस शिखर अग्रवाल और अनंता रिसोर्ट के मालिक के खिलाफ एफआईआर दर्ज, अग्रवाल परिवार ने अनंता रिसोर्ट में खरीदे हैं 44 विला",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVVloV2JaZ01EcUtOZVU4aGQxUlhkZmI4bkQ5ZHh1d2tvZ3dvdFltVUl0TWFZUUU5ZG5uYlNoaS04X1F6cVV1cWE0bmtvZ3N6NmVTajYxYjhUcmJ6OWxZQV82b0hkSG95SWtuZGViVUZtczloZDdVRl93MXpQT09YalN2S0NncTM3RThRTzR4bW9fazM4S08xa2Y5OGxOUzd0Vk5sMy1XYUFIVUxjaTk1V2NWc241WEtqbll4N9IBwgFBVV95cUxNaFI5VnRlQXJ5NzBSRTl2VURUSUVwaFFISmpUcnY2RC10b0ZLMFliZTFCeUxYX19PRC1PZTgxLTlyUHVlcjgtUXhqQ1I0dHhzWjhvNm1jYWpxSTdQaExDRnZ5QlNyQzg2MW1Fc01OMkJzTDFiaThSYW1BRkZkS09majVlSlBsbU1fSzQtcUYtSkVCVU9wODQzMnZwaWFlVWZZVUgwSVVKd1pFTjQ0S3JsaUhIYWJlZVN4MUJucjVLZWE4QQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "जागरण",
+      "outlet": "",
       "summary": "",
-      "title": "राजस्थान में फर्जी खेल प्रमाणपत्र से सरकारी नौकरी हासिल करने का खुलासा, 28 शिक्षकों समेत 35 गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMmYwTkI5RmctN1VtTXFLSlFOdkRpY3UyQW40cnVTMV9Fc0ZlR3EtOUw1NW1aTGFIN2h2WEV3MnpITGlMQWdDZGZBNHZtazBOWEVQWGxEUDNGbzFoSWxDeFh5ZWJ0YUVaMlNLSEJSNVk0aXZSYmJUWXUwaDNieDJnejFTSzJ6VTFSOXdkWTN5c2Qzall5SkxMaVh0d3ZYZWk5MWktTFRLWjZHR0Nm?oc=5",
+      "title": "शिखर अग्रवाल ने एसीबी जांच की मंजूरी को चुनौती देने के लिए हाईकोर्ट में याचिका दायर की।",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZHZNWUZkRnNUZmV2U2R6SFJuLXVEbDkzb01RNTVTdGFxLWxOaTl2SmIxdG1jTHByR1lFMEowTFZtMEFSaURveGFHX0x4Z1ZVT3UwM2VfNTIwdE9OMDA0bFcxNVd1cmhfY01IUXFsTGFwOE51dDVDVzk2a1Q1VGZ2eEdGNXMtek16d2hYZ1k3YTFTZTRSRUdYZkRpRmxYdw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "ईटीवी भारत",
+      "summary": "विधानसभा में भ्रष्टाचार के विभिन्न मामलों पर तीखी बहस हुई।",
+      "title": "धारा 118 से इलेक्ट्रिक बसों तक भ्रष्टाचार के आरोपों पर गूंजी विधानसभा, तपोवन में तीसरे दिन सत्ता पक्ष-विपक्ष में हुई तीखी बहस",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNLWpZT3BEVDJneU5kZlVZVW9BOVAwcEo4THlTT29iZUpPcmctT3gtckpzWUdkMEZONTB3dFFVQW9BYkhHV0hJTFByQ2ZqR3Jabm1UYTFVUmFlUzdjYl8zNXdRRHNoVGNqTzY3YklwaXRHNExZZHFyeV9VY0dVZFBtMDROM1ppU28zYWNKaDRvczNWV1BLdF9FQmpJTnY2Slc5RDdzRy1tNGIxQWJDOVdsYTc0d1FlUUJZUUhVQlh6U1FZM1JiZ2lHbGxNUGNFdU9hWGR4Z0NwekVQZXFEZkd1a2g4VDJWb1dkbGpkdzNR0gHzAUFVX3lxTE8taG1vUnpKQjZTcE8xalQySXhnNjBwYTR4VDV1bTZQVkVmZGpSeHNtaGJ0Vk5uOWlsWGtyWlRWS3ZacnNGSnJ0NWtNVENxcVc0SC1FQ2d6cEJSZkJIMGdqeHM2T2dFUmM2RXAteEZBcXRkYm9fLUViX0pSSElocUdWVU1VNnRHV2k4RUtqcFotUEdJZk5DN2lpajVnNVh5S3FheThLQ1ZuRk5HajZxQ2h5UWJMT0NGcy1sU0k2QmFGUnlDb1pPT3IxNFU2bGVTNy1uekMtdXFpMW9sUl92azJnaDhtZ2dYOGZBa0JzMXdLbUdaQQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "ईटीवी भारत",
+      "summary": "जल जीवन मिशन के घोटाले में अभियंता को हाईकोर्ट से जमानत मिली।",
+      "title": "जल जीवन मिशन घोटाला: राजस्थान हाईकोर्ट से तत्कालीन अभियंता विशाल सक्सेना को मिली जमानत",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNeTBHdkxsUFlVTmhmcXB4M2hzeWxyNnkwV2xLbzd0Q3BZbk1FNWJsX3VKbVJCRzBOeEFNbC1wMmlTTWlwT2J1aWsxZXo3YjdBQ1phbU4zV2RPaFU3dlhzSGRpWlJfZ2MyN0FWbGVEUzl0ckpBc3RhZjMwcWRxWWpjOW5pUzJRbnZ4SnVPRjJ6VEhRXzdPTTcxTWcxTGRZcTl4QmdTdVFZNExkak5hV2pFM0tjR05qMkttaC1FanZOeXBnN3hm0gHKAUFVX3lxTE1yMnRUVkN6OF9NSFNXQTdrWU01dTVtQmZrcUxacWxQczV1Y0N2Q3V0c2g0MmZ1NzJyaDBNR0Zsb19VSGNvVHVqb2lSelc0cnpMcFU4a2p3ZW1sd2U5YlZRbmtRVlY4Q1RIRUJxTVhiREtkaDJNWk9FMFViSzVIYW5fZ0puVEEtdjM1ckhzVE9VMWNoY0dOcTh4S3FSRENFUlVReEVOZ3hKMUtpeVhsWmt1Uk11aHBQQnlqWFV4T3FQWjdBdTlldUpxVlE?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "राजस्थान: आईएएस शिखर अग्रवाल, गोयल फैशन्स के निदेशकों के खिलाफ एसीबी ने दर्ज किया मामला",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNM0NnVk8wZDVKWEJCcHFiTi1mQXlmY1lLUlZvUF84cHQ0WEFJVnVER1RraGFPaXhGc2E1eEpPNElxRmtkcmNLQTdZTEVsSVk1a3hRd3NDQXVTUHZTUFZ5eW4wNlZZbzJ3MDdnXzJ0TzRna0dHZHFfc21TcGsySl9OcUJtWjBtMTVVamE0UVUtRmNLTjdfaUdWbnBfalQzVklBTU9xVHo4OHM0Z3RwREtTT1hWM2llRzJYTXdSQ1FB0gHDAUFVX3lxTFBKZ2ZMUFRoTmdoeXhXR0tNZ3B6LVE2eHdHdkluNGk5OTZMb3lPRTBwUzRZckNqcmtnUXRPUzhwMXBSWFFiRjluVUNHVE9LcnZEaFJUc3lSZG00Y1ZvQU5IUkVXUUJ4LVZkMjhTWm1pa29MNjhCeE9fT1FEekc3OWk3QzdtRzZMeS1nVERNbWlVeWJGcFdIUU5SNFh2TGZoLTRxTWdsdEt4Zmt6TWtoUkpvWnY4MzhPRzlZNEVfQXNIbTZMUQ?oc=5",
+      "title": "हिमाचल विधानसभा में भ्रष्टाचार से जुड़ी बहस जारी रही।",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWZCeVM0MVBRbmNMOW9OLVdNVTMtYlp1RUYtaENGc2E3Q215ZFdaRmJlSzNGZG9yaVExZ3dmYkJzb0kyOHpQcHhHSXV1UHpvaDBpTVVvNWo5UGhpeWtkTVlnN3d2ZWdma1IzWFJkRFdUdmJvd3VBY0xxTUVvS2d4NHUtMVpRR2VXVHhrOTRHaWplNTZnZXZUNjVXTk5DYVl5bFdka1RwcEVQdTjSAa8BQVVfeXFMUE1FSl9XcldaMTFUNE8yblBTX0I3b25hSG56WC1EbUV1ZEx1RFhyY2w0SnFEZnExSnMtT1pPLTdwR25RbzlhTHF3allSaDN0RXJMbEVDUTZkZk5kYlZLZ1NmR3R3czJINDJ2V3AybXZsY2RZcFN4TExEN3NZR3NabWlTZTNkdk84WmhvYTJMbV91ZHprYUlVR05KOWhzb1JZRThKeXhaOGY1dzMzbzZfRQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "हिन्दुस्तान टाइम्स",
+      "summary": "",
+      "title": "राजस्थान एसीबी ने भूमि परिवर्तन में अनियमितताओं के लिए आईएएस अधिकारी और कंपनी निदेशकों को बुक किया।",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQd3QtYnNWdU1tVWUtTUlnbk8zZUQtRm1sUkZVZWZKQVRkbkxQenFBOHpJSUFJM2hWaEt3RU9Ib2MwWGIzblF0alJyRkVlTG5FZWkwOVRLdnZteTlkOXh2UU4tYWVaZVdhOEJoOVdBQ3N6TndwdmpCRTg0WFBXUlpBRC1EWGFLbWJ3OHRWS29WM0hYdEdHUkxUTUlfWXBWMkgzZktnOVFTbFBjX2lxWkNvS3ZUamJDT1NJX2ljbEkzQ2JHY1VsamUxTFg5YU0wYkVyNzZXbW13Y25yckoyYUl0a3JkM2NTSWF1aDNnZklnU0bSAfYBQVVfeXFMTXZScENQTW83TTJha2ExOFJMbFQxMl9nd290cjg4U09fYXk3eVNOX25wRl9VRXFNQUFKaXR2UkpBMFFDamlPRzZSdmlzZnRHSnk3Nm5rSi1zZW5OVTU4eXdidjRHMzVUekVNVWVHUTFqS2R1b1Z5NThaazB3eDAzQ2I0ODBSN1cxWnRhWGp1YUNwQ3F2bEZQbmlFREs2b2ROcEo2VW1CcG1YbFhTTXlPMFdLSUl2NnRUN1Y3RTB0enV0T0NkZjJzMEhYZUhkeDF0RjBKM055MnFEUndYd2wxWGlBR1VPSWd4MDRUNjJQcHVBRFRDQ0xn?oc=5",
       "when": ""
     }
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-18T22:18:42.900429+00:00",
+      "calls": 4,
+      "lead": "राजस्थान हाईकोर्ट ने एसीबी की मंजूरी को चुनौती, शिखर अग्रवाल के खिलाफ जांच पर सवाल",
+      "lead_id": "83ea169a38de",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “अब कोर्ट की 19 नवंबर को निर्धारित सुनवाई तक मामला अटक गया है, जहाँ यह तय होगा कि एसीबी को मंजूरी देने की प्रक्रिया में…”",
+          "sentence": "अब कोर्ट की 19 नवंबर को निर्धारित सुनवाई तक मामला अटक गया है, जहाँ यह तय होगा कि एसीबी को मंजूरी देने की प्रक्रिया में कोई अनियमितता थी या नहीं।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 156,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.4,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "IAS अधिकारी शिखर अग्रवाल की मुश्किलें बढ़ीं, एसीबी में मुकदमा दर्ज"
+      ]
+    },
     {
       "at": "2026-11-18T21:53:36.299739+00:00",
       "calls": 3,
@@ -1564,26 +1681,6 @@
       "tried": [
         "Rajasthan Sarpanch Election: न नारे लगे, न वोटिंग हुई… राजस्थान के 200 से ज्यादा गांवों…"
       ]
-    },
-    {
-      "at": "2026-11-11T23:02:06.476736+00:00",
-      "calls": 4,
-      "lead": "राज्य के मातृ स्वास्थ्य देखभाल में गंभीर कमी, 25 दिनों में 5 माताओं की मौत",
-      "lead_id": "c623970f926f",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 168,
-      "trend": {
-        "ai": false,
-        "code": false,
-        "final": false,
-        "hours_led": 1.6,
-        "why": "AI and code agree (no new reports since the page last published)"
-      },
-      "tried": [
-        "5 maternal deaths in 25 days expose gaps in emergency obstetric care in Raj"
-      ]
     }
   ],
   "schema": 1,
@@ -1819,6 +1916,7 @@
     "175a7f953f85": "2026-11-14T17:02:01.743340+00:00",
     "17741885e9ee": "2026-11-16T01:58:45.108388+00:00",
     "177a150dd88a": "2026-11-14T03:09:20.262146+00:00",
+    "178e35ee1587": "2026-11-18T22:18:42.900429+00:00",
     "17ab4b9a901f": "2026-11-13T16:15:29.978737+00:00",
     "17b483f8e805": "2026-11-16T20:23:41.672593+00:00",
     "17ba02fcc4be": "2026-11-13T16:15:29.978737+00:00",
@@ -3503,6 +3601,7 @@
     "ae2b7f5b1449": "2026-11-17T13:14:51.945382+00:00",
     "ae2cbc246ff1": "2026-11-16T20:23:41.672593+00:00",
     "ae3d04c67b39": "2026-11-12T21:05:36.078966+00:00",
+    "af2d76d9cb2a": "2026-11-18T22:18:42.900429+00:00",
     "af342886a656": "2026-11-14T17:02:01.743340+00:00",
     "af39631816de": "2026-11-13T16:15:29.978737+00:00",
     "af495317a5cd": "2026-11-15T17:03:10.073705+00:00",
@@ -3975,6 +4074,7 @@
     "dc75052c130a": "2026-11-15T17:03:10.073705+00:00",
     "dc7ab20602df": "2026-11-15T17:03:10.073705+00:00",
     "dc7d1c72bae7": "2026-11-14T14:29:24.188967+00:00",
+    "dc817180b2ac": "2026-11-18T22:18:42.900429+00:00",
     "dc90209ac94f": "2026-11-17T22:16:46.724207+00:00",
     "dccc8228b6e4": "2026-11-13T16:15:29.978737+00:00",
     "dcfdfc9bb63b": "2026-11-13T16:15:29.978737+00:00",
@@ -4239,6 +4339,7 @@
     "f5298dddccf8": "2026-11-14T14:29:24.188967+00:00",
     "f52cbe793a7b": "2026-11-18T21:53:36.299739+00:00",
     "f53e05973fbe": "2026-11-16T09:33:21.038959+00:00",
+    "f54df176a0b3": "2026-11-18T22:18:42.900429+00:00",
     "f580604acb1c": "2026-11-18T04:14:36.052298+00:00",
     "f5899e00227b": "2026-11-18T04:14:36.052298+00:00",
     "f590736bd14f": "2026-11-18T21:53:36.299739+00:00",
@@ -4355,6 +4456,54 @@
     "fff629df2769": "2026-11-13T07:53:06.511695+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "abuse",
+      "developments": [
+        {
+          "at": "2026-11-18T18:34:09+00:00",
+          "date_label": "19 नवंबर, रात 12:04 बजे",
+          "key": "3ee6fabd5173",
+          "source_hi": "दैनिक भास्कर",
+          "text": "दैनिक भास्कर ने 19 नवंबर को फसल बीमा कंपनियों की धोखाधड़ी और क्लेम में देरी की विस्तृत रिपोर्ट प्रकाशित की।"
+        },
+        {
+          "at": "2026-11-17T00:48:25+00:00",
+          "date_label": "17 नवंबर, सुबह 6:18 बजे",
+          "key": "2d3968eaf74a",
+          "source_hi": "दैनिक भास्कर",
+          "text": "सरकार की रिपोर्ट में 17 नवंबर को क्लेम भुगतान में गड़बड़ी का खुलासा हुआ।"
+        }
+      ],
+      "headline": "फसल बीमा कंपनियों की धोखाधड़ी से किसानों को मिला कम नुकसान, फर्जी फोटो और क्लेम में देरी की रिपोर्ट",
+      "id": "229a907f0f25",
+      "led_from": "2026-11-18T21:53:36.299739+00:00",
+      "led_to": "2026-11-18T22:18:42.900429+00:00",
+      "severity": 8,
+      "words": [
+        "उजागर",
+        "कंपनियों",
+        "किसानों",
+        "क्लेम",
+        "खुलासा",
+        "गड़बड़ियों",
+        "गड़बड़ी",
+        "तस्वीरें",
+        "दिखाया",
+        "देरी",
+        "धोखाधड़ी",
+        "नुकसान",
+        "फर्जी",
+        "फसल",
+        "फोटाे",
+        "बीमा",
+        "भुगतान",
+        "रिपोर्ट",
+        "लगाई",
+        "लगाए",
+        "सरकार"
+      ]
+    },
     {
       "against_state": true,
       "beat": "overreach",
@@ -4531,43 +4680,6 @@
     {
       "against_state": true,
       "beat": "probe blockade",
-      "developments": [
-        {
-          "at": "2026-11-17T17:24:16+00:00",
-          "date_label": "17 नवंबर, रात 10:54 बजे",
-          "key": "575582ea5840",
-          "source_hi": "न्यूज़18 हिंदी",
-          "text": "शिखर ने हाईकोर्ट में पहुंचकर एसीबी जांच की मंजूरी को चुनौती दी"
-        },
-        {
-          "at": "2026-11-17T17:24:16+00:00",
-          "date_label": "17 नवंबर, रात 10:54 बजे",
-          "key": "0e1c67e810d5",
-          "source_hi": "न्यूज़18 हिंदी",
-          "text": "शिखर ने याचिका में कहा कि एसीबी की मंजूरी बिना पक्ष सुने दी गई, जिससे प्रक्रिया में न्यायिक सिद्धांतों की उपेक्षा हुई"
-        },
-        {
-          "at": "2026-11-17T16:05:42+00:00",
-          "date_label": "17 नवंबर, रात 9:35 बजे",
-          "key": "4ee7e7412694",
-          "source_hi": "",
-          "text": "हाईकोर्ट ने 19 नवंबर को सुनवाई तय की, शिखर ने याचिका दायर की।"
-        },
-        {
-          "at": "2026-11-17T16:05:42+00:00",
-          "date_label": "17 नवंबर, रात 9:35 बजे",
-          "key": "c30245d42db4",
-          "source_hi": "",
-          "text": "हाईकोर्ट ने शिखर की याचिका को स्वीकार कर 19 नवंबर को सुनवाई निर्धारित की।"
-        },
-        {
-          "at": "2026-11-17T03:19:26+00:00",
-          "date_label": "17 नवंबर, सुबह 8:49 बजे",
-          "key": "c6b733946010",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "राज्य सरकार ने शिखर के खिलाफ एसीबी की प्रारम्भिक जांच को मंजूरी दी थी।"
-        }
-      ],
       "headline": "राज्य सरकार की बिना सुनवाई एसीबी जांच मंजूरी को हाईकोर्ट में शिखर अग्रवाल ने चुनौती दी",
       "id": "3ecd73dd8961",
       "led_from": "2026-11-17T22:16:46.724207+00:00",
@@ -5764,15 +5876,6 @@
       "led_from": "2026-10-22T15:13:52.617501+00:00",
       "led_to": "2026-10-22T18:47:10.718648+00:00",
       "severity": 5
-    },
-    {
-      "against_state": true,
-      "beat": "state_excess",
-      "headline": "राजस्थान से मुंबई तक तीन आरोपियों को जयपुर में पुलिस हिरासत में भेजा गया",
-      "id": "dface8930339",
-      "led_from": "2026-10-22T14:06:51.644487+00:00",
-      "led_to": "2026-10-22T15:13:52.617501+00:00",
-      "severity": 6
     }
   ]
 }

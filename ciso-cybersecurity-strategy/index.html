@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0e3a5f">
+
+    <title>CISO Playbook: Building a Cybersecurity Strategy | Manzill Surolia</title>
+    <meta name="description" content="How a CISO builds a cybersecurity strategy: 9 steps from business objectives to continuous audit, sequenced into a 30-day, 90-day and 12-month roadmap, the 7 layers it must cover, a five-verb resilience spine (know, control, build, contain, recover) and the India-specific obligations (CERT-In 6-hour reporting, 180-day logs). By Manzill Surolia.">
+    <meta name="keywords" content="CISO, cybersecurity strategy, security roadmap, security program, defense in depth, cyber resilience, risk assessment, incident response plan, vendor risk, CERT-In, board reporting, KEV">
+    <meta name="author" content="Manzill Surolia">
+
+    <link rel="canonical" href="https://www.manzill.com/ciso-cybersecurity-strategy">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Manzill Surolia">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="CISO Playbook: Building a Cybersecurity Strategy">
+    <meta property="og:description" content="9 steps sequenced into a 12-month roadmap, the 7 layers to cover, a five-verb resilience spine, and what the board should see.">
+    <meta property="og:url" content="https://www.manzill.com/ciso-cybersecurity-strategy">
+    <meta property="og:image" content="https://www.manzill.com/ciso-cybersecurity-strategy/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="CISO Playbook: Building a Cybersecurity Strategy">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CISO Playbook: Building a Cybersecurity Strategy">
+    <meta name="twitter:description" content="9 steps sequenced into a 12-month roadmap, the 7 layers to cover, a five-verb resilience spine, and what the board should see. By Manzill Surolia.">
+    <meta name="twitter:image" content="https://www.manzill.com/ciso-cybersecurity-strategy/og.png">
+    <meta name="twitter:image:alt" content="CISO Playbook: Building a Cybersecurity Strategy">
+
+    <!-- Fonts: Inter (modern UI) with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+:root {
+  --brand: #0e3a5f;
+  --brand-dark: #082438;
+  --link: #0d5d92;
+  --accent: #12a5b8;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #0f1a24;
+  --muted: #55636e;
+  --border: #dde4ea;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 12px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #5cb3e0;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --border: #26303b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); box-shadow: var(--shadow); }
+.bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; font-family: system-ui, sans-serif; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+.section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.tab:hover { background: rgba(14,58,95,.08); }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { .tab:hover { background: rgba(255,255,255,.06); } }
+
+.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--link); }
+.editorial-card p { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
+.editorial-card .byline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.editorial-card .byline strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero { margin: 26px 0 6px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
+.hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 30px; align-items: start; }
+article.content, aside.sidebar { min-width: 0; }
+article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
+article.content > section:first-child { margin-top: 6px; }
+article.content p { margin: 0 0 14px; }
+.lede { font-size: 1.06rem; line-height: 1.72; }
+.note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.reading { color: var(--muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.stat { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; border-top: 3px solid var(--accent); }
+.stat .num { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.stat .lbl { font-size: .82rem; opacity: .95; line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+table.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+table.data-table th, table.data-table td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+table.data-table thead th { background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .01em; white-space: nowrap; }
+table.data-table tbody tr:nth-child(even) { background: rgba(14,58,95,.035); }
+table.data-table tbody tr:last-child td { border-bottom: 0; }
+table.data-table tbody tr:hover { background: rgba(14,58,95,.07); }
+td.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--link); white-space: nowrap; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: rgba(18,165,184,.14); color: var(--link); }
+.dir { font-weight: 800; white-space: nowrap; }
+.dir.down { color: #1a7f4b; }
+.dir.up { color: #1a7f4b; }
+.dir.ctx { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+  table.data-table tbody tr:hover { background: rgba(14,58,95,.16); }
+  .dir.down, .dir.up { color: #4ecb8a; }
+}
+
+.callout { background: rgba(18,165,184,.10); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 0; }
+.callout p { margin: 0; font-weight: 600; color: var(--text); }
+
+ul.takeaways { margin: 6px 0 0; padding-left: 0; list-style: none; }
+ul.takeaways li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+ul.takeaways li:last-child { border-bottom: 0; }
+ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolute; left: 6px; top: 10px; font-weight: 900; }
+.method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.method strong { color: var(--text); }
+
+aside.sidebar { position: sticky; top: 64px; }
+.author-card p.name { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.author-card .socials { font-size: .9rem; line-height: 1.9; }
+.author-card .socials a { color: var(--link); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.author-card .socials a:hover { text-decoration: underline; }
+.author-card .socials a svg { width: 15px; height: 15px; flex: none; }
+.author-card .tag-hash { color: var(--muted); }
+
+.more-card h2 { color: var(--link); }
+ul.more-list { margin: 4px 0 0; padding: 0; list-style: none; }
+ul.more-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+ul.more-list li:last-child { border-bottom: 0; }
+ul.more-list a { font-weight: 700; color: var(--link); }
+ul.more-list a:hover { text-decoration: underline; }
+ul.more-list .m-desc { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
+footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+footer.site-foot a { color: var(--link); font-weight: 700; }
+footer.site-foot a:hover { text-decoration: underline; }
+footer.site-foot .sep { opacity: .5; }
+.back-home { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.back-home a { color: var(--link); font-weight: 600; }
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } aside.sidebar { position: static; margin-top: 8px; } }
+
+.js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
+.js .animate.stat-grid.in-view .stat:nth-child(2){ transition-delay: .07s; }
+.js .animate.stat-grid.in-view .stat:nth-child(3){ transition-delay: .14s; }
+.js .animate.stat-grid.in-view .stat:nth-child(4){ transition-delay: .21s; }
+.js .animate.stat-grid.in-view .stat:nth-child(5){ transition-delay: .28s; }
+.js .animate table.data-table tbody tr { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.js .animate.in-view table.data-table tbody tr { opacity: 1; transform: none; }
+.js .animate.in-view table.data-table tbody tr:nth-child(2){ transition-delay: .03s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(3){ transition-delay: .06s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(4){ transition-delay: .09s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(5){ transition-delay: .12s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(6){ transition-delay: .15s; }
+ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 6px 0 0; }
+ol.steps li { counter-increment: step; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--border); font-size: .97rem; }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li::before { content: counter(step); position: absolute; left: 2px; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0; }
+.flow span { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; color: var(--link); }
+.flow i { font-style: normal; color: var(--muted); font-weight: 800; }
+/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
+.topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
+.topbar a { color: var(--link); }
+.topbar a:hover { text-decoration: underline; }
+.topbar .top-socials { display: inline-flex; align-items: center; gap: 12px; font-size: .86rem; font-weight: 700; }
+.topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
+.topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
+.topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+ul.more-list li[aria-current] { font-weight: 700; color: var(--text); }
+ul.more-list li[aria-current] .m-here { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+.related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+.related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+a.related-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+a.related-card:hover { border-color: var(--accent); }
+a.related-card:hover .rc-title { text-decoration: underline; }
+.rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
+.rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+/* /ARTICLE-LINKS */
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Manzill Surolia",
+      "url": "https://www.manzill.com/",
+      "image": "https://www.manzill.com/manzill-og.png",
+      "jobTitle": "Cyber Security & GRC Professional",
+      "knowsAbout": [
+        "Cybersecurity Strategy",
+        "Security Program Management",
+        "Risk Management",
+        "Incident Response",
+        "Third-Party Risk",
+        "GRC"
+      ],
+      "sameAs": [
+        "https://in.linkedin.com/in/manzill",
+        "https://github.com/manzill-surolia"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "headline": "CISO Playbook: Building a Cybersecurity Strategy",
+      "description": "A practical CISO playbook: nine strategy steps sequenced into a 12-month roadmap, seven defensive layers, a resilience spine and board reporting.",
+      "author": {
+        "@type": "Person",
+        "name": "Manzill Surolia",
+        "url": "https://www.manzill.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Manzill Surolia"
+      },
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "articleSection": "Cyber Security",
+      "keywords": "CISO, cybersecurity strategy, security roadmap, security program, defense in depth, cyber resilience, risk assessment, incident response plan, vendor risk, CERT-In, board reporting, KEV",
+      "image": "https://www.manzill.com/ciso-cybersecurity-strategy/og.png",
+      "mainEntityOfPage": "https://www.manzill.com/ciso-cybersecurity-strategy",
+      "about": [
+        "Cybersecurity strategy",
+        "Chief information security officer",
+        "Cyber resilience",
+        "Security roadmap"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <main>
+      <section class="hero">
+        <!--TOPBAR-->
+        <div class="topbar">
+          <span class="top-socials">
+            <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+            <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+          </span>
+          <a class="top-home" href="https://www.manzill.com/">Cyber security analysis</a>
+        </div>
+        <!--/TOPBAR-->
+        <h1>CISO Playbook: Building a Cybersecurity Strategy</h1>
+        <p class="sub">Strategy is not a list of tools. It is a sequence: what the business needs, what could hurt it, what to fix first, and how you will know it worked. Nine steps, ordered into a year.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#steps">9 steps</a>
+        <a class="tab" href="#roadmap">12-month roadmap</a>
+        <a class="tab" href="#layers">7 layers</a>
+        <a class="tab" href="#resilience">Resilience spine</a>
+        <a class="tab" href="#board">Board view</a>
+        <a class="tab" href="#bottom-line">Bottom line</a>
+      </nav>
+
+      <div class="layout">
+        <article class="content">
+
+          <section id="overview">
+            <div class="stat-grid animate">
+              <div class="stat"><span class="num">9</span><span class="lbl">strategy steps</span></div>
+              <div class="stat"><span class="num">3</span><span class="lbl">horizons: 30 days, 90 days, 12 months</span></div>
+              <div class="stat"><span class="num">7</span><span class="lbl">layers the controls must cover</span></div>
+              <div class="stat"><span class="num">5</span><span class="lbl">verbs of resilience</span></div>
+              <div class="stat"><span class="num">6 h</span><span class="lbl">CERT-In incident-reporting window in India</span></div>
+            </div>
+            <p class="lede">Most security strategies fail in one of two ways. Either they start with tools &mdash; a SIEM, an EDR, a zero-trust product &mdash; and work backwards to a justification, or they are a list of good intentions with no order and no owner. A strategy a board can fund starts from <strong>what the business must not lose</strong>, ranks risks against that, fixes the most dangerous first, and reports progress in the board&rsquo;s language.</p>
+          </section>
+
+          <section id="steps">
+            <div class="section-head"><h2>1 &middot; The Nine Steps</h2></div>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Step</th><th>What it involves</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td class="ref">1</td><td><strong>Understand business objectives</strong></td><td class="reading">Align security goals with business goals; identify the crown-jewel services, data and assets</td><td class="reading">Critical-asset list, business impact analysis</td></tr>
+                  <tr><td class="ref">2</td><td><strong>Conduct a risk assessment</strong></td><td class="reading">Threats and vulnerabilities against those assets; likelihood and impact; rank by business impact</td><td class="reading">Risk register, top-10 risks</td></tr>
+                  <tr><td class="ref">3</td><td><strong>Establish security policies</strong></td><td class="reading">Acceptable use, data handling, access, sharing; aligned to laws (DPDP Act, GDPR); reviewed as threats change</td><td class="reading">Policy set, communicated and acknowledged</td></tr>
+                  <tr><td class="ref">4</td><td><strong>Implement access management</strong></td><td class="reading">Role-based access, MFA (phishing-resistant for admins), least privilege, regular access reviews</td><td class="reading">IAM baseline, privileged-access controls</td></tr>
+                  <tr><td class="ref">5</td><td><strong>Deploy security tools</strong></td><td class="reading">Firewalls, IDS/IPS, endpoint protection, SIEM; then EDR/XDR and zero-trust access &mdash; configured and monitored, not just bought</td><td class="reading">Tool stack mapped to risks</td></tr>
+                  <tr><td class="ref">6</td><td><strong>Manage vendors</strong></td><td class="reading">Assess third-party security; contract clauses; review vendor access regularly</td><td class="reading">Vendor tiering, third-party risk register</td></tr>
+                  <tr><td class="ref">7</td><td><strong>Build an incident response plan</strong></td><td class="reading">Steps to identify, contain and recover; roles; communication; regular drills</td><td class="reading">IR plan, playbooks, tabletop record</td></tr>
+                  <tr><td class="ref">8</td><td><strong>Train employees</strong></td><td class="reading">Phishing and social engineering, safe data handling; simulations; a culture where reporting is rewarded</td><td class="reading">Training and simulation programme</td></tr>
+                  <tr><td class="ref">9</td><td><strong>Monitor and audit continuously</strong></td><td class="reading">Real-time monitoring, vulnerability assessments, internal audits, compliance tracking, findings to leadership</td><td class="reading">Metrics, audit reports, improvement backlog</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; Step 5 is where budgets go and where strategies go wrong. <strong>Each tool should be traceable to a risk from step 2.</strong> A tool that answers no ranked risk is shelfware with a renewal date.</p></div>
+          </section>
+
+          <section id="roadmap">
+            <div class="section-head"><h2>2 &middot; The Steps as a 12-Month Roadmap</h2></div>
+            <p>The nine steps are not done once, in order. They overlap. This is how they usually fall across a CISO&rsquo;s first year:</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Horizon</th><th>Focus</th><th>Deliverables</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tag">Days 0&ndash;30</span></td><td><strong>Listen &amp; stop the bleeding</strong></td><td class="reading">Meet business owners (step 1); asset and access inventory; MFA on email, VPN and admin accounts; confirm backups restore; an IR contact list and CERT-In reporting path</td></tr>
+                  <tr><td><span class="tag">Days 31&ndash;90</span></td><td><strong>Assess &amp; decide</strong></td><td class="reading">Risk assessment and top-10 risks (2); risk appetite agreed with leadership; policy gaps (3); vendor tiering (6); first tabletop exercise (7)</td></tr>
+                  <tr><td><span class="tag">Months 4&ndash;6</span></td><td><strong>Fix the top risks</strong></td><td class="reading">Privileged access and access reviews (4); EDR coverage and logging into a SIEM (5); phishing programme live (8)</td></tr>
+                  <tr><td><span class="tag">Months 7&ndash;12</span></td><td><strong>Prove &amp; mature</strong></td><td class="reading">KPIs and KRIs reported monthly (9); internal audit against ISO 27001 or NIST CSF; second exercise; next year&rsquo;s budget built from the risk register</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; In India, two obligations belong in the first 30 days, not the first year: <strong>report specified cyber incidents to CERT-In within 6 hours</strong> of noticing them, and <strong>keep ICT system logs for 180 days</strong> (CERT-In directions of April 2022).</p></div>
+          </section>
+
+          <section id="layers">
+            <div class="section-head"><h2>3 &middot; Seven Layers the Strategy Must Cover</h2></div>
+            <p>Defence in depth, stated as seven layers. A strategy that funds only two or three of them leaves a gap an attacker will find.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Layer</th><th>Core controls</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tag">Human</span></td><td class="reading">Awareness training, phishing drills, insider-risk controls, a simple way to report</td></tr>
+                  <tr><td><span class="tag">Physical</span></td><td class="reading">Badge access, visitor control, camera coverage, secure storage, asset protection</td></tr>
+                  <tr><td><span class="tag">Perimeter</span></td><td class="reading">Firewall policy, email filtering, DNS security, secure web gateway</td></tr>
+                  <tr><td><span class="tag">Network</span></td><td class="reading">Segmentation, traffic visibility, encrypted traffic, network access control</td></tr>
+                  <tr><td><span class="tag">Endpoint</span></td><td class="reading">EDR/XDR, patch discipline, device compliance, local-privilege control</td></tr>
+                  <tr><td><span class="tag">Application</span></td><td class="reading">Secure SDLC, code scanning, API security, runtime protection</td></tr>
+                  <tr><td><span class="tag">Data</span></td><td class="reading">Classification, DLP, key management, backup integrity</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">For the full twelve-domain view, see <a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a>; for the network layers in detail, <a href="/osi-model-attacks">OSI Model, Attacked Layer by Layer</a>.</p>
+          </section>
+
+          <section id="resilience">
+            <div class="section-head"><h2>4 &middot; The Resilience Spine: Five Verbs</h2></div>
+            <p>Layers describe <em>where</em> controls sit. Resilience describes the <em>order</em> in which they matter during an attack. Five verbs make a strategy easy to explain to people outside security:</p>
+            <div class="flow" aria-label="Resilience spine"><span>Know the estate</span><i>&rarr;</i><span>Control access</span><i>&rarr;</i><span>Build securely</span><i>&rarr;</i><span>Contain fast</span><i>&rarr;</i><span>Recover cleanly</span></div>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Verb</th><th>What it means</th><th>Key controls</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Know the estate</strong></td><td class="reading">Assets, services, suppliers and dependencies &mdash; including what faces the internet</td><td class="reading">Asset inventory, external attack-surface monitoring, critical-service dependency maps</td></tr>
+                  <tr><td><strong>Control access</strong></td><td class="reading">Users, devices, workloads and AI agents get only what they need</td><td class="reading">Phishing-resistant MFA and passkeys, just-in-time privileged access, human and machine identity lifecycle</td></tr>
+                  <tr><td><strong>Build securely</strong></td><td class="reading">Remove weaknesses before release, not after</td><td class="reading">Secure-by-default products, SBOM and dependency checks, secret scanning, cloud posture control</td></tr>
+                  <tr><td><strong>Contain fast</strong></td><td class="reading">Detect, isolate and coordinate</td><td class="reading">Telemetry from endpoint, identity, SaaS and cloud; containment playbooks; remediation prioritised by the CISA KEV list and business criticality</td></tr>
+                  <tr><td><strong>Recover cleanly</strong></td><td class="reading">Restore trusted services and learn</td><td class="reading">Isolated, immutable backups; tested restores, including after a destructive attack; post-incident reviews</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; The test of the last verb: <strong>has anyone restored a critical system from backup, end to end, in the last six months?</strong> A backup that has never been restored is a hope, not a control.</p></div>
+          </section>
+
+          <section id="board">
+            <div class="section-head"><h2>5 &middot; What the Board Should See</h2></div>
+            <p>Boards fund risk reduction, not activity. Translate the programme into a small number of answers:</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Board question</th><th>Evidence to show</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Are we within our risk appetite?</strong></td><td class="reading">Top risks vs appetite, trend since last quarter</td></tr>
+                  <tr><td><strong>How fast do we spot and stop attacks?</strong></td><td class="reading">MTTD and MTTR &mdash; see <a href="/cybersecurity-kpis">Cybersecurity KPIs</a></td></tr>
+                  <tr><td><strong>Are the basics done?</strong></td><td class="reading">MFA coverage, patching of known-exploited vulnerabilities, EDR coverage</td></tr>
+                  <tr><td><strong>Could we recover?</strong></td><td class="reading">Last restore test, RTO met or missed, last IR exercise</td></tr>
+                  <tr><td><strong>Are we compliant?</strong></td><td class="reading">Open audit findings, regulatory deadlines, third-party issues</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="bottom-line">
+            <div class="section-head"><h2>Bottom line</h2></div>
+            <ul class="takeaways">
+              <li><strong>Start from the business</strong> &mdash; crown jewels and risk appetite come before any tool.</li>
+              <li><strong>Every tool traces to a risk</strong> &mdash; if it answers no ranked risk, do not buy it.</li>
+              <li><strong>Sequence, do not list</strong> &mdash; 30 days to stop the bleeding, 90 to decide, a year to prove.</li>
+              <li><strong>Cover all seven layers</strong>, and make the five verbs the story you tell the business.</li>
+              <li><strong>Report answers, not activity</strong> &mdash; appetite, speed, basics, recovery, compliance.</li>
+            </ul>
+            <p class="method"><strong>Sources &amp; method.</strong> The nine steps reflect common CISO strategy practice; the roadmap, layer mapping and board questions are the author&rsquo;s analysis. India obligations from CERT-In directions under section 70B(6) of the IT Act, 2000 (28 April 2022). KEV refers to CISA&rsquo;s Known Exploited Vulnerabilities catalog. Timelines are typical, not prescriptive. Original analysis; no third-party graphics or text reproduced.</p>
+          </section>
+
+          <!--RELATED-->
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related pages</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/grc-decoded"><span class="rc-title">GRC, Decoded</span><span class="rc-desc">Governance sets direction, risk management handles uncertainty, compliance proves obligations are met. A facts-first map of the standards behind each layer (ISO 37000, COBIT, ISO 31000, COSO ERM, ISO 37301, ISO 27001, NIST CSF 2.0), a 10-step build, the core formulas, risk areas and a 30-term glossary.</span></a>
+              <a class="related-card" href="/cybersecurity-kpis"><span class="rc-title">Cybersecurity KPIs</span><span class="rc-desc">24 cybersecurity KPIs across 8 domains — with what each measures and which direction is 'good' — plus the two north-star metrics (MTTD, MTTR), the leading-vs-lagging split, and the handful that belong on a board deck.</span></a>
+              <a class="related-card" href="/12-pillars-of-cyber-defense"><span class="rc-title">12 Pillars of Cyber Defense</span><span class="rc-desc">Cybersecurity isn't one control — it's 12 interlocking pillars, from authentication and encryption to container, API and third-party security. Each mapped to what it protects, how to build it, and the framework capability and tool category behind it.</span></a>
+            </div>
+          </section>
+          <!--/RELATED-->
+
+          <p class="back-home">&larr; Back to <a href="/">Cyber security</a></p>
+        </article>
+
+        <aside class="sidebar">
+          <div class="editorial-card author-card">
+            <h2>About the Author</h2>
+            <p class="name">Manzill Surolia</p>
+            <p><strong>Education:</strong> LL.B, MCA</p>
+            <p><strong>Experience:</strong> Cyber security professional with over 10 years of experience in cyber security, governance, risk management, and compliance. Strong background in governance, risk, and compliance (GRC), with hands-on experience in security auditing, regulatory compliance (HITRUST, PCI-DSS, FedRAMP, ISO 27001, NIST), and overseeing data protection measures. Adept in designing incident response plans, business continuity plans (BCP), and driving initiatives in security posture management.</p>
+            <p class="socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a> &middot;
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+              <span class="tag-hash">&nbsp;&middot; #Manzill</span>
+            </p>
+            <div class="byline">&copy; 2026 <strong>Manzill Surolia</strong>. All rights reserved.</div>
+          </div>
+
+
+          <!--ALLPAGES-->
+          <div class="editorial-card more-card">
+            <h2>All pages</h2>
+            <ul class="more-list">
+              <li><a href="/">Regulatory Controls, Decoded</a><span class="m-desc">58 security &amp; privacy frameworks, vectorised</span></li>
+              <li><a href="/iso-27001-2022">ISO 27001:2013 &rarr; 2022, Quantified</a><span class="m-desc">114 controls became 93 &mdash; what actually moved</span></li>
+              <li><a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape, Mapped</a><span class="m-desc">~150 tools across 17 categories, mapped to 6 jobs</span></li>
+              <li><a href="/choosing-a-security-framework">Choosing a Security Framework</a><span class="m-desc">10 frameworks, one decision</span></li>
+              <li><a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a><span class="m-desc">The defense-in-depth blueprint, mapped</span></li>
+              <li><a href="/soc-siem-soar">SOC &middot; SIEM &middot; SOAR</a><span class="m-desc">What each layer of the detection pipeline does</span></li>
+              <li><a href="/cybersecurity-kpis">Cybersecurity KPIs</a><span class="m-desc">24 metrics, 8 domains, the two clocks that matter</span></li>
+              <li><a href="/cybersecurity-certification-map">Cybersecurity Certification Map</a><span class="m-desc">40+ certs across 8 domains &mdash; pick a lane</span></li>
+              <li><a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a><span class="m-desc">IT Act sections &amp; penalties, corrected</span></li>
+              <li><a href="/evolution-of-cybersecurity">Evolution of Cybersecurity</a><span class="m-desc">2000 &rarr; 2035: five eras, one moving perimeter</span></li>
+              <li><a href="/ai-security">AI Security: New Attack Surface</a><span class="m-desc">Prompt injection, OWASP LLM Top 10, AI governance</span></li>
+              <li><a href="/saml-oauth-ssh">Authentication Protocols, Decoded</a><span class="m-desc">SAML vs OAuth vs OIDC vs SSH</span></li>
+              <li><a href="/grc-decoded">GRC, Decoded</a><span class="m-desc">Governance, risk &amp; compliance as one system</span></li>
+              <li><a href="/shadow-ai">Shadow AI: 8 Places It Hides</a><span class="m-desc">Unapproved AI, found and governed</span></li>
+              <li><a href="/osi-model-attacks">OSI Model, Attacked Layer by Layer</a><span class="m-desc">7 layers, their attacks and their defences</span></li>
+              <li aria-current="page">CISO Playbook<span class="m-here">this page</span><span class="m-desc">Building a cybersecurity strategy in 9 steps</span></li>
+              <li><a href="/how-llms-work">How LLMs Work, Explained</a><span class="m-desc">Tokens, attention, training &mdash; and where risk enters</span></li>
+            </ul>
+          </div>
+          <!--/ALLPAGES-->
+        </aside>
+      </div>
+    </main>
+
+
+
+    <script>
+    (function () {
+      var els = document.querySelectorAll('.animate');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+    </script>
+</body>
+</html>

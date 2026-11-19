@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0e3a5f">
+
+    <title>Shadow AI: 8 Places It Hides | Manzill Surolia</title>
+    <meta name="description" content="Shadow AI is AI used without approval or oversight. The 8 places it hides inside an enterprise — browsers, personal accounts, SaaS features, team purchases, developer tools, integrations, uploaded files and embedded agents — with the risk, how to detect it, and the control for each, plus a reference architecture for governed AI. By Manzill Surolia.">
+    <meta name="keywords" content="shadow AI, AI governance, unapproved AI, AI gateway, AI guardrails, data leakage, prompt injection, ISO 42001, NIST AI RMF, DPDP Act, AI agents, AI security architecture">
+    <meta name="author" content="Manzill Surolia">
+
+    <link rel="canonical" href="https://www.manzill.com/shadow-ai">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Manzill Surolia">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Shadow AI: 8 Places It Hides">
+    <meta property="og:description" content="Where unapproved AI hides, how to find it, and the gateway-and-guardrails architecture that replaces it.">
+    <meta property="og:url" content="https://www.manzill.com/shadow-ai">
+    <meta property="og:image" content="https://www.manzill.com/shadow-ai/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Shadow AI: 8 Places It Hides">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shadow AI: 8 Places It Hides">
+    <meta name="twitter:description" content="Where unapproved AI hides, how to find it, and the gateway-and-guardrails architecture that replaces it. By Manzill Surolia.">
+    <meta name="twitter:image" content="https://www.manzill.com/shadow-ai/og.png">
+    <meta name="twitter:image:alt" content="Shadow AI: 8 Places It Hides">
+
+    <!-- Fonts: Inter (modern UI) with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+:root {
+  --brand: #0e3a5f;
+  --brand-dark: #082438;
+  --link: #0d5d92;
+  --accent: #12a5b8;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #0f1a24;
+  --muted: #55636e;
+  --border: #dde4ea;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 12px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #5cb3e0;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --border: #26303b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); box-shadow: var(--shadow); }
+.bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; font-family: system-ui, sans-serif; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+.section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.tab:hover { background: rgba(14,58,95,.08); }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { .tab:hover { background: rgba(255,255,255,.06); } }
+
+.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--link); }
+.editorial-card p { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
+.editorial-card .byline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.editorial-card .byline strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero { margin: 26px 0 6px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
+.hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 30px; align-items: start; }
+article.content, aside.sidebar { min-width: 0; }
+article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
+article.content > section:first-child { margin-top: 6px; }
+article.content p { margin: 0 0 14px; }
+.lede { font-size: 1.06rem; line-height: 1.72; }
+.note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.reading { color: var(--muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.stat { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; border-top: 3px solid var(--accent); }
+.stat .num { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.stat .lbl { font-size: .82rem; opacity: .95; line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+table.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+table.data-table th, table.data-table td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+table.data-table thead th { background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .01em; white-space: nowrap; }
+table.data-table tbody tr:nth-child(even) { background: rgba(14,58,95,.035); }
+table.data-table tbody tr:last-child td { border-bottom: 0; }
+table.data-table tbody tr:hover { background: rgba(14,58,95,.07); }
+td.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--link); white-space: nowrap; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: rgba(18,165,184,.14); color: var(--link); }
+.dir { font-weight: 800; white-space: nowrap; }
+.dir.down { color: #1a7f4b; }
+.dir.up { color: #1a7f4b; }
+.dir.ctx { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+  table.data-table tbody tr:hover { background: rgba(14,58,95,.16); }
+  .dir.down, .dir.up { color: #4ecb8a; }
+}
+
+.callout { background: rgba(18,165,184,.10); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 0; }
+.callout p { margin: 0; font-weight: 600; color: var(--text); }
+
+ul.takeaways { margin: 6px 0 0; padding-left: 0; list-style: none; }
+ul.takeaways li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+ul.takeaways li:last-child { border-bottom: 0; }
+ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolute; left: 6px; top: 10px; font-weight: 900; }
+.method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.method strong { color: var(--text); }
+
+aside.sidebar { position: sticky; top: 64px; }
+.author-card p.name { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.author-card .socials { font-size: .9rem; line-height: 1.9; }
+.author-card .socials a { color: var(--link); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.author-card .socials a:hover { text-decoration: underline; }
+.author-card .socials a svg { width: 15px; height: 15px; flex: none; }
+.author-card .tag-hash { color: var(--muted); }
+
+.more-card h2 { color: var(--link); }
+ul.more-list { margin: 4px 0 0; padding: 0; list-style: none; }
+ul.more-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+ul.more-list li:last-child { border-bottom: 0; }
+ul.more-list a { font-weight: 700; color: var(--link); }
+ul.more-list a:hover { text-decoration: underline; }
+ul.more-list .m-desc { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
+footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+footer.site-foot a { color: var(--link); font-weight: 700; }
+footer.site-foot a:hover { text-decoration: underline; }
+footer.site-foot .sep { opacity: .5; }
+.back-home { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.back-home a { color: var(--link); font-weight: 600; }
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } aside.sidebar { position: static; margin-top: 8px; } }
+
+.js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
+.js .animate.stat-grid.in-view .stat:nth-child(2){ transition-delay: .07s; }
+.js .animate.stat-grid.in-view .stat:nth-child(3){ transition-delay: .14s; }
+.js .animate.stat-grid.in-view .stat:nth-child(4){ transition-delay: .21s; }
+.js .animate.stat-grid.in-view .stat:nth-child(5){ transition-delay: .28s; }
+.js .animate table.data-table tbody tr { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.js .animate.in-view table.data-table tbody tr { opacity: 1; transform: none; }
+.js .animate.in-view table.data-table tbody tr:nth-child(2){ transition-delay: .03s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(3){ transition-delay: .06s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(4){ transition-delay: .09s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(5){ transition-delay: .12s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(6){ transition-delay: .15s; }
+ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 6px 0 0; }
+ol.steps li { counter-increment: step; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--border); font-size: .97rem; }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li::before { content: counter(step); position: absolute; left: 2px; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0; }
+.flow span { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; color: var(--link); }
+.flow i { font-style: normal; color: var(--muted); font-weight: 800; }
+/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
+.topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
+.topbar a { color: var(--link); }
+.topbar a:hover { text-decoration: underline; }
+.topbar .top-socials { display: inline-flex; align-items: center; gap: 12px; font-size: .86rem; font-weight: 700; }
+.topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
+.topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
+.topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+ul.more-list li[aria-current] { font-weight: 700; color: var(--text); }
+ul.more-list li[aria-current] .m-here { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+.related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+.related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+a.related-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+a.related-card:hover { border-color: var(--accent); }
+a.related-card:hover .rc-title { text-decoration: underline; }
+.rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
+.rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+/* /ARTICLE-LINKS */
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Manzill Surolia",
+      "url": "https://www.manzill.com/",
+      "image": "https://www.manzill.com/manzill-og.png",
+      "jobTitle": "Cyber Security & GRC Professional",
+      "knowsAbout": [
+        "AI Governance",
+        "AI Security",
+        "Data Loss Prevention",
+        "ISO 42001",
+        "NIST AI RMF",
+        "Cloud Security"
+      ],
+      "sameAs": [
+        "https://in.linkedin.com/in/manzill",
+        "https://github.com/manzill-surolia"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "headline": "Shadow AI: 8 Places It Hides",
+      "description": "The eight places shadow AI hides in an enterprise, how to detect each, the control that answers it, and a reference architecture for governed AI use.",
+      "author": {
+        "@type": "Person",
+        "name": "Manzill Surolia",
+        "url": "https://www.manzill.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Manzill Surolia"
+      },
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "articleSection": "Cyber Security",
+      "keywords": "shadow AI, AI governance, unapproved AI, AI gateway, AI guardrails, data leakage, prompt injection, ISO 42001, NIST AI RMF, DPDP Act, AI agents, AI security architecture",
+      "image": "https://www.manzill.com/shadow-ai/og.png",
+      "mainEntityOfPage": "https://www.manzill.com/shadow-ai",
+      "about": [
+        "Shadow AI",
+        "AI governance",
+        "Data leakage",
+        "AI security architecture"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <main>
+      <section class="hero">
+        <!--TOPBAR-->
+        <div class="topbar">
+          <span class="top-socials">
+            <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+            <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+          </span>
+          <a class="top-home" href="https://www.manzill.com/">Cyber security analysis</a>
+        </div>
+        <!--/TOPBAR-->
+        <h1>Shadow AI: 8 Places It Hides</h1>
+        <p class="sub">Banning AI does not stop people using it &mdash; it only stops you seeing it. The eight places it hides, how to find each one, and the architecture that turns shadow AI into governed AI.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#places">8 places</a>
+        <a class="tab" href="#detect">How to find it</a>
+        <a class="tab" href="#architecture">Governed AI</a>
+        <a class="tab" href="#frameworks">Frameworks</a>
+        <a class="tab" href="#bottom-line">Bottom line</a>
+      </nav>
+
+      <div class="layout">
+        <article class="content">
+
+          <section id="overview">
+            <div class="stat-grid animate">
+              <div class="stat"><span class="num">8</span><span class="lbl">places shadow AI hides</span></div>
+              <div class="stat"><span class="num">6</span><span class="lbl">distinct risks it creates</span></div>
+              <div class="stat"><span class="num">5</span><span class="lbl">steps to bring it into the light</span></div>
+              <div class="stat"><span class="num">1</span><span class="lbl">rule: offer a better approved path than the shadow one</span></div>
+            </div>
+            <p class="lede"><strong>Shadow AI</strong> is any AI tool, model, feature or integration used for work without formal approval or oversight. It is the successor to shadow IT, with one important difference: shadow IT stored your data somewhere you did not know about, whereas shadow AI <em>reads</em> your data, may retain it, and increasingly <em>acts</em> on your systems. The six risks follow from that &mdash; loss of visibility, data and privacy leakage, regulatory exposure, a wider attack surface, unreliable or biased output, and tool sprawl with vendor lock-in.</p>
+          </section>
+
+          <section id="places">
+            <div class="section-head"><h2>1 &middot; The Eight Hiding Places</h2></div>
+            <p>Roughly in order of how visible they are to a security team &mdash; the first is easy to spot, the last is nearly invisible.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Where it hides</th><th>Typical use</th><th>Main risk</th></tr></thead>
+                <tbody>
+                  <tr><td class="ref">01</td><td><strong>Employee browsers</strong> &mdash; public chatbots, AI browser extensions</td><td class="reading">Drafting emails, summarising documents, analysing pasted data</td><td class="reading">Sensitive text leaves approved systems; extensions can read every page</td></tr>
+                  <tr><td class="ref">02</td><td><strong>Personal accounts</strong> &mdash; privately registered AI accounts used for work</td><td class="reading">Content, research, code, analysis</td><td class="reading">No enterprise contract, no retention terms, no offboarding</td></tr>
+                  <tr><td class="ref">03</td><td><strong>SaaS applications</strong> &mdash; AI features switched on inside approved tools</td><td class="reading">Meeting notes, recommendations, document generation</td><td class="reading">A new data processor arrives through an update and skips vendor review</td></tr>
+                  <tr><td class="ref">04</td><td><strong>Department tools</strong> &mdash; AI platforms bought directly by a team</td><td class="reading">Marketing, sales intelligence, customer analytics</td><td class="reading">Duplicate spend, unreviewed contracts, compliance gaps</td></tr>
+                  <tr><td class="ref">05</td><td><strong>Developer environments</strong> &mdash; unapproved models, APIs, coding assistants, libraries</td><td class="reading">Code completion, tests, refactoring</td><td class="reading">Proprietary code and secrets reach external providers</td></tr>
+                  <tr><td class="ref">06</td><td><strong>Workflow integrations</strong> &mdash; AI wired in through APIs, plugins, automation platforms</td><td class="reading">Record updates, data transfers, routing</td><td class="reading">Over-broad OAuth scopes give an AI service standing access</td></tr>
+                  <tr><td class="ref">07</td><td><strong>Uploaded documents</strong> &mdash; enterprise files pushed into external AI</td><td class="reading">Contract review, translation, extraction</td><td class="reading">Confidential files stored or reused outside your control</td></tr>
+                  <tr><td class="ref">08</td><td><strong>Embedded AI agents</strong> &mdash; third-party agents operating inside your applications</td><td class="reading">Task execution, orchestration, support automation</td><td class="reading">Software that acts with no owner, no monitoring and no approval</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; Places 06 and 08 are where shadow AI stops being a data-leak problem and becomes an <strong>access-control</strong> problem: the AI is no longer just reading what someone pastes, it holds credentials and takes actions.</p></div>
+          </section>
+
+          <section id="detect">
+            <div class="section-head"><h2>2 &middot; How to Find Each One</h2></div>
+            <p>Every hiding place leaves a trace in a system you probably already run. Discovery is mostly about reading logs you already collect with a new question in mind.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Hiding place</th><th>Where the evidence is</th><th>Control once found</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Browsers</strong></td><td class="reading">Secure web gateway / DNS logs for AI domains; managed-browser extension inventory</td><td class="reading">Allow-list approved AI; block unvetted extensions; DLP on paste/upload</td></tr>
+                  <tr><td><strong>Personal accounts</strong></td><td class="reading">Gateway logs showing consumer (non-SSO) logins to AI services</td><td class="reading">Enterprise tenant with SSO; tenant restrictions to block personal sign-in</td></tr>
+                  <tr><td><strong>SaaS features</strong></td><td class="reading">SaaS admin consoles, release notes, SaaS posture management</td><td class="reading">Default AI features off until reviewed; add AI clauses to vendor review</td></tr>
+                  <tr><td><strong>Department tools</strong></td><td class="reading">Expense claims, card spend, procurement records</td><td class="reading">AI purchases routed through one intake and risk review</td></tr>
+                  <tr><td><strong>Developer environments</strong></td><td class="reading">Repository scanning for AI SDK imports and API keys; egress logs to model APIs</td><td class="reading">Approved assistant with no-training terms; secret scanning; egress via the AI gateway</td></tr>
+                  <tr><td><strong>Integrations</strong></td><td class="reading">Identity provider OAuth-grant and app-consent reports</td><td class="reading">Admin consent for AI apps; least-privilege scopes; periodic grant review</td></tr>
+                  <tr><td><strong>Uploaded documents</strong></td><td class="reading">DLP and gateway logs of file uploads to AI domains</td><td class="reading">Classification labels that block upload of confidential files</td></tr>
+                  <tr><td><strong>Embedded agents</strong></td><td class="reading">Service-account and API-key inventories; unusual machine identities</td><td class="reading">Each agent gets its own identity, an owner, scoped tools and an audit trail</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ol class="steps">
+              <li><strong>Discover &amp; inventory</strong> every AI tool, feature, model and agent in use &mdash; an AI register, like an asset register.</li>
+              <li><strong>Set a usage policy</strong> &mdash; which data classes may go to which tools, and who approves new ones.</li>
+              <li><strong>Provide an approved alternative</strong> that is at least as good as the shadow tool. This step decides whether the others work.</li>
+              <li><strong>Educate</strong> &mdash; explain the &ldquo;why&rdquo;: retention, training on inputs, prompt injection, wrong answers.</li>
+              <li><strong>Monitor, audit and enforce continuously</strong> &mdash; new AI features ship weekly; an annual review is already out of date.</li>
+            </ol>
+          </section>
+
+          <section id="architecture">
+            <div class="section-head"><h2>3 &middot; What Governed AI Looks Like</h2></div>
+            <p>The approved path is an architecture, not a policy document. Every request &mdash; from a person or from an agent &mdash; passes the same checkpoints, in this order:</p>
+            <div class="flow" aria-label="Governed AI request path"><span>User / agent</span><i>&rarr;</i><span>Identity provider</span><i>&rarr;</i><span>API gateway / WAF</span><i>&rarr;</i><span>AI gateway</span><i>&rarr;</i><span>Guardrails &amp; DLP</span><i>&rarr;</i><span>Authorisation</span><i>&rarr;</i><span>Model, RAG &amp; tools</span><i>&rarr;</i><span>Enterprise systems</span></div>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Checkpoint</th><th>What it does</th><th>Shadow-AI risk it closes</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Identity provider</strong></td><td class="reading">SSO, MFA, conditional access for people; managed identities for agents</td><td class="reading">Personal accounts; agents with no owner</td></tr>
+                  <tr><td><strong>API gateway / WAF</strong></td><td class="reading">TLS, rate limiting, IP filtering, bot protection</td><td class="reading">Abuse and cost blow-outs</td></tr>
+                  <tr><td><strong>AI gateway</strong></td><td class="reading">One front door to approved models: routing, model allow-list, caching, usage and cost metering</td><td class="reading">Unapproved models and APIs; no visibility</td></tr>
+                  <tr><td><strong>Guardrails &amp; DLP</strong></td><td class="reading">Detect prompt injection and jailbreaks; find and mask personal data and secrets; filter unsafe output</td><td class="reading">Data leakage; manipulated output</td></tr>
+                  <tr><td><strong>Authorisation</strong></td><td class="reading">RBAC/ABAC per user and per agent; token validation; least privilege on every tool call</td><td class="reading">Over-privileged integrations and agents</td></tr>
+                  <tr><td><strong>RAG &amp; vector store</strong></td><td class="reading">Retrieval respects the caller&rsquo;s permissions; embeddings encrypted at rest</td><td class="reading">AI that reveals documents the user could not open</td></tr>
+                  <tr><td><strong>Observability</strong></td><td class="reading">Central logs and audit trails of prompts, tool calls and decisions, sent to the SIEM</td><td class="reading">Actions nobody can reconstruct</td></tr>
+                  <tr><td><strong>Human in the loop</strong></td><td class="reading">Approval step before high-risk actions (payments, deletions, external messages)</td><td class="reading">Autonomous agents acting without approval</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; The zero-trust rules apply unchanged: <strong>verify every request, give every identity least privilege, assume breach.</strong> An AI agent is just another identity &mdash; one that works faster and never gets tired.</p></div>
+          </section>
+
+          <section id="frameworks">
+            <div class="section-head"><h2>4 &middot; The Frameworks to Anchor It</h2></div>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Framework</th><th>What it gives you</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>ISO/IEC 42001:2023</strong></td><td class="reading">A certifiable AI management system &mdash; the AI equivalent of an ISO 27001 ISMS, including an AI inventory and impact assessments</td></tr>
+                  <tr><td><strong>NIST AI RMF 1.0</strong> (2023)</td><td class="reading">Four functions &mdash; Govern, Map, Measure, Manage &mdash; for AI risk, free to use</td></tr>
+                  <tr><td><strong>OWASP Top 10 for LLM Applications</strong></td><td class="reading">The technical risk list: prompt injection, sensitive-information disclosure, excessive agency and more</td></tr>
+                  <tr><td><strong>India&rsquo;s DPDP Act 2023</strong></td><td class="reading">Pasting customers&rsquo; personal data into an external AI is processing; the organisation stays answerable as data fiduciary</td></tr>
+                  <tr><td><strong>EU AI Act</strong> (Regulation 2024/1689)</td><td class="reading">Risk-tiered obligations for providers and deployers of AI used in or sold into the EU</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">For the attacks themselves, see <a href="/ai-security">AI Security: New Attack Surface</a>; for how the models work underneath, <a href="/how-llms-work">How LLMs Work, Explained</a>.</p>
+          </section>
+
+          <section id="bottom-line">
+            <div class="section-head"><h2>Bottom line</h2></div>
+            <ul class="takeaways">
+              <li><strong>Banning drives it underground</strong> &mdash; the only durable fix is an approved path that is easier than the shadow one.</li>
+              <li><strong>Eight places, eight traces</strong> &mdash; gateway, DLP, OAuth, procurement and repository logs already hold the evidence.</li>
+              <li><strong>Agents turn a leak into an access problem</strong> &mdash; give every agent an identity, an owner and scoped tools.</li>
+              <li><strong>One front door</strong> &mdash; an AI gateway with guardrails makes every model call visible, governed and billable.</li>
+              <li><strong>Inventory first</strong> &mdash; ISO 42001 and the NIST AI RMF both start with knowing what AI you run.</li>
+            </ul>
+            <p class="method"><strong>Sources &amp; method.</strong> Hiding places and risks reflect common enterprise AI-governance practice; detection and control mappings are the author&rsquo;s analysis. Framework scopes from ISO/IEC 42001:2023, NIST AI 100-1 (AI RMF 1.0), the OWASP Top 10 for LLM Applications, the Digital Personal Data Protection Act 2023 and Regulation (EU) 2024/1689. Product-neutral: no vendor is implied by any checkpoint. Original analysis; no third-party graphics or text reproduced.</p>
+          </section>
+
+          <!--RELATED-->
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related pages</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/ai-security"><span class="rc-title">AI Security: New Attack Surface</span><span class="rc-desc">LLMs and AI agents opened a new attack surface — prompt injection, data poisoning, excessive agency, model theft. A facts-first map of the OWASP Top 10 for LLM Applications, the defenses that hold, and the governance frameworks (NIST AI RMF, ISO 42001, EU AI Act) that now apply.</span></a>
+              <a class="related-card" href="/how-llms-work"><span class="rc-title">How LLMs Work, Explained</span><span class="rc-desc">How a large language model turns a prompt into an answer: tokenisation, embeddings, attention (with the maths in one line), the transformer stack and next-token sampling; the three architecture families; the training pipeline from pre-training to alignment; and the exact points where security risks — prompt injection, data leakage, poisoning, hallucination — enter.</span></a>
+              <a class="related-card" href="/grc-decoded"><span class="rc-title">GRC, Decoded</span><span class="rc-desc">Governance sets direction, risk management handles uncertainty, compliance proves obligations are met. A facts-first map of the standards behind each layer (ISO 37000, COBIT, ISO 31000, COSO ERM, ISO 37301, ISO 27001, NIST CSF 2.0), a 10-step build, the core formulas, risk areas and a 30-term glossary.</span></a>
+            </div>
+          </section>
+          <!--/RELATED-->
+
+          <p class="back-home">&larr; Back to <a href="/">Cyber security</a></p>
+        </article>
+
+        <aside class="sidebar">
+          <div class="editorial-card author-card">
+            <h2>About the Author</h2>
+            <p class="name">Manzill Surolia</p>
+            <p><strong>Education:</strong> LL.B, MCA</p>
+            <p><strong>Experience:</strong> Cyber security professional with over 10 years of experience in cyber security, governance, risk management, and compliance. Strong background in governance, risk, and compliance (GRC), with hands-on experience in security auditing, regulatory compliance (HITRUST, PCI-DSS, FedRAMP, ISO 27001, NIST), and overseeing data protection measures. Adept in designing incident response plans, business continuity plans (BCP), and driving initiatives in security posture management.</p>
+            <p class="socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a> &middot;
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+              <span class="tag-hash">&nbsp;&middot; #Manzill</span>
+            </p>
+            <div class="byline">&copy; 2026 <strong>Manzill Surolia</strong>. All rights reserved.</div>
+          </div>
+
+
+          <!--ALLPAGES-->
+          <div class="editorial-card more-card">
+            <h2>All pages</h2>
+            <ul class="more-list">
+              <li><a href="/">Regulatory Controls, Decoded</a><span class="m-desc">58 security &amp; privacy frameworks, vectorised</span></li>
+              <li><a href="/iso-27001-2022">ISO 27001:2013 &rarr; 2022, Quantified</a><span class="m-desc">114 controls became 93 &mdash; what actually moved</span></li>
+              <li><a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape, Mapped</a><span class="m-desc">~150 tools across 17 categories, mapped to 6 jobs</span></li>
+              <li><a href="/choosing-a-security-framework">Choosing a Security Framework</a><span class="m-desc">10 frameworks, one decision</span></li>
+              <li><a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a><span class="m-desc">The defense-in-depth blueprint, mapped</span></li>
+              <li><a href="/soc-siem-soar">SOC &middot; SIEM &middot; SOAR</a><span class="m-desc">What each layer of the detection pipeline does</span></li>
+              <li><a href="/cybersecurity-kpis">Cybersecurity KPIs</a><span class="m-desc">24 metrics, 8 domains, the two clocks that matter</span></li>
+              <li><a href="/cybersecurity-certification-map">Cybersecurity Certification Map</a><span class="m-desc">40+ certs across 8 domains &mdash; pick a lane</span></li>
+              <li><a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a><span class="m-desc">IT Act sections &amp; penalties, corrected</span></li>
+              <li><a href="/evolution-of-cybersecurity">Evolution of Cybersecurity</a><span class="m-desc">2000 &rarr; 2035: five eras, one moving perimeter</span></li>
+              <li><a href="/ai-security">AI Security: New Attack Surface</a><span class="m-desc">Prompt injection, OWASP LLM Top 10, AI governance</span></li>
+              <li><a href="/saml-oauth-ssh">Authentication Protocols, Decoded</a><span class="m-desc">SAML vs OAuth vs OIDC vs SSH</span></li>
+              <li><a href="/grc-decoded">GRC, Decoded</a><span class="m-desc">Governance, risk &amp; compliance as one system</span></li>
+              <li aria-current="page">Shadow AI: 8 Places It Hides<span class="m-here">this page</span><span class="m-desc">Unapproved AI, found and governed</span></li>
+              <li><a href="/osi-model-attacks">OSI Model, Attacked Layer by Layer</a><span class="m-desc">7 layers, their attacks and their defences</span></li>
+              <li><a href="/ciso-cybersecurity-strategy">CISO Playbook</a><span class="m-desc">Building a cybersecurity strategy in 9 steps</span></li>
+              <li><a href="/how-llms-work">How LLMs Work, Explained</a><span class="m-desc">Tokens, attention, training &mdash; and where risk enters</span></li>
+            </ul>
+          </div>
+          <!--/ALLPAGES-->
+        </aside>
+      </div>
+    </main>
+
+
+
+    <script>
+    (function () {
+      var els = document.querySelectorAll('.animate');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+    </script>
+</body>
+</html>

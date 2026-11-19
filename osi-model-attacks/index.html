@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0e3a5f">
+
+    <title>OSI Model, Attacked Layer by Layer | Manzill Surolia</title>
+    <meta name="description" content="The 7 OSI layers as an attacker sees them: the common attacks at each layer, the defences that stop them, where real protocols (TLS, QUIC, DoH, BGP, ARP, 802.1X) actually sit, and which VPN types still deserve to be used — IPsec, SSL/TLS, WireGuard, and why PPTP is dead. By Manzill Surolia.">
+    <meta name="keywords" content="OSI model security, OSI layers attacks, ARP poisoning, VLAN hopping, SYN flood, session hijacking, SSL stripping, TLS 1.3, QUIC, DNS over HTTPS, BGP hijack, IPsec VPN, SSL VPN, WireGuard, PPTP, 802.1X">
+    <meta name="author" content="Manzill Surolia">
+
+    <link rel="canonical" href="https://www.manzill.com/osi-model-attacks">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Manzill Surolia">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="OSI Model, Attacked Layer by Layer">
+    <meta property="og:description" content="7 layers, the attacks at each, the defences that stop them, where real protocols sit, and which VPNs still make sense.">
+    <meta property="og:url" content="https://www.manzill.com/osi-model-attacks">
+    <meta property="og:image" content="https://www.manzill.com/osi-model-attacks/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="OSI Model, Attacked Layer by Layer">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OSI Model, Attacked Layer by Layer">
+    <meta name="twitter:description" content="7 layers, the attacks at each, the defences that stop them, where real protocols sit, and which VPNs still make sense. By Manzill Surolia.">
+    <meta name="twitter:image" content="https://www.manzill.com/osi-model-attacks/og.png">
+    <meta name="twitter:image:alt" content="OSI Model, Attacked Layer by Layer">
+
+    <!-- Fonts: Inter (modern UI) with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+:root {
+  --brand: #0e3a5f;
+  --brand-dark: #082438;
+  --link: #0d5d92;
+  --accent: #12a5b8;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #0f1a24;
+  --muted: #55636e;
+  --border: #dde4ea;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 12px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #5cb3e0;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --border: #26303b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); box-shadow: var(--shadow); }
+.bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; font-family: system-ui, sans-serif; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+.section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.tab:hover { background: rgba(14,58,95,.08); }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { .tab:hover { background: rgba(255,255,255,.06); } }
+
+.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--link); }
+.editorial-card p { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
+.editorial-card .byline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.editorial-card .byline strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero { margin: 26px 0 6px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
+.hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 30px; align-items: start; }
+article.content, aside.sidebar { min-width: 0; }
+article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
+article.content > section:first-child { margin-top: 6px; }
+article.content p { margin: 0 0 14px; }
+.lede { font-size: 1.06rem; line-height: 1.72; }
+.note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.reading { color: var(--muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.stat { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; border-top: 3px solid var(--accent); }
+.stat .num { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.stat .lbl { font-size: .82rem; opacity: .95; line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+table.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+table.data-table th, table.data-table td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+table.data-table thead th { background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .01em; white-space: nowrap; }
+table.data-table tbody tr:nth-child(even) { background: rgba(14,58,95,.035); }
+table.data-table tbody tr:last-child td { border-bottom: 0; }
+table.data-table tbody tr:hover { background: rgba(14,58,95,.07); }
+td.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--link); white-space: nowrap; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: rgba(18,165,184,.14); color: var(--link); }
+.dir { font-weight: 800; white-space: nowrap; }
+.dir.down { color: #1a7f4b; }
+.dir.up { color: #1a7f4b; }
+.dir.ctx { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+  table.data-table tbody tr:hover { background: rgba(14,58,95,.16); }
+  .dir.down, .dir.up { color: #4ecb8a; }
+}
+
+.callout { background: rgba(18,165,184,.10); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 0; }
+.callout p { margin: 0; font-weight: 600; color: var(--text); }
+
+ul.takeaways { margin: 6px 0 0; padding-left: 0; list-style: none; }
+ul.takeaways li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+ul.takeaways li:last-child { border-bottom: 0; }
+ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolute; left: 6px; top: 10px; font-weight: 900; }
+.method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.method strong { color: var(--text); }
+
+aside.sidebar { position: sticky; top: 64px; }
+.author-card p.name { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.author-card .socials { font-size: .9rem; line-height: 1.9; }
+.author-card .socials a { color: var(--link); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.author-card .socials a:hover { text-decoration: underline; }
+.author-card .socials a svg { width: 15px; height: 15px; flex: none; }
+.author-card .tag-hash { color: var(--muted); }
+
+.more-card h2 { color: var(--link); }
+ul.more-list { margin: 4px 0 0; padding: 0; list-style: none; }
+ul.more-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+ul.more-list li:last-child { border-bottom: 0; }
+ul.more-list a { font-weight: 700; color: var(--link); }
+ul.more-list a:hover { text-decoration: underline; }
+ul.more-list .m-desc { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
+footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+footer.site-foot a { color: var(--link); font-weight: 700; }
+footer.site-foot a:hover { text-decoration: underline; }
+footer.site-foot .sep { opacity: .5; }
+.back-home { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.back-home a { color: var(--link); font-weight: 600; }
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } aside.sidebar { position: static; margin-top: 8px; } }
+
+.js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
+.js .animate.stat-grid.in-view .stat:nth-child(2){ transition-delay: .07s; }
+.js .animate.stat-grid.in-view .stat:nth-child(3){ transition-delay: .14s; }
+.js .animate.stat-grid.in-view .stat:nth-child(4){ transition-delay: .21s; }
+.js .animate.stat-grid.in-view .stat:nth-child(5){ transition-delay: .28s; }
+.js .animate table.data-table tbody tr { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.js .animate.in-view table.data-table tbody tr { opacity: 1; transform: none; }
+.js .animate.in-view table.data-table tbody tr:nth-child(2){ transition-delay: .03s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(3){ transition-delay: .06s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(4){ transition-delay: .09s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(5){ transition-delay: .12s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(6){ transition-delay: .15s; }
+ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 6px 0 0; }
+ol.steps li { counter-increment: step; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--border); font-size: .97rem; }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li::before { content: counter(step); position: absolute; left: 2px; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0; }
+.flow span { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; color: var(--link); }
+.flow i { font-style: normal; color: var(--muted); font-weight: 800; }
+/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
+.topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
+.topbar a { color: var(--link); }
+.topbar a:hover { text-decoration: underline; }
+.topbar .top-socials { display: inline-flex; align-items: center; gap: 12px; font-size: .86rem; font-weight: 700; }
+.topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
+.topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
+.topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+ul.more-list li[aria-current] { font-weight: 700; color: var(--text); }
+ul.more-list li[aria-current] .m-here { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+.related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+.related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+a.related-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+a.related-card:hover { border-color: var(--accent); }
+a.related-card:hover .rc-title { text-decoration: underline; }
+.rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
+.rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+/* /ARTICLE-LINKS */
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Manzill Surolia",
+      "url": "https://www.manzill.com/",
+      "image": "https://www.manzill.com/manzill-og.png",
+      "jobTitle": "Cyber Security & GRC Professional",
+      "knowsAbout": [
+        "Network Security",
+        "OSI Model",
+        "TLS",
+        "VPN",
+        "Network Protocols",
+        "Defense in Depth"
+      ],
+      "sameAs": [
+        "https://in.linkedin.com/in/manzill",
+        "https://github.com/manzill-surolia"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "headline": "OSI Model, Attacked Layer by Layer",
+      "description": "The OSI model from a security perspective: attacks and defences at each of the seven layers, where modern protocols sit, and a comparison of VPN types.",
+      "author": {
+        "@type": "Person",
+        "name": "Manzill Surolia",
+        "url": "https://www.manzill.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Manzill Surolia"
+      },
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "articleSection": "Cyber Security",
+      "keywords": "OSI model security, OSI layers attacks, ARP poisoning, VLAN hopping, SYN flood, session hijacking, SSL stripping, TLS 1.3, QUIC, DNS over HTTPS, BGP hijack, IPsec VPN, SSL VPN, WireGuard, PPTP, 802.1X",
+      "image": "https://www.manzill.com/osi-model-attacks/og.png",
+      "mainEntityOfPage": "https://www.manzill.com/osi-model-attacks",
+      "about": [
+        "OSI model",
+        "Network attacks",
+        "Network protocols",
+        "VPN"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <main>
+      <section class="hero">
+        <!--TOPBAR-->
+        <div class="topbar">
+          <span class="top-socials">
+            <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+            <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+          </span>
+          <a class="top-home" href="https://www.manzill.com/">Cyber security analysis</a>
+        </div>
+        <!--/TOPBAR-->
+        <h1>OSI Model, Attacked Layer by Layer</h1>
+        <p class="sub">Every layer of the network stack has its own attacks and its own defences. Here are all seven, from the cable to the browser, plus where today&rsquo;s protocols really sit and which VPNs are still worth running.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#layers">7 layers</a>
+        <a class="tab" href="#protocols">Where protocols sit</a>
+        <a class="tab" href="#vpn">VPN types</a>
+        <a class="tab" href="#bottom-line">Bottom line</a>
+      </nav>
+
+      <div class="layout">
+        <article class="content">
+
+          <section id="overview">
+            <div class="stat-grid animate">
+              <div class="stat"><span class="num">7</span><span class="lbl">layers, each with its own attacks</span></div>
+              <div class="stat"><span class="num">27</span><span class="lbl">common attacks mapped below</span></div>
+              <div class="stat"><span class="num">4</span><span class="lbl">layers the internet actually runs on (TCP/IP)</span></div>
+              <div class="stat"><span class="num">1</span><span class="lbl">VPN protocol to retire today: PPTP</span></div>
+            </div>
+            <p class="lede">The OSI model is a teaching model: the internet itself runs on the four-layer TCP/IP stack, and protocols such as TLS and ARP sit awkwardly between OSI layers. It survives because it is the best map we have for one question: <strong>at which layer does this attack work, and therefore at which layer must the defence sit?</strong> A web application firewall cannot stop ARP poisoning, and port security cannot stop SQL injection. Defence in depth means having a control at every layer, because attackers will look for the one you skipped.</p>
+          </section>
+
+          <section id="layers">
+            <div class="section-head"><h2>1 &middot; Seven Layers, Attacked</h2></div>
+            <p>Top to bottom, the way a request leaves a browser.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Layer</th><th>Common attacks</th><th>Defences</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tag">7 &middot; Application</span></td><td class="reading">Phishing, malware delivery, SQL injection, cross-site scripting (XSS)</td><td class="reading">Web application firewall, input validation, MFA, secure coding to OWASP guidance</td></tr>
+                  <tr><td><span class="tag">6 &middot; Presentation</span></td><td class="reading">SSL stripping, weak or downgraded encryption, man-in-the-middle where encryption is optional</td><td class="reading">TLS 1.2/1.3 only, strong cipher suites, HSTS, proper key and certificate management</td></tr>
+                  <tr><td><span class="tag">5 &middot; Session</span></td><td class="reading">Session hijacking, session fixation, cookie theft, replay</td><td class="reading">Session timeouts, new session ID at login, cookies with <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code>, signed short-lived tokens</td></tr>
+                  <tr><td><span class="tag">4 &middot; Transport</span></td><td class="reading">SYN flood, port scanning, TCP reset injection, UDP amplification</td><td class="reading">Firewalls, IDS/IPS, SYN cookies, rate limiting, closing unused ports</td></tr>
+                  <tr><td><span class="tag">3 &middot; Network</span></td><td class="reading">IP spoofing, volumetric DDoS, routing (BGP) hijacks, network-level man-in-the-middle</td><td class="reading">Network segmentation, ACLs, anti-spoofing filters, RPKI route validation, IPsec, zero-trust network policies</td></tr>
+                  <tr><td><span class="tag">2 &middot; Data link</span></td><td class="reading">MAC spoofing, ARP poisoning, VLAN hopping, MAC (switch) flooding</td><td class="reading">Port security, dynamic ARP inspection, DHCP snooping, 802.1X port authentication, disabling auto-trunking</td></tr>
+                  <tr><td><span class="tag">1 &middot; Physical</span></td><td class="reading">Wiretapping, hardware keyloggers, signal jamming, physical tampering</td><td class="reading">Locked server rooms, access control, CCTV, shielded or fibre cabling, tamper-evident seals</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; Two notes the usual charts get wrong. <strong>Certificate pinning</strong> is no longer recommended for websites (browsers dropped HPKP) &mdash; it survives mainly in mobile apps. And <strong>TLS 1.0 and 1.1 are formally deprecated</strong> (RFC 8996, 2021); anything still offering them fails a modern audit.</p></div>
+          </section>
+
+          <section id="protocols">
+            <div class="section-head"><h2>2 &middot; Where Today&rsquo;s Protocols Actually Sit</h2></div>
+            <p>The protocols that keep the internet running, placed on the stack, with the one security fact worth knowing about each.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Protocol</th><th>Layer</th><th>What it does</th><th>Security note</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>HTTP/3</strong></td><td class="ref">7</td><td class="reading">Web traffic over QUIC</td><td class="reading">Encryption is mandatory &mdash; there is no plaintext HTTP/3</td></tr>
+                  <tr><td><strong>DNS / DoH</strong></td><td class="ref">7</td><td class="reading">Names to addresses; DoH carries DNS inside HTTPS</td><td class="reading">Plain DNS is spoofable and visible; DoH hides lookups from attackers &mdash; and from your own monitoring</td></tr>
+                  <tr><td><strong>SMTP</strong></td><td class="ref">7</td><td class="reading">Moves email between servers</td><td class="reading">Sender spoofing is stopped by SPF, DKIM and DMARC, not by SMTP itself</td></tr>
+                  <tr><td><strong>SSH</strong></td><td class="ref">7</td><td class="reading">Secure remote access and tunnelling</td><td class="reading">Key-based login only; tunnels can bypass firewalls &mdash; see <a href="/saml-oauth-ssh">Authentication Protocols</a></td></tr>
+                  <tr><td><strong>gRPC / WebSocket / MQTT</strong></td><td class="ref">7</td><td class="reading">Service calls, two-way app messaging, IoT publish/subscribe</td><td class="reading">Long-lived connections need authentication on connect and authorisation per message</td></tr>
+                  <tr><td><strong>DHCP</strong></td><td class="ref">7</td><td class="reading">Hands out network configuration</td><td class="reading">A rogue DHCP server redirects traffic &mdash; DHCP snooping blocks it</td></tr>
+                  <tr><td><strong>TLS</strong></td><td class="ref">5&ndash;6</td><td class="reading">Encrypts and authenticates a connection</td><td class="reading">Use 1.3 where possible; it removed the legacy ciphers attackers relied on</td></tr>
+                  <tr><td><strong>TCP / UDP</strong></td><td class="ref">4</td><td class="reading">Reliable streams / fire-and-forget datagrams</td><td class="reading">TCP is SYN-floodable; UDP is spoofable and used for amplification</td></tr>
+                  <tr><td><strong>QUIC</strong></td><td class="ref">4</td><td class="reading">Encrypted, multiplexed transport over UDP</td><td class="reading">TLS 1.3 is built in; older middleboxes cannot inspect it</td></tr>
+                  <tr><td><strong>IPv4 / IPv6, ICMP, NAT</strong></td><td class="ref">3</td><td class="reading">Addressing, error reporting, address translation</td><td class="reading">IPv6 is often enabled but unmonitored &mdash; a blind spot</td></tr>
+                  <tr><td><strong>BGP / OSPF</strong></td><td class="ref">3</td><td class="reading">Routing between and within networks</td><td class="reading">BGP trusts announcements by default; RPKI is the fix for hijacks</td></tr>
+                  <tr><td><strong>ARP</strong></td><td class="ref">2&ndash;3</td><td class="reading">Maps IPv4 addresses to MAC addresses</td><td class="reading">No authentication at all &mdash; hence ARP poisoning</td></tr>
+                  <tr><td><strong>Ethernet, Wi-Fi, VLAN, PPP</strong></td><td class="ref">2</td><td class="reading">Frames on wired, wireless and point-to-point links</td><td class="reading">Use WPA3 on Wi-Fi; VLANs separate traffic but are not a security boundary on their own</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="vpn">
+            <div class="section-head"><h2>3 &middot; VPN Types: Which Still Deserve to Run</h2></div>
+            <p>A VPN is a tunnel built at a particular layer. The layer decides what it protects, how it gets through firewalls, and how it fails.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>VPN</th><th>Layer</th><th>Typical use</th><th>Verdict</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>IPsec (IKEv2)</strong></td><td class="ref">3</td><td class="reading">Site-to-site tunnels between firewalls; also remote access</td><td class="reading"><strong>Use.</strong> The standard for site-to-site; needs UDP 500/4500 open</td></tr>
+                  <tr><td><strong>SSL/TLS VPN</strong></td><td class="ref">4&ndash;7</td><td class="reading">Remote-access clients and browser portals (e.g. OpenVPN and vendor clients)</td><td class="reading"><strong>Use, and patch fast.</strong> Runs over 443, so it passes most firewalls; internet-facing VPN appliances are a top target for exploits</td></tr>
+                  <tr><td><strong>WireGuard</strong></td><td class="ref">3</td><td class="reading">Modern remote access and site links</td><td class="reading"><strong>Use.</strong> Small code base, modern fixed cryptography, fast</td></tr>
+                  <tr><td><strong>L2TP/IPsec</strong></td><td class="ref">2 over 3</td><td class="reading">Legacy remote access</td><td class="reading"><strong>Phase out.</strong> L2TP adds no encryption itself; it relies on IPsec and adds overhead</td></tr>
+                  <tr><td><strong>PPTP</strong></td><td class="ref">2</td><td class="reading">Very old Windows remote access</td><td class="reading"><strong>Retire.</strong> Its MS-CHAPv2 authentication is broken; treat a PPTP tunnel as unencrypted</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; A VPN puts a user <em>on the network</em>, which is exactly what zero trust tries to avoid. For remote access to applications, <strong>zero-trust network access (ZTNA)</strong> grants one app at a time, after checking identity and device. Keep VPNs for site-to-site links and the cases ZTNA cannot cover.</p></div>
+          </section>
+
+          <section id="bottom-line">
+            <div class="section-head"><h2>Bottom line</h2></div>
+            <ul class="takeaways">
+              <li><strong>Defend where the attack lives</strong> &mdash; a layer-7 control cannot stop a layer-2 attack, and vice versa.</li>
+              <li><strong>Layer 2 is the forgotten one</strong> &mdash; ARP has no authentication; turn on DAI, DHCP snooping and 802.1X.</li>
+              <li><strong>Encrypt by default</strong> &mdash; TLS 1.3, HSTS, no TLS 1.0/1.1; HTTP/3 and QUIC make it mandatory anyway.</li>
+              <li><strong>Encryption cuts both ways</strong> &mdash; DoH and QUIC also blind your own monitoring; plan visibility at the endpoint.</li>
+              <li><strong>Retire PPTP, patch SSL VPNs, prefer ZTNA</strong> for user access.</li>
+            </ul>
+            <p class="method"><strong>Sources &amp; method.</strong> Layer definitions from ISO/IEC 7498-1 (the OSI reference model); protocol facts from the relevant IETF RFCs (QUIC RFC 9000, HTTP/3 RFC 9114, TLS 1.3 RFC 8446, deprecation of TLS 1.0/1.1 RFC 8996, DoH RFC 8484, WireGuard design paper). Placing a protocol on a single OSI layer is a simplification, and the layer column says so where it spans two. Original analysis; no third-party graphics or text reproduced.</p>
+          </section>
+
+          <!--RELATED-->
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related pages</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/12-pillars-of-cyber-defense"><span class="rc-title">12 Pillars of Cyber Defense</span><span class="rc-desc">Cybersecurity isn't one control — it's 12 interlocking pillars, from authentication and encryption to container, API and third-party security. Each mapped to what it protects, how to build it, and the framework capability and tool category behind it.</span></a>
+              <a class="related-card" href="/saml-oauth-ssh"><span class="rc-title">Authentication Protocols, Decoded</span><span class="rc-desc">'SAML vs OAuth' is a category error — one authenticates, the other authorizes. A facts-first breakdown of SAML, OAuth 2.0, OIDC and SSH: what each does, how its flow works, and when to use which.</span></a>
+              <a class="related-card" href="/cybersecurity-tooling-landscape"><span class="rc-title">Cybersecurity Tooling Landscape, Mapped</span><span class="rc-desc">Roughly 150 security products span 17 categories &mdash; but they do only 6 jobs, and a handful of platform vendors now span up to half the map. A facts-first read of the security tooling market, with the open-source substitutes for each category.</span></a>
+            </div>
+          </section>
+          <!--/RELATED-->
+
+          <p class="back-home">&larr; Back to <a href="/">Cyber security</a></p>
+        </article>
+
+        <aside class="sidebar">
+          <div class="editorial-card author-card">
+            <h2>About the Author</h2>
+            <p class="name">Manzill Surolia</p>
+            <p><strong>Education:</strong> LL.B, MCA</p>
+            <p><strong>Experience:</strong> Cyber security professional with over 10 years of experience in cyber security, governance, risk management, and compliance. Strong background in governance, risk, and compliance (GRC), with hands-on experience in security auditing, regulatory compliance (HITRUST, PCI-DSS, FedRAMP, ISO 27001, NIST), and overseeing data protection measures. Adept in designing incident response plans, business continuity plans (BCP), and driving initiatives in security posture management.</p>
+            <p class="socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a> &middot;
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+              <span class="tag-hash">&nbsp;&middot; #Manzill</span>
+            </p>
+            <div class="byline">&copy; 2026 <strong>Manzill Surolia</strong>. All rights reserved.</div>
+          </div>
+
+
+          <!--ALLPAGES-->
+          <div class="editorial-card more-card">
+            <h2>All pages</h2>
+            <ul class="more-list">
+              <li><a href="/">Regulatory Controls, Decoded</a><span class="m-desc">58 security &amp; privacy frameworks, vectorised</span></li>
+              <li><a href="/iso-27001-2022">ISO 27001:2013 &rarr; 2022, Quantified</a><span class="m-desc">114 controls became 93 &mdash; what actually moved</span></li>
+              <li><a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape, Mapped</a><span class="m-desc">~150 tools across 17 categories, mapped to 6 jobs</span></li>
+              <li><a href="/choosing-a-security-framework">Choosing a Security Framework</a><span class="m-desc">10 frameworks, one decision</span></li>
+              <li><a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a><span class="m-desc">The defense-in-depth blueprint, mapped</span></li>
+              <li><a href="/soc-siem-soar">SOC &middot; SIEM &middot; SOAR</a><span class="m-desc">What each layer of the detection pipeline does</span></li>
+              <li><a href="/cybersecurity-kpis">Cybersecurity KPIs</a><span class="m-desc">24 metrics, 8 domains, the two clocks that matter</span></li>
+              <li><a href="/cybersecurity-certification-map">Cybersecurity Certification Map</a><span class="m-desc">40+ certs across 8 domains &mdash; pick a lane</span></li>
+              <li><a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a><span class="m-desc">IT Act sections &amp; penalties, corrected</span></li>
+              <li><a href="/evolution-of-cybersecurity">Evolution of Cybersecurity</a><span class="m-desc">2000 &rarr; 2035: five eras, one moving perimeter</span></li>
+              <li><a href="/ai-security">AI Security: New Attack Surface</a><span class="m-desc">Prompt injection, OWASP LLM Top 10, AI governance</span></li>
+              <li><a href="/saml-oauth-ssh">Authentication Protocols, Decoded</a><span class="m-desc">SAML vs OAuth vs OIDC vs SSH</span></li>
+              <li><a href="/grc-decoded">GRC, Decoded</a><span class="m-desc">Governance, risk &amp; compliance as one system</span></li>
+              <li><a href="/shadow-ai">Shadow AI: 8 Places It Hides</a><span class="m-desc">Unapproved AI, found and governed</span></li>
+              <li aria-current="page">OSI Model, Attacked Layer by Layer<span class="m-here">this page</span><span class="m-desc">7 layers, their attacks and their defences</span></li>
+              <li><a href="/ciso-cybersecurity-strategy">CISO Playbook</a><span class="m-desc">Building a cybersecurity strategy in 9 steps</span></li>
+              <li><a href="/how-llms-work">How LLMs Work, Explained</a><span class="m-desc">Tokens, attention, training &mdash; and where risk enters</span></li>
+            </ul>
+          </div>
+          <!--/ALLPAGES-->
+        </aside>
+      </div>
+    </main>
+
+
+
+    <script>
+    (function () {
+      var els = document.querySelectorAll('.animate');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+    </script>
+</body>
+</html>

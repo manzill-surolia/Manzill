@@ -207,8 +207,29 @@ footer.site-foot .sep { opacity: .5; }
 .topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
 .topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
 .topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-ul.more-list li[aria-current] { font-weight: 700; color: var(--text); }
-ul.more-list li[aria-current] .m-here { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+.page-nav { grid-column: 1 / -1; min-width: 0; margin: 0 0 14px; font-size: .88rem; }
+.page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+.page-nav summary { cursor: pointer; list-style: none; padding: 10px 14px; font-weight: 800; color: var(--link); display: flex; align-items: center; gap: 8px; }
+.page-nav summary::-webkit-details-marker { display: none; }
+.page-nav summary::before { content: "\2630"; font-weight: 400; }
+.page-nav summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); transition: transform .15s ease; }
+.page-nav details[open] summary::after { transform: rotate(180deg); }
+.page-nav .pn-count { color: var(--muted); font-weight: 600; }
+.page-nav .pn-body { padding: 0 8px 10px; }
+.page-nav .pn-sec { break-inside: avoid; padding-bottom: 4px; }
+.page-nav .pn-group { margin: 10px 6px 4px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.page-nav ul { list-style: none; margin: 0; padding: 0; }
+.page-nav li > a, .page-nav li[aria-current] { display: block; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; }
+.page-nav li > a { color: var(--link); font-weight: 600; }
+.page-nav li > a:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+.page-nav li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+@media (min-width: 640px) and (max-width: 1279px) { .page-nav .pn-body { columns: 2 240px; column-gap: 18px; } }
+@media (min-width: 1280px) {
+  main { max-width: 1400px; }
+  .layout { grid-template-columns: 230px minmax(0, 1fr) 300px; gap: 28px; }
+  .page-nav { grid-column: auto; margin: 0; position: sticky; top: 72px; }
+  .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
+}
 .related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
 .related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
 .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -278,6 +299,63 @@ a.related-card:hover .rc-title { text-decoration: underline; }
       </nav>
 
       <div class="layout">
+        <!--ALLPAGES-->
+        <nav class="page-nav" aria-label="All pages">
+          <details>
+          <summary>All pages <span class="pn-count">(17)</span></summary>
+          <div class="pn-body">
+            <div class="pn-sec">
+              <p class="pn-group">Frameworks &amp; GRC</p>
+              <ul>
+                <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                <li><a href="/iso-27001-2022" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</a></li>
+                <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Security operations</p>
+              <ul>
+                <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Networks &amp; identity</p>
+              <ul>
+                <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">AI</p>
+              <ul>
+                <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Law &amp; India</p>
+              <ul>
+                <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Careers &amp; skills</p>
+              <ul>
+                <li aria-current="page" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</li>
+              </ul>
+            </div>
+          </div>
+          </details>
+          <script>(function(){var d=document.querySelector('.page-nav details'),m=window.matchMedia('(min-width: 1280px)');if(!d||!m)return;function s(){d.open=m.matches;}s();if(m.addEventListener)m.addEventListener('change',s);else m.addListener(s);})();</script>
+        </nav>
+        <!--/ALLPAGES-->
         <article class="content">
 
           <section id="overview">
@@ -402,31 +480,6 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             </p>
             <div class="byline">&copy; 2026 <strong>Manzill Surolia</strong>. All rights reserved.</div>
           </div>
-
-          <!--ALLPAGES-->
-          <div class="editorial-card more-card">
-            <h2>All pages</h2>
-            <ul class="more-list">
-              <li><a href="/">Regulatory Controls, Decoded</a><span class="m-desc">58 security &amp; privacy frameworks, vectorised</span></li>
-              <li><a href="/iso-27001-2022">ISO 27001:2013 &rarr; 2022, Quantified</a><span class="m-desc">114 controls became 93 &mdash; what actually moved</span></li>
-              <li><a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape, Mapped</a><span class="m-desc">~150 tools across 17 categories, mapped to 6 jobs</span></li>
-              <li><a href="/choosing-a-security-framework">Choosing a Security Framework</a><span class="m-desc">10 frameworks, one decision</span></li>
-              <li><a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a><span class="m-desc">The defense-in-depth blueprint, mapped</span></li>
-              <li><a href="/soc-siem-soar">SOC &middot; SIEM &middot; SOAR</a><span class="m-desc">What each layer of the detection pipeline does</span></li>
-              <li><a href="/cybersecurity-kpis">Cybersecurity KPIs</a><span class="m-desc">24 metrics, 8 domains, the two clocks that matter</span></li>
-              <li aria-current="page">Cybersecurity Certification Map<span class="m-here">this page</span><span class="m-desc">40+ certs across 8 domains &mdash; pick a lane</span></li>
-              <li><a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a><span class="m-desc">IT Act sections &amp; penalties, corrected</span></li>
-              <li><a href="/evolution-of-cybersecurity">Evolution of Cybersecurity</a><span class="m-desc">2000 &rarr; 2035: five eras, one moving perimeter</span></li>
-              <li><a href="/ai-security">AI Security: New Attack Surface</a><span class="m-desc">Prompt injection, OWASP LLM Top 10, AI governance</span></li>
-              <li><a href="/saml-oauth-ssh">Authentication Protocols, Decoded</a><span class="m-desc">SAML vs OAuth vs OIDC vs SSH</span></li>
-              <li><a href="/grc-decoded">GRC, Decoded</a><span class="m-desc">Governance, risk &amp; compliance as one system</span></li>
-              <li><a href="/shadow-ai">Shadow AI: 8 Places It Hides</a><span class="m-desc">Unapproved AI, found and governed</span></li>
-              <li><a href="/osi-model-attacks">OSI Model, Attacked Layer by Layer</a><span class="m-desc">7 layers, their attacks and their defences</span></li>
-              <li><a href="/ciso-cybersecurity-strategy">CISO Playbook</a><span class="m-desc">Building a cybersecurity strategy in 9 steps</span></li>
-              <li><a href="/how-llms-work">How LLMs Work, Explained</a><span class="m-desc">Tokens, attention, training &mdash; and where risk enters</span></li>
-            </ul>
-          </div>
-          <!--/ALLPAGES-->
         </aside>
       </div>
     </main>

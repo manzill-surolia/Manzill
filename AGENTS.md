@@ -83,9 +83,11 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `scripts/build_article_links.py`, between anchors: `<!--TOPBAR-->` (LinkedIn/GitHub, then the
   "Cyber security analysis" link to the homepage — pages show no date), `<!--ALLPAGES-->` (the
   "All pages" **left navigation**, grouped by topic per `NAV_GROUPS`, always the first child of
-  `.layout`: a sticky left column at ≥ 1280px — the shared CSS widens `main` to 1400px and makes
-  `.layout` three columns there — and a collapsed "All pages (N)" bar above the article below
-  that), `<!--RELATED-->` (three "Related pages" cards at the bottom: title + the page's meta description, read from
+  `.layout`: a sticky left column in the three-column layout — the shared CSS widens `main` to
+  1400px there — and below it a collapsed "All pages (N)" bar pinned under the section tabs).
+  On desktop (≥ 1024px with a mouse, `ZOOM_MQ`) the shared CSS renders pages at `zoom: .8`, like
+  80% browser zoom, so the three-column layout (`WIDE_MQ`) starts at 1024px with a mouse and at
+  1280px on touch screens; phones and tablets are not zoomed. `<!--RELATED-->` (three "Related pages" cards at the bottom: title + the page's meta description, read from
   the page at build time), and their
   CSS between `/* ARTICLE-LINKS */` markers. **Adding an article:** add it to `PAGES` in that
   script with its title, one-line description and three related slugs, add its slug to one group in

@@ -95,8 +95,14 @@ class RealArchiveTest(unittest.TestCase):
                 self.assertEqual(topic, self.labels[slug])
                 self.assertTrue(cards)
                 for card in cards:
+                    # A day published after topics.json was written has no
+                    # hand label; it is labelled the way related.pick labels
+                    # it, by the classifier.
                     other = card["url"].rsplit("/breaking/", 1)[1]
-                    self.assertEqual(self.labels[other], topic, card["title"])
+                    d = self.by_slug[other]
+                    self.assertEqual(topics.topic_for(other, d.headline,
+                                                      d.description),
+                                     topic, card["title"])
 
     def test_every_published_page_has_something_to_show(self):
         empty = [d.slug for d in self.days if not self.pick(d.slug)[1]]

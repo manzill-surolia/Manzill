@@ -185,13 +185,45 @@ def is_continuation(lead: dict | None, new_words) -> bool:
             >= config.CONTINUATION_CROSS_OVERLAP)
 
 
+def continuation_plausible(lead: dict | None, new_words) -> bool:
+    """False when the content rules out the editor's "this continues the lead".
+
+    The editor's continues_lead answer exists for what token overlap cannot see
+    (a story crossing from Hindi to English reporting), so it does not need the
+    overlap is_continuation asks for. But it cannot be the only evidence when
+    the two vocabularies share nothing at all: a same-script retelling of a
+    story always repeats its place, its people or its event. On 16 Nov the
+    editor called a Rajasthan High Court stay on a Sunny Deol film a
+    continuation of the Dholpur panchayat-violence story — no word in common —
+    and the film was published as the next development of a shooting, under
+    the shooting's timeline.
+
+    Across scripts the phonetic skeletons (fold_words) stand in for the raw
+    words. With either vocabulary missing there is nothing to contradict the
+    editor, so its answer stands.
+    """
+    stored = set(lead.get("words") or []) if lead else set()
+    fresh = set(new_words or [])
+    if not stored or not fresh or stored & fresh:
+        return True
+    if _mostly_devanagari(stored) == _mostly_devanagari(fresh):
+        return False
+    return bool(fold_words(stored) & fold_words(fresh))
+
+
+def _declared(lead: dict | None, new_words,
+              declared_continuation: bool | None) -> bool:
+    return bool(declared_continuation) and continuation_plausible(lead, new_words)
+
+
 def is_same_story(lead: dict | None, new_id: str, new_words=None, *,
                   declared_continuation: bool | None = None) -> bool:
     """True when the candidate IS the running story — the three ways
     should_rollover recognises one, as a yes/no the attempt ladder can read."""
     if not lead:
         return False
-    return (lead.get("id") == new_id or bool(declared_continuation)
+    return (lead.get("id") == new_id
+            or _declared(lead, new_words, declared_continuation)
             or is_continuation(lead, new_words))
 
 
@@ -238,7 +270,7 @@ def should_rollover(lead: dict | None, new_id: str, new_severity: int, *,
 
     if lead.get("id") == new_id:
         return False, "same story"
-    if declared_continuation:
+    if _declared(lead, new_words, declared_continuation):
         return False, "continuation of the same story — the editor said so"
     if is_continuation(lead, new_words):
         return False, "continuation of the same story"

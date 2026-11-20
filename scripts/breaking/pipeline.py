@@ -12,7 +12,6 @@ import json
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from html import unescape
 from pathlib import Path
 
 from . import (agents, cluster as clustering, config, contract, feeds,
@@ -128,8 +127,8 @@ class Runner:
         for day in days:
             path = self.path("breaking", *day.slug.split("/"), "index.html")
             html = path.read_text(encoding="utf-8", errors="replace")
-            topic, cards = related.pick({"headline": unescape(day.headline),
-                                         "analysis": unescape(day.description)},
+            topic, cards = related.pick({"headline": day.headline,
+                                         "analysis": day.description},
                                         days, page_slug=day.slug)
             updated = render.refresh_page_blocks(html, related_cards=cards,
                                                  related_topic=topic,
@@ -311,18 +310,32 @@ class Runner:
         else:
             lead = locate(index) or regrouped[0]
 
-        # The hard bar. A government meeting, summit or MoU is the state
-        # advertising itself, and it does not lead this page whatever the model
-        # decided — the model is being asked to find the story against the
-        # state, not to be trusted about what counts as one. Treated as a
-        # decline so the run goes on to look again rather than giving up.
-        if score.is_promotional(lead):
-            self.log(f"  {name}: picked government PR — rejecting "
+        # The hard bars (score.barred). A government meeting, summit or MoU is
+        # the state advertising itself; a court stay on a film is entertainment
+        # news; a Gurugram civic order is another state's news. None of them
+        # leads this page whatever the model decided — the model is being asked
+        # to find the story against the state, not to be trusted about what
+        # counts as one. Treated as a decline so the run goes on to look again
+        # rather than giving up.
+        bar = score.barred(lead)
+        if bar:
+            self.log(f"  {name}: picked {bar} — rejecting "
                      f"“{truncate(lead.lead.title, 70)}”")
             return Verdict("declined", answer=answer)
 
         continues = (bool(answer.get("continues_lead"))
                      if current_headline else None)
+        # "Continues the current lead" is believed only when the content does
+        # not rule it out. It decides more than the rollover: the trend check
+        # reads the picked cluster as the running story's latest reporting, so
+        # on 16 Nov a film stay's "कोर्ट, नोटिस" read as new developments of
+        # the Dholpur shooting it shared no word with, and the film went up
+        # under the shooting's timeline.
+        running = self.state.get("lead")
+        if continues and not store.continuation_plausible(running, lead.words):
+            self.log(f"  {name}: said the pick continues the current lead, but "
+                     "they share no words — treating it as a different story")
+            continues = False
         self.log(f"  {name}: #{index} [{beat}/{severity}] {why}"
                  f"{' — continues the current lead' if continues else ''}")
 
@@ -335,7 +348,7 @@ class Runner:
                 continue
             alt = locate(i)
             if alt is None or alt is lead or any(alt is a[0] for a in alternates) \
-                    or score.is_promotional(alt):
+                    or score.barred(alt):
                 continue
             alternates.append((alt, [c for c in regrouped if c is not alt],
                                score.cluster_beat(alt) or beat, severity,
@@ -403,9 +416,10 @@ class Runner:
             self.log("  no editor answer and the best candidate names no public "
                      "body — keeping the current story")
             return None
-        if score.is_promotional(lead):
-            self.log("  no editor answer and the best candidate is government "
-                     "PR — keeping the current story")
+        bar = score.barred(lead)
+        if bar:
+            self.log(f"  no editor answer and the best candidate is {bar} — "
+                     "keeping the current story")
             return None
         severity = max(config.MIN_SEVERITY, min(10, heuristic // 10))
         self.log(f"  no editor answer — falling back to the heuristic pick "

@@ -43,6 +43,48 @@ class ArchiveScanTest(unittest.TestCase):
         self.assertTrue(any(d.slug == "2026/07/21" for d in self.days))
 
 
+class ArchiveTextIsDecodedOnceTest(unittest.TestCase):
+    """A dated page's <h1> is HTML-escaped ("'" is &#x27;). scan_archive used to
+    hand that on as it was, and every consumer escaped it again: the archive
+    card read &#x27;सूर्या&#x27;, and so did the RSS and Google News titles."""
+
+    H1 = "हाईकोर्ट ने फिल्म &#x27;सूर्या&#x27; पर रोक लगाई &amp; नोटिस भेजा"
+    PLAIN = "हाईकोर्ट ने फिल्म 'सूर्या' पर रोक लगाई & नोटिस भेजा"
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        page = root / "2026" / "11" / "17" / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_text(
+            f'<head><meta name="description" content="{self.H1}"></head>'
+            f"<body><h1>{self.H1}</h1></body>", encoding="utf-8")
+        self.days = syndicate.scan_archive(root)
+
+    def test_the_scan_returns_plain_text(self):
+        self.assertEqual(self.days[0].headline, self.PLAIN)
+        self.assertEqual(self.days[0].description, self.PLAIN)
+
+    def test_no_output_escapes_it_twice(self):
+        from breaking import render
+        state = support.sample_state()
+        outputs = {
+            "rss": syndicate.render_rss(state, self.days),
+            "news sitemap": syndicate.render_news_sitemap(
+                state, self.days, now=self.days[0].date),
+            "archive index": render.render_archive_index(
+                [d.as_dict() for d in self.days]),
+        }
+        for name, text in outputs.items():
+            with self.subTest(output=name):
+                self.assertNotIn("&amp;#x27;", text)
+                self.assertNotIn("&amp;amp;", text)
+                self.assertTrue("सूर्या" in text)
+
+
 class RssTest(unittest.TestCase):
     def setUp(self):
         self.state = support.sample_state()

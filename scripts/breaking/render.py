@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
-from html import unescape
 
 from . import config, related, syndicate, topics
 from .hindi import HINDI_MONTHS, hindi_date, hindi_datetime, hindi_day_label
@@ -338,7 +337,7 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
         date = related.day_field(day, "date")
         if not slug or date is None or slug in entries:
             continue
-        entries[slug] = (date, unescape(related.day_field(day, "headline") or ""))
+        entries[slug] = (date, related.day_field(day, "headline") or "")
 
     month_label = ""
     links: list[str] = []

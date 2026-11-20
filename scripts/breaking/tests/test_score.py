@@ -172,3 +172,102 @@ class GovernmentPRTest(unittest.TestCase):
     def test_a_protest_march_is_never_promotional(self):
         self.assertFalse(score.is_promotional(
             self.cluster_of(StatePoliticsTest.MARCH)))
+
+
+class _Clusters:
+    @staticmethod
+    def of(*titles):
+        from breaking import cluster as clustering
+        from breaking.feeds import Item
+        from breaking.util import now_utc
+        return clustering.Cluster(items=[
+            Item(title=t, url=f"https://ex/{n}", summary="", published=now_utc(),
+                 outlet=f"आउटलेट{n}", lang="hi", feed_id="f")
+            for n, t in enumerate(titles)])
+
+
+class EntertainmentBarTest(unittest.TestCase):
+    """16-17 Nov: a Rajasthan High Court stay on a Sunny Deol film led the page
+    for a day. A court ruling on a film is not the state being held to account."""
+
+    # The two clusters the editor actually picked, as the feeds carried them.
+    FILM_16 = ("राजस्थान हाईकोर्ट ने सनी देओल की सूर्या को लेकर जारी किया नोटिस, 3 "
+               "दिनों में मांगा",
+               "हाईकोर्ट का आदेश: सनी देओल की फिल्म 'सूर्या' के प्रदर्शन पर लगाई "
+               "रोक, निर्माता को जारी किया नोटिस")
+    FILM_17 = ("सनी देओल की ‘सूर्या’ पर मंडराया कानूनी संकट, राजस्थान हाईकोर्ट ने "
+               "तीन दिन में मांगा जवाब",
+               "राजस्थान हाईकोर्ट ने सनी देओल की फिल्म सूर्या पर लगाई रोक")
+
+    def test_the_film_stay_is_entertainment(self):
+        for titles in (self.FILM_16, self.FILM_17):
+            with self.subTest(titles=titles[0]):
+                cluster = _Clusters.of(*titles)
+                self.assertTrue(score.is_entertainment(cluster))
+                self.assertEqual(score.barred(cluster), "entertainment news")
+
+    def test_an_english_film_headline_is_entertainment(self):
+        self.assertTrue(score.is_entertainment(_Clusters.of(
+            "Rajasthan HC stays release of Sunny Deol film Soorya")))
+
+    def test_the_state_acting_against_people_over_a_film_is_still_the_beat(self):
+        for title in ("फिल्म की शूटिंग के दौरान पुलिस का लाठीचार्ज, कई घायल",
+                      "करणी सेना का फिल्म के विरोध में प्रदर्शन, पुलिस ने हिरासत "
+                      "में लिया"):
+            with self.subTest(title=title):
+                self.assertFalse(score.is_entertainment(_Clusters.of(title)))
+
+    def test_film_style_crime_and_lotteries_are_not_film_news(self):
+        for title in ("जयपुर में फिल्मी अंदाज में लूट, बदमाश फरार",
+                      "Lottery scam in Jaipur: police arrest three"):
+            with self.subTest(title=title):
+                self.assertFalse(score.is_entertainment(_Clusters.of(title)))
+
+
+class OutOfStateBarTest(unittest.TestCase):
+    """Stories the editor led with that were another state's news."""
+
+    OTHER_STATES = (
+        "अगर किसी ने बरती कोताही तो उसकी खैर नहीं..., पढ़िए गुरुग्राम नगर निगम "
+        "का फरमान, अब लापरवाही पर नपेंगे अफसर",
+        "करनाल सरकारी अस्पताल में मातृ-शिशु मृत्यु पर लापरवाही का आरोप",
+        "हिमाचल में पेंशनरों का सुक्खू सरकार के खिलाफ मोर्चा, डीसी ऑफिस के बाहर "
+        "प्रदर्शन",
+        "दिल्ली पुलिस ने तिरंगा मार्च से पहले सुरक्षा उपायों को कड़ा किया",
+        "Gurugram civic body orders action against negligent officers",
+    )
+
+    # Rajasthan stories that must keep their place on the ballot.
+    RAJASTHAN = (
+        "धौलपुर में पंचायत चुनाव से पहले खूनी संघर्ष, गोलीबारी में युवक की मौत "
+        "के बाद 10 हिरासत में",
+        "भिलवाड़ा में एसीबी ने दो अधिकारी पर एक लाख रुपये की रिश्वत मांगने के "
+        "आरोप में केस दर्ज किया",
+        "राजस्थान कोटा से मुंबई तक टाइगर श्रॉफ फायरिंग के आरोपियों को ले जाने में "
+        "पुलिस की भूमिका",
+        "सुप्रीम कोर्ट ने महेश जोशी को जमानत दी, रिपोर्ट देने की शर्त के साथ",
+        "पंजाब नेशनल बैंक की शाखा में 2 करोड़ का घोटाला, मैनेजर गिरफ्तार",
+        "दिल्ली रोड पर जेडीए का बुलडोजर, 40 दुकानें तोड़ीं",
+    )
+
+    def test_other_states_news_is_barred(self):
+        for title in self.OTHER_STATES:
+            with self.subTest(title=title):
+                cluster = _Clusters.of(title)
+                self.assertTrue(score.is_out_of_state(cluster))
+                self.assertEqual(score.barred(cluster), "another state's news")
+
+    def test_rajasthan_news_is_not(self):
+        for title in self.RAJASTHAN:
+            with self.subTest(title=title):
+                self.assertFalse(score.is_out_of_state(_Clusters.of(title)))
+                self.assertIsNone(score.barred(_Clusters.of(title)))
+
+    def test_one_rajasthan_headline_in_the_cluster_keeps_it_local(self):
+        self.assertFalse(score.is_out_of_state(_Clusters.of(
+            "दिल्ली में ईडी की छापेमारी",
+            "राजस्थान के पूर्व मंत्री के ठिकानों पर ईडी की छापेमारी")))
+
+    def test_government_pr_is_still_named_first(self):
+        self.assertEqual(score.barred(_Clusters.of(GovernmentPRTest.BRICS)),
+                         "government PR")

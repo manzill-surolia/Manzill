@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import datetime, time, timedelta
+from html import unescape
 
 from . import config
 from .util import iso, now_utc, parse_iso, rfc822, strip_tags, truncate, xml_esc
@@ -69,12 +70,19 @@ def scan_archive(root=None) -> list[ArchiveDay]:
         # errors="replace": one of the pre-existing frozen pages contains a
         # stray control byte, and a decode error there must not take down the
         # archive index for every other day.
+        # The <h1> and the meta description are HTML-escaped on the page
+        # ("'" is &#x27;). They are decoded here, once, so an ArchiveDay holds
+        # plain text like every other headline: each consumer escapes for its
+        # own output, and reading the escaped form escaped it twice — the
+        # archive card showed &#x27;सूर्या&#x27;.
         html = path.read_text(encoding="utf-8", errors="replace")
         match = _H1_RE.search(html)
-        headline = strip_tags(match.group(1)) if match else f"{slug} की ब्रेकिंग खबर"
+        headline = (unescape(strip_tags(match.group(1))) if match
+                    else f"{slug} की ब्रेकिंग खबर")
         desc = _DESC_RE.search(html)
         days.append(ArchiveDay(slug=slug, headline=headline.strip(),
-                               description=strip_tags(desc.group(1)) if desc else "",
+                               description=unescape(strip_tags(desc.group(1)))
+                               if desc else "",
                                date=stamp))
 
     days.sort(key=lambda d: d.date, reverse=True)

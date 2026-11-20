@@ -299,6 +299,20 @@ class EditorPromptTest(unittest.TestCase):
 
         self.assertIsNone(runner.choose(items, new_keys={i.key for i in items}))
 
+    def test_a_continuation_sharing_no_word_with_the_lead_is_not_believed(self):
+        """16 Nov: the editor called an unrelated story a continuation of the
+        running one, and it went up under the running story's timeline."""
+        answer = {"index": 0, "against_state": True, "beat": "civic", "severity": 7,
+                  "why": "JDA demolished shops", "groups": [[0]],
+                  "continues_lead": True}
+        runner, _ = self._answering(answer, headline="करणी सेना प्रदर्शन में मौत")
+        items = [item("जेडीए ने बिना नोटिस 60 दुकानें तोड़ीं, व्यापारियों का आरोप",
+                      "पत्रिका", 1, url="https://ex/e5")]
+
+        chosen = runner.choose(items, new_keys={i.key for i in items})
+        self.assertIsNotNone(chosen)
+        self.assertFalse(chosen[5])
+
     def test_the_flag_is_ignored_when_there_was_no_lead_to_continue(self):
         answer = {"index": 0, "against_state": True, "beat": "state_excess", "severity": 8,
                   "why": "police water cannon killed a protester",
@@ -690,6 +704,47 @@ class PromotionalLeadBarTest(unittest.TestCase):
         self.assertIn("recheck", [name for name, _ in stub.calls])
         if chosen is not None:
             self.assertNotIn("ब्रिक्स", chosen[0].lead.title)
+
+
+class EntertainmentAndOutOfStateBarTest(unittest.TestCase):
+    """The editor picked a film stay (17 Nov) and other states' news (Gurugram,
+    Karnal, Himachal). Like government PR, they are rejected whatever it says,
+    and the run looks again."""
+
+    def pick(self, title_fragment, corpus):
+        runner = _runner()
+        slate = clustering.rank_for_slate(
+            clustering.build(corpus), ref=runner.now)[:config.MAX_CANDIDATES]
+        index = next(n for n, c in enumerate(slate)
+                     if title_fragment in c.lead.title)
+        stub = _StubEditor({
+            "editor": {"index": index, "against_state": True, "beat": "court",
+                       "severity": 7, "why": "high court order",
+                       "continues_lead": False},
+            "recheck": None,
+        })
+        stub.install(runner)
+        chosen = runner.choose(corpus, new_keys={i.key for i in corpus})
+        return stub, chosen
+
+    def test_a_film_stay_is_rejected_even_when_the_editor_picks_it(self):
+        corpus = [
+            item("राजस्थान हाईकोर्ट ने सनी देओल की सूर्या को लेकर जारी किया नोटिस, "
+                 "3 दिनों में मांगा", "एबीपी न्यूज़", 1, url="https://ex/film1"),
+            item("हाईकोर्ट का आदेश: सनी देओल की फिल्म 'सूर्या' के प्रदर्शन पर लगाई "
+                 "रोक, निर्माता को जारी किया नोटिस", "ईटीवी भारत", 1,
+                 url="https://ex/film2"),
+        ]
+        stub, chosen = self.pick("सूर्या", corpus)
+        self.assertIn("recheck", [name for name, _ in stub.calls])
+        self.assertIsNone(chosen)
+
+    def test_another_states_story_is_rejected_even_when_the_editor_picks_it(self):
+        corpus = [item("हिमाचल में पेंशनरों का सुक्खू सरकार के खिलाफ मोर्चा, डीसी "
+                       "ऑफिस के बाहर प्रदर्शन", "पत्रिका", 1, url="https://ex/hp")]
+        stub, chosen = self.pick("हिमाचल", corpus)
+        self.assertIn("recheck", [name for name, _ in stub.calls])
+        self.assertIsNone(chosen)
 
 
 class RecheckPassTest(unittest.TestCase):

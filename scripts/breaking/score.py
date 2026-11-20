@@ -135,6 +135,78 @@ _LOCAL = ("जयपुर", "राजस्थान", "jaipur", "rajasthan",
 
 _MULTIWORD = re.compile(r"\s")
 
+# Rajasthan beyond Jaipur: the district headquarters and the towns that stand
+# in for them in a dateline. Only is_out_of_state reads this, and only to clear
+# a story — a match here means "this is ours", never "this is barred" — so it
+# matches loosely (substring), and spelling variants the wire uses sit side by
+# side (भीलवाड़ा / भिलवाड़ा, भरतपुर / भर्तपुर). The scorer's _LOCAL stays as it is.
+_RAJASTHAN_PLACES = (
+    "अजमेर", "अलवर", "बांसवाड़ा", "बारां", "बाड़मेर", "भरतपुर", "भर्तपुर",
+    "भीलवाड़ा", "भिलवाड़ा", "बीकानेर", "बूंदी", "चित्तौड़", "चूरू", "दौसा",
+    "धौलपुर", "डूंगरपुर", "हनुमानगढ़", "जैसलमेर", "जालोर", "जालौर", "झालावाड़",
+    "झुंझुनू", "जोधपुर", "करौली", "कोटा", "नागौर", "पाली", "प्रतापगढ़",
+    "राजसमंद", "सवाई माधोपुर", "सीकर", "सिरोही", "गंगानगर", "टोंक", "उदयपुर",
+    "अनूपगढ़", "बालोतरा", "ब्यावर", "डीग", "डीडवाना", "कुचामन", "खैरथल",
+    "कोटपूतली", "बहरोड़", "फलोदी", "सलूंबर", "सांचौर", "गंगापुर सिटी", "केकड़ी",
+    "दूदू", "नीमकाथाना", "भिवाड़ी", "किशनगढ़", "पुष्कर", "माउंट आबू", "विराटनगर",
+    "सांगानेर", "चौमूं",
+    "ajmer", "alwar", "banswara", "baran", "barmer", "bharatpur", "bhilwara",
+    "bikaner", "bundi", "chittorgarh", "churu", "dausa", "dholpur", "dungarpur",
+    "hanumangarh", "jaisalmer", "jalore", "jhalawar", "jhunjhunu", "jodhpur",
+    "karauli", "kota", "nagaur", "pali", "pratapgarh", "rajsamand",
+    "sawai madhopur", "sikar", "sirohi", "ganganagar", "tonk", "udaipur",
+    "beawar", "balotra", "didwana", "kotputli", "behror", "phalodi", "salumber",
+    "sanchore", "bhiwadi", "kishangarh", "pushkar", "mount abu",
+)
+
+# Other states and their cities, as the wire names them. A headline that names
+# one of these and no Rajasthan place is another state's news: the Gurugram
+# civic body (16 Nov), a Karnal hospital the writer then headlined as
+# "राजस्थान स्वास्थ्य विभाग…" (17 Nov), Himachal pensioners at the Shimla
+# assembly (12-13 Nov), Delhi Police before a march (17 Oct). Matched as whole
+# words (with a Hindi/English suffix allowed), not substrings.
+_OTHER_STATES = (
+    "हरियाणा", "गुरुग्राम", "गुड़गांव", "करनाल", "फरीदाबाद", "पानीपत", "हिसार",
+    "हिमाचल", "शिमला", "दिल्ली", "पंजाब", "चंडीगढ़", "लुधियाना", "उत्तर प्रदेश",
+    "यूपी", "नोएडा", "लखनऊ", "मध्य प्रदेश", "भोपाल", "इंदौर", "गुजरात",
+    "अहमदाबाद", "बिहार", "पटना", "महाराष्ट्र", "मुंबई", "उत्तराखंड", "देहरादून",
+    "haryana", "gurugram", "gurgaon", "karnal", "faridabad", "panipat", "hisar",
+    "himachal", "shimla", "delhi", "punjab", "chandigarh", "ludhiana",
+    "uttar pradesh", "noida", "lucknow", "madhya pradesh", "bhopal", "indore",
+    "gujarat", "ahmedabad", "bihar", "patna", "maharashtra", "mumbai",
+    "uttarakhand", "dehradun",
+)
+
+# Names that contain another state without being about it. Removed before the
+# check, so a Punjab National Bank fraud in a Jaipur branch, or Delhi Road in
+# Jaipur, is not read as another state's story.
+_NOT_A_PLACE = (
+    "पंजाब नेशनल बैंक", "दिल्ली रोड", "दिल्ली बाईपास", "दिल्ली पब्लिक स्कूल",
+    "मुंबई इंडियंस", "दिल्ली कैपिटल्स", "गुजरात टाइटंस", "पंजाब किंग्स",
+    "punjab national bank", "delhi road", "delhi bypass", "delhi public school",
+    "mumbai indians", "delhi capitals", "gujarat titans", "punjab kings",
+)
+
+# Film, series and celebrity news. Such a story reaches this page as "the High
+# Court stayed a film" — a court, an order, a notice — and it led for a day on
+# 16-17 Nov: a Rajasthan High Court stay on a Sunny Deol film. A court ruling on
+# a private dispute over a film is not the state being held to account.
+_ENTERTAINMENT = (
+    "फिल्म", "फ़िल्म", "वेब सीरीज", "वेबसीरीज", "अभिनेता", "अभिनेत्री", "बॉलीवुड",
+    "सिनेमा", "ट्रेलर", "बॉक्स ऑफिस", "ओटीटी",
+    "film", "movie", "actor", "actress", "bollywood", "web series", "ott",
+    "box office", "trailer",
+)
+
+# "फिल्मी अंदाज में लूट" is a crime written up in film style, not film news.
+_FILM_STYLE = ("फिल्मी", "फ़िल्मी", "filmy", "filmi")
+
+# In a film headline "प्रदर्शन" is the screening ("के प्रदर्शन पर रोक"), not a
+# protest, so it is no evidence of accountability there. A real protest
+# against a film carries more than that word — "विरोध", "हिरासत", "लाठीचार्ज".
+_SCREENING = frozenset({"प्रदर्शन"})
+
+
 
 def _hits(text: str, terms) -> int:
     return sum(1 for term in terms if term in text)
@@ -277,6 +349,93 @@ def is_promotional(cluster: Cluster) -> bool:
     promotional = any(_hits(normalize(f"{i.title} {i.summary}"), _PROMOTIONAL)
                       for i in cluster.items)
     return promotional and cluster_beat(cluster) is None
+
+
+def _names(text: str, terms) -> bool:
+    """True when `text` names one of `terms` as a word, not inside one.
+
+    A single-word term matches a word that starts with it, which covers the
+    inflections the wire uses (फिल्मों, films, दिल्लीवासी), and a
+    multi-word term matches as a phrase. Substring matching is how "ott" would
+    match "lottery".
+    """
+    blob = f" {normalize(text)} "
+    words = blob.split()
+    for term in terms:
+        needle = normalize(term)
+        if not needle:
+            continue
+        if _MULTIWORD.search(needle):
+            if f" {needle} " in blob:
+                return True
+        elif any(word.startswith(needle) for word in words):
+            return True
+    return False
+
+
+def _rajasthan(text: str) -> bool:
+    blob = normalize(text)
+    return bool(_hits(blob, _LOCAL) or _hits(blob, [normalize(p) for p in
+                                                     _RAJASTHAN_PLACES]))
+
+
+def is_out_of_state(cluster: Cluster) -> bool:
+    """True when the story is another state's. Such a story may never lead.
+
+    Read from the headlines only. Summaries carry the outlet's own name —
+    "राजस्थान पत्रिका" — which made two days of Himachal pensioners at the
+    Shimla assembly read as local news. A story is barred only when some
+    headline names another state or its city AND no headline names a Rajasthan
+    place: "कोटा से मुंबई तक" is a Rajasthan police story, and a headline that
+    names no place at all is left to the editor.
+    """
+    titles = [i.title for i in cluster.items]
+    if not titles or any(_rajasthan(t) for t in titles):
+        return False
+    for title in titles:
+        blob = normalize(title)
+        for phrase in _NOT_A_PLACE:
+            blob = blob.replace(normalize(phrase), " ")
+        if _names(blob, _OTHER_STATES):
+            return True
+    return False
+
+
+def is_entertainment(cluster: Cluster) -> bool:
+    """True for film and celebrity news. Such a story may never lead.
+
+    Read from the headlines, like is_promotional, and as narrow: a story is
+    entertainment only when a headline is about a film or an actor AND no
+    headline carries accountability vocabulary of its own. A police
+    lathi-charge on a film set, or detentions at a protest against a film, are
+    still this page's beat.
+    """
+    titles = [i.title for i in cluster.items]
+
+    def film_news(title: str) -> bool:
+        words = [w for w in normalize(title).split()
+                 if not w.startswith(_FILM_STYLE)]
+        return _names(" ".join(words), _ENTERTAINMENT)
+
+    if not any(film_news(t) for t in titles):
+        return False
+    return not any(matched_terms(t) - _SCREENING for t in titles)
+
+
+def barred(cluster: Cluster) -> str | None:
+    """Why this story may never lead, or None when it may.
+
+    The hard bars on the lead, enforced in code whatever the editor decided:
+    the editor is asked to find the story against the state, not trusted about
+    what counts as one.
+    """
+    if is_promotional(cluster):
+        return "government PR"
+    if is_entertainment(cluster):
+        return "entertainment news"
+    if is_out_of_state(cluster):
+        return "another state's news"
+    return None
 
 
 def score_cluster(cluster: Cluster) -> int:

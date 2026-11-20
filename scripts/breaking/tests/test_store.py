@@ -274,12 +274,60 @@ class DeclaredContinuationTest(unittest.TestCase):
         return base
 
     def test_a_declared_continuation_holds_the_page(self):
+        # The case the editor's answer exists for: the story crossed into Hindi
+        # reporting, and one shared skeleton (rishwat / रिश्वत) is below what
+        # is_continuation needs to see it on its own.
+        new_words = ["रिश्वत", "तहसीलदार", "किसान"]
+        self.assertFalse(store.is_continuation(self.lead(), new_words))
         rolled, why = store.should_rollover(
             self.lead(), "drifted_id", 6, now=self.now,
-            new_words=["something", "else", "entirely"],
-            declared_continuation=True)
+            new_words=new_words, declared_continuation=True)
         self.assertFalse(rolled, why)
         self.assertIn("editor", why)
+
+    def test_a_declared_continuation_with_one_shared_word_holds(self):
+        rolled, why = store.should_rollover(
+            self.lead(), "drifted_id", 6, now=self.now,
+            new_words=["jda", "bulldozer", "shops"], declared_continuation=True)
+        self.assertFalse(rolled, why)
+
+    # The real 16 Nov case: the editor called a Rajasthan High Court stay on a
+    # Sunny Deol film a continuation of the Dholpur panchayat-violence story,
+    # and the film was published under the shooting's timeline.
+    DHOLPUR = ["अधिक", "आधा", "आरोपी", "खूनी", "गांव", "गिरफ्तार", "गोलीबारी",
+               "घटना", "घायल", "चुनाव", "तनाव", "दर्जन", "दौरान", "धौलपुर",
+               "पंचायत", "पक्षों", "पहले", "पुलिस", "प्रचार", "प्रत्याशियों",
+               "फायरिंग", "मध्य", "मौत", "युवक", "संघर्ष", "समर्थकों", "सरपंच",
+               "हिरासत"]
+    FILM = ["आदेश", "जारी", "दिनों", "देओल", "निर्माता", "नोटिस", "प्रदर्शन",
+            "फिल्म", "मांगा", "रोक", "लगाई", "लेकर", "सनी", "सूर्या", "हाईकोर्ट"]
+
+    def test_a_declared_continuation_sharing_no_word_is_not_believed(self):
+        lead = self.lead(words=self.DHOLPUR)
+        self.assertFalse(store.continuation_plausible(lead, self.FILM))
+        self.assertFalse(store.is_same_story(lead, "film01", self.FILM,
+                                             declared_continuation=True))
+        rolled, why = store.should_rollover(
+            lead, "film01", 6, now=self.now, new_words=self.FILM,
+            declared_continuation=True)
+        self.assertNotIn("editor", why)
+        self.assertTrue(rolled, why)        # the lead is past LEAD_HARD_HOURS
+
+    def test_a_disbelieved_continuation_still_faces_the_normal_rules(self):
+        # Not believing the editor does not hand the page over: a young lead
+        # holds against a different story of the same severity.
+        lead = self.lead(words=self.DHOLPUR,
+                         started_at=iso(self.now - timedelta(hours=2)))
+        rolled, why = store.should_rollover(
+            lead, "film01", 6, now=self.now, new_words=self.FILM,
+            declared_continuation=True)
+        self.assertFalse(rolled, why)
+        self.assertIn("held", why)
+
+    def test_with_no_vocabulary_to_compare_the_editor_stands(self):
+        self.assertTrue(store.continuation_plausible(self.lead(words=[]),
+                                                     self.FILM))
+        self.assertTrue(store.continuation_plausible(self.lead(), []))
 
     def test_a_declared_continuation_does_not_make_filler_sticky(self):
         # Filler yields to an accountability story no matter what the editor said

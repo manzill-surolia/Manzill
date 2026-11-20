@@ -200,13 +200,30 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `पैदल मार्च`, neither of which the table knew, scored 0 out of ~575 items and was never on the
   ballot. The score still travels to the model as a signal (`score.signals`) and is still the
   whole editorial line during a Groq outage (`pipeline._heuristic`), but it no longer gatekeeps.
-- **Two things about the lead are enforced in code regardless of the model's answer**:
-  `score.is_promotional` rejects government self-promotion (a meeting, summit, MoU, delegation
-  or inauguration with no accountability vocabulary of its own), and `prompts.valid_editor_answer`
-  rejects a malformed editor response so it cannot be read as a considered "nothing qualifies".
-  Groq refuses `response_format: json_schema` for some models and the client then retries
-  unconstrained; without that check, one 400 on a parameter is indistinguishable from an
-  editorial verdict.
+- **Some things about the lead are enforced in code regardless of the model's answer**:
+  - **`score.barred`** names why a story may never lead. It is applied to the editor's pick, to
+    every shortlist fallback and to the outage heuristic, and a barred pick counts as a decline,
+    so the recheck runs. All three bars read headlines and are narrow:
+    - `is_promotional`: government self-promotion (a meeting, summit, MoU, delegation or
+      inauguration with no accountability vocabulary of its own).
+    - `is_entertainment`: film, series and celebrity news with no accountability vocabulary
+      of its own. A Rajasthan High Court stay on a Sunny Deol film led on 16–17 Nov. In a film
+      headline `प्रदर्शन` is the screening, so it doesn't count; a lathi-charge on a film set
+      does.
+    - `is_out_of_state`: a headline names another state or its city (`_OTHER_STATES`) and no
+      headline names a Rajasthan place (`_LOCAL` + `_RAJASTHAN_PLACES`, the districts). Gurugram,
+      Karnal, Himachal and Delhi Police stories all led before this bar existed. It reads
+      headlines, not summaries, because summaries carry outlet names like "राजस्थान पत्रिका".
+  - **The editor's `continues_lead` is believed only when the content allows it**
+    (`store.continuation_plausible`). A same-script candidate sharing no word with the running
+    story's vocabulary is a different story. The cross-script case, which is why the flag
+    exists, is compared by phonetic skeleton. On 16 Nov the flag put the film stay under the
+    Dholpur shooting's timeline, and the trend check read the film's "कोर्ट, नोटिस" as the
+    shooting's new developments.
+  - **`prompts.valid_editor_answer`** rejects a malformed editor response so it cannot be read
+    as a considered "nothing qualifies". Groq refuses `response_format: json_schema` for some
+    models and the client then retries unconstrained; without that check, one 400 on a
+    parameter is indistinguishable from an editorial verdict.
 - **Whether the running story keeps the page is a trending = yes / no verdict, made by the AI
   with tools** (`trendingnewscheck.decide`). The instruction, which the orchestrator prompt
   carries verbatim in spirit:

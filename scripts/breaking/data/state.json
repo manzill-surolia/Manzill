@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-21T01:27:32.038825+00:00",
-  "feed_hash": "4020eb4c3d193bb3",
+  "checked_at": "2026-11-21T02:48:59.941039+00:00",
+  "feed_hash": "c628efb2649bb05b",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 715,
+      "ok": 716,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 769,
+      "ok": 770,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 769,
+      "ok": 770,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 7,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 769,
+      "ok": 770,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 10,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1019,
+      "ok": 1020,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 715,
+      "ok": 716,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 711,
+      "ok": 712,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 715,
+      "ok": 716,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-21T01:27:32.039213+00:00",
+      "last_ok": "2026-11-21T02:48:59.941679+00:00",
       "note": "",
-      "ok": 1020,
+      "ok": 1021,
       "streak": 0
     },
     "zee-raj": {
@@ -283,109 +283,204 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-21T01:27:32.038825+00:00",
+  "generated_at": "2026-11-21T02:48:59.941039+00:00",
   "last_snapshot_date": "2026-11-20",
   "lead": {
     "accountability_questions": [
-      "नगर निगम ने अतिक्रमण स्थल पर समान मानदंडों के तहत कार्रवाई क्यों नहीं की?",
-      "कैसे सुनिश्चित किया जाएगा कि भविष्य में वसूली की राशि और जब्त सामान की संख्या में पारदर्शिता रहे?",
-      "क्या नगर निगम ने इस कार्रवाई के लिए कोई आधिकारिक रिपोर्ट या स्पष्टीकरण जारी किया है?"
+      "राज्य सरकार को एसीबी की 64 विला‑कॉटेज जांच में किन दस्तावेज़ों की आपूर्ति करनी होगी?",
+      "हाईकोर्ट ने शिखर अग्रवाल को interim relief न देने के पीछे कौन‑से कानूनी मानदंड बताए?",
+      "एसीबी ने विला खरीद के लेन‑देन में संभावित हितसंबंधों की पहचान कैसे की?",
+      "क्या राज्य सरकार ने एसीबी को आवश्यक सहयोग देने में कोई देरी की है?"
     ],
     "against_state": true,
-    "analysis": "जयपुर नगर निगम ने अस्थाई अतिक्रमण वाले क्षेत्रों में 4 कैंटर सामान जब्त कर 4,000 रुपये कैरिंग चार्ज वसूला, जैसा कि Khaskhabar.com (20 नवंबर 2026) ने बताया। इस कार्रवाई को पहले Pratahkal (19 नवंबर 2026) ने 1,000 रुपये वसूले के रूप में रिपोर्ट किया था, जबकि Khaskhabar.com (18 नवंबर 2026) ने 6 कैंटर सामान और 4,000 रुपये चार्ज की सूचना दी। विभिन्न रिपोर्टों में वसूली की राशि और जब्त सामान की संख्या में अंतर है, जिससे स्पष्ट नहीं हो पा रहा कि वास्तविक आंकड़े क्या हैं। अब तक कोई आधिकारिक स्पष्टीकरण नहीं मिला, और यह सवाल बना है कि क्या नगर निगम ने समान मानदंडों के तहत सभी अतिक्रमण स्थल पर समान कार्रवाई की।",
-    "beat": "police fraud",
+    "analysis": "राजस्थान उच्च न्यायालय ने 20 नवंबर को आईएएस शिखर अग्रवाल के विरुद्ध एंटी‑कोरप्शन ब्यूरो (एसीबी) की जांच को रोकने की याचिका को अस्वीकार कर दिया। अदालत ने interim relief नहीं दी, जिससे एजेंसी को 64 विला‑कॉटेज खरीद के मामले में पूरी जांच जारी रखने की अनुमति मिली। एजेंसी के अनुसार इन विला‑कॉटेज का लेन‑देन गॉयल फैशन प्रा. लि. से हुआ, जिसमें 24 विला प्रत्येक Rs 11 लाख में खरीदे गये। शिखर अग्रवाल ने अपने परिवार को गलत आरोपों से बचाने की कोशिश की, पर कोर्ट ने राज्य सरकार को तीन हफ्ते में जवाब देने का आदेश दिया, रिपोर्ट के मुताबिक। अब जांच का दायरा विस्तारित है, जबकि हाईकोर्ट ने सरकार से जवाब माँगा है।",
+    "beat": "oversight",
     "developments": [
       {
-        "at": "2026-11-20T13:23:00+00:00",
-        "date_label": "20 नवंबर, शाम 6:53 बजे",
-        "key": "9653ed77e6ad",
+        "at": "2026-11-20T07:11:06+00:00",
+        "date_label": "20 नवंबर, दोपहर 12:41 बजे",
+        "key": "5015dae5c32c",
         "source_hi": "",
-        "text": "नगर निगम ने अतिरिक्त 4 कैंटर सामान जब्त किया और 4,000 रुपये कैरिंग चार्ज वसूले, जैसा कि खसखबर रिपोर्ट में उल्लेख है।"
+        "text": "राजस्थान हाईकोर्ट ने शिखर अग्रवाल की याचिका खारिज कर दी, एसीबी जांच जारी रहने की अनुमति दी"
       },
       {
-        "at": "2026-11-19T13:50:06+00:00",
-        "date_label": "19 नवंबर, शाम 7:20 बजे",
-        "key": "3f591e14ef4e",
+        "at": "2026-11-19T12:09:44+00:00",
+        "date_label": "19 नवंबर, शाम 5:39 बजे",
+        "key": "0764d47b18e2",
         "source_hi": "",
-        "text": "नगर निगम ने 4 कैंटर सामान जब्त किया और 1,000 रुपये वसूले, जैसा कि प्रातःकाल रिपोर्ट में बताया गया।"
+        "text": "एसीबी ने शिखर अग्रवाल के विरुद्ध 64 विला खरीद के आरोपों पर जांच शुरू की"
+      },
+      {
+        "at": "2026-11-19T12:04:11+00:00",
+        "date_label": "19 नवंबर, शाम 5:34 बजे",
+        "key": "39d164faa916",
+        "source_hi": "",
+        "text": "हाईकोर्ट ने राज्य सरकार से एसीबी जांच की मंजूरी को चुनौती देने के जवाब की मांग की"
       }
     ],
     "general": false,
-    "headline": "नगर निगम ने अस्थाई अतिक्रमण पर कार्रवाई की, 4 कैंटर सामान जब्त और 4,000 रुपये कैरिंग चार्ज वसूले",
-    "id": "ef98b1c73b57",
+    "headline": "राजस्थान हाईकोर्ट ने शिखर अग्रवाल को एसीबी जांच से बचाव की याचिका खारिज कर दी",
+    "id": "1eddcf6945f5",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          7
         ],
-        "text": "नगर निगम ने 4 कैंटर सामान जब्त किया और 4,000 रुपये कैरिंग चार्ज वसूला"
+        "text": "एसीबी ने 64 विला‑कॉटेज की खरीद पर एफआईआर दर्ज की"
       },
       {
         "evidence_ids": [
-          2
+          9
         ],
-        "text": "पहले दिन (18 नवंबर) में 6 कैंटर सामान जब्त और 4,000 रुपये चार्ज किए गए"
+        "text": "राज्य सरकार को तीन हफ्ते में हाईकोर्ट को जवाब देना होगा"
       },
       {
         "evidence_ids": [
-          0,
-          1,
-          2
+          3
         ],
-        "text": "सभी रिपोर्टों में समय क्रम 18‑20 नवंबर 2026 के बीच है"
+        "text": "जांच में पता चला कि 24 विला प्रत्येक ₹11 लाख में खरीदे गए थे।"
       }
     ],
-    "newest_evidence_at": "2026-11-20T13:23:00+00:00",
+    "newest_evidence_at": "2026-11-20T07:11:06+00:00",
     "severity": 6,
     "sources": [
       {
         "outlet": "",
         "summary": "",
-        "title": "जयपुर में अस्थाई अतिक्रमण के खिलाफ नगर निगम की कार्रवाई, 4 कैंटर सामान जब्त, 4 हजार रुपये कैरिंग चार्ज वसूला",
-        "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxNeERlUGh5d3NEemo3NXktUGJyS3JDSk83UXQwcVE2RjNySHc1aTU3NlBUM3dxT3BVRVBsdVpCLVVJR29fclNOYnUzODhJNDlkT1NPQTZrbzVQY185RnRVYk1jd0RlZmM4N1ZoTWF5MlF5NVFEbXFyamhjekVfT0NlbGZCUTVGN1BDWDZnbTdDUnBaeE1oajROUDFEX2k1T3VxY211aUNLUTRNSG81Z0RwVjFPZjI3NDhfSHlxQzNJcGllajlYSkNGZ19Vb01JUUViT3N3VThnbGJyY0RSUWI1QXkwbjVob3V6UGJKNVJGM0lXSmZyam85MVBqb1JONVp6RjRFTWRCNmRBTzlRMzhzdnh5QjVWQWZTRVJocllQNjZiclNxZnN4SWE4SGoxRklaYzlwU3JDVjdZZUgzWnVKTGJKbnVIZFE?oc=5",
-        "when": "20 नवंबर, शाम 6:53 बजे"
+        "title": "हाईकोर्ट ने शिखर अग्रवाल को एसीबी जांच से बचाव की याचिका खारिज कर दी, जांच जारी रहने की अनुमति दी।",
+        "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQd3hQMWtjMml4akZPQXFocVd0Z2txM2ZkdTFZQlpobnpCYVVUZ1hSblFQUWxGckg4TGVOODVOUW1GNURoVjFMVXBoeHpHbDdJX0ZZUjJHVnJYOEFkbG94cGt6blJ4ZnpEVzdlWnFQdEwyRTZSWmM5LV90d0tNNkFDRG5JSURmQkpJQllTSlBnZGlZTUtKSjRHRlhJWHNWQlV1bFZVQTlndGdpQ3F1U0ZMOWszWWstSFJpeFNyLW5LMFNHWW13M2pIOE9DMy1nV2lwQnVQZ2NFQU13eTNPNUxETkR6aHdnbERJd1FiTlRMa1lPdkQ5TFlXZEM2M2NVRVZWdVFFWFA3V2VmalBPMDgxSUhB?oc=5",
+        "when": "20 नवंबर, दोपहर 12:41 बजे"
       },
       {
         "outlet": "",
         "summary": "",
-        "title": "जयपुर में अतिक्रमण पर नगर निगम की बड़ी कार्रवाई, 4 केन्टर सामान जब्त, 1 हजार रुपये वसूले",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNR0ptcUREYk8wY0NTYWNjNzJ0aGpXcW45U2daR1B0aHRmTDRNUksyVTRXMnZYSldINzZZMzkxTUxnY1NIYjM2ZlZXSzVzQTZCZm9rMWJWdm05b1hrSG1aU0hyMGN2bnY0UXRweHZTeG8yc0wxMy01VWdWUjlkbTJoRkFadVJlUmljWGJKckt4eGRubm5lTHpQR0Y4ZTlNVmYtMXZFdHQ1WHnSAa4BQVVfeXFMTVJzQ3FMX0tFUTdCMXhIWHdSVzRKVWFWdnZFZ014cldVQlhRYjdBeDFyX3ozcXFCbnpPUDgwSnRTZlUwRHN0LWh0bExGazl2VjRCSjJfVXVacG5GX0J1OTM1ZXYzZHRZdy1Eamhxc0paMi1GOW1TVlRHV1VhYkkwZUhDWEVTczlibDJhNDkzdlhaTm9mQld4Qy1LY0ZvaHIwV3R0UzlsWWN6QzJ1YmdR?oc=5",
-        "when": "19 नवंबर, शाम 7:20 बजे"
+        "title": "एसीबी ने शिखर अग्रवाल के विरुद्ध 64 विला खरीद के आरोपों पर एफआईआर दर्ज की।",
+        "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNX2RxekFsNEpkeFo3SUU2NTZ6RHVjVmFtU0xoZE1zVHBpRFIyMk9ONENhWGZPWUMyMk94SkxvWU9pTG5EbWY4YldNMk5hYlpzMWVsWGpzRG5UU3V0VE9pYkNSTlpuY0dXaXFEN0Y2S2tBVjlWUVlkUmt3dUhQdndyTGVBWVJGR0xhNEk2ZUEzeFFfYVVsOU5rOWxWWWhUVkpZYlk3MjlpY2sxYXFEWmRTc1lmTFJpdms1MGJNd3d2ZHBKdWFIQ0JpUVBqRkJsYjFoc0VmOWx1alpFVGpUMHRUTE1xSUpXeGxJQ3VZakhNdmdzS2pY0gH6AUFVX3lxTE1FMlJZR3dUOUhmcTFaY3U0dk1IVktId3N5Q0pldnVCNzhGUzIydFNnelAzbndyRXNWYzFrM21ISWlKZHpZLUxkWWtBeEJ3SW90NWU1MjVzS0tKZ1ZOR2U5RE5rbXpqN2Jtd2FvdXg1ZUlFLTZQQnRyd2RDRmxldUFQcEFYSTU3dE5OZ0lESmFLNUY0d1dWSHlCcFlIS2JOblRGT1lUQkpkNmFjbFREUmMybEM5MS1CUE1VS0s2WjRWdy0yODQwT2loSzB1QTI3dTlmOFhfc0tpWDBxb0pTZE9jV3dsVEVVVWl1TFlINGp4WHhYS0ttOU1nQ0E?oc=5",
+        "when": "19 नवंबर, शाम 5:39 बजे"
       },
       {
         "outlet": "",
-        "summary": "",
-        "title": "जयपुर नगर निगम की कार्रवाई, 6 कैंटर सामान जब्त, मौके पर वसूला 4 हजार रुपए कैरिंग चार्ज",
-        "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNaG04Vm5iV1R5dG9RbDhMcmtaNVVUU3gwTGtVYjJrT043X2N5VklpZXB4TnppazUtQ05rZGVkMWxfTTBveXIzX1c3ZVBYT0NpbW02NDRrR2xNUko4SEh5Y1ZKZEtzWERKd2stZEY1b1M4S2xENWRGaTBaNXhPX1c3RHNnUjdnR2VpYTgxaGZkZHpMSDdSLUNzLW9pWnJiUVNPM2ZOMVo1Z3J0aVlaT0t6Yl9NdnhFQnVuRXNrc0pOR1JXUEhGZmZ4V0FaMU1iWEFYU3BVQmRSaUxlOXAwMjdhU21wMG5QVDJTVWhzaGhuSGRpUjJscGpDOE9qSkR0YkFEOF9YeGlfYzByNmtGOWduYVBUelhWWC1lbGc?oc=5",
-        "when": "18 नवंबर, शाम 7:51 बजे"
+        "summary": "हाईकोर्ट ने राज्य सरकार से एसीबी जांच की मंजूरी को चुनौती देने के जवाब की मांग की।",
+        "title": "आईएएस अधिकारी शिखर अग्रवाल के खिलाफ एसीबी जांच की मंजूरी को चुनौती, राजस्थान हाईकोर्ट ने राज्य सरकार से मांगा जवाब",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQ2xLWkc0VW9Mb011LXQwRTloYWd2RFYwOF9sRDdxR3RGdGRLRzRBNDhyd1l2T3FNT0VFdjhfZXRFRktLWlpEWkZmU3d2WjVqdVNwMTFuMUloVFZjWTQwX3pqWTk5NHRESzF2VGVmOE1VS0ZvMVREOGpBMC1ITFRxeA?oc=5",
+        "when": "19 नवंबर, शाम 5:34 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "हाईकोर्ट ने राज्य सरकार को तीन हफ्ते में जवाब देने का आदेश दिया।",
+        "title": "आईएएस शिखर अग्रवाल को हाईकोर्ट से नहीं मिली राहत, सरकार को 3 सप्ताह में देना होगा जवाब",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTDRsX0N6RnQ2LWw1TmctUUVKWHVZVng4b2hYOTB4MVBWRkJMb1FGWTFTZnp6aHhKVzR2aXp5SGZ2WUFKcU1oYjBmRlFZR28wcUM3UUlQa1BiLU4zRGtpWjVqczJSZjRzcjg0NVc3Y2xFMjRSY3FzQWVqYVNfSjlHQ1AwWmN1NEgzWU5GU1lPZ0pHQko4VWl4VFg4Szl5amNWb0U4eThkVnB0RHlieEZlV1JPTEFPbVVtUDZHbg?oc=5",
+        "when": "19 नवंबर, शाम 5:03 बजे"
       }
     ],
-    "started_at": "2026-11-21T01:27:32.038825+00:00",
-    "what_next": "आगामी दिनों में नगर निगम की आधिकारिक रिपोर्ट या प्रेस विज्ञप्ति पर नज़र रखें, जिससे वसूली और जब्ती के वास्तविक आंकड़े स्पष्ट हो सकें।",
+    "started_at": "2026-11-21T02:48:59.941039+00:00",
+    "what_next": "अगले तीन हफ्तों में राज्य सरकार को हाईकोर्ट को विस्तृत जवाब देना होगा; उसके बाद एसीबी की आगे की जांच रिपोर्ट की प्रतीक्षा रहेगी।",
     "words": [
-      "अतिक्रमण",
-      "अस्थाई",
-      "कार्रवाई",
-      "केन्टर",
-      "कैंटर",
-      "कैरिंग",
+      "acb",
+      "acquired",
+      "against",
+      "agarwal",
+      "agrawal",
+      "alleged",
+      "ananta",
+      "anti",
+      "before",
+      "bought",
+      "bureau",
+      "case",
+      "corruption",
+      "court",
+      "delhi",
+      "denied",
+      "denies",
+      "each",
+      "family",
+      "fir",
+      "high",
+      "ias",
+      "inquiry",
+      "interim",
+      "investigation",
+      "ips",
+      "lakh",
+      "officer",
+      "probe",
+      "protection",
+      "purchases",
+      "registers",
+      "relief",
+      "resorts",
+      "reveals",
+      "senior",
+      "shikhar",
+      "them",
+      "thorough",
+      "villa",
+      "villas",
+      "weeks",
+      "अगली",
+      "अग्रवाल",
+      "अधिकारी",
+      "आईएएस",
+      "इनकार",
+      "उच्च",
+      "एसीबी",
+      "करना",
+      "कॉटेज",
+      "खरीद",
+      "खरीदकर",
       "खिलाफ",
-      "चार्ज",
-      "जब्त",
-      "नगर",
-      "निगम",
-      "बड़ी",
-      "मौके",
-      "रुपए",
-      "रुपये",
-      "वसूला",
-      "वसूले",
-      "सामान",
-      "हजार"
+      "चुके",
+      "चुनौती",
+      "जवाब",
+      "जांच",
+      "जारी",
+      "जेल",
+      "झटका",
+      "तत्काल",
+      "तीन",
+      "तैयारी",
+      "दर्ज",
+      "दिसंबर",
+      "देना",
+      "देने",
+      "नाम",
+      "न्यायालय",
+      "पत्नी",
+      "पूछताछ",
+      "पेश",
+      "प्रशाखा",
+      "बढ़ीं",
+      "मंजूरी",
+      "मांगा",
+      "माथुर",
+      "मामला",
+      "मामले",
+      "मिली",
+      "मुश्किलें",
+      "याचिका",
+      "रहेगी",
+      "राज्य",
+      "राहत",
+      "रोक",
+      "लगाने",
+      "लीज",
+      "वरिष्ठ",
+      "विला",
+      "शिकंजा",
+      "शिखर",
+      "सप्ताह",
+      "सरकार",
+      "सुनवाई",
+      "सुबोध",
+      "हफ्ते",
+      "हाईकोर्ट",
+      "होगा",
+      "होगी"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-21T01:27:32.038825+00:00",
+    "fetched_at": "2026-11-21T02:48:59.941039+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -403,28 +498,75 @@
   "other_stories": [
     {
       "outlet": "",
-      "summary": "",
+      "summary": "पंचायत चुनाव में भाजपा का प्रदर्शन गिरा, केवल एक सीट जीत पाई।",
       "title": "राज्यवर्धन सिंह राठौड़ के इलाके में भाजपा का कमजोर प्रदर्शन, पंचायत चुनाव में 15 में से सिर्फ एक सीट जीती",
       "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE40bDRUV0pZbmtEdkJFX3NUR29LRFNMM0ZvNDVlemVFWm5qa0F6U3NaVVg3RUdJdTNlNllfd0FTZmdUWlVvenp3?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "",
-      "title": "जिला परिषद; कांग्रेस ने 55 में से 41 सीटें जीतीं, भाजपा को सिर्फ 12, दो के परिणाम रुके",
-      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNazNEcEo5NkhyclpnQll0andiR0Rfd0FmYXYwV1J3bVpZbGM5VFhwTEtoRWlzNS10UkRDX2dlR3I1TWhPWTFZaW1BNHNidU00Y3JCdFZDSUV5MVo3NVU2V0tvYmJYS3dPNktlREVkRkpYLVljMDl0X1g0djNLcjdCSEtGNWxOQzV4SVdpTzUwaEd2dkF2cFF5NnFPaHZGNU0tc2VQbUZDY0x1dE1mWHFoa1UxUVdFQ1RjZmxDU1EtYTlKZlVqa2VFVEg4Qzc2X0c3alVBcXEwaW8taHJ2emdmcnhCU0p0bGxqeDFnY9IB8gFBVV95cUxQTGRxV2FvOS1mTVo1QlF5eVo5c1d6dHFTa2tFVEN1XzdpT1RXdTRGRlN1eTl3NmlnQ0dMaU9UaU0tRVlURjRDOF9ZVU1Cd2xZRlAtaXY1VDk2R2dSc1FnQndleGIyQzZNV19vZ1hSSzR0S2hIazdhWDl4Q2hZZ3dCeTl0LXRSMGhMZUYxNFc2Y2tEMmxZVE1tTHZwdXpoSWRnSzZwUVJfWThaNHJVa1pSUk0wVjdCMDd6d3RNM3pGckxzd1FLek1OMW81WWZ6blAtUEJTSEhkdTlScHNTYWJkQ1NJNmtKSXlydlN6cUZzLWUyZw?oc=5",
+      "summary": "सुप्रीम कोर्ट ने 337 असिस्टेंट प्रोफेसरों की भर्ती को मंजूरी दी, 7 दिन में जॉइनिंग होगी।",
+      "title": "337 असिस्टेंट प्रोफेसरों की भर्ती पर सुप्रीम कोर्ट की मुहर; 7 दिन में जॉइनिंग",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNM2ppb0Fnckl2U3FtYklXNnMycjBhYUNQS2ZRZkxSYkdqOE4yZ2g5RVZBS2RIU1lSYVA0SjU5UC11OGwyU0xWQmlWbnc1MW45MlFINDVLZnAtSFQteVg2LXVPVlBSMjhpQWtRdWhCZjYtXzZSWkc0MjZ6RUJ5SEVPWVROX0t3MG9kUjM4SUk5ajhsMmdNN2xIMjlwazQ2M092b0FkLWZPenhmQll2dkxoeG53OWQzRi0za1FnY2c5bXdXaUFwRTJaeXRIVGpGbS1faGpuSXBqRnhOcGNtUlFkd3M5WnI2bEozZzJZ0gHwAUFVX3lxTE0yVGh1SWZFOEhXZUh4WmtGY0NjSlFteWJ0UnRDQmhvSzBCNmVNZTRsUW12TFNXdUlFZTRGTFZLbXJCSVgwRURSVzBrLUlhRmtVUWNLYzVUdEpZZ1dGZHBkb1ZhdHlrcGpBSDYzNjhaa1ZGSEdNNEt6eUJhX3cyM0dzQkNheDN1MmNjYUJsaHVXTEpHRGplOXhkb3kwclZnWkRDV0IwelZrVVd3VXdFQjdsM2dmR2ZabWpoSS12aDZPOS00VUlubWVTZE5qNjBrdFpYWFliVU9ZRXlQd1h6Y0ZlVzloNWJDRC10WW5pZnh6Qg?oc=5",
       "when": ""
     },
     {
-      "outlet": "दैनिक भास्कर",
+      "outlet": "",
       "summary": "",
-      "title": "337 असिस्टेंट प्रोफेसरों की भर्ती पर सुप्रीम कोर्ट की मुहर; 7 दिन में जॉइनिंग",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNM2ppb0Fnckl2U3FtYklXNnMycjBhYUNQS2ZRZkxSYkdqOE4yZ2g5RVZBS2RIU1lSYVA0SjU5UC11OGwyU0xWQmlWbnc1MW45MlFINDVLZnAtSFQteVg2LXVPVlBSMjhpQWtRdWhCZjYtXzZSWkc0MjZ6RUJ5SEVPWVROX0t3MG9kUjM4SUk5ajhsMmdNN2xIMjlwazQ2M092b0FkLWZPenhmQll2dkxoeG53OWQzRi0za1FnY2c5bXdXaUFwRTJaeXRIVGpGbS1faGpuSXBqRnhOcGNtUlFkd3M5WnI2bEozZzJZ0gHwAUFVX3lxTE0yVGh1SWZFOEhXZUh4WmtGY0NjSlFteWJ0UnRDQmhvSzBCNmVNZTRsUW12TFNXdUlFZTRGTFZLbXJCSVgwRURSVzBrLUlhRmtVUWNLYzVUdEpZZ1dGZHBkb1ZhdHlrcGpBSDYzNjhaa1ZGSEdNNEt6eUJhX3cyM0dzQkNheDN1MmNjYUJsaHVXTEpHRGplOXhkb3kwclZnWkRDV0IwelZrVVd3VXdFQjdsM2dmR2ZabWpoSS12aDZPOS00VUlubWVTZE5qNjBrdFpYWFliVU9ZRXlQd1h6Y0ZlVzloNWJDRC10WW5pZnh6Qg?oc=5",
+      "title": "मुख्यमंत्री ने विदेश दौरा स्थगित कर विधानसभा सत्र की तैयारियों पर ध्यान दिया।",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdWs0TGVpcDZkSE5IRmp3cUc2THprbHF6RlNzV09GVlRsYWVhc2xoZ3RfWWxFa1Z4ZTRsT3hmeWxQZnpCUmhuQzhEVi1FMmlwcW1Jcml4cC1GUjJIQjJWd1NLb05EZk52ZnAxYWQzVnFqcTVPeHJFc3VMTWtzcTFYNV9fcVROT3BaU3MyeEFzdjNiSlJSMjR6NW1ZY1llRUI2MzRKMWYwbm8?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "पंचायत चुनाव के परिणामों ने प्रदेश के दिग्गज नेताओं की पकड़ को उजागर किया।",
+      "url": "https://www.patrika.com/jaipur-news/rajasthan-panchayat-election-result-bhajan-lal-vasundhara-gehlot-pilot-21071981",
+      "when": ""
+    },
+    {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "पंचायत चुनाव में कांग्रेस की जीत के कारणों का विश्लेषण।",
+      "url": "https://www.patrika.com/jaipur-news/rajasthan-panchayat-election-bjp-defeat-congress-victory-reasons-political-impact-2026-21071944",
+      "when": ""
+    },
+    {
+      "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
+      "summary": "कांग्रेस ने जिला परिषद और पंचायत समितियों में भाजपा से बड़े अंतर से जीत हासिल की।",
+      "title": "राजस्थान पंचायत चुनाव: कांग्रेस को जिला परिषद में भाजपा से 14 लाख और पंचायत समितियों में 13.30 लाख ज्यादा वोट",
+      "url": "https://www.amarujala.com/rajasthan/jaipur/congress-gets-nearly-14-lakh-more-votes-than-bjp-in-rajasthan-zila-parishad-elections-2026-11-21",
       "when": ""
     }
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-21T02:48:59.941039+00:00",
+      "calls": 4,
+      "lead": "राजस्थान हाईकोर्ट ने शिखर अग्रवाल को एसीबी जांच से बचाव की याचिका खारिज कर दी",
+      "lead_id": "1eddcf6945f5",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “शिखर अग्रवाल ने अपने परिवार को गलत आरोपों से बचाने की कोशिश की, पर कोर्ट ने राज्य सरकार को तीन हफ्ते में जवाब देने का…”",
+          "sentence": "शिखर अग्रवाल ने अपने परिवार को गलत आरोपों से बचाने की कोशिश की, पर कोर्ट ने राज्य सरकार को तीन हफ्ते में जवाब देने का आदेश दिया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 171,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 1.4,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "Rajasthan High Court denies interim relief to IAS officer Shikhar Agrawal in ACB probe…"
+      ]
+    },
     {
       "at": "2026-11-21T01:27:32.038825+00:00",
       "calls": 8,
@@ -1552,32 +1694,6 @@
       "tried": [
         "Gorakhpur News: मोर्चा के चेहरों के भरोसे विधानसभा में बेहतर प्रदर्शन की कोशिश"
       ]
-    },
-    {
-      "at": "2026-11-13T23:51:19.388441+00:00",
-      "calls": 4,
-      "lead": "राज्य सड़क सुरक्षा विभाग की लापरवाही से रोडवेज बस टक्कर में दो मौतें, जवाबदेही पर सवाल",
-      "lead_id": "022fdc852b18",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "only 2 sourced facts survived",
-          "sentence": "",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 177,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 1.3,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "रोडवेज बस की टक्कर, दूसरे बाइक सवार की भी मौत: जयपुर ले जाते समय तोड़ा दम…"
-      ]
     }
   ],
   "schema": 1,
@@ -1596,6 +1712,7 @@
     "019f9ed356af": "2026-11-18T13:54:06.197701+00:00",
     "01e2a7fdd584": "2026-11-20T13:34:38.964957+00:00",
     "01ebb8a31aa8": "2026-11-18T21:53:36.299739+00:00",
+    "021cbc4095cb": "2026-11-21T02:48:59.941039+00:00",
     "0223f6fbb0cf": "2026-11-14T06:59:35.923494+00:00",
     "022534c5312a": "2026-11-17T13:14:51.945382+00:00",
     "023341219b4b": "2026-11-18T04:14:36.052298+00:00",
@@ -1795,6 +1912,7 @@
     "155e7cc33a94": "2026-11-15T09:16:21.240199+00:00",
     "15ae5f4abf96": "2026-11-16T12:01:21.338448+00:00",
     "15b7f84600c8": "2026-11-17T14:52:58.253057+00:00",
+    "15c0d7d63b62": "2026-11-21T02:48:59.941039+00:00",
     "15c1896ca1bf": "2026-11-16T20:23:41.672593+00:00",
     "15e173c72906": "2026-11-16T12:01:21.338448+00:00",
     "16092c2b58cb": "2026-11-14T03:09:20.262146+00:00",
@@ -2009,6 +2127,7 @@
     "27b36b046ecc": "2026-11-19T12:56:56.779980+00:00",
     "27cad930353b": "2026-11-16T09:33:21.038959+00:00",
     "27ce18f622bf": "2026-11-20T03:07:02.068808+00:00",
+    "282065b3a976": "2026-11-21T02:48:59.941039+00:00",
     "2835877a11d8": "2026-11-19T12:56:56.779980+00:00",
     "283a81c575f5": "2026-11-20T11:27:18.834878+00:00",
     "284bc0b6d83b": "2026-11-19T12:56:56.779980+00:00",
@@ -2103,6 +2222,7 @@
     "2f71b5d4c7be": "2026-11-21T01:27:32.038825+00:00",
     "2f7340db2c35": "2026-11-19T03:19:27.825651+00:00",
     "2f79b6bffc1b": "2026-11-18T21:53:36.299739+00:00",
+    "2f7d99bfc8b2": "2026-11-21T02:48:59.941039+00:00",
     "2f8bc14525ca": "2026-11-18T04:14:36.052298+00:00",
     "2fad7c7ecf91": "2026-11-21T01:27:32.038825+00:00",
     "2faec3bd881c": "2026-11-15T17:03:10.073705+00:00",
@@ -2131,6 +2251,7 @@
     "3114dd14857e": "2026-11-20T20:05:44.022797+00:00",
     "31181ff21e22": "2026-11-14T03:09:20.262146+00:00",
     "3121f784b423": "2026-11-16T20:23:41.672593+00:00",
+    "312507cf4795": "2026-11-21T02:48:59.941039+00:00",
     "31347ea23012": "2026-11-15T09:16:21.240199+00:00",
     "315191bd973e": "2026-11-19T21:27:18.405017+00:00",
     "31568ff9582f": "2026-11-19T13:52:48.977753+00:00",
@@ -2206,6 +2327,7 @@
     "370a8070caae": "2026-11-21T01:27:32.038825+00:00",
     "3710b1cba0de": "2026-11-20T11:27:18.834878+00:00",
     "372a7013ad77": "2026-11-17T13:14:51.945382+00:00",
+    "374e7cc5f245": "2026-11-21T02:48:59.941039+00:00",
     "37556fbb6a87": "2026-11-15T09:16:21.240199+00:00",
     "376714b0af11": "2026-11-17T13:14:51.945382+00:00",
     "3776be3b9ec2": "2026-11-19T21:27:18.405017+00:00",
@@ -2361,6 +2483,7 @@
     "436a975f3cac": "2026-11-19T21:27:18.405017+00:00",
     "437952b8af0d": "2026-11-14T14:29:24.188967+00:00",
     "438508bc600d": "2026-11-14T17:02:01.743340+00:00",
+    "438c05100045": "2026-11-21T02:48:59.941039+00:00",
     "43962179105f": "2026-11-14T03:09:20.262146+00:00",
     "43d3de92760b": "2026-11-20T13:34:38.964957+00:00",
     "43f42b719c4b": "2026-11-20T20:05:44.022797+00:00",
@@ -2404,6 +2527,7 @@
     "4750998fcf7c": "2026-11-19T21:27:18.405017+00:00",
     "47748f04fabf": "2026-11-17T13:14:51.945382+00:00",
     "478dcbed406a": "2026-11-16T20:23:41.672593+00:00",
+    "47d4a9edbf93": "2026-11-21T02:48:59.941039+00:00",
     "47d626ee931d": "2026-11-18T14:31:59.841416+00:00",
     "47ef66f7ccd5": "2026-11-19T13:52:48.977753+00:00",
     "48120523d7db": "2026-11-18T14:31:59.841416+00:00",
@@ -2452,6 +2576,7 @@
     "4ac0a614305d": "2026-11-16T01:58:45.108388+00:00",
     "4aca750a6855": "2026-11-19T22:25:54.189578+00:00",
     "4ad5cdd51f4c": "2026-11-17T13:14:51.945382+00:00",
+    "4af0db50c6c9": "2026-11-21T02:48:59.941039+00:00",
     "4b076dd2a1db": "2026-11-20T20:05:44.022797+00:00",
     "4b0c88a19694": "2026-11-21T01:27:32.038825+00:00",
     "4b0fb684a0ad": "2026-11-14T17:02:01.743340+00:00",
@@ -2653,6 +2778,7 @@
     "5c16ce2d8416": "2026-11-16T12:01:21.338448+00:00",
     "5c7157810cdc": "2026-11-17T03:46:57.565200+00:00",
     "5c8b520791c2": "2026-11-19T21:27:18.405017+00:00",
+    "5c8f8ddbf3d6": "2026-11-21T02:48:59.941039+00:00",
     "5cbf46bba32a": "2026-11-20T20:05:44.022797+00:00",
     "5cc328438221": "2026-11-20T20:05:44.022797+00:00",
     "5ccd60c78bfe": "2026-11-18T04:14:36.052298+00:00",
@@ -2729,6 +2855,7 @@
     "6240246a6b56": "2026-11-19T03:19:27.825651+00:00",
     "6265fb099a9a": "2026-11-17T03:46:57.565200+00:00",
     "6268bc1f5149": "2026-11-19T21:27:18.405017+00:00",
+    "6287ee5aab81": "2026-11-21T02:48:59.941039+00:00",
     "6292556efd1e": "2026-11-20T11:27:18.834878+00:00",
     "62bedbec23cc": "2026-11-20T13:34:38.964957+00:00",
     "62c00754b53c": "2026-11-16T22:29:35.205402+00:00",
@@ -2761,9 +2888,11 @@
     "64ab586d1869": "2026-11-18T13:54:06.197701+00:00",
     "64c32f11a300": "2026-11-15T17:03:10.073705+00:00",
     "64dfa6b5ad5c": "2026-11-21T01:27:32.038825+00:00",
+    "6517091dd09d": "2026-11-21T02:48:59.941039+00:00",
     "651c4a3905ec": "2026-11-17T14:52:58.253057+00:00",
     "6524ea3f3393": "2026-11-14T14:29:24.188967+00:00",
     "6527f3bf3d9c": "2026-11-18T13:54:06.197701+00:00",
+    "652d4f7a1b2f": "2026-11-21T02:48:59.941039+00:00",
     "6539884a1feb": "2026-11-18T13:54:06.197701+00:00",
     "656e779621da": "2026-11-16T12:01:21.338448+00:00",
     "657936315146": "2026-11-15T17:03:10.073705+00:00",
@@ -2861,6 +2990,7 @@
     "6e78146c6fe6": "2026-11-14T14:29:24.188967+00:00",
     "6e88fee3033b": "2026-11-14T06:59:35.923494+00:00",
     "6e90a99142bb": "2026-11-14T06:59:35.923494+00:00",
+    "6e9248f67aaa": "2026-11-21T02:48:59.941039+00:00",
     "6e9c706b62f2": "2026-11-17T03:46:57.565200+00:00",
     "6eb2f0de4b69": "2026-11-17T03:46:57.565200+00:00",
     "6ebeac8bc471": "2026-11-17T13:14:51.945382+00:00",
@@ -2984,6 +3114,7 @@
     "784c470b4cc2": "2026-11-20T11:27:18.834878+00:00",
     "787283f9e56c": "2026-11-14T10:23:45.623336+00:00",
     "78848234f3f7": "2026-11-16T09:33:21.038959+00:00",
+    "7887227b1287": "2026-11-21T02:48:59.941039+00:00",
     "78956efb8e9c": "2026-11-16T20:23:41.672593+00:00",
     "78a1be1a1bea": "2026-11-20T20:05:44.022797+00:00",
     "78a4ed76b37a": "2026-11-17T22:16:46.724207+00:00",
@@ -3131,6 +3262,7 @@
     "84039a09af09": "2026-11-19T12:56:56.779980+00:00",
     "84171448d117": "2026-11-17T13:14:51.945382+00:00",
     "8496210cb2e0": "2026-11-19T12:56:56.779980+00:00",
+    "84a77d69d6e9": "2026-11-21T02:48:59.941039+00:00",
     "84b1f3791da0": "2026-11-14T17:02:01.743340+00:00",
     "84c08b039aaf": "2026-11-15T17:03:10.073705+00:00",
     "84c23e6ca409": "2026-11-14T17:02:01.743340+00:00",
@@ -3164,6 +3296,7 @@
     "875472a91ce3": "2026-11-14T14:29:24.188967+00:00",
     "876809bc1619": "2026-11-18T13:54:06.197701+00:00",
     "8791c752a278": "2026-11-20T03:07:02.068808+00:00",
+    "87a3504fb4ea": "2026-11-21T02:48:59.941039+00:00",
     "87b2af3d2cfd": "2026-11-20T11:27:18.834878+00:00",
     "87dacb615b95": "2026-11-19T03:19:27.825651+00:00",
     "87dad78158ca": "2026-11-15T01:51:15.732327+00:00",
@@ -3264,6 +3397,7 @@
     "8ef0c81039c2": "2026-11-21T01:27:32.038825+00:00",
     "8effa15fe4d0": "2026-11-21T01:27:32.038825+00:00",
     "8effb8dbf9ce": "2026-11-20T03:42:55.058499+00:00",
+    "8f04961b4c86": "2026-11-21T02:48:59.941039+00:00",
     "8f08da176115": "2026-11-17T13:14:51.945382+00:00",
     "8f14ce70a5a0": "2026-11-19T21:27:18.405017+00:00",
     "8f16c556bcd0": "2026-11-19T12:56:56.779980+00:00",
@@ -3382,6 +3516,7 @@
     "98c14957c82f": "2026-11-17T14:52:58.253057+00:00",
     "98c74e68f5dd": "2026-11-17T13:14:51.945382+00:00",
     "98ce3a5bec3f": "2026-11-19T21:27:18.405017+00:00",
+    "98d8df2ff042": "2026-11-21T02:48:59.941039+00:00",
     "98dcceeae60e": "2026-11-19T03:19:27.825651+00:00",
     "98f523552f02": "2026-11-20T11:27:18.834878+00:00",
     "990fe2e835f4": "2026-11-20T11:27:18.834878+00:00",
@@ -3564,6 +3699,7 @@
     "a6b368097cce": "2026-11-20T21:33:03.327128+00:00",
     "a6dd4d6fc233": "2026-11-16T01:58:45.108388+00:00",
     "a6e36d4a0abb": "2026-11-18T13:54:06.197701+00:00",
+    "a70980cfdeae": "2026-11-21T02:48:59.941039+00:00",
     "a713e9757402": "2026-11-20T03:07:02.068808+00:00",
     "a784c37b54ed": "2026-11-14T17:02:01.743340+00:00",
     "a79bc905c1d5": "2026-11-15T21:44:06.635810+00:00",
@@ -3795,6 +3931,7 @@
     "bca2c4176ae1": "2026-11-18T13:54:06.197701+00:00",
     "bce11091bef0": "2026-11-17T03:46:57.565200+00:00",
     "bd059f5fc956": "2026-11-20T13:34:38.964957+00:00",
+    "bd13dcb8b9b9": "2026-11-21T02:48:59.941039+00:00",
     "bd2008ebe0a4": "2026-11-18T04:14:36.052298+00:00",
     "bd24bd750770": "2026-11-18T04:14:36.052298+00:00",
     "bd2c1eafa7ec": "2026-11-16T09:33:21.038959+00:00",
@@ -3917,6 +4054,7 @@
     "c67a9b0eeb47": "2026-11-16T09:33:21.038959+00:00",
     "c6850971bd36": "2026-11-21T01:27:32.038825+00:00",
     "c68c20e29815": "2026-11-17T13:14:51.945382+00:00",
+    "c68c4830a67f": "2026-11-21T02:48:59.941039+00:00",
     "c6c6ae8bdbde": "2026-11-17T22:16:46.724207+00:00",
     "c6cdc85bca61": "2026-11-19T12:56:56.779980+00:00",
     "c6ce5f2ed2e8": "2026-11-18T14:31:59.841416+00:00",
@@ -3978,6 +4116,7 @@
     "cba5374aec5f": "2026-11-15T03:03:36.749668+00:00",
     "cba8cba42134": "2026-11-18T14:31:59.841416+00:00",
     "cbc6a11a8f5d": "2026-11-19T21:27:18.405017+00:00",
+    "cbd8ddd6c236": "2026-11-21T02:48:59.941039+00:00",
     "cbe96a80b122": "2026-11-15T01:51:15.732327+00:00",
     "cbfb9b194db8": "2026-11-18T04:14:36.052298+00:00",
     "cc1876e0d9ae": "2026-11-20T20:05:44.022797+00:00",
@@ -4095,6 +4234,7 @@
     "d6b3d45c1c12": "2026-11-19T21:27:18.405017+00:00",
     "d6b59da33fe9": "2026-11-15T03:03:36.749668+00:00",
     "d6bc52164c5f": "2026-11-18T04:14:36.052298+00:00",
+    "d6ca4efc8c7b": "2026-11-21T02:48:59.941039+00:00",
     "d6dc1a65f239": "2026-11-16T12:01:21.338448+00:00",
     "d6dc3b0211a8": "2026-11-19T03:19:27.825651+00:00",
     "d6dc5a2174a7": "2026-11-18T21:53:36.299739+00:00",
@@ -4150,6 +4290,7 @@
     "db3cfc17e6c0": "2026-11-16T09:33:21.038959+00:00",
     "db498e3facad": "2026-11-20T21:33:03.327128+00:00",
     "db5b0cfcdc66": "2026-11-17T13:14:51.945382+00:00",
+    "db7acb615e72": "2026-11-21T02:48:59.941039+00:00",
     "db802648fc1e": "2026-11-16T20:23:41.672593+00:00",
     "db83813a827b": "2026-11-19T13:52:48.977753+00:00",
     "db8983533ad8": "2026-11-15T09:16:21.240199+00:00",
@@ -4224,6 +4365,7 @@
     "e00ec994ccfb": "2026-11-19T03:50:15.533255+00:00",
     "e0396b871a13": "2026-11-18T21:53:36.299739+00:00",
     "e055eca88527": "2026-11-14T23:22:00.949631+00:00",
+    "e0566c85258e": "2026-11-21T02:48:59.941039+00:00",
     "e060f7fd3d61": "2026-11-16T20:23:41.672593+00:00",
     "e0b29c74df43": "2026-11-14T06:59:35.923494+00:00",
     "e0bcc67066be": "2026-11-16T03:05:43.919409+00:00",
@@ -4424,6 +4566,7 @@
     "f1a2f340589b": "2026-11-18T04:14:36.052298+00:00",
     "f1aadab349c9": "2026-11-18T21:53:36.299739+00:00",
     "f1ad3cbcca0d": "2026-11-15T17:03:10.073705+00:00",
+    "f1b139a3fe4f": "2026-11-21T02:48:59.941039+00:00",
     "f1be4468c821": "2026-11-14T17:02:01.743340+00:00",
     "f1cb40ec2bf8": "2026-11-16T09:33:21.038959+00:00",
     "f1d5aa03465a": "2026-11-15T03:03:36.749668+00:00",
@@ -4450,6 +4593,7 @@
     "f35db0377e61": "2026-11-15T23:09:40.578924+00:00",
     "f3647943cee7": "2026-11-19T12:56:56.779980+00:00",
     "f372939dfa59": "2026-11-20T03:42:55.058499+00:00",
+    "f383174c2342": "2026-11-21T02:48:59.941039+00:00",
     "f3a13d72fb13": "2026-11-14T03:09:20.262146+00:00",
     "f3abaf9bb455": "2026-11-17T22:16:46.724207+00:00",
     "f3af5c80aa37": "2026-11-15T17:03:10.073705+00:00",
@@ -4596,6 +4740,52 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "police fraud",
+      "developments": [
+        {
+          "at": "2026-11-20T13:23:00+00:00",
+          "date_label": "20 नवंबर, शाम 6:53 बजे",
+          "key": "9653ed77e6ad",
+          "source_hi": "",
+          "text": "नगर निगम ने अतिरिक्त 4 कैंटर सामान जब्त किया और 4,000 रुपये कैरिंग चार्ज वसूले, जैसा कि खसखबर रिपोर्ट में उल्लेख है।"
+        },
+        {
+          "at": "2026-11-19T13:50:06+00:00",
+          "date_label": "19 नवंबर, शाम 7:20 बजे",
+          "key": "3f591e14ef4e",
+          "source_hi": "",
+          "text": "नगर निगम ने 4 कैंटर सामान जब्त किया और 1,000 रुपये वसूले, जैसा कि प्रातःकाल रिपोर्ट में बताया गया।"
+        }
+      ],
+      "headline": "नगर निगम ने अस्थाई अतिक्रमण पर कार्रवाई की, 4 कैंटर सामान जब्त और 4,000 रुपये कैरिंग चार्ज वसूले",
+      "id": "ef98b1c73b57",
+      "led_from": "2026-11-21T01:27:32.038825+00:00",
+      "led_to": "2026-11-21T02:48:59.941039+00:00",
+      "severity": 6,
+      "words": [
+        "अतिक्रमण",
+        "अस्थाई",
+        "कार्रवाई",
+        "केन्टर",
+        "कैंटर",
+        "कैरिंग",
+        "खिलाफ",
+        "चार्ज",
+        "जब्त",
+        "नगर",
+        "निगम",
+        "बड़ी",
+        "मौके",
+        "रुपए",
+        "रुपये",
+        "वसूला",
+        "वसूले",
+        "सामान",
+        "हजार"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "misrule",
       "developments": [
         {
@@ -4706,22 +4896,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-11-20T07:33:14+00:00",
-          "date_label": "20 नवंबर, दोपहर 1:03 बजे",
-          "key": "15b8e179b6a4",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "उपभोक्ता मामलों के मंत्री ने इस मुद्दे को उजागर करने के बाद तुरंत आदेश दिया कि सभी पम्पों की जांच की जाए"
-        },
-        {
-          "at": "2026-11-20T07:33:14+00:00",
-          "date_label": "20 नवंबर, दोपहर 1:03 बजे",
-          "key": "da2b3765cd2b",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "जांच में पता चला कि कुछ पम्पों ने माप उपकरणों में छेड़छाड़ करके कम मात्रा दी थी"
-        }
-      ],
       "headline": "राजस्थान में पेट्रोल‑डीजल कम मात्रा देने के भंडाफोड़ पर पम्पों की छापेमारी, नोज़ल जब्त व जुर्माना वसूला",
       "id": "dd378091eb38",
       "led_from": "2026-11-20T11:27:18.834878+00:00",
@@ -6119,15 +6293,6 @@
       "id": "a809ea96e501",
       "led_from": "2026-10-24T21:10:28.331455+00:00",
       "led_to": "2026-10-24T23:09:04.608966+00:00",
-      "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "police brutality",
-      "headline": "पोलिस द्वारा पथराव के बाद भी पंचायत वोट गिनती जारी, सुरक्षा में सवाल उठे",
-      "id": "9567a60be155",
-      "led_from": "2026-10-24T18:21:05.402874+00:00",
-      "led_to": "2026-10-24T21:10:28.331455+00:00",
       "severity": 7
     }
   ]

@@ -8,7 +8,7 @@
 
     <title>Cybersecurity KRIs: Measuring Risk, Not Activity | Manzill Surolia</title>
     <meta name="description" content="A KPI says how well the security team is working; a KRI says how much exposure is building up. 24 KPI–KRI pairs across 12 domains, from identity and attack surface to recovery, with illustrative green/amber/red thresholds, the remediation clocks set by CISA's Known Exploited Vulnerabilities catalog, and how to report them to a board. By Manzill Surolia.">
-    <meta name="keywords" content="cybersecurity KRIs, key risk indicators, KPIs vs KRIs, risk appetite, CISA KEV, known exploited vulnerabilities, BOD 22-01, phishing-resistant MFA, attack surface, security metrics, board reporting">
+    <meta name="keywords" content="cybersecurity KRIs, key risk indicators, KPIs vs KRIs, risk appetite, CISA KEV, known exploited vulnerabilities, BOD 26-04, BOD 22-01, phishing-resistant MFA, attack surface, security metrics, board reporting">
     <meta name="author" content="Manzill Surolia">
 
     <link rel="canonical" href="https://www.manzill.com/cybersecurity-kris">
@@ -308,9 +308,9 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         "name": "Manzill Surolia"
       },
       "datePublished": "2026-11-19",
-      "dateModified": "2026-11-19",
+      "dateModified": "2026-11-21",
       "articleSection": "Cyber Security",
-      "keywords": "cybersecurity KRIs, key risk indicators, KPIs vs KRIs, risk appetite, CISA KEV, known exploited vulnerabilities, BOD 22-01, phishing-resistant MFA, attack surface, security metrics, board reporting",
+      "keywords": "cybersecurity KRIs, key risk indicators, KPIs vs KRIs, risk appetite, CISA KEV, known exploited vulnerabilities, BOD 26-04, BOD 22-01, phishing-resistant MFA, attack surface, security metrics, board reporting",
       "image": "https://www.manzill.com/cybersecurity-kris/og.png",
       "mainEntityOfPage": "https://www.manzill.com/cybersecurity-kris",
       "about": [
@@ -349,6 +349,11 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <div class="pn-sec">
                   <p class="pn-group">Risk assessment</p>
                   <ul>
+                    <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                    <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                    <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
+                    <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                    <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
                     <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
                   </ul>
                 </div>
@@ -429,7 +434,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         <!--ALLPAGES-->
         <nav class="page-nav" aria-label="All pages">
           <details>
-          <summary>All pages <span class="pn-count">(34)</span></summary>
+          <summary>All pages <span class="pn-count">(39)</span></summary>
           <div class="pn-body">
             <div class="pn-sec">
               <p class="pn-group">Frameworks &amp; GRC</p>
@@ -448,6 +453,11 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             <div class="pn-sec">
               <p class="pn-group">Risk assessment</p>
               <ul>
+                <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
+                <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
                 <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
               </ul>
             </div>
@@ -582,18 +592,18 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="kev">
             <div class="section-head"><h2>4 &middot; The KEV Clocks</h2></div>
-            <p>Most organisations cannot patch everything, so the vulnerability KRIs should count what is <em>actually being exploited</em>, not everything a scanner reports. The public reference is CISA&rsquo;s <strong>Known Exploited Vulnerabilities (KEV) catalog</strong>. Its operating directive for US federal agencies, BOD 22-01, sets two remediation clocks that work well as a benchmark anywhere:</p>
+            <p>Most organisations cannot patch everything, so the vulnerability KRIs should count what is <em>actually being exploited</em>, not everything a scanner reports. The public reference is CISA&rsquo;s <strong>Known Exploited Vulnerabilities (KEV) catalog</strong>. Its directives for US federal agencies set remediation clocks that work well as a benchmark anywhere. BOD 22-01 (2021) used two fixed clocks; since June 2026 <strong>BOD 26-04</strong> replaces them with deadlines set by whether the asset is publicly exposed, whether exploitation is automatable and the technical impact:</p>
             <div class="table-wrap animate">
               <table class="data-table">
-                <thead><tr><th>Vulnerability</th><th>BOD 22-01 deadline</th><th>Use it as</th></tr></thead>
+                <thead><tr><th>Vulnerability</th><th>Federal deadline</th><th>Use it as</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>KEV entry, CVE assigned 2021 or later</strong></td><td class="ref">2 weeks</td><td class="reading">The red line for internet-facing systems</td></tr>
-                  <tr><td><strong>KEV entry, older CVE</strong></td><td class="ref">6 months</td><td class="reading">An outer limit &mdash; most teams should be far faster</td></tr>
+                  <tr><td><strong>KEV entry, publicly exposed, automatable, total impact</strong></td><td class="ref">3 days</td><td class="reading">The red line for internet-facing systems</td></tr>
+                  <tr><td><strong>Other KEV entries</strong></td><td class="reading">Set by BOD 26-04&rsquo;s SSVC-based table (under the revoked BOD 22-01: 2 weeks, or 6 months for pre-2021 CVEs)</td><td class="reading">An outer limit &mdash; most teams should be far faster</td></tr>
                   <tr><td><strong>Not in KEV, high exploit probability</strong></td><td class="reading">No federal clock</td><td class="reading">Rank with FIRST&rsquo;s EPSS score plus asset criticality</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">CISA can set a shorter deadline for an individual entry. EPSS (Exploit Prediction Scoring System, from FIRST) estimates the probability a vulnerability will be exploited in the next 30 days &mdash; a useful second sort after KEV.</p>
+            <p class="note">CISA can set a shorter deadline for an individual entry. EPSS (Exploit Prediction Scoring System, from FIRST) estimates the probability a vulnerability will be exploited in the next 30 days &mdash; a useful second sort after KEV. How CVSS, EPSS, KEV and SSVC fit together is worked through in <a href="/vulnerability-scoring" style="color:var(--link);font-weight:700">CVSS, EPSS, KEV &amp; SSVC, Compared</a>.</p>
           </section>
 
           <section id="board">
@@ -616,7 +626,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Zero is a valid threshold</strong> for what attackers actively hunt.</li>
               <li><strong>Sort by exploitation</strong> &mdash; KEV first, then EPSS and asset criticality.</li>
             </ul>
-            <p class="method"><strong>Sources &amp; method.</strong> Domains and metric names reflect common security-metrics practice. KEV deadlines from CISA Binding Operational Directive 22-01 (November 2021); EPSS from FIRST. Threshold values are illustrative, not a standard, and should be set from your own risk appetite. Original analysis; no third-party graphics or text reproduced.</p>
+            <p class="method"><strong>Sources &amp; method.</strong> Domains and metric names reflect common security-metrics practice. KEV deadlines from CISA Binding Operational Directive 26-04 (June 2026), which revoked BOD 22-01 (November 2021); EPSS from FIRST. Threshold values are illustrative, not a standard, and should be set from your own risk appetite. Original analysis; no third-party graphics or text reproduced.</p>
           </section>
 
           <!--RELATED-->
@@ -624,7 +634,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             <h2 id="related-heading">Related pages</h2>
             <div class="related-grid">
               <a class="related-card" href="/cybersecurity-kpis"><span class="rc-title">Cybersecurity KPIs</span><span class="rc-desc">24 cybersecurity KPIs across 8 domains — with what each measures and which direction is 'good' — plus the two north-star metrics (MTTD, MTTR), the leading-vs-lagging split, and the handful that belong on a board deck.</span></a>
-              <a class="related-card" href="/grc-decoded"><span class="rc-title">GRC, Decoded</span><span class="rc-desc">Governance sets direction, risk management handles uncertainty, compliance proves obligations are met. A facts-first map of the standards behind each layer (ISO 37000, COBIT, ISO 31000, COSO ERM, ISO 37301, ISO 27001, NIST CSF 2.0), a 10-step build, the core formulas, risk areas and a 30-term glossary.</span></a>
+              <a class="related-card" href="/vulnerability-scoring"><span class="rc-title">CVSS, EPSS, KEV &amp; SSVC, Compared</span><span class="rc-desc">Four systems rate vulnerabilities, not risks: CVSS v4.0 scores severity, EPSS estimates the probability of exploitation in the next 30 days, CISA&rsquo;s KEV catalog lists what is already exploited, and SSVC turns it all into Track, Track*, Attend or Act. What each measures, CISA&rsquo;s BOD 26-04, and how to use all four together. With an SSVC calculator.</span></a>
               <a class="related-card" href="/inherent-vs-residual-risk"><span class="rc-title">Inherent vs Residual Risk, Quantified</span><span class="rc-desc">Residual risk = inherent risk &times; (1 &minus; control effectiveness). What each term means, how to stack controls (two 70% controls make 91%, not 140%), where the formula misleads, how 5&times;5 scores and FAIR compute it, and how ISO 27001 risk owners accept what is left. With a calculator.</span></a>
             </div>
           </section>

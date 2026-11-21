@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0e3a5f">
+
+    <title>OWASP Risk Rating, Worked Through | Manzill Surolia</title>
+    <meta name="description" content="The OWASP Risk Rating Methodology rates a vulnerability on 16 factors from 0 to 9: threat agent and vulnerability factors for likelihood, technical and business factors for impact, combined in a 3&times;3 severity matrix from Note to Critical. Every factor and rating, a worked ransomware example, and OWASP&rsquo;s own caveats. With a calculator. By Manzill Surolia.">
+    <meta name="keywords" content="OWASP Risk Rating Methodology, OWASP risk rating calculator, likelihood and impact factors, threat agent factors, vulnerability factors, technical impact, business impact, risk severity matrix, application security risk, penetration test findings">
+    <meta name="author" content="Manzill Surolia">
+
+    <link rel="canonical" href="https://www.manzill.com/owasp-risk-rating">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Manzill Surolia">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="OWASP Risk Rating, Worked Through">
+    <meta property="og:description" content="16 factors rated 0&ndash;9, averaged into likelihood and impact, then a severity matrix from Note to Critical: every factor, a worked example and OWASP&rsquo;s own caveats.">
+    <meta property="og:url" content="https://www.manzill.com/owasp-risk-rating">
+    <meta property="og:image" content="https://www.manzill.com/owasp-risk-rating/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="OWASP Risk Rating, Worked Through">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OWASP Risk Rating, Worked Through">
+    <meta name="twitter:description" content="16 factors rated 0&ndash;9, averaged into likelihood and impact, then a severity matrix from Note to Critical: every factor, a worked example and OWASP&rsquo;s own caveats. By Manzill Surolia.">
+    <meta name="twitter:image" content="https://www.manzill.com/owasp-risk-rating/og.png">
+    <meta name="twitter:image:alt" content="OWASP Risk Rating, Worked Through">
+
+    <!-- Fonts: Inter (modern UI) with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+:root {
+  --brand: #0e3a5f;
+  --brand-dark: #082438;
+  --link: #0d5d92;
+  --accent: #12a5b8;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #0f1a24;
+  --muted: #55636e;
+  --border: #dde4ea;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 12px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #5cb3e0;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --border: #26303b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); box-shadow: var(--shadow); }
+.bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; font-family: system-ui, sans-serif; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+.section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.tab:hover { background: rgba(14,58,95,.08); }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { .tab:hover { background: rgba(255,255,255,.06); } }
+
+.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--link); }
+.editorial-card p { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
+.editorial-card .byline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.editorial-card .byline strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero { margin: 26px 0 6px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
+.hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 30px; align-items: start; }
+article.content, aside.sidebar { min-width: 0; }
+article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
+article.content > section:first-child { margin-top: 6px; }
+article.content p { margin: 0 0 14px; }
+.lede { font-size: 1.06rem; line-height: 1.72; }
+.note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.reading { color: var(--muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.stat { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; border-top: 3px solid var(--accent); }
+.stat .num { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.stat .lbl { font-size: .82rem; opacity: .95; line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+table.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+table.data-table th, table.data-table td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+table.data-table thead th { background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .01em; white-space: nowrap; }
+table.data-table tbody tr:nth-child(even) { background: rgba(14,58,95,.035); }
+table.data-table tbody tr:last-child td { border-bottom: 0; }
+table.data-table tbody tr:hover { background: rgba(14,58,95,.07); }
+td.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--link); white-space: nowrap; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: rgba(18,165,184,.14); color: var(--link); }
+.dir { font-weight: 800; white-space: nowrap; }
+.dir.down { color: #1a7f4b; }
+.dir.up { color: #1a7f4b; }
+.dir.ctx { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+  table.data-table tbody tr:hover { background: rgba(14,58,95,.16); }
+  .dir.down, .dir.up { color: #4ecb8a; }
+}
+
+.callout { background: rgba(18,165,184,.10); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 0; }
+.callout p { margin: 0; font-weight: 600; color: var(--text); }
+
+ul.takeaways { margin: 6px 0 0; padding-left: 0; list-style: none; }
+ul.takeaways li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+ul.takeaways li:last-child { border-bottom: 0; }
+ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolute; left: 6px; top: 10px; font-weight: 900; }
+.method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.method strong { color: var(--text); }
+
+aside.sidebar { position: sticky; top: 64px; }
+.author-card p.name { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.author-card .socials { font-size: .9rem; line-height: 1.9; }
+.author-card .socials a { color: var(--link); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.author-card .socials a:hover { text-decoration: underline; }
+.author-card .socials a svg { width: 15px; height: 15px; flex: none; }
+.author-card .tag-hash { color: var(--muted); }
+
+.more-card h2 { color: var(--link); }
+ul.more-list { margin: 4px 0 0; padding: 0; list-style: none; }
+ul.more-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+ul.more-list li:last-child { border-bottom: 0; }
+ul.more-list a { font-weight: 700; color: var(--link); }
+ul.more-list a:hover { text-decoration: underline; }
+ul.more-list .m-desc { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
+footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+footer.site-foot a { color: var(--link); font-weight: 700; }
+footer.site-foot a:hover { text-decoration: underline; }
+footer.site-foot .sep { opacity: .5; }
+.back-home { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.back-home a { color: var(--link); font-weight: 600; }
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } aside.sidebar { position: static; margin-top: 8px; } }
+
+.js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
+.js .animate.stat-grid.in-view .stat:nth-child(2){ transition-delay: .07s; }
+.js .animate.stat-grid.in-view .stat:nth-child(3){ transition-delay: .14s; }
+.js .animate.stat-grid.in-view .stat:nth-child(4){ transition-delay: .21s; }
+.js .animate.stat-grid.in-view .stat:nth-child(5){ transition-delay: .28s; }
+.js .animate table.data-table tbody tr { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.js .animate.in-view table.data-table tbody tr { opacity: 1; transform: none; }
+.js .animate.in-view table.data-table tbody tr:nth-child(2){ transition-delay: .03s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(3){ transition-delay: .06s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(4){ transition-delay: .09s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(5){ transition-delay: .12s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(6){ transition-delay: .15s; }
+ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 6px 0 0; }
+ol.steps li { counter-increment: step; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--border); font-size: .97rem; }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li::before { content: counter(step); position: absolute; left: 2px; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0; }
+.flow span { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; color: var(--link); }
+.flow i { font-style: normal; color: var(--muted); font-weight: 800; }
+.calc { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin: 20px 0 0; }
+.calc h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 800; color: var(--link); }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 14px; }
+.calc label { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.calc input { font: inherit; font-size: 1rem; font-weight: 600; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+.calc input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+.calc-out > div { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.calc-out .k { font-size: .75rem; opacity: .9; }
+.calc-out .v { font-size: 1.25rem; font-weight: 900; line-height: 1.2; }
+#c-verdict { font-size: 1rem; }
+.calc-out .v.ok { color: #7ee2a8; }
+.calc-out .v.over { color: #ffb4a8; }
+.calc code { font-size: .85em; }
+a.inline-link { color: var(--link); font-weight: 700; }
+a.inline-link:hover { text-decoration: underline; }
+.lv { font-weight: 800; border-radius: 6px; padding: 2px 8px; white-space: nowrap; display: inline-block; }
+.lv-vl { background: rgba(26,127,75,.16); color: #12623a; }
+.lv-l { background: rgba(120,170,40,.20); color: #4a6b10; }
+.lv-m { background: rgba(230,170,20,.24); color: #7a5200; }
+.lv-h { background: rgba(230,110,30,.24); color: #8f3c00; }
+.lv-vh { background: rgba(205,40,40,.20); color: #9b1c1c; }
+@media (prefers-color-scheme: dark) {
+  .lv-vl { color: #6fdca0; } .lv-l { color: #b5dd6a; } .lv-m { color: #f3c95a; } .lv-h { color: #ffab70; } .lv-vh { color: #ff9a9a; }
+}
+.grid-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 4px; }
+table.rm { border-collapse: separate; border-spacing: 4px; font-size: .78rem; min-width: 460px; width: 100%; }
+table.rm th { font-weight: 800; color: var(--muted); text-align: center; padding: 4px; font-size: .72rem; }
+table.rm th.rowh { text-align: right; white-space: nowrap; }
+table.rm td { text-align: center; padding: 10px 4px; border-radius: 8px; border: 2px solid transparent; }
+table.rm td.lv { display: table-cell; }
+table.rm td.sel { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface) inset; }
+table.rm button { all: unset; cursor: pointer; display: block; width: 100%; font-weight: 800; }
+table.rm button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.axis-note { font-size: .78rem; color: var(--muted); margin: 2px 0 0; }
+.calc select { font: inherit; font-size: .95rem; font-weight: 600; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+.calc label { justify-content: flex-end; }
+.calc-out .lv { color: #fff; font-size: 1rem; }
+.calc-out .lv-vl { background: #1a7f4b; } .calc-out .lv-l { background: #5d8a12; } .calc-out .lv-m { background: #a87400; } .calc-out .lv-h { background: #c2560c; } .calc-out .lv-vh { background: #b42323; }
+a.inline-link { color: var(--link); font-weight: 700; }
+a.inline-link:hover { text-decoration: underline; }
+.calc input[type="range"] { padding: 0; border: 0; background: transparent; accent-color: var(--brand); height: 32px; }
+.calc label output { color: var(--text); font-weight: 800; }
+.calc-check { flex-direction: row !important; align-items: center; gap: 8px !important; margin: 14px 0 0; font-size: .85rem !important; color: var(--text) !important; }
+.calc-check input { width: auto; accent-color: var(--brand); }
+#calc .calc-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
+.topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
+.topbar a { color: var(--link); }
+.topbar a:hover { text-decoration: underline; }
+.topbar .top-socials { display: inline-flex; align-items: center; gap: 12px; font-size: .86rem; font-weight: 700; }
+.topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
+.topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
+.topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
+.top-nav summary::-webkit-details-marker { display: none; }
+.top-nav summary::before { content: "\2630"; font-weight: 400; }
+.top-nav[open] summary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.top-nav .tn-panel { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; padding: 2px 8px 10px; font-size: .95rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0,0,0,.22); }
+@media (min-width: 640px) { .top-nav .tn-panel { columns: 2 240px; column-gap: 18px; } }
+@media (max-width: 599px) {
+  .topbar .top-row { gap: 8px 10px; }
+  .topbar .top-home { font-size: .72rem; letter-spacing: .03em; }
+  .top-nav summary { padding: 3px 9px; }
+  .topbar .top-socials svg { width: 18px; height: 18px; }
+  .topbar .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.page-nav { display: none; min-width: 0; font-size: .88rem; }
+.page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+.page-nav summary { cursor: pointer; list-style: none; padding: 10px 14px; font-weight: 800; color: var(--link); display: flex; align-items: center; gap: 8px; }
+.page-nav summary::-webkit-details-marker { display: none; }
+.page-nav summary::before { content: "\2630"; font-weight: 400; }
+.page-nav summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); transition: transform .15s ease; }
+.page-nav details[open] summary::after { transform: rotate(180deg); }
+.page-nav .pn-count { color: var(--muted); font-weight: 600; }
+.page-nav .pn-body { padding: 0 8px 10px; }
+.pn-sec { break-inside: avoid; padding-bottom: 4px; }
+.pn-group { margin: 10px 6px 4px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pn-sec ul { list-style: none; margin: 0; padding: 0; }
+.pn-sec li > a, .pn-sec li[aria-current] { display: block; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; }
+.pn-sec li > a { color: var(--link); font-weight: 600; }
+.pn-sec li > a:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+.pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+@media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  main { max-width: 1440px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  .layout { grid-template-columns: 270px minmax(0, 1fr) 300px; gap: 28px; }
+  .top-nav { display: none; }
+  .page-nav { display: block; position: sticky; top: 72px; }
+  .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body { zoom: .8; }
+  .page-nav details { max-height: calc(125vh - 110px); }
+}
+.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
+.section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
+.related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+.related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+a.related-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+a.related-card:hover { border-color: var(--accent); }
+a.related-card:hover .rc-title { text-decoration: underline; }
+.rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
+.rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+/* /ARTICLE-LINKS */
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Manzill Surolia",
+      "url": "https://www.manzill.com/",
+      "image": "https://www.manzill.com/manzill-og.png",
+      "jobTitle": "Cyber Security & GRC Professional",
+      "knowsAbout": [
+        "Risk Assessment",
+        "Governance, Risk & Compliance",
+        "ISO 27001",
+        "NIST SP 800-30",
+        "Vulnerability Management"
+      ],
+      "sameAs": [
+        "https://in.linkedin.com/in/manzill",
+        "https://github.com/manzill-surolia"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "headline": "OWASP Risk Rating, Worked Through",
+      "description": "The OWASP Risk Rating Methodology worked through: its six steps, all 16 likelihood and impact factors with ratings, the Low/Medium/High bands, the severity matrix, a worked example and its limitations.",
+      "author": {
+        "@type": "Person",
+        "name": "Manzill Surolia",
+        "url": "https://www.manzill.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Manzill Surolia"
+      },
+      "datePublished": "2026-11-21",
+      "dateModified": "2026-11-21",
+      "articleSection": "Cyber Security",
+      "keywords": "OWASP Risk Rating Methodology, OWASP risk rating calculator, likelihood and impact factors, threat agent factors, vulnerability factors, technical impact, business impact, risk severity matrix, application security risk, penetration test findings",
+      "image": "https://www.manzill.com/owasp-risk-rating/og.png",
+      "mainEntityOfPage": "https://www.manzill.com/owasp-risk-rating",
+      "about": [
+        "OWASP Risk Rating Methodology",
+        "Application security risk",
+        "Vulnerability risk rating"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <main>
+      <section class="hero">
+        <!--TOPBAR-->
+        <div class="topbar">
+          <div class="top-row">
+            <details class="top-nav">
+              <summary>All pages</summary>
+              <nav class="tn-panel" aria-label="All pages">
+                <div class="pn-sec">
+                  <p class="pn-group">Frameworks &amp; GRC</p>
+                  <ul>
+                    <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                    <li><a href="/iso-27001-2022" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</a></li>
+                    <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                    <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                    <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                    <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                    <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                    <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+                    <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Risk assessment</p>
+                  <ul>
+                    <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                    <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                    <li aria-current="page" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</li>
+                    <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                    <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
+                    <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Security operations</p>
+                  <ul>
+                    <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                    <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                    <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                    <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                    <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                    <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                    <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Networks &amp; identity</p>
+                  <ul>
+                    <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                    <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">AI</p>
+                  <ul>
+                    <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                    <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                    <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                    <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
+                    <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                    <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                    <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                    <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Law &amp; India</p>
+                  <ul>
+                    <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                    <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+                    <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Careers &amp; skills</p>
+                  <ul>
+                    <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                    <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                    <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                    <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </details>
+            <a class="top-home" href="https://www.manzill.com/">Cyber security analysis</a>
+            <span class="top-socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="tb-label">LinkedIn</span></a>
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="tb-label">GitHub</span></a>
+            </span>
+          </div>
+        </div>
+        <!--/TOPBAR-->
+        <h1>OWASP Risk Rating, Worked Through</h1>
+        <p class="sub">Penetration testers and application-security teams need to say how serious a finding is, and &ldquo;High&rdquo; from one tester should mean what it means from another. OWASP&rsquo;s answer is a checklist of sixteen factors. Here is every factor, how they combine, and where the method&rsquo;s own authors tell you to be careful.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#steps">Six steps</a>
+        <a class="tab" href="#likelihood">Likelihood factors</a>
+        <a class="tab" href="#impact">Impact factors</a>
+        <a class="tab" href="#severity">Severity</a>
+        <a class="tab" href="#worked">Worked example</a>
+        <a class="tab" href="#caveats">Caveats</a>
+        <a class="tab" href="#bottom-line">Bottom line</a>
+      </nav>
+
+      <div class="layout">
+        <!--ALLPAGES-->
+        <nav class="page-nav" aria-label="All pages">
+          <details>
+          <summary>All pages <span class="pn-count">(39)</span></summary>
+          <div class="pn-body">
+            <div class="pn-sec">
+              <p class="pn-group">Frameworks &amp; GRC</p>
+              <ul>
+                <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                <li><a href="/iso-27001-2022" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</a></li>
+                <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+                <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Risk assessment</p>
+              <ul>
+                <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                <li aria-current="page" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</li>
+                <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
+                <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Security operations</p>
+              <ul>
+                <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Networks &amp; identity</p>
+              <ul>
+                <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">AI</p>
+              <ul>
+                <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
+                <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Law &amp; India</p>
+              <ul>
+                <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+                <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Careers &amp; skills</p>
+              <ul>
+                <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+              </ul>
+            </div>
+          </div>
+          </details>
+          <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+        </nav>
+        <!--/ALLPAGES-->
+        <article class="content">
+          <section id="overview">
+            <div class="stat-grid animate">
+              <div class="stat"><span class="num">16</span><span class="lbl">factors, each picked from a short list of options</span></div>
+              <div class="stat"><span class="num">0&ndash;9</span><span class="lbl">rating behind every option</span></div>
+              <div class="stat"><span class="num">3</span><span class="lbl">bands: Low under 3, Medium 3 to under 6, High 6&ndash;9</span></div>
+              <div class="stat"><span class="num">5</span><span class="lbl">severities: Note, Low, Medium, High, Critical</span></div>
+            </div>
+            <p class="lede">The <strong>OWASP Risk Rating Methodology</strong> is the Open Worldwide Application Security Project&rsquo;s method for rating the risk of a specific vulnerability &mdash; typically a finding from a penetration test or code review. It starts from the standard model, <strong>Risk = Likelihood &times; Impact</strong>, but never multiplies anything. Instead each side is estimated from eight factors, the factors are averaged, each average is banded Low, Medium or High, and a 3&times;3 table turns the two bands into a severity. It is a <a href="/semi-quantitative-risk-scoring" class="inline-link">semi-quantitative</a> method with a <a href="/qualitative-risk-matrix" class="inline-link">qualitative</a> finish.</p>
+          </section>
+
+          <section id="steps">
+            <div class="section-head"><h2>1 &middot; Six Steps</h2></div>
+            <ol class="steps">
+              <li><strong>Identify the risk</strong> &mdash; the threat agent, the attack, the vulnerability and the business impact. OWASP: when there are several possible attackers, &ldquo;err on the side of caution by using the worst-case option.&rdquo;</li>
+              <li><strong>Estimate likelihood</strong> from eight factors: four about the threat agent, four about the vulnerability.</li>
+              <li><strong>Estimate impact</strong> from four technical factors and four business factors.</li>
+              <li><strong>Determine severity</strong> &mdash; average, band, and read the severity matrix.</li>
+              <li><strong>Decide what to fix</strong> &mdash; most severe first, and not every risk is worth fixing: if the fix costs more than the loss, accepting it can be the right call.</li>
+              <li><strong>Customise the model</strong> &mdash; add factors, change options, or weight factors that matter more in your business.</li>
+            </ol>
+          </section>
+
+          <section id="likelihood">
+            <div class="section-head"><h2>2 &middot; Likelihood: Who Attacks, and How Easily</h2></div>
+            <p>Likelihood is the average of eight ratings. The <strong>threat agent</strong> factors describe the most likely attacker group; the <strong>vulnerability</strong> factors describe the flaw itself.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Group</th><th>Factor</th><th>Options and ratings</th></tr></thead>
+                <tbody>
+                  <tr><td class="reading">Threat agent</td><td><strong>Skill level</strong></td><td class="reading">No technical skills <strong>1</strong>; Some technical skills <strong>3</strong>; Advanced computer user <strong>5</strong>; Network and programming skills <strong>6</strong>; Security penetration skills <strong>9</strong></td></tr>
+                  <tr><td class="reading">Threat agent</td><td><strong>Motive</strong></td><td class="reading">Low or no reward <strong>1</strong>; Possible reward <strong>4</strong>; High reward <strong>9</strong></td></tr>
+                  <tr><td class="reading">Threat agent</td><td><strong>Opportunity</strong></td><td class="reading">Full access or expensive resources required <strong>0</strong>; Special access or resources required <strong>4</strong>; Some access or resources required <strong>7</strong>; No access or resources required <strong>9</strong></td></tr>
+                  <tr><td class="reading">Threat agent</td><td><strong>Size</strong></td><td class="reading">Developers <strong>2</strong>; System administrators <strong>2</strong>; Intranet users <strong>4</strong>; Partners <strong>5</strong>; Authenticated users <strong>6</strong>; Anonymous Internet users <strong>9</strong></td></tr>
+                  <tr><td class="reading">Vulnerability</td><td><strong>Ease of discovery</strong></td><td class="reading">Practically impossible <strong>1</strong>; Difficult <strong>3</strong>; Easy <strong>7</strong>; Automated tools available <strong>9</strong></td></tr>
+                  <tr><td class="reading">Vulnerability</td><td><strong>Ease of exploit</strong></td><td class="reading">Theoretical <strong>1</strong>; Difficult <strong>3</strong>; Easy <strong>5</strong>; Automated tools available <strong>9</strong></td></tr>
+                  <tr><td class="reading">Vulnerability</td><td><strong>Awareness</strong></td><td class="reading">Unknown <strong>1</strong>; Hidden <strong>4</strong>; Obvious <strong>6</strong>; Public knowledge <strong>9</strong></td></tr>
+                  <tr><td class="reading">Vulnerability</td><td><strong>Intrusion detection</strong></td><td class="reading">Active detection in application <strong>1</strong>; Logged and reviewed <strong>3</strong>; Logged without review <strong>8</strong>; Not logged <strong>9</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">OWASP says likelihood need not be over-precise: Low, Medium or High is usually enough.</p>
+          </section>
+
+          <section id="impact">
+            <div class="section-head"><h2>3 &middot; Impact: Technical and Business</h2></div>
+            <p>Impact is estimated twice. <strong>Technical impact</strong> covers the classic security properties plus accountability. <strong>Business impact</strong> covers what the business actually loses &mdash; and OWASP is explicit that it is &ldquo;ultimately&rdquo; the more important of the two: if good business information exists, use it instead of the technical estimate.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Group</th><th>Factor</th><th>Options and ratings</th></tr></thead>
+                <tbody>
+                  <tr><td class="reading">Technical impact</td><td><strong>Loss of confidentiality</strong></td><td class="reading">Minimal non-sensitive data disclosed <strong>2</strong>; Minimal critical data disclosed <strong>6</strong>; Extensive non-sensitive data disclosed <strong>6</strong>; Extensive critical data disclosed <strong>7</strong>; All data disclosed <strong>9</strong></td></tr>
+                  <tr><td class="reading">Technical impact</td><td><strong>Loss of integrity</strong></td><td class="reading">Minimal slightly corrupt data <strong>1</strong>; Minimal seriously corrupt data <strong>3</strong>; Extensive slightly corrupt data <strong>5</strong>; Extensive seriously corrupt data <strong>7</strong>; All data totally corrupt <strong>9</strong></td></tr>
+                  <tr><td class="reading">Technical impact</td><td><strong>Loss of availability</strong></td><td class="reading">Minimal secondary services interrupted <strong>1</strong>; Minimal primary services interrupted <strong>5</strong>; Extensive secondary services interrupted <strong>5</strong>; Extensive primary services interrupted <strong>7</strong>; All services completely lost <strong>9</strong></td></tr>
+                  <tr><td class="reading">Technical impact</td><td><strong>Loss of accountability</strong></td><td class="reading">Fully traceable <strong>1</strong>; Possibly traceable <strong>7</strong>; Completely anonymous <strong>9</strong></td></tr>
+                  <tr><td class="reading">Business impact</td><td><strong>Financial damage</strong></td><td class="reading">Less than the cost to fix the vulnerability <strong>1</strong>; Minor effect on annual profit <strong>3</strong>; Significant effect on annual profit <strong>7</strong>; Bankruptcy <strong>9</strong></td></tr>
+                  <tr><td class="reading">Business impact</td><td><strong>Reputation damage</strong></td><td class="reading">Minimal damage <strong>1</strong>; Loss of major accounts <strong>4</strong>; Loss of goodwill <strong>5</strong>; Brand damage <strong>9</strong></td></tr>
+                  <tr><td class="reading">Business impact</td><td><strong>Non-compliance</strong></td><td class="reading">Minor violation <strong>2</strong>; Clear violation <strong>5</strong>; High profile violation <strong>7</strong></td></tr>
+                  <tr><td class="reading">Business impact</td><td><strong>Privacy violation</strong></td><td class="reading">One individual <strong>3</strong>; Hundreds of people <strong>5</strong>; Thousands of people <strong>7</strong>; Millions of people <strong>9</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="severity">
+            <div class="section-head"><h2>4 &middot; From Averages to Severity</h2></div>
+            <p>Each side is the plain average of its factors, then banded:</p>
+            <div class="formula">0 to under 3 = LOW &nbsp;&middot;&nbsp; 3 to under 6 = MEDIUM &nbsp;&middot;&nbsp; 6 to 9 = HIGH</div>
+            <p>The two bands meet in OWASP&rsquo;s severity matrix:</p>
+            <div class="grid-wrap animate">
+              <table class="rm" aria-label="OWASP overall risk severity">
+                <thead><tr><th class="rowh">Impact &darr; &nbsp;/&nbsp; Likelihood &rarr;</th><th>LOW</th><th>MEDIUM</th><th>HIGH</th></tr></thead>
+                <tbody>
+                  <tr><th class="rowh">HIGH</th><td class="lv lv-m">Medium</td><td class="lv lv-h">High</td><td class="lv lv-vh">Critical</td></tr>
+                  <tr><th class="rowh">MEDIUM</th><td class="lv lv-l">Low</td><td class="lv lv-m">Medium</td><td class="lv lv-h">High</td></tr>
+                  <tr><th class="rowh">LOW</th><td class="lv lv-vl">Note</td><td class="lv lv-l">Low</td><td class="lv lv-m">Medium</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Unlike <a href="/qualitative-risk-matrix" class="inline-link">NIST&rsquo;s matrix</a>, OWASP&rsquo;s is symmetric: High likelihood with Low impact and Low likelihood with High impact both come out Medium.</p>
+            <p>OWASP&rsquo;s own example: threat agent ratings 5, 2, 7, 1 and vulnerability ratings 3, 6, 9, 2 average to <strong>4.375 &mdash; Medium likelihood</strong>. Technical impact 9, 7, 5, 8 averages <strong>7.25 &mdash; High</strong>, but business impact 1, 2, 1, 5 averages only <strong>2.25 &mdash; Low</strong>. Technically that is a High; because the business would barely notice, OWASP concludes the overall severity is best described as Low.</p>
+          </section>
+
+          <section id="worked">
+            <div class="section-head"><h2>5 &middot; Worked Example: a Password-Only VPN</h2></div>
+            <p>The series&rsquo; standard risk, framed as a finding: <strong>the remote-access VPN accepts password-only logins</strong>, and ransomware crews buy stolen VPN credentials.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Side</th><th>Ratings</th><th>Average</th><th>Band</th></tr></thead>
+                <tbody>
+                  <tr><td class="reading">Threat agent</td><td class="reading">skill 6, motive 9, opportunity 7, size 9</td><td class="ref">7.75</td><td rowspan="2"><span class="lv lv-vh">HIGH</span><br><span class="reading">likelihood 7.75</span></td></tr>
+                  <tr><td class="reading">Vulnerability</td><td class="reading">discovery 9, exploit 5, awareness 9, detection 8</td><td class="ref">7.75</td></tr>
+                  <tr><td class="reading">Technical impact</td><td class="reading">confidentiality 7, integrity 7, availability 7, accountability 7</td><td class="ref">7.00</td><td><span class="lv lv-vh">HIGH</span></td></tr>
+                  <tr><td class="reading">Business impact</td><td class="reading">financial 7, reputation 5, compliance 5, privacy 7</td><td class="ref">6.00</td><td><span class="lv lv-vh">HIGH</span></td></tr>
+                  <tr><td><strong>Severity</strong></td><td class="reading">HIGH likelihood &times; HIGH business impact</td><td></td><td><span class="lv lv-vh">Critical</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; Now enforce MFA. Opportunity drops to 4 (special access needed) and ease of exploit to 3 &mdash; and likelihood only falls from <strong>7.75 to 7.125</strong>, still HIGH. Averaging eight factors dilutes the one control that actually decides the attack. Where a single factor is decisive, override the average and say why.</p></div>
+
+            <div class="calc" id="calc" aria-labelledby="calc-title">
+              <h3 id="calc-title">Try it: OWASP risk rating</h3>
+              <p class="note" style="margin:0 0 6px"><strong>Threat agent</strong></p>
+              <div class="calc-grid">
+                <label>Skill level<select id="o-sk"><option value="1">No technical skills (1)</option><option value="3">Some technical skills (3)</option><option value="5">Advanced computer user (5)</option><option value="6" selected>Network and programming skills (6)</option><option value="9">Security penetration skills (9)</option></select></label>
+                <label>Motive<select id="o-mo"><option value="1">Low or no reward (1)</option><option value="4">Possible reward (4)</option><option value="9" selected>High reward (9)</option></select></label>
+                <label>Opportunity<select id="o-op"><option value="0">Full access or expensive resources required (0)</option><option value="4">Special access or resources required (4)</option><option value="7" selected>Some access or resources required (7)</option><option value="9">No access or resources required (9)</option></select></label>
+                <label>Size<select id="o-si"><option value="2">Developers (2)</option><option value="2">System administrators (2)</option><option value="4">Intranet users (4)</option><option value="5">Partners (5)</option><option value="6">Authenticated users (6)</option><option value="9" selected>Anonymous Internet users (9)</option></select></label>
+              </div>
+              <p class="note" style="margin:12px 0 6px"><strong>Vulnerability</strong></p>
+              <div class="calc-grid">
+                <label>Ease of discovery<select id="o-ed"><option value="1">Practically impossible (1)</option><option value="3">Difficult (3)</option><option value="7">Easy (7)</option><option value="9" selected>Automated tools available (9)</option></select></label>
+                <label>Ease of exploit<select id="o-ee"><option value="1">Theoretical (1)</option><option value="3">Difficult (3)</option><option value="5" selected>Easy (5)</option><option value="9">Automated tools available (9)</option></select></label>
+                <label>Awareness<select id="o-aw"><option value="1">Unknown (1)</option><option value="4">Hidden (4)</option><option value="6">Obvious (6)</option><option value="9" selected>Public knowledge (9)</option></select></label>
+                <label>Intrusion detection<select id="o-id"><option value="1">Active detection in application (1)</option><option value="3">Logged and reviewed (3)</option><option value="8" selected>Logged without review (8)</option><option value="9">Not logged (9)</option></select></label>
+              </div>
+              <p class="note" style="margin:12px 0 6px"><strong>Technical impact</strong></p>
+              <div class="calc-grid">
+                <label>Loss of confidentiality<select id="o-lc"><option value="2">Minimal non-sensitive data disclosed (2)</option><option value="6">Minimal critical data disclosed (6)</option><option value="6">Extensive non-sensitive data disclosed (6)</option><option value="7" selected>Extensive critical data disclosed (7)</option><option value="9">All data disclosed (9)</option></select></label>
+                <label>Loss of integrity<select id="o-li"><option value="1">Minimal slightly corrupt data (1)</option><option value="3">Minimal seriously corrupt data (3)</option><option value="5">Extensive slightly corrupt data (5)</option><option value="7" selected>Extensive seriously corrupt data (7)</option><option value="9">All data totally corrupt (9)</option></select></label>
+                <label>Loss of availability<select id="o-la"><option value="1">Minimal secondary services interrupted (1)</option><option value="5">Minimal primary services interrupted (5)</option><option value="5">Extensive secondary services interrupted (5)</option><option value="7" selected>Extensive primary services interrupted (7)</option><option value="9">All services completely lost (9)</option></select></label>
+                <label>Loss of accountability<select id="o-lt"><option value="1">Fully traceable (1)</option><option value="7" selected>Possibly traceable (7)</option><option value="9">Completely anonymous (9)</option></select></label>
+              </div>
+              <p class="note" style="margin:12px 0 6px"><strong>Business impact</strong></p>
+              <div class="calc-grid">
+                <label>Financial damage<select id="o-fd"><option value="1">Less than the cost to fix the vulnerability (1)</option><option value="3">Minor effect on annual profit (3)</option><option value="7" selected>Significant effect on annual profit (7)</option><option value="9">Bankruptcy (9)</option></select></label>
+                <label>Reputation damage<select id="o-rd"><option value="1">Minimal damage (1)</option><option value="4">Loss of major accounts (4)</option><option value="5" selected>Loss of goodwill (5)</option><option value="9">Brand damage (9)</option></select></label>
+                <label>Non-compliance<select id="o-nc"><option value="2">Minor violation (2)</option><option value="5" selected>Clear violation (5)</option><option value="7">High profile violation (7)</option></select></label>
+                <label>Privacy violation<select id="o-pv"><option value="3">One individual (3)</option><option value="5">Hundreds of people (5)</option><option value="7" selected>Thousands of people (7)</option><option value="9">Millions of people (9)</option></select></label>
+              </div>
+              <label class="calc-check"><input type="checkbox" id="o-usebiz" checked> Use business impact (OWASP&rsquo;s advice when business information is good)</label>
+              <div class="calc-out" aria-live="polite">
+                <div><span class="k">Likelihood</span><span class="v" id="o-lik"></span></div>
+                <div><span class="k">Technical impact</span><span class="v" id="o-tech"></span></div>
+                <div><span class="k">Business impact</span><span class="v" id="o-biz"></span></div>
+                <div><span class="k">Severity</span><span class="v"><span class="lv" id="o-sev"></span></span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="caveats">
+            <div class="section-head"><h2>6 &middot; OWASP&rsquo;s Own Caveats</h2></div>
+            <p>The methodology page carries an unusually frank disclaimer. It notes there has been &ldquo;lots of debate&rdquo; about the methodology and the weighting of threat-actor skill levels, and points readers to more established alternatives: <strong>NIST SP 800-30</strong>, the <strong>Government of Canada Harmonized TRA</strong> methodology, and Mozilla&rsquo;s Risk Assessment Summary and Rapid Risk Assessment, alongside OWASP&rsquo;s threat-modelling projects. Add to that:</p>
+            <ul class="takeaways">
+              <li><strong>All factors weigh the same by default</strong> &mdash; the model &ldquo;assumes that all the factors are equally important&rdquo;. Step 6 allows a weighted average; most teams never use it.</li>
+              <li><strong>Averaging hides the decisive factor</strong> &mdash; as the MFA example shows.</li>
+              <li><strong>The numbers are uneven</strong> &mdash; Skill level jumps 1, 3, 5, 6, 9; two different options can share a rating. Treat the ratings as ordered labels, not measurements.</li>
+              <li><strong>It rates a vulnerability, not an enterprise risk</strong> &mdash; use it for findings and roll the results up into the risk register, not instead of it.</li>
+              <li><strong>&ldquo;Quite a lot of uncertainty&rdquo;</strong> &mdash; OWASP&rsquo;s phrase for its own estimates. Record the reasoning behind each pick so a second tester can challenge it.</li>
+            </ul>
+            <p class="note">For a severity-only score that the whole industry shares, see <a href="/vulnerability-scoring" class="inline-link">CVSS, EPSS, KEV &amp; SSVC</a>; OWASP Risk Rating adds the business context CVSS leaves out.</p>
+          </section>
+
+          <section id="bottom-line">
+            <div class="section-head"><h2>Bottom line</h2></div>
+            <ul class="takeaways">
+              <li><strong>16 factors, 0&ndash;9 each</strong> &mdash; eight for likelihood, eight for impact (four technical, four business).</li>
+              <li><strong>Average, band, look up</strong> &mdash; under 3 Low, under 6 Medium, else High; a symmetric 3&times;3 matrix gives Note to Critical.</li>
+              <li><strong>Business impact wins</strong> when you have it.</li>
+              <li><strong>Override the average</strong> when one factor decides the attack, and write down why.</li>
+              <li><strong>A finding-level tool</strong> &mdash; feed its results into the enterprise register.</li>
+            </ul>
+            <p class="method"><strong>Sources &amp; method.</strong> Steps, factors, option ratings, bands, severity matrix, OWASP&rsquo;s worked example and the quoted caveats from the <em>OWASP Risk Rating Methodology</em> (OWASP Foundation, community page; content licensed CC BY-SA 4.0), read in November 2026. Factor ratings are reproduced as published; the VPN example and the MFA variation are illustrative. Original analysis; no third-party graphics reproduced.</p>
+          </section>
+
+          <!--RELATED-->
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related pages</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/vulnerability-scoring"><span class="rc-title">CVSS, EPSS, KEV &amp; SSVC, Compared</span><span class="rc-desc">Four systems rate vulnerabilities, not risks: CVSS v4.0 scores severity, EPSS estimates the probability of exploitation in the next 30 days, CISA&rsquo;s KEV catalog lists what is already exploited, and SSVC turns it all into Track, Track*, Attend or Act. What each measures, CISA&rsquo;s BOD 26-04, and how to use all four together. With an SSVC calculator.</span></a>
+              <a class="related-card" href="/fmea-risk-priority-number"><span class="rc-title">FMEA Risk Priority Number, Decoded</span><span class="rc-desc">FMEA rates each failure mode for severity, occurrence and detection on 1&ndash;10 scales and multiplies them into a Risk Priority Number from 1 to 1,000. How IEC 60812:2018 and the AIAG-VDA handbook treat it, why only 120 RPN values exist and 24 combinations tie at 120, and an FMEA of a backup-and-restore process. With a calculator.</span></a>
+              <a class="related-card" href="/qualitative-risk-matrix"><span class="rc-title">Qualitative Risk Matrix, Decoded</span><span class="rc-desc">A qualitative risk assessment rates likelihood and impact in words (Very Low to Very High) and combines them with a table. NIST SP 800-30 Rev. 1&rsquo;s five levels, its two lookup tables, a worked ransomware example, why its matrix is weighted towards impact, and how to write level definitions people agree on. With an interactive matrix.</span></a>
+            </div>
+          </section>
+          <!--/RELATED-->
+
+          <p class="back-home">&larr; Back to <a href="/">Cyber security</a></p>
+        </article>
+
+        <aside class="sidebar">
+          <div class="editorial-card author-card">
+            <h2>About the Author</h2>
+            <p class="name">Manzill Surolia</p>
+            <p><strong>Education:</strong> LL.B, MCA</p>
+            <p><strong>Experience:</strong> Cyber security professional with over 10 years of experience in cyber security, governance, risk management, and compliance. Strong background in governance, risk, and compliance (GRC), with hands-on experience in security auditing, regulatory compliance (HITRUST, PCI-DSS, FedRAMP, ISO 27001, NIST), and overseeing data protection measures. Adept in designing incident response plans, business continuity plans (BCP), and driving initiatives in security posture management.</p>
+            <p class="socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a> &middot;
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+              <span class="tag-hash">&nbsp;&middot; #Manzill</span>
+            </p>
+            <div class="byline">&copy; 2026 <strong>Manzill Surolia</strong>. All rights reserved.</div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+
+
+    <script>
+    (function () {
+      var els = document.querySelectorAll('.animate');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+    (function () {
+      var G = {"Threat agent": ["sk", "mo", "op", "si"], "Vulnerability": ["ed", "ee", "aw", "id"], "Technical impact": ["lc", "li", "la", "lt"], "Business impact": ["fd", "rd", "nc", "pv"]};
+      function $(id) { return document.getElementById(id); }
+      function avg(g) { return G[g].reduce(function (s, k) { return s + +$('o-' + k).value; }, 0) / G[g].length; }
+      function lvl(x) { return x < 3 ? 0 : x < 6 ? 1 : 2; }
+      var N = ['LOW', 'MEDIUM', 'HIGH'];
+      var SEV = [['Note', 'Low', 'Medium'], ['Low', 'Medium', 'High'], ['Medium', 'High', 'Critical']]; // [impact][likelihood]
+      var CLS = { Note: 'lv-vl', Low: 'lv-l', Medium: 'lv-m', High: 'lv-h', Critical: 'lv-vh' };
+      function fmt(x) { return (Math.round(x * 1000) / 1000) + ' \u2014 ' + N[lvl(x)]; }
+      function run() {
+        var lik = (avg('Threat agent') + avg('Vulnerability')) / 2, tech = avg('Technical impact'), biz = avg('Business impact');
+        var imp = $('o-usebiz').checked ? biz : tech, sev = SEV[lvl(imp)][lvl(lik)];
+        $('o-lik').textContent = fmt(lik); $('o-tech').textContent = fmt(tech); $('o-biz').textContent = fmt(biz);
+        $('o-sev').textContent = sev; $('o-sev').className = 'lv ' + CLS[sev];
+      }
+      Object.keys(G).forEach(function (g) { G[g].forEach(function (k) { $('o-' + k).addEventListener('change', run); }); });
+      $('o-usebiz').addEventListener('change', run);
+      run();
+    })();
+    </script>
+</body>
+</html>

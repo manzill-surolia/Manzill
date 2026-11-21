@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0e3a5f">
+
+    <title>How LLMs Work, Continued | Manzill Surolia</title>
+    <meta name="description" content="How a language model is built up from one weight times one number to a transformer, and how it chooses each next token: the sentence “I cut the apple with a ___” followed through GPT-2 small, with softmax probabilities and the effect of greedy decoding, sampling, top-k, top-p and temperature, plus which settings to use at work. By Manzill Surolia.">
+    <meta name="keywords" content="how LLMs work, next-token prediction, transformer, neuron, attention, softmax, logits, sampling, greedy decoding, top-k, top-p, nucleus sampling, temperature, GPT-2">
+    <meta name="author" content="Manzill Surolia">
+
+    <link rel="canonical" href="https://www.manzill.com/how-llms-work-continued">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Manzill Surolia">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="How LLMs Work, Continued">
+    <meta property="og:description" content="From one weight to a transformer, then one sentence through GPT-2: softmax, greedy decoding, top-k, top-p and temperature.">
+    <meta property="og:url" content="https://www.manzill.com/how-llms-work-continued">
+    <meta property="og:image" content="https://www.manzill.com/how-llms-work-continued/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="How LLMs Work, Continued">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How LLMs Work, Continued">
+    <meta name="twitter:description" content="From one weight to a transformer, then one sentence through GPT-2: softmax, greedy decoding, top-k, top-p and temperature. By Manzill Surolia.">
+    <meta name="twitter:image" content="https://www.manzill.com/how-llms-work-continued/og.png">
+    <meta name="twitter:image:alt" content="How LLMs Work, Continued">
+
+    <!-- Fonts: Inter (modern UI) with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+:root {
+  --brand: #0e3a5f;
+  --brand-dark: #082438;
+  --link: #0d5d92;
+  --accent: #12a5b8;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #0f1a24;
+  --muted: #55636e;
+  --border: #dde4ea;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 12px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #5cb3e0;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --border: #26303b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); box-shadow: var(--shadow); }
+.bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; font-family: system-ui, sans-serif; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+.section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.tab:hover { background: rgba(14,58,95,.08); }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { .tab:hover { background: rgba(255,255,255,.06); } }
+
+.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--link); }
+.editorial-card p { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
+.editorial-card .byline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.editorial-card .byline strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero { margin: 26px 0 6px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
+.hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 30px; align-items: start; }
+article.content, aside.sidebar { min-width: 0; }
+article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
+article.content > section:first-child { margin-top: 6px; }
+article.content p { margin: 0 0 14px; }
+.lede { font-size: 1.06rem; line-height: 1.72; }
+.note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.reading { color: var(--muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.stat { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; border-top: 3px solid var(--accent); }
+.stat .num { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.stat .lbl { font-size: .82rem; opacity: .95; line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+table.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+table.data-table th, table.data-table td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+table.data-table thead th { background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .01em; white-space: nowrap; }
+table.data-table tbody tr:nth-child(even) { background: rgba(14,58,95,.035); }
+table.data-table tbody tr:last-child td { border-bottom: 0; }
+table.data-table tbody tr:hover { background: rgba(14,58,95,.07); }
+td.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--link); white-space: nowrap; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: rgba(18,165,184,.14); color: var(--link); }
+.dir { font-weight: 800; white-space: nowrap; }
+.dir.down { color: #1a7f4b; }
+.dir.up { color: #1a7f4b; }
+.dir.ctx { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+  table.data-table tbody tr:hover { background: rgba(14,58,95,.16); }
+  .dir.down, .dir.up { color: #4ecb8a; }
+}
+
+.callout { background: rgba(18,165,184,.10); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 0; }
+.callout p { margin: 0; font-weight: 600; color: var(--text); }
+
+ul.takeaways { margin: 6px 0 0; padding-left: 0; list-style: none; }
+ul.takeaways li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+ul.takeaways li:last-child { border-bottom: 0; }
+ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolute; left: 6px; top: 10px; font-weight: 900; }
+.method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.method strong { color: var(--text); }
+
+aside.sidebar { position: sticky; top: 64px; }
+.author-card p.name { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.author-card .socials { font-size: .9rem; line-height: 1.9; }
+.author-card .socials a { color: var(--link); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.author-card .socials a:hover { text-decoration: underline; }
+.author-card .socials a svg { width: 15px; height: 15px; flex: none; }
+.author-card .tag-hash { color: var(--muted); }
+
+.more-card h2 { color: var(--link); }
+ul.more-list { margin: 4px 0 0; padding: 0; list-style: none; }
+ul.more-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+ul.more-list li:last-child { border-bottom: 0; }
+ul.more-list a { font-weight: 700; color: var(--link); }
+ul.more-list a:hover { text-decoration: underline; }
+ul.more-list .m-desc { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
+footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+footer.site-foot a { color: var(--link); font-weight: 700; }
+footer.site-foot a:hover { text-decoration: underline; }
+footer.site-foot .sep { opacity: .5; }
+.back-home { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.back-home a { color: var(--link); font-weight: 600; }
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } aside.sidebar { position: static; margin-top: 8px; } }
+
+.js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
+.js .animate.stat-grid.in-view .stat:nth-child(2){ transition-delay: .07s; }
+.js .animate.stat-grid.in-view .stat:nth-child(3){ transition-delay: .14s; }
+.js .animate.stat-grid.in-view .stat:nth-child(4){ transition-delay: .21s; }
+.js .animate.stat-grid.in-view .stat:nth-child(5){ transition-delay: .28s; }
+.js .animate table.data-table tbody tr { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.js .animate.in-view table.data-table tbody tr { opacity: 1; transform: none; }
+.js .animate.in-view table.data-table tbody tr:nth-child(2){ transition-delay: .03s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(3){ transition-delay: .06s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(4){ transition-delay: .09s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(5){ transition-delay: .12s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(6){ transition-delay: .15s; }
+ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 6px 0 0; }
+ol.steps li { counter-increment: step; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--border); font-size: .97rem; }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li::before { content: counter(step); position: absolute; left: 2px; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0; }
+.flow span { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; color: var(--link); }
+.flow i { font-style: normal; color: var(--muted); font-weight: 800; }
+/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
+.topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
+.topbar a { color: var(--link); }
+.topbar a:hover { text-decoration: underline; }
+.topbar .top-socials { display: inline-flex; align-items: center; gap: 12px; font-size: .86rem; font-weight: 700; }
+.topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
+.topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
+.topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
+.top-nav summary::-webkit-details-marker { display: none; }
+.top-nav summary::before { content: "\2630"; font-weight: 400; }
+.top-nav[open] summary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.top-nav .tn-panel { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; padding: 2px 8px 10px; font-size: .95rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0,0,0,.22); }
+@media (min-width: 640px) { .top-nav .tn-panel { columns: 2 240px; column-gap: 18px; } }
+@media (max-width: 599px) {
+  .topbar .top-row { gap: 8px 10px; }
+  .topbar .top-home { font-size: .72rem; letter-spacing: .03em; }
+  .top-nav summary { padding: 3px 9px; }
+  .topbar .top-socials svg { width: 18px; height: 18px; }
+  .topbar .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.page-nav { display: none; min-width: 0; font-size: .88rem; }
+.page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+.page-nav summary { cursor: pointer; list-style: none; padding: 10px 14px; font-weight: 800; color: var(--link); display: flex; align-items: center; gap: 8px; }
+.page-nav summary::-webkit-details-marker { display: none; }
+.page-nav summary::before { content: "\2630"; font-weight: 400; }
+.page-nav summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); transition: transform .15s ease; }
+.page-nav details[open] summary::after { transform: rotate(180deg); }
+.page-nav .pn-count { color: var(--muted); font-weight: 600; }
+.page-nav .pn-body { padding: 0 8px 10px; }
+.pn-sec { break-inside: avoid; padding-bottom: 4px; }
+.pn-group { margin: 10px 6px 4px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pn-sec ul { list-style: none; margin: 0; padding: 0; }
+.pn-sec li > a, .pn-sec li[aria-current] { display: block; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; }
+.pn-sec li > a { color: var(--link); font-weight: 600; }
+.pn-sec li > a:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+.pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+@media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  main { max-width: 1440px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  .layout { grid-template-columns: 270px minmax(0, 1fr) 300px; gap: 28px; }
+  .top-nav { display: none; }
+  .page-nav { display: block; position: sticky; top: 72px; }
+  .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body { zoom: .8; }
+  .page-nav details { max-height: calc(125vh - 110px); }
+}
+.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
+.section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
+.related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+.related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+a.related-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+a.related-card:hover { border-color: var(--accent); }
+a.related-card:hover .rc-title { text-decoration: underline; }
+.rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
+.rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+/* /ARTICLE-LINKS */
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Manzill Surolia",
+      "url": "https://www.manzill.com/",
+      "image": "https://www.manzill.com/manzill-og.png",
+      "jobTitle": "Cyber Security & GRC Professional",
+      "knowsAbout": [
+        "Large Language Models",
+        "Transformers",
+        "AI Security",
+        "Machine Learning",
+        "Prompt Injection"
+      ],
+      "sameAs": [
+        "https://in.linkedin.com/in/manzill",
+        "https://github.com/manzill-surolia"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "headline": "How LLMs Work, Continued",
+      "description": "A sequel to How LLMs Work, Explained: building a transformer up from one weight, then following one sentence through GPT-2 small to see how softmax, greedy decoding, top-k, top-p and temperature choose the next token.",
+      "author": {
+        "@type": "Person",
+        "name": "Manzill Surolia",
+        "url": "https://www.manzill.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Manzill Surolia"
+      },
+      "datePublished": "2026-11-21",
+      "dateModified": "2026-11-21",
+      "articleSection": "AI",
+      "keywords": "how LLMs work, next-token prediction, transformer, neuron, attention, softmax, logits, sampling, greedy decoding, top-k, top-p, nucleus sampling, temperature, GPT-2",
+      "image": "https://www.manzill.com/how-llms-work-continued/og.png",
+      "mainEntityOfPage": "https://www.manzill.com/how-llms-work-continued",
+      "about": [
+        "Large language models",
+        "Transformer architecture",
+        "Next-token prediction",
+        "Decoding and sampling"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <main>
+      <section class="hero">
+        <!--TOPBAR-->
+        <div class="topbar">
+          <div class="top-row">
+            <details class="top-nav">
+              <summary>All pages</summary>
+              <nav class="tn-panel" aria-label="All pages">
+                <div class="pn-sec">
+                  <p class="pn-group">Frameworks &amp; GRC</p>
+                  <ul>
+                    <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                    <li><a href="/iso-27001-2022" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</a></li>
+                    <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                    <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                    <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                    <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                    <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                    <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+                    <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Security operations</p>
+                  <ul>
+                    <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                    <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                    <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                    <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                    <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                    <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                    <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Networks &amp; identity</p>
+                  <ul>
+                    <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                    <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">AI</p>
+                  <ul>
+                    <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                    <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                    <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                    <li aria-current="page" title="From one weight to ChatGPT, then top-k, top-p, temperature">How LLMs Work, Continued</li>
+                    <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                    <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                    <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                    <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Law &amp; India</p>
+                  <ul>
+                    <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                    <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+                    <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Careers &amp; skills</p>
+                  <ul>
+                    <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                    <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                    <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                    <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </details>
+            <a class="top-home" href="https://www.manzill.com/">Cyber security analysis</a>
+            <span class="top-socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="tb-label">LinkedIn</span></a>
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="tb-label">GitHub</span></a>
+            </span>
+          </div>
+        </div>
+        <!--/TOPBAR-->
+        <h1>How LLMs Work, Continued</h1>
+        <p class="sub">Part two. A transformer built up from multiplying one number by one weight, then the sentence &ldquo;I cut the apple with a ___&rdquo; followed through GPT-2 small, all the way to how the next word is chosen.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#building-blocks">One weight to ChatGPT</a>
+        <a class="tab" href="#one-sentence">One sentence</a>
+        <a class="tab" href="#picking">Picking a token</a>
+        <a class="tab" href="#loop">The loop</a>
+        <a class="tab" href="#at-work">At work</a>
+        <a class="tab" href="#bottom-line">Bottom line</a>
+      </nav>
+
+      <div class="layout">
+        <!--ALLPAGES-->
+        <nav class="page-nav" aria-label="All pages">
+          <details>
+          <summary>All pages <span class="pn-count">(33)</span></summary>
+          <div class="pn-body">
+            <div class="pn-sec">
+              <p class="pn-group">Frameworks &amp; GRC</p>
+              <ul>
+                <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                <li><a href="/iso-27001-2022" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</a></li>
+                <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+                <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Security operations</p>
+              <ul>
+                <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Networks &amp; identity</p>
+              <ul>
+                <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">AI</p>
+              <ul>
+                <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                <li aria-current="page" title="From one weight to ChatGPT, then top-k, top-p, temperature">How LLMs Work, Continued</li>
+                <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Law &amp; India</p>
+              <ul>
+                <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+                <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Careers &amp; skills</p>
+              <ul>
+                <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+              </ul>
+            </div>
+          </div>
+          </details>
+          <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+        </nav>
+        <!--/ALLPAGES-->
+        <article class="content">
+
+          <section id="overview">
+            <div class="stat-grid animate">
+              <div class="stat"><span class="num">1</span><span class="lbl">sentence followed end to end</span></div>
+              <div class="stat"><span class="num">8</span><span class="lbl">steps from one weight to ChatGPT</span></div>
+              <div class="stat"><span class="num">768</span><span class="lbl">numbers per token in GPT-2 small</span></div>
+              <div class="stat"><span class="num">50,257</span><span class="lbl">candidate next tokens, every step</span></div>
+              <div class="stat"><span class="num">16%</span><span class="lbl">the chance &ldquo;knife&rdquo; comes next</span></div>
+            </div>
+            <p class="lede"><a href="/how-llms-work">How LLMs Work, Explained</a> gave the overview: a prompt is tokenised, embedded, passed through transformer layers, and one next token comes out. This page goes into the two places that overview skipped. First, <strong>what a transformer is actually made of</strong>, built up from multiplying one number by one weight. Second, <strong>how the next token is chosen</strong>: one sentence, &ldquo;I cut the apple with a ___&rdquo;, followed through GPT-2 small, with the probabilities and the effect of greedy decoding, top-k, top-p and temperature on them.</p>
+          </section>
+
+          <section id="building-blocks">
+            <div class="section-head"><h2>1 &middot; From One Weight to ChatGPT</h2></div>
+            <div class="flow" aria-label="From a weight to ChatGPT"><span>Weight</span><i>&rarr;</i><span>Weighted sum</span><i>&rarr;</i><span>Neuron</span><i>&rarr;</i><span>Layer</span><i>&rarr;</i><span>Network</span><i>&rarr;</i><span>Attention</span><i>&rarr;</i><span>Transformer block</span><i>&rarr;</i><span>ChatGPT</span></div>
+            <p>Nothing in a language model is more complicated than multiplication and addition. The complexity comes from how many times the same few steps are repeated, and from what training sets the weights to.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>You get</th><th>By adding</th><th>Plain meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A scaled input</strong></td><td class="reading">One number &times; one weight</td><td class="reading">On its own, nothing useful. The weight says how much this input matters</td></tr>
+                  <tr><td><strong>Weighted sum</strong></td><td class="reading">Many of those, added up</td><td class="reading">Several inputs combined, each counted by its own weight</td></tr>
+                  <tr><td><strong>Neuron</strong></td><td class="reading">A bias, then a curve</td><td class="reading">The bias shifts the sum; the curve (an activation function such as GELU, which GPT-2 uses) bends it, so stacking neurons can model more than straight lines</td></tr>
+                  <tr><td><strong>Layer</strong></td><td class="reading">Many neurons side by side</td><td class="reading">Each neuron reads the same input and picks out a different pattern</td></tr>
+                  <tr><td><strong>Neural network</strong></td><td class="reading">Layers stacked</td><td class="reading">Each layer works on the output of the one before, so later layers find patterns in patterns</td></tr>
+                  <tr><td><strong>Attention</strong></td><td class="reading">Every word scores every other word</td><td class="reading">Each token decides which other tokens matter to its meaning and pulls information from them</td></tr>
+                  <tr><td><strong>Transformer block</strong></td><td class="reading">Attention + a network</td><td class="reading">Attention mixes information between tokens; the network then processes each token on its own</td></tr>
+                  <tr><td><strong>A GPT model</strong></td><td class="reading">Dozens of blocks, trained on next-word prediction</td><td class="reading">GPT-2 small stacks 12 blocks; GPT-3 stacks 96. Chat models such as ChatGPT add instruction tuning and alignment on top</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; Run the ladder backwards and every answer a chat model gives breaks down into a very large number of multiplications of one number by one weight. <strong>Training decides the weights; nothing else in the model is learned.</strong> GPT-2 small has about 124 million of them.</p></div>
+          </section>
+
+          <section id="one-sentence">
+            <div class="section-head"><h2>2 &middot; One Sentence Through the Model</h2></div>
+            <p>Take the unfinished sentence <strong>&ldquo;I cut the apple with a ___&rdquo;</strong>. A person knows the gap is probably a knife. Here is how GPT-2 small gets there.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Stage</th><th>What happens</th><th>In this sentence</th></tr></thead>
+                <tbody>
+                  <tr><td class="ref">1 &middot; Tokens</td><td class="reading">The text is cut into pieces and each piece is looked up in a fixed vocabulary to get an ID number</td><td class="reading">&ldquo;apple&rdquo; becomes 17180. That number is only a label: it says nothing about fruit</td></tr>
+                  <tr><td class="ref">2 &middot; Embeddings</td><td class="reading">Each ID is replaced by a list of learned numbers that places related tokens near each other</td><td class="reading">In GPT-2 small every token becomes 768 numbers; position information is added so order counts</td></tr>
+                  <tr><td class="ref">3 &middot; Attention</td><td class="reading">Each token looks back over the tokens before it and collects what is relevant</td><td class="reading">The last token, &ldquo;a&rdquo;, now carries information from &ldquo;cut&rdquo; and &ldquo;apple&rdquo;</td></tr>
+                  <tr><td class="ref">4 &middot; Network</td><td class="reading">A feed-forward network transforms each token&rsquo;s numbers using patterns learned in training</td><td class="reading">The representation of &ldquo;a&rdquo; moves closer to &ldquo;something you cut an apple with&rdquo;</td></tr>
+                  <tr><td class="ref">5 &middot; Stack</td><td class="reading">Attention and network repeat, block after block</td><td class="reading">12 times in GPT-2 small, each pass refining the last</td></tr>
+                  <tr><td class="ref">6 &middot; Scores</td><td class="reading">The final numbers for the last token are compared with every token in the vocabulary, giving one score (a <em>logit</em>) each</td><td class="reading">50,257 scores, one for every token GPT-2 knows</td></tr>
+                  <tr><td class="ref">7 &middot; Softmax</td><td class="reading">The scores are turned into probabilities that add up to 100%</td><td class="reading"><strong>knife 16%</strong>, <strong>fork 14%</strong>, and thousands of other tokens sharing the rest</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="formula">p<sub>i</sub> = exp(z<sub>i</sub> &divide; T) &divide; &Sigma;<sub>j</sub> exp(z<sub>j</sub> &divide; T)</div>
+            <p>That is softmax: <em>z</em> is a token&rsquo;s score and <em>T</em> is the temperature, which is 1 unless someone changes it. The exponential (exp) makes high scores win by a wide margin, and dividing by the total makes everything add up to 1. Note what the model has produced: <strong>not a word but a probability for every possible word</strong>. Choosing one is a separate step.</p>
+          </section>
+
+          <section id="picking">
+            <div class="section-head"><h2>3 &middot; Picking the Next Token</h2></div>
+            <p>With knife at 16%, the model is far from certain. How the next token is chosen from those 50,257 probabilities is set by a few decoding settings. None of them changes the model; they change only which of its guesses get used.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Method</th><th>What it does</th><th>In the apple sentence</th><th>Failure mode</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Greedy</strong></td><td class="reading">Always take the most probable token</td><td class="reading">Always &ldquo;knife&rdquo;</td><td class="reading">Repetitive. Over a long text GPT-2 falls into loops, repeating the same phrase</td></tr>
+                  <tr><td><strong>Sampling</strong></td><td class="reading">Draw at random, weighted by probability</td><td class="reading">Knife 16% of the time, fork 14%, and so on</td><td class="reading">Can pick an unlikely token: 33% of the probability sits outside the top 50 tokens</td></tr>
+                  <tr><td><strong>Top-k</strong></td><td class="reading">Keep only the <em>k</em> most probable tokens, rescale, then sample</td><td class="reading">With k&nbsp;=&nbsp;3: knife 40%, fork 36%, sharp 24%</td><td class="reading">A fixed <em>k</em> is too narrow when many words fit and too wide when one clearly does</td></tr>
+                  <tr><td><strong>Top-p</strong> (nucleus)</td><td class="reading">Keep the smallest set of tokens whose probabilities add up to <em>p</em>, such as 90%, then sample</td><td class="reading">The kept set grows or shrinks with the model&rsquo;s confidence</td><td class="reading">With a flat distribution the set can still be large</td></tr>
+                  <tr><td><strong>Temperature</strong></td><td class="reading">Divide every score by <em>T</em> before softmax. Below 1 sharpens the distribution, above 1 flattens it</td><td class="reading">Knife is 44% at T&nbsp;0.5 and 3% at T&nbsp;1.5</td><td class="reading">Low is focused but bland; high is varied and more likely to go off track</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; <strong>The figures fit together.</strong> Top-k only rescales the survivors. Knife rises from 16% to 40%, so the top three must hold 16% &divide; 0.40 = 40% of the probability together. Fork then works out at 14% &divide; 0.40 = 35%, which is the 36% shown once rounding is allowed for, and &ldquo;sharp&rdquo; must start at about 24% &times; 0.40 &asymp; 10%. Knife, fork and sharp together hold about 40% of the probability; the other 50,254 tokens share the remaining 60%.</p></div>
+            <p>Top-k, top-p and temperature are usually combined: a temperature to set how adventurous the model is, then top-p or top-k to cut off the long tail so that a 0.01% token cannot be drawn by bad luck.</p>
+          </section>
+
+          <section id="loop">
+            <div class="section-head"><h2>4 &middot; The Loop</h2></div>
+            <div class="flow" aria-label="Generation loop"><span>Sentence</span><i>&rarr;</i><span>Model</span><i>&rarr;</i><span>50,257 probabilities</span><i>&rarr;</i><span>Pick one</span><i>&rarr;</i><span>Append</span><i>&#8635;</i></div>
+            <p>Once &ldquo;knife&rdquo; is chosen it is added to the sentence, and the whole pass runs again on &ldquo;I cut the apple with a knife&rdquo; to choose the token after it. That is all text generation is: one token at a time, each chosen from a fresh probability list, until the model produces a stop token (in GPT-2, <code>&lt;|endoftext|&gt;</code>) or hits a length limit.</p>
+            <ul>
+              <li><strong>Why greedy text loops:</strong> once a phrase has appeared, the model sees it in its own input, which makes the same phrase more probable again. Always taking the top token never breaks the cycle; sampling usually does.</li>
+              <li><strong>Why answers can change:</strong> with sampling on, the same prompt follows a different path through the probabilities each time, and one different early token changes everything after it.</li>
+              <li><strong>Why it is fast enough:</strong> a <em>KV cache</em> keeps the attention keys and values already computed for earlier tokens, so each new token only costs its own pass.</li>
+              <li><strong>Why it has a limit:</strong> every pass reads the whole sentence so far, up to the context window. GPT-2 small&rsquo;s is 1,024 tokens.</li>
+            </ul>
+          </section>
+
+          <section id="at-work">
+            <div class="section-head"><h2>5 &middot; What the Settings Mean at Work</h2></div>
+            <p>Most AI tools expose some of these settings, and many set them for you. They are worth understanding for one reason: <strong>they change how an answer is worded, never what the model knows.</strong> If the right answer is not among the model&rsquo;s likely tokens, no setting will find it.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Setting</th><th>Use it for</th><th>Watch for</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Temperature 0 / greedy</strong></td><td class="reading">Extraction, classification, structured output, anything that must be repeatable or reviewed</td><td class="reading">Consistent is not correct: a wrong answer comes back the same way every time. Long outputs can loop</td></tr>
+                  <tr><td><strong>Low (about 0.2&ndash;0.5)</strong></td><td class="reading">Summaries and answers grounded in supplied documents</td><td class="reading">Still sampling, so still a small chance of a stray token</td></tr>
+                  <tr><td><strong>Moderate (about 0.7&ndash;1) with top-p</strong></td><td class="reading">Drafting emails, reports, code comments</td><td class="reading">Facts and figures in the draft need checking</td></tr>
+                  <tr><td><strong>High (above 1)</strong></td><td class="reading">Brainstorming, naming, alternatives</td><td class="reading">More tokens from the tail, which is where fluent but invented details come from</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; <strong>For audit and regulated work</strong>, record the model and version, the decoding settings and the output itself. Even at temperature 0, many hosted APIs do not promise identical output on every call, and some newer reasoning models do not let you set temperature at all. Reproducibility comes from keeping the record, not from re-running the prompt. Related risks are covered in <a href="/ai-security">AI Security: New Attack Surface</a>.</p></div>
+          </section>
+
+          <section id="bottom-line">
+            <div class="section-head"><h2>Bottom line</h2></div>
+            <ul class="takeaways">
+              <li><strong>Only multiplication and addition</strong> &mdash; a transformer is weights times numbers, summed, bent by a curve, and repeated at scale.</li>
+              <li><strong>The model outputs probabilities, not words</strong> &mdash; for &ldquo;I cut the apple with a ___&rdquo; GPT-2 small is only 16% sure of &ldquo;knife&rdquo;.</li>
+              <li><strong>Decoding is a separate choice</strong> &mdash; greedy, top-k, top-p and temperature decide which guess is used.</li>
+              <li><strong>Generation is a loop</strong> &mdash; append one token, run again, until a stop token.</li>
+              <li><strong>Settings change style, not knowledge</strong> &mdash; pick them for the job, and log them where it matters.</li>
+            </ul>
+            <p class="method"><strong>Sources &amp; method.</strong> The structure of this page follows two YouTube Shorts: <a href="https://www.youtube.com/shorts/6oolKpWUp0g" rel="noopener">&ldquo;Ok, So Basically ChatGPT&rdquo;</a> by Graduate ML (the ladder from one weight to ChatGPT) and <a href="https://www.youtube.com/shorts/3zSgoUglSGQ" rel="noopener">&ldquo;How an LLM Works in 90 Seconds&rdquo;</a> by Deepak Jose (the apple sentence). The GPT-2 small probabilities (knife 16%, fork 14%, the top-50 tail, top-k and temperature figures) and the token ID for &ldquo;apple&rdquo; are quoted from the second video&rsquo;s description and were not re-measured for this page. Vocabulary size, width, block count and context length are GPT-2 small&rsquo;s published configuration; GPT-3&rsquo;s block count is from its paper (Brown et al., 2020). Top-p sampling and the analysis of repetition in greedy decoding are from Holtzman et al., &ldquo;The Curious Case of Neural Text Degeneration&rdquo; (2019). The settings guidance is the author&rsquo;s. Original text; no third-party graphics or text reproduced.</p>
+          </section>
+
+          <!--RELATED-->
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related pages</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/how-llms-work"><span class="rc-title">How LLMs Work, Explained</span><span class="rc-desc">How a large language model turns a prompt into an answer: tokenisation, embeddings, attention (with the maths in one line), the transformer stack and next-token sampling; the three architecture families; the training pipeline from pre-training to alignment; and the exact points where security risks — prompt injection, data leakage, poisoning, hallucination — enter.</span></a>
+              <a class="related-card" href="/ai-glossary"><span class="rc-title">AI Glossary</span><span class="rc-desc">97 AI terms in plain English, grouped from foundations to governance — models and training, generative AI, agents and retrieval, attacks and failure modes, infrastructure, evaluation and governance — each with the risk angle most glossaries leave out.</span></a>
+              <a class="related-card" href="/prompt-frameworks"><span class="rc-title">Prompt Frameworks, Compared</span><span class="rc-desc">RTF, TAG, RACE, CARE, RISE, PACT, SOLVE and DREAM: eight prompt-writing acronyms, decoded and compared. All eight are subsets of seven elements — role, context, task, constraints, format, example and a success test — shown in one matrix, with one security task written three ways and the rules for prompting safely at work.</span></a>
+            </div>
+          </section>
+          <!--/RELATED-->
+
+          <p class="back-home">&larr; Back to <a href="/">Cyber security</a></p>
+        </article>
+
+        <aside class="sidebar">
+          <div class="editorial-card author-card">
+            <h2>About the Author</h2>
+            <p class="name">Manzill Surolia</p>
+            <p><strong>Education:</strong> LL.B, MCA</p>
+            <p><strong>Experience:</strong> Cyber security professional with over 10 years of experience in cyber security, governance, risk management, and compliance. Strong background in governance, risk, and compliance (GRC), with hands-on experience in security auditing, regulatory compliance (HITRUST, PCI-DSS, FedRAMP, ISO 27001, NIST), and overseeing data protection measures. Adept in designing incident response plans, business continuity plans (BCP), and driving initiatives in security posture management.</p>
+            <p class="socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a> &middot;
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+              <span class="tag-hash">&nbsp;&middot; #Manzill</span>
+            </p>
+            <div class="byline">&copy; 2026 <strong>Manzill Surolia</strong>. All rights reserved.</div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+
+
+    <script>
+    (function () {
+      var els = document.querySelectorAll('.animate');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+    </script>
+</body>
+</html>

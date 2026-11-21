@@ -93,7 +93,7 @@ PAGES: list[tuple[str, str, str, tuple[str, str, str]]] = [
      "Tokens, attention, training &mdash; and where risk enters",
      ("how-llms-work-continued", "ai-security", "ai-glossary")),
     ("how-llms-work-continued", "How LLMs Work, Continued",
-     "From one weight to ChatGPT, then top-k, top-p, temperature",
+     "13 steps with the maths, from one weight to ChatGPT",
      ("how-llms-work", "ai-glossary", "prompt-frameworks")),
     ("cybersecurity-kris", "Cybersecurity KRIs",
      "Measuring risk, not activity: 24 KPI&ndash;KRI pairs",

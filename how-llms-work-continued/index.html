@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#0e3a5f">
 
     <title>How LLMs Work, Continued | Manzill Surolia</title>
-    <meta name="description" content="How a language model is built up from one weight times one number to a transformer, and how it chooses each next token: the sentence “I cut the apple with a ___” followed through GPT-2 small, with softmax probabilities and the effect of greedy decoding, sampling, top-k, top-p and temperature, plus which settings to use at work. By Manzill Surolia.">
-    <meta name="keywords" content="how LLMs work, next-token prediction, transformer, neuron, attention, softmax, logits, sampling, greedy decoding, top-k, top-p, nucleus sampling, temperature, GPT-2">
+    <meta name="description" content="How ChatGPT-style language models are built, in 13 steps with the maths: one number times one weight, a weighted sum, a neuron, a layer, a neural network, embeddings, attention, a transformer block, the stacked transformer, softmax over 50,257 tokens, greedy decoding, top-k, top-p and temperature, the generation loop, and training. The sentence “I cut the apple with a ___” is followed through GPT-2 small. By Manzill Surolia.">
+    <meta name="keywords" content="how LLMs work, how ChatGPT works, transformer, neuron, weighted sum, sigmoid, neural network, embeddings, attention, softmax, logits, greedy decoding, top-k, top-p, temperature, GPT-2">
     <meta name="author" content="Manzill Surolia">
 
     <link rel="canonical" href="https://www.manzill.com/how-llms-work-continued">
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Manzill Surolia">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="How LLMs Work, Continued">
-    <meta property="og:description" content="From one weight to a transformer, then one sentence through GPT-2: softmax, greedy decoding, top-k, top-p and temperature.">
+    <meta property="og:description" content="13 steps, with the maths, from one number times one weight to a transformer and ChatGPT — following one sentence through GPT-2.">
     <meta property="og:url" content="https://www.manzill.com/how-llms-work-continued">
     <meta property="og:image" content="https://www.manzill.com/how-llms-work-continued/og.png">
     <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How LLMs Work, Continued">
-    <meta name="twitter:description" content="From one weight to a transformer, then one sentence through GPT-2: softmax, greedy decoding, top-k, top-p and temperature. By Manzill Surolia.">
+    <meta name="twitter:description" content="13 steps, with the maths, from one number times one weight to a transformer and ChatGPT — following one sentence through GPT-2. By Manzill Surolia.">
     <meta name="twitter:image" content="https://www.manzill.com/how-llms-work-continued/og.png">
     <meta name="twitter:image:alt" content="How LLMs Work, Continued">
 
@@ -297,7 +297,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         "TechArticle"
       ],
       "headline": "How LLMs Work, Continued",
-      "description": "A sequel to How LLMs Work, Explained: building a transformer up from one weight, then following one sentence through GPT-2 small to see how softmax, greedy decoding, top-k, top-p and temperature choose the next token.",
+      "description": "A sequel to How LLMs Work, Explained: a language model built up in 13 steps with the maths, from one weight to a transformer and ChatGPT, following one sentence through GPT-2 small.",
       "author": {
         "@type": "Person",
         "name": "Manzill Surolia",
@@ -310,7 +310,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
       "datePublished": "2026-11-21",
       "dateModified": "2026-11-21",
       "articleSection": "AI",
-      "keywords": "how LLMs work, next-token prediction, transformer, neuron, attention, softmax, logits, sampling, greedy decoding, top-k, top-p, nucleus sampling, temperature, GPT-2",
+      "keywords": "how LLMs work, how ChatGPT works, transformer, neuron, weighted sum, sigmoid, neural network, embeddings, attention, softmax, logits, greedy decoding, top-k, top-p, temperature, GPT-2",
       "image": "https://www.manzill.com/how-llms-work-continued/og.png",
       "mainEntityOfPage": "https://www.manzill.com/how-llms-work-continued",
       "about": [
@@ -371,7 +371,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                     <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
                     <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
                     <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
-                    <li aria-current="page" title="From one weight to ChatGPT, then top-k, top-p, temperature">How LLMs Work, Continued</li>
+                    <li aria-current="page" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</li>
                     <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
                     <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
                     <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
@@ -406,15 +406,24 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         </div>
         <!--/TOPBAR-->
         <h1>How LLMs Work, Continued</h1>
-        <p class="sub">Part two. A transformer built up from multiplying one number by one weight, then the sentence &ldquo;I cut the apple with a ___&rdquo; followed through GPT-2 small, all the way to how the next word is chosen.</p>
+        <p class="sub">Part two. Thirteen steps, each adding one idea to the last: from multiplying one number by one weight, to a transformer, to ChatGPT choosing the next word. With the maths at every step.</p>
       </section>
 
       <nav class="tabs" aria-label="Sections">
         <a class="tab" href="#overview">Overview</a>
-        <a class="tab" href="#building-blocks">One weight to ChatGPT</a>
-        <a class="tab" href="#one-sentence">One sentence</a>
-        <a class="tab" href="#picking">Picking a token</a>
-        <a class="tab" href="#loop">The loop</a>
+        <a class="tab" href="#step-1">1 &middot; Weight</a>
+        <a class="tab" href="#step-2">2 &middot; Sum</a>
+        <a class="tab" href="#step-3">3 &middot; Neuron</a>
+        <a class="tab" href="#step-4">4 &middot; Layer</a>
+        <a class="tab" href="#step-5">5 &middot; Network</a>
+        <a class="tab" href="#step-6">6 &middot; Tokens</a>
+        <a class="tab" href="#step-7">7 &middot; Attention</a>
+        <a class="tab" href="#step-8">8 &middot; Block</a>
+        <a class="tab" href="#step-9">9 &middot; Transformer</a>
+        <a class="tab" href="#step-10">10 &middot; Softmax</a>
+        <a class="tab" href="#step-11">11 &middot; Pick</a>
+        <a class="tab" href="#step-12">12 &middot; Loop</a>
+        <a class="tab" href="#step-13">13 &middot; ChatGPT</a>
         <a class="tab" href="#at-work">At work</a>
         <a class="tab" href="#bottom-line">Bottom line</a>
       </nav>
@@ -464,7 +473,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
                 <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
                 <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
-                <li aria-current="page" title="From one weight to ChatGPT, then top-k, top-p, temperature">How LLMs Work, Continued</li>
+                <li aria-current="page" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</li>
                 <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
                 <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
                 <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
@@ -497,61 +506,104 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="overview">
             <div class="stat-grid animate">
+              <div class="stat"><span class="num">13</span><span class="lbl">steps from one weight to ChatGPT</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">sentence followed end to end</span></div>
-              <div class="stat"><span class="num">8</span><span class="lbl">steps from one weight to ChatGPT</span></div>
               <div class="stat"><span class="num">768</span><span class="lbl">numbers per token in GPT-2 small</span></div>
               <div class="stat"><span class="num">50,257</span><span class="lbl">candidate next tokens, every step</span></div>
               <div class="stat"><span class="num">16%</span><span class="lbl">the chance &ldquo;knife&rdquo; comes next</span></div>
             </div>
-            <p class="lede"><a href="/how-llms-work">How LLMs Work, Explained</a> gave the overview: a prompt is tokenised, embedded, passed through transformer layers, and one next token comes out. This page goes into the two places that overview skipped. First, <strong>what a transformer is actually made of</strong>, built up from multiplying one number by one weight. Second, <strong>how the next token is chosen</strong>: one sentence, &ldquo;I cut the apple with a ___&rdquo;, followed through GPT-2 small, with the probabilities and the effect of greedy decoding, top-k, top-p and temperature on them.</p>
+            <p class="lede"><a href="/how-llms-work">How LLMs Work, Explained</a> gave the overview. This page builds the machine instead, one step at a time. It starts from the smallest piece, <strong>one number multiplied by one weight</strong>, and each step adds exactly one idea to the step before. By Step 9 the pieces have become a transformer; by Step 13 they have become ChatGPT. Every step has its formula and, where it helps, real numbers: five example inputs for the first steps, then the sentence <strong>&ldquo;I cut the apple with a ___&rdquo;</strong> followed through GPT-2 small.</p>
+            <div class="flow" aria-label="The 13 steps"><span>1 &middot; Weight</span><i>&rarr;</i><span>2 &middot; Sum</span><i>&rarr;</i><span>3 &middot; Neuron</span><i>&rarr;</i><span>4 &middot; Layer</span><i>&rarr;</i><span>5 &middot; Network</span><i>&rarr;</i><span>6 &middot; Tokens</span><i>&rarr;</i><span>7 &middot; Attention</span><i>&rarr;</i><span>8 &middot; Block</span><i>&rarr;</i><span>9 &middot; Transformer</span><i>&rarr;</i><span>10 &middot; Softmax</span><i>&rarr;</i><span>11 &middot; Pick</span><i>&rarr;</i><span>12 &middot; Loop</span><i>&rarr;</i><span>13 &middot; ChatGPT</span></div>
           </section>
 
-          <section id="building-blocks">
-            <div class="section-head"><h2>1 &middot; From One Weight to ChatGPT</h2></div>
-            <div class="flow" aria-label="From a weight to ChatGPT"><span>Weight</span><i>&rarr;</i><span>Weighted sum</span><i>&rarr;</i><span>Neuron</span><i>&rarr;</i><span>Layer</span><i>&rarr;</i><span>Network</span><i>&rarr;</i><span>Attention</span><i>&rarr;</i><span>Transformer block</span><i>&rarr;</i><span>ChatGPT</span></div>
-            <p>Nothing in a language model is more complicated than multiplication and addition. The complexity comes from how many times the same few steps are repeated, and from what training sets the weights to.</p>
+          <section id="step-1">
+            <div class="section-head"><h2>Step 1 &middot; Multiply a Number by a Weight</h2></div>
+            <div class="flow" aria-label="Step 1"><span>Input x</span><i>&times;</i><span>Weight w</span><i>&rarr;</i><span>Scaled input</span></div>
+            <div class="formula">y = w &middot; x</div>
+            <p>Start with one input, <em>x</em> = 0.3, and one weight, <em>w</em> = 0.5. The result is 0.15. On its own this does almost nothing: the weight only says how much this one input should count. Every step that follows is built from this operation.</p>
+          </section>
+
+          <section id="step-2">
+            <div class="section-head"><h2>Step 2 &middot; Add Many of Them Up</h2></div>
+            <div class="flow" aria-label="Step 2"><span>Many scaled inputs</span><i>+</i><span>Add together</span><i>&rarr;</i><span>Weighted sum</span></div>
+            <div class="formula">&Sigma;<sub>i</sub> w<sub>i</sub>x<sub>i</sub> = w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + &hellip; + w<sub>n</sub>x<sub>n</sub></div>
             <div class="table-wrap animate">
               <table class="data-table">
-                <thead><tr><th>You get</th><th>By adding</th><th>Plain meaning</th></tr></thead>
+                <thead><tr><th>Input x<sub>i</sub></th><th>Weight w<sub>i</sub></th><th>w<sub>i</sub>x<sub>i</sub></th></tr></thead>
                 <tbody>
-                  <tr><td><strong>A scaled input</strong></td><td class="reading">One number &times; one weight</td><td class="reading">On its own, nothing useful. The weight says how much this input matters</td></tr>
-                  <tr><td><strong>Weighted sum</strong></td><td class="reading">Many of those, added up</td><td class="reading">Several inputs combined, each counted by its own weight</td></tr>
-                  <tr><td><strong>Neuron</strong></td><td class="reading">A bias, then a curve</td><td class="reading">The bias shifts the sum; the curve (an activation function such as GELU, which GPT-2 uses) bends it, so stacking neurons can model more than straight lines</td></tr>
-                  <tr><td><strong>Layer</strong></td><td class="reading">Many neurons side by side</td><td class="reading">Each neuron reads the same input and picks out a different pattern</td></tr>
-                  <tr><td><strong>Neural network</strong></td><td class="reading">Layers stacked</td><td class="reading">Each layer works on the output of the one before, so later layers find patterns in patterns</td></tr>
-                  <tr><td><strong>Attention</strong></td><td class="reading">Every word scores every other word</td><td class="reading">Each token decides which other tokens matter to its meaning and pulls information from them</td></tr>
-                  <tr><td><strong>Transformer block</strong></td><td class="reading">Attention + a network</td><td class="reading">Attention mixes information between tokens; the network then processes each token on its own</td></tr>
-                  <tr><td><strong>A GPT model</strong></td><td class="reading">Dozens of blocks, trained on next-word prediction</td><td class="reading">GPT-2 small stacks 12 blocks; GPT-3 stacks 96. Chat models such as ChatGPT add instruction tuning and alignment on top</td></tr>
+                  <tr><td class="ref">0.3</td><td class="ref">0.5</td><td class="ref">0.15</td></tr>
+                  <tr><td class="ref">&minus;0.6</td><td class="ref">&minus;0.2</td><td class="ref">0.12</td></tr>
+                  <tr><td class="ref">0.8</td><td class="ref">0.4</td><td class="ref">0.32</td></tr>
+                  <tr><td class="ref">0.5</td><td class="ref">0.1</td><td class="ref">0.05</td></tr>
+                  <tr><td class="ref">0.9</td><td class="ref">&minus;0.3</td><td class="ref">&minus;0.27</td></tr>
+                  <tr><td><strong>Weighted sum</strong></td><td></td><td><strong>0.37</strong></td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; Run the ladder backwards and every answer a chat model gives breaks down into a very large number of multiplications of one number by one weight. <strong>Training decides the weights; nothing else in the model is learned.</strong> GPT-2 small has about 124 million of them.</p></div>
+            <p>Five inputs, each counted by its own weight. A positive weight lets an input push the total up, a negative one pushes it down, and a weight near zero means the input is mostly ignored.</p>
           </section>
 
-          <section id="one-sentence">
-            <div class="section-head"><h2>2 &middot; One Sentence Through the Model</h2></div>
-            <p>Take the unfinished sentence <strong>&ldquo;I cut the apple with a ___&rdquo;</strong>. A person knows the gap is probably a knife. Here is how GPT-2 small gets there.</p>
-            <div class="table-wrap animate">
-              <table class="data-table">
-                <thead><tr><th>Stage</th><th>What happens</th><th>In this sentence</th></tr></thead>
-                <tbody>
-                  <tr><td class="ref">1 &middot; Tokens</td><td class="reading">The text is cut into pieces and each piece is looked up in a fixed vocabulary to get an ID number</td><td class="reading">&ldquo;apple&rdquo; becomes 17180. That number is only a label: it says nothing about fruit</td></tr>
-                  <tr><td class="ref">2 &middot; Embeddings</td><td class="reading">Each ID is replaced by a list of learned numbers that places related tokens near each other</td><td class="reading">In GPT-2 small every token becomes 768 numbers; position information is added so order counts</td></tr>
-                  <tr><td class="ref">3 &middot; Attention</td><td class="reading">Each token looks back over the tokens before it and collects what is relevant</td><td class="reading">The last token, &ldquo;a&rdquo;, now carries information from &ldquo;cut&rdquo; and &ldquo;apple&rdquo;</td></tr>
-                  <tr><td class="ref">4 &middot; Network</td><td class="reading">A feed-forward network transforms each token&rsquo;s numbers using patterns learned in training</td><td class="reading">The representation of &ldquo;a&rdquo; moves closer to &ldquo;something you cut an apple with&rdquo;</td></tr>
-                  <tr><td class="ref">5 &middot; Stack</td><td class="reading">Attention and network repeat, block after block</td><td class="reading">12 times in GPT-2 small, each pass refining the last</td></tr>
-                  <tr><td class="ref">6 &middot; Scores</td><td class="reading">The final numbers for the last token are compared with every token in the vocabulary, giving one score (a <em>logit</em>) each</td><td class="reading">50,257 scores, one for every token GPT-2 knows</td></tr>
-                  <tr><td class="ref">7 &middot; Softmax</td><td class="reading">The scores are turned into probabilities that add up to 100%</td><td class="reading"><strong>knife 16%</strong>, <strong>fork 14%</strong>, and thousands of other tokens sharing the rest</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="formula">p<sub>i</sub> = exp(z<sub>i</sub> &divide; T) &divide; &Sigma;<sub>j</sub> exp(z<sub>j</sub> &divide; T)</div>
-            <p>That is softmax: <em>z</em> is a token&rsquo;s score and <em>T</em> is the temperature, which is 1 unless someone changes it. The exponential (exp) makes high scores win by a wide margin, and dividing by the total makes everything add up to 1. Note what the model has produced: <strong>not a word but a probability for every possible word</strong>. Choosing one is a separate step.</p>
+          <section id="step-3">
+            <div class="section-head"><h2>Step 3 &middot; Add a Bias and a Curve</h2></div>
+            <div class="flow" aria-label="Step 3"><span>Weighted sum</span><i>+</i><span>Bias b</span><i>&rarr;</i><span>Curve &sigma;</span><i>&rarr;</i><span>Neuron</span></div>
+            <div class="formula">neuron = &sigma;( &Sigma;<sub>i</sub> w<sub>i</sub>x<sub>i</sub> + b )<br>where &sigma;(z) = 1 &divide; (1 + e<sup>&minus;z</sup>)</div>
+            <p>With a bias <em>b</em> = 0.1 the sum becomes 0.47, and the S-shaped curve &sigma; turns that into <strong>0.615</strong>. The bias shifts the point at which the neuron switches on. The curve bends the output, and that bend is what matters: without it, stacking neurons could only ever produce straight lines, however many you used. GPT-2 uses a similar curve called GELU.</p>
           </section>
 
-          <section id="picking">
-            <div class="section-head"><h2>3 &middot; Picking the Next Token</h2></div>
-            <p>With knife at 16%, the model is far from certain. How the next token is chosen from those 50,257 probabilities is set by a few decoding settings. None of them changes the model; they change only which of its guesses get used.</p>
+          <section id="step-4">
+            <div class="section-head"><h2>Step 4 &middot; Put Neurons Side by Side</h2></div>
+            <div class="flow" aria-label="Step 4"><span>Neuron</span><i>&times; many</i><span>Same inputs</span><i>&rarr;</i><span>Layer</span></div>
+            <div class="formula">h = &sigma;( W x + b )</div>
+            <p>Give the same five inputs to a hundred neurons, each with its own weights, and you have a layer. The weights now form a matrix <em>W</em>, with one row per neuron (100 rows &times; 5 columns), and the biases form a vector <em>b</em>. The output <em>h</em> is a list of a hundred numbers, each neuron having picked out a different pattern in the input.</p>
+          </section>
+
+          <section id="step-5">
+            <div class="section-head"><h2>Step 5 &middot; Stack the Layers</h2></div>
+            <div class="flow" aria-label="Step 5"><span>Layer</span><i>&rarr;</i><span>Layer</span><i>&rarr;</i><span>Layer</span><i>&rarr;</i><span>Neural network</span></div>
+            <div class="formula">h<sub>&#8467;+1</sub> = &sigma;( W<sub>&#8467;</sub> h<sub>&#8467;</sub> + b<sub>&#8467;</sub> )</div>
+            <p>Feed each layer&rsquo;s output into the next. Layer <em>&#8467;</em> turns <em>h<sub>&#8467;</sub></em> into <em>h<sub>&#8467;+1</sub></em> with its own weights and biases. Early layers find simple patterns; later layers find patterns in those patterns. This is a neural network, and it can learn almost any mapping from inputs to outputs. What it cannot do yet is read a sentence: so far its inputs have been plain numbers.</p>
+          </section>
+
+          <section id="step-6">
+            <div class="section-head"><h2>Step 6 &middot; Turn Words into Numbers</h2></div>
+            <div class="flow" aria-label="Step 6"><span>Text</span><i>&rarr;</i><span>Token IDs</span><i>&rarr;</i><span>Embeddings</span></div>
+            <div class="formula">x<sub>t</sub> = E[ id<sub>t</sub> ] + P[ t ]<br>(GPT-2 small: E is 50,257 &times; 768, P is 1,024 &times; 768)</div>
+            <p>From here on, the input is <strong>&ldquo;I cut the apple with a ___&rdquo;</strong>. The text is cut into tokens and each is looked up in a fixed vocabulary: &ldquo;apple&rdquo; becomes ID 17180. That ID is only a label and says nothing about fruit, so each ID picks a row of a learned table <em>E</em>, 768 numbers placing related tokens near each other. A second table <em>P</em> adds the token&rsquo;s position <em>t</em>, so that word order counts. The sentence is now a grid of numbers, one row of 768 per token, which the network from Step 5 can take as input.</p>
+          </section>
+
+          <section id="step-7">
+            <div class="section-head"><h2>Step 7 &middot; Let Every Word Look at Every Other Word</h2></div>
+            <div class="flow" aria-label="Step 7"><span>Token rows</span><i>&rarr;</i><span>Score each pair</span><i>&rarr;</i><span>Attention</span></div>
+            <div class="formula">Attention(Q, K, V) = softmax( Q K<sup>T</sup> &divide; &radic;d<sub>k</sub> ) V<br>with Q = XW<sub>Q</sub>, K = XW<sub>K</sub>, V = XW<sub>V</sub></div>
+            <p>A plain network looks at each token alone. Attention lets every token score how relevant every earlier token is to it. Each token makes a query (<em>Q</em>: what am I looking for?), a key (<em>K</em>: what do I offer?) and a value (<em>V</em>: what do I pass on?), all by multiplying by weight matrices, as in Step 4. Query-key scores become weights through softmax, and each token takes that weighted mix of values. In the apple sentence, the last token &ldquo;a&rdquo; now carries information from &ldquo;cut&rdquo; and &ldquo;apple&rdquo;. GPT-2 small runs 12 of these attention &ldquo;heads&rdquo; side by side, each with <em>d<sub>k</sub></em> = 64.</p>
+          </section>
+
+          <section id="step-8">
+            <div class="section-head"><h2>Step 8 &middot; Combine Attention with the Network</h2></div>
+            <div class="flow" aria-label="Step 8"><span>Attention</span><i>+</i><span>Network</span><i>&rarr;</i><span>Transformer block</span></div>
+            <div class="formula">x &larr; x + Attention( LN(x) )<br>x &larr; x + FFN( LN(x) )<br>where FFN(x) = GELU( xW<sub>1</sub> + b<sub>1</sub> ) W<sub>2</sub> + b<sub>2</sub></div>
+            <p>Attention mixes information <em>between</em> tokens; a small network from Step 5, the feed-forward network (FFN), then works on each token <em>on its own</em>, widening its 768 numbers to 3,072 and back. Two extra details make it trainable at depth: LN, layer normalisation, keeps the numbers in a steady range, and the &ldquo;<em>x</em> +&rdquo; adds each result to its input instead of replacing it. In the apple sentence, the representation of &ldquo;a&rdquo; moves closer to &ldquo;something you cut an apple with&rdquo;.</p>
+          </section>
+
+          <section id="step-9">
+            <div class="section-head"><h2>Step 9 &middot; Stack the Blocks</h2></div>
+            <div class="flow" aria-label="Step 9"><span>Block</span><i>&rarr;</i><span>Block</span><i>&rarr; &hellip; &rarr;</i><span>Block</span><i>&rarr;</i><span>Transformer</span></div>
+            <div class="formula">h<sub>&#8467;+1</sub> = Block<sub>&#8467;</sub>( h<sub>&#8467;</sub> ),<br>&#8467; = 0, 1, &hellip;, L&minus;1<br>(GPT-2 small: L = 12; GPT-3: L = 96)</div>
+            <p>The same pattern as Step 5, one level up: each block refines what the one before produced. This stack is the transformer, the &ldquo;T&rdquo; in GPT. GPT-2 small has about 124 million weights in total, and every one of them is a <em>w</em> from Step 1.</p>
+          </section>
+
+          <section id="step-10">
+            <div class="section-head"><h2>Step 10 &middot; Score Every Possible Next Token</h2></div>
+            <div class="flow" aria-label="Step 10"><span>Final row for &ldquo;a&rdquo;</span><i>&rarr;</i><span>50,257 scores</span><i>&rarr;</i><span>Softmax</span><i>&rarr;</i><span>Probabilities</span></div>
+            <div class="formula">z = LN(h<sub>L</sub>) E<sup>T</sup><br>p<sub>i</sub> = exp(z<sub>i</sub> &divide; T) &divide; &Sigma;<sub>j</sub> exp(z<sub>j</sub> &divide; T)</div>
+            <p>The final 768 numbers for the last token are compared with the embedding of every token in the vocabulary (GPT-2 reuses the table <em>E</em> from Step 6), giving 50,257 scores, called logits. Softmax turns them into probabilities that add up to 100%; <em>T</em> is the temperature, 1 by default. For the apple sentence: <strong>knife 16%</strong>, <strong>fork 14%</strong>, and thousands of other tokens sharing the rest. The model has produced <strong>not a word but a probability for every possible word</strong>.</p>
+          </section>
+
+          <section id="step-11">
+            <div class="section-head"><h2>Step 11 &middot; Pick One Token</h2></div>
+            <div class="flow" aria-label="Step 11"><span>Probabilities</span><i>&rarr;</i><span>Decoding rule</span><i>&rarr;</i><span>Next token</span></div>
+            <div class="formula">greedy: argmax<sub>i</sub> p<sub>i</sub><br>top-k: p<sub>i</sub> &divide; &Sigma;<sub>j&isin;top-k</sub> p<sub>j</sub><br>top-p: smallest set S with &Sigma;<sub>i&isin;S</sub> p<sub>i</sub> &ge; p</div>
+            <p>With knife at 16%, the model is far from certain. How one token is chosen is a separate decision, made by decoding settings that change which guess is used, never the model itself.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Method</th><th>What it does</th><th>In the apple sentence</th><th>Failure mode</th></tr></thead>
@@ -560,29 +612,37 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><strong>Sampling</strong></td><td class="reading">Draw at random, weighted by probability</td><td class="reading">Knife 16% of the time, fork 14%, and so on</td><td class="reading">Can pick an unlikely token: 33% of the probability sits outside the top 50 tokens</td></tr>
                   <tr><td><strong>Top-k</strong></td><td class="reading">Keep only the <em>k</em> most probable tokens, rescale, then sample</td><td class="reading">With k&nbsp;=&nbsp;3: knife 40%, fork 36%, sharp 24%</td><td class="reading">A fixed <em>k</em> is too narrow when many words fit and too wide when one clearly does</td></tr>
                   <tr><td><strong>Top-p</strong> (nucleus)</td><td class="reading">Keep the smallest set of tokens whose probabilities add up to <em>p</em>, such as 90%, then sample</td><td class="reading">The kept set grows or shrinks with the model&rsquo;s confidence</td><td class="reading">With a flat distribution the set can still be large</td></tr>
-                  <tr><td><strong>Temperature</strong></td><td class="reading">Divide every score by <em>T</em> before softmax. Below 1 sharpens the distribution, above 1 flattens it</td><td class="reading">Knife is 44% at T&nbsp;0.5 and 3% at T&nbsp;1.5</td><td class="reading">Low is focused but bland; high is varied and more likely to go off track</td></tr>
+                  <tr><td><strong>Temperature</strong></td><td class="reading">Divide every score by <em>T</em> before softmax (Step 10). Below 1 sharpens the distribution, above 1 flattens it</td><td class="reading">Knife is 44% at T&nbsp;0.5 and 3% at T&nbsp;1.5</td><td class="reading">Low is focused but bland; high is varied and more likely to go off track</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; <strong>The figures fit together.</strong> Top-k only rescales the survivors. Knife rises from 16% to 40%, so the top three must hold 16% &divide; 0.40 = 40% of the probability together. Fork then works out at 14% &divide; 0.40 = 35%, which is the 36% shown once rounding is allowed for, and &ldquo;sharp&rdquo; must start at about 24% &times; 0.40 &asymp; 10%. Knife, fork and sharp together hold about 40% of the probability; the other 50,254 tokens share the remaining 60%.</p></div>
-            <p>Top-k, top-p and temperature are usually combined: a temperature to set how adventurous the model is, then top-p or top-k to cut off the long tail so that a 0.01% token cannot be drawn by bad luck.</p>
+            <div class="callout"><p>&#9656; <strong>The figures fit together.</strong> Top-k only rescales the survivors. Knife rises from 16% to 40%, so the top three must hold 16% &divide; 0.40 = 40% of the probability together. Fork then works out at 14% &divide; 0.40 = 35%, which is the 36% shown once rounding is allowed for, and &ldquo;sharp&rdquo; must start at about 24% &times; 0.40 &asymp; 10%. The other 50,254 tokens share the remaining 60%.</p></div>
           </section>
 
-          <section id="loop">
-            <div class="section-head"><h2>4 &middot; The Loop</h2></div>
-            <div class="flow" aria-label="Generation loop"><span>Sentence</span><i>&rarr;</i><span>Model</span><i>&rarr;</i><span>50,257 probabilities</span><i>&rarr;</i><span>Pick one</span><i>&rarr;</i><span>Append</span><i>&#8635;</i></div>
-            <p>Once &ldquo;knife&rdquo; is chosen it is added to the sentence, and the whole pass runs again on &ldquo;I cut the apple with a knife&rdquo; to choose the token after it. That is all text generation is: one token at a time, each chosen from a fresh probability list, until the model produces a stop token (in GPT-2, <code>&lt;|endoftext|&gt;</code>) or hits a length limit.</p>
+          <section id="step-12">
+            <div class="section-head"><h2>Step 12 &middot; Append It and Repeat</h2></div>
+            <div class="flow" aria-label="Step 12"><span>Sentence</span><i>&rarr;</i><span>Steps 6&ndash;11</span><i>&rarr;</i><span>New token</span><i>&rarr;</i><span>Append</span><i>&#8635;</i></div>
+            <div class="formula">x<sub>t+1</sub> ~ p( &middot; | x<sub>1</sub>, &hellip;, x<sub>t</sub> )<br>p(x<sub>1</sub>, &hellip;, x<sub>n</sub>) = &Pi;<sub>t</sub> p( x<sub>t</sub> | x<sub>&lt;t</sub> )</div>
+            <p>&ldquo;Knife&rdquo; is added to the sentence and Steps 6 to 11 run again on &ldquo;I cut the apple with a knife&rdquo;, one token at a time, until the model produces a stop token (in GPT-2, <code>&lt;|endoftext|&gt;</code>, ID 50256) or hits a length limit. That loop is text generation.</p>
             <ul>
               <li><strong>Why greedy text loops:</strong> once a phrase has appeared, the model sees it in its own input, which makes the same phrase more probable again. Always taking the top token never breaks the cycle; sampling usually does.</li>
-              <li><strong>Why answers can change:</strong> with sampling on, the same prompt follows a different path through the probabilities each time, and one different early token changes everything after it.</li>
-              <li><strong>Why it is fast enough:</strong> a <em>KV cache</em> keeps the attention keys and values already computed for earlier tokens, so each new token only costs its own pass.</li>
-              <li><strong>Why it has a limit:</strong> every pass reads the whole sentence so far, up to the context window. GPT-2 small&rsquo;s is 1,024 tokens.</li>
+              <li><strong>Why answers can change:</strong> with sampling on, the same prompt follows a different path each time, and one different early token changes everything after it.</li>
+              <li><strong>Why it is fast enough:</strong> a <em>KV cache</em> keeps the keys and values from Step 7 for earlier tokens, so each new token costs only its own pass.</li>
+              <li><strong>Why it has a limit:</strong> every pass reads the whole sentence so far, up to the context window: 1,024 tokens in GPT-2 small, the size of table <em>P</em> in Step 6.</li>
             </ul>
           </section>
 
+          <section id="step-13">
+            <div class="section-head"><h2>Step 13 &middot; Train It on the Internet</h2></div>
+            <div class="flow" aria-label="Step 13"><span>Transformer</span><i>+</i><span>Next-token training</span><i>&rarr;</i><span>GPT</span><i>+</i><span>Instruction tuning</span><i>&rarr;</i><span>ChatGPT</span></div>
+            <div class="formula">Loss = &minus; &Sigma;<sub>t</sub> log p( x<sub>t+1</sub> | x<sub>1</sub>, &hellip;, x<sub>t</sub> )<br>w &larr; w &minus; &eta; &middot; &part;Loss &divide; &part;w</div>
+            <p>Up to here every weight could be random. Training sets them. Show the model real text, measure how much probability it gave to the token that actually came next (the loss), and nudge every <em>w</em> a little in the direction that would have raised it (gradient descent, with step size <em>&eta;</em>). Repeat across a large share of the public internet and you get a pre-trained GPT. Train it further on examples of instructions and good answers, then on which answers people prefer (RLHF), and you get a chat model like ChatGPT.</p>
+            <div class="callout"><p>&#9656; <strong>Rewind all 13 steps</strong> and you are back at Step 1: every answer ChatGPT gives is a very long chain of one number times one weight, added up and bent by a curve. Nothing is learned except the weights. OpenAI has not published ChatGPT&rsquo;s own internals; the steps here are the published GPT design that it is built on, illustrated with GPT-2.</p></div>
+          </section>
+
           <section id="at-work">
-            <div class="section-head"><h2>5 &middot; What the Settings Mean at Work</h2></div>
-            <p>Most AI tools expose some of these settings, and many set them for you. They are worth understanding for one reason: <strong>they change how an answer is worded, never what the model knows.</strong> If the right answer is not among the model&rsquo;s likely tokens, no setting will find it.</p>
+            <div class="section-head"><h2>What the Settings Mean at Work</h2></div>
+            <p>Most AI tools expose some of the Step 11 settings, and many set them for you. They are worth understanding for one reason: <strong>they change how an answer is worded, never what the model knows.</strong> If the right answer is not among the model&rsquo;s likely tokens, no setting will find it.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Setting</th><th>Use it for</th><th>Watch for</th></tr></thead>
@@ -600,13 +660,13 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section id="bottom-line">
             <div class="section-head"><h2>Bottom line</h2></div>
             <ul class="takeaways">
-              <li><strong>Only multiplication and addition</strong> &mdash; a transformer is weights times numbers, summed, bent by a curve, and repeated at scale.</li>
-              <li><strong>The model outputs probabilities, not words</strong> &mdash; for &ldquo;I cut the apple with a ___&rdquo; GPT-2 small is only 16% sure of &ldquo;knife&rdquo;.</li>
-              <li><strong>Decoding is a separate choice</strong> &mdash; greedy, top-k, top-p and temperature decide which guess is used.</li>
-              <li><strong>Generation is a loop</strong> &mdash; append one token, run again, until a stop token.</li>
+              <li><strong>Steps 1&ndash;5</strong> &mdash; weights times numbers, summed, bent by a curve, side by side, stacked: a neural network.</li>
+              <li><strong>Steps 6&ndash;9</strong> &mdash; words become numbers, attention lets them inform each other, and stacked blocks make a transformer.</li>
+              <li><strong>Steps 10&ndash;12</strong> &mdash; the output is a probability for every token; a decoding rule picks one, and the loop repeats.</li>
+              <li><strong>Step 13</strong> &mdash; training sets the weights; instruction tuning and RLHF turn a GPT into ChatGPT.</li>
               <li><strong>Settings change style, not knowledge</strong> &mdash; pick them for the job, and log them where it matters.</li>
             </ul>
-            <p class="method"><strong>Sources &amp; method.</strong> The structure of this page follows two YouTube Shorts: <a href="https://www.youtube.com/shorts/6oolKpWUp0g" rel="noopener">&ldquo;Ok, So Basically ChatGPT&rdquo;</a> by Graduate ML (the ladder from one weight to ChatGPT) and <a href="https://www.youtube.com/shorts/3zSgoUglSGQ" rel="noopener">&ldquo;How an LLM Works in 90 Seconds&rdquo;</a> by Deepak Jose (the apple sentence). The GPT-2 small probabilities (knife 16%, fork 14%, the top-50 tail, top-k and temperature figures) and the token ID for &ldquo;apple&rdquo; are quoted from the second video&rsquo;s description and were not re-measured for this page. Vocabulary size, width, block count and context length are GPT-2 small&rsquo;s published configuration; GPT-3&rsquo;s block count is from its paper (Brown et al., 2020). Top-p sampling and the analysis of repetition in greedy decoding are from Holtzman et al., &ldquo;The Curious Case of Neural Text Degeneration&rdquo; (2019). The settings guidance is the author&rsquo;s. Original text; no third-party graphics or text reproduced.</p>
+            <p class="method"><strong>Sources &amp; method.</strong> The step-by-step structure and the notation of Steps 3 and 5 (&sigma;(&Sigma;w<sub>i</sub>x<sub>i</sub> + b), h<sub>&#8467;+1</sub> = &sigma;(W<sub>&#8467;</sub>h<sub>&#8467;</sub> + b<sub>&#8467;</sub>)) and the five example inputs follow the YouTube Short <a href="https://www.youtube.com/shorts/6oolKpWUp0g" rel="noopener">&ldquo;Ok, So Basically ChatGPT&rdquo;</a> by Graduate ML; the weights and bias in Steps 1&ndash;3 are illustrative values chosen for this page. The apple sentence follows <a href="https://www.youtube.com/shorts/3zSgoUglSGQ" rel="noopener">&ldquo;How an LLM Works in 90 Seconds&rdquo;</a> by Deepak Jose; its GPT-2 small probabilities (knife 16%, fork 14%, the top-50 tail, top-k and temperature figures) and the token ID for &ldquo;apple&rdquo; are quoted from that video&rsquo;s description and were not re-measured. Attention and the transformer block are from Vaswani et al., &ldquo;Attention Is All You Need&rdquo; (2017); GPT-2&rsquo;s sizes, pre-normalisation and shared embedding table are from its published configuration; GPT-3&rsquo;s block count is from Brown et al. (2020); top-p sampling and the analysis of greedy repetition are from Holtzman et al., &ldquo;The Curious Case of Neural Text Degeneration&rdquo; (2019). The settings guidance is the author&rsquo;s. Original text; no third-party graphics or text reproduced.</p>
           </section>
 
           <!--RELATED-->

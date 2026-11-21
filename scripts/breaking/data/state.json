@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-21T02:48:59.941039+00:00",
+  "checked_at": "2026-11-21T09:42:02.446295+00:00",
   "feed_hash": "c628efb2649bb05b",
   "feed_health": {
     "abp-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-assembly": {
       "disabled_until": null,
-      "fail": 7,
+      "fail": 8,
       "last_ok": "2026-11-21T02:48:59.941679+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 770,
-      "streak": 0
+      "streak": 1
     },
     "hi-broad": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 10,
+      "fail": 11,
       "last_ok": "2026-11-21T02:48:59.941679+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1021,
-      "streak": 0
+      "streak": 1
     },
     "hi-court": {
       "disabled_until": null,
@@ -164,19 +164,19 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 10,
+      "fail": 11,
       "last_ok": "2026-11-21T02:48:59.941679+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1021,
-      "streak": 0
+      "streak": 1
     },
     "hi-opposition": {
       "disabled_until": null,
-      "fail": 7,
+      "fail": 8,
       "last_ok": "2026-11-21T02:48:59.941679+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 770,
-      "streak": 0
+      "streak": 1
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -188,19 +188,19 @@
     },
     "hi-police": {
       "disabled_until": null,
-      "fail": 3,
+      "fail": 4,
       "last_ok": "2026-11-21T02:48:59.941679+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1021,
-      "streak": 0
+      "streak": 1
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 10,
+      "fail": 11,
       "last_ok": "2026-11-21T02:48:59.941679+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1021,
-      "streak": 0
+      "streak": 1
     },
     "hi-rajasthan": {
       "disabled_until": null,
@@ -541,6 +541,18 @@
   ],
   "render_version": "6",
   "run_log": [
+    {
+      "at": "2026-11-21T09:42:02.446295+00:00",
+      "calls": 0,
+      "lead": "राजस्थान हाईकोर्ट ने शिखर अग्रवाल को एसीबी जांच से बचाव की याचिका खारिज कर दी",
+      "lead_id": "1eddcf6945f5",
+      "outcome": "kept",
+      "reason": "every core feed failed",
+      "rejections": [],
+      "seconds": 148,
+      "trend": null,
+      "tried": []
+    },
     {
       "at": "2026-11-21T02:48:59.941039+00:00",
       "calls": 4,
@@ -1667,32 +1679,6 @@
       },
       "tried": [
         "अजमेर: दरगाह क्षेत्र में मिला बांग्लादेशी परिवार, दंपती समेत 5 सदस्य हिरासत में; अब तक 66…"
-      ]
-    },
-    {
-      "at": "2026-11-14T03:09:20.262146+00:00",
-      "calls": 4,
-      "lead": "मोर्चा के चेहरों के भरोसे विधानसभा में बेहतर प्रदर्शन की कोशिश में सरकार की चूक",
-      "lead_id": "74de034cff38",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (58)",
-          "sentence": "हिंदुस्तान ने 14 नवंबर 2026 को रात 1:58 बजे प्रकाशित लेख में बताया कि सरकार और प्रशासन ने विधानसभा में बेहतर प्रदर्शन के लिए मोर्चा के चेहरों पर भरोसा किया है।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 213,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.3,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "Gorakhpur News: मोर्चा के चेहरों के भरोसे विधानसभा में बेहतर प्रदर्शन की कोशिश"
       ]
     }
   ],

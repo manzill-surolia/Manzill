@@ -371,6 +371,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                     <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
                     <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
                     <li aria-current="page" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</li>
+                    <li><a href="/how-llms-work-continued" title="From one weight to ChatGPT, then top-k, top-p, temperature">How LLMs Work, Continued</a></li>
                     <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
                     <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
                     <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
@@ -423,7 +424,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         <!--ALLPAGES-->
         <nav class="page-nav" aria-label="All pages">
           <details>
-          <summary>All pages <span class="pn-count">(32)</span></summary>
+          <summary>All pages <span class="pn-count">(33)</span></summary>
           <div class="pn-body">
             <div class="pn-sec">
               <p class="pn-group">Frameworks &amp; GRC</p>
@@ -464,6 +465,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
                 <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
                 <li aria-current="page" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</li>
+                <li><a href="/how-llms-work-continued" title="From one weight to ChatGPT, then top-k, top-p, temperature">How LLMs Work, Continued</a></li>
                 <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
                 <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
                 <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
@@ -520,7 +522,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; <strong>Temperature, top-k and top-p</strong> only touch step 5. Low temperature picks the most likely token almost every time (repeatable, plain); high temperature samples more widely (varied, more error-prone). None of them makes the model know more.</p></div>
+            <div class="callout"><p>&#9656; <strong>Temperature, top-k and top-p</strong> only touch step 5. Low temperature picks the most likely token almost every time (repeatable, plain); high temperature samples more widely (varied, more error-prone). None of them makes the model know more. One sentence followed through all of these settings, with real GPT-2 numbers, is in <a href="/how-llms-work-continued">How LLMs Work, Continued</a>.</p></div>
           </section>
 
           <section id="attention">
@@ -628,8 +630,8 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section class="related" aria-labelledby="related-heading">
             <h2 id="related-heading">Related pages</h2>
             <div class="related-grid">
+              <a class="related-card" href="/how-llms-work-continued"><span class="rc-title">How LLMs Work, Continued</span><span class="rc-desc">How a language model is built up from one weight times one number to a transformer, and how it chooses each next token: the sentence “I cut the apple with a ___” followed through GPT-2 small, with softmax probabilities and the effect of greedy decoding, sampling, top-k, top-p and temperature, plus which settings to use at work.</span></a>
               <a class="related-card" href="/ai-security"><span class="rc-title">AI Security: New Attack Surface</span><span class="rc-desc">LLMs and AI agents opened a new attack surface — prompt injection, data poisoning, excessive agency, model theft. A facts-first map of the OWASP Top 10 for LLM Applications, the defenses that hold, and the governance frameworks (NIST AI RMF, ISO 42001, EU AI Act) that now apply.</span></a>
-              <a class="related-card" href="/shadow-ai"><span class="rc-title">Shadow AI: 8 Places It Hides</span><span class="rc-desc">Shadow AI is AI used without approval or oversight. The 8 places it hides inside an enterprise — browsers, personal accounts, SaaS features, team purchases, developer tools, integrations, uploaded files and embedded agents — with the risk, how to detect it, and the control for each, plus a reference architecture for governed AI.</span></a>
               <a class="related-card" href="/ai-glossary"><span class="rc-title">AI Glossary</span><span class="rc-desc">97 AI terms in plain English, grouped from foundations to governance — models and training, generative AI, agents and retrieval, attacks and failure modes, infrastructure, evaluation and governance — each with the risk angle most glossaries leave out.</span></a>
             </div>
           </section>

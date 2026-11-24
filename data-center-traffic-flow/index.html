@@ -204,52 +204,57 @@ footer.site-foot .sep { opacity: .5; }
 .js .animate.flow.in-view .step:nth-child(5){ transition-delay: .14s; }
 .js .animate.flow.in-view .step:nth-child(7){ transition-delay: .21s; }
 .js .animate.flow.in-view .step:nth-child(9){ transition-delay: .28s; }
-/* DC-FLOW: the inline "follow a request" widget, scoped under .dcf */
-.dcf { --dcf-bg: #082438; --dcf-ink: #ffffff; --dcf-mut: #c9dbe8; --dcf-acc: #12a5b8; --dcf-on-acc: #04202b; --dcf-dusk: #4d86b0; --dcf-node: color-mix(in srgb, #4d86b0 18%, #082438); --dcf-panel: color-mix(in srgb, #4d86b0 12%, #082438); --dcf-line: color-mix(in srgb, #ffffff 20%, transparent);
-  color-scheme: dark; container: dcf / inline-size; isolation: isolate; overflow-x: clip; margin: 16px 0 0; padding: clamp(16px, 3vw, 26px) clamp(14px, 3vw, 24px); background: linear-gradient(135deg, #0e3a5f, #082438); border-top: 3px solid var(--dcf-acc); color: var(--dcf-ink); border-radius: var(--radius); box-shadow: var(--shadow); font-size: 16px; line-height: 1.55; }
+/* DC-FLOW: the inline "follow a request" widget, scoped under .dcf.
+   It sits on the page background and uses the site's own tokens, so it follows light/dark like the rest of the article. */
+.dcf { --dcf-acc: var(--accent); --dcf-on-acc: #04202b;
+  --f-b: #d6e3ee; --f-t: #a3bfd6; --f-p: #0e3a5f; --f-w: #0d5d92; --f-e: #7b9fbe; --f-l: #4f6475; --f-s: #0e3a5f; --f-so: .14; --f-r2: #7fd6e2;
+  container: dcf / inline-size; isolation: isolate; overflow-x: clip; margin: 18px 0 0; color: var(--text); font-size: 16px; line-height: 1.55; }
+@media (prefers-color-scheme: dark) {
+  .dcf { --f-b: #263445; --f-t: #3b5068; --f-p: #0b121a; --f-w: #c9d6e2; --f-e: #52677e; --f-l: #a9b6c3; --f-s: #000; --f-so: .4; }
+}
 .dcf * { box-sizing: border-box; min-width: 0; }
-.dcf .dcf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
-.dcf button { font: 600 14px/1.2 Inter, system-ui, sans-serif; color: var(--dcf-ink); background: var(--dcf-panel); border: 1px solid var(--dcf-line); border-radius: 999px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
-.dcf button:hover { border-color: var(--dcf-dusk); }
-.dcf button:focus-visible { outline: 2px solid var(--dcf-acc); outline-offset: 2px; }
-.dcf .dcf-tabs button[aria-pressed=true] { background: var(--dcf-acc); color: var(--dcf-on-acc); border-color: var(--dcf-acc); }
+.dcf .dcf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.dcf button { font: 600 14px/1.2 Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; min-height: 44px; padding: 8px 14px; cursor: pointer; box-shadow: var(--shadow); }
+.dcf button:hover { border-color: var(--accent); }
+.dcf button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dcf .dcf-tabs button[aria-pressed=true] { background: var(--brand); color: #fff; border-color: var(--brand); }
 .dcf .route { position: relative; }
 .dcf .rail, .dcf .fill { position: absolute; left: 27px; width: 2px; border-radius: 2px; z-index: 1; }
-.dcf .rail { background: var(--dcf-line); }
+.dcf .rail { background: var(--border); }
 .dcf .fill { background: var(--dcf-acc); height: 0; }
-.dcf .tok { position: absolute; left: 20px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--dcf-acc); box-shadow: 0 0 0 6px color-mix(in srgb, var(--dcf-acc) 30%, transparent); z-index: 3; }
-.dcf .zone { position: relative; z-index: 2; margin: 0 0 8px 56px; font-size: 13px; line-height: 1.45; color: var(--dcf-mut); }
-.dcf .zone b { color: var(--dcf-acc); font-weight: 600; }
-.dcf .box { position: relative; z-index: 2; display: grid; grid-template-columns: 32px minmax(0, 1fr) 148px; gap: 12px; align-items: start; padding: 12px 14px 12px 12px; background: var(--dcf-node); border: 1px solid var(--dcf-line); border-radius: 12px; transition: border-color .3s, background-color .3s; }
-.dcf .ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--dcf-bg); border: 1px solid var(--dcf-line); }
-.dcf .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--dcf-mut); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.dcf .nm { font-weight: 600; font-size: 16px; line-height: 1.3; padding-top: 5px; }
-.dcf .df { font-size: 13px; color: var(--dcf-mut); line-height: 1.45; margin-top: 4px; }
-.dcf .df b { color: var(--dcf-ink); font-weight: 600; }
-.dcf .stop.on .box { border-color: color-mix(in srgb, var(--dcf-acc) 55%, transparent); }
-.dcf .stop.cur .box { background: color-mix(in srgb, var(--dcf-acc) 22%, #082438); border-color: var(--dcf-acc); }
-.dcf .stop.on .ic svg, .dcf .stop.cur .ic svg { stroke: var(--dcf-ink); }
+.dcf .tok { position: absolute; left: 20px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--dcf-acc); box-shadow: 0 0 0 6px color-mix(in srgb, var(--dcf-acc) 28%, transparent); z-index: 3; }
+.dcf .zone { position: relative; z-index: 2; margin: 0 0 8px 56px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.dcf .zone b { color: var(--link); font-weight: 700; }
+.dcf .box { position: relative; z-index: 2; display: grid; grid-template-columns: 32px minmax(0, 1fr) 148px; gap: 12px; align-items: start; padding: 12px 14px 12px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: border-color .3s, background-color .3s; }
+.dcf .ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--border); }
+.dcf .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dcf .nm { font-weight: 700; font-size: 16px; line-height: 1.3; padding-top: 5px; }
+.dcf .df { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
+.dcf .df b { color: var(--text); font-weight: 600; }
+.dcf .stop.on .box { border-color: color-mix(in srgb, var(--dcf-acc) 45%, var(--border)); }
+.dcf .stop.cur .box { background: color-mix(in srgb, var(--dcf-acc) 10%, var(--surface)); border-color: var(--dcf-acc); }
+.dcf .stop.on .ic svg, .dcf .stop.cur .ic svg { stroke: var(--link); }
 .dcf .hop { position: relative; z-index: 2; padding: 12px 0 16px 56px; min-height: 52px; }
-.dcf .cap, .dcf .end { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--dcf-mut); opacity: 0; transform: translateY(-4px); transition: opacity .5s, transform .5s; }
+.dcf .cap, .dcf .end { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); opacity: 0; transform: translateY(-4px); transition: opacity .5s, transform .5s; }
 .dcf .cap.shown, .dcf .end.shown { opacity: 1; transform: none; }
-.dcf .cap.latest, .dcf .end.shown { color: var(--dcf-ink); }
-.dcf .cap .n { display: inline-block; font-size: 12px; font-weight: 600; color: var(--dcf-on-acc); background: var(--dcf-acc); border-radius: 999px; padding: 1px 8px; margin-right: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dcf .cap.latest, .dcf .end.shown { color: var(--text); }
+.dcf .cap .n { display: inline-block; font-size: 12px; font-weight: 700; color: var(--dcf-on-acc); background: var(--dcf-acc); border-radius: 999px; padding: 1px 8px; margin-right: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dcf .end { margin: 16px 0 0 56px; }
-.dcf .foot { font-size: 13px; color: var(--dcf-mut); margin: 26px 0 0; }
+.dcf .foot { font-size: 13px; color: var(--muted); margin: 26px 0 0; }
 .dcf .fig { width: 148px; align-self: center; }
 .dcf .fig svg { display: block; width: 100%; height: auto; overflow: visible; }
-.dcf .fig .b { fill: #1b4a70; }
-.dcf .fig .t { fill: #2f6b98; }
-.dcf .fig .p { fill: #05182a; }
-.dcf .fig .w { fill: #cfe3f1; opacity: .6; }
-.dcf .fig .r { fill: #12a5b8; }
-.dcf .fig .r2 { fill: #7fd6e2; }
-.dcf .fig .s { fill: #000; opacity: .35; }
-.dcf .fig .e { fill: none; stroke: #4d86b0; stroke-width: 1; }
-.dcf .fig .l { fill: none; stroke: #cfe3f1; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
-.dcf .fig .lf { fill: #cfe3f1; opacity: .75; }
-.dcf .fig .rl { fill: none; stroke: #12a5b8; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.dcf .fig .bk { fill: none; stroke: #05182a; stroke-width: 1.1; }
+.dcf .fig .b { fill: var(--f-b); }
+.dcf .fig .t { fill: var(--f-t); }
+.dcf .fig .p { fill: var(--f-p); }
+.dcf .fig .w { fill: var(--f-w); opacity: .6; }
+.dcf .fig .r { fill: var(--dcf-acc); }
+.dcf .fig .r2 { fill: var(--f-r2); }
+.dcf .fig .s { fill: var(--f-s); opacity: var(--f-so); }
+.dcf .fig .e { fill: none; stroke: var(--f-e); stroke-width: 1; }
+.dcf .fig .l { fill: none; stroke: var(--f-l); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.dcf .fig .lf { fill: var(--f-l); opacity: .75; }
+.dcf .fig .rl { fill: none; stroke: var(--dcf-acc); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dcf .fig .bk { fill: none; stroke: var(--f-p); stroke-width: 1.1; }
 .dcf .fig .d { stroke-dasharray: 3 3; }
 @container dcf (max-width: 560px) { .dcf .box { grid-template-columns: 32px minmax(0, 1fr); } .dcf .fig { grid-column: 2; width: min(100%, 220px); margin-top: 4px; } }
 .dcf .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

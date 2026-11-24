@@ -96,6 +96,11 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `NAV_GROUPS` (the script refuses to run otherwise), point a few existing pages at it, then run
   `python scripts/build_article_links.py`. Edit the script, not the
   blocks. `/breaking` and the Jaipur pages are not part of it.
+- **One author entity:** `/manzill-surolia` is the profile page (`ProfilePage` JSON-LD, in
+  `PAGES` under the "About" nav group). Every page's Person node and every Article
+  `author`/`publisher` carries `"@id": "https://www.manzill.com/#person"` and points `url` at
+  the profile page; the homepage also holds the `WebSite` node (`#website`). A new article
+  copies that author object as is, so Google keeps reading one person, not 40.
 - **Article-title convention:** article titles **omit a leading or standalone "The"** — write
   "Cybersecurity Tooling Landscape, Mapped", not "The Cybersecurity Tooling Landscape". Keep the
   `<title>`, `og:title`, `twitter:title`, `<h1>`, the JSON-LD `headline`, the homepage list link,

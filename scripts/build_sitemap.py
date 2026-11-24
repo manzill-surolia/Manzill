@@ -71,6 +71,7 @@ NOINDEX_RE = re.compile(
 DEFAULT_META = {"changefreq": "weekly", "priority": "0.8"}
 META = {
     "": {"changefreq": "monthly", "priority": "1.0"},
+    "manzill-surolia": {"changefreq": "monthly", "priority": "0.9"},
     "jaipur-news": {"changefreq": "daily", "priority": "0.8"},
     "jaipur-properties": {"changefreq": "weekly", "priority": "0.8"},
     "breaking": {"changefreq": "hourly", "priority": "0.9"},

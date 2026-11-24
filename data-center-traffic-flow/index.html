@@ -208,8 +208,7 @@ footer.site-foot .sep { opacity: .5; }
 .dcf { --dcf-bg: #082438; --dcf-ink: #ffffff; --dcf-mut: #c9dbe8; --dcf-acc: #12a5b8; --dcf-on-acc: #04202b; --dcf-dusk: #4d86b0; --dcf-node: color-mix(in srgb, #4d86b0 18%, #082438); --dcf-panel: color-mix(in srgb, #4d86b0 12%, #082438); --dcf-line: color-mix(in srgb, #ffffff 20%, transparent);
   color-scheme: dark; container: dcf / inline-size; isolation: isolate; overflow-x: clip; margin: 16px 0 0; padding: clamp(16px, 3vw, 26px) clamp(14px, 3vw, 24px); background: linear-gradient(135deg, #0e3a5f, #082438); border-top: 3px solid var(--dcf-acc); color: var(--dcf-ink); border-radius: var(--radius); box-shadow: var(--shadow); font-size: 16px; line-height: 1.55; }
 .dcf * { box-sizing: border-box; min-width: 0; }
-.dcf .dcf-tabs, .dcf .ctrl { display: flex; flex-wrap: wrap; gap: 8px; }
-.dcf .ctrl { margin: 12px 0 24px; }
+.dcf .dcf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
 .dcf button { font: 600 14px/1.2 Inter, system-ui, sans-serif; color: var(--dcf-ink); background: var(--dcf-panel); border: 1px solid var(--dcf-line); border-radius: 999px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
 .dcf button:hover { border-color: var(--dcf-dusk); }
 .dcf button:focus-visible { outline: 2px solid var(--dcf-acc); outline-offset: 2px; }
@@ -560,15 +559,9 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="follow">
             <div class="section-head"><h2>1 &middot; Follow a Request</h2></div>
-            <p>Pick a journey and press play. Each box explains its own job in small print, and a note appears between boxes as the packet moves. The notes stay, so you can read back at your own pace, or press <strong>Show all steps</strong> to read the whole route at once.</p>
+            <p>Pick a journey. It plays as you scroll to it: each box explains its own job in small print, and a note appears between boxes as the packet moves. The notes stay, so you can read back at your own pace. Click a journey again to replay it.</p>
             <div class="dcf" id="dc-flow">
               <div class="dcf-tabs" id="dcf-tabs" role="group" aria-label="Choose a journey"></div>
-              <div class="ctrl">
-                <button type="button" id="dcf-play">Play</button>
-                <button type="button" id="dcf-replay">Replay</button>
-                <button type="button" id="dcf-all">Show all steps</button>
-                <button type="button" id="dcf-speed">Speed 1&times;</button>
-              </div>
               <div class="route" id="dcf-route"></div>
               <p class="foot">Simplified for teaching. Real data centers differ in detail, but most follow this pattern: outside world, edge, firewalls, fabric, servers.</p>
               <div class="sr" aria-live="polite" id="dcf-live"></div>
@@ -796,8 +789,8 @@ e:"The app answers, and the reply travels back to the branch along the same path
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById("dcf-"+id);
 const route=$("route");
-const MOVE=1300,SPEEDS=[1,1.5,2,0.75];
-let cur="web",speedI=0,playing=false,vis=false,started=false,done=false;
+const MOVE=1300;
+let cur="web",playing=false,vis=false,started=false,done=false;
 let st={i:0,ph:"hold",t:0};
 let Y=[],stops=[],caps=[],tok,fill,rail,endEl;
 
@@ -818,29 +811,23 @@ const ease=f=>f<.5?2*f*f:1-((-2*f+2)**2)/2;
 function place(){if(!Y.length)return;let y=Y[st.i];if(st.ph==="move"){const f=Math.min(1,st.t/MOVE);y=Y[st.i]+(Y[st.i+1]-Y[st.i])*ease(f);}tok.style.top=(y-8)+"px";fill.style.height=Math.max(0,y-Y[0])+"px";}
 function mark(){stops.forEach((s,i)=>{s.classList.toggle("on",i<st.i);s.classList.toggle("cur",i===st.i);});}
 function reveal(i){const c=caps[i];if(!c||c.classList.contains("shown"))return;caps.forEach(x=>x.classList.remove("latest"));c.classList.add("shown","latest");$("live").textContent=c.textContent;}
-function syncBtn(){$("play").textContent=playing?"Pause":(done?"Play again":"Play");$("speed").textContent=`Speed ${SPEEDS[speedI]}×`;}
 function reset(){st={i:0,ph:"hold",t:0};done=false;caps.forEach(c=>c.classList.remove("shown","latest"));endEl.classList.remove("shown");mark();place();}
-function showAll(){const n=stops.length;st={i:n-1,ph:"hold",t:0};done=true;playing=false;caps.forEach(c=>c.classList.add("shown"));caps.forEach(c=>c.classList.remove("latest"));endEl.classList.add("shown");stops.forEach(s=>{s.classList.add("on");s.classList.remove("cur");});stops[n-1].classList.add("cur");place();syncBtn();}
-function finish(){done=true;playing=false;endEl.classList.add("shown");$("live").textContent=endEl.textContent;syncBtn();}
+function showAll(){const n=stops.length;st={i:n-1,ph:"hold",t:0};done=true;playing=false;caps.forEach(c=>c.classList.add("shown"));caps.forEach(c=>c.classList.remove("latest"));endEl.classList.add("shown");stops.forEach(s=>{s.classList.add("on");s.classList.remove("cur");});stops[n-1].classList.add("cur");place();}
+function finish(){done=true;playing=false;endEl.classList.add("shown");$("live").textContent=endEl.textContent;}
 function holdFor(i){if(i===0)return 700;const c=caps[i-1];return 700+(c?c.textContent.length:60)*17;}
 function advance(dt){st.t+=dt;if(st.ph==="hold"){if(st.t>=holdFor(st.i)){if(st.i<stops.length-1){st.ph="move";st.t=0;}else finish();}}else{const f=st.t/MOVE;if(f>=.3)reveal(st.i);if(f>=1){st.i++;st.ph="hold";st.t=0;mark();}}place();}
 let last=performance.now();
-function frame(now){const dt=Math.min(100,now-last);last=now;if(playing&&vis&&!done)advance(dt*SPEEDS[speedI]);requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min(100,now-last);last=now;if(playing&&vis&&!done)advance(dt);requestAnimationFrame(frame);}
 
 const io2=new IntersectionObserver(es=>{for(const e of es)vis=e.isIntersecting;});
-const io1=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!started&&!reduce){started=true;playing=true;syncBtn();}}},{threshold:0,rootMargin:"0px 0px -25% 0px"});
+const io1=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!started&&!reduce){started=true;playing=true;}}},{threshold:0,rootMargin:"0px 0px -25% 0px"});
 const ro=new ResizeObserver(()=>measure());
 
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k;tabs();render();reset();started=true;if(reduce)showAll();else{playing=true;syncBtn();}});
-$("play").addEventListener("click",()=>{started=true;if(done){reset();playing=true;}else playing=!playing;syncBtn();});
-$("replay").addEventListener("click",()=>{started=true;reset();playing=true;syncBtn();});
-$("all").addEventListener("click",()=>{started=true;showAll();});
-$("speed").addEventListener("click",()=>{speedI=(speedI+1)%SPEEDS.length;syncBtn();});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k;tabs();render();reset();started=true;if(reduce)showAll();else{playing=true;}});
 
 
 tabs();render();reset();
 if(reduce)showAll();
-syncBtn();
 ro.observe(route);io1.observe(route);
 requestAnimationFrame(frame);
 }

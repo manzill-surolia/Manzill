@@ -87,7 +87,7 @@ PAGES: list[tuple[str, str, str, tuple[str, str, str]]] = [
      "7 layers, their attacks and their defences",
      ("12-pillars-of-cyber-defense", "saml-oauth-ssh", "data-center-traffic-flow")),
     ("data-center-traffic-flow", "Data Center Traffic Flow, Illustrated",
-     "Four journeys, hop by hop, from the edge to the server",
+     "Three journeys, hop by hop, from the edge to the server",
      ("osi-model-attacks", "12-pillars-of-cyber-defense", "saml-oauth-ssh")),
     ("ciso-cybersecurity-strategy", "CISO Playbook",
      "Building a cybersecurity strategy in 9 steps",

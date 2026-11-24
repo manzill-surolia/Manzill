@@ -373,9 +373,26 @@ def meta_description(slug: str) -> str:
     return BYLINE_RE.sub("", m.group(1)).strip()
 
 
+# The one exception to "three related articles": the profile page's cards are the
+# author's own profiles. Its PAGES picks stay so check() holds, but are not rendered.
+PROFILE_LINKS: dict[str, list[tuple[str, str, str]]] = {
+    "manzill-surolia": [
+        ("https://www.linkedin.com/in/manzill/", "LinkedIn",
+         "in/manzill &mdash; career history and posts"),
+        ("https://github.com/manzill-surolia", "GitHub",
+         "manzill-surolia &mdash; RAG, Python scripts and 10+ private security repos"),
+    ],
+}
+
+
 def related(current: str, picks: tuple[str, str, str]) -> str:
-    cards = []
-    for slug in picks:
+    cards = [
+        f'              <a class="related-card" href="{url}" rel="me">'
+        f'<span class="rc-title">{title}</span>'
+        f'<span class="rc-desc">{desc}</span></a>'
+        for url, title, desc in PROFILE_LINKS.get(current, [])
+    ]
+    for slug in picks if not cards else ():
         title, _ = BY_SLUG[slug]
         cards.append(
             f'              <a class="related-card" href="{href(slug)}">'

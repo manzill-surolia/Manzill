@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#0e3a5f">
 
     <title>Data Center Traffic Flow, Illustrated | Manzill Surolia</title>
-    <meta name="description" content="Follow a request through an enterprise data center: edge routers, firewalls, the core firewall, a Cisco ACI spine-and-leaf fabric and segmented server zones. An animated, step-by-step walkthrough of four journeys.">
-    <meta name="keywords" content="data center traffic flow, data center network, DMZ, firewall, core firewall, Cisco ACI, spine leaf, VXLAN, L3Out, EPG, contract, VRF, BGP, SD-WAN, VPN">
+    <meta name="description" content="Follow a request through an enterprise data center: edge routers, firewalls, the core firewall, a Cisco ACI spine-and-leaf fabric and segmented server zones. An animated, step-by-step walkthrough of three journeys.">
+    <meta name="keywords" content="data center traffic flow, data center network, DMZ, firewall, core firewall, Cisco ACI, spine leaf, VXLAN, L3Out, EPG, contract, VRF, BGP, SD-WAN">
     <meta name="author" content="Manzill Surolia">
 
     <link rel="canonical" href="https://www.manzill.com/data-center-traffic-flow">
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Manzill Surolia">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Data Center Traffic Flow, Illustrated">
-    <meta property="og:description" content="Follow a packet from the internet, a partner, a branch and a VPN to the server that answers: routers, firewalls, the ACI fabric and the DMZ, hop by hop.">
+    <meta property="og:description" content="Follow a packet from the internet, a partner and a branch office to the server that answers: routers, firewalls, the ACI fabric and the DMZ, hop by hop.">
     <meta property="og:url" content="https://www.manzill.com/data-center-traffic-flow">
     <meta property="og:image" content="https://www.manzill.com/data-center-traffic-flow/og.png">
     <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Data Center Traffic Flow, Illustrated">
-    <meta name="twitter:description" content="Four journeys through a data center, hop by hop: edge, firewalls, ACI fabric, DMZ. An animated walkthrough by Manzill Surolia.">
+    <meta name="twitter:description" content="Three journeys through a data center, hop by hop: edge, firewalls, ACI fabric, DMZ. An animated walkthrough by Manzill Surolia.">
     <meta name="twitter:image" content="https://www.manzill.com/data-center-traffic-flow/og.png">
     <meta name="twitter:image:alt" content="Data Center Traffic Flow, Illustrated">
 
@@ -205,52 +205,51 @@ footer.site-foot .sep { opacity: .5; }
 .js .animate.flow.in-view .step:nth-child(7){ transition-delay: .21s; }
 .js .animate.flow.in-view .step:nth-child(9){ transition-delay: .28s; }
 /* DC-FLOW: the inline "follow a request" widget, scoped under .dcf */
-.dcf { --dcf-bg: #1a0f1f; --dcf-ink: #ffffff; --dcf-mut: #d6cbe0; --dcf-rose: #ff8fa3; --dcf-dusk: #8f7aa8; --dcf-node: color-mix(in srgb, #8f7aa8 20%, #1a0f1f); --dcf-panel: color-mix(in srgb, #8f7aa8 12%, #1a0f1f); --dcf-line: color-mix(in srgb, #ffffff 20%, transparent);
-  color-scheme: dark; container: dcf / inline-size; isolation: isolate; overflow-x: clip; margin: 16px 0 0; padding: clamp(16px, 3vw, 26px) clamp(14px, 3vw, 24px); background: var(--dcf-bg); color: var(--dcf-ink); border-radius: var(--radius); box-shadow: var(--shadow); font-size: 16px; line-height: 1.55; }
+.dcf { --dcf-bg: #082438; --dcf-ink: #ffffff; --dcf-mut: #c9dbe8; --dcf-acc: #12a5b8; --dcf-on-acc: #04202b; --dcf-dusk: #4d86b0; --dcf-node: color-mix(in srgb, #4d86b0 18%, #082438); --dcf-panel: color-mix(in srgb, #4d86b0 12%, #082438); --dcf-line: color-mix(in srgb, #ffffff 20%, transparent);
+  color-scheme: dark; container: dcf / inline-size; isolation: isolate; overflow-x: clip; margin: 16px 0 0; padding: clamp(16px, 3vw, 26px) clamp(14px, 3vw, 24px); background: linear-gradient(135deg, #0e3a5f, #082438); border-top: 3px solid var(--dcf-acc); color: var(--dcf-ink); border-radius: var(--radius); box-shadow: var(--shadow); font-size: 16px; line-height: 1.55; }
 .dcf * { box-sizing: border-box; min-width: 0; }
-.dcf .dcf-tabs, .dcf .ctrl { display: flex; flex-wrap: wrap; gap: 8px; }
-.dcf .ctrl { margin: 12px 0 24px; }
+.dcf .dcf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
 .dcf button { font: 600 14px/1.2 Inter, system-ui, sans-serif; color: var(--dcf-ink); background: var(--dcf-panel); border: 1px solid var(--dcf-line); border-radius: 999px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
 .dcf button:hover { border-color: var(--dcf-dusk); }
-.dcf button:focus-visible { outline: 2px solid var(--dcf-rose); outline-offset: 2px; }
-.dcf .dcf-tabs button[aria-pressed=true] { background: var(--dcf-rose); color: #2b0d17; border-color: var(--dcf-rose); }
+.dcf button:focus-visible { outline: 2px solid var(--dcf-acc); outline-offset: 2px; }
+.dcf .dcf-tabs button[aria-pressed=true] { background: var(--dcf-acc); color: var(--dcf-on-acc); border-color: var(--dcf-acc); }
 .dcf .route { position: relative; }
 .dcf .rail, .dcf .fill { position: absolute; left: 27px; width: 2px; border-radius: 2px; z-index: 1; }
 .dcf .rail { background: var(--dcf-line); }
-.dcf .fill { background: var(--dcf-rose); height: 0; }
-.dcf .tok { position: absolute; left: 20px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--dcf-rose); box-shadow: 0 0 0 6px color-mix(in srgb, var(--dcf-rose) 30%, transparent); z-index: 3; }
+.dcf .fill { background: var(--dcf-acc); height: 0; }
+.dcf .tok { position: absolute; left: 20px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--dcf-acc); box-shadow: 0 0 0 6px color-mix(in srgb, var(--dcf-acc) 30%, transparent); z-index: 3; }
 .dcf .zone { position: relative; z-index: 2; margin: 0 0 8px 56px; font-size: 13px; line-height: 1.45; color: var(--dcf-mut); }
-.dcf .zone b { color: var(--dcf-rose); font-weight: 600; }
+.dcf .zone b { color: var(--dcf-acc); font-weight: 600; }
 .dcf .box { position: relative; z-index: 2; display: grid; grid-template-columns: 32px minmax(0, 1fr) 148px; gap: 12px; align-items: start; padding: 12px 14px 12px 12px; background: var(--dcf-node); border: 1px solid var(--dcf-line); border-radius: 12px; transition: border-color .3s, background-color .3s; }
 .dcf .ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--dcf-bg); border: 1px solid var(--dcf-line); }
 .dcf .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--dcf-mut); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .dcf .nm { font-weight: 600; font-size: 16px; line-height: 1.3; padding-top: 5px; }
 .dcf .df { font-size: 13px; color: var(--dcf-mut); line-height: 1.45; margin-top: 4px; }
 .dcf .df b { color: var(--dcf-ink); font-weight: 600; }
-.dcf .stop.on .box { border-color: color-mix(in srgb, var(--dcf-rose) 55%, transparent); }
-.dcf .stop.cur .box { background: color-mix(in srgb, var(--dcf-rose) 20%, #1a0f1f); border-color: var(--dcf-rose); }
+.dcf .stop.on .box { border-color: color-mix(in srgb, var(--dcf-acc) 55%, transparent); }
+.dcf .stop.cur .box { background: color-mix(in srgb, var(--dcf-acc) 22%, #082438); border-color: var(--dcf-acc); }
 .dcf .stop.on .ic svg, .dcf .stop.cur .ic svg { stroke: var(--dcf-ink); }
 .dcf .hop { position: relative; z-index: 2; padding: 12px 0 16px 56px; min-height: 52px; }
 .dcf .cap, .dcf .end { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--dcf-mut); opacity: 0; transform: translateY(-4px); transition: opacity .5s, transform .5s; }
 .dcf .cap.shown, .dcf .end.shown { opacity: 1; transform: none; }
 .dcf .cap.latest, .dcf .end.shown { color: var(--dcf-ink); }
-.dcf .cap .n { display: inline-block; font-size: 12px; font-weight: 600; color: #2b0d17; background: var(--dcf-rose); border-radius: 999px; padding: 1px 8px; margin-right: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dcf .cap .n { display: inline-block; font-size: 12px; font-weight: 600; color: var(--dcf-on-acc); background: var(--dcf-acc); border-radius: 999px; padding: 1px 8px; margin-right: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dcf .end { margin: 16px 0 0 56px; }
 .dcf .foot { font-size: 13px; color: var(--dcf-mut); margin: 26px 0 0; }
 .dcf .fig { width: 148px; align-self: center; }
 .dcf .fig svg { display: block; width: 100%; height: auto; overflow: visible; }
-.dcf .fig .b { fill: #3b2b49; }
-.dcf .fig .t { fill: #5b4972; }
-.dcf .fig .p { fill: #160c1a; }
-.dcf .fig .w { fill: #d6cbe0; opacity: .6; }
-.dcf .fig .r { fill: #ff8fa3; }
-.dcf .fig .r2 { fill: #ffc4cf; }
+.dcf .fig .b { fill: #1b4a70; }
+.dcf .fig .t { fill: #2f6b98; }
+.dcf .fig .p { fill: #05182a; }
+.dcf .fig .w { fill: #cfe3f1; opacity: .6; }
+.dcf .fig .r { fill: #12a5b8; }
+.dcf .fig .r2 { fill: #7fd6e2; }
 .dcf .fig .s { fill: #000; opacity: .35; }
-.dcf .fig .e { fill: none; stroke: #8f7aa8; stroke-width: 1; }
-.dcf .fig .l { fill: none; stroke: #d6cbe0; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
-.dcf .fig .lf { fill: #d6cbe0; opacity: .75; }
-.dcf .fig .rl { fill: none; stroke: #ff8fa3; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.dcf .fig .bk { fill: none; stroke: #160c1a; stroke-width: 1.1; }
+.dcf .fig .e { fill: none; stroke: #4d86b0; stroke-width: 1; }
+.dcf .fig .l { fill: none; stroke: #cfe3f1; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.dcf .fig .lf { fill: #cfe3f1; opacity: .75; }
+.dcf .fig .rl { fill: none; stroke: #12a5b8; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dcf .fig .bk { fill: none; stroke: #05182a; stroke-width: 1.1; }
 .dcf .fig .d { stroke-dasharray: 3 3; }
 @container dcf (max-width: 560px) { .dcf .box { grid-template-columns: 32px minmax(0, 1fr); } .dcf .fig { grid-column: 2; width: min(100%, 220px); margin-top: 4px; } }
 .dcf .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -338,7 +337,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
       "@context": "https://schema.org",
       "@type": ["Article", "TechArticle"],
       "headline": "Data Center Traffic Flow, Illustrated",
-      "description": "A step-by-step walkthrough of how a request travels through an enterprise data center: edge routers, screening and core firewalls, a Cisco ACI spine-and-leaf fabric and segmented server zones, across four journeys.",
+      "description": "A step-by-step walkthrough of how a request travels through an enterprise data center: edge routers, screening and core firewalls, a Cisco ACI spine-and-leaf fabric and segmented server zones, across three journeys.",
       "author": { "@type": "Person", "name": "Manzill Surolia", "url": "https://www.manzill.com/" },
       "publisher": { "@type": "Person", "name": "Manzill Surolia" },
       "datePublished": "2026-11-24",
@@ -402,7 +401,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <p class="pn-group">Networks &amp; identity</p>
                   <ul>
                     <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
-                    <li aria-current="page" title="Four journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</li>
+                    <li aria-current="page" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</li>
                     <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
                   </ul>
                 </div>
@@ -447,14 +446,14 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         </div>
         <!--/TOPBAR-->
         <h1>Data Center Traffic Flow, Illustrated</h1>
-        <p class="sub">How a request travels through a data center: four journeys, from the internet, a partner, a branch office and an engineer&rsquo;s home, followed hop by hop to the server that answers.</p>
+        <p class="sub">How a request travels through a data center: three journeys, from the internet, a partner and a branch office, followed hop by hop to the server that answers.</p>
       </section>
 
       <nav class="tabs" aria-label="Sections">
         <a class="tab" href="#overview">Overview</a>
         <a class="tab" href="#follow">Follow a request</a>
         <a class="tab" href="#zones">The six zones</a>
-        <a class="tab" href="#journeys">Four journeys compared</a>
+        <a class="tab" href="#journeys">Three journeys compared</a>
         <a class="tab" href="#why">Why it&rsquo;s built this way</a>
         <a class="tab" href="#bottom-line">Bottom line</a>
       </nav>
@@ -506,7 +505,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <p class="pn-group">Networks &amp; identity</p>
               <ul>
                 <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
-                <li aria-current="page" title="Four journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</li>
+                <li aria-current="page" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</li>
                 <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
               </ul>
             </div>
@@ -549,26 +548,20 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="overview">
             <div class="stat-grid animate">
-              <div class="stat"><span class="num">4</span><span class="lbl">journeys traced: internet, partner, branch, VPN</span></div>
+              <div class="stat"><span class="num">3</span><span class="lbl">journeys traced: internet, partner, branch</span></div>
               <div class="stat"><span class="num">6</span><span class="lbl">zones from the outside world to the servers</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">core firewall that every journey crosses</span></div>
               <div class="stat"><span class="num">2</span><span class="lbl">hops between any two leaves: leaf &rarr; spine &rarr; leaf</span></div>
               <div class="stat"><span class="num">50 B</span><span class="lbl">VXLAN envelope added to each packet inside the fabric</span></div>
             </div>
-            <p class="lede">Every click on a company website, every order a supplier sends and every remote login takes a route through the data center that nobody sees. It passes routers that pick the road, firewalls that check a rule list, a switching fabric that carries it between racks, and finally a server in a walled-off zone. This page follows four of those routes, one step at a time. The design shown here (an edge, screening firewalls, one central core firewall, a <strong>Cisco ACI</strong> spine-and-leaf fabric and segmented server zones) is a common enterprise pattern. Real builds differ in detail, but the shape is the same.</p>
+            <p class="lede">Every click on a company website, every order a supplier sends and every app a branch employee opens takes a route through the data center that nobody sees. It passes routers that pick the road, firewalls that check a rule list, a switching fabric that carries it between racks, and finally a server in a walled-off zone. This page follows three of those routes, one step at a time. The design shown here (an edge, screening firewalls, one central core firewall, a <strong>Cisco ACI</strong> spine-and-leaf fabric and segmented server zones) is a common enterprise pattern. Real builds differ in detail, but the shape is the same.</p>
           </section>
 
           <section id="follow">
             <div class="section-head"><h2>1 &middot; Follow a Request</h2></div>
-            <p>Pick a journey and press play. Each box explains its own job in small print, and a note appears between boxes as the packet moves. The notes stay, so you can read back at your own pace, or press <strong>Show all steps</strong> to read the whole route at once.</p>
+            <p>Pick a journey. It plays as you scroll to it: each box explains its own job in small print, and a note appears between boxes as the packet moves. The notes stay, so you can read back at your own pace. Click a journey again to replay it.</p>
             <div class="dcf" id="dc-flow">
               <div class="dcf-tabs" id="dcf-tabs" role="group" aria-label="Choose a journey"></div>
-              <div class="ctrl">
-                <button type="button" id="dcf-play">Play</button>
-                <button type="button" id="dcf-replay">Replay</button>
-                <button type="button" id="dcf-all">Show all steps</button>
-                <button type="button" id="dcf-speed">Speed 1&times;</button>
-              </div>
               <div class="route" id="dcf-route"></div>
               <p class="foot">Simplified for teaching. Real data centers differ in detail, but most follow this pattern: outside world, edge, firewalls, fabric, servers.</p>
               <div class="sr" aria-live="polite" id="dcf-live"></div>
@@ -583,7 +576,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <thead><tr><th>Zone</th><th>Its job</th><th>Devices you meet</th><th>Security role</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Outside world</strong></td><td class="reading">Networks the company doesn&rsquo;t own: the internet, carriers&rsquo; private lines, partner and branch networks</td><td class="reading">Your laptop, ISP routers, a partner&rsquo;s router, a branch LAN</td><td class="reading">Untrusted by default. Nothing here is under the company&rsquo;s control.</td></tr>
-                  <tr><td><strong>Edge</strong></td><td class="reading">The first company-owned devices, where outside networks plug in</td><td class="reading">Internet edge routers (BGP to the ISPs), extranet router, WAN / SD-WAN router, VPN gateway</td><td class="reading">Ends tunnels and private links, and tells the internet which addresses live here.</td></tr>
+                  <tr><td><strong>Edge</strong></td><td class="reading">The first company-owned devices, where outside networks plug in</td><td class="reading">Internet edge routers (BGP to the ISPs), extranet router, WAN / SD-WAN router</td><td class="reading">Ends tunnels and private links, and tells the internet which addresses live here.</td></tr>
                   <tr><td><strong>Screening</strong></td><td class="reading">Check and collect traffic before it goes deeper</td><td class="reading">Internet firewall pair, WAN firewall, core routers</td><td class="reading">The first allow-or-deny decision for each entry path. NAT for public services.</td></tr>
                   <tr><td><strong>Hub</strong></td><td class="reading">The one checkpoint between every zone</td><td class="reading">Core firewall, an active/passive pair</td><td class="reading">One rulebook and one log for all traffic between zones.</td></tr>
                   <tr><td><strong>ACI fabric</strong></td><td class="reading">Carry packets between racks, all switches run from one controller (the APIC)</td><td class="reading">Border leaves, spines, leaves</td><td class="reading">Contracts between server groups (EPGs) are enforced at the leaf.</td></tr>
@@ -594,8 +587,8 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           </section>
 
           <section id="journeys">
-            <div class="section-head"><h2>3 &middot; Four Journeys Compared</h2></div>
-            <p>The four journeys in the walkthrough, side by side: where each one comes in, what checks it first, and the core firewall rule that lets it through.</p>
+            <div class="section-head"><h2>3 &middot; Three Journeys Compared</h2></div>
+            <p>The three journeys in the walkthrough, side by side: where each one comes in, what checks it first, and the core firewall rule that lets it through.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Journey</th><th>Arrives through</th><th>First check</th><th>Core firewall rule</th><th>Lands on</th></tr></thead>
@@ -603,11 +596,10 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><strong>Visit a website</strong></td><td class="reading">The internet, via the ISPs and the edge router</td><td class="reading">Internet firewall: HTTPS allowed, NAT to a private address</td><td class="reading">Internet &rarr; DMZ allowed, logged</td><td class="reading">Web server in the DMZ</td></tr>
                   <tr><td><strong>A partner sends an order</strong></td><td class="reading">A private MPLS line to the extranet router</td><td class="reading">The partner&rsquo;s own VRF: it can&rsquo;t see other partners</td><td class="reading">This partner &rarr; the order system, one agreed port only</td><td class="reading">Order system in the business VRF</td></tr>
                   <tr><td><strong>Branch employee opens an app</strong></td><td class="reading">An encrypted SD-WAN tunnel to the WAN router</td><td class="reading">WAN firewall: only company networks may come in</td><td class="reading">Branch users &rarr; internal apps</td><td class="reading">App server, after the leaf checks its EPG contract</td></tr>
-                  <tr><td><strong>Engineer connects from home</strong></td><td class="reading">A VPN tunnel across the internet</td><td class="reading">VPN gateway: login check, decrypt, internal IP address</td><td class="reading">Admin group only &rarr; management servers</td><td class="reading">Management network</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; The pattern to notice: four different doors, one checkpoint. Every path converges on the core firewall and then enters the fabric through a border leaf.</p></div>
+            <div class="callout"><p>&#9656; The pattern to notice: three different doors, one checkpoint. Every path converges on the core firewall and then enters the fabric through a border leaf.</p></div>
           </section>
 
           <section id="why">
@@ -632,7 +624,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section id="bottom-line">
             <div class="section-head"><h2>Bottom line</h2></div>
             <ul class="takeaways">
-              <li><strong>Different doors, one checkpoint</strong>: internet, partner, branch and VPN traffic all meet at the core firewall.</li>
+              <li><strong>Different doors, one checkpoint</strong>: internet, partner and branch traffic all meet at the core firewall.</li>
               <li><strong>Trust rises inward</strong>: outside world, edge, screening, hub, fabric, servers, with a check at each step.</li>
               <li><strong>The fabric is fast and flat</strong>: any two servers are leaf &rarr; spine &rarr; leaf apart, carried in a VXLAN envelope.</li>
               <li><strong>Segmentation does the containment</strong>: the DMZ, VRFs and EPG contracts limit what one breach can reach.</li>
@@ -717,7 +709,6 @@ const srv=(x,y,w,h,n=3,o={})=>{let s=sh(x+w/2,y+h+2.4,w*.95);const uh=h/n;for(le
 const cloud=(cx,cy,k=1)=>`<g class="t"><circle cx="${f1(cx-7*k)}" cy="${f1(cy+k)}" r="${f1(5.5*k)}"/><circle cx="${cx}" cy="${f1(cy-2.5*k)}" r="${f1(7.5*k)}"/><circle cx="${f1(cx+7.5*k)}" cy="${f1(cy+1.5*k)}" r="${f1(5*k)}"/><rect x="${f1(cx-12*k)}" y="${f1(cy+k)}" width="${f1(24.5*k)}" height="${f1(5.5*k)}" rx="${f1(2.7*k)}"/></g>`;
 const bldg=(x,y,w,h)=>{let s=sh(x+w/2,y+h+2.4,w*1.05)+`<rect class="b" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/><rect class="t" x="${x}" y="${y}" width="${w}" height="3" rx="1.5"/>`;const c=Math.max(1,Math.floor((w-4)/6)),r=Math.max(1,Math.floor((h-12)/7));const ox=x+(w-(c*6-2.5))/2;for(let i=0;i<c;i++)for(let j=0;j<r;j++)s+=`<rect class="w" x="${f1(ox+i*6)}" y="${f1(y+6+j*7)}" width="3.5" height="4" rx=".5"/>`;return s+`<rect class="p" x="${f1(x+w/2-2.5)}" y="${y+h-7}" width="5" height="7" rx=".8"/><rect class="e" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/>`;};
 const laptop=(x,y,w)=>{const h=f1(w*.62);return sh(x+w/2,y+h+5,w*1.2)+`<rect class="b" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/><rect class="p" x="${x+2}" y="${y+2}" width="${w-4}" height="${f1(h-4)}" rx="1"/><rect class="e" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/><path class="t" d="M${x-3} ${f1(y+h+3.5)}h${w+6}l-2.5-3h${-(w+1)}z"/>`;};
-const house=(x,y,w)=>{const h=w*.8,b=f1(y+h*.4);return sh(x+w/2,y+h+2.4,w*1.1)+`<rect class="b" x="${x}" y="${b}" width="${w}" height="${f1(h*.6)}"/><path class="t" d="M${x-3} ${b}L${f1(x+w/2)} ${y}L${x+w+3} ${b}Z"/><rect class="p" x="${f1(x+w*.15)}" y="${f1(y+h-9)}" width="6" height="9" rx=".8"/>`;};
 const globe=(cx,cy,r)=>`<circle class="b" cx="${cx}" cy="${cy}" r="${r}"/><ellipse class="l" cx="${cx}" cy="${cy}" rx="${f1(r*.42)}" ry="${r}"/><path class="l" d="M${cx-r} ${cy}h${2*r}M${f1(cx-r*.86)} ${f1(cy-r*.5)}h${f1(r*1.72)}M${f1(cx-r*.86)} ${f1(cy+r*.5)}h${f1(r*1.72)}"/><circle class="e" cx="${cx}" cy="${cy}" r="${r}"/>`;
 const pk=(x,y,g)=>`<rect class="${g?"w":"r"}" x="${x}" y="${y}" width="5.5" height="4.2" rx="1"/>`;
 const arr=(x1,y1,x2,y2,c="l")=>{const a=Math.atan2(y2-y1,x2-x1),bx=x2-4.2*Math.cos(a),by=y2-4.2*Math.sin(a),px=-Math.sin(a)*2.6,py=Math.cos(a)*2.6;return`<path class="${c}" d="M${x1} ${y1}L${f1(bx)} ${f1(by)}"/><path class="${c==="rl"?"r":"lf"}" d="M${x2} ${y2}L${f1(bx+px)} ${f1(by+py)}L${f1(bx-px)} ${f1(by-py)}Z"/>`;};
@@ -725,7 +716,6 @@ const lock=(x,y,open)=>`<path class="l" style="stroke-width:1.6" d="${open?`M${x
 const check=(x,y)=>`<path class="l" style="stroke-width:1.8;opacity:1" d="M${x} ${y}l2.5 2.5 5-5.5"/>`;
 const cross=(x,y)=>`<path class="rl" style="stroke-width:1.8" d="M${x} ${y}l5 5M${x+5} ${y}l-5 5"/>`;
 const mon=(x,y,w)=>{const h=f1(w*.7);return`<rect class="b" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.2"/><rect class="p" x="${x+1.5}" y="${y+1.5}" width="${w-3}" height="${f1(h-3)}" rx=".8"/><rect class="t" x="${f1(x+w/2-1.5)}" y="${f1(y+h)}" width="3" height="3"/><rect class="t" x="${f1(x+w/2-4)}" y="${f1(y+h+3)}" width="8" height="1.6" rx=".8"/>`;};
-const tube=(x,y,w)=>`<rect class="t" x="${x}" y="${y}" width="${w}" height="10" rx="5"/><rect class="p" x="${x+2}" y="${y+2}" width="${w-4}" height="6" rx="3"/>`;
 const mesh=hl=>{const sp=[44,76],lf=[26,60,94];let s="";for(const l of lf)for(const p of sp)s+=`<path class="l" style="opacity:.45" d="M${l} 40L${p} 18"/>`;
 s+=sp.map(x=>box(x-12,10,24,8,{rose:hl==="spine",led:false})).join("");
 s+=lf.map((x,i)=>box(x-11,40,22,8,{rose:(hl==="border"&&i===0)||(hl==="leaf"&&i===2),led:false})).join("");
@@ -747,10 +737,7 @@ branch:bldg(6,12,36,52)+`<path class="l" d="M42 26H60"/>`+box(60,22,52,9,{ports:
 wan:bldg(4,22,24,40)+srv(98,16,18,44,4)+cloud(68,57,.8)+`<path class="l" style="stroke-width:2.4" d="M38 40L50 27H98"/><path class="l d" d="M38 44Q66 70 98 50"/><path class="l" d="M28 42H34"/><circle class="r" cx="36" cy="42" r="2.6"/>`+pk(70,24.9),
 wanfw:bldg(4,4,16,18)+bldg(4,27,16,18)+bldg(4,50,16,18)+`<path class="l" d="M20 13L50 32M20 36H50M20 59L50 40"/>`+fwb(50,22,32,28,{led:true})+arr(84,36,116,36,"rl"),
 core:bldg(4,4,16,20)+laptop(6,50,16)+srv(100,4,16,22,2)+`<path class="l" d="M20 16L42 32M24 56L42 39M100 16L78 32"/>`+box(42,29,36,13,{ports:4})+arr(78,40,100,55,"rl")+fwb(100,55,18,13),
-app:`<rect class="e d" x="4" y="14" width="44" height="48" rx="4"/><rect class="e d" x="72" y="14" width="44" height="48" rx="4"/>`+srv(10,22,14,28,3)+srv(28,22,14,28,3)+srv(78,22,14,28,3)+srv(96,22,14,28,3,{rose:true})+`<rect class="t" x="53" y="16" width="14" height="18" rx="1.5"/><path class="bk" d="M56 21h8M56 25h8M56 29h5"/>`+arr(46,52,74,52,"rl"),
-remote:house(6,20,34)+laptop(15,36,14)+tube(44,34,74)+pk(70,36.9)+lock(92,19),
-vpn:tube(2,32,46)+pk(20,34.9)+fwb(46,22,30,30,{led:true})+lock(56,6,true)+arr(78,37,116,37,"rl")+pk(94,34.9),
-mgmt:srv(6,16,26,42,4)+`<path class="l" d="M32 36H54"/>`+sh(84,54,40)+`<rect class="b" x="56" y="10" width="56" height="36" rx="2"/><rect class="p" x="59" y="13" width="50" height="30" rx="1.2"/><path class="rl" d="M63 38L71 30L79 34L88 22L96 27L105 17"/><rect class="t" x="80" y="46" width="8" height="5"/><rect class="t" x="72" y="51" width="24" height="2.6" rx="1.3"/>`};
+app:`<rect class="e d" x="4" y="14" width="44" height="48" rx="4"/><rect class="e d" x="72" y="14" width="44" height="48" rx="4"/>`+srv(10,22,14,28,3)+srv(28,22,14,28,3)+srv(78,22,14,28,3)+srv(96,22,14,28,3,{rose:true})+`<rect class="t" x="53" y="16" width="14" height="18" rx="1.5"/><path class="bk" d="M56 21h8M56 25h8M56 29h5"/>`+arr(46,52,74,52,"rl")};
 const S={
 internet:{z:"out",k:"cloud",n:"You, on the internet",d:"<b>Internet:</b> the public network everyone shares. Your browser cuts the request into small <b>packets</b>, each labelled with a sender and a destination <b>IP address</b>. Your <b>ISP</b> (Internet Service Provider, such as Airtel, Jio or AT&amp;T) carries them."},
 isp:{z:"edge",k:"router",n:"Internet edge router",d:"<b>Router:</b> reads each packet's destination address and picks the next road. This one connects the company to its ISPs and uses <b>BGP</b> (the internet's routing language) to tell them which addresses live here."},
@@ -767,11 +754,8 @@ biz:{z:"srv",k:"server",n:"Order system",d:"<b>Server</b> in the business <b>VRF
 branch:{z:"out",k:"cloud",n:"Employee at a branch office",d:"<b>Branch:</b> one of the company's offices in another city. Inside the office, computers share a <b>LAN</b> (Local Area Network)."},
 wan:{z:"edge",k:"router",n:"WAN / SD-WAN router",d:"<b>WAN</b> (Wide Area Network): long-distance links between company sites. <b>SD-WAN</b> picks the best link for each packet: a private <b>MPLS</b> line rented from a telecom carrier, or an encrypted tunnel over the internet."},
 wanfw:{z:"scr",k:"fw",n:"WAN firewall",d:"<b>Firewall</b> for branch traffic. Checks it before it goes deeper into the data center."},
-core:{z:"scr",k:"router",n:"Core router",d:"<b>Core:</b> the central routers. They collect traffic from branches, VPN users and the company's other data center, reached over the <b>DCI</b> (Data Center Interconnect)."},
-app:{z:"srv",k:"server",n:"Internal app server",d:"<b>Server</b> in an <b>EPG</b> (Endpoint Group): servers that share the same rules. A <b>contract</b> lists which groups may talk to it."},
-remote:{z:"out",k:"cloud",n:"Engineer working from home",d:"<b>VPN</b> (Virtual Private Network): an encrypted tunnel across the internet, like a sealed armored envelope only the company can open."},
-vpn:{z:"edge",k:"fw",n:"VPN gateway",d:"Checks the user's login, opens (decrypts) the tunnel and gives the laptop an internal <b>IP address</b>, as if it were inside the office."},
-mgmt:{z:"srv",k:"server",n:"Management server",d:"<b>Server</b> on the management network: the tools engineers use to monitor and configure every device."}};
+core:{z:"scr",k:"router",n:"Core router",d:"<b>Core:</b> the central routers. They collect traffic from branches and from the company's other data center, reached over the <b>DCI</b> (Data Center Interconnect)."},
+app:{z:"srv",k:"server",n:"Internal app server",d:"<b>Server</b> in an <b>EPG</b> (Endpoint Group): servers that share the same rules. A <b>contract</b> lists which groups may talk to it."}};
 const F1="The packet enters the fabric and is wrapped in VXLAN, an extra envelope used to carry it between the fabric's switches.";
 const F2="The spine knows which leaf the destination server sits behind and sends the packet there.";
 const F3="The leaf removes the VXLAN envelope, checks the contract, and delivers the packet to the server's port.";
@@ -800,20 +784,13 @@ branch:{t:"Branch employee opens an app",p:[
 ["spine",F2],
 ["leaf","Contract check: may the employees' network talk to this app's EPG? Yes. The leaf delivers the packet."],
 ["app",null]],
-e:"The app answers, and the reply travels back to the branch along the same path."},
-vpn:{t:"Engineer connects from home",p:[
-["remote","The laptop's VPN client encrypts everything and sends it across the internet to the company's VPN gateway."],
-["vpn","The gateway checks the login, decrypts the tunnel and gives the laptop an internal IP address."],
-["core","The core router sends the now-internal traffic toward the central checkpoint."],
-["corefw","Rule check: only the engineers' admin group may reach management servers. Logged."],
-["border",F1],["spine",F2],["leaf",F3],["mgmt",null]],
-e:"The engineer's remote session (SSH or remote desktop) is open, and every reply returns through the same tunnel."}};
+e:"The app answers, and the reply travels back to the branch along the same path."}};
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById("dcf-"+id);
 const route=$("route");
-const MOVE=1300,SPEEDS=[1,1.5,2,0.75];
-let cur="web",speedI=0,playing=false,vis=false,started=false,done=false;
+const MOVE=1300;
+let cur="web",playing=false,vis=false,started=false,done=false;
 let st={i:0,ph:"hold",t:0};
 let Y=[],stops=[],caps=[],tok,fill,rail,endEl;
 
@@ -834,29 +811,23 @@ const ease=f=>f<.5?2*f*f:1-((-2*f+2)**2)/2;
 function place(){if(!Y.length)return;let y=Y[st.i];if(st.ph==="move"){const f=Math.min(1,st.t/MOVE);y=Y[st.i]+(Y[st.i+1]-Y[st.i])*ease(f);}tok.style.top=(y-8)+"px";fill.style.height=Math.max(0,y-Y[0])+"px";}
 function mark(){stops.forEach((s,i)=>{s.classList.toggle("on",i<st.i);s.classList.toggle("cur",i===st.i);});}
 function reveal(i){const c=caps[i];if(!c||c.classList.contains("shown"))return;caps.forEach(x=>x.classList.remove("latest"));c.classList.add("shown","latest");$("live").textContent=c.textContent;}
-function syncBtn(){$("play").textContent=playing?"Pause":(done?"Play again":"Play");$("speed").textContent=`Speed ${SPEEDS[speedI]}×`;}
 function reset(){st={i:0,ph:"hold",t:0};done=false;caps.forEach(c=>c.classList.remove("shown","latest"));endEl.classList.remove("shown");mark();place();}
-function showAll(){const n=stops.length;st={i:n-1,ph:"hold",t:0};done=true;playing=false;caps.forEach(c=>c.classList.add("shown"));caps.forEach(c=>c.classList.remove("latest"));endEl.classList.add("shown");stops.forEach(s=>{s.classList.add("on");s.classList.remove("cur");});stops[n-1].classList.add("cur");place();syncBtn();}
-function finish(){done=true;playing=false;endEl.classList.add("shown");$("live").textContent=endEl.textContent;syncBtn();}
+function showAll(){const n=stops.length;st={i:n-1,ph:"hold",t:0};done=true;playing=false;caps.forEach(c=>c.classList.add("shown"));caps.forEach(c=>c.classList.remove("latest"));endEl.classList.add("shown");stops.forEach(s=>{s.classList.add("on");s.classList.remove("cur");});stops[n-1].classList.add("cur");place();}
+function finish(){done=true;playing=false;endEl.classList.add("shown");$("live").textContent=endEl.textContent;}
 function holdFor(i){if(i===0)return 700;const c=caps[i-1];return 700+(c?c.textContent.length:60)*17;}
 function advance(dt){st.t+=dt;if(st.ph==="hold"){if(st.t>=holdFor(st.i)){if(st.i<stops.length-1){st.ph="move";st.t=0;}else finish();}}else{const f=st.t/MOVE;if(f>=.3)reveal(st.i);if(f>=1){st.i++;st.ph="hold";st.t=0;mark();}}place();}
 let last=performance.now();
-function frame(now){const dt=Math.min(100,now-last);last=now;if(playing&&vis&&!done)advance(dt*SPEEDS[speedI]);requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min(100,now-last);last=now;if(playing&&vis&&!done)advance(dt);requestAnimationFrame(frame);}
 
 const io2=new IntersectionObserver(es=>{for(const e of es)vis=e.isIntersecting;});
-const io1=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!started&&!reduce){started=true;playing=true;syncBtn();}}},{threshold:0,rootMargin:"0px 0px -25% 0px"});
+const io1=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!started&&!reduce){started=true;playing=true;}}},{threshold:0,rootMargin:"0px 0px -25% 0px"});
 const ro=new ResizeObserver(()=>measure());
 
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k;tabs();render();reset();started=true;if(reduce)showAll();else{playing=true;syncBtn();}});
-$("play").addEventListener("click",()=>{started=true;if(done){reset();playing=true;}else playing=!playing;syncBtn();});
-$("replay").addEventListener("click",()=>{started=true;reset();playing=true;syncBtn();});
-$("all").addEventListener("click",()=>{started=true;showAll();});
-$("speed").addEventListener("click",()=>{speedI=(speedI+1)%SPEEDS.length;syncBtn();});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k;tabs();render();reset();started=true;if(reduce)showAll();else{playing=true;}});
 
 
 tabs();render();reset();
 if(reduce)showAll();
-syncBtn();
 ro.observe(route);io1.observe(route);
 requestAnimationFrame(frame);
 }

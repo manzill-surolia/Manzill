@@ -18,8 +18,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 |------|-------|-----------|
 | `index.html` | `/` | Homepage — cybersecurity portfolio ("Regulatory Controls, Decoded"), links to the research series. |
 | `choosing-a-security-framework/` | `/choosing-a-security-framework` | Article: "Choosing a Security Framework: 10 Frameworks, One Decision". |
-| `iso-27001-2022/` | `/iso-27001-2022` | Article: "ISO 27001:2022 Controls, Audited" — the first of the **Regulations series** (below). Until 25 Nov 2026 this URL held the 2013 → 2022 article, so old links to it now land here. |
-| `iso-27001-2013-2022/` | `/iso-27001-2013-2022` | Article: "ISO 27001:2013 → 2022, Quantified" (moved from `/iso-27001-2022`). `iso-27001-2022-controls/` is a redirect stub to `/iso-27001-2022`. |
+| `iso-27001-2022/` | `/iso-27001-2022` | Article: "ISO 27001:2022 Controls, Audited" — the first of the **Regulations series** (below): what ISO 27001 is, its 123 controls counted, and (section `#from-2013`) what changed from the 2013 edition. The separate "ISO 27001:2013 → 2022, Quantified" article was folded into that section on 25 Nov 2026 and deleted; `/iso-27001-2013-2022` is a 404 by the owner's choice. `iso-27001-2022-controls/` is a redirect stub to `/iso-27001-2022`. |
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
 | `<slug>/` (36 more folders, e.g. `grc-decoded/`, `ai-glossary/`, `dpdp-gdpr-iso-27701/`) | `/<slug>` | The other cyber-security and AI articles. The authoritative list, with titles, descriptions and nav groups, is `PAGES` / `NAV_GROUPS` in `scripts/build_article_links.py`. |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
@@ -120,7 +119,7 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `manzill-og.png`.
 - **Regulations series (one article per regulation):** the left nav's **"Regulations"** group
   (`NAV_GROUPS`) holds these articles first, then the older regulation pages
-  (`iso-27001-2013-2022`, `saudi-nca-controls`, `dpdp-gdpr-iso-27701`). The owner asks for the
+  (`saudi-nca-controls`, `dpdp-gdpr-iso-27701`). The owner asks for the
   next regulation by name, one fresh session each. Rules:
   - **Bare slug:** the regulation's short name and version only, lowercase and hyphenated, no
     extra words: `/iso-27001-2022`, `/pci-dss-4-0`, `/soc-2`, `/nist-csf-2-0`.

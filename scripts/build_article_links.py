@@ -48,7 +48,10 @@ PAGES: list[tuple[str, str, str, tuple[str, str, str]]] = [
      ("choosing-a-security-framework", "iso-27001-2022", "cyber-crime-and-law-in-india")),
     ("iso-27001-2022", "ISO 27001:2013 &rarr; 2022, Quantified",
      "114 controls became 93 &mdash; what actually moved",
-     ("", "choosing-a-security-framework", "isms-document-set")),
+     ("iso-27001-2022-controls", "choosing-a-security-framework", "isms-document-set")),
+    ("iso-27001-2022-controls", "ISO 27001:2022 Controls, Audited",
+     "123 controls, 28 mandatory documents, 528 evidence asks",
+     ("iso-27001-2022", "isms-document-set", "")),
     ("cybersecurity-tooling-landscape", "Cybersecurity Tooling Landscape, Mapped",
      "~150 tools across 17 categories, mapped to 6 jobs",
      ("soc-siem-soar", "12-pillars-of-cyber-defense", "open-source-security-stack")),
@@ -123,7 +126,7 @@ PAGES: list[tuple[str, str, str, tuple[str, str, str]]] = [
      ("owasp-risk-rating", "cybersecurity-kris", "soc-siem-soar")),
     ("isms-document-set", "ISMS Document Set",
      "What ISO 27001 actually requires on paper",
-     ("iso-27001-2022", "grc-decoded", "project-management-templates")),
+     ("iso-27001-2022-controls", "iso-27001-2022", "grc-decoded")),
     ("ai-glossary", "AI Glossary",
      "AI terms in plain English, with the risk angle",
      ("how-llms-work", "ai-security", "prompt-frameworks")),
@@ -258,10 +261,13 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 # The left navigation's topic groups, in display order. Every slug in PAGES must
 # appear in exactly one group (check() enforces it).
 NAV_GROUPS: list[tuple[str, list[str]]] = [
-    ("Frameworks &amp; GRC", ["", "iso-27001-2022", "choosing-a-security-framework",
+    ("Frameworks &amp; GRC", ["", "choosing-a-security-framework",
                               "grc-decoded", "ciso-cybersecurity-strategy", "cybersecurity-kris",
-                              "isms-document-set", "grc-platforms",
-                              "saudi-nca-controls"]),
+                              "isms-document-set", "grc-platforms"]),
+    # One article per regulation on compliance.manzill.com (built with
+    # scripts/regulation_stats.py), then the older regulation pages.
+    ("Regulations", ["iso-27001-2022-controls", "iso-27001-2022", "saudi-nca-controls",
+                     "dpdp-gdpr-iso-27701"]),
     ("Risk assessment", ["qualitative-risk-matrix", "semi-quantitative-risk-scoring", "owasp-risk-rating",
                          "fmea-risk-priority-number", "vulnerability-scoring", "inherent-vs-residual-risk"]),
     ("Security operations", ["soc-siem-soar", "cybersecurity-kpis", "cybersecurity-tooling-landscape",
@@ -270,8 +276,7 @@ NAV_GROUPS: list[tuple[str, list[str]]] = [
     ("Networks &amp; identity", ["osi-model-attacks", "data-center-traffic-flow", "saml-oauth-ssh"]),
     ("AI", ["ai-security", "shadow-ai", "how-llms-work", "how-llms-work-continued", "ai-glossary",
             "prompt-frameworks", "ai-tools-landscape", "llm-trading-agents"]),
-    ("Law &amp; India", ["cyber-crime-and-law-in-india", "dpdp-gdpr-iso-27701",
-                          "hacking-gadgets-india"]),
+    ("Law &amp; India", ["cyber-crime-and-law-in-india", "hacking-gadgets-india"]),
     ("Careers &amp; skills", ["cybersecurity-certification-map", "red-blue-purple-teams",
                              "devops-devsecops-skills", "project-management-templates"]),
     ("About", ["manzill-surolia"]),

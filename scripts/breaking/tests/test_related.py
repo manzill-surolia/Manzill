@@ -504,11 +504,13 @@ class DatedPageBlocksTest(unittest.TestCase):
         self.assertIsNone(self.refresh("<html><body></body></html>", "2026/10/08"))
 
     def test_every_published_page_gains_the_page_scale_once_in_its_head(self):
-        # A generator page and a pre-generator one: the block lands on its own
-        # line just before </head>, once, and a second refresh keeps it once.
+        # A generator page and a pre-generator one, as published before the
+        # block existed: it lands on its own line just before </head>, once,
+        # and a second refresh keeps it once.
         for slug in ("2026/10/08", "2026/07/21"):
             with self.subTest(slug=slug):
-                before = self.page(slug)
+                before = re.sub(r"\n[ ]*<!--PAGESCALE-->.*?<!--/PAGESCALE-->", "",
+                                self.page(slug), flags=re.S)
                 self.assertNotIn("<!--PAGESCALE-->", before)
                 once = self.refresh(before, slug)
                 self.assertEqual(once.count("<!--PAGESCALE-->"), 1)

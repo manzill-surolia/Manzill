@@ -47,7 +47,7 @@ EXCLUDE_DIRS = {".github", "scripts", "docs", "node_modules"}
 # Retired slugs that now hold a redirect stub (moved to a new URL). Their
 # index.html only meta-refreshes to the new canonical path, so they must stay
 # out of the sitemap. Add the OLD slug here whenever a page is renamed.
-REDIRECT_SLUGS = {"cybersecurity-certifications", "security-tooling-landscape"}
+REDIRECT_SLUGS = {"cybersecurity-certifications", "security-tooling-landscape", "iso-27001-2022-controls"}
 
 # Live pages deliberately left out of the sitemap. Matching is on the EXACT slug,
 # not the path segment. Normally empty — a page that should not be indexed is

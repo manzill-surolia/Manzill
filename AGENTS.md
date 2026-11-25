@@ -18,14 +18,14 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 |------|-------|-----------|
 | `index.html` | `/` | Homepage — cybersecurity portfolio ("Regulatory Controls, Decoded"), links to the research series. |
 | `choosing-a-security-framework/` | `/choosing-a-security-framework` | Article: "Choosing a Security Framework: 10 Frameworks, One Decision". |
-| `iso-27001-2022/` | `/iso-27001-2022` | Article: "ISO 27001:2013 → 2022, Quantified". |
-| `iso-27001-2022-controls/` | `/iso-27001-2022-controls` | Article: "ISO 27001:2022 Controls, Audited" — the first of the **Regulations series** (below), built from compliance.manzill.com's data. |
+| `iso-27001-2022/` | `/iso-27001-2022` | Article: "ISO 27001:2022 Controls, Audited" — the first of the **Regulations series** (below). Until 25 Nov 2026 this URL held the 2013 → 2022 article, so old links to it now land here. |
+| `iso-27001-2013-2022/` | `/iso-27001-2013-2022` | Article: "ISO 27001:2013 → 2022, Quantified" (moved from `/iso-27001-2022`). `iso-27001-2022-controls/` is a redirect stub to `/iso-27001-2022`. |
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
 | `<slug>/` (36 more folders, e.g. `grc-decoded/`, `ai-glossary/`, `dpdp-gdpr-iso-27701/`) | `/<slug>` | The other cyber-security and AI articles. The authoritative list, with titles, descriptions and nav groups, is `PAGES` / `NAV_GROUPS` in `scripts/build_article_links.py`. |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
 | `breaking/` | `/breaking` | **Live Hindi Jaipur accountability news**, regenerated hourly by `scripts/breaking/`. Holds the generated `index.html`, `archive/index.html`, `rss.xml`, `news-sitemap.xml`, `og.png`, `favicon.svg`, `icon-512.png`, and the dated snapshots under `breaking/2026/`. Groq API keys live in Settings → Secrets. |
-| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_article_links.py` (the shared top bar, "All pages" sidebar and "Related pages" cards on the cyber-security pages), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `regulation_stats.py` (the numbers for a Regulations-series article, read from a Compliance checkout), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`, `related.py`, `topics.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
+| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_article_links.py` (the shared top bar, "All pages" sidebar and "Related pages" cards on the cyber-security pages), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `regulation_stats.py` (the numbers for a Regulations-series article, read from a checkout of the Compliance data repo), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`, `related.py`, `topics.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
 | `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
@@ -118,26 +118,39 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   `image` at `https://www.manzill.com/<slug>/og.png`, and set `og:image:alt` / `twitter:image:alt`
   to the article title. Leave the **Person** JSON-LD `image` and the homepage as the shared
   `manzill-og.png`.
-- **Regulations series (one article per regulation on compliance.manzill.com):** the left nav's
-  **"Regulations"** group (`NAV_GROUPS`) holds these articles first, then the older regulation pages
-  (`iso-27001-2022`, `saudi-nca-controls`, `dpdp-gdpr-iso-27701`). The owner asks for the next
-  regulation by name, one fresh session each. To add one:
+- **Regulations series (one article per regulation):** the left nav's **"Regulations"** group
+  (`NAV_GROUPS`) holds these articles first, then the older regulation pages
+  (`iso-27001-2013-2022`, `saudi-nca-controls`, `dpdp-gdpr-iso-27701`). The owner asks for the
+  next regulation by name, one fresh session each. Rules:
+  - **Bare slug:** the regulation's short name and version only, lowercase and hyphenated, no
+    extra words: `/iso-27001-2022`, `/pci-dss-4-0`, `/soc-2`, `/nist-csf-2-0`.
+  - **Never name or link compliance.manzill.com**, and never use its own write-ups: the audit
+    documents, evidence requests and walkthrough topics in the Compliance repo's
+    `data/documents/` and `data/guidance/` (`regulation_stats.py` does not read them). Use the
+    control titles, the standard's own wording (paraphrased, never quoted at length), ISO/IEC
+    27002's attributes where they apply, and the crosswalk, described as a method, not as a site.
+  - **Mandatory documents** are only what the standard's wording requires. For ISO 27001 the
+    clause list is the one in `/isms-document-set`: the clause text in the data is abridged, so it
+    cannot be computed. The Annex A list is the controls whose own statement says "documented".
+
+  To add one:
   1. Clone the data: `git clone --depth 1 https://github.com/manzill-surolia/compliance ../compliance`
      (attach `manzill-surolia/Compliance` to the session first).
   2. `python scripts/regulation_stats.py --compliance ../compliance <regulation-slug>` (add `--json`
-     for per-control detail). The slug is the regulation's first URL segment on compliance.manzill.com.
-     **Every number in the article comes from this output**, never typed in by hand. It reports
-     documents, evidence requests and walkthroughs only for regulations whose data has them (today
-     only ISO/IEC 27001); every regulation has families, control URLs and the related-control crosswalk.
-  3. Copy the shell of `iso-27001-2022-controls/index.html` (head, CSS, JSON-LD, sidebar) to
-     `<slug>/index.html` and write the sections from the numbers. Link controls to their canonical
-     compliance.manzill.com URLs (`--json` lists them; all are in that site's `sitemap.xml`).
-     Reproduce control **titles** only, never a standard's control text.
+     for per-control detail; the slug is the regulation's slug in that data, e.g.
+     `iso-iec-27001-2022`). **Every number in the article comes from this output**, never typed in
+     by hand.
+  3. Copy the shell of `iso-27001-2022/index.html` (head, CSS, JSON-LD, sidebar) to
+     `<slug>/index.html` and write the sections from the numbers. Reproduce control **titles**
+     only, never a standard's control text. No outbound links to compliance.manzill.com.
   4. Add the page to `PAGES` and at the top of the "Regulations" group in `NAV_GROUPS`, run
      `build_article_links.py` (twice: the second run must say "no changes"), then
-     `build_og_images.py <slug>`.
-  5. Check: a stratified sample of one control per family — its URL loads and its "Related controls"
-     on compliance.manzill.com match the script's picks — plus the Playwright zoom and phone checks.
+     `build_og_images.py <slug>`. Bump the "All N analyses" count on `/manzill-surolia`
+     (`PAGES` minus the profile page).
+  5. Check: `grep -rn compliance.manzill --include=*.html .` finds nothing; for one control per
+     family, the script's crosswalk picks match the "Related controls" on that control's
+     compliance.manzill.com page (a check only, never a link); every internal link resolves; and
+     the Playwright zoom and phone checks pass.
 - **Renaming a slug:** `git mv <old> <new>`, update every reference (canonical, `og:url`, JSON-LD
   `url`/`mainEntityOfPage`, sibling cross-links, the homepage list, this file), then **leave a
   redirect stub** at `<old>/index.html` (canonical + `<meta http-equiv="refresh">` + `noindex` +

@@ -6,9 +6,9 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0e3a5f">
 
-    <title>ISO 27001:2013 &rarr; 2022, Quantified | Manzill Surolia</title>
-    <meta name="description" content="ISO/IEC 27001 moved from 114 controls in 14 domains to 93 controls in 4 themes. A facts-first breakdown of the 11 new controls, the 57&rarr;24 merges, the new attribute lens, and what the closed 2025 transition window means. By Manzill Surolia.">
-    <meta name="keywords" content="ISO 27001, ISO 27001:2022, ISO 27002:2022, Annex A controls, ISMS, threat intelligence, data leakage prevention, secure coding, ISO 27001 transition, control attributes, NIST CSF">
+    <title>ISO 27001:2022 Controls, Audited | Manzill Surolia</title>
+    <meta name="description" content="ISO/IEC 27001:2022&rsquo;s 123 controls, counted: the 21 documents the standard&rsquo;s own wording makes mandatory, where its controls concentrate by ISO/IEC 27002 attribute, and how each compares with 21 other frameworks. By Manzill Surolia.">
+    <meta name="keywords" content="ISO 27001 controls, ISO 27001:2022, ISO 27001 mandatory documents, documented information, Annex A controls, ISMS audit, Statement of Applicability, ISO 27002 attributes, ISO 42001, HITRUST, NIST 800-53, control crosswalk">
     <meta name="author" content="Manzill Surolia">
 
     <link rel="canonical" href="https://www.manzill.com/iso-27001-2022">
@@ -20,21 +20,21 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Manzill Surolia">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="ISO 27001:2013 &rarr; 2022, Quantified">
-    <meta property="og:description" content="114 controls in 14 domains became 93 in 4 themes &mdash; not by deletion but by consolidation. The 11 new controls, the merges, and the attribute lens, measured.">
+    <meta property="og:title" content="ISO 27001:2022 Controls, Audited">
+    <meta property="og:description" content="123 controls, counted: 21 mandatory documents, 83 of 93 Annex&nbsp;A controls preventive, and a crosswalk to 21 other frameworks.">
     <meta property="og:url" content="https://www.manzill.com/iso-27001-2022">
     <meta property="og:image" content="https://www.manzill.com/iso-27001-2022/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="ISO 27001:2013 &rarr; 2022, Quantified">
+    <meta property="og:image:alt" content="ISO 27001:2022 Controls, Audited">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ISO 27001:2013 &rarr; 2022, Quantified">
-    <meta name="twitter:description" content="114 controls in 14 domains became 93 in 4 themes &mdash; consolidation, not reduction. A facts-first breakdown by Manzill Surolia.">
+    <meta name="twitter:title" content="ISO 27001:2022 Controls, Audited">
+    <meta name="twitter:description" content="123 controls, 21 mandatory documents, the ISO 27002 attributes and a 21-framework crosswalk, counted. By Manzill Surolia.">
     <meta name="twitter:image" content="https://www.manzill.com/iso-27001-2022/og.png">
-    <meta name="twitter:image:alt" content="ISO 27001:2013 &rarr; 2022, Quantified">
+    <meta name="twitter:image:alt" content="ISO 27001:2022 Controls, Audited">
 
     <!-- Fonts: Inter (modern UI) with system fallback -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -381,6 +381,24 @@ footer.site-foot .sep { opacity: .5; }
 .js .animate.in-view table.data-table tbody tr:nth-child(8){ transition-delay: .28s; }
 .js .animate.chart-card { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
 .js .animate.chart-card.in-view { opacity: 1; transform: none; }
+/* control index (per-family drop-downs) */
+details.fam {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 0 10px;
+}
+details.fam > summary {
+  cursor: pointer; list-style: none; padding: 11px 14px; font-weight: 800;
+  display: flex; align-items: baseline; gap: 10px;
+}
+details.fam > summary::-webkit-details-marker { display: none; }
+details.fam > summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); transition: transform .15s ease; }
+details.fam[open] > summary::after { transform: rotate(180deg); }
+details.fam .fam-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--link); min-width: 3ch; }
+details.fam .fam-meta { color: var(--muted); font-weight: 600; font-size: .85rem; }
+details.fam .table-wrap { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); box-shadow: none; }
+td.num, th.num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+article.content p a, .callout a, .note a { color: var(--link); font-weight: 600; }
+article.content p a:hover, .callout a:hover, .note a:hover { text-decoration: underline; }
 /* ARTICLE-LINKS: generated by scripts/build_article_links.py */
 .topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
 .topbar a { color: var(--link); }
@@ -463,17 +481,17 @@ a.related-card:hover .rc-title { text-decoration: underline; }
     {
       "@context": "https://schema.org",
       "@type": ["Article", "TechArticle"],
-      "headline": "ISO 27001:2013 → 2022, Quantified",
-      "description": "A facts-first analysis of the ISO/IEC 27001:2022 revision: 114 controls in 14 domains became 93 in 4 themes, with 11 new controls, 57→24 merges, and a new attribute lens.",
+      "headline": "ISO 27001:2022 Controls, Audited",
+      "description": "A data-first reading of ISO/IEC 27001:2022: 123 controls in 11 families, the 21 documents its wording makes mandatory, its Annex A controls by ISO/IEC 27002 attribute, and a crosswalk of every control to 21 other frameworks.",
       "author": { "@type": "Person", "@id": "https://www.manzill.com/#person", "name": "Manzill Surolia", "url": "https://www.manzill.com/manzill-surolia" },
       "publisher": { "@type": "Person", "@id": "https://www.manzill.com/#person", "name": "Manzill Surolia", "url": "https://www.manzill.com/manzill-surolia" },
-      "datePublished": "2026-07-14",
-      "dateModified": "2026-07-14",
+      "datePublished": "2026-11-25",
+      "dateModified": "2026-11-25",
       "articleSection": "Cyber Security",
-      "keywords": "ISO 27001:2022, ISO 27002:2022, Annex A controls, ISMS, control attributes, threat intelligence, data leakage prevention, secure coding, ISO 27001 transition",
+      "keywords": "ISO 27001:2022, ISO 27001 controls, mandatory documents, documented information, Annex A, Statement of Applicability, ISO 27002 attributes, ISO 42001, HITRUST, NIST 800-53, control crosswalk",
       "image": "https://www.manzill.com/iso-27001-2022/og.png",
       "mainEntityOfPage": "https://www.manzill.com/iso-27001-2022",
-      "about": ["ISO/IEC 27001:2022", "ISO/IEC 27002:2022", "Information Security Management System", "Annex A controls", "Control attributes"]
+      "about": ["ISO/IEC 27001:2022", "ISO/IEC 27002:2022", "Information Security Management System", "Annex A controls", "Control mapping"]
     }
     </script>
 </head>
@@ -502,8 +520,8 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <div class="pn-sec">
                   <p class="pn-group">Regulations</p>
                   <ul>
-                    <li><a href="/iso-27001-2022-controls" title="123 controls, 28 mandatory documents, 528 evidence asks">ISO 27001:2022 Controls, Audited</a></li>
-                    <li aria-current="page" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</li>
+                    <li aria-current="page" title="123 controls, 21 mandatory documents, mapped to 15 frameworks">ISO 27001:2022 Controls, Audited</li>
+                    <li><a href="/iso-27001-2013-2022" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</a></li>
                     <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
                     <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
                   </ul>
@@ -584,17 +602,17 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           </div>
         </div>
         <!--/TOPBAR-->
-        <h1>ISO 27001:2013 &rarr; 2022, Quantified</h1>
-        <p class="sub">114 controls in 14 domains became 93 in 4 themes &mdash; not by deleting the work, but by consolidating it. Here is exactly what moved.</p>
+                <h1>ISO 27001:2022 Controls, Audited</h1>
+        <p class="sub">All 123 controls of ISO/IEC 27001:2022, counted: the documents the standard makes mandatory, where its controls concentrate, and which frameworks it repeats.</p>
       </section>
 
       <nav class="tabs" aria-label="Sections">
         <a class="tab" href="#overview">Overview</a>
-        <a class="tab" href="#structure">Structure</a>
-        <a class="tab" href="#new-controls">11 new controls</a>
-        <a class="tab" href="#attributes">Attributes</a>
-        <a class="tab" href="#clauses">Clause changes</a>
-        <a class="tab" href="#migration">Migration</a>
+        <a class="tab" href="#shape">Shape</a>
+        <a class="tab" href="#mandatory">Mandatory</a>
+        <a class="tab" href="#concentrate">Attributes</a>
+        <a class="tab" href="#crosswalk">Crosswalk</a>
+        <a class="tab" href="#index">All controls</a>
         <a class="tab" href="#bottom-line">Bottom line</a>
       </nav>
 
@@ -619,8 +637,8 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             <div class="pn-sec">
               <p class="pn-group">Regulations</p>
               <ul>
-                <li><a href="/iso-27001-2022-controls" title="123 controls, 28 mandatory documents, 528 evidence asks">ISO 27001:2022 Controls, Audited</a></li>
-                <li aria-current="page" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</li>
+                <li aria-current="page" title="123 controls, 21 mandatory documents, mapped to 15 frameworks">ISO 27001:2022 Controls, Audited</li>
+                <li><a href="/iso-27001-2013-2022" title="114 controls became 93 &mdash; what actually moved">ISO 27001:2013 &rarr; 2022, Quantified</a></li>
                 <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
                 <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
               </ul>
@@ -700,135 +718,434 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="overview">
             <div class="stat-grid animate">
-              <div class="stat"><span class="num">114&rarr;93</span><span class="lbl">Annex&nbsp;A controls (net &minus;21)</span></div>
-              <div class="stat"><span class="num">14&rarr;4</span><span class="lbl">domains became themes</span></div>
-              <div class="stat"><span class="num">11</span><span class="lbl">brand-new controls</span></div>
-              <div class="stat"><span class="num">57&rarr;24</span><span class="lbl">controls merged down</span></div>
-              <div class="stat"><span class="num">0</span><span class="lbl">controls actually deleted</span></div>
+              <div class="stat"><span class="num">123</span><span class="lbl">controls in 11 families (30 clauses + 93 Annex&nbsp;A)</span></div>
+              <div class="stat"><span class="num">21</span><span class="lbl">mandatory documents (14 in clauses, 7 in Annex&nbsp;A)</span></div>
+              <div class="stat"><span class="num">83</span><span class="lbl">of 93 Annex&nbsp;A controls are preventive</span></div>
+              <div class="stat"><span class="num">6</span><span class="lbl">Annex&nbsp;A controls support Recover</span></div>
+              <div class="stat"><span class="num">369</span><span class="lbl">crosswalk links into 15 other frameworks</span></div>
             </div>
-            <p class="lede">The 2022 revision reads like a cut, but nothing was thrown away. ISO/IEC 27001:2022 (with its control text in ISO/IEC 27002:2022) took the 2013 catalogue of <strong>114 controls across 14 domains</strong> and re-indexed it into <strong>93 controls across 4 themes</strong>. The shrinkage is almost entirely consolidation &mdash; <strong>57 overlapping controls were merged into 24</strong>, one control was split into two, and <strong>11 genuinely new controls</strong> were added for the threats the 2013 edition never anticipated: cloud, data leakage, threat intelligence, secure coding. Count fell; coverage grew.</p>
+            <p class="lede">ISO/IEC 27001:2022 is usually counted as 93 Annex&nbsp;A controls. A certification audit tests <strong>123</strong>: the 30 requirements of clauses 4&ndash;10, which make up the management system, and the 93 Annex&nbsp;A controls, which are the safeguards. This article reads all 123 as data: which documents the standard&rsquo;s own wording makes mandatory, where its controls concentrate by ISO/IEC 27002&rsquo;s attributes, and which other frameworks it repeats.</p>
+            <p class="note">What changed since the 2013 edition is in <a href="/iso-27001-2013-2022">ISO 27001:2013 &rarr; 2022, Quantified</a>.</p>
 
             <figure class="chart-card animate">
-              <figcaption>How the 114 old controls map forward</figcaption>
-              <div class="thr-row"><span class="thr-lab">Merged<span class="thr-sub">57 controls &rarr; 24</span></span><span class="meter"><span class="track"><span class="fill" style="width:50%"></span></span><b>57</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Carried over<span class="thr-sub">unchanged or renamed</span></span><span class="meter"><span class="track"><span class="fill" style="width:49%"></span></span><b>56</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Split<span class="thr-sub">1 control &rarr; 2</span></span><span class="meter"><span class="track"><span class="fill" style="width:2%"></span></span><b>1</b></span></div>
-              <div class="thr-row"><span class="thr-lab">New in 2022<span class="thr-sub">added controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:10%"></span></span><b>11</b></span></div>
-              <p class="note">57 merged + 56 carried + 1 split = the 114 old controls; 24 + 56 + 2 + 11 = the 93 new ones.</p>
+              <figcaption>Clauses 4&ndash;10: their share of each total</figcaption>
+              <div class="thr-row"><span class="thr-lab">Controls<span class="thr-sub">30 of 123</span></span><span class="meter"><span class="track"><span class="fill" style="width:24%"></span></span><b>24%</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Mandatory documents<span class="thr-sub">14 of 21</span></span><span class="meter"><span class="track"><span class="fill" style="width:67%"></span></span><b>67%</b></span></div>
+              <p class="note">The clauses are a quarter of the controls but two-thirds of the mandatory documents. Annex&nbsp;A asks for few documents and many working safeguards.</p>
             </figure>
           </section>
 
-          <section id="structure">
-            <div class="section-head"><h2>1 &middot; The Structure: 14 Domains Became 4 Themes</h2></div>
-            <p>The 2013 Annex A grouped controls into fourteen numbered domains (A.5&ndash;A.18). The 2022 edition flattens them into four themes, each a single clause. Every old domain still lives inside one of the four &mdash; the syllabus did not change, its filing system did.</p>
+          <section id="shape">
+            <div class="section-head"><h2>1 &middot; The Shape: 11 Families</h2></div>
+            <p>Seven families are clauses (4 Context to 10 Improvement) and four are the Annex&nbsp;A themes. Organizational controls alone are 30% of everything; Improvement has two.</p>
             <div class="table-wrap animate">
               <table class="data-table">
-                <thead><tr><th>2022 theme</th><th>Clause</th><th>Controls</th><th>Absorbs (from the 2013 domains)</th></tr></thead>
+                <thead><tr><th>#</th><th>Family</th><th class="num">Controls</th><th class="num">Share</th><th class="num">Mandatory documents</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Organizational</strong></td><td class="ref">A.5</td><td class="mcell"><span class="meter"><span class="track"><span class="fill" style="width:100%"></span></span><b>37</b></span></td><td class="reading">Policies, org of infosec, asset mgmt, supplier relationships, incident mgmt, compliance, business continuity</td></tr>
-                  <tr><td><strong>People</strong></td><td class="ref">A.6</td><td class="mcell"><span class="meter"><span class="track"><span class="fill" style="width:22%"></span></span><b>8</b></span></td><td class="reading">Human-resource security, awareness, remote working, screening</td></tr>
-                  <tr><td><strong>Physical</strong></td><td class="ref">A.7</td><td class="mcell"><span class="meter"><span class="track"><span class="fill" style="width:38%"></span></span><b>14</b></span></td><td class="reading">Physical &amp; environmental security, secure areas, equipment</td></tr>
-                  <tr><td><strong>Technological</strong></td><td class="ref">A.8</td><td class="mcell"><span class="meter"><span class="track"><span class="fill" style="width:92%"></span></span><b>34</b></span></td><td class="reading">Access control, cryptography, operations, comms, secure development</td></tr>
+                  <tr><td class="ref">4</td><td>Context of the organization</td><td class="num">4</td><td class="num">3%</td><td class="num">1</td></tr>
+                  <tr><td class="ref">5</td><td>Leadership</td><td class="num">3</td><td class="num">2%</td><td class="num">1</td></tr>
+                  <tr><td class="ref">6</td><td>Planning</td><td class="num">5</td><td class="num">4%</td><td class="num">5</td></tr>
+                  <tr><td class="ref">7</td><td>Support</td><td class="num">7</td><td class="num">6%</td><td class="num">1</td></tr>
+                  <tr><td class="ref">8</td><td>Operation</td><td class="num">3</td><td class="num">2%</td><td class="num">2</td></tr>
+                  <tr><td class="ref">9</td><td>Performance evaluation</td><td class="num">6</td><td class="num">5%</td><td class="num">3</td></tr>
+                  <tr><td class="ref">10</td><td>Improvement</td><td class="num">2</td><td class="num">2%</td><td class="num">1</td></tr>
+                  <tr><td class="ref">A.5</td><td>Organizational controls</td><td class="num">37</td><td class="num">30%</td><td class="num">4</td></tr>
+                  <tr><td class="ref">A.6</td><td>People controls</td><td class="num">8</td><td class="num">7%</td><td class="num">1</td></tr>
+                  <tr><td class="ref">A.7</td><td>Physical controls</td><td class="num">14</td><td class="num">11%</td><td class="num">0</td></tr>
+                  <tr><td class="ref">A.8</td><td>Technological controls</td><td class="num">34</td><td class="num">28%</td><td class="num">2</td></tr>
+                  <tr><td></td><td><strong>Total</strong></td><td class="num"><strong>123</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>21</strong></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">37 + 8 + 14 + 34 = 93. Organizational and Technological carry three-quarters of the catalogue between them.</p>
-            <div class="callout"><p>&#9656; Re-theming is why a control&rsquo;s number changed even when its meaning did not. A.9.2.3 &ldquo;Privileged access rights&rdquo; (2013) is now A.8.2 &mdash; same requirement, new address. Your Statement of Applicability needs re-numbering, not re-thinking.</p></div>
+            <p style="margin-top:14px">The clause families are small but carry the paperwork. Planning&rsquo;s 5 requirements alone account for 5 of the 21 mandatory documents, because risk assessment, risk treatment, the Statement of Applicability and the objectives all live in clause 6. The Annex&nbsp;A themes are large and ask for few documents: their weight is in whether the safeguards work.</p>
           </section>
 
-          <section id="new-controls">
-            <div class="section-head"><h2>2 &middot; The 11 New Controls</h2></div>
-            <p>These are the only controls with no ancestor in 2013. Read as a list, they are a decade of threat evolution written into the standard: the cloud became default, data started leaving in bulk, and development moved left.</p>
+          <section id="mandatory">
+            <div class="section-head"><h2>2 &middot; The 21 Mandatory Documents</h2></div>
+            <p>&ldquo;Mandatory&rdquo; here means the standard&rsquo;s own wording requires it. In clauses 4&ndash;10 the text says when information must be kept as documented information: clause 8.1, for example, requires enough documented information to give confidence that the processes ran as planned. That gives <strong>14 documents and records that every certified ISMS keeps</strong>. In Annex&nbsp;A, <strong>7 controls say in their own statement that something is to be documented</strong>; those become mandatory once the control is in your Statement of Applicability.</p>
             <div class="table-wrap animate">
               <table class="data-table">
-                <thead><tr><th>Ref.</th><th>New control</th><th>Theme</th><th>Why it was added</th></tr></thead>
+                <thead><tr><th>Clause / control</th><th>Documented information</th><th>What it must show</th><th>When</th></tr></thead>
                 <tbody>
-                  <tr><td class="ref">5.7</td><td><strong>Threat intelligence</strong></td><td><span class="tag">Organizational</span></td><td class="reading">Collect and act on information about threats, not just react to incidents</td></tr>
-                  <tr><td class="ref">5.23</td><td><strong>Information security for use of cloud services</strong></td><td><span class="tag">Organizational</span></td><td class="reading">Acquire, use and exit cloud services securely &mdash; the shared-responsibility gap</td></tr>
-                  <tr><td class="ref">5.30</td><td><strong>ICT readiness for business continuity</strong></td><td><span class="tag">Organizational</span></td><td class="reading">Plan and test IT recovery to meet continuity objectives (RTO/RPO)</td></tr>
-                  <tr><td class="ref">7.4</td><td><strong>Physical security monitoring</strong></td><td><span class="tag">Physical</span></td><td class="reading">Continuously monitor premises for unauthorised physical access</td></tr>
-                  <tr><td class="ref">8.9</td><td><strong>Configuration management</strong></td><td><span class="tag">Technological</span></td><td class="reading">Define, enforce and monitor secure configurations across assets</td></tr>
-                  <tr><td class="ref">8.10</td><td><strong>Information deletion</strong></td><td><span class="tag">Technological</span></td><td class="reading">Delete data no longer required &mdash; a direct nod to privacy law</td></tr>
-                  <tr><td class="ref">8.11</td><td><strong>Data masking</strong></td><td><span class="tag">Technological</span></td><td class="reading">Mask, pseudonymise or anonymise data to limit exposure</td></tr>
-                  <tr><td class="ref">8.12</td><td><strong>Data leakage prevention</strong></td><td><span class="tag">Technological</span></td><td class="reading">Detect and stop unauthorised data exfiltration (DLP)</td></tr>
-                  <tr><td class="ref">8.16</td><td><strong>Monitoring activities</strong></td><td><span class="tag">Technological</span></td><td class="reading">Monitor networks, systems and apps for anomalous behaviour</td></tr>
-                  <tr><td class="ref">8.23</td><td><strong>Web filtering</strong></td><td><span class="tag">Technological</span></td><td class="reading">Control access to external websites to reduce malicious exposure</td></tr>
-                  <tr><td class="ref">8.28</td><td><strong>Secure coding</strong></td><td><span class="tag">Technological</span></td><td class="reading">Apply secure-coding principles across the development lifecycle</td></tr>
+                  <tr><td class="ref">4.3</td><td>ISMS scope</td><td>Boundaries, interfaces with others, and any exclusions</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">5.2</td><td>Information security policy</td><td>Approved by top management and communicated</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">6.1.2</td><td>Risk assessment process</td><td>Risk criteria and a method that gives repeatable results</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">6.1.3</td><td>Risk treatment process</td><td>How treatment options and controls are chosen</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">6.1.3 d</td><td>Statement of Applicability</td><td>Every Annex A control: in or out, why, and whether it is in place</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">6.1.3 e</td><td>Risk treatment plan</td><td>Actions and owners, and the risk owners&rsquo; approval of residual risk</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">6.2</td><td>Information security objectives</td><td>Measurable objectives and the plans to reach them</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">7.2</td><td>Evidence of competence</td><td>Training, qualifications or experience for each ISMS role</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">8.1</td><td>Operational planning and control</td><td>Enough to give confidence that processes ran as planned</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">8.2 / 8.3</td><td>Risk assessment and treatment results</td><td>The current results, redone after significant change</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">9.1</td><td>Monitoring and measurement results</td><td>What was measured, how, and what it showed</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">9.2</td><td>Internal audit programme and results</td><td>The audit programme and each audit&rsquo;s findings</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">9.3</td><td>Management review results</td><td>The decisions and actions from each review</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">10.2</td><td>Nonconformities and corrective actions</td><td>What went wrong, what was done, and whether it worked</td><td><span class="tag">Always</span></td></tr>
+                  <tr><td class="ref">A.5.10</td><td>Acceptable use of information and other associated assets</td><td>Rules for acceptable use, and procedures for handling information and assets</td><td><span class="tag">If in the SoA</span></td></tr>
+                  <tr><td class="ref">A.5.26</td><td>Response to information security incidents</td><td>The procedures incidents are responded to under</td><td><span class="tag">If in the SoA</span></td></tr>
+                  <tr><td class="ref">A.5.31</td><td>Legal, statutory, regulatory and contractual requirements</td><td>Legal, statutory, regulatory and contractual requirements, and how they are met</td><td><span class="tag">If in the SoA</span></td></tr>
+                  <tr><td class="ref">A.5.37</td><td>Documented operating procedures</td><td>Operating procedures for information processing facilities</td><td><span class="tag">If in the SoA</span></td></tr>
+                  <tr><td class="ref">A.6.6</td><td>Confidentiality or non-disclosure agreements</td><td>The confidentiality or non-disclosure agreements the organization needs</td><td><span class="tag">If in the SoA</span></td></tr>
+                  <tr><td class="ref">A.8.9</td><td>Configuration management</td><td>Configurations of hardware, software, services and networks, security settings included</td><td><span class="tag">If in the SoA</span></td></tr>
+                  <tr><td class="ref">A.8.27</td><td>Secure system architecture and engineering principles</td><td>Principles for engineering secure systems</td><td><span class="tag">If in the SoA</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; Eight of the eleven are Technological, and four of those (deletion, masking, DLP, monitoring) are data-centric. If you built an ISMS in the 2010s, this table is your gap list.</p></div>
+            <div class="callout"><p>Clause 6 alone holds 5 of the 14 clause documents. The 7 Annex&nbsp;A ones sit in 4 Organizational, 1 People and 2 Technological controls; none of the 14 Physical controls asks for a document.</p></div>
+            <p class="note">The clause rows match the <a href="/isms-document-set">ISMS Document Set</a> article, which also lists the documents most Annex&nbsp;A controls are normally evidenced by. Those are good practice, not requirements.</p>
           </section>
 
-          <section id="attributes">
-            <div class="section-head"><h2>3 &middot; The Attribute Lens: Controls Became a Database</h2></div>
-            <p>The quiet structural upgrade in 2022 is that every control in ISO/IEC 27002:2022 now carries five attributes. A catalogue you used to read top-to-bottom became a table you can filter &mdash; &ldquo;show me every detective control that supports Recover&rdquo; is now a query, and it maps cleanly onto other frameworks.</p>
-            <div class="table-wrap animate">
-              <table class="data-table">
-                <thead><tr><th>Attribute</th><th>Values</th><th>What it lets you do</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Control type</strong></td><td class="reading">Preventive &middot; Detective &middot; Corrective</td><td class="reading">Balance the portfolio across the incident timeline</td></tr>
-                  <tr><td><strong>Information security properties</strong></td><td class="reading">Confidentiality &middot; Integrity &middot; Availability</td><td class="reading">Trace coverage back to the CIA triad</td></tr>
-                  <tr><td><strong>Cybersecurity concepts</strong></td><td class="reading">Identify &middot; Protect &middot; Detect &middot; Respond &middot; Recover</td><td class="reading">Map 1:1 onto the NIST Cybersecurity Framework</td></tr>
-                  <tr><td><strong>Operational capabilities</strong></td><td class="reading">Governance, Asset&nbsp;mgmt, Identity&nbsp;&amp;&nbsp;access, &hellip; (15 in total)</td><td class="reading">Assign controls to the teams that actually run them</td></tr>
-                  <tr><td><strong>Security domains</strong></td><td class="reading">Governance&nbsp;&amp;&nbsp;ecosystem &middot; Protection &middot; Defence &middot; Resilience</td><td class="reading">Report posture in board-level language</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="note">The <em>Cybersecurity concepts</em> attribute is the bridge: it is the reason a 2022 ISMS crosswalks to NIST CSF far more cleanly than a 2013 one did.</p>
-          </section>
-
-          <section id="clauses">
-            <div class="section-head"><h2>4 &middot; What Changed Outside Annex A</h2></div>
-            <p>The management-system clauses (4&ndash;10) are largely stable, but the revision is not <em>only</em> about controls. A handful of requirement-level edits are easy to miss and are exactly what auditors check first on a transition.</p>
-            <div class="table-wrap animate">
-              <table class="data-table">
-                <thead><tr><th>Clause</th><th>Change</th></tr></thead>
-                <tbody>
-                  <tr><td class="ref">Title</td><td class="reading">Renamed to <strong>&ldquo;Information security, cybersecurity and privacy protection&rdquo;</strong> &mdash; scope now names privacy explicitly</td></tr>
-                  <tr><td class="ref">4.2</td><td class="reading">Added: determine <strong>which</strong> interested-party requirements will be addressed through the ISMS</td></tr>
-                  <tr><td class="ref">6.2</td><td class="reading">Information security objectives must now be <strong>monitored</strong> and documented</td></tr>
-                  <tr><td class="ref">6.3</td><td class="reading"><strong>New:</strong> &ldquo;Planning of changes&rdquo; &mdash; changes to the ISMS must be done in a planned manner</td></tr>
-                  <tr><td class="ref">8.1</td><td class="reading">Reworded: establish <strong>criteria</strong> for processes and control externally provided processes/products/services</td></tr>
-                  <tr><td class="ref">9.3</td><td class="reading">Management review must consider <strong>changes</strong> in interested-party needs and expectations</td></tr>
-                  <tr><td class="ref">10</td><td class="reading">Order swapped: <strong>10.1 Continual improvement</strong> now precedes 10.2 Nonconformity &amp; corrective action</td></tr>
-                  <tr><td class="ref">Amd&nbsp;1:2024</td><td class="reading"><strong>Climate action:</strong> 4.1 must consider whether climate change is relevant; 4.2 notes interested parties may have climate-related requirements</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section id="migration">
-            <div class="section-head"><h2>5 &middot; Migration &mdash; and Why the Clock Already Ran Out</h2></div>
-            <p>ISO/IEC 27001:2022 was published on <strong>25 October 2022</strong>. The accreditation bodies set a <strong>three-year transition</strong>, so certificates issued against the 2013 edition ceased to be valid after <strong>31 October 2025</strong>. As of this writing that window is closed: a &ldquo;current&rdquo; ISO 27001 certificate now means the 2022 edition, full stop. If any part of your programme still references the 2013 Annex A, it is not a future task &mdash; it is a live nonconformity.</p>
-            <ul class="takeaways">
-              <li><strong>Re-baseline the Statement of Applicability</strong> &mdash; restate it against the 93 controls, preserving justification and mapping old numbers forward.</li>
-              <li><strong>Gap-assess the 11 new controls</strong> &mdash; threat intelligence, cloud, ICT continuity, config mgmt, deletion, masking, DLP, monitoring, web filtering, physical monitoring, secure coding.</li>
-              <li><strong>Close the clause edits</strong> &mdash; add &ldquo;planning of changes&rdquo; (6.3), monitor objectives (6.2), and fold climate into context (Amd&nbsp;1:2024).</li>
-              <li><strong>Re-run the risk treatment</strong> so each residual risk points at a 2022 control reference.</li>
-              <li><strong>Update audit &amp; review evidence</strong> &mdash; internal audit programme, management review inputs, and training material all cite the new structure.</li>
+          <section id="concentrate">
+            <div class="section-head"><h2>3 &middot; Where the Controls Concentrate</h2></div>
+            <p>ISO/IEC 27002:2022 tags each of the 93 Annex&nbsp;A controls with five attributes; <a href="/iso-27001-2013-2022#attributes">ISO 27001:2013 &rarr; 2022</a> explains what they are for. Counted, they show where an audit&rsquo;s testing will land, and where there is little to test. A control can carry more than one value, so the counts add up to more than 93.</p>
+            <figure class="chart-card animate">
+              <figcaption>Control type</figcaption>
+              <div class="thr-row"><span class="thr-lab">Preventive<span class="thr-sub">89% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:89%"></span></span><b>83</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Corrective<span class="thr-sub">15% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:15%"></span></span><b>14</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Detective<span class="thr-sub">14% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:14%"></span></span><b>13</b></span></div>
+              <p class="note">69 controls are preventive and nothing else. Only 13 are detective, such as logging, monitoring and physical security monitoring.</p>
+            </figure>
+            <figure class="chart-card animate">
+              <figcaption>Cybersecurity concepts (the NIST CSF functions)</figcaption>
+              <div class="thr-row"><span class="thr-lab">Protect<span class="thr-sub">76% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:76%"></span></span><b>71</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Identify<span class="thr-sub">25% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:25%"></span></span><b>23</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Detect<span class="thr-sub">15% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:15%"></span></span><b>14</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Respond<span class="thr-sub">12% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:12%"></span></span><b>11</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Recover<span class="thr-sub">6% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:6%"></span></span><b>6</b></span></div>
+            </figure>
+            <figure class="chart-card animate">
+              <figcaption>Operational capabilities: who runs the controls</figcaption>
+              <div class="thr-row"><span class="thr-lab">System and network security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:100%"></span></span><b>17</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Asset management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:94%"></span></span><b>16</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Physical security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:94%"></span></span><b>16</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Information protection<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:88%"></span></span><b>15</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Application security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:71%"></span></span><b>12</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Identity and access management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:65%"></span></span><b>11</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Information security event management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:59%"></span></span><b>10</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Governance<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:47%"></span></span><b>8</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Supplier relationships security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:41%"></span></span><b>7</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Continuity<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Legal and compliance<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Secure configuration<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Human resource security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Information security assurance<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:24%"></span></span><b>4</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Threat and vulnerability management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:18%"></span></span><b>3</b></span></div>
+            </figure>
+            <ul class="takeaways" style="margin-top:14px">
+              <li><strong>Prevention dominates.</strong> 83 of 93 controls are preventive, against 13 detective and 14 corrective. Most of an audit&rsquo;s testing is of safeguards that stop things from happening.</li>
+              <li><strong>Recovery is the thinnest function.</strong> Only 6 controls support Recover (A.5.5 Contact with authorities, A.5.6 Contact with special interest groups, A.5.24 Information security incident management planning and preparation, A.5.26 Response to information security incidents, A.5.37 Documented operating procedures, A.8.13 Information backup) and 11 support Respond. They are few, so a sample-based audit can easily miss them: test them on purpose.</li>
+              <li><strong>Systems, assets and buildings carry the most controls:</strong> system and network security 17, asset management 16 and physical security 16. Threat and vulnerability management has 3 (A.5.7 Threat intelligence, A.5.37 Documented operating procedures, A.8.8 Management of technical vulnerabilities).</li>
+              <li><strong>Almost everything protects all three of confidentiality, integrity and availability:</strong> 79 of 93 controls carry all three (87, 84 and 85 in all).</li>
+              <li><strong>By security domain,</strong> Protection holds 69 controls, Governance &amp; ecosystem 27, Defence 22 and Resilience 8.</li>
             </ul>
+          </section>
+
+          <section id="crosswalk">
+            <div class="section-head"><h2>4 &middot; The Crosswalk: What ISO 27001 Repeats</h2></div>
+            <p>To see which frameworks ask for the same things, the title and text of every control in ISO 27001 and in 21 other frameworks were turned into sentence embeddings (BGE-small, English), which place controls by meaning rather than by keyword. For each ISO 27001 control, the closest control in each other framework was found, and the three frameworks whose match was closest were kept. That gives <strong>369 links into 15 frameworks</strong>, at an average cosine similarity of 0.83.</p>
+            <p class="note">The 21: ISO/IEC 27002, 27701, 42001, 23894 and ISO 31000; NIST 800-53, NIST CSF and NIST SP 800-207; HITRUST; PCI DSS v4.0; HIPAA/HITECH; SOC 1 and SOC 2; the EU GDPR; India&rsquo;s IT Act and DPDP Act; the RBI Cyber Security Framework; and the CIS AWS, Azure, Google Cloud and Microsoft 365 benchmarks.</p>
+            <figure class="chart-card animate">
+              <figcaption>Where ISO 27001&rsquo;s 369 crosswalk links land</figcaption>
+              <div class="thr-row"><span class="thr-lab">ISO 27002<span class="thr-sub">29% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:100%"></span></span><b>106</b></span></div>
+              <div class="thr-row"><span class="thr-lab">HITRUST<span class="thr-sub">18% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:63%"></span></span><b>67</b></span></div>
+              <div class="thr-row"><span class="thr-lab">ISO 27701<span class="thr-sub">16% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:56%"></span></span><b>59</b></span></div>
+              <div class="thr-row"><span class="thr-lab">NIST 800-53<span class="thr-sub">12% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:43%"></span></span><b>46</b></span></div>
+              <div class="thr-row"><span class="thr-lab">ISO 42001<span class="thr-sub">9% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:30%"></span></span><b>32</b></span></div>
+              <div class="thr-row"><span class="thr-lab">RBI CSF<span class="thr-sub">4% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:15%"></span></span><b>16</b></span></div>
+              <div class="thr-row"><span class="thr-lab">PCI DSS<span class="thr-sub">3% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:10%"></span></span><b>11</b></span></div>
+              <div class="thr-row"><span class="thr-lab">HIPAA<span class="thr-sub">2% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:7%"></span></span><b>7</b></span></div>
+              <div class="thr-row"><span class="thr-lab">NIST CSF<span class="thr-sub">2% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:7%"></span></span><b>7</b></span></div>
+              <div class="thr-row"><span class="thr-lab">ISO 31000<span class="thr-sub">1% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:5%"></span></span><b>5</b></span></div>
+              <div class="thr-row"><span class="thr-lab">SOC 2<span class="thr-sub">1% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:5%"></span></span><b>5</b></span></div>
+              <div class="thr-row"><span class="thr-lab">ISO 23894<span class="thr-sub">&lt;1% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:3%"></span></span><b>3</b></span></div>
+              <div class="thr-row"><span class="thr-lab">SOC 1<span class="thr-sub">&lt;1% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:2%"></span></span><b>2</b></span></div>
+              <div class="thr-row"><span class="thr-lab">EU GDPR<span class="thr-sub">&lt;1% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:2%"></span></span><b>2</b></span></div>
+              <div class="thr-row"><span class="thr-lab">CIS GCP<span class="thr-sub">&lt;1% of links</span></span><span class="meter"><span class="track"><span class="fill" style="width:1%"></span></span><b>1</b></span></div>
+            </figure>
+            <ul class="takeaways">
+              <li><strong>The method finds what it should.</strong> All 93 Annex&nbsp;A controls are linked to the ISO&nbsp;27002 control with the same number, the standard that carries their guidance, and 75 of them have it as the first match.</li>
+              <li><strong>The clauses are shared with ISO&nbsp;42001.</strong> ISO&nbsp;42001 (AI management) is the first match for 25 of the 30 clauses, because both standards use ISO&rsquo;s common management-system structure. The closest pair of all is 7.5.2 and 42001&rsquo;s 7.5.2, at 0.994. An ISO 27001 management system is most of the way to ISO 42001&rsquo;s clauses.</li>
+              <li><strong>Outside ISO, HITRUST and NIST 800-53 are closest</strong>, with 67 and 46 links. ISO&nbsp;27701, the privacy extension of ISO&nbsp;27001, has 59, and India&rsquo;s RBI Cyber Security Framework for banks 16.</li>
+              <li><strong>6 frameworks get no link at all:</strong> the CIS AWS, Azure and Microsoft 365 benchmarks, NIST SP 800-207 (Zero Trust), India&rsquo;s IT Act and DPDP Act. Configuration benchmarks and statutes are written in a different language from a management standard, so a crosswalk to them needs more than text similarity.</li>
+            </ul>
+            <div class="table-wrap animate" style="margin-top:18px">
+              <table class="data-table">
+                <thead><tr><th>Control</th><th>Title</th><th>Closest match</th><th class="num">Similarity</th></tr></thead>
+                <tbody>
+                  <tr><td class="ref">7.5.2</td><td>Creating and updating &ndash; Documented information</td><td>ISO 42001 7.5.2</td><td class="num">0.994</td></tr>
+                  <tr><td class="ref">9.2.2</td><td>Internal audit programme</td><td>ISO 42001 9.2.2</td><td class="num">0.986</td></tr>
+                  <tr><td class="ref">10.2</td><td>Nonconformity and corrective action</td><td>ISO 42001 10.2</td><td class="num">0.981</td></tr>
+                  <tr><td class="ref">7.5.3</td><td>Control of documented information &ndash; Documented information</td><td>ISO 42001 7.5.3</td><td class="num">0.949</td></tr>
+                  <tr><td class="ref">A.6.3</td><td>Information security awareness, education and training</td><td>HITRUST 02.e</td><td class="num">0.943</td></tr>
+                  <tr><td colspan="4" class="note" style="text-align:center">&hellip; 113 more &hellip;</td></tr>
+                  <tr><td class="ref">A.8.11</td><td>Data masking</td><td>ISO 27002 8.11</td><td class="num">0.825</td></tr>
+                  <tr><td class="ref">A.7.10</td><td>Storage media</td><td>ISO 27701 A.3.20</td><td class="num">0.820</td></tr>
+                  <tr><td class="ref">4.4</td><td>Information security management system</td><td>HITRUST 00.a</td><td class="num">0.818</td></tr>
+                  <tr><td class="ref">A.8.22</td><td>Segregation of networks</td><td>HITRUST 01.m</td><td class="num">0.815</td></tr>
+                  <tr><td class="ref">8.3</td><td>Information security risk treatment</td><td>ISO 42001 8.3</td><td class="num">0.786</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">The five closest and the five most distant first matches. Even the most distant, 8.3 risk treatment, still finds ISO&nbsp;42001&rsquo;s 8.3. A similarity is a pointer to read both controls, not an official mapping.</p>
+          </section>
+
+          <section id="index">
+            <div class="section-head"><h2>5 &middot; All 123 Controls</h2></div>
+            <p>Every control, with whether the standard makes a document mandatory for it, its ISO/IEC 27002 control type (P preventive, D detective, C corrective) and cybersecurity concept for Annex&nbsp;A, and its closest control in another framework.</p>
+            <details class="fam">
+              <summary><span class="fam-no">4</span> Context of the organization <span class="fam-meta">4 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">4.1</td><td>Understanding the organization and its context</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 4.1</td></tr>
+                    <tr><td class="ref">4.2</td><td>Understanding the needs and expectations of interested parties</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 4.2</td></tr>
+                    <tr><td class="ref">4.3</td><td>Determining the scope of the information security management system</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 4.3</td></tr>
+                    <tr><td class="ref">4.4</td><td>Information security management system</td><td></td><td>&mdash;</td><td>&mdash;</td><td>HITRUST 00.a</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">5</span> Leadership <span class="fam-meta">3 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">5.1</td><td>Leadership and commitment</td><td></td><td>&mdash;</td><td>&mdash;</td><td>HITRUST 05.a</td></tr>
+                    <tr><td class="ref">5.2</td><td>Policy</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 27002 5.1</td></tr>
+                    <tr><td class="ref">5.3</td><td>Organizational roles, responsibilities and authorities</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 5.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">6</span> Planning <span class="fam-meta">5 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">6.1.1</td><td>General &ndash; Actions to address risks and opportunities</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 27701 6.1.1</td></tr>
+                    <tr><td class="ref">6.1.2</td><td>Information security risk assessment &ndash; Actions to address risks and opportunities</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>NIST 800-53 RA-03</td></tr>
+                    <tr><td class="ref">6.1.3</td><td>Information security risk treatment &ndash; Actions to address risks and opportunities</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 6.1.3</td></tr>
+                    <tr><td class="ref">6.2</td><td>Information security objectives and planning to achieve them</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 6.2</td></tr>
+                    <tr><td class="ref">6.3</td><td>Planning of changes</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 6.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">7</span> Support <span class="fam-meta">7 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">7.1</td><td>Resources</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 7.1</td></tr>
+                    <tr><td class="ref">7.2</td><td>Competence</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 7.2</td></tr>
+                    <tr><td class="ref">7.3</td><td>Awareness</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 7.3</td></tr>
+                    <tr><td class="ref">7.4</td><td>Communication</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 7.4</td></tr>
+                    <tr><td class="ref">7.5.1</td><td>General &ndash; Documented information</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 7.5.1</td></tr>
+                    <tr><td class="ref">7.5.2</td><td>Creating and updating &ndash; Documented information</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 7.5.2</td></tr>
+                    <tr><td class="ref">7.5.3</td><td>Control of documented information &ndash; Documented information</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 7.5.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">8</span> Operation <span class="fam-meta">3 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">8.1</td><td>Operational planning and control</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 8.1</td></tr>
+                    <tr><td class="ref">8.2</td><td>Information security risk assessment</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 8.2</td></tr>
+                    <tr><td class="ref">8.3</td><td>Information security risk treatment</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 8.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">9</span> Performance evaluation <span class="fam-meta">6 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">9.1</td><td>Monitoring, measurement, analysis and evaluation</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 9.1</td></tr>
+                    <tr><td class="ref">9.2.1</td><td>General &ndash; Internal audit</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 9.2.1</td></tr>
+                    <tr><td class="ref">9.2.2</td><td>Internal audit programme</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 9.2.2</td></tr>
+                    <tr><td class="ref">9.3.1</td><td>General &ndash; Management review</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 9.3.1</td></tr>
+                    <tr><td class="ref">9.3.2</td><td>Management review inputs</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 9.3.2</td></tr>
+                    <tr><td class="ref">9.3.3</td><td>Management review results</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 9.3.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">10</span> Improvement <span class="fam-meta">2 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">10.1</td><td>Continual improvement</td><td></td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 10.1</td></tr>
+                    <tr><td class="ref">10.2</td><td>Nonconformity and corrective action</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>ISO 42001 10.2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">A.5</span> Organizational controls <span class="fam-meta">37 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">A.5.1</td><td>Policies for information security</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.1</td></tr>
+                    <tr><td class="ref">A.5.2</td><td>Information security roles and responsibilities</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.2</td></tr>
+                    <tr><td class="ref">A.5.3</td><td>Segregation of duties</td><td></td><td>P</td><td>Protect</td><td>HITRUST 09.c</td></tr>
+                    <tr><td class="ref">A.5.4</td><td>Management responsibilities</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.4</td></tr>
+                    <tr><td class="ref">A.5.5</td><td>Contact with authorities</td><td></td><td>P&nbsp;C</td><td>Identify, Protect, Respond, Recover</td><td>HITRUST 05.f</td></tr>
+                    <tr><td class="ref">A.5.6</td><td>Contact with special interest groups</td><td></td><td>P&nbsp;C</td><td>Protect, Respond, Recover</td><td>HITRUST 05.g</td></tr>
+                    <tr><td class="ref">A.5.7</td><td>Threat intelligence</td><td></td><td>P&nbsp;D&nbsp;C</td><td>Identify, Detect, Respond</td><td>ISO 27002 5.7</td></tr>
+                    <tr><td class="ref">A.5.8</td><td>Information security in project management</td><td></td><td>P</td><td>Identify, Protect</td><td>ISO 27002 5.8</td></tr>
+                    <tr><td class="ref">A.5.9</td><td>Inventory of information and other associated assets</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.9</td></tr>
+                    <tr><td class="ref">A.5.10</td><td>Acceptable use of information and other associated assets</td><td>&#10003;</td><td>P</td><td>Protect</td><td>ISO 27002 5.10</td></tr>
+                    <tr><td class="ref">A.5.11</td><td>Return of assets</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 5.11</td></tr>
+                    <tr><td class="ref">A.5.12</td><td>Classification of information</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.12</td></tr>
+                    <tr><td class="ref">A.5.13</td><td>Labelling of information</td><td></td><td>P</td><td>Protect</td><td>HITRUST 07.e</td></tr>
+                    <tr><td class="ref">A.5.14</td><td>Information transfer</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 5.14</td></tr>
+                    <tr><td class="ref">A.5.15</td><td>Access control</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 5.15</td></tr>
+                    <tr><td class="ref">A.5.16</td><td>Identity management</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 5.16</td></tr>
+                    <tr><td class="ref">A.5.17</td><td>Authentication information</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 5.17</td></tr>
+                    <tr><td class="ref">A.5.18</td><td>Access rights</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 5.18</td></tr>
+                    <tr><td class="ref">A.5.19</td><td>Information security in supplier relationships</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.19</td></tr>
+                    <tr><td class="ref">A.5.20</td><td>Addressing information security within supplier agreements</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.20</td></tr>
+                    <tr><td class="ref">A.5.21</td><td>Managing information security in the information and communication technology (ICT) supply chain</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.21</td></tr>
+                    <tr><td class="ref">A.5.22</td><td>Monitoring, review and change management of supplier services</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 5.22</td></tr>
+                    <tr><td class="ref">A.5.23</td><td>Information security for use of cloud services</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 5.23</td></tr>
+                    <tr><td class="ref">A.5.24</td><td>Information security incident management planning and preparation</td><td></td><td>C</td><td>Respond, Recover</td><td>ISO 27701 A.3.11</td></tr>
+                    <tr><td class="ref">A.5.25</td><td>Assessment and decision on information security events</td><td></td><td>D</td><td>Detect, Respond</td><td>ISO 27002 5.25</td></tr>
+                    <tr><td class="ref">A.5.26</td><td>Response to information security incidents</td><td>&#10003;</td><td>C</td><td>Respond, Recover</td><td>ISO 27701 A.3.12</td></tr>
+                    <tr><td class="ref">A.5.27</td><td>Learning from information security incidents</td><td></td><td>P</td><td>Identify, Protect</td><td>ISO 27002 5.27</td></tr>
+                    <tr><td class="ref">A.5.28</td><td>Collection of evidence</td><td></td><td>C</td><td>Detect, Respond</td><td>ISO 27002 5.28</td></tr>
+                    <tr><td class="ref">A.5.29</td><td>Information security during disruption</td><td></td><td>P&nbsp;C</td><td>Protect, Respond</td><td>ISO 27002 5.29</td></tr>
+                    <tr><td class="ref">A.5.30</td><td>ICT readiness for business continuity</td><td></td><td>C</td><td>Respond</td><td>ISO 27002 5.30</td></tr>
+                    <tr><td class="ref">A.5.31</td><td>Legal, statutory, regulatory and contractual requirements</td><td>&#10003;</td><td>P</td><td>Identify</td><td>ISO 27002 5.31</td></tr>
+                    <tr><td class="ref">A.5.32</td><td>Intellectual property rights</td><td></td><td>P</td><td>Identify</td><td>HITRUST 06.b</td></tr>
+                    <tr><td class="ref">A.5.33</td><td>Protection of records</td><td></td><td>P</td><td>Identify, Protect</td><td>ISO 27701 A.3.14</td></tr>
+                    <tr><td class="ref">A.5.34</td><td>Privacy and protection of personal identifiable information (PII)</td><td></td><td>P</td><td>Identify, Protect</td><td>ISO 27002 5.34</td></tr>
+                    <tr><td class="ref">A.5.35</td><td>Independent review of information security</td><td></td><td>P&nbsp;C</td><td>Identify, Protect</td><td>ISO 27002 5.35</td></tr>
+                    <tr><td class="ref">A.5.36</td><td>Compliance with policies, rules and standards for information security</td><td></td><td>P</td><td>Identify, Protect</td><td>ISO 27002 5.36</td></tr>
+                    <tr><td class="ref">A.5.37</td><td>Documented operating procedures</td><td>&#10003;</td><td>P&nbsp;C</td><td>Protect, Recover</td><td>ISO 27002 5.37</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">A.6</span> People controls <span class="fam-meta">8 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">A.6.1</td><td>Screening</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 6.1</td></tr>
+                    <tr><td class="ref">A.6.2</td><td>Terms and conditions of employment</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 6.2</td></tr>
+                    <tr><td class="ref">A.6.3</td><td>Information security awareness, education and training</td><td></td><td>P</td><td>Protect</td><td>HITRUST 02.e</td></tr>
+                    <tr><td class="ref">A.6.4</td><td>Disciplinary process</td><td></td><td>P&nbsp;C</td><td>Protect, Respond</td><td>ISO 27002 6.4</td></tr>
+                    <tr><td class="ref">A.6.5</td><td>Responsibilities after termination or change of employment</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 6.5</td></tr>
+                    <tr><td class="ref">A.6.6</td><td>Confidentiality or non-disclosure agreements</td><td>&#10003;</td><td>P</td><td>Protect</td><td>HITRUST 05.e</td></tr>
+                    <tr><td class="ref">A.6.7</td><td>Remote working</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 6.7</td></tr>
+                    <tr><td class="ref">A.6.8</td><td>Information security event reporting</td><td></td><td>D</td><td>Detect</td><td>ISO 27002 6.8</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">A.7</span> Physical controls <span class="fam-meta">14 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">A.7.1</td><td>Physical security perimeters</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.1</td></tr>
+                    <tr><td class="ref">A.7.2</td><td>Physical entry</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.2</td></tr>
+                    <tr><td class="ref">A.7.3</td><td>Securing offices, rooms and facilities</td><td></td><td>P</td><td>Protect</td><td>HITRUST 08.c</td></tr>
+                    <tr><td class="ref">A.7.4</td><td>Physical security monitoring</td><td></td><td>P&nbsp;D</td><td>Protect, Detect</td><td>ISO 27002 7.4</td></tr>
+                    <tr><td class="ref">A.7.5</td><td>Protecting against physical and environmental threats</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.5</td></tr>
+                    <tr><td class="ref">A.7.6</td><td>Working in secure areas</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.6</td></tr>
+                    <tr><td class="ref">A.7.7</td><td>Clear desk and clear screen</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.7</td></tr>
+                    <tr><td class="ref">A.7.8</td><td>Equipment siting and protection</td><td></td><td>P</td><td>Protect</td><td>HITRUST 08.g</td></tr>
+                    <tr><td class="ref">A.7.9</td><td>Security of assets off-premises</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.9</td></tr>
+                    <tr><td class="ref">A.7.10</td><td>Storage media</td><td></td><td>P</td><td>Protect</td><td>ISO 27701 A.3.20</td></tr>
+                    <tr><td class="ref">A.7.11</td><td>Supporting utilities</td><td></td><td>P&nbsp;D</td><td>Protect, Detect</td><td>ISO 27002 7.11</td></tr>
+                    <tr><td class="ref">A.7.12</td><td>Cabling security</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.12</td></tr>
+                    <tr><td class="ref">A.7.13</td><td>Equipment maintenance</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.13</td></tr>
+                    <tr><td class="ref">A.7.14</td><td>Secure disposal or re-use of equipment</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 7.14</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="fam">
+              <summary><span class="fam-no">A.8</span> Technological controls <span class="fam-meta">34 controls</span></summary>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Control</th><th>Title</th><th>Mandatory document</th><th>Type</th><th>CSF concept</th><th>Closest match</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ref">A.8.1</td><td>User end point devices</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.1</td></tr>
+                    <tr><td class="ref">A.8.2</td><td>Privileged access rights</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.2</td></tr>
+                    <tr><td class="ref">A.8.3</td><td>Information access restriction</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.3</td></tr>
+                    <tr><td class="ref">A.8.4</td><td>Access to source code</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.4</td></tr>
+                    <tr><td class="ref">A.8.5</td><td>Secure authentication</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.5</td></tr>
+                    <tr><td class="ref">A.8.6</td><td>Capacity management</td><td></td><td>P&nbsp;D</td><td>Identify, Protect, Detect</td><td>ISO 27002 8.6</td></tr>
+                    <tr><td class="ref">A.8.7</td><td>Protection against malware</td><td></td><td>P&nbsp;D&nbsp;C</td><td>Protect, Detect</td><td>ISO 27002 8.7</td></tr>
+                    <tr><td class="ref">A.8.8</td><td>Management of technical vulnerabilities</td><td></td><td>P</td><td>Identify, Protect</td><td>ISO 27002 8.8</td></tr>
+                    <tr><td class="ref">A.8.9</td><td>Configuration management</td><td>&#10003;</td><td>P</td><td>Protect</td><td>ISO 27002 8.9</td></tr>
+                    <tr><td class="ref">A.8.10</td><td>Information deletion</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.10</td></tr>
+                    <tr><td class="ref">A.8.11</td><td>Data masking</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.11</td></tr>
+                    <tr><td class="ref">A.8.12</td><td>Data leakage prevention</td><td></td><td>P&nbsp;D</td><td>Protect, Detect</td><td>RBI CSF Annex 1 - 15</td></tr>
+                    <tr><td class="ref">A.8.13</td><td>Information backup</td><td></td><td>C</td><td>Recover</td><td>ISO 27002 8.13</td></tr>
+                    <tr><td class="ref">A.8.14</td><td>Redundancy of information processing facilities</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.14</td></tr>
+                    <tr><td class="ref">A.8.15</td><td>Logging</td><td></td><td>D</td><td>Detect</td><td>ISO 27002 8.15</td></tr>
+                    <tr><td class="ref">A.8.16</td><td>Monitoring activities</td><td></td><td>D&nbsp;C</td><td>Detect, Respond</td><td>ISO 27002 8.16</td></tr>
+                    <tr><td class="ref">A.8.17</td><td>Clock synchronization</td><td></td><td>D</td><td>Protect, Detect</td><td>NIST 800-53 SC-45</td></tr>
+                    <tr><td class="ref">A.8.18</td><td>Use of privileged utility programs</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.18</td></tr>
+                    <tr><td class="ref">A.8.19</td><td>Installation of software on operational systems</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.19</td></tr>
+                    <tr><td class="ref">A.8.20</td><td>Networks security</td><td></td><td>P&nbsp;D</td><td>Protect, Detect</td><td>ISO 27002 8.20</td></tr>
+                    <tr><td class="ref">A.8.21</td><td>Security of network services</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.21</td></tr>
+                    <tr><td class="ref">A.8.22</td><td>Segregation of networks</td><td></td><td>P</td><td>Protect</td><td>HITRUST 01.m</td></tr>
+                    <tr><td class="ref">A.8.23</td><td>Web filtering</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.23</td></tr>
+                    <tr><td class="ref">A.8.24</td><td>Use of cryptography</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.24</td></tr>
+                    <tr><td class="ref">A.8.25</td><td>Secure development life cycle</td><td></td><td>P</td><td>Protect</td><td>ISO 27701 A.3.27</td></tr>
+                    <tr><td class="ref">A.8.26</td><td>Application security requirements</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.26</td></tr>
+                    <tr><td class="ref">A.8.27</td><td>Secure system architecture and engineering principles</td><td>&#10003;</td><td>P</td><td>Protect</td><td>ISO 27002 8.27</td></tr>
+                    <tr><td class="ref">A.8.28</td><td>Secure coding</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.28</td></tr>
+                    <tr><td class="ref">A.8.29</td><td>Security testing in development and acceptance</td><td></td><td>P</td><td>Identify</td><td>ISO 27002 8.29</td></tr>
+                    <tr><td class="ref">A.8.30</td><td>Outsourced development</td><td></td><td>P&nbsp;D</td><td>Identify, Protect, Detect</td><td>ISO 27701 A.3.30</td></tr>
+                    <tr><td class="ref">A.8.31</td><td>Separation of development, test and production environments</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.31</td></tr>
+                    <tr><td class="ref">A.8.32</td><td>Change management</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.32</td></tr>
+                    <tr><td class="ref">A.8.33</td><td>Test information</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.33</td></tr>
+                    <tr><td class="ref">A.8.34</td><td>Protection of information systems during audit testing</td><td></td><td>P</td><td>Protect</td><td>ISO 27002 8.34</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </section>
 
           <section id="bottom-line">
             <div class="section-head"><h2>Bottom line</h2></div>
             <ul class="takeaways">
-              <li><strong>Fewer controls, not less work</strong> &mdash; the drop from 114 to 93 is 57&rarr;24 consolidation, not deletion.</li>
-              <li><strong>The 11 new controls are the real delta</strong> &mdash; and eight are data- and cloud-centric, tracking where the last decade&rsquo;s breaches happened.</li>
-              <li><strong>Attributes turn the catalogue into a queryable database</strong> &mdash; and align it, control-by-control, to NIST CSF.</li>
-              <li><strong>The clauses moved too</strong> &mdash; &ldquo;planning of changes&rdquo; and the 2024 climate amendment are quiet audit traps.</li>
-              <li><strong>The transition is over</strong> &mdash; since 31 Oct 2025, only the 2022 edition counts; a 2013 reference is a finding, not a plan.</li>
+              <li><strong>Count clauses and Annex&nbsp;A together</strong> &mdash; 123 controls, not 93. The 30 clauses carry 14 of the 21 mandatory documents.</li>
+              <li><strong>Mandatory means the wording says so.</strong> 14 clause documents always; 7 Annex&nbsp;A ones once the control is in your Statement of Applicability. No physical control asks for one.</li>
+              <li><strong>Prevention dominates.</strong> 83 of 93 Annex&nbsp;A controls are preventive and only 6 support Recover, so test detection and recovery on purpose.</li>
+              <li><strong>Reuse the system for ISO&nbsp;42001 and ISO&nbsp;27701</strong> &mdash; they share ISO 27001&rsquo;s clause structure and most of its language.</li>
             </ul>
-            <p class="method"><strong>Sources &amp; method.</strong> Figures are drawn from the published standards &mdash; ISO/IEC 27001:2022, its Annex A, ISO/IEC 27002:2022 (which carries the control text and attributes), and ISO/IEC 27001:2022/Amd&nbsp;1:2024 &mdash; together with the IAF/accreditation-body transition timeline. Control counts and the 57&rarr;24 merge / 1-split / 11-new arithmetic are taken directly from the 2022 texts. This is original analysis; no third-party material is reproduced.</p>
+            <p class="method"><strong>Sources &amp; method.</strong> Control numbers and titles are from ISO/IEC 27001:2022 with Amendment&nbsp;1:2024 (titles only are reproduced here, not the standard&rsquo;s text). Mandatory documents: for clauses 4&ndash;10, the documented information the clauses require, as listed in <a href="/isms-document-set">ISMS Document Set</a>; for Annex&nbsp;A, the controls whose own statement requires documentation, paraphrased. Attributes are ISO/IEC 27002:2022&rsquo;s, checked control by control against the standard. The crosswalk uses BGE-small sentence embeddings of each control&rsquo;s title and text across 22 frameworks, the closest control in each, and the three closest frameworks. All counts are reproduced by <code>scripts/regulation_stats.py</code> in this site&rsquo;s repository. Similarity is not equivalence; read both controls before relying on a mapping.</p>
           </section>
+
 
           <!--RELATED-->
           <section class="related" aria-labelledby="related-heading">
             <h2 id="related-heading">Related pages</h2>
             <div class="related-grid">
-              <a class="related-card" href="/iso-27001-2022-controls"><span class="rc-title">ISO 27001:2022 Controls, Audited</span><span class="rc-desc">ISO/IEC 27001:2022&rsquo;s 123 controls, measured from compliance.manzill.com: 28 mandatory documents, 441 audit documents, 528 evidence requests, and how each control maps to 21 other frameworks.</span></a>
-              <a class="related-card" href="/choosing-a-security-framework"><span class="rc-title">Choosing a Security Framework</span><span class="rc-desc">NIST CSF, ISO 27001, SOC 2, PCI DSS, HIPAA, HITRUST, CIS, CSA CCM, NIST 800-53 and ISO 27701 mostly ask for the same controls. Choosing between them is about the proof your customers and regulators demand, not the security work.</span></a>
+              <a class="related-card" href="/iso-27001-2013-2022"><span class="rc-title">ISO 27001:2013 &rarr; 2022, Quantified</span><span class="rc-desc">ISO/IEC 27001 moved from 114 controls in 14 domains to 93 controls in 4 themes. A facts-first breakdown of the 11 new controls, the 57&rarr;24 merges, the new attribute lens, and what the closed 2025 transition window means.</span></a>
               <a class="related-card" href="/isms-document-set"><span class="rc-title">ISMS Document Set</span><span class="rc-desc">Template packs sell 60+ cybersecurity documents. ISO/IEC 27001:2022 mandates far fewer. The documented information clauses 4–10 require, the documents Annex A controls call for once they are in your Statement of Applicability, which template-pack items are useful and which are noise, and a 15-document starter kit.</span></a>
+              <a class="related-card" href="/"><span class="rc-title">Regulatory Controls, Decoded</span><span class="rc-desc">Two-thirds of security controls have a semantic twin in another framework; ~10 capabilities answer most of 58 frameworks. A vectorised, facts-first analysis.</span></a>
             </div>
           </section>
           <!--/RELATED-->

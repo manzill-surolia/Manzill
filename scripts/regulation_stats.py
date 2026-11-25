@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
-"""Numbers for a "Regulations" series article, read from a compliance.manzill.com checkout.
+"""Numbers for a "Regulations" series article, read from a checkout of the Compliance data repo.
 
-compliance.manzill.com is built from the ``manzill-surolia/Compliance`` repo. Each article in
-the "Regulations" nav group of this site analyses one of its regulations, and every number in
-such an article should come from this script, not be typed in by hand:
+The ``manzill-surolia/Compliance`` repo holds the control lists of 22 regulations. Each article in
+the "Regulations" nav group of this site analyses one of them, and every number in such an
+article should come from this script, not be typed in by hand:
 
     git clone --depth 1 https://github.com/manzill-surolia/compliance ../compliance
     python scripts/regulation_stats.py --compliance ../compliance iso-iec-27001-2022
     python scripts/regulation_stats.py --compliance ../compliance iso-iec-27001-2022 --json > /tmp/iso.json
 
-It reads, for the regulation slug given (the first URL segment on compliance.manzill.com):
+Articles never name or link compliance.manzill.com and never use its own write-ups (the audit
+documents and evidence requests under ``data/documents`` and ``data/guidance``), so this script
+does not read them. It reads, for the regulation slug given:
 
 * ``data/regulations/*.csv``  every regulation's controls, grouped into families the way
-  ``packages/core/src/normalize.ts`` does, with each control's canonical URL
-  (``slugify`` / ``controlPath`` in ``packages/core/src/slug.ts``);
-* ``data/documents/<slug>.csv`` the audit documents per control and whether each is
-  mandatory, when the regulation has them (ISO/IEC 27001 does);
-* ``data/guidance/<slug>.md``  the evidence requests and walkthrough topics per control,
-  when the regulation has them;
-* ``data/related/embeddings.json`` the vectors behind each control page's "Related controls in
-  other frameworks", re-picked here with the same rule as ``relatedControls`` in
+  ``packages/core/src/normalize.ts`` does (each control's URL there is kept for checking only);
+* whether each control's own wording asks for documentation ("documented ..."). For ISO/IEC
+  27001 this is reliable for Annex A only: the clause text in the data is abridged, so the
+  clauses' documented-information list comes from the site's ``/isms-document-set`` article;
+* ISO/IEC 27002:2022's five attributes per control (control type, security properties,
+  cybersecurity concepts, operational capabilities, security domains), joined to ISO/IEC 27001
+  Annex A by number. Tags are filed by vocabulary rather than by the line they sit on, and a few
+  spellings are normalised; the result matches every control's table in the ISO/IEC 27002 PDF;
+* ``data/related/embeddings.json``: BGE-small sentence embeddings of every control's title and
+  text, used for the crosswalk with the same rule as ``relatedControls`` in
   ``packages/core/src/related.ts``: the closest control in every other regulation, then the
   three regulations whose closest control is closest. (Scores are summed in Python, not in
   JavaScript's order, so a tie in the last bit could in theory go the other way.)
@@ -134,34 +138,55 @@ def load_regulations(root: Path) -> dict[str, dict]:
 
 
 # --------------------------------------------------------------------------- #
-# documents, guidance
+# the standard's own wording and attributes
 
-def load_documents(root: Path, slug: str) -> dict[str, list[dict]] | None:
-    path = root / "data" / "documents" / f"{slug}.csv"
-    if not path.is_file():
-        return None
-    out: dict[str, list[dict]] = {}
+DOCUMENTED_RE = re.compile(r"\bdocumented\b", re.IGNORECASE)
+
+ATTRIBUTES = {
+    "Control type": ["Preventive", "Detective", "Corrective"],
+    "Information security properties": ["Confidentiality", "Integrity", "Availability"],
+    "Cybersecurity concepts": ["Identify", "Protect", "Detect", "Respond", "Recover"],
+    "Operational capabilities": [
+        "Governance", "Asset_management", "Information_protection", "Human_resource_security",
+        "Physical_security", "System_and_network_security", "Application_security",
+        "Secure_configuration", "Identity_and_access_management",
+        "Threat_and_vulnerability_management", "Continuity", "Supplier_relationships_security",
+        "Legal_and_compliance", "Information_security_event_management",
+        "Information_security_assurance"],
+    "Security domains": ["Governance_and_Ecosystem", "Protection", "Defence", "Resilience"],
+}
+_TAG = {v.lower(): (k, v) for k, vs in ATTRIBUTES.items() for v in vs}
+_TAG["supplier_relationships"] = _TAG["supplier_relationships_security"]   # 6.6 in the data
+
+
+def load_attributes(root: Path) -> dict[str, dict[str, list[str]]]:
+    """ISO/IEC 27002:2022 attributes by control number ("5.1"), each tag filed by vocabulary."""
+    path = root / "data" / "regulations" / "iso-iec-27002-2022.csv"
+    out = {}
     with path.open(encoding="utf-8-sig", newline="") as fh:
         for row in csv.DictReader(fh):
-            out.setdefault(row["Control"].strip(), []).append(
-                {"document": row["Document"].strip(), "requirement": row["Requirement"].strip()})
+            head = row["Control Description"].split("\nControl:")[0]
+            attrs: dict[str, list[str]] = {k: [] for k in ATTRIBUTES}
+            for tag in re.findall(r"#(\w+)", head):
+                cat, value = _TAG[tag.lower()]          # KeyError = a tag nobody has seen
+                if value not in attrs[cat]:
+                    attrs[cat].append(value)
+            for cat in attrs:
+                attrs[cat].sort(key=ATTRIBUTES[cat].index)
+            out[collapse(row["Control Name"])] = attrs
     return out
 
 
-def _bullets(section: str, heading: str) -> int:
-    m = re.search(rf"^#### {heading}\n(.*?)(?=^#### |\Z)", section, re.S | re.M)
-    return len(re.findall(r"^- ", m.group(1), re.M)) if m else 0
-
-
-def load_guidance(root: Path, slug: str) -> dict[str, dict] | None:
-    path = root / "data" / "guidance" / f"{slug}.md"
-    if not path.is_file():
-        return None
+def descriptions(root: Path) -> dict[str, str]:
+    """Each control's own text by key ("<regulation-slug>/<control-slug>")."""
     out = {}
-    for sec in re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)[1:]:
-        cid = sec.split(None, 1)[0]
-        out[cid] = {"evidence_requests": _bullets(sec, "Evidence requests"),
-                    "walkthrough_topics": _bullets(sec, "Walkthrough topics")}
+    for path in sorted((root / "data" / "regulations").glob("*.csv")):
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            for row in csv.DictReader(fh):
+                title = collapse(row.get("Template Title") or "")
+                name = collapse(row.get("Control Name") or "")
+                if title and name:
+                    out[f"{regulation_slug(title)}/{slugify(name, keep_dots=True)}"] = row.get("Control Description") or ""
     return out
 
 
@@ -208,40 +233,36 @@ def build(root: Path, slug: str) -> dict:
     if slug not in regs:
         sys.exit(f"unknown regulation {slug!r}; known: {', '.join(sorted(regs))}")
     reg = regs[slug]
-    docs = load_documents(root, slug)
-    guide = load_guidance(root, slug)
+    text = descriptions(root)
+    attrs = load_attributes(root) if slug in ("iso-iec-27001-2022", "iso-iec-27002-2022") else {}
     rel = related(root, regs, slug)
 
     families = []
     for f in reg["families"]:
         for c in f["controls"]:
-            c["documents"] = (docs or {}).get(c["id"], [])
-            g = (guide or {}).get(c["id"], {})
-            c["evidence_requests"] = g.get("evidence_requests", 0)
-            c["walkthrough_topics"] = g.get("walkthrough_topics", 0)
+            c["documented_in_wording"] = bool(DOCUMENTED_RE.search(text.get(c["key"], "")))
+            number = c["id"][2:] if slug == "iso-iec-27001-2022" and c["id"].startswith("A.") else c["id"]
+            c["attributes"] = attrs.get(number) if (slug != "iso-iec-27001-2022" or c["id"].startswith("A.")) else None
             c["related"] = rel[c["id"]]
         cs = f["controls"]
         families.append({
             "name": f["name"], "slug": f["slug"], "controls": len(cs),
-            "documents": sum(len(c["documents"]) for c in cs),
-            "mandatory": sum(1 for c in cs for d in c["documents"] if d["requirement"].startswith("Mandatory")),
-            "evidence_requests": sum(c["evidence_requests"] for c in cs),
-            "walkthrough_controls": sum(1 for c in cs if c["walkthrough_topics"]),
+            "documented_in_wording": [c["id"] for c in cs if c["documented_in_wording"]],
         })
 
     controls = [c for f in reg["families"] for c in f["controls"]]
     links = [r for c in controls for r in c["related"]]
     return {
-        "regulation": {"slug": slug, "title": reg["title"], "url": f"{SITE}/{slug}/"},
+        "regulation": {"slug": slug, "title": reg["title"]},
         "other_regulations": len(regs) - 1,
         "totals": {
             "controls": len(controls),
             "families": len(families),
-            "documents": sum(len(c["documents"]) for c in controls) if docs is not None else None,
-            "requirements": dict(Counter(d["requirement"] for c in controls for d in c["documents"])),
-            "evidence_requests": sum(c["evidence_requests"] for c in controls) if guide is not None else None,
-            "walkthrough_controls": sum(1 for c in controls if c["walkthrough_topics"]) if guide else None,
-            "walkthrough_topics": sum(c["walkthrough_topics"] for c in controls) if guide else None,
+            "documented_in_wording": [c["id"] for c in controls if c["documented_in_wording"]],
+            "attributes": ({cat: dict(Counter(v for c in controls if c["attributes"] for v in c["attributes"][cat])
+                                      .most_common()) for cat in ATTRIBUTES}
+                           if attrs else None),
+            "attributed_controls": sum(1 for c in controls if c["attributes"]),
             "related_links": len(links),
             "related_mean_score": round(sum(r["score"] for r in links) / len(links), 3) if links else None,
             "related_by_regulation": dict(Counter(r["title"] for r in links).most_common()),
@@ -253,21 +274,15 @@ def build(root: Path, slug: str) -> dict:
 
 def report(stats: dict) -> str:
     t = stats["totals"]
-    lines = [f"{stats['regulation']['title']}  ({stats['regulation']['url']})",
+    lines = [f"{stats['regulation']['title']}  ({stats['regulation']['slug']})",
              f"  controls {t['controls']} in {t['families']} families"]
     for f in stats["families"]:
-        line = f"    {f['name']:<32} {f['controls']:>4} controls"
-        if t["documents"] is not None:
-            line += f"  docs {f['documents']:>4}  mandatory {f['mandatory']:>2}"
-        if t["evidence_requests"] is not None:
-            line += (f"  evidence requests {f['evidence_requests']:>4}"
-                     f"  walkthrough controls {f['walkthrough_controls']:>2}")
-        lines.append(line)
-    if t["documents"] is not None:
-        lines.append(f"  documents {t['documents']}: {t['requirements']}")
-    if t["evidence_requests"] is not None:
-        lines.append(f"  evidence requests {t['evidence_requests']}; walkthrough topics "
-                     f"{t['walkthrough_topics']} on {t['walkthrough_controls']} controls")
+        doc = f"  wording asks for documentation: {', '.join(f['documented_in_wording'])}" if f["documented_in_wording"] else ""
+        lines.append(f"    {f['name']:<32} {f['controls']:>4} controls{doc}")
+    if t["attributes"]:
+        lines.append(f"  ISO/IEC 27002 attributes on {t['attributed_controls']} controls:")
+        for cat, counts in t["attributes"].items():
+            lines.append(f"    {cat}: " + ", ".join(f"{k} {n}" for k, n in counts.items()))
     lines.append(f"  related links {t['related_links']} to {len(t['related_by_regulation'])} of "
                  f"{stats['other_regulations']} other regulations, mean cosine {t['related_mean_score']}")
     for title, n in t["related_by_regulation"].items():
@@ -277,7 +292,7 @@ def report(stats: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("slug", help="regulation slug on compliance.manzill.com, e.g. iso-iec-27001-2022")
+    ap.add_argument("slug", help="regulation slug in the Compliance data, e.g. iso-iec-27001-2022")
     ap.add_argument("--compliance", type=Path, default=Path(__file__).resolve().parents[2] / "compliance",
                     help="path to a checkout of manzill-surolia/Compliance (default: ../compliance)")
     ap.add_argument("--json", action="store_true", help="print everything, per control, as JSON")

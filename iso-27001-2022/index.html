@@ -401,30 +401,18 @@ article.content p a, .callout a, .note a { color: var(--link); font-weight: 600;
 article.content p a:hover, .callout a:hover, .note a:hover { text-decoration: underline; }
 .sub-h { font-size: 1.02rem; font-weight: 800; margin: 26px 0 8px; color: var(--text); }
 .tag.new { background: rgba(18,165,184,.22); margin-left: 6px; }
-/* "How ISO 27001 works" diagram */
-.ims { margin: 22px 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 18px; box-shadow: var(--shadow); }
-.ims figcaption { font-weight: 700; font-size: .95rem; margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--accent); }
-.ims-label { margin: 0 0 8px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--link); }
-.ims-label span { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--muted); font-size: .8rem; margin-left: 6px; }
-.ims-cycle { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.ims-cycle li { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 7px; border: 1px solid var(--border); border-top: 3px solid var(--brand); border-radius: 10px; background: var(--bg); font-weight: 700; font-size: .76rem; line-height: 1.2; }
-.ims-cycle li b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--link); font-size: .8rem; }
-.ims-cycle li small { color: var(--muted); font-weight: 600; font-size: .72rem; }
-.ims-cycle li:not(:last-child)::after { content: "\2192"; position: absolute; right: -13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 900; }
-.ims-loop { margin: 6px 0 0; font-size: .78rem; color: var(--muted); text-align: right; }
-.ims-bridge { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin: 16px 0; }
-.ims-bridge span { position: relative; padding: 5px 12px; border-radius: 999px; background: rgba(18,165,184,.14); color: var(--link); font-weight: 700; font-size: .8rem; }
-.ims-bridge span:not(:last-child)::after { content: "\2192"; position: absolute; right: -19px; color: var(--muted); }
-.ims-themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.ims-themes div { padding: 10px 12px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; font-weight: 700; font-size: .84rem; display: flex; flex-direction: column; gap: 2px; border-top: 3px solid var(--accent); }
-.ims-themes b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; opacity: .85; }
-.ims-themes small { font-size: 1.4rem; font-weight: 900; line-height: 1.05; }
-.ims .note { margin-top: 12px; }
-@media (max-width: 600px) {
-  .ims-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ims-cycle li { flex: 1 1 40%; }
-  .ims-cycle li::after, .ims-bridge span::after { display: none; }
-}
+/* attribute heat strips (same colour scale as the heatmap) */
+.attr-strips { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px 16px; box-shadow: var(--shadow); }
+.attr-strips figcaption { font-weight: 700; font-size: .95rem; margin-bottom: 6px; padding-left: 10px; border-left: 3px solid var(--accent); }
+.as-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 14px; padding: 10px 0; border-top: 1px solid var(--border); align-items: start; }
+.as-row:first-of-type { border-top: 0; }
+.as-label strong { display: block; font-size: .86rem; }
+.as-label span { display: block; font-size: .74rem; color: var(--muted); line-height: 1.35; }
+.as-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.as-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: .8rem; font-weight: 600; color: var(--text); background: rgba(var(--hm-rgb), var(--v, 0)); }
+.as-chip b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.as-chip.hi { color: #fff; }
+@media (max-width: 600px) { .as-row { grid-template-columns: minmax(0, 1fr); } }
 /* heatmap (same as the homepage's) */
 .heatmap-figure { margin: 20px 0 0; }
 .heatmap-figure figcaption {
@@ -784,39 +772,6 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             <p class="lede"><strong>ISO/IEC 27001</strong> is the international standard for an information security management system (ISMS): the policies, processes and controls an organization uses to find its information-security risks, treat them, and keep doing so as the business changes. ISO and IEC publish it jointly, and it is the one standard in the ISO/IEC 27000 family that an organization can be certified against. The others, such as ISO/IEC 27002, give guidance.</p>
             <p>It comes in two parts. <strong>Clauses 4&ndash;10</strong> are the management system: understand the context, get leadership to own it, plan through risk assessment, give it resources, run it, measure it and improve it. They follow the same structure as ISO&rsquo;s other management-system standards, such as ISO 9001 and ISO/IEC 42001. <strong>Annex&nbsp;A</strong> is a catalogue of 93 controls in four themes. The risk assessment decides which of them are needed, and the Statement of Applicability records each choice and its reason.</p>
 
-            <figure class="ims">
-              <figcaption>How ISO 27001 works</figcaption>
-              <p class="ims-label">Management system &middot; clauses 4&ndash;10<span>30 requirements, run as a cycle</span></p>
-              <ol class="ims-cycle">
-                  <li><b>4</b>Context<small>4 req.</small></li>
-                  <li><b>5</b>Leadership<small>3 req.</small></li>
-                  <li><b>6</b>Planning<small>5 req.</small></li>
-                  <li><b>7</b>Support<small>7 req.</small></li>
-                  <li><b>8</b>Operation<small>3 req.</small></li>
-                  <li><b>9</b>Evaluation<small>6 req.</small></li>
-                  <li><b>10</b>Improvement<small>2 req.</small></li>
-              </ol>
-              <p class="ims-loop">&#8634; and round again: improvement feeds the next look at the context</p>
-              <div class="ims-bridge"><span>6.1.2 Risk assessment</span><span>6.1.3 Risk treatment</span><span>Statement of Applicability</span></div>
-              <p class="ims-label">Annex&nbsp;A &middot; reference controls<span>93 controls in four themes, chosen by risk</span></p>
-              <div class="ims-themes">
-                  <div><b>A.5</b>Organizational<small>37</small></div>
-                  <div><b>A.6</b>People<small>8</small></div>
-                  <div><b>A.7</b>Physical<small>14</small></div>
-                  <div><b>A.8</b>Technological<small>34</small></div>
-              </div>
-              <p class="note">ISO/IEC 27002 gives the guidance for each Annex&nbsp;A control. A certification body audits both parts.</p>
-            </figure>
-
-            <p style="margin-top:18px">An accredited certification body certifies an organization in two stages: a review of how the ISMS is designed, then an audit of whether it works. The certificate runs for three years, with surveillance audits in between. The current edition is ISO/IEC 27001:2022, amended in 2024 to add climate change to the context clauses. Certificates against the 2013 edition stopped being valid on 31&nbsp;October 2025.</p>
-            <p>Counted together, an audit tests <strong>123 items</strong>: the 30 clause requirements and the 93 Annex&nbsp;A controls. This article reads all 123 as data: which documents the standard&rsquo;s own wording makes mandatory, where the controls concentrate by ISO/IEC 27002&rsquo;s attributes, which other frameworks ISO 27001 repeats, and, at the end, <a href="#from-2013">what changed from 2013</a>.</p>
-
-            <figure class="chart-card animate">
-              <figcaption>Clauses 4&ndash;10: their share of each total</figcaption>
-              <div class="thr-row"><span class="thr-lab">Controls<span class="thr-sub">30 of 123</span></span><span class="meter"><span class="track"><span class="fill" style="width:24%"></span></span><b>24%</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Mandatory documents<span class="thr-sub">14 of 21</span></span><span class="meter"><span class="track"><span class="fill" style="width:67%"></span></span><b>67%</b></span></div>
-              <p class="note">The clauses are a quarter of the controls but two-thirds of the mandatory documents. Annex&nbsp;A asks for few documents and many working safeguards.</p>
-            </figure>
           </section>
 
           <section id="shape">
@@ -881,60 +836,19 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="concentrate">
             <div class="section-head"><h2>3 &middot; Where the Controls Concentrate</h2></div>
-            <p>ISO/IEC 27002:2022 tags each of the 93 Annex&nbsp;A controls with five attributes, new in the 2022 edition. They turn a catalogue you read top to bottom into a table you can filter:</p>
-            <div class="table-wrap animate">
-              <table class="data-table">
-                <thead><tr><th>Attribute</th><th>Values</th><th>What it lets you do</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Control type</strong></td><td class="reading">Preventive &middot; Detective &middot; Corrective</td><td class="reading">Balance the portfolio across the incident timeline</td></tr>
-                  <tr><td><strong>Information security properties</strong></td><td class="reading">Confidentiality &middot; Integrity &middot; Availability</td><td class="reading">Trace coverage back to the CIA triad</td></tr>
-                  <tr><td><strong>Cybersecurity concepts</strong></td><td class="reading">Identify &middot; Protect &middot; Detect &middot; Respond &middot; Recover</td><td class="reading">Map 1:1 onto the NIST Cybersecurity Framework</td></tr>
-                  <tr><td><strong>Operational capabilities</strong></td><td class="reading">Governance, Asset&nbsp;mgmt, Identity&nbsp;&amp;&nbsp;access, &hellip; (15 in total)</td><td class="reading">Assign controls to the teams that actually run them</td></tr>
-                  <tr><td><strong>Security domains</strong></td><td class="reading">Governance&nbsp;&amp;&nbsp;ecosystem &middot; Protection &middot; Defence &middot; Resilience</td><td class="reading">Report posture in board-level language</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="note">The <em>Cybersecurity concepts</em> attribute is the bridge: it is the reason a 2022 ISMS crosswalks to NIST CSF far more cleanly than a 2013 one did.</p>
-            <p style="margin-top:14px">Counted, they show where an audit&rsquo;s testing will land, and where there is little to test. A control can carry more than one value, so the counts add up to more than 93.</p>
-            <figure class="chart-card animate">
-              <figcaption>Control type</figcaption>
-              <div class="thr-row"><span class="thr-lab">Preventive<span class="thr-sub">89% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:89%"></span></span><b>83</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Corrective<span class="thr-sub">15% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:15%"></span></span><b>14</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Detective<span class="thr-sub">14% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:14%"></span></span><b>13</b></span></div>
-              <p class="note">69 controls are preventive and nothing else. Only 13 are detective, such as logging, monitoring and physical security monitoring.</p>
+            <p>ISO/IEC 27002:2022 tags each of the 93 Annex&nbsp;A controls with five attributes, new in the 2022 edition. Counted, they show where an audit&rsquo;s testing will land. A control can carry several values, so a row can add up to more than 93.</p>
+            <figure class="attr-strips">
+              <figcaption>The 93 Annex&nbsp;A controls by ISO/IEC 27002 attribute</figcaption>
+              <div class="as-row"><div class="as-label"><strong>Control type</strong><span>where in the incident timeline it acts</span></div><div class="as-chips"><span class="as-chip hi" style="--v:0.89" title="Preventive: 83 of 93 controls">Preventive <b>83</b></span><span class="as-chip" style="--v:0.15" title="Corrective: 14 of 93 controls">Corrective <b>14</b></span><span class="as-chip" style="--v:0.14" title="Detective: 13 of 93 controls">Detective <b>13</b></span></div></div>
+              <div class="as-row"><div class="as-label"><strong>Security properties</strong><span>the confidentiality, integrity, availability it protects</span></div><div class="as-chips"><span class="as-chip hi" style="--v:0.94" title="Confidentiality: 87 of 93 controls">Confidentiality <b>87</b></span><span class="as-chip hi" style="--v:0.91" title="Availability: 85 of 93 controls">Availability <b>85</b></span><span class="as-chip hi" style="--v:0.90" title="Integrity: 84 of 93 controls">Integrity <b>84</b></span></div></div>
+              <div class="as-row"><div class="as-label"><strong>NIST CSF functions</strong><span>the cybersecurity concept, one to one with the CSF</span></div><div class="as-chips"><span class="as-chip hi" style="--v:0.76" title="Protect: 71 of 93 controls">Protect <b>71</b></span><span class="as-chip" style="--v:0.25" title="Identify: 23 of 93 controls">Identify <b>23</b></span><span class="as-chip" style="--v:0.15" title="Detect: 14 of 93 controls">Detect <b>14</b></span><span class="as-chip" style="--v:0.12" title="Respond: 11 of 93 controls">Respond <b>11</b></span><span class="as-chip" style="--v:0.06" title="Recover: 6 of 93 controls">Recover <b>6</b></span></div></div>
+              <div class="as-row"><div class="as-label"><strong>Security domains</strong><span>the board-level view</span></div><div class="as-chips"><span class="as-chip hi" style="--v:0.74" title="Protection: 69 of 93 controls">Protection <b>69</b></span><span class="as-chip" style="--v:0.29" title="Governance &amp; ecosystem: 27 of 93 controls">Governance &amp; ecosystem <b>27</b></span><span class="as-chip" style="--v:0.24" title="Defence: 22 of 93 controls">Defence <b>22</b></span><span class="as-chip" style="--v:0.09" title="Resilience: 8 of 93 controls">Resilience <b>8</b></span></div></div>
+              <div class="as-row"><div class="as-label"><strong>Operational capabilities</strong><span>which team runs it</span></div><div class="as-chips"><span class="as-chip" style="--v:0.18" title="System and network security: 17 of 93 controls">System and network security <b>17</b></span><span class="as-chip" style="--v:0.17" title="Asset management: 16 of 93 controls">Asset management <b>16</b></span><span class="as-chip" style="--v:0.17" title="Physical security: 16 of 93 controls">Physical security <b>16</b></span><span class="as-chip" style="--v:0.16" title="Information protection: 15 of 93 controls">Information protection <b>15</b></span><span class="as-chip" style="--v:0.13" title="Application security: 12 of 93 controls">Application security <b>12</b></span><span class="as-chip" style="--v:0.12" title="Identity and access management: 11 of 93 controls">Identity and access management <b>11</b></span><span class="as-chip" style="--v:0.11" title="Information security event management: 10 of 93 controls">Information security event management <b>10</b></span><span class="as-chip" style="--v:0.09" title="Governance: 8 of 93 controls">Governance <b>8</b></span><span class="as-chip" style="--v:0.08" title="Supplier relationships security: 7 of 93 controls">Supplier relationships security <b>7</b></span><span class="as-chip" style="--v:0.06" title="Continuity: 6 of 93 controls">Continuity <b>6</b></span><span class="as-chip" style="--v:0.06" title="Legal and compliance: 6 of 93 controls">Legal and compliance <b>6</b></span><span class="as-chip" style="--v:0.06" title="Secure configuration: 6 of 93 controls">Secure configuration <b>6</b></span><span class="as-chip" style="--v:0.06" title="Human resource security: 6 of 93 controls">Human resource security <b>6</b></span><span class="as-chip" style="--v:0.04" title="Information security assurance: 4 of 93 controls">Information security assurance <b>4</b></span><span class="as-chip" style="--v:0.03" title="Threat and vulnerability management: 3 of 93 controls">Threat and vulnerability management <b>3</b></span></div></div>
+              <div class="hm-legend"><span>Fewer controls</span><span class="scale" aria-hidden="true"></span><span>All 93</span></div>
             </figure>
-            <figure class="chart-card animate">
-              <figcaption>Cybersecurity concepts (the NIST CSF functions)</figcaption>
-              <div class="thr-row"><span class="thr-lab">Protect<span class="thr-sub">76% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:76%"></span></span><b>71</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Identify<span class="thr-sub">25% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:25%"></span></span><b>23</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Detect<span class="thr-sub">15% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:15%"></span></span><b>14</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Respond<span class="thr-sub">12% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:12%"></span></span><b>11</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Recover<span class="thr-sub">6% of controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:6%"></span></span><b>6</b></span></div>
-            </figure>
-            <figure class="chart-card animate">
-              <figcaption>Operational capabilities: who runs the controls</figcaption>
-              <div class="thr-row"><span class="thr-lab">System and network security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:100%"></span></span><b>17</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Asset management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:94%"></span></span><b>16</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Physical security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:94%"></span></span><b>16</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Information protection<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:88%"></span></span><b>15</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Application security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:71%"></span></span><b>12</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Identity and access management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:65%"></span></span><b>11</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Information security event management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:59%"></span></span><b>10</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Governance<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:47%"></span></span><b>8</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Supplier relationships security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:41%"></span></span><b>7</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Continuity<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Legal and compliance<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Secure configuration<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Human resource security<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:35%"></span></span><b>6</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Information security assurance<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:24%"></span></span><b>4</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Threat and vulnerability management<span class="thr-sub"></span></span><span class="meter"><span class="track"><span class="fill" style="width:18%"></span></span><b>3</b></span></div>
-            </figure>
-            <ul class="takeaways" style="margin-top:14px">
-              <li><strong>Prevention dominates.</strong> 83 of 93 controls are preventive, against 13 detective and 14 corrective. Most of an audit&rsquo;s testing is of safeguards that stop things from happening.</li>
-              <li><strong>Recovery is the thinnest function.</strong> Only 6 controls support Recover (A.5.5 Contact with authorities, A.5.6 Contact with special interest groups, A.5.24 Information security incident management planning and preparation, A.5.26 Response to information security incidents, A.5.37 Documented operating procedures, A.8.13 Information backup) and 11 support Respond. They are few, so a sample-based audit can easily miss them: test them on purpose.</li>
-              <li><strong>Systems, assets and buildings carry the most controls:</strong> system and network security 17, asset management 16 and physical security 16. Threat and vulnerability management has 3 (A.5.7 Threat intelligence, A.5.37 Documented operating procedures, A.8.8 Management of technical vulnerabilities).</li>
-              <li><strong>Almost everything protects all three of confidentiality, integrity and availability:</strong> 79 of 93 controls carry all three (87, 84 and 85 in all).</li>
-              <li><strong>By security domain,</strong> Protection holds 69 controls, Governance &amp; ecosystem 27, Defence 22 and Resilience 8.</li>
+            <ul class="takeaways" style="margin-top:12px">
+              <li><strong>Prevention dominates:</strong> 83 of 93 controls are preventive (69 only preventive), against 13 detective and 14 corrective.</li>
+              <li><strong>Recovery is the thinnest:</strong> only 6 controls support Recover and 11 Respond, so test them on purpose.</li>
             </ul>
           </section>
 
@@ -969,7 +883,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>The clauses are ISO&nbsp;42001&rsquo;s:</strong> 28 of 30 have a close match there, because both use ISO&rsquo;s common management-system structure. ISO 27001 is most of the way to ISO&nbsp;42001.</li>
               <li><strong>Outside ISO, HITRUST is closest</strong> (People 0.75, Physical 0.86); laws and cloud benchmarks barely share its language.</li>
             </ul>
-            <p class="note">No family has a close match in the other 8: CIS Amazon Web Services Foundations Benchmark v1.2.0, CIS Google Cloud Platform Foundation Benchmark v1.2.0, CIS M365 Foundations Benchmark Level 2 v3.0, CIS Microsoft Azure Foundations Benchmark v1.4.0, EU GDPR, India - Information Technology Act, India Digital Personal Data Protection Act, NIST SP 800-207 - Zero Trust Architechture. A similarity is a pointer to read both controls, not an official mapping.</p>
+            <p class="note">A similarity is a pointer to read both controls, not an official mapping.</p>
           </section>
 
           <section id="index">

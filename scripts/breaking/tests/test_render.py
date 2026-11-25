@@ -38,6 +38,38 @@ class StyleContractTest(unittest.TestCase):
         self.assertEqual(rendered, expected)
 
 
+class PageScaleTest(unittest.TestCase):
+    """Every page draws itself at window / 1600 on desktop, set in <head>."""
+
+    HEAD_RE = re.compile(r"<head>(.*?)</head>", re.S)
+
+    def assert_in_head_once(self, html: str) -> None:
+        self.assertEqual(html.count("<!--PAGESCALE-->"), 1)
+        self.assertIn(render.PAGE_SCALE_HTML, self.HEAD_RE.search(html).group(1))
+
+    def test_live_and_archive_pages_carry_it(self):
+        for mode, slug in (("live", ""), ("archive", "2026/10/08")):
+            with self.subTest(mode=mode):
+                self.assert_in_head_once(
+                    render.render_page(support.sample_state(), mode=mode, slug=slug))
+
+    def test_the_archive_index_carries_it(self):
+        self.assert_in_head_once(render.render_archive_index([]))
+
+    def test_the_script_scales_desktop_only_between_point_eight_and_one(self):
+        js = render.PAGE_SCALE_HTML
+        self.assertIn("(min-width: 1024px) and (hover: hover) and (pointer: fine)", js)
+        self.assertIn("Math.min(1,Math.max(0.8,innerWidth/1600))", js)
+        self.assertIn("addEventListener('resize',f)", js)
+
+    def test_the_live_sitemap_refresh_adds_it_to_an_older_live_page(self):
+        html = render.render_page(support.sample_state(), mode="live")
+        older = html.replace(f"    {render.PAGE_SCALE_HTML}\n", "")
+        self.assertNotIn("<!--PAGESCALE-->", older)
+        refreshed = render.refresh_sitemap(older, [])
+        self.assert_in_head_once(refreshed)
+
+
 class RenderTest(unittest.TestCase):
     def setUp(self):
         self.state = support.sample_state()
@@ -104,9 +136,9 @@ class EscapingTest(unittest.TestCase):
         html = render.render_page(self.state, mode="live")
         self.assertNotIn("<img src=x", html)
         self.assertNotIn("onerror=alert", html)
-        # Exactly one real script element pair plus the JSON-LD block; a title
-        # that closes <script> would add more.
-        self.assertEqual(html.count("</script>"), 2)
+        # Exactly one real script element pair plus the JSON-LD block and the
+        # page-scale script; a title that closes <script> would add more.
+        self.assertEqual(html.count("</script>"), 3)
 
     def test_javascript_urls_never_reach_an_href(self):
         html = render.render_page(self.state, mode="live")

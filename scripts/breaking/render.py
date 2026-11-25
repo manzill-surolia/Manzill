@@ -41,6 +41,39 @@ def unfilled(html: str) -> list[str]:
 
 
 # --------------------------------------------------------------------------- #
+# Page scale
+# --------------------------------------------------------------------------- #
+# On desktop (>= 1024px with a mouse) the page is drawn at the window's width /
+# 1600, between .8 and 1, so it always lays out 1600px wide: a 1920px screen at
+# 150% scaling looks the same at 100%, 90% and 80% browser zoom (1280, 1422 and
+# 1600px wide: zoom .8, .89 and 1), the way the page looked at 80% before. From
+# 1600px it is full size, as before; below 1280px the zoom stays at .8, so
+# zooming in still enlarges the text; touch screens and no-JS visitors get no
+# zoom. Set on <html> by script, before first paint and on every resize (a
+# browser zoom change fires one), because style.css is frozen and CSS can't
+# divide a width by a width in every browser. news.manzill.com carries the
+# same script. This is the third anchored block a dated page carries.
+PAGE_SCALE_WIDTH, PAGE_SCALE_MIN = 1600, .8
+PAGE_SCALE_MQ = "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
+PAGE_SCALE_HTML = (
+    "<!--PAGESCALE--><script>(function(){var r=document.documentElement,"
+    f"q=matchMedia('{PAGE_SCALE_MQ}');function f(){{r.style.zoom=q.matches?"
+    f"String(Math.min(1,Math.max({PAGE_SCALE_MIN},innerWidth/{PAGE_SCALE_WIDTH}))):''}}"
+    "f();addEventListener('resize',f)})();</script><!--/PAGESCALE-->")
+PAGE_SCALE_RE = re.compile(r"<!--PAGESCALE-->.*?<!--/PAGESCALE-->", re.S)
+
+
+def ensure_page_scale(html: str) -> str:
+    """Bring a published page's page-scale block up to date, adding it (on its
+    own line, just before </head>) to a page from before it existed."""
+    if PAGE_SCALE_RE.search(html):
+        return PAGE_SCALE_RE.sub(lambda _m: PAGE_SCALE_HTML, html, count=1)
+    if "</head>" not in html:
+        return html
+    return html.replace("</head>", f"    {PAGE_SCALE_HTML}\n</head>", 1)
+
+
+# --------------------------------------------------------------------------- #
 # Head
 # --------------------------------------------------------------------------- #
 def _meta(name: str, content: str, *, prop: bool = False) -> str:
@@ -427,7 +460,8 @@ def _drop_old_footer_tail(html: str) -> str:
 
 
 def refresh_sitemap(html: str, days, *, month_of: str = "") -> str | None:
-    """Rewrite only the sitemap block (the whole footer) of a published page.
+    """Rewrite only the sitemap block (the whole footer) and the page-scale
+    block of a published page.
 
     The keep-last-page path and the daily snapshot use this so a new dated page
     is linked from the live page without re-rendering the story. The old
@@ -438,7 +472,8 @@ def refresh_sitemap(html: str, days, *, month_of: str = "") -> str | None:
     if not SITEMAP_RE.search(html):
         return None
     block = sitemap_html(days, month_of=month_of, year=_page_year(html, month_of))
-    return _drop_old_footer_tail(SITEMAP_RE.sub(lambda _m: block, html, count=1))
+    return ensure_page_scale(
+        _drop_old_footer_tail(SITEMAP_RE.sub(lambda _m: block, html, count=1)))
 
 
 # The footer link line every generated page carried before the sitemap block
@@ -451,11 +486,13 @@ def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
                         month_of: str, related_topic: str | None = None) -> str | None:
     """Bring a published dated page's संबंधित खबरें and sitemap up to date.
 
-    These two anchored blocks are the only part of a dated page that is ever
+    These two anchored blocks, and the page-scale block in <head>
+    (ensure_page_scale), are the only part of a dated page that is ever
     rewritten after it is frozen (the sitemap block is the whole footer; the
     old footer lines below it are dropped once); everything else stays
     byte-for-byte as it was published. A page from before the blocks existed has them added: the
-    section just before </main>, the sitemap at the top of <footer>. Returns
+    section just before </main>, the sitemap at the top of <footer>, the page
+    scale just before </head>. Returns
     None when a page has neither the anchors nor those insertion points.
     """
     section = related_html(related_cards, related_topic)
@@ -477,7 +514,7 @@ def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
         html = f"{head}<footer>\n      {sitemap}{tail}"
     else:
         return None
-    return _drop_old_footer_tail(html)
+    return ensure_page_scale(_drop_old_footer_tail(html))
 
 
 def date_strip(*, mode: str, generated: datetime, archive_href: str = "/breaking/archive",
@@ -558,6 +595,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
 
     slots = {
         "STYLE": _style(),
+        "PAGE_SCALE": PAGE_SCALE_HTML,
         "HEAD_META": head_meta(
             title=title, description=description, canonical=canonical,
             og_image=og_image, mode=mode,
@@ -639,6 +677,7 @@ def render_archive_index(days: list[dict]) -> str:
     newest = days[0]["date"] if days else now_utc()
     slots = {
         "STYLE": _style(),
+        "PAGE_SCALE": PAGE_SCALE_HTML,
         "HEAD_META": head_meta(
             title="ब्रेकिंग जयपुर न्यूज़ पुरालेख | रोज़ का रिकॉर्ड",
             description="जयपुर की ब्रेकिंग खबरों का दिन-वार पुरालेख — हर दिन दोपहर "

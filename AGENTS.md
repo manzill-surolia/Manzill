@@ -179,21 +179,61 @@ back into the repo, which Pages then serves) — everything else is hand-authore
       published forms, `render._OLD_FOOTER_TAIL_RE`) are folded into it on refresh; anything
       else after the block is left alone.
   - Both blocks sit between anchors (`<!--RELATED-->`, `<!--SITEMAP-->`). `keep_last_page`
-    rewrites the live page's sitemap, and the daily snapshot rewrites both blocks on every dated
-    page (`render.refresh_page_blocks`), writing only pages whose blocks changed.
+    rewrites the live page's sitemap (and its page-scale block), and the daily snapshot rewrites
+    both blocks and the page-scale block on every dated page (`render.refresh_page_blocks`),
+    writing only pages whose blocks changed.
 - **Tune the news, not the code:** feed queries and outlet URLs live in
   `scripts/breaking/data/feeds.json`. Outlets are tier `probe` until verified — run
   `python scripts/build_breaking.py --probe-feeds` from a `workflow_dispatch` (a runner has real
   internet; most dev sandboxes do not), then promote what answers and delete what does not.
+- **Page scale (`<!--PAGESCALE-->`, last thing in `<head>` on every `/breaking` page):** a
+  one-line script (`render.PAGE_SCALE_HTML`) that, on desktop (≥ 1024px with a mouse), sets
+  `zoom` on `<html>` to the window's width ÷ 1600, between .8 and 1. The page always lays out
+  1600px wide, so a 1920px screen at 150% scaling looks the same at 100%, 90% and 80% browser
+  zoom (the owner's 80% look; see "Owner's design favorites"). It is JS-only because
+  `style.css` is frozen. Touch screens and no-JS visitors get no zoom. The templates carry it
+  (`{{PAGE_SCALE}}`), and `render.ensure_page_scale` adds it to or refreshes it on published
+  pages from `refresh_page_blocks` (dated pages) and `refresh_sitemap` (the live page). Change
+  it in `render.py` and run `build_breaking_archive.py --refresh-pages`. news.manzill.com
+  carries the same script.
 - **The dated pages under `breaking/2026/` are frozen published snapshots; leave them alone,**
-  except for the two anchored blocks above, which the daily job maintains on every one of them
-  (the sitemap block being the whole footer, the old lines under it folded in once). Nothing
-  else on a dated page is ever rewritten. The oldest 13 predate this generator and do not
+  except for the two anchored blocks above and the page-scale block in `<head>`, which the
+  daily job maintains on every one of them (the sitemap block being the whole footer, the old
+  lines under it folded in once). Nothing else on a dated page is ever rewritten. The oldest 13 predate this generator and do not
   satisfy today's page contract, so `check_breaking_page.py` detects them by the absent
   `<!--CHECKED-->` anchor and holds them to a reduced skeleton check instead.
 - **`/breaking` enters the sitemap by itself.** `build_sitemap.py` skips any page declaring
   `robots: noindex`, so the placeholder stays out and the real page is listed the moment the
   generator first writes one — there is no manual flip to remember.
+
+## Owner's design favorites
+
+Design choices the owner has asked to keep across **all** their sites (this repo, News,
+Compliance). Follow them on any new page or site, and don't undo them.
+
+- **Same look at 80%, 90% and 100% browser zoom.** The owner disliked their site showing
+  different font sizes and layouts on different systems (Windows display scaling, screen
+  resolution and browser zoom all change the window's CSS width). So on desktop (≥ 1024px with a
+  mouse) every page is drawn at **window width ÷ D**, clamped, and set before first paint and on
+  every resize. The page then always lays out D px wide.
+  - **The owner picks which zoom's look each site keeps**, judged on their own screen (1920px at
+    150% scaling: 1280 / 1422 / 1600px wide at 100 / 90 / 80%):
+
+    | Site | Look kept | D | Clamp | Where |
+    |---|---|---|---|---|
+    | www.manzill.com cyber-security pages | 90% | 1778 | .72–1 | `PAGE_SCALE_JS` in `scripts/build_article_links.py` |
+    | www.manzill.com/breaking | 80% | 1600 | .8–1 | `render.PAGE_SCALE_HTML` |
+    | news.manzill.com | 80% | 1600 | .8–1 | `PAGE_SCALE_TAG` in the News repo's `gen-daily.js` |
+    | compliance.manzill.com | 90% | 1673 | .765–1 | `PAGE_SCALE_SCRIPT` in the Compliance repo |
+
+  - **Always:**
+    - the floor (the 100% value) means zooming in past 100% still enlarges text;
+    - the ceiling of 1 means big monitors are never drawn larger than designed;
+    - touch screens are left alone, and without JavaScript the page falls back to a fixed value
+      (or none);
+    - viewport units that size something are divided by the zoom.
+  - **Verify** with Playwright emulating that screen: viewport 1280/z, DPR 1.5·z for
+    z = 1, .9, .8. Text size and positions in device px must match the chosen look within 1%.
 
 ## Conventions & other gotchas
 

@@ -451,7 +451,7 @@ class OldFooterLinesTest(unittest.TestCase):
 class DatedPageBlocksTest(unittest.TestCase):
     """Old dated pages gain the two blocks; nothing else on them moves."""
 
-    BLOCKS = re.compile(r"\n*\s*<!--(RELATED|SITEMAP)-->.*?<!--/\1-->", re.S)
+    BLOCKS = re.compile(r"\n*\s*<!--(RELATED|SITEMAP|PAGESCALE)-->.*?<!--/\1-->", re.S)
 
     def page(self, slug: str) -> str:
         return (config.BREAKING_DIR / slug / "index.html").read_text(
@@ -502,6 +502,26 @@ class DatedPageBlocksTest(unittest.TestCase):
 
     def test_a_page_with_nowhere_to_put_them_is_left_alone(self):
         self.assertIsNone(self.refresh("<html><body></body></html>", "2026/10/08"))
+
+    def test_every_published_page_gains_the_page_scale_once_in_its_head(self):
+        # A generator page and a pre-generator one: the block lands on its own
+        # line just before </head>, once, and a second refresh keeps it once.
+        for slug in ("2026/10/08", "2026/07/21"):
+            with self.subTest(slug=slug):
+                before = self.page(slug)
+                self.assertNotIn("<!--PAGESCALE-->", before)
+                once = self.refresh(before, slug)
+                self.assertEqual(once.count("<!--PAGESCALE-->"), 1)
+                self.assertIn(f"    {render.PAGE_SCALE_HTML}\n</head>", once)
+                self.assertEqual(self.refresh(once, slug).count("<!--PAGESCALE-->"), 1)
+
+    def test_a_stale_page_scale_block_is_replaced(self):
+        once = self.refresh(self.page("2026/10/08"), "2026/10/08")
+        stale = once.replace(render.PAGE_SCALE_HTML,
+                             "<!--PAGESCALE--><script>old()</script><!--/PAGESCALE-->")
+        again = self.refresh(stale, "2026/10/08")
+        self.assertNotIn("old()", again)
+        self.assertEqual(again, once)
 
 
 class PipelineSitemapTest(unittest.TestCase):

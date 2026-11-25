@@ -46,6 +46,7 @@ from pathlib import Path
 
 SITE = "https://compliance.manzill.com"
 RELATED_COUNT = 3
+CLOSE_MATCH = 0.80   # a control "has a close match" in a framework when its best match there scores this or more
 MAX_SLUG = 80
 
 # packages/core/src/slug.ts SHORT_SLUGS
@@ -199,7 +200,8 @@ def decode_vector(encoded: str) -> list[float]:
     return [x / norm for x in raw]
 
 
-def related(root: Path, regs: dict[str, dict], slug: str) -> dict[str, list[dict]]:
+def related(root: Path, regs: dict[str, dict], slug: str) -> tuple[dict[str, list[dict]], dict[str, dict[str, float]]]:
+    """Each control's RELATED_COUNT related controls, and its best score in every other regulation."""
     data = json.loads((root / "data" / "related" / "embeddings.json").read_text(encoding="utf-8"))
     vectors = {k: decode_vector(v["v"]) for k, v in data["controls"].items()}
     groups = []
@@ -207,7 +209,7 @@ def related(root: Path, regs: dict[str, dict], slug: str) -> dict[str, list[dict
         controls = [c for f in regs[s]["families"] for c in f["controls"]]
         groups.append((s, controls, [vectors[c["key"]] for c in controls]))
     mine = next(g for g in groups if g[0] == slug)
-    out = {}
+    out, best_scores = {}, {}
     for control, v in zip(mine[1], mine[2]):
         best = []
         for other_slug, controls, vecs in groups:
@@ -221,9 +223,10 @@ def related(root: Path, regs: dict[str, dict], slug: str) -> dict[str, list[dict
             best.append({"regulation": other_slug, "title": regs[other_slug]["title"],
                          "id": controls[at]["id"], "control_title": controls[at]["title"],
                          "url": controls[at]["url"], "score": round(score, 4)})
+        best_scores[control["id"]] = {b["regulation"]: b["score"] for b in best}
         best.sort(key=lambda b: -b["score"])       # stable: ties stay in slug order
         out[control["id"]] = best[:RELATED_COUNT]
-    return out
+    return out, best_scores
 
 
 # --------------------------------------------------------------------------- #
@@ -235,7 +238,7 @@ def build(root: Path, slug: str) -> dict:
     reg = regs[slug]
     text = descriptions(root)
     attrs = load_attributes(root) if slug in ("iso-iec-27001-2022", "iso-iec-27002-2022") else {}
-    rel = related(root, regs, slug)
+    rel, best_scores = related(root, regs, slug)
 
     families = []
     for f in reg["families"]:
@@ -244,6 +247,7 @@ def build(root: Path, slug: str) -> dict:
             number = c["id"][2:] if slug == "iso-iec-27001-2022" and c["id"].startswith("A.") else c["id"]
             c["attributes"] = attrs.get(number) if (slug != "iso-iec-27001-2022" or c["id"].startswith("A.")) else None
             c["related"] = rel[c["id"]]
+            c["best_score_by_regulation"] = best_scores[c["id"]]
         cs = f["controls"]
         families.append({
             "name": f["name"], "slug": f["slug"], "controls": len(cs),
@@ -252,6 +256,18 @@ def build(root: Path, slug: str) -> dict:
 
     controls = [c for f in reg["families"] for c in f["controls"]]
     links = [r for c in controls for r in c["related"]]
+
+    def close_share(cs: list[dict], other: str) -> dict:
+        n = sum(1 for c in cs if c["best_score_by_regulation"][other] >= CLOSE_MATCH)
+        return {"count": n, "of": len(cs), "share": round(n / len(cs), 4)}
+
+    others = sorted({o for c in controls for o in c["best_score_by_regulation"]})
+    close = {
+        "threshold": CLOSE_MATCH,
+        "regulations": {o: regs[o]["title"] for o in others},
+        "by_family": {f["name"]: {o: close_share(f["controls"], o) for o in others} for f in reg["families"]},
+        "all": {o: close_share(controls, o) for o in others},
+    }
     return {
         "regulation": {"slug": slug, "title": reg["title"]},
         "other_regulations": len(regs) - 1,
@@ -268,6 +284,7 @@ def build(root: Path, slug: str) -> dict:
             "related_by_regulation": dict(Counter(r["title"] for r in links).most_common()),
         },
         "families": families,
+        "close_match": close,
         "controls": controls,
     }
 
@@ -287,6 +304,13 @@ def report(stats: dict) -> str:
                  f"{stats['other_regulations']} other regulations, mean cosine {t['related_mean_score']}")
     for title, n in t["related_by_regulation"].items():
         lines.append(f"    {n:>4}  {title}")
+    cm = stats["close_match"]
+    ranked = sorted(cm["all"], key=lambda o: (-cm["all"][o]["share"], o))
+    lines.append(f"  share of controls with a close match (best score >= {cm['threshold']}), by family:")
+    lines.append("    " + " " * 30 + "".join(f"{o[:9]:>10}" for o in ranked))
+    for fam, row in cm["by_family"].items():
+        lines.append(f"    {fam[:30]:<30}" + "".join(f"{row[o]['share']:>10.2f}" for o in ranked))
+    lines.append(f"    {'All controls':<30}" + "".join(f"{cm['all'][o]['share']:>10.2f}" for o in ranked))
     return "\n".join(lines)
 
 

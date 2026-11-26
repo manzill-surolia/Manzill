@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-26T15:06:29.382927+00:00",
-  "feed_hash": "a699ebd8caa7d754",
+  "checked_at": "2026-11-26T15:45:14.790945+00:00",
+  "feed_hash": "a244fc591a14393b",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 800,
+      "ok": 801,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 800,
+      "ok": 801,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 800,
+      "ok": 801,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1050,
+      "ok": 1051,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 742,
+      "ok": 743,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 746,
+      "ok": 747,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-26T15:06:29.383366+00:00",
+      "last_ok": "2026-11-26T15:45:14.791514+00:00",
       "note": "",
-      "ok": 1051,
+      "ok": 1052,
       "streak": 0
     },
     "zee-raj": {
@@ -283,111 +283,111 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-26T15:06:29.382927+00:00",
+  "generated_at": "2026-11-26T15:45:14.790945+00:00",
   "last_snapshot_date": "2026-11-25",
   "lead": {
     "accountability_questions": [
-      "क्या डोलपुर पुलिस ने इस हमले की त्वरित जांच शुरू की है?",
-      "उपखंड कार्यालय को व्यापारियों के घेराव पर कैसे प्रतिक्रिया देनी चाहिए?",
-      "स्थानीय प्रशासन इस स्थिति में व्यापारियों की सुरक्षा कैसे सुनिश्चित करेगा?"
+      "पुलिस आयुक्तालय ने इस घटना में कौन-से अनुशासनात्मक कदम उठाने की योजना बनाई है?",
+      "पुलिस नियंत्रण कक्ष के वाहन के उपयोग के नियमों की पुनः समीक्षा कब होगी?",
+      "जांच के परिणामों को सार्वजनिक करने की समयसीमा क्या है?"
     ],
     "against_state": true,
-    "analysis": "डोलपुर के सैंपऊ कस्बे में दो सगे भाइयों पर हुए हमले के बाद, स्थानीय व्यापारियों ने विरोध स्वरूप अपना बाजार बंद कर दिया और उपखंड कार्यालय तथा पुलिस थाने का घेराव किया। व्यापारियों ने बताया कि उन्होंने सुबह से ही दुकानें बंद रखी हैं और बड़ी संख्या में एकजुट होकर पुलिस थाने के बाहर इकट्ठा हुए। यह कदम व्यापारियों की सुरक्षा मांग और पुलिस की त्वरित कार्रवाई की माँग को दर्शाता है। वर्तमान में स्थिति में तनाव बना हुआ है और पुलिस द्वारा आगे की कार्रवाई का इंतजार है।",
-    "beat": "citizen_demand",
+    "analysis": "एक वायरल वीडियो में पाँच युवाओं को जयपुर पुलिस नियंत्रण कक्ष के वाहन में बीयर पीते और रील बनाते दिखाया गया। पुलिस आयुक्तालय ने पुष्टि की कि एफआईआर दर्ज किया गया है और जांच चल रही है। पुलिस कमिश्नर ने कहा कि आरोपी पहचाने जा चुके हैं और अनुशासनात्मक कार्रवाई की जाएगी। अब तक कोई औपचारिक रिपोर्ट सार्वजनिक नहीं हुई, और जांच के परिणामों की प्रतीक्षा है।",
+    "beat": "police misuse",
     "developments": [
       {
-        "at": "2026-11-26T13:47:32+00:00",
-        "date_label": "26 नवंबर, शाम 7:17 बजे",
-        "key": "350b2be51514",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "व्यापारियों ने सैंपऊ बाजार बंद कर दिया"
+        "at": "2026-11-26T14:23:47+00:00",
+        "date_label": "26 नवंबर, शाम 7:53 बजे",
+        "key": "488af04b2624",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "पुलिस आयुक्तालय ने एफआईआर दर्ज करने और जांच शुरू करने की पुष्टि की"
       },
       {
-        "at": "2026-11-26T13:47:32+00:00",
-        "date_label": "26 नवंबर, शाम 7:17 बजे",
-        "key": "e389f297e8d5",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "व्यापारी उपखंड कार्यालय का घेराव कर रहे हैं"
+        "at": "2026-11-26T14:23:47+00:00",
+        "date_label": "26 नवंबर, शाम 7:53 बजे",
+        "key": "2524c545d838",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "वीडियो में पाँच युवाओं को पुलिस वाहन के अंदर शराब पीते और रील बनाते दिखाया गया"
       },
       {
-        "at": "2026-11-26T13:47:32+00:00",
-        "date_label": "26 नवंबर, शाम 7:17 बजे",
-        "key": "75d3256af4f4",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "व्यापारी पुलिस थाने के बाहर इकट्ठा हुए"
+        "at": "2026-11-26T14:23:47+00:00",
+        "date_label": "26 नवंबर, शाम 7:53 बजे",
+        "key": "094965557940",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "आरोपियों की पहचान कर ली गई और अनुशासनात्मक कार्रवाई पर विचार किया जा रहा है"
       }
     ],
     "general": false,
-    "headline": "डोलपुर में व्यापारियों ने सैंपऊ बाजार बंद कर पुलिस थाने पर घेराव किया",
-    "id": "0ff13fbf68af",
+    "headline": "जयपुर पुलिस वाहन में युवा पार्टी, एफआईआर दर्ज, जांच जारी",
+    "id": "268bb8acc758",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "डोलपुर के सैंपऊ कस्बे में दो सगे भाइयों पर हमला हुआ"
+        "text": "पाँच युवा पुलिस नियंत्रण कक्ष वाहन में बीयर पीते और रील बनाते दिखे"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "व्यापारियों ने सैंपऊ बाजार बंद रखकर विरोध किया"
+        "text": "पुलिस कमिश्नर ने पुष्टि की कि एफआईआर दर्ज किया गया है"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "व्यापारी सुबह से ही अपनी दुकानें बंद रखे हुए हैं"
+        "text": "जांच जारी है और अनुशासनात्मक कार्रवाई की संभावना है"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "व्यापारी बड़ी संख्या में एकजुट होकर पुलिस थाने का घेराव कर रहे हैं"
+        "text": "वीडियो ने सोशल मीडिया पर वायरल हो कर सार्वजनिक प्रतिक्रिया उत्पन्न की"
       }
     ],
-    "newest_evidence_at": "2026-11-26T13:47:32+00:00",
+    "newest_evidence_at": "2026-11-26T14:23:47+00:00",
     "severity": 7,
     "sources": [
       {
-        "outlet": "राजस्थान पत्रिका",
+        "outlet": "टाइम्स ऑफ़ इंडिया",
         "summary": "",
-        "title": "डोलपुर के सैंपऊ कस्बे में दो सगे भाइयों पर हुए हमले के बाद व्यापारियों ने बाजार बंद कर पुलिस थाने का घेराव…",
-        "url": "https://www.patrika.com/dholpur-news/traders-kept-the-saumpau-market-closed-in-protest-against-the-attack-21091386",
-        "when": "26 नवंबर, शाम 7:17 बजे"
+        "title": "वीडियो में पाँच युवाओं को पुलिस वाहन में बीयर पीते दिखाया गया; पुलिस कमिश्नर ने एफआईआर दर्ज और जांच जारी बताई।",
+        "url": "https://timesofindia.indiatimes.com/city/jaipur/jaipur-police-car-turns-party-spot-5-youths-drink-beer-make-reels-inside-pcr-vehicle/articleshow/136195144.cms",
+        "when": "26 नवंबर, शाम 7:53 बजे"
       }
     ],
-    "started_at": "2026-11-26T15:06:29.382927+00:00",
-    "what_next": "आगे की जांच रिपोर्ट और पुलिस की कार्रवाई की तिथियों पर नज़र रखें।",
+    "started_at": "2026-11-26T15:45:14.790945+00:00",
+    "what_next": "जांच के परिणामों की आधिकारिक रिपोर्ट और संभावित अनुशासनात्मक कार्रवाई पर नज़र रखें।",
     "words": [
-      "dholpur",
-      "आक्रोश",
-      "उपखंड",
-      "कस्बे",
-      "कार्यालय",
-      "गुरुवार",
-      "घटना",
-      "घेराव",
-      "दिखा",
-      "दुकान",
-      "परचून",
-      "बंद",
-      "बाजार",
-      "बुधवार",
-      "भाइयों",
-      "रखा",
-      "रात",
-      "वारदात",
-      "विरोध",
-      "व्यापारियों",
-      "सगे",
-      "सुबह",
-      "सैंपऊ",
-      "हमले"
+      "been",
+      "beer",
+      "car",
+      "commissioner",
+      "confirmed",
+      "control",
+      "drink",
+      "drinking",
+      "fir",
+      "gone",
+      "inside",
+      "investigation",
+      "make",
+      "party",
+      "pcr",
+      "police",
+      "reels",
+      "registered",
+      "room",
+      "spot",
+      "turns",
+      "vehicle",
+      "viral",
+      "youths"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-26T15:06:29.382927+00:00",
+    "fetched_at": "2026-11-26T15:45:14.790945+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -404,43 +404,63 @@
   },
   "other_stories": [
     {
-      "outlet": "न्यूज डेस्क, अमर उजाला, उदयपुर",
-      "summary": "उदयपुर के सायरा थाने में एएसआई और चार सिपाहियों को दमन दीव में घूमने का वीडियो सामने आया, जिसके बाद एसपी ने लाइन हाजिर कर दिया।",
-      "title": "राजस्थान: हिस्ट्रीशीटर के साथ दमन दीव में घूम रहे थे पुलिसकर्मी, एएसआई समेत पांच लाइन हाजिर",
-      "url": "https://www.amarujala.com/rajasthan/rajasthan-police-personnel-found-travelling-in-daman-and-diu-with-a-history-sheeter-five-including-an-asi-2026-11-26",
+      "outlet": "",
+      "summary": "राजस्थान की भाजपा सरकार अर्द्धवार्षिक परीक्षा में असफल रही, जिससे आलोचना बढ़ी।",
+      "title": "‘अर्द्धवार्षिक परीक्षा’ में फेल हुई राजस्थान की भाजपा सरकार: जूली",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWnJOWUpIWkE5UHBTQzV3c2h5cXVTRHdUNHJtN3FaM2JKRk1XN3VjREpENkpBQ01qREV0ZmMtZ3p2OUhHUDFnUGdkR0hjWXQ0dzBEOE1FSWxsc1cwM0lxZFMyR0F6Y0RjZmhRTGFxc1B5RlU1V2xqQmU5UVI5eVpPeFNEX1JnYW1hdlR0VDZxaG1nX0xCUzhVUG1ON0FwdHFyN25XZkZ3?oc=5",
       "when": ""
     },
     {
       "outlet": "",
+      "summary": "पंचायत चुनाव में हार के बाद बीजेपी में आंतरिक टकराव और मंत्रिमंडल फेरबदल की चर्चा तेज।",
+      "title": "राजस्थान पंचायत चुनाव में हार के बाद बीजेपी में घमासान, सरकार-संगठन आमने-सामने; मंत्रिमंडल फेरबदल की चर्चा तेज",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQenRmTzZwUXRySWZUNHVyMl9CS2Fwbm9nSHJIRmhxVVNyMjgyVWE2WjVSOHZDVXV4UWNBSi1VN2x0UGsyNWN3RFMyYWU5WjkxaWJEdWJUR0FEenM3R2JIU3BkTmtWbTZrX3R6bU5sa0EzamtMNEg3OGZFOW4wa05kdG5sT3Mtdks3ay1HQjE2OTZjaVBndklScG5FU3FCMkoxY0h6dl9COU1vU1VmZzVOdk9sLUlVdXNxM3RQaVJvY0VSNUZxbGdwaTFFend1RW8?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "भास्कर इंग्लिश",
       "summary": "",
-      "title": "संविधान दिवस पर किसानों, विपक्षी पार्टियों और कार्यकर्ताओं ने भारत भर में प्रदर्शन किए।",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNVWV5THVwWlBkVG1Ed1VMMnQxc3dweHNQaXNvejVudXhBRzd3M00yaEpmOHhVWDNGRTNBTGplYTNsb09IWHdJTm9vcVM2dVlKQ09wUjNyaUxDbTMzLXhuZHV2OTRoS29JLUtRZDdLNEF2TWFPSUVMQ1U3Z1Q5MGs5bDVBU3JzWnJXMzNDdlU0MUxOdVQwYTdtZTVQd3Bpd0JIYW5oRE5qdDlBdzBKUVJHem5Pd0RMR3dTS1V5M2xMVzRhclBwMUxvaE9GNzJQZU40OTZObkRBUEJNN2l6aF9xaGRWUjJOd2NHY2JUNmt0V0pNQkNZZ3VmTE9DZw?oc=5",
+      "title": "पूर्व आईएएस अधिकारी सुभोद अग्रवाल को ₹900 करोड़ के जेजेएम घोटाले में 7 महीने की जेल के बाद जमानत मिली।",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcXI3SnFkNTZlaGRsa0VOZ0VpOHpad1JVN1EtRFVDdVhISVBjY2lBQXRjWXlkTExIRS1iR2NWYmVObFgwLXoxQThJYk1VWm1Yd0EtaEJZdThsMXpOeEczNFIwRXZRYUlJMkJUeHQ3RS1nbUpscURLUlF2S1NiUm5UOHNxSnNlX1M2R3ZUS3RJYnAyMXFJZlJtNjFfRmNETGJEaXg4cmwtWGRURlFLZlJYVURxX29jZ1AzZGQ1MENIbTVaamFJNmNzWNIBzgFBVV95cUxQSkNKYVlVanQwVzdNcDNJUUR0aEJNVUNrMWJPU3NmYnNJS0twd1RNX3duS0N1SDQtUTlza1FMT1ZqTndkZEpsN1ozZFhSczB1VzZLMkxsbS1Sb3ExcGprWDNpYjFZeVFMTEEyVzNuNjBENFBTN1RkMWtvdjVRYnlfVklKaTNzUVFZRjFBVEo5a1JfQjFscWxIeDFzdlEweHZFM1RTa0NMTU1mWjVkZkhiVGpoeFd6Q3FhTmZ5dG5rTnhVa2pBRmUxM1BxOFZsdw?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "इंदौर में नगर निगम की नेता प्रतिपक्ष ने सरकारी कर्मी को थप्पड़ और कांग्रेस पार्षद को लात मारी।",
-      "title": "इंदौर नगर निगम की नेता प्रतिपक्ष ने सरकारी कर्मी को थप्पड़ जड़ा, कांग्रेस पार्षद को लात मारी गई",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOMFFrX21KVk1Wa0NUMzVwU3NtU2NhX3h1N0tnbDJqRThod2xpdElISUVjZG10LTFEUGdzdGwwT255azhFY0lZazNuVElCVk54ZTFGMklqN0lDbUNSUFNpRjBodHRLVVVpY1ZBUzN6X0V5UzJkWjhaTl8xd01saFJ5dldCQUhZbUFTUEFGREk1RktWODVWU01qR0FNMmIzSVRraVZjcXBWdENnVkZ2R1NLSG1LMkdjNzI2bE9tTWFjUU16MldIR3lHRmJHVkkzY295NXlHQkgzZWxabDF4WnlUMmZoQ3JrcVROWnEzemZlUU4zLU43X0FMSkFBaEVkZw?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "जयपुर में जिला प्रमुख के चुनाव की तैयारियां चल रही हैं, कांग्रेस को भीतरघात का डर है।",
+      "title": "जयपुर में जिला प्रमुख का चुनाव कल: बहुमत के बावजूद कांग्रेस को भीतरघात-क्रॉस वोटिंग का डर; पिछले चुनाव में...",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWTFjTTU3aUZBWkFTZ3RNNmNRc3NVY3FJUjNjRHBPd0tJVEtxOHNxbzdmVS1SbnVYNEZtV0FWaGZUUXFTaURzTlhzQVYtelpSbEdseGxfOGVwU2JXWktkSmpzNlgxZkNvYzNGaGItMXJndUhTNnFwQnptVzlMaFhHR01xRU5sSVFmVzAyNks4OEkzN1A5a09aWkpUZjl3TTNUeWZ3YXYtRjFwMUVGYjNaS1RrQjluTXpCZDBHdjJUQjBRVzRQV2130gHMAUFVX3lxTE95WERGWWhYYldsOWtNV0ZadFBGQ2RVOC15TFphNEk5aG5QeFVWU1ZPYkw2TE5nTl9qR2ZHc01aVTZPTzRiZ0lJWVdPQzJRWGFkdnQtRnltNHBhZ0hTSDFfY0h1bG1YVDVTNkthazdlcUYyMmROY3JXcThvbVRkVURSWFZIUEUzeHBpSFZpU2RlRFBRUnRLbXhIWkxXSVBSSnBnY3p6WlprQmUzNGZrMVY0eFBNTXZMQ0R2V0I4RXR3WF9hRE92eF9tOXQ4RQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "ईटीवी भारत",
-      "summary": "",
-      "title": "जैपुर पुलिस ने एक ओडिशा के व्यक्ति को गिरफ्तार किया, जिसमें 400 करोड़ रुपये के ई-स्क्रिप स्कैम में 80 करोड़…",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOZ05qcllxdlJfV2xMd1I3aWxlQ3REaHFTQVpkNlJfdFcwaTFGMVhNZjQxZFZYdTRpMkxVdlpGS29TM09Va0twRjZWS3JOdVN3WEtvSzZLWnhNc1Q2UTF4NmhqekRGWXQxdERoVEJJM0RoMTJiN2dRMkhJVVdWcFlmTkx3Y01BQkRXNkpHelhBWS1iUFpOX1VoUnZGZ2ZvaHdocHg3Yy1oT2ZXb3UwQTlVejVZVWI3UHphZ2hUTmNvXy1LVU1WMEExT1d1ZlJOdEtWYjk1X183Ml9ZRU9YTGdOYWV1Und4VEl1UFVkRUVNazRDdG1C0gH6AUFVX3lxTE5mNmFMWEZSQ3haWGlwTW9fMHM3eTdyaFhxd3gxWVBDMFlmSmEwREZmWXF2bzAtNUVacXpzU2ZobF92NjdVTmlSYy1lbkJ2SF90OHRDWUtMY1k4V25pWUpkVTZEaUlZcURZRHBlSG9Bem41dUlsTkpIdW42aU5fM09oX1kwaGptcXEzSnBPSEI0T1RlcW9ubVp5M2FDbWdlcUFtOEtSRzFOV3RZN2t3MmNuYkUwSUpJZFBKT0tVNHNiY29lelc0Ync1dEFNOG81WEppclR6ak9WdlE5clNZbWxScmhIakVuZXBWcl85SmZrSUJNRzE5R1otR0E?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "न्यूज डेस्क, अमर उजाला, दौसा",
-      "summary": "भीलवाड़ा में एक फैक्ट्री टैंक में जहरीली गैस के कारण दो सगे भाइयों की मौत, जिसमें बड़ा भाई छोटे भाई को बचाने उतरा।",
-      "title": "राजस्थान: छोटे भाई को बचाने टैंक में उतरा बड़ा भाई, जहरीली गैस से दोनों की मौत; परिवार पर टूटा दुखों का पहाड़",
-      "url": "https://www.amarujala.com/rajasthan/dausa/tank-safai-me-jahrili-gas-se-do-bhaiyon-ki-maut-rampura-dausa-news-c-1-1-noi1437-4972376-2026-11-26",
+      "outlet": "दैनिक भास्कर",
+      "summary": "हवामहल-जोन के पुराने ऑफिस में लगी आग में दस्तावेज़ जल गए, जिससे प्रशासनिक नुकसान हुआ।",
+      "title": "जयपुर निगम के हवामहल-जोन के पुराने ऑफिस में लगी आग: 6 अलमारियों में रखे डॉक्यूमेंट जले; पूर्व पार्षद और विध...",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSno3NVh3RF8xOHhFc1VueDcyOGxKY1czUW5GUEsyWUtQTjQtemVTb1Z2UzZNb3c4NF9rMWNaME5EU0tTWFZiMmJGX2ZDRllEZ09BY19WUXhya0VOTTBsaGY4XzVvM0RYRElGcWRCaVJDVjRTekI3eDBJek90WmZ6aVhjLW9CRFNWTGtZYVlTTmVOeXg3NEU2a1UwQTYzNU9LOWRsb3BYVnFrTS1TTm1pN0dJdDFDTnU1Y29GRTlic2dzeExFWmxJUWt30gHPAUFVX3lxTFBvQ2hhcWRYSGtJMWh4a2tWcnpMMVhWMWFUWWVRRHJjSjNHY0xZemNWUm9XZXFzcWJfWnhOUkRlV3NvbEp0NkR1blllLWN2OWxnSUZqWDVEckdIb2FPNjlCZlpkMXhRVWp0LTU4anM5aktVSlVEUmozaHlvSG5WY2Q2VUZRVVdYQ04tQ2V2NTBUZFc1OW44cl9EU1Z0MDk3S1MwcExyN1hTNTJSNXlzTE5UamI1M0ZJUnNZTWhiTnVTUTI2OUU0RXRzLXhjLTlENA?oc=5",
       "when": ""
     }
   ],
   "render_version": "7",
   "run_log": [
+    {
+      "at": "2026-11-26T15:45:14.790945+00:00",
+      "calls": 3,
+      "lead": "जयपुर पुलिस वाहन में युवा पार्टी, एफआईआर दर्ज, जांच जारी",
+      "lead_id": "268bb8acc758",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 136,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.6,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "Jaipur police car turns party spot: 5 youths drink beer, make reels inside PCR vehicle"
+      ]
+    },
     {
       "at": "2026-11-26T15:06:29.382927+00:00",
       "calls": 3,
@@ -1556,26 +1576,6 @@
       "tried": [
         "फसल बीमा कंपनियों की धोखाधड़ी, किसानों का नुकसान दिखाया कम: फर्जी फोटाे लगाए, क्लेम भुगतान…"
       ]
-    },
-    {
-      "at": "2026-11-18T14:31:59.841416+00:00",
-      "calls": 3,
-      "lead": "राजस्थान हाईकोर्ट में एसीबी जांच की मंजूरी को चुनौती, बिना सुनवाई के प्रक्रिया पर सवाल",
-      "lead_id": "eeffac72f3e7",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [],
-      "seconds": 118,
-      "trend": {
-        "ai": true,
-        "code": false,
-        "final": true,
-        "hours_led": 0.6,
-        "why": "AI said trending; code disagrees (only English reports to compare; activity says not trending) but the story is young"
-      },
-      "tried": [
-        "Shikhar Agrawal moves Rajasthan High Court against ACB probe approval"
-      ]
     }
   ],
   "schema": 1,
@@ -1591,6 +1591,7 @@
     "01c58751e50c": "2026-11-26T15:06:29.382927+00:00",
     "01cb2d5f4b52": "2026-11-26T15:06:29.382927+00:00",
     "01e2a7fdd584": "2026-11-20T13:34:38.964957+00:00",
+    "0210f3899127": "2026-11-26T15:45:14.790945+00:00",
     "021cbc4095cb": "2026-11-21T02:48:59.941039+00:00",
     "021d759359f7": "2026-11-25T12:43:59.498648+00:00",
     "022937c55473": "2026-11-21T17:26:04.213548+00:00",
@@ -1686,6 +1687,7 @@
     "097a858c5a2c": "2026-11-25T12:43:59.498648+00:00",
     "09a38c7ab5d1": "2026-11-19T21:27:18.405017+00:00",
     "09c31d0e0197": "2026-11-22T15:39:22.020770+00:00",
+    "09d2c96de313": "2026-11-26T15:45:14.790945+00:00",
     "09fc508621a9": "2026-11-22T19:31:06.448463+00:00",
     "0a021cad1305": "2026-11-21T17:26:04.213548+00:00",
     "0a0eeadeec8b": "2026-11-25T12:43:59.498648+00:00",
@@ -1859,6 +1861,7 @@
     "19a92006b453": "2026-11-20T03:07:02.068808+00:00",
     "19b933a2f6a4": "2026-11-25T12:43:59.498648+00:00",
     "19e314d68059": "2026-11-23T00:47:58.506807+00:00",
+    "19ed81c0429b": "2026-11-26T15:45:14.790945+00:00",
     "19f8f73b4965": "2026-11-25T12:43:59.498648+00:00",
     "19f9c4045765": "2026-11-24T17:35:04.610697+00:00",
     "1a0201e3645f": "2026-11-26T15:06:29.382927+00:00",
@@ -1877,6 +1880,7 @@
     "1b17ff91b20e": "2026-11-24T07:05:34.027514+00:00",
     "1b1dc217979b": "2026-11-26T15:06:29.382927+00:00",
     "1b3320bb3eaa": "2026-11-22T19:31:06.448463+00:00",
+    "1b6e2b698fa5": "2026-11-26T15:45:14.790945+00:00",
     "1b8aa268b6f8": "2026-11-25T12:43:59.498648+00:00",
     "1bc29b4e56a3": "2026-11-21T11:44:36.005111+00:00",
     "1bc955effe4f": "2026-11-21T17:26:04.213548+00:00",
@@ -2112,6 +2116,7 @@
     "2e73b58242e9": "2026-11-23T08:57:56.677775+00:00",
     "2e74ed3fddbe": "2026-11-25T13:28:26.942213+00:00",
     "2e76f6e61b13": "2026-11-26T15:06:29.382927+00:00",
+    "2e8ac43949b9": "2026-11-26T15:45:14.790945+00:00",
     "2e94f989e672": "2026-11-19T21:27:18.405017+00:00",
     "2e9d7c28b7df": "2026-11-20T13:34:38.964957+00:00",
     "2e9ef7e9f00a": "2026-11-19T21:27:18.405017+00:00",
@@ -2185,6 +2190,7 @@
     "3498ebd7a0d3": "2026-11-25T02:20:59.519725+00:00",
     "34bad4d15c1b": "2026-11-20T11:27:18.834878+00:00",
     "34d957337004": "2026-11-24T05:57:56.360226+00:00",
+    "34e24db6e005": "2026-11-26T15:45:14.790945+00:00",
     "34e665d0d908": "2026-11-21T19:46:22.544653+00:00",
     "34efa730c227": "2026-11-22T19:31:06.448463+00:00",
     "3508a97930c4": "2026-11-23T22:54:19.897663+00:00",
@@ -2548,6 +2554,7 @@
     "517bdb935425": "2026-11-22T00:39:48.672281+00:00",
     "518792729ddb": "2026-11-24T17:35:04.610697+00:00",
     "519e28c91ac8": "2026-11-20T13:34:38.964957+00:00",
+    "51a8df4787a0": "2026-11-26T15:45:14.790945+00:00",
     "51ac5bf07c65": "2026-11-22T00:39:48.672281+00:00",
     "51ae3199725e": "2026-11-25T12:43:59.498648+00:00",
     "51bbcdc92e05": "2026-11-26T05:26:42.025353+00:00",
@@ -2870,6 +2877,7 @@
     "6c32ec9484ca": "2026-11-22T07:27:53.582781+00:00",
     "6c4a1c5415f8": "2026-11-23T21:16:02.101347+00:00",
     "6c66ab1f1a2e": "2026-11-21T23:09:15.942159+00:00",
+    "6c7fb233388c": "2026-11-26T15:45:14.790945+00:00",
     "6caa960d9312": "2026-11-22T19:31:06.448463+00:00",
     "6cb8a890f82d": "2026-11-21T17:26:04.213548+00:00",
     "6cc25fa64b29": "2026-11-24T17:35:04.610697+00:00",
@@ -3244,6 +3252,7 @@
     "88c27b0e329c": "2026-11-25T22:28:08.404175+00:00",
     "88d40237865a": "2026-11-20T13:34:38.964957+00:00",
     "88dc09ac9f8e": "2026-11-20T11:27:18.834878+00:00",
+    "88ec3b6f0a34": "2026-11-26T15:45:14.790945+00:00",
     "891a5b1a2ee0": "2026-11-26T15:06:29.382927+00:00",
     "8943ea8933ef": "2026-11-25T12:43:59.498648+00:00",
     "89663443f564": "2026-11-26T15:06:29.382927+00:00",
@@ -3409,6 +3418,7 @@
     "94bc5b231f87": "2026-11-25T02:20:59.519725+00:00",
     "94c1d9180dcf": "2026-11-20T11:27:18.834878+00:00",
     "94d17aae0bc1": "2026-11-20T20:05:44.022797+00:00",
+    "94df2647f61f": "2026-11-26T15:45:14.790945+00:00",
     "94f005996980": "2026-11-19T21:27:18.405017+00:00",
     "94fa275e609b": "2026-11-21T11:44:36.005111+00:00",
     "9500da372cf8": "2026-11-20T03:07:02.068808+00:00",
@@ -3572,6 +3582,7 @@
     "a092b4d9b454": "2026-11-23T08:57:56.677775+00:00",
     "a098022c8d30": "2026-11-22T15:39:22.020770+00:00",
     "a0af076f8685": "2026-11-20T11:27:18.834878+00:00",
+    "a0b407700c53": "2026-11-26T15:45:14.790945+00:00",
     "a0da7d5a15d1": "2026-11-19T21:27:18.405017+00:00",
     "a0eb7593f993": "2026-11-26T15:06:29.382927+00:00",
     "a0fdfc071ee6": "2026-11-23T01:57:33.592177+00:00",
@@ -4029,6 +4040,7 @@
     "c222990026a4": "2026-11-26T15:06:29.382927+00:00",
     "c22780867971": "2026-11-26T05:26:42.025353+00:00",
     "c242b8947d70": "2026-11-20T20:05:44.022797+00:00",
+    "c2579cead02b": "2026-11-26T15:45:14.790945+00:00",
     "c2723194a992": "2026-11-25T12:43:59.498648+00:00",
     "c27b5cb71a9f": "2026-11-25T13:28:26.942213+00:00",
     "c283d530300b": "2026-11-21T17:26:04.213548+00:00",
@@ -4285,6 +4297,7 @@
     "d7a184f08f95": "2026-11-25T13:28:26.942213+00:00",
     "d7abbb3450db": "2026-11-20T13:34:38.964957+00:00",
     "d7b0d5e0d7a3": "2026-11-21T17:26:04.213548+00:00",
+    "d7d15ba649b9": "2026-11-26T15:45:14.790945+00:00",
     "d7d19a7c8126": "2026-11-25T12:43:59.498648+00:00",
     "d7f8233fc548": "2026-11-21T11:44:36.005111+00:00",
     "d81db3e24eca": "2026-11-19T21:27:18.405017+00:00",
@@ -4350,6 +4363,7 @@
     "dbf5287e0ac8": "2026-11-24T05:57:56.360226+00:00",
     "dbf5378b7439": "2026-11-24T17:35:04.610697+00:00",
     "dc0e573055ed": "2026-11-25T12:43:59.498648+00:00",
+    "dc397df1f7eb": "2026-11-26T15:45:14.790945+00:00",
     "dc60ebaa50a1": "2026-11-20T03:07:02.068808+00:00",
     "dc7333cbeaa3": "2026-11-25T12:43:59.498648+00:00",
     "dc86c88d5510": "2026-11-22T03:09:24.220040+00:00",
@@ -4379,6 +4393,7 @@
     "de1cf2c5fde7": "2026-11-20T11:27:18.834878+00:00",
     "de98288cbba7": "2026-11-25T12:43:59.498648+00:00",
     "de9decab52ec": "2026-11-20T11:27:18.834878+00:00",
+    "debc0b896f24": "2026-11-26T15:45:14.790945+00:00",
     "deda13cd07fc": "2026-11-25T12:43:59.498648+00:00",
     "dee639622a20": "2026-11-22T15:39:22.020770+00:00",
     "defa01afa728": "2026-11-20T11:27:18.834878+00:00",
@@ -4688,6 +4703,7 @@
     "f6384c6e05b6": "2026-11-25T03:09:42.373331+00:00",
     "f646ee9c2b61": "2026-11-23T08:57:56.677775+00:00",
     "f65efe15cc23": "2026-11-22T19:31:06.448463+00:00",
+    "f66d80e0390b": "2026-11-26T15:45:14.790945+00:00",
     "f6793fe5ad79": "2026-11-24T07:05:34.027514+00:00",
     "f67a8b0831fb": "2026-11-24T05:57:56.360226+00:00",
     "f67e17be5d75": "2026-11-23T08:57:56.677775+00:00",
@@ -4778,6 +4794,7 @@
     "fddb6b34edee": "2026-11-26T04:58:49.542029+00:00",
     "fde4c341ea38": "2026-11-22T15:39:22.020770+00:00",
     "fdeadd6a2fa2": "2026-11-23T21:16:02.101347+00:00",
+    "fdf7d93aa331": "2026-11-26T15:45:14.790945+00:00",
     "fe078354ff5d": "2026-11-23T08:57:56.677775+00:00",
     "fe22ece96d9f": "2026-11-22T03:09:24.220040+00:00",
     "fe3055b7bf12": "2026-11-25T13:28:26.942213+00:00",
@@ -4805,6 +4822,64 @@
     "ffcf04c413e2": "2026-11-24T05:57:56.360226+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "citizen_demand",
+      "developments": [
+        {
+          "at": "2026-11-26T13:47:32+00:00",
+          "date_label": "26 नवंबर, शाम 7:17 बजे",
+          "key": "350b2be51514",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "व्यापारियों ने सैंपऊ बाजार बंद कर दिया"
+        },
+        {
+          "at": "2026-11-26T13:47:32+00:00",
+          "date_label": "26 नवंबर, शाम 7:17 बजे",
+          "key": "e389f297e8d5",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "व्यापारी उपखंड कार्यालय का घेराव कर रहे हैं"
+        },
+        {
+          "at": "2026-11-26T13:47:32+00:00",
+          "date_label": "26 नवंबर, शाम 7:17 बजे",
+          "key": "75d3256af4f4",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "व्यापारी पुलिस थाने के बाहर इकट्ठा हुए"
+        }
+      ],
+      "headline": "डोलपुर में व्यापारियों ने सैंपऊ बाजार बंद कर पुलिस थाने पर घेराव किया",
+      "id": "0ff13fbf68af",
+      "led_from": "2026-11-26T15:06:29.382927+00:00",
+      "led_to": "2026-11-26T15:45:14.790945+00:00",
+      "severity": 7,
+      "words": [
+        "dholpur",
+        "आक्रोश",
+        "उपखंड",
+        "कस्बे",
+        "कार्यालय",
+        "गुरुवार",
+        "घटना",
+        "घेराव",
+        "दिखा",
+        "दुकान",
+        "परचून",
+        "बंद",
+        "बाजार",
+        "बुधवार",
+        "भाइयों",
+        "रखा",
+        "रात",
+        "वारदात",
+        "विरोध",
+        "व्यापारियों",
+        "सगे",
+        "सुबह",
+        "सैंपऊ",
+        "हमले"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -4943,29 +5018,6 @@
     {
       "against_state": true,
       "beat": "police misconduct",
-      "developments": [
-        {
-          "at": "2026-11-25T14:21:12+00:00",
-          "date_label": "25 नवंबर, शाम 7:51 बजे",
-          "key": "23db1d70d9aa",
-          "source_hi": "",
-          "text": "जनता ने सोशल मीडिया और सार्वजनिक मंचों पर पुलिस के अनुचित व्यवहार के उदाहरण साझा किए।"
-        },
-        {
-          "at": "2026-11-25T14:21:12+00:00",
-          "date_label": "25 नवंबर, शाम 7:51 बजे",
-          "key": "3e76cb214ab7",
-          "source_hi": "",
-          "text": "जेडीए ने इस मुद्दे पर प्रारम्भिक जांच की घोषणा की, परंतु स्पष्ट कार्रवाई अभी बाकी है।"
-        },
-        {
-          "at": "2026-11-25T14:21:12+00:00",
-          "date_label": "25 नवंबर, शाम 7:51 बजे",
-          "key": "dba959380fda",
-          "source_hi": "",
-          "text": "भाजपा सरकार पर पिछले महीनों में कई बार पुलिस की लापरवाही के आरोप लगे थे, जो इस नई सार्वजनिक आलोचना में जुड़ते हैं।"
-        }
-      ],
       "headline": "राजस्थान में भाजपा सरकार पर जनता का आईना: पुलिस के कार्य‑प्रणाली पर सवाल",
       "id": "6db12fdac8d4",
       "led_from": "2026-11-25T22:28:08.404175+00:00",
@@ -6205,15 +6257,6 @@
       "led_from": "2026-10-28T21:01:11.350919+00:00",
       "led_to": "2026-10-29T00:52:13.369993+00:00",
       "severity": 8
-    },
-    {
-      "against_state": true,
-      "beat": "minister protest",
-      "headline": "राजस्थान के मंत्री पर ग्रामीणों का गुस्सा, चुनावी प्रचार में घेराव की घटना",
-      "id": "c7709addde6b",
-      "led_from": "2026-10-28T19:51:35.373766+00:00",
-      "led_to": "2026-10-28T21:01:11.350919+00:00",
-      "severity": 7
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-11-30T00:04:35.805780+00:00",
-  "feed_hash": "31d3791052f1b629",
+  "checked_at": "2026-11-30T00:44:50.155202+00:00",
+  "feed_hash": "a0664864dacc4208",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 766,
+      "ok": 767,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 820,
+      "ok": 821,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 820,
+      "ok": 821,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1070,
+      "ok": 1071,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 820,
+      "ok": 821,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1070,
+      "ok": 1071,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 766,
+      "ok": 767,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 762,
+      "ok": 763,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 766,
+      "ok": 767,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-11-30T00:04:35.806170+00:00",
+      "last_ok": "2026-11-30T00:44:50.155734+00:00",
       "note": "",
-      "ok": 1071,
+      "ok": 1072,
       "streak": 0
     },
     "zee-raj": {
@@ -283,193 +283,93 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-11-30T00:04:35.805780+00:00",
+  "generated_at": "2026-11-30T00:44:50.155202+00:00",
   "last_snapshot_date": "2026-11-29",
   "lead": {
     "accountability_questions": [
-      "क्या स्वास्थ्य विभाग ने एसएमएस अस्पताल की इस त्रुटि पर औपचारिक जांच शुरू की है?",
-      "क्या अस्पताल के प्रबंधन को रिकॉर्ड में मृत घोषित करने की प्रक्रिया की जिम्मेदारी से जवाबदेह ठहराया जाएगा?",
-      "क्या जन‑आधार से हटाए गए नाम की पुनःस्थापना के लिए स्पष्ट समय‑सीमा निर्धारित की जाएगी?"
+      "राज्य सरकार के कौन से विभाग ने ग्रीन फील्ड एक्सप्रेस‑वे के लिए अतिरिक्त वित्तीय मंजूरी दी?",
+      "जिला प्रशासन ने किसानों द्वारा उठाए गए भूमि अधिग्रहण की अनियमितताओं की जाँच कैसे की?",
+      "नगर निगम को इस परियोजना के पर्यावरणीय प्रभाव मूल्यांकन में क्या भूमिका निभानी चाहिए?"
     ],
     "against_state": true,
-    "analysis": "जैपुर के एसएमएस ट्रॉमा सेंटर में एक युवक की उंगली की चोट के इलाज के दौरान अस्पताल ने गलती से उसे मृत घोषित कर दिया और डेथ सर्टिफिकेट जारी किया। इस त्रुटि के कारण युवक को 24‑25 दिन तक अपने अस्तित्व को साबित करने के लिए संघर्ष करना पड़ा। अस्पताल ने रिकॉर्ड में मृत व्यक्ति का नाम जन‑आधार से काट दिया, जिससे पहचान और वैध दस्तावेज़ों में बाधा आई। कई मीडिया रिपोर्टों ने इस लापरवाही को उजागर किया, लेकिन अब तक अस्पताल या स्वास्थ्य विभाग से औपचारिक जवाब नहीं मिला, रिपोर्ट के मुताबिक। मामला वर्तमान में न्यायिक या प्रशासनिक जाँच के चरण में फँसा है, जहाँ अस्पताल की जवाबदेही और रिकॉर्ड सुधार की प्रक्रिया स्पष्ट नहीं है।",
-    "beat": "negligence",
+    "analysis": "दैनिक भास्कर के 30 नवंबर 2026 के लेख के अनुसार, जयपुर कूच कल में ग्रीन फील्ड एक्सप्रेस‑वे के विरोध में किसानों ने बड़े पैमाने पर प्रदर्शन किया, लेकिन राज्य सरकार ने परियोजना को आगे बढ़ाने का इरादा दोहराया। किसानों ने भूमि अधिग्रहण, पर्यावरणीय प्रभाव और फसल नुकसान की चिंता जताई, जबकि सरकार ने आर्थिक विकास और कनेक्टिविटी के पक्ष में तर्क दिया। अब तक कोई स्पष्ट समाधान नहीं निकला, और दोनों पक्षों के बीच संवाद ठहर गया है। इस मुद्दे पर नगर निगम, ज़िला प्रशासन और राजमार्ग विभाग की जवाबदेही पर सवाल उठ रहे हैं।",
+    "beat": "project opposition",
     "developments": [
       {
-        "at": "2026-11-29T17:44:00+00:00",
-        "date_label": "29 नवंबर, रात 11:14 बजे",
-        "key": "ab38e6302d4d",
-        "source_hi": "जागरण",
-        "text": "अस्पताल ने मृत घोषित कर डेथ सर्टिफिकेट जारी किया, जबकि युवक जीवित था।"
+        "at": "2026-11-30T00:00:00+00:00",
+        "date_label": "30 नवंबर, सुबह 5:30 बजे",
+        "key": "acc285db18ab",
+        "source_hi": "दैनिक भास्कर",
+        "text": "राज्य ने एक्सप्रेस‑वे के लिए अतिरिक्त वित्तीय मंजूरी जारी की"
       },
       {
-        "at": "2026-11-29T17:20:44+00:00",
-        "date_label": "29 नवंबर, रात 10:50 बजे",
-        "key": "f46ccff90974",
-        "source_hi": "",
-        "text": "अस्पताल या स्वास्थ्य विभाग से आधिकारिक स्पष्टीकरण या सुधारात्मक कदम नहीं आए हैं।"
+        "at": "2026-11-30T00:00:00+00:00",
+        "date_label": "30 नवंबर, सुबह 5:30 बजे",
+        "key": "c2be3cd94abf",
+        "source_hi": "दैनिक भास्कर",
+        "text": "किसानों ने भूमि अधिग्रहण के दस्तावेज़ों में अनियमितताएँ उजागर कीं"
       },
       {
-        "at": "2026-11-29T14:40:00+00:00",
-        "date_label": "29 नवंबर, शाम 8:10 बजे",
-        "key": "d4fb28d6e5b2",
-        "source_hi": "आर्यावर्त",
-        "text": "उंगली की चोट के इलाज के लिए युवक ने एसएमएस ट्रॉमा सेंटर में प्रवेश किया।"
-      },
-      {
-        "at": "2026-11-29T07:03:14+00:00",
-        "date_label": "29 नवंबर, दोपहर 12:33 बजे",
-        "key": "4b4414b8008d",
-        "source_hi": "",
-        "text": "युवक 25 दिन से अपने अधिकारों की पुनःस्थापना के लिए संघर्ष कर रहा है।"
-      },
-      {
-        "at": "2026-11-29T06:23:05+00:00",
-        "date_label": "29 नवंबर, सुबह 11:53 बजे",
-        "key": "70efabf4fbb2",
-        "source_hi": "",
-        "text": "युवक ने जन‑आधार से नाम हटाए जाने के बाद अपने अस्तित्व को साबित करने के लिए विभिन्न दस्तावेज़ों की मांग की।"
+        "at": "2026-11-30T00:00:00+00:00",
+        "date_label": "30 नवंबर, सुबह 5:30 बजे",
+        "key": "c2f2e11ec94c",
+        "source_hi": "दैनिक भास्कर",
+        "text": "परियोजना को राज्य की आर्थिक योजना में प्रमुख इन्फ्रास्ट्रक्चर प्रोजेक्ट के रूप में सूचीबद्ध किया गया है"
       }
     ],
     "general": false,
-    "headline": "एसएमएस अस्पताल की लापरवाही से जिंदा युवक को मृत घोषित, अब रिकॉर्ड सुधार की मांग",
-    "id": "eed3b0cb29af",
+    "headline": "राज्य ने किसान विरोध के बावजूद ग्रीन फील्ड एक्सप्रेस‑वे का निर्माण जारी रखने का आदेश दिया",
+    "id": "d1faeeee0d7a",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "एसएमएस अस्पताल ने युवक को मृत घोषित कर डेथ सर्टिफिकेट जारी किया।"
+        "text": "किसानों ने ग्रीन फील्ड एक्सप्रेस‑वे के विरोध में जयपुर कूच कल में प्रदर्शन किया"
       },
       {
         "evidence_ids": [
-          4,
-          5,
-          7
+          0
         ],
-        "text": "युवक को 24‑25 दिन तक खुद को जिंदा साबित करने में कठिनाई हुई।"
+        "text": "राज्य सरकार ने परियोजना को जारी रखने का इरादा दोहराया"
       },
       {
         "evidence_ids": [
-          6
+          0
         ],
-        "text": "मृत घोषित व्यक्ति का नाम जन‑आधार से हटाया गया।"
+        "text": "किसानों ने भूमि अधिग्रहण और पर्यावरणीय प्रभाव की चिंता जताई"
       },
       {
         "evidence_ids": [
-          1,
-          2,
-          3,
-          8,
-          9
+          0
         ],
-        "text": "कई मीडिया ने अस्पताल की लापरवाही को उजागर किया।"
+        "text": "विरोध के बावजूद कोई ठोस समाधान या पुनर्विचार नहीं हुआ"
       }
     ],
-    "newest_evidence_at": "2026-11-29T17:44:00+00:00",
+    "newest_evidence_at": "2026-11-30T00:00:00+00:00",
     "severity": 7,
     "sources": [
       {
-        "outlet": "जागरण",
+        "outlet": "दैनिक भास्कर",
         "summary": "",
-        "title": "राजस्थान: अंगुली की चोट का इलाज कराने गए युवक को अस्पताल ने थमाया डेथ सर्टिफिकेट, अब खुद को जिंदा साबित करने की गुहार",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPLXo1MmQ2SVRRTWhveUZpRFJPWEdKSG9VYTRGWkE5VGxOVjVrc3M0SW0xaDA2RHJDSVpjMm1RQXRLR2h5UXUxekFNWDZ5MVBmMGlORlR4Wk53S0hjd2E0eUV0aERSbzVfczdQaEtVUUtnTWRCTTNWSE1wSFRjSTJHUmhjMTVvZjVSdmFUYWZ2MGotcTV6SElzSVdUcXQ5LTF1cXB0RGxrMWVYTEVqdmlINHJ0ZVRhVUk?oc=5",
-        "when": "29 नवंबर, रात 11:14 बजे"
-      },
-      {
-        "outlet": "आर्यावर्त",
-        "summary": "",
-        "title": "जयपुर : गजब लापरवाही! जिंदा युवक को थमा दिया डेथ सर्टिफिकेट",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVXU1dFlsa3Y4TFQ3anNqZVhRaFlWdnFsR3hOZl9BbnhRSTNjaTZuZkwyZmp0ZVlDWGlmSzRGLUQyVUJHSmtYUFpTNkJibEt1eEtyTWFycHdqcEVXbmdrQUNRZWFOZkJmekVpLV9fVjIzRnhta0RiN282UUVoMGx6a1B3UE4?oc=5",
-        "when": "29 नवंबर, शाम 8:10 बजे"
-      },
-      {
-        "outlet": "न्यूज़18 हिंदी",
-        "summary": "",
-        "title": "उंगली में चोट लगी, अस्पताल के रिकॉर्ड में मौत दर्ज, एसएमएस अस्पताल की लापरवाही से 25 दिन से भटक रहा युवक",
-        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaVZzczdjRmgtdllvYUM5emhSZ3VMcVZMcThmY09OOVcwOE5Qb1F6YmhOUWNGOHNlTnlBQ0Z2a0otT3JRS3BtUW4wWE10cHNIcmNkcjNyZkVTU3dUWGxqZUZrRXFMMGRXMlJ5Z0wzMlc3Wm5WdGRGQU4zb2taUGxlQ2I0Yk5xSWpib19fZmxMSE5aRmdTR3AwVWtmS0s1Mi1OZkRNQ0lhZVlDejRJbEpveDQ0S1otM3R1QTJYTlNtQU5BTjJ6Qkx3U25B0gHPAUFVX3lxTE1vOHlEa3NfbEFQSDBGQkZTTE5taWlsUlQzMUJ3UDNpNTl4ZnU2VS1wdzNoSHNJY2l5WFZwM3I2TVZnVUZtMkM0ZGVhQ2hrUkhYaDlhQmczWTFuOHBTWVViRjZIc0lJaTUySms5TFFCLUdfSGtqLVVUaUJCajNtS1VhaXZMX1BWQlZwZE5ZYWt0ZVR6b0NIWmhZSUxISmVXTWxJWF9YaFpGNjJzSEZkbFhzWFdVLVlkZjZyRlZBRkYwU0NpRE5wTFNSU2RVQmE5MA?oc=5",
-        "when": "29 नवंबर, शाम 7:12 बजे"
-      },
-      {
-        "outlet": "आज तक",
-        "summary": "",
-        "title": "उंगली का इलाज कराने गया था शख्स, अस्पताल के रिकॉर्ड में बता दिया कि मौत हो चुकी, 25 दिन से लगा रहा चक्कर",
-        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZkNxTEhNaU1jLW1yM0FmY0xQWWprYnpyTHVzckRRUmFid1czblZwcHlVZXBybEJmNjZYM1JhbEpRWTB0YmgxUGVjSTBYQ0R1bWlwdkZ5Tzl1cUJOeFE2d3BiV1VQNjBLeG9Kcm96ZmpMZ0lBNlZ2SFFiUGFhMHRfbUJ5aHBuOXY5YkJ2NjBaTW5ZbVFtZ0VHU1JFLVYzTUlJR1p3MFYxWndLbE04YmQzaWh2eU01eG5xOHVLYTlLTUZVakFoY192QXgxWmJ0dzFDdHfSAdIBQVVfeXFMT2ZDcUxITWlNYy1tcjNBZmNMUFlqa2J6ckx1c3JEUVJhYndXM25WcHB5VWVwcmxCZjY2WDNSYWxKUVkwdGJoMVBlY0kwWENEdW1pcHZGeU85dXFCTnhRNndwYldVUDYwS3hvSnJvemZqTGdJQTZWdkhRYlBhYTB0X21CeWhwbjl2OWJCdjYwWk1uWW1RbWdFR1NSRS1WM01JSUdadzBWMVp3S2xNOGJkM2lodnlNNXhucTh1S2E5S01GVWpBaGNfdkF4MVpidHcxQ3R3?oc=5",
-        "when": "29 नवंबर, दोपहर 2:43 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "राजस्थान : रिकॉर्ड में मृत व्यक्ति 25 दिन से खुद को जिंदा साबित करने के लिए काट रहा चक्कर",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVGtJY2d3Q21falBVNHpQeTd3THVjYUtUSkpaWFR3V1B0RHBMYllOa1NHamxZQTZNNzBUSnBvMGNxcWY1c1l0Y3dWWVdVamJabzl2YXJjUFcyLUk3TXR0Y1F0cGxUelFpcFItVmlKal90QWVzMlVNMnJYbVlNOXA4Qm1MVVltZThiYmZFNlJGNnk1b3UxX2dPQWR1T3A2Yng2MFBhRkRGMnRPSDFLeHJhOVVvdE5MMUx5UlZHcDljaTBKZ9IBxwFBVV95cUxPUVFxY3gyeThWMHV3MTF4LUM0M3M3M2p5VGp3cl9ZUGNDSjlWRXRMRWp1aHBXWk1YSWFZSFlWQjZrVHVOZUM1djQ0dkRaZWpUVVhKT2hGUVNpMTVaZ25HOVBZYWlYazZpcXk1ck15WGtqWGFOQ1FVUk9ENUtsbXQ0VG9EYktKYUM4RXVkR1dWMjM2cDg0OUhmR2JmMDVSNWJxUUR1M3ZwSWN2ejZybGlaMVBPWlA0cndsYmxqbXBXNW42NEZwUTNj?oc=5",
-        "when": "29 नवंबर, दोपहर 12:33 बजे"
+        "title": "ग्रीन फील्ड एक्सप्रेस‑वे के विरोध में किसानों का जयपुर कूच कल",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNelFWUHhOdW02SmotRXNUTFptTV9jLUhBUHpjU3VPNkRTaGR4YmhwbkJ1ODlIaVJmU0VpTndZdU10WVhZVkVnQ2Y5MGwzLXlMeTRMOUxXNUY0bUI0VUZuOVktbVowOUloS0NaNEdFSUZPbThub0JCQlBhZkpnakFjbXprWmdmYmRXUGVxamplUGRvVUtieXk5a2tNemhHd3ZtbXNVeVkzbHpEXzR2LThjRHBDcF9KamZLRHpsd2FCMGVTbWdXTlNybHQ2VUZMRW1Fbl81VjZLZVpUWFl5UlhNUGo2NTBsSklNWFHSAe8BQVVfeXFMUFg1UHBSLXNFZEZKalRzeUZEaXNmN05BWTFiUXJQbHpJaHNhNERDUFZERmtlWW9weXdZT3U5NjNaZERRSmI4VjF1U19GYnFUc096RG10aUlHZ1Q2RDJUQXJ6X0x3Q084b1lxdzMyTmo3WEZQX0xYWmpZSllSaVUxR1JjQVRlQ0JoVkl0UnlLbnB4WXlIZ3lFUUFUX0tmS2hlRjV1ekhqMVcwQjZXd1dzdXE0VVFoa1RaRmFiam9wSDFaYjV4NG1maW1jSVJ1clc0M1hhSTIxc1pWdXEtNEVfM0pJOXgzcm9YaVNNLUc0Tkk?oc=5",
+        "when": "30 नवंबर, सुबह 5:30 बजे"
       }
     ],
-    "started_at": "2026-11-30T00:04:35.805780+00:00",
-    "what_next": "अगले दो हफ्तों में स्वास्थ्य विभाग की जाँच रिपोर्ट और अस्पताल द्वारा सुधारात्मक कार्रवाई की घोषणा पर नज़र रखें।",
+    "started_at": "2026-11-30T00:44:50.155202+00:00",
+    "what_next": "आगे की सुनवाई और संभावित पुनःमूल्यांकन पर नज़र रखने के लिए राज्य सरकार की अगली बैठक की तिथि देखनी होगी।",
     "words": [
-      "alive",
-      "centre",
-      "dead",
-      "declares",
-      "fights",
-      "hospital",
-      "man",
-      "negligence",
-      "prove",
-      "sms",
-      "trauma",
-      "अंगुली",
-      "अस्पताल",
-      "आधार",
-      "इलाज",
-      "उंगली",
-      "एसएमएस",
-      "कराने",
-      "काट",
-      "काटा",
-      "किसी",
-      "खुद",
-      "गजब",
-      "गुहार",
-      "घोषित",
-      "चक्कर",
-      "चुकी",
-      "चोट",
-      "जारी",
-      "जिंदा",
-      "जुटा",
-      "ट्रॉमा",
-      "ट्रोमा",
-      "डेथ",
-      "थमा",
-      "थमाया",
-      "दर्ज",
-      "दिखाने",
-      "दिन",
-      "दिनेश",
-      "नाम",
-      "प्रमाण",
-      "बड़ी",
-      "बता",
-      "भटक",
-      "मृत",
-      "मृत्यु",
-      "मौत",
-      "युवक",
-      "रिकॉर्ड",
-      "लगा",
-      "लगी",
-      "लापरवाही",
-      "व्यक्ति",
-      "शख्स",
-      "सर्टिफिकेट",
-      "साबित",
-      "सेंटर"
+      "एक्सप्रेस",
+      "किसानों",
+      "कूच",
+      "ग्रीन",
+      "फील्ड",
+      "विरोध"
     ]
   },
   "models": {
-    "fetched_at": "2026-11-30T00:04:35.805780+00:00",
+    "fetched_at": "2026-11-30T00:44:50.155202+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -488,13 +388,68 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "जयपुर में 2 लाख से कम में 101 सेकंड हैंड कारें",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFAzdDRCOEp1UEZKTW10MUo3QTZtRENnZ0VMRDlpcmJ2WktkVGY3djdyVUxqYk9QbkU3WkhXTlN2UzV4dUdWWVBKNlRlWU1GLUhKQXFibFltbmlidFhlYzZuaXp4NW90cHNUNEZpRXFTaEw5dw?oc=5",
+      "title": "जयपुर में 8 लाख से कम में 335 सेकंड हैंड कारें",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1iTWRrN0VWQjFua0JvOWE3QlhtTHREdExFNEswVGVrVnF6SjhzcTg5Q2FOeUk4cWNIZ3VFVl9sZ3FqSkFVMHI4aHNsQlpiUUJmQ3ZTWjNVLUFsekhEVmdQNzZqZmhoU1BRRmxrTzN3UUlmZw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "गजब लापरवाही! जिंदा युवक को थमा दिया डेथ सर्टिफिकेट",
+      "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQSGJncWFZR0tNS2hOaGQ3WjRPNWxoZUNCbmVnRXk0eVE3ODFmMGtINHBHWExMWVZseVk0RlRINkxuT09OV0EweXhPOFZaRUtxQWlvTng2R2M0UHlyUWtGTnMydXNKM3NtMEpockgtOGgwWVlVQkdnRUI4YjNvQmNhMUNLZ1ZLaDlWSzFaRkhyRXlTaVN2NWtLSG5wZWNiT2RFSjg3R1FLZEowQkhxTWlQZTlMdDl3Nm4wUWxISnM3cXVKZV8zcjFINU1sMFVjZmJRa1ZFTFhhTV9xVHJrcHZSY0U5a01MRUZPRHRiWnNia1dxVkxjTzQ2dGcwa0UwX3BBaWtDN3M1SmNNemxxSGY4RzliQlE3djFHelpla0J5cXJXTC1kZjdheHVHeGFBV1Y2TEh3OGF5eXdDd21UdnlqTVFn?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "",
+      "title": "दैनिक भास्कर ने बताया कि जयपुर में राज्य के 26% यूपीआई लेन‑देन होते हैं, जिससे यह 11वां स्थान पर है।",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOT3NnMFRhaklfZzRyTjJ3Slh0bmpxN0h0OTEwS3JYRDhSUHcxTG5ZZ1lZbGk5Y1V4WUZhWnRzZVVOekdsSGsydTNXQl9TeC1XNWppVjFHU0xUaUxKS0NMNWRVRVB6b2VMTVl5NnVQNUhpa1E1RThjdGVfUFB1cUdGTG11dlpLWS1DZ2RMMTkwRG9xaDc0STZYTUhBbGlrR0lBX19OT2pDV0NvQVdU0gGyAUFVX3lxTE1ONUlvczM5OGFhXzdlSmRDdlliMDFEcGxHWTNTdVJDY2hCV1A5ZldZSjM3ZDhjYzQzMWpHaXlBUGdWVG1JRVJPSFUybTRFY09OdnRUamVENWhsSXFkeVd3ZXNkdFplblpNdVFKRF92MFdweC1Rb1hZdEZ5bDM3XzFwaGp5eThRX0dIbG95ZUEtSU5iMUc1OEY0d2NSTFk4Ml96UnkwemxIRGdZUElzeE9UMnc?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने रिपोर्ट किया कि एयर ट्रैफिक जाम के कारण एक अंतरराष्ट्रीय फ्लाइट को जयपुर में डायवर्ट किया गया।",
+      "title": "एयर ट्रैफिक कंजेशन के चलते ढाका‑दिल्ली फ्लाइट जयपुर डायवर्ट",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQU0xhVHc2amxXVXhYQUR1ai1RVWFpNDJaT3RhM0tQZnA3YnBOal9IWEdXcWNua0lkbGhFeUNPMFdFSkY4R1hZSkFaRE5hcDhQcU8tQUw4S3M3Uk1Ra3VVRnVQY2FLenJoTWZJME5GOGMzcGFha2hwd1hGUTJiVmRnc21Yc2haOFRKRzFPUlFiX1pYUTdIVlROQjBFbjA2eWpqYTBJOEc3OUU5Z2VIUGpDZThwSnd5QmNhVlljUWEtV0M5ZnhacXA0VWlrVU82bmFIblRjMdIB2gFBVV95cUxQWllSbjloa2N3RVRHWjNRTEpidU8ybXZrb011YkFub2RMc0FES0huRGFEY1NHOHBybzFfRkJzTnlvbFZ1ZFZQVzV1OGcxT2NkcjFlV0QwZ0RVTUo2R3FlOWpiVG1kOWJrWlBhazdBSXFJNHRpTkFYdkZ5Wll6OF9EOHRETDd6TXdkY2NCcTZENHhqNEYzbjUwb3o0X2QycmZ1eEQ0cEZHa1ZlRnU2SDYyTWlJeHVmbTVXSWd2dmFsSXEzMi0zVjlwT2t0dk42QmgtQlRNMWNhMnl1dw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने बताया कि पर्यटन सीजन में जयपुर एयरपोर्ट पर यात्रियों की संख्या में उल्लेखनीय वृद्धि हुई।",
+      "title": "पर्यटन सीजन; जयपुर एयरपोर्ट पर 1 माह में 70 हजार यात्री बढ़े",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOQ1BKVHluWnRFMDBWbFFWcTFGYXQwWmpwR1RlQVZJWUdFc240NVR0QTRDUTFoZGh0Y2dJU1pseFVSaUFTRUlXV2R0d1UwSlVBclJXcVM4R0V5SEo4eE5KZ1NWVTFVSHhRQ3ZJb1l2bzJwdW5wLWZpRTRjWjVyLUdyVkZ6SkJoNWRaTVNEYlNrQndWQzN6Y09ObUdWN1g4X3dndXM4ZEZRRGhjYWpEdWhJa0w2Z0wtbHZ4NlYwUUduY2RFSWg1OG11Qy1tSTRORXlnZHJQYWNQOXZvYm5FYnVNMHNNUldVWW5QbFVjT9IB8gFBVV95cUxNQTNFajBuYU5uWF9pbXN4eWdnWEVLUlZCRFJCakFjeFZYbUJBVVotUnVHV3pvZVl5MC16N0htc1F1VWU0Zl9fcklSWGYwRlUzZkVicFN4dFZpaFNmaFRsd0oyV2ZlWk95cU9td0ZhM2hmY3BpNFAzLUtoVGRQOXJ5TFFNOTQyWkdxVm5FelVJUlIwekJxbHdQNzhPUjZDMzdGd2JRTDh3cmJEWVRiRld6emI3b0FjR28xSDhsTDRMT0w1RHNEWmNkaUNkT1BxS3lHVmV3Rkw1Ql9kT1V5X2pOS0thd0ZHYU5CaFNSZEVNem1qQQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने बताया कि भाजयुमो राष्ट्रीय अध्यक्ष ने जयपुर में खेल और युवा नेतृत्व पर चर्चा की।",
+      "title": "भाजयुमो राष्ट्रीय अध्यक्ष का जयपुर दौरा; खेल, युवा नेतृत्व और संगठन पर मंथन",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNNVVwRm9Mby0yTVFwSmM3VEdzQ084NFI3b3hlcWZYRmJSOUdtOTVlX3VCX0pyNDZGNWtOQk05WVBfTTlxM21jdW1uRVJuM1FxN3hQendMUGxDUzF1V2NGcU5HekZUZXl3LVBsQ2N0N19wOElhZV9udUI5czh0WGkzQjBpbU8yTVhwY0ZZMzdvdHREcjBXb0k3UFZuX1NGR0x4T2JTOTVtT2ZMU281M2ZiVHdiVEhUak5mRFJxUERGb1RxMU1ZeDVkeWtuOGkxTzFNZ09TZlJjX256ZW1qWm5wbnhtWFlhYTJtVXkzM3JFenjSAfYBQVVfeXFMTW1jUG1obXBHeEpDVkh5RkFNMmVnSlRMZnN1ZzBLOEZEenZ0YzRoSEszWlFnZ0ZMYVhYR0V5WkxTSXo4THdsN1JRQmlvWFJic2M5dmtFcERYMWhpWW9tcFFFS2Q3bk80bzljeVgweGxJSTF2aWkxVHNZeUU1cS04NkJhY3FEaTE4elJCeHZKWGl3MU5iZm1nbkYzRVptUnliY1pjdWZLeGxSQVBnMGktalJuVEotTUxwV2NnOXJSOXpqeFBZRkF4c1N5cVhMZXZaMXlVTjJhYWVyWEF5aS1CREdvdEQzakFkaHl3Nzk0UUtETVc2TV9R?oc=5",
       "when": ""
     }
   ],
   "render_version": "7",
   "run_log": [
+    {
+      "at": "2026-11-30T00:44:50.155202+00:00",
+      "calls": 3,
+      "lead": "राज्य ने किसान विरोध के बावजूद ग्रीन फील्ड एक्सप्रेस‑वे का निर्माण जारी रखने का आदेश दिया",
+      "lead_id": "d1faeeee0d7a",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 99,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.7,
+        "why": "AI and code agree (1 new report(s) re-tell what is already published (novelty 0.23))"
+      },
+      "tried": [
+        "ग्रीन फील्ड एक्सप्रेस-वे के विरोध में किसानों का जयपुर कूच कल"
+      ]
+    },
     {
       "at": "2026-11-30T00:04:35.805780+00:00",
       "calls": 6,
@@ -1647,24 +1602,6 @@
         "why": "no AI verdict — code check: no new reports since the page last published"
       },
       "tried": []
-    },
-    {
-      "at": "2026-11-21T19:46:22.544653+00:00",
-      "calls": 2,
-      "lead": "राज्य सरकार ने एसीबी जांच रोकने के लिए सुप्रीम कोर्ट में कैविएट दाखिल कर चुनौती दी",
-      "lead_id": "341cf8cfae17",
-      "outcome": "kept",
-      "reason": "the running story is no longer trending, and nothing else against the state qualified",
-      "rejections": [],
-      "seconds": 15,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 17.0,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": []
     }
   ],
   "schema": 1,
@@ -1843,6 +1780,7 @@
     "0f456e3569f4": "2026-11-23T11:14:42.387675+00:00",
     "0f86c5782cf3": "2026-11-27T18:54:16.096174+00:00",
     "0f926a4bc07e": "2026-11-24T05:57:56.360226+00:00",
+    "0fa9f3cbaf0e": "2026-11-30T00:44:50.155202+00:00",
     "0fb1fe36f43d": "2026-11-28T18:53:18.782069+00:00",
     "0fc191815f63": "2026-11-26T04:58:49.542029+00:00",
     "0fd1b1ddd9ca": "2026-11-23T01:57:33.592177+00:00",
@@ -1968,6 +1906,7 @@
     "195078600f1f": "2026-11-23T11:14:42.387675+00:00",
     "19558e437580": "2026-11-23T21:16:02.101347+00:00",
     "195623d6812f": "2026-11-29T09:24:17.318575+00:00",
+    "1970726b6eef": "2026-11-30T00:44:50.155202+00:00",
     "197dc8a3e745": "2026-11-23T21:16:02.101347+00:00",
     "197fdff81964": "2026-11-25T13:28:26.942213+00:00",
     "1983b7a80c71": "2026-11-26T23:47:57.703424+00:00",
@@ -2068,6 +2007,7 @@
     "210a5459fef0": "2026-11-27T10:06:56.326329+00:00",
     "210d981b4aea": "2026-11-24T19:05:02.268954+00:00",
     "211c9b412b3e": "2026-11-25T22:28:08.404175+00:00",
+    "21211af32edb": "2026-11-30T00:44:50.155202+00:00",
     "212144274c76": "2026-11-23T11:14:42.387675+00:00",
     "214a8b895ebb": "2026-11-24T05:57:56.360226+00:00",
     "2150299149e1": "2026-11-24T19:05:02.268954+00:00",
@@ -2176,6 +2116,7 @@
     "28e921658d40": "2026-11-27T10:06:56.326329+00:00",
     "2986188eb735": "2026-11-24T05:57:56.360226+00:00",
     "298b4988396e": "2026-11-24T17:35:04.610697+00:00",
+    "2999e9c7bb37": "2026-11-30T00:44:50.155202+00:00",
     "29ac54a4858e": "2026-11-28T18:53:18.782069+00:00",
     "29f744fbe23e": "2026-11-24T05:57:56.360226+00:00",
     "29f88f295d44": "2026-11-26T04:58:49.542029+00:00",
@@ -2303,6 +2244,7 @@
     "343d34bed588": "2026-11-27T10:06:56.326329+00:00",
     "3458e50da406": "2026-11-30T00:04:35.805780+00:00",
     "3459d09fccc1": "2026-11-26T04:58:49.542029+00:00",
+    "347c78274661": "2026-11-30T00:44:50.155202+00:00",
     "3486e653986b": "2026-11-28T10:17:43.725080+00:00",
     "3487b9ca879b": "2026-11-27T18:54:16.096174+00:00",
     "34984842ee9b": "2026-11-27T08:17:47.957592+00:00",
@@ -2346,6 +2288,7 @@
     "3742c1a05475": "2026-11-24T17:35:04.610697+00:00",
     "375ae13ce31b": "2026-11-29T17:44:46.320740+00:00",
     "375c1cd83268": "2026-11-25T13:28:26.942213+00:00",
+    "37759406b0f8": "2026-11-30T00:44:50.155202+00:00",
     "37911e3076fe": "2026-11-28T19:07:03.108610+00:00",
     "3795131edf48": "2026-11-27T19:38:31.021909+00:00",
     "37a7ace52dfd": "2026-11-25T22:28:08.404175+00:00",
@@ -2790,6 +2733,7 @@
     "5cdd32b669b5": "2026-11-28T18:53:18.782069+00:00",
     "5cfa2f3a2862": "2026-11-26T23:47:57.703424+00:00",
     "5cfc5c363488": "2026-11-26T23:47:57.703424+00:00",
+    "5d187cb3a2f8": "2026-11-30T00:44:50.155202+00:00",
     "5d34b469e901": "2026-11-28T10:51:20.115837+00:00",
     "5d44d1c9dc61": "2026-11-23T21:16:02.101347+00:00",
     "5d7a4cfe88ea": "2026-11-25T12:43:59.498648+00:00",
@@ -2803,6 +2747,7 @@
     "5e4161b1bc08": "2026-11-27T10:06:56.326329+00:00",
     "5e491f04ad21": "2026-11-25T12:43:59.498648+00:00",
     "5e65f8edaebb": "2026-11-23T21:16:02.101347+00:00",
+    "5e6b6ea93d8e": "2026-11-30T00:44:50.155202+00:00",
     "5e6cd6e8378a": "2026-11-29T08:41:08.023023+00:00",
     "5e830265df0f": "2026-11-23T11:14:42.387675+00:00",
     "5ea6ca04264e": "2026-11-28T01:55:56.885755+00:00",
@@ -2860,6 +2805,7 @@
     "62ea18a1ad36": "2026-11-27T18:54:16.096174+00:00",
     "63268e05e5b6": "2026-11-26T04:58:49.542029+00:00",
     "633144a9d5f9": "2026-11-25T22:28:08.404175+00:00",
+    "6398ed6a0768": "2026-11-30T00:44:50.155202+00:00",
     "63ad4b00c64f": "2026-11-28T18:53:18.782069+00:00",
     "63d2073761ae": "2026-11-24T05:57:56.360226+00:00",
     "63d98f335678": "2026-11-25T12:43:59.498648+00:00",
@@ -2873,6 +2819,7 @@
     "64440cf583fd": "2026-11-25T02:20:59.519725+00:00",
     "644f25fc1a8e": "2026-11-24T07:05:34.027514+00:00",
     "6464a2b21afb": "2026-11-23T00:47:58.506807+00:00",
+    "6464eec75416": "2026-11-30T00:44:50.155202+00:00",
     "64a7adff3944": "2026-11-27T18:54:16.096174+00:00",
     "64a7b02d77e7": "2026-11-28T02:09:42.446727+00:00",
     "64b9484b0767": "2026-11-25T12:43:59.498648+00:00",
@@ -2900,6 +2847,7 @@
     "662b6dbe3de8": "2026-11-26T04:58:49.542029+00:00",
     "664a8e435719": "2026-11-27T18:54:16.096174+00:00",
     "66555ab6bd6f": "2026-11-24T05:57:56.360226+00:00",
+    "665dc082c1c0": "2026-11-30T00:44:50.155202+00:00",
     "666cff47fb20": "2026-11-28T01:55:56.885755+00:00",
     "6685e6e1341a": "2026-11-25T02:20:59.519725+00:00",
     "6688d12bf8ce": "2026-11-26T15:06:29.382927+00:00",
@@ -2975,6 +2923,7 @@
     "6c15290a5498": "2026-11-29T17:44:46.320740+00:00",
     "6c19dde96725": "2026-11-28T18:53:18.782069+00:00",
     "6c266903ee10": "2026-11-24T17:35:04.610697+00:00",
+    "6c370e08cb0c": "2026-11-30T00:44:50.155202+00:00",
     "6c37f2fcae99": "2026-11-28T18:53:18.782069+00:00",
     "6c4a1c5415f8": "2026-11-23T21:16:02.101347+00:00",
     "6c7fb233388c": "2026-11-26T15:45:14.790945+00:00",
@@ -2994,6 +2943,7 @@
     "6da43fd1a843": "2026-11-24T07:05:34.027514+00:00",
     "6db3328935ef": "2026-11-25T22:28:08.404175+00:00",
     "6dc0e2065c0d": "2026-11-26T15:06:29.382927+00:00",
+    "6de9a4701153": "2026-11-30T00:44:50.155202+00:00",
     "6df82229d918": "2026-11-26T23:47:57.703424+00:00",
     "6dfb4d3dad3e": "2026-11-26T15:06:29.382927+00:00",
     "6e06ed326959": "2026-11-29T00:49:29.390744+00:00",
@@ -3109,6 +3059,7 @@
     "76f2a020d27a": "2026-11-26T15:06:29.382927+00:00",
     "770bfcb7f5a6": "2026-11-29T08:41:08.023023+00:00",
     "7712e4e77735": "2026-11-29T17:44:46.320740+00:00",
+    "771aa96c5bff": "2026-11-30T00:44:50.155202+00:00",
     "771c33aa3bca": "2026-11-28T10:17:43.725080+00:00",
     "77201e70a29f": "2026-11-27T18:54:16.096174+00:00",
     "7735919d6cf5": "2026-11-26T23:47:57.703424+00:00",
@@ -3181,6 +3132,7 @@
     "7c01bf767186": "2026-11-23T22:54:19.897663+00:00",
     "7c257c40b0fc": "2026-11-25T12:43:59.498648+00:00",
     "7c3060afbb89": "2026-11-27T18:54:16.096174+00:00",
+    "7c3eb5293226": "2026-11-30T00:44:50.155202+00:00",
     "7c3fb35b644c": "2026-11-27T08:17:47.957592+00:00",
     "7c6a3b8a7789": "2026-11-26T15:06:29.382927+00:00",
     "7c783eedbd9d": "2026-11-27T18:54:16.096174+00:00",
@@ -3770,6 +3722,7 @@
     "aa8ab905965b": "2026-11-23T21:16:02.101347+00:00",
     "aa8f73d6e6c0": "2026-11-28T18:53:18.782069+00:00",
     "aa8f92aea29f": "2026-11-24T05:57:56.360226+00:00",
+    "aa9138ecd1b7": "2026-11-30T00:44:50.155202+00:00",
     "aa9296e68925": "2026-11-28T10:51:20.115837+00:00",
     "aaa9fc81d521": "2026-11-27T08:17:47.957592+00:00",
     "ab0ef1c7e40b": "2026-11-23T11:14:42.387675+00:00",
@@ -3909,6 +3862,7 @@
     "b5e7e2c2d130": "2026-11-27T18:54:16.096174+00:00",
     "b5f997ac170d": "2026-11-28T01:55:56.885755+00:00",
     "b612278cfb81": "2026-11-24T19:05:02.268954+00:00",
+    "b61402ed3c56": "2026-11-30T00:44:50.155202+00:00",
     "b6145ffc0555": "2026-11-25T12:43:59.498648+00:00",
     "b6343c1da6c4": "2026-11-23T08:57:56.677775+00:00",
     "b63b84274479": "2026-11-26T15:06:29.382927+00:00",
@@ -4125,6 +4079,7 @@
     "c756f049f311": "2026-11-26T05:26:42.025353+00:00",
     "c7577f65ec78": "2026-11-26T23:47:57.703424+00:00",
     "c7611ef057bf": "2026-11-24T17:35:04.610697+00:00",
+    "c77095767eac": "2026-11-30T00:44:50.155202+00:00",
     "c79f06809b74": "2026-11-25T02:20:59.519725+00:00",
     "c7a55e4ac5cd": "2026-11-23T22:54:19.897663+00:00",
     "c7b1d77a9178": "2026-11-24T19:05:02.268954+00:00",
@@ -4276,6 +4231,7 @@
     "d360c1788cee": "2026-11-23T00:47:58.506807+00:00",
     "d3768ac92ea6": "2026-11-26T15:06:29.382927+00:00",
     "d39db98daf87": "2026-11-27T18:54:16.096174+00:00",
+    "d3d4ff46a5a0": "2026-11-30T00:44:50.155202+00:00",
     "d3d851934eb6": "2026-11-28T10:17:43.725080+00:00",
     "d3dad510e791": "2026-11-24T05:57:56.360226+00:00",
     "d3f1adef9b08": "2026-11-24T05:57:56.360226+00:00",
@@ -4354,6 +4310,7 @@
     "dad6e4dd549d": "2026-11-28T10:51:20.115837+00:00",
     "dafdabfd688b": "2026-11-23T21:16:02.101347+00:00",
     "db05b6e9ff70": "2026-11-26T15:06:29.382927+00:00",
+    "db14fb8a7057": "2026-11-30T00:44:50.155202+00:00",
     "db1d6eee9642": "2026-11-27T19:38:31.021909+00:00",
     "db443ea8b6d7": "2026-11-23T08:57:56.677775+00:00",
     "db450e8d0af8": "2026-11-26T23:47:57.703424+00:00",
@@ -4378,6 +4335,7 @@
     "dc7333cbeaa3": "2026-11-25T12:43:59.498648+00:00",
     "dc9fe6293240": "2026-11-23T08:57:56.677775+00:00",
     "dca57f8fe827": "2026-11-26T04:58:49.542029+00:00",
+    "dccb1d0805e7": "2026-11-30T00:44:50.155202+00:00",
     "dcd87f3a6795": "2026-11-24T19:05:02.268954+00:00",
     "dd07e56400e0": "2026-11-30T00:04:35.805780+00:00",
     "dd28e4e9c80c": "2026-11-26T15:06:29.382927+00:00",
@@ -4410,6 +4368,7 @@
     "df97f2b952e7": "2026-11-26T15:06:29.382927+00:00",
     "df9bf2b985de": "2026-11-24T17:35:04.610697+00:00",
     "df9fc94810e8": "2026-11-27T10:06:56.326329+00:00",
+    "dfa1544822fd": "2026-11-30T00:44:50.155202+00:00",
     "dfa9046644de": "2026-11-24T05:57:56.360226+00:00",
     "dfad8768fd95": "2026-11-23T00:47:58.506807+00:00",
     "dfb1b4f0f60c": "2026-11-27T08:17:47.957592+00:00",
@@ -4507,6 +4466,9 @@
     "e846f5652cdf": "2026-11-27T08:17:47.957592+00:00",
     "e85575187d62": "2026-11-24T17:35:04.610697+00:00",
     "e876dbd24216": "2026-11-27T18:54:16.096174+00:00",
+    "e8af24ebffee": "2026-11-30T00:44:50.155202+00:00",
+    "e8ee9543df29": "2026-11-30T00:44:50.155202+00:00",
+    "e919c6d6772c": "2026-11-30T00:44:50.155202+00:00",
     "e93de5661735": "2026-11-25T12:43:59.498648+00:00",
     "e949c6f2faa8": "2026-11-27T08:17:47.957592+00:00",
     "e951c3aff186": "2026-11-26T15:06:29.382927+00:00",
@@ -4546,11 +4508,13 @@
     "eb7daaa5fe3a": "2026-11-23T21:16:02.101347+00:00",
     "eb94117c4f9f": "2026-11-25T22:28:08.404175+00:00",
     "eb9454ba0f4d": "2026-11-24T17:35:04.610697+00:00",
+    "eb97149c79e3": "2026-11-30T00:44:50.155202+00:00",
     "eba37aaec983": "2026-11-23T21:16:02.101347+00:00",
     "eba5ad53824d": "2026-11-28T10:17:43.725080+00:00",
     "ebd609c622ce": "2026-11-29T08:41:08.023023+00:00",
     "ebe8b38230f0": "2026-11-27T18:54:16.096174+00:00",
     "ebfbaaef3797": "2026-11-27T10:06:56.326329+00:00",
+    "ec1f43774def": "2026-11-30T00:44:50.155202+00:00",
     "ec27f60c3a8d": "2026-11-29T08:41:08.023023+00:00",
     "ec29d283e7b4": "2026-11-24T07:05:34.027514+00:00",
     "ec3bcffc7582": "2026-11-25T22:28:08.404175+00:00",
@@ -4565,6 +4529,7 @@
     "ec944a2e18b3": "2026-11-29T17:44:46.320740+00:00",
     "ec9e10b0ec52": "2026-11-23T21:16:02.101347+00:00",
     "ecd1cb8d34bd": "2026-11-25T12:43:59.498648+00:00",
+    "ecf4ed3a83f9": "2026-11-30T00:44:50.155202+00:00",
     "ecfb9fa5b580": "2026-11-27T08:17:47.957592+00:00",
     "ed169b12c310": "2026-11-24T05:57:56.360226+00:00",
     "ed259d49a2c3": "2026-11-23T21:16:02.101347+00:00",
@@ -4713,6 +4678,7 @@
     "f6a2b0f16959": "2026-11-27T08:17:47.957592+00:00",
     "f6a909ab56de": "2026-11-28T10:51:20.115837+00:00",
     "f6ae3cead6a1": "2026-11-29T08:41:08.023023+00:00",
+    "f6cc9c7ea48a": "2026-11-30T00:44:50.155202+00:00",
     "f6d1283a88e1": "2026-11-27T18:54:16.096174+00:00",
     "f6da82049308": "2026-11-29T08:41:08.023023+00:00",
     "f6dae5aa154e": "2026-11-26T15:06:29.382927+00:00",
@@ -4751,6 +4717,7 @@
     "fa3ef93917c1": "2026-11-29T17:44:46.320740+00:00",
     "fa5483aa8825": "2026-11-26T23:47:57.703424+00:00",
     "fa5df2f27a93": "2026-11-28T18:53:18.782069+00:00",
+    "fa678549b298": "2026-11-30T00:44:50.155202+00:00",
     "fa7cea3b23b5": "2026-11-26T04:58:49.542029+00:00",
     "fa82d9be093e": "2026-11-28T18:53:18.782069+00:00",
     "fa8a119c5132": "2026-11-23T21:16:02.101347+00:00",
@@ -4815,6 +4782,112 @@
     "ffcf04c413e2": "2026-11-24T05:57:56.360226+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "negligence",
+      "developments": [
+        {
+          "at": "2026-11-29T17:44:00+00:00",
+          "date_label": "29 नवंबर, रात 11:14 बजे",
+          "key": "ab38e6302d4d",
+          "source_hi": "जागरण",
+          "text": "अस्पताल ने मृत घोषित कर डेथ सर्टिफिकेट जारी किया, जबकि युवक जीवित था।"
+        },
+        {
+          "at": "2026-11-29T17:20:44+00:00",
+          "date_label": "29 नवंबर, रात 10:50 बजे",
+          "key": "f46ccff90974",
+          "source_hi": "",
+          "text": "अस्पताल या स्वास्थ्य विभाग से आधिकारिक स्पष्टीकरण या सुधारात्मक कदम नहीं आए हैं।"
+        },
+        {
+          "at": "2026-11-29T14:40:00+00:00",
+          "date_label": "29 नवंबर, शाम 8:10 बजे",
+          "key": "d4fb28d6e5b2",
+          "source_hi": "आर्यावर्त",
+          "text": "उंगली की चोट के इलाज के लिए युवक ने एसएमएस ट्रॉमा सेंटर में प्रवेश किया।"
+        },
+        {
+          "at": "2026-11-29T07:03:14+00:00",
+          "date_label": "29 नवंबर, दोपहर 12:33 बजे",
+          "key": "4b4414b8008d",
+          "source_hi": "",
+          "text": "युवक 25 दिन से अपने अधिकारों की पुनःस्थापना के लिए संघर्ष कर रहा है।"
+        },
+        {
+          "at": "2026-11-29T06:23:05+00:00",
+          "date_label": "29 नवंबर, सुबह 11:53 बजे",
+          "key": "70efabf4fbb2",
+          "source_hi": "",
+          "text": "युवक ने जन‑आधार से नाम हटाए जाने के बाद अपने अस्तित्व को साबित करने के लिए विभिन्न दस्तावेज़ों की मांग की।"
+        }
+      ],
+      "headline": "एसएमएस अस्पताल की लापरवाही से जिंदा युवक को मृत घोषित, अब रिकॉर्ड सुधार की मांग",
+      "id": "eed3b0cb29af",
+      "led_from": "2026-11-30T00:04:35.805780+00:00",
+      "led_to": "2026-11-30T00:44:50.155202+00:00",
+      "severity": 7,
+      "words": [
+        "alive",
+        "centre",
+        "dead",
+        "declares",
+        "fights",
+        "hospital",
+        "man",
+        "negligence",
+        "prove",
+        "sms",
+        "trauma",
+        "अंगुली",
+        "अस्पताल",
+        "आधार",
+        "इलाज",
+        "उंगली",
+        "एसएमएस",
+        "कराने",
+        "काट",
+        "काटा",
+        "किसी",
+        "खुद",
+        "गजब",
+        "गुहार",
+        "घोषित",
+        "चक्कर",
+        "चुकी",
+        "चोट",
+        "जारी",
+        "जिंदा",
+        "जुटा",
+        "ट्रॉमा",
+        "ट्रोमा",
+        "डेथ",
+        "थमा",
+        "थमाया",
+        "दर्ज",
+        "दिखाने",
+        "दिन",
+        "दिनेश",
+        "नाम",
+        "प्रमाण",
+        "बड़ी",
+        "बता",
+        "भटक",
+        "मृत",
+        "मृत्यु",
+        "मौत",
+        "युवक",
+        "रिकॉर्ड",
+        "लगा",
+        "लगी",
+        "लापरवाही",
+        "व्यक्ति",
+        "शख्स",
+        "सर्टिफिकेट",
+        "साबित",
+        "सेंटर"
+      ]
+    },
     {
       "against_state": true,
       "beat": "state_excess",
@@ -4965,22 +5038,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-11-28T10:15:53+00:00",
-          "date_label": "28 नवंबर, दोपहर 3:45 बजे",
-          "key": "49fc95ebc654",
-          "source_hi": "पत्रिका",
-          "text": "लोकायुक्त ने प्रधान को थाने में ही धराया और 50 हजार की राशि वापस लेने का आदेश दिया"
-        },
-        {
-          "at": "2026-11-28T10:15:53+00:00",
-          "date_label": "28 नवंबर, दोपहर 3:45 बजे",
-          "key": "9a61cdf6cfef",
-          "source_hi": "पत्रिका",
-          "text": "प्रधान पर 1 लाख की रिश्वत की मांग का आरोप पहले ही सामने आया था"
-        }
-      ],
       "headline": "छिंदवाड़ा में लोकायुक्त के छापे में 1 लाख की रिश्वत मांगने वाले प्रधान पर 50 हजार का धरना",
       "id": "d32fc68f6592",
       "led_from": "2026-11-28T10:51:20.115837+00:00",

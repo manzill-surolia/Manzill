@@ -6,8 +6,10 @@ name: Sitemap Update
 # schedule is a safety net that also refreshes lastmod dates (a bot push with
 # GITHUB_TOKEN does not trigger this workflow). Scheduled/push runs only fire from
 # the default branch once merged; use "Run workflow" (workflow_dispatch) to test
-# on demand. On a pull request it only checks: the sitemap tests pass and the
-# committed sitemap.xml is what build_sitemap.py produces (no commit).
+# on demand. On a pull request that changes the generator, its tests or this
+# workflow it only checks: the sitemap tests pass and the committed sitemap.xml is
+# what build_sitemap.py produces (no commit). Page-only PRs are not checked: their
+# sitemap entry is added by the push run after merge.
 
 on:
   push:
@@ -18,8 +20,6 @@ on:
       - ".github/workflows/sitemap.yml"
   pull_request:
     paths:
-      - "**/index.html"
-      - "sitemap.xml"
       - "scripts/build_sitemap.py"
       - "scripts/tests/**"
       - ".github/workflows/sitemap.yml"

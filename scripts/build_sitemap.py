@@ -58,8 +58,9 @@ UNLISTED_SLUGS: set[str] = set()
 # A page that declares `robots: noindex` is skipped automatically. Advertising a
 # noindex page in the sitemap tells crawlers two contradictory things, and
 # maintaining a hand-written exclusion list alongside the pages themselves is how
-# they drift apart. This also means /breaking enters the sitemap by itself the
-# moment its generator writes a real, indexable page — no manual flip to forget.
+# they drift apart. It also keeps out breaking/: /breaking moved to
+# news.manzill.com/breaking (News repo) in Dec 2026, and every old URL here is a
+# noindex redirect stub.
 NOINDEX_RE = re.compile(
     r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*\bnoindex\b',
     re.IGNORECASE)
@@ -74,18 +75,12 @@ META = {
     "manzill-surolia": {"changefreq": "monthly", "priority": "0.9"},
     "jaipur-news": {"changefreq": "daily", "priority": "0.8"},
     "jaipur-properties": {"changefreq": "weekly", "priority": "0.8"},
-    "breaking": {"changefreq": "hourly", "priority": "0.9"},
-    "breaking/archive": {"changefreq": "daily", "priority": "0.6"},
 }
 
-# Prefix rules, consulted before DEFAULT_META. The dated /breaking snapshots are
-# frozen the moment they are published and there is one per day — without this,
-# a year of them would be 365 URLs all claiming to change weekly at priority 0.8,
-# which is both false and enough to drown out the pages that matter.
-META_PREFIX = [
-    (re.compile(r"^breaking/\d{4}/\d{2}/\d{2}$"),
-     {"changefreq": "yearly", "priority": "0.5"}),
-]
+# Prefix rules (compiled regex, meta), consulted before DEFAULT_META — for a
+# family of pages that share one cadence. Empty since the dated /breaking
+# snapshots moved to news.manzill.com.
+META_PREFIX: list[tuple[re.Pattern, dict]] = []
 
 
 def meta_for(slug: str) -> dict:
@@ -149,11 +144,10 @@ def git_lastmod(index_path: Path, fallback: str) -> str:
     `fallback` for untracked pages or when git is unavailable.
 
     A page with uncommitted changes is dated `fallback` (today) rather than by its
-    previous commit, because today is the date it is about to be committed. The
-    daily snapshot workflow writes breaking/archive/index.html, runs this, and then
-    commits both in one go — so consulting git here reported the *previous*
-    snapshot's date and left sitemap.xml permanently one day behind the page it
-    describes, failing the determinism check on every later pull request. A clean
+    previous commit, because today is the date it is about to be committed. (The
+    old /breaking daily snapshot job wrote a page, ran this and committed both in
+    one go; consulting git there reported the *previous* snapshot's date and left
+    sitemap.xml permanently one day behind, failing the determinism check.) A clean
     tree — every CI run, and any working copy with nothing pending — never takes
     this branch and resolves dates from git exactly as before.
     """

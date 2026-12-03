@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -578,7 +583,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <thead><tr><th>Domain</th><th>What it requires</th></tr></thead>
                 <tbody>
                   <tr><td><span class="tag">Governance</span></td><td class="reading">Strategy, a cybersecurity function independent of IT, policies, roles, risk management, cybersecurity in projects and HR, awareness, compliance reviews and periodic assessment</td></tr>
-                  <tr><td><span class="tag">Defence</span></td><td class="reading">Asset management, identity and access, protecting systems and email, network and mobile security, data protection and cryptography, backup, vulnerability management, penetration testing, logging and monitoring, incident and threat management, physical security, web application security</td></tr>
+                  <tr><td><span class="tag">Defence</span></td><td class="reading">Asset management, identity and access, protecting systems and email, network and mobile security, data protection and cryptography, backup, vulnerability management, <a href="/red-blue-purple-teams">penetration test</a>ing, logging and monitoring, incident and threat management, physical security, web application security</td></tr>
                   <tr><td><span class="tag">Resilience</span></td><td class="reading">Cybersecurity aspects of business continuity</td></tr>
                   <tr><td><span class="tag">Third-party &amp; cloud</span></td><td class="reading">Security requirements in supplier contracts, and in the use of cloud and hosting services, including data location</td></tr>
                 </tbody>
@@ -589,7 +594,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="mapping">
             <div class="section-head"><h2>3 &middot; Mapping to ISO 27001 and NIST CSF</h2></div>
-            <p>If you already run an ISO 27001 ISMS or use NIST CSF, most of the ECC is familiar. The gaps are in what the ECC prescribes more precisely.</p>
+            <p>If you already run an ISO 27001 <a href="/isms-document-set">ISMS</a> or use NIST CSF, most of the ECC is familiar. The gaps are in what the ECC prescribes more precisely.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>ECC domain</th><th>ISO/IEC 27001:2022</th><th>NIST CSF 2.0</th><th>Where the ECC is stricter</th></tr></thead>
@@ -601,7 +606,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">For choosing between general frameworks, see <a href="/choosing-a-security-framework">Choosing a Security Framework</a>; for the ISO controls themselves, <a href="/iso-27001-2022">ISO 27001:2022 Controls, Audited</a>.</p>
+            <p class="note">For choosing between general frameworks, see <a href="/choosing-a-security-framework">Choosing a Security Framework</a>; for the ISO controls themselves, <a href="/iso-27001-2022#index">ISO 27001:2022 Controls, Audited</a>.</p>
           </section>
 
           <section id="suppliers">

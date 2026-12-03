@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -549,7 +554,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">5</span><span class="lbl">steps in a purple-team exercise</span></div>
               <div class="stat"><span class="num">0</span><span class="lbl">value in a red-team report nobody acts on</span></div>
             </div>
-            <p class="lede">The colours come from military exercises. The <strong>red team</strong> plays the adversary; the <strong>blue team</strong> defends. In security they became job families: offensive testers who find the way in, and defenders who detect and stop them. <strong>Purple</strong> is not a third team so much as a way of working, in which red and blue sit together so every attack becomes a detection. Behind all three sits a fourth function, <strong>security architecture and GRC</strong>, which decides what is in scope, what risk is acceptable, and which findings get funded.</p>
+            <p class="lede">The colours come from military exercises. The <strong>red team</strong> plays the adversary; the <strong>blue team</strong> defends. In security they became job families: offensive testers who find the way in, and defenders who detect and stop them. <strong>Purple</strong> is not a third team so much as a way of working, in which red and blue sit together so every attack becomes a detection. Behind all three sits a fourth function, <strong>security architecture and <a href="/grc-decoded">GRC</a></strong>, which decides what is in scope, what risk is acceptable, and which findings get funded.</p>
           </section>
 
           <section id="teams">
@@ -559,9 +564,9 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <thead><tr><th>Function</th><th>Mission</th><th>Measured by</th><th>Typical tools</th></tr></thead>
                 <tbody>
                   <tr><td><span class="tag">Red</span></td><td class="reading">Emulate real attackers to find the paths that work</td><td class="reading">Objectives reached; time undetected; findings fixed</td><td class="reading">Kali Linux, Nmap, Burp Suite, Metasploit, C2 frameworks, phishing kits</td></tr>
-                  <tr><td><span class="tag">Blue</span></td><td class="reading">Prevent, detect, respond and recover</td><td class="reading">MTTD, MTTR, detection coverage, incidents contained</td><td class="reading">SIEM, EDR/XDR, IDS (Suricata, Zeek), SOAR, threat-intel platforms</td></tr>
+                  <tr><td><span class="tag">Blue</span></td><td class="reading">Prevent, detect, respond and recover</td><td class="reading"><a href="/cybersecurity-kpis">MTTD</a>, MTTR, detection coverage, incidents contained</td><td class="reading"><a href="/soc-siem-soar">SIEM</a>, EDR/XDR, IDS (Suricata, Zeek), SOAR, threat-intel platforms</td></tr>
                   <tr><td><span class="tag">Purple</span></td><td class="reading">Turn each attack technique into a tested detection</td><td class="reading">ATT&amp;CK techniques with a validated detection</td><td class="reading">MITRE ATT&amp;CK, Atomic Red Team, Caldera, detection-as-code (Sigma)</td></tr>
-                  <tr><td><span class="tag">Architecture &amp; GRC</span></td><td class="reading">Design secure systems and decide acceptable risk</td><td class="reading">Risks within appetite, audit findings closed</td><td class="reading">Threat modelling, control frameworks, risk registers, GRC platforms</td></tr>
+                  <tr><td><span class="tag">Architecture &amp; GRC</span></td><td class="reading">Design secure systems and decide acceptable risk</td><td class="reading">Risks within appetite, audit findings closed</td><td class="reading">Threat modelling, control frameworks, risk registers, <a href="/grc-platforms#families">GRC platforms</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -593,7 +598,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Fix together</strong>: add the missing log source, write or tune the rule, re-run until it fires.</li>
               <li><strong>Record coverage</strong>: technique, test, detected yes/no, date. Re-test every quarter and after major changes.</li>
             </ol>
-            <p class="note">The tooling for this is free: see the test loop in <a href="/open-source-security-stack">Open-Source Security Stack</a>.</p>
+            <p class="note">The tooling for this is free: see the test loop in <a href="/open-source-security-stack#test">Open-Source Security Stack</a>.</p>
           </section>
 
           <section id="careers">
@@ -605,7 +610,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><span class="tag">Red</span></td><td class="reading">Junior penetration tester, application security tester</td><td class="reading">Red-team operator, offensive security lead</td><td class="reading">OSCP, PenTest+, CRTP, GPEN, CPTS</td></tr>
                   <tr><td><span class="tag">Blue</span></td><td class="reading">SOC analyst (L1/L2)</td><td class="reading">Detection engineer, threat hunter, incident responder, SOC manager</td><td class="reading">Security+, CySA+, GCIH, GCIA, CDSA</td></tr>
                   <tr><td><span class="tag">Purple</span></td><td class="reading">Usually reached from red or blue after a few years</td><td class="reading">Adversary-emulation lead, detection-validation engineer</td><td class="reading">A mix of the two above; ATT&amp;CK training</td></tr>
-                  <tr><td><span class="tag">Architecture &amp; GRC</span></td><td class="reading">GRC analyst, security analyst, IT auditor</td><td class="reading">Security architect, GRC lead, CISO</td><td class="reading">CISA, CISM, CRISC, CISSP, ISO 27001 Lead Auditor</td></tr>
+                  <tr><td><span class="tag">Architecture &amp; GRC</span></td><td class="reading">GRC analyst, security analyst, IT auditor</td><td class="reading">Security architect, GRC lead, <a href="/ciso-cybersecurity-strategy">CISO</a></td><td class="reading">CISA, CISM, CRISC, CISSP, ISO 27001 Lead Auditor</td></tr>
                 </tbody>
               </table>
             </div>

@@ -303,6 +303,11 @@ a.inline-link:hover { text-decoration: underline; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -604,7 +609,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <tbody>
                   <tr><td><strong>Severity (S)</strong></td><td class="reading">How bad is the effect of this failure?</td><td class="reading">No noticeable effect</td><td class="reading">Hazardous &mdash; safety or regulatory failure without warning</td></tr>
                   <tr><td><strong>Occurrence (O)</strong></td><td class="reading">How often will the cause happen?</td><td class="reading">Extremely unlikely</td><td class="reading">Almost certain / very frequent</td></tr>
-                  <tr><td><strong>Detection (D)</strong></td><td class="reading">How likely are current controls to catch it before the effect is felt?</td><td class="reading">Almost certain to be detected</td><td class="reading">Cannot be detected</td></tr>
+                  <tr><td><strong>Detection (D)</strong></td><td class="reading">How likely are <a href="/inherent-vs-residual-risk#formula">current controls</a> to catch it before the effect is felt?</td><td class="reading">Almost certain to be detected</td><td class="reading">Cannot be detected</td></tr>
                 </tbody>
               </table>
             </div>
@@ -621,7 +626,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="ties">
             <div class="section-head"><h2>3 &middot; Ties and Traps</h2></div>
-            <p>The multiplication creates the same issues as a <a href="/semi-quantitative-risk-scoring" class="inline-link">5&times;5 score</a>, at a larger scale:</p>
+            <p>The multiplication creates the same issues as a <a href="/semi-quantitative-risk-scoring#traps" class="inline-link">5&times;5 score</a>, at a larger scale:</p>
             <ul class="takeaways">
               <li><strong>Very different failures tie.</strong> S10 &times; O6 &times; D2 = 120, and so does S2 &times; O6 &times; D10. One is a catastrophic failure you would see coming; the other is a nuisance nobody notices. 24 different combinations produce 120.</li>
               <li><strong>Only 120 values exist.</strong> The 1,000 possible combinations collapse onto 120 distinct RPNs, bunched at the low end; there is no 11, 13 or 999.</li>
@@ -644,7 +649,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="worked">
             <div class="section-head"><h2>5 &middot; Worked Example: Backup and Restore</h2></div>
-            <p>FMEA shines on processes and controls. Take the control that decides the series&rsquo; ransomware risk &mdash; <strong>restoring from backup</strong> &mdash; and analyse how it fails:</p>
+            <p>FMEA shines on processes and controls. Take the control that decides <a href="/qualitative-risk-matrix#worked">the series&rsquo; ransomware risk</a> &mdash; <strong>restoring from backup</strong> &mdash; and analyse how it fails:</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Failure mode</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Action &rarr; new rating</th></tr></thead>

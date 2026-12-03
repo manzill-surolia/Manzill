@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -564,7 +569,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td class="ref">6.1.2</td><td><strong>Risk assessment process</strong></td><td class="reading">Criteria for acceptance and for performing assessments; repeatable results</td></tr>
                   <tr><td class="ref">6.1.3</td><td><strong>Risk treatment process</strong></td><td class="reading">How controls are chosen and compared with Annex A</td></tr>
                   <tr><td class="ref">6.1.3 d</td><td><strong>Statement of Applicability (SoA)</strong></td><td class="reading">Every Annex A control: included or excluded, why, and implementation status</td></tr>
-                  <tr><td class="ref">6.1.3 e</td><td><strong>Risk treatment plan</strong></td><td class="reading">Owners, actions and approval of residual risk by risk owners</td></tr>
+                  <tr><td class="ref">6.1.3 e</td><td><strong>Risk treatment plan</strong></td><td class="reading">Owners, actions and approval of <a href="/inherent-vs-residual-risk">residual risk</a> by risk owners</td></tr>
                   <tr><td class="ref">6.2</td><td><strong>Information security objectives</strong></td><td class="reading">Measurable, with plans, owners and dates</td></tr>
                   <tr><td class="ref">7.2</td><td><strong>Evidence of competence</strong></td><td class="reading">Training, qualifications or experience records for ISMS roles</td></tr>
                   <tr><td class="ref">8.1</td><td><strong>Operational planning and control</strong></td><td class="reading">Enough evidence that processes ran as planned</td></tr>
@@ -621,7 +626,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <thead><tr><th>Bin</th><th>Examples from typical packs</th><th>Verdict</th></tr></thead>
                 <tbody>
                   <tr><td><span class="tag">Evidence you need</span></td><td class="reading">Access rights &amp; permissions matrix; data classification register; asset inventory; patch &amp; update tracker; data breach notification log; encryption key management sheet; backup &amp; recovery testing tracker; DR plan and comms plan; audit findings remediation tracker; compliance requirements tracker; third-party risk assessment</td><td class="reading">Keep &mdash; each is a record a mandatory clause or an applicable control will be tested against</td></tr>
-                  <tr><td><span class="tag">Useful operational tools</span></td><td class="reading">Incident triage checklist; incident response playbooks; log-source onboarding checklist; secure coding checklist; application threat model; cloud security configuration baseline; control framework mapping; KRI tracker; root-cause analysis template</td><td class="reading">Adopt where the team will actually use them; they make controls work, but are not audit requirements</td></tr>
+                  <tr><td><span class="tag">Useful operational tools</span></td><td class="reading">Incident triage checklist; incident response playbooks; log-source onboarding checklist; secure coding checklist; application threat model; cloud security configuration baseline; control framework mapping; <a href="/cybersecurity-kris">KRI</a> tracker; root-cause analysis template</td><td class="reading">Adopt where the team will actually use them; they make controls work, but are not audit requirements</td></tr>
                   <tr><td><span class="tag">Noise or out of scope</span></td><td class="reading">Separate trackers for every log type; network traffic &ldquo;dashboards&rdquo; in a spreadsheet; workplace-violence and structural-damage reports; duplicate incident guide, policy <em>and</em> process</td><td class="reading">Skip &mdash; belongs to other functions (HR, facilities) or duplicates a tool you already run</td></tr>
                 </tbody>
               </table>
@@ -636,7 +641,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>ISMS scope</strong> (4.3)</li>
               <li><strong>Information security policy</strong>, with acceptable use and access control as sections (5.2, 5.10, 5.15)</li>
               <li><strong>Risk methodology</strong> &mdash; assessment and treatment process in one document (6.1.2, 6.1.3)</li>
-              <li><strong>Risk register and treatment plan</strong> (6.1.3 e, 8.2, 8.3)</li>
+              <li><strong><a href="/project-management-templates">Risk register</a> and treatment plan</strong> (6.1.3 e, 8.2, 8.3)</li>
               <li><strong>Statement of Applicability</strong> (6.1.3 d)</li>
               <li><strong>Security objectives and metrics</strong> (6.2, 9.1)</li>
               <li><strong>Asset inventory and classification scheme</strong> (5.9, 5.12)</li>

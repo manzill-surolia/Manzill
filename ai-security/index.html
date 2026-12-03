@@ -248,6 +248,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -520,7 +525,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">2</span><span class="lbl">new trust boundaries: the prompt &amp; the model</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">rule: treat model output as untrusted</span></div>
             </div>
-            <p class="lede">Traditional appsec assumes code you control processing data you validate. An LLM breaks both assumptions: its &ldquo;logic&rdquo; is statistical and opaque, and its instructions and its data arrive in the <em>same</em> channel &mdash; plain language. That collapses a boundary security has always relied on. The result is a genuinely new attack surface, catalogued by OWASP&rsquo;s Top 10 for LLM Applications, sitting on top of &mdash; not replacing &mdash; every classic risk in the systems around the model.</p>
+            <p class="lede">Traditional appsec assumes code you control processing data you validate. An <a href="/how-llms-work#risk">LLM</a> breaks both assumptions: its &ldquo;logic&rdquo; is statistical and opaque, and its instructions and its data arrive in the <em>same</em> channel &mdash; plain language. That collapses a boundary security has always relied on. The result is a genuinely new attack surface, catalogued by OWASP&rsquo;s Top 10 for LLM Applications, sitting on top of &mdash; not replacing &mdash; every classic risk in the systems around the model.</p>
           </section>
 
           <section id="surface">
@@ -535,7 +540,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><span class="tag">LLM03</span> <strong>Supply Chain</strong></td><td class="reading">Compromised third-party models, datasets, plugins or dependencies</td></tr>
                   <tr><td><span class="tag">LLM04</span> <strong>Data &amp; Model Poisoning</strong></td><td class="reading">Tampered training or fine-tuning data plants backdoors or bias</td></tr>
                   <tr><td><span class="tag">LLM05</span> <strong>Improper Output Handling</strong></td><td class="reading">Downstream code trusts model output &mdash; enabling XSS, SSRF, SQL injection or command execution</td></tr>
-                  <tr><td><span class="tag sev">LLM06</span> <strong>Excessive Agency</strong></td><td class="reading">An agent has more permissions, tools or autonomy than it needs, so a bad decision does real damage</td></tr>
+                  <tr><td><span class="tag sev">LLM06</span> <strong>Excessive Agency</strong></td><td class="reading">An agent has more permissions, tools or autonomy than it needs, so <a href="/llm-trading-agents#fail">a bad decision does real damage</a></td></tr>
                   <tr><td><span class="tag">LLM07</span> <strong>System Prompt Leakage</strong></td><td class="reading">The hidden system prompt (and any secrets in it) is extracted</td></tr>
                   <tr><td><span class="tag">LLM08</span> <strong>Vector &amp; Embedding Weaknesses</strong></td><td class="reading">Attacks on the RAG layer &mdash; poisoned or leaky vector stores and retrieval</td></tr>
                   <tr><td><span class="tag">LLM09</span> <strong>Misinformation</strong></td><td class="reading">Hallucinated or wrong output relied on as fact (overreliance)</td></tr>
@@ -573,15 +578,15 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Least privilege for agents</strong> &mdash; scope tools, permissions and autonomy tightly; require human-in-the-loop for high-impact actions (contains LLM06).</li>
               <li><strong>Guardrails, but assume bypass</strong> &mdash; input/output filtering helps; design so a successful injection still can&rsquo;t do much.</li>
               <li><strong>Keep secrets out of prompts</strong> &mdash; don&rsquo;t place data in the context or system prompt you couldn&rsquo;t bear to leak (LLM02, LLM07).</li>
-              <li><strong>Secure the pipeline</strong> &mdash; verify model &amp; dataset provenance, pin dependencies, secure the RAG/vector store (LLM03, LLM04, LLM08).</li>
+              <li><strong>Secure the pipeline</strong> &mdash; verify model &amp; dataset provenance, pin dependencies, secure the <a href="/ai-glossary#agents">RAG</a>/vector store (LLM03, LLM04, LLM08).</li>
               <li><strong>Rate-limit &amp; budget</strong> &mdash; quotas and cost caps blunt denial-of-wallet and model extraction (LLM10).</li>
-              <li><strong>Red-team &amp; evaluate continuously</strong> &mdash; adversarial testing and model cards make behaviour measurable.</li>
+              <li><strong><a href="/red-blue-purple-teams">Red-team</a> &amp; evaluate continuously</strong> &mdash; adversarial testing and model cards make behaviour measurable.</li>
             </ul>
           </section>
 
           <section id="governance">
             <div class="section-head"><h2>4 &middot; The Governance Now Attached to AI</h2></div>
-            <p>AI security is not only technical &mdash; three frameworks now define the compliance side, and they map onto the GRC muscle organisations already have.</p>
+            <p>AI security is not only technical &mdash; three frameworks now define the compliance side, and they map onto the <a href="/grc-decoded">GRC</a> muscle organisations already have.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Framework</th><th>What it is</th><th>Use it for</th></tr></thead>
@@ -592,7 +597,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; The GRC tie-in: if you already run <a href="/iso-27001-2022">ISO 27001</a>, ISO 42001 bolts on the same way ISO 27701 does for privacy &mdash; and the <a href="/">control overlap</a> means much of the work is shared.</p></div>
+            <div class="callout"><p>&#9656; The GRC tie-in: if you already run <a href="/iso-27001-2022#crosswalk">ISO 27001</a>, ISO 42001 bolts on the same way <a href="/dpdp-gdpr-iso-27701">ISO 27701</a> does for privacy &mdash; and the <a href="/">control overlap</a> means much of the work is shared.</p></div>
           </section>
 
           <section id="bottom-line">

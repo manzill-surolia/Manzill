@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -547,7 +552,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">10</span><span class="lbl">questions to ask before you buy</span></div>
               <div class="stat"><span class="num">0</span><span class="lbl">rankings &mdash; fit beats league tables</span></div>
             </div>
-            <p class="lede">A GRC platform is a database of risks, controls, obligations, evidence and issues, with workflows on top. Every major product now covers the full list on a brochure: enterprise risk, compliance, audit, third-party risk, policy, incidents, AI governance. The differences that matter are underneath &mdash; <strong>what the product was originally built for</strong>, what it integrates with, and how much configuration it needs before it is useful. This page groups fifteen widely shortlisted platforms by that origin. The model behind them all is explained in <a href="/grc-decoded">GRC, Decoded</a>.</p>
+            <p class="lede">A GRC platform is a database of risks, controls, obligations, evidence and issues, with workflows on top. Every major product now covers the full list on a brochure: enterprise risk, compliance, audit, third-party risk, policy, incidents, AI governance. The differences that matter are underneath &mdash; <strong>what the product was originally built for</strong>, what it integrates with, and how much configuration it needs before it is useful. This page groups fifteen widely shortlisted platforms by that origin. The model behind them all is explained in <a href="/grc-decoded#layers">GRC, Decoded</a>.</p>
           </section>
 
           <section id="families">
@@ -574,7 +579,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">Families describe each product&rsquo;s centre of gravity, not its limits &mdash; all fifteen cover risk, compliance and audit to some degree. Startup-focused compliance-automation tools (built mainly to get a first SOC 2 or ISO 27001 certificate quickly) are a separate category and are not in this list.</p>
+            <p class="note">Families describe each product&rsquo;s centre of gravity, not its limits &mdash; all fifteen cover risk, compliance and audit to some degree. Startup-focused compliance-automation tools (built mainly to get a first <a href="/choosing-a-security-framework#compared">SOC 2</a> or <a href="/iso-27001-2022">ISO 27001</a> certificate quickly) are a separate category and are not in this list.</p>
           </section>
 
           <section id="fit">
@@ -599,7 +604,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section id="checklist">
             <div class="section-head"><h2>3 &middot; Ten Questions Before You Buy</h2></div>
             <ol class="steps">
-              <li><strong>Which frameworks come pre-mapped</strong> &mdash; ISO 27001:2022, NIST CSF 2.0, SOC 2, PCI DSS v4.0, DPDP &mdash; and who keeps the mappings current?</li>
+              <li><strong>Which frameworks come pre-mapped</strong> &mdash; ISO 27001:2022, NIST CSF 2.0, SOC 2, PCI DSS v4.0, <a href="/dpdp-gdpr-iso-27701">DPDP</a> &mdash; and who keeps the mappings current?</li>
               <li><strong>Can one control satisfy many requirements</strong>, with evidence collected once?</li>
               <li><strong>Which systems feed evidence automatically</strong> (cloud, identity, ticketing, HR), and which need manual upload?</li>
               <li><strong>How is risk scored</strong> &mdash; can you use your own methodology and appetite thresholds?</li>

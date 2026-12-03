@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -548,7 +553,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">1</span><span class="lbl">log that does most of the work: RAID</span></div>
               <div class="stat"><span class="num">0</span><span class="lbl">documents without an owner and a reader</span></div>
             </div>
-            <p class="lede">Security projects fail in familiar ways: the scope grows from &ldquo;deploy MFA&rdquo; to &ldquo;redesign identity&rdquo;, the business owner never signs off risk acceptance, a dependency on the network team is discovered in week ten, and nobody can show the auditor when a decision was made. Project documents exist to prevent exactly those failures. The test for each one below is simple: <strong>who updates it, who reads it, and what decision does it support?</strong> A document with no answer is overhead.</p>
+            <p class="lede">Security projects fail in familiar ways: the scope grows from &ldquo;deploy MFA&rdquo; to &ldquo;redesign identity&rdquo;, the business owner never signs off <a href="/inherent-vs-residual-risk#appetite">risk acceptance</a>, a dependency on the network team is discovered in week ten, and nobody can show the auditor when a decision was made. Project documents exist to prevent exactly those failures. The test for each one below is simple: <strong>who updates it, who reads it, and what decision does it support?</strong> A document with no answer is overhead.</p>
           </section>
 
           <section id="phases">
@@ -599,7 +604,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <thead><tr><th>Document</th><th>What it says on this project</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Business case</strong></td><td class="reading">Two large customers require certification at renewal; losing them outweighs the programme cost</td></tr>
-                  <tr><td><strong>Charter</strong></td><td class="reading">Scope: product platform and supporting functions; certification audit in month 10; sponsor: COO</td></tr>
+                  <tr><td><strong>Charter</strong></td><td class="reading">Scope: product platform and supporting functions; <a href="/iso-27001-2022">certification audit</a> in month 10; sponsor: COO</td></tr>
                   <tr><td><strong>Schedule</strong></td><td class="reading">Gap assessment &rarr; risk assessment &rarr; Statement of Applicability &rarr; controls &rarr; internal audit &rarr; management review &rarr; stage 1 and stage 2 audits</td></tr>
                   <tr><td><strong>RAID log</strong></td><td class="reading">Risk: HR cannot deliver background-check records in time. Dependency: logging platform upgrade by month 6. Assumption: current cloud provider&rsquo;s attestation covers physical controls</td></tr>
                   <tr><td><strong>Change log</strong></td><td class="reading">Month 4: a newly acquired subsidiary added to scope; audit moved to month 11; approved by steering committee</td></tr>

@@ -304,6 +304,11 @@ a.inline-link:hover { text-decoration: underline; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -595,7 +600,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">3</span><span class="lbl">bands: Low under 3, Medium 3 to under 6, High 6&ndash;9</span></div>
               <div class="stat"><span class="num">5</span><span class="lbl">severities: Note, Low, Medium, High, Critical</span></div>
             </div>
-            <p class="lede">The <strong>OWASP Risk Rating Methodology</strong> is the Open Worldwide Application Security Project&rsquo;s method for rating the risk of a specific vulnerability &mdash; typically a finding from a penetration test or code review. It starts from the standard model, <strong>Risk = Likelihood &times; Impact</strong>, but never multiplies anything. Instead each side is estimated from eight factors, the factors are averaged, each average is banded Low, Medium or High, and a 3&times;3 table turns the two bands into a severity. It is a <a href="/semi-quantitative-risk-scoring" class="inline-link">semi-quantitative</a> method with a <a href="/qualitative-risk-matrix" class="inline-link">qualitative</a> finish.</p>
+            <p class="lede">The <strong>OWASP Risk Rating Methodology</strong> is the Open Worldwide Application Security Project&rsquo;s method for rating the risk of a specific vulnerability &mdash; typically a finding from a <a href="/red-blue-purple-teams">penetration test</a> or code review. It starts from the standard model, <strong>Risk = Likelihood &times; Impact</strong>, but never multiplies anything. Instead each side is estimated from eight factors, the factors are averaged, each average is banded Low, Medium or High, and a 3&times;3 table turns the two bands into a severity. It is a <a href="/semi-quantitative-risk-scoring" class="inline-link">semi-quantitative</a> method with a <a href="/qualitative-risk-matrix" class="inline-link">qualitative</a> finish.</p>
           </section>
 
           <section id="steps">
@@ -666,13 +671,13 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">Unlike <a href="/qualitative-risk-matrix" class="inline-link">NIST&rsquo;s matrix</a>, OWASP&rsquo;s is symmetric: High likelihood with Low impact and Low likelihood with High impact both come out Medium.</p>
+            <p class="note">Unlike <a href="/qualitative-risk-matrix#matrix" class="inline-link">NIST&rsquo;s matrix</a>, OWASP&rsquo;s is symmetric: High likelihood with Low impact and Low likelihood with High impact both come out Medium.</p>
             <p>OWASP&rsquo;s own example: threat agent ratings 5, 2, 7, 1 and vulnerability ratings 3, 6, 9, 2 average to <strong>4.375 &mdash; Medium likelihood</strong>. Technical impact 9, 7, 5, 8 averages <strong>7.25 &mdash; High</strong>, but business impact 1, 2, 1, 5 averages only <strong>2.25 &mdash; Low</strong>. Technically that is a High; because the business would barely notice, OWASP concludes the overall severity is best described as Low.</p>
           </section>
 
           <section id="worked">
             <div class="section-head"><h2>5 &middot; Worked Example: a Password-Only VPN</h2></div>
-            <p>The series&rsquo; standard risk, framed as a finding: <strong>the remote-access VPN accepts password-only logins</strong>, and ransomware crews buy stolen VPN credentials.</p>
+            <p>The series&rsquo; standard risk, framed as a finding: <strong>the remote-access <a href="/osi-model-attacks#vpn">VPN</a> accepts password-only logins</strong>, and ransomware crews buy stolen VPN credentials.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Side</th><th>Ratings</th><th>Average</th><th>Band</th></tr></thead>
@@ -734,10 +739,10 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>All factors weigh the same by default</strong> &mdash; the model &ldquo;assumes that all the factors are equally important&rdquo;. Step 6 allows a weighted average; most teams never use it.</li>
               <li><strong>Averaging hides the decisive factor</strong> &mdash; as the MFA example shows.</li>
               <li><strong>The numbers are uneven</strong> &mdash; Skill level jumps 1, 3, 5, 6, 9; two different options can share a rating. Treat the ratings as ordered labels, not measurements.</li>
-              <li><strong>It rates a vulnerability, not an enterprise risk</strong> &mdash; use it for findings and roll the results up into the risk register, not instead of it.</li>
+              <li><strong>It rates a vulnerability, not an enterprise risk</strong> &mdash; use it for findings and roll the results up into the <a href="/project-management-templates">risk register</a>, not instead of it.</li>
               <li><strong>&ldquo;Quite a lot of uncertainty&rdquo;</strong> &mdash; OWASP&rsquo;s phrase for its own estimates. Record the reasoning behind each pick so a second tester can challenge it.</li>
             </ul>
-            <p class="note">For a severity-only score that the whole industry shares, see <a href="/vulnerability-scoring" class="inline-link">CVSS, EPSS, KEV &amp; SSVC</a>; OWASP Risk Rating adds the business context CVSS leaves out.</p>
+            <p class="note">For a severity-only score that the whole industry shares, see <a href="/vulnerability-scoring#cvss" class="inline-link">CVSS, EPSS, KEV &amp; SSVC</a>; OWASP Risk Rating adds the business context CVSS leaves out.</p>
           </section>
 
           <section id="bottom-line">

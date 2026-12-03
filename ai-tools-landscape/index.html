@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -548,7 +553,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">5</span><span class="lbl">checks before any tool sees work data</span></div>
               <div class="stat"><span class="num">0</span><span class="lbl">rankings &mdash; they go stale within weeks</span></div>
             </div>
-            <p class="lede">&ldquo;Which AI is best?&rdquo; posts age within a month: models are renamed, overtaken and re-priced faster than any comparison can keep up. A more durable map groups tools by the <strong>job</strong> they do &mdash; answering, researching, automating, analysing, building, creating media, presenting &mdash; because the governance question depends on the job. A chat assistant raises a data-retention question; an automation platform raises a permissions question; an image generator raises a rights and deepfake question. Every tool below is one an employee can start using in minutes, which is exactly why each is also a possible source of <a href="/shadow-ai">shadow AI</a>.</p>
+            <p class="lede">&ldquo;Which AI is best?&rdquo; posts age within a month: models are renamed, overtaken and re-priced faster than any comparison can keep up. A more durable map groups tools by the <strong>job</strong> they do &mdash; answering, researching, automating, analysing, building, creating media, presenting &mdash; because the governance question depends on the job. A chat assistant raises a data-retention question; an automation platform raises a permissions question; an image generator raises a rights and deepfake question. Every tool below is one an employee can start using in minutes, which is exactly why each is also a possible source of <a href="/shadow-ai#places">shadow AI</a>.</p>
           </section>
 
           <section id="map">
@@ -573,9 +578,9 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section id="questions">
             <div class="section-head"><h2>2 &middot; Five Checks Before Any Tool Sees Work Data</h2></div>
             <ol class="steps">
-              <li><strong>Account type</strong> &mdash; an enterprise or team plan under a company contract, signed in with company SSO; never a personal account.</li>
+              <li><strong>Account type</strong> &mdash; an enterprise or team plan under a company contract, signed in with company <a href="/saml-oauth-ssh">SSO</a>; never a personal account.</li>
               <li><strong>Training and retention</strong> &mdash; inputs are not used to train models, and stored data can be deleted on request.</li>
-              <li><strong>Data location and processors</strong> &mdash; where prompts and files are processed and stored, and which sub-processors see them (a DPDP and contract question).</li>
+              <li><strong>Data location and processors</strong> &mdash; where prompts and files are processed and stored, and which sub-processors see them (a <a href="/dpdp-gdpr-iso-27701">DPDP</a> and contract question).</li>
               <li><strong>Permissions</strong> &mdash; for tools that connect to email, drives or other apps, the minimum scopes, reviewed regularly.</li>
               <li><strong>Output rules</strong> &mdash; a human checks anything sent, published or acted on; AI-generated media is labelled.</li>
             </ol>

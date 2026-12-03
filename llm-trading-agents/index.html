@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -549,7 +554,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">3</span><span class="lbl">modes to move through: backtest, paper, live</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">rule: the model proposes, code decides</span></div>
             </div>
-            <p class="lede">Open-source &ldquo;agentic trading labs&rdquo; package everything needed to experiment: market data connectors, an LLM that reads news and prices and explains its reasoning, a backtester, paper trading, leaderboards and broker integrations. They are excellent for research. They also combine three things that each carry risk on their own &mdash; a model that can be wrong or manipulated, money, and credentials that can move it. This page is about that combination, not about whether an AI can beat the market. Nothing here is investment advice.</p>
+            <p class="lede">Open-source &ldquo;<a href="/ai-glossary#agents">agentic</a> trading labs&rdquo; package everything needed to experiment: market data connectors, an LLM that reads news and prices and explains its reasoning, a backtester, paper trading, leaderboards and broker integrations. They are excellent for research. They also combine three things that each carry risk on their own &mdash; a model that can be wrong or manipulated, money, and credentials that can move it. This page is about that combination, not about whether an AI can beat the market. Nothing here is investment advice.</p>
           </section>
 
           <section id="how">
@@ -585,7 +590,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; Most of these are the general LLM risks from <a href="/ai-security">AI Security</a> and <a href="/how-llms-work">How LLMs Work</a>. Trading adds two things: <strong>an adversary with a financial motive</strong> to inject text, and <strong>an action that cannot be undone</strong> once an order fills.</p></div>
+            <div class="callout"><p>&#9656; Most of these are the general LLM risks from <a href="/ai-security#surface">AI Security</a> and <a href="/how-llms-work#risk">How LLMs Work</a>. Trading adds two things: <strong>an adversary with a financial motive</strong> to inject text, and <strong>an action that cannot be undone</strong> once an order fills.</p></div>
           </section>
 
           <section id="guardrails">

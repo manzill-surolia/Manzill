@@ -274,6 +274,11 @@ a.inline-link:hover { text-decoration: underline; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -626,14 +631,14 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               </table>
             </div>
             <div class="callout"><p>&#9656; The product rule assumes <strong>the controls fail independently</strong>. MFA, conditional access and privileged-access management all sitting on one identity provider are three controls with one shared failure: when the IdP is compromised, all three go at once. For correlated controls, credit the strongest one and treat the rest as partial, not multiplicative.</p></div>
-            <p class="note">This is the arithmetic behind defense in depth: each independent layer shrinks what gets through by a factor, so the third layer is still worth having even when the first two look strong.</p>
+            <p class="note">This is the arithmetic behind <a href="/12-pillars-of-cyber-defense">defense in depth</a>: each independent layer shrinks what gets through by a factor, so the third layer is still worth having even when the first two look strong.</p>
           </section>
 
           <section id="traps">
             <div class="section-head"><h2>3 &middot; Where the Formula Misleads</h2></div>
             <p>The single-percentage model is a useful teaching device and a poor audit trail. Five traps account for most of the bad residual numbers in real registers:</p>
             <ol class="steps">
-              <li><strong>A control works on likelihood or impact, rarely both.</strong> MFA makes account takeover less likely; it does nothing to the cost of a breach once it happens. Backups do the reverse. One &ldquo;effectiveness %&rdquo; applied to the whole risk hides which side moved &mdash; so apply it to the side it actually acts on (worked example in the next section).</li>
+              <li><strong>A control works on likelihood or impact, rarely both.</strong> MFA makes account takeover less likely; it does nothing to the cost of a breach once it happens. <a href="/fmea-risk-priority-number#worked">Backups</a> do the reverse. One &ldquo;effectiveness %&rdquo; applied to the whole risk hides which side moved &mdash; so apply it to the side it actually acts on (worked example in the next section).</li>
               <li><strong>Ordinal scores are not quantities.</strong> On a 1&ndash;5 scale, a 4 is not twice a 2; the numbers are labels in order. Multiplying 20 by 0.30 to get 6 treats them as ratios. It gives a different band from re-scoring likelihood and impact after the controls, and neither is &ldquo;the&rdquo; right answer. Pick one method and use it for every risk &mdash; see <a href="/semi-quantitative-risk-scoring" class="inline-link">Semi-Quantitative Risk Scoring</a> for why.</li>
               <li><strong>Double counting the baseline.</strong> If inherent risk was scored with existing controls already in mind &mdash; as NIST SP 800-30 and FAIR analyses normally do, because they assess the environment as it is &mdash; then applying those controls again overstates the reduction. Write down which controls the inherent score assumes.</li>
               <li><strong>Design is not operation.</strong> A well-designed control that failed its operating test is worth 0% for that period, however good the design. Credit only controls whose operation was tested and passed; re-rate the moment one fails.</li>
@@ -643,7 +648,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="methods">
             <div class="section-head"><h2>4 &middot; One Risk, Two Ways: 5&times;5 Scores and FAIR</h2></div>
-            <p>Take one risk: <strong>ransomware via a compromised remote-access account</strong>, worked qualitatively and quantitatively. (The same risk is scored with other methods in <a href="/qualitative-risk-matrix" class="inline-link">Qualitative Risk Matrix</a>, <a href="/semi-quantitative-risk-scoring" class="inline-link">Semi-Quantitative Risk Scoring</a> and <a href="/owasp-risk-rating" class="inline-link">OWASP Risk Rating</a>.)</p>
+            <p>Take one risk: <strong>ransomware via a compromised remote-access account</strong>, worked qualitatively and quantitatively. (The same risk is scored with other methods in <a href="/qualitative-risk-matrix#worked" class="inline-link">Qualitative Risk Matrix</a>, <a href="/semi-quantitative-risk-scoring" class="inline-link">Semi-Quantitative Risk Scoring</a> and <a href="/owasp-risk-rating#worked" class="inline-link">OWASP Risk Rating</a>.)</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Step</th><th>5&times;5 score (re-scored)</th><th>FAIR-style ALE</th></tr></thead>
@@ -676,7 +681,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               </table>
             </div>
             <p><strong>ISO 31000:2018</strong> lists more options than four (it also names taking on risk to pursue an opportunity, removing the risk source, and changing the likelihood or the consequences); <strong>ISO/IEC 27005</strong> groups them as modification, retention, avoidance and sharing. They collapse to the four above in practice.</p>
-            <p><strong>ISO/IEC 27001:2022 clause 6.1.3 (f)</strong> makes the last step explicit: the organisation must obtain the <strong>risk owners&rsquo; approval of the risk treatment plan and their acceptance of the residual information security risks</strong>. Residual risk is not accepted by the security team on someone&rsquo;s behalf; it is signed by the person who owns the risk. Then it is watched &mdash; a <a href="/cybersecurity-kris" class="inline-link">key risk indicator</a> with a threshold tells you when the residual has drifted back above appetite.</p>
+            <p><strong><a href="/iso-27001-2022">ISO/IEC 27001</a>:2022 clause 6.1.3 (f)</strong> makes the last step explicit: the organisation must obtain the <strong>risk owners&rsquo; approval of the risk treatment plan and their acceptance of the residual information security risks</strong>. Residual risk is not accepted by the security team on someone&rsquo;s behalf; it is signed by the person who owns the risk. Then it is watched &mdash; a <a href="/cybersecurity-kris" class="inline-link">key risk indicator</a> with a threshold tells you when the residual has drifted back above appetite.</p>
           </section>
 
           <section id="bottom-line">
@@ -689,7 +694,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Write down the baseline</strong> &mdash; say which controls inherent risk already assumes, or you will count them twice.</li>
               <li><strong>The owner signs what is left</strong> &mdash; ISO 27001 6.1.3 (f), then a KRI watches it.</li>
             </ul>
-            <p class="method"><strong>Sources &amp; method.</strong> The residual-risk formula as commonly stated in GRC practice (for example ServiceNow community GRC guidance and Aravo&rsquo;s inherent-vs-residual explainer); the combination rule for independent controls is standard probability. Definitions and treatment options from ISO 31000:2018, ISO/IEC 27005:2022 and ISO/IEC 27001:2022 (clause 6.1.3); target and actual residual risk from COSO ERM (2017); likelihood and impact assessment from NIST SP 800-30 Rev. 1; the frequency &times; magnitude loss model from Open FAIR (The Open Group). Design and operating effectiveness from PCAOB AS 2201. All figures in the worked examples are illustrative, not benchmarks. Original analysis; no third-party graphics or text reproduced.</p>
+            <p class="method"><strong>Sources &amp; method.</strong> The residual-risk formula as commonly stated in <a href="/grc-decoded">GRC</a> practice (for example ServiceNow community GRC guidance and Aravo&rsquo;s inherent-vs-residual explainer); the combination rule for independent controls is standard probability. Definitions and treatment options from ISO 31000:2018, ISO/IEC 27005:2022 and ISO/IEC 27001:2022 (clause 6.1.3); target and actual residual risk from COSO ERM (2017); likelihood and impact assessment from NIST SP 800-30 Rev. 1; the frequency &times; magnitude loss model from Open FAIR (The Open Group). Design and operating effectiveness from PCAOB AS 2201. All figures in the worked examples are illustrative, not benchmarks. Original analysis; no third-party graphics or text reproduced.</p>
           </section>
 
           <!--RELATED-->

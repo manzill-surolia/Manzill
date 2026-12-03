@@ -245,6 +245,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -516,7 +521,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">~10</span><span class="lbl">framework capabilities they reduce to</span></div>
               <div class="stat"><span class="num">0</span><span class="lbl">that are truly optional</span></div>
             </div>
-            <p class="lede">&ldquo;Are we secure?&rdquo; is the wrong question because security isn&rsquo;t a single thing to be. It&rsquo;s a structure &mdash; twelve pillars, each protecting a different failure surface, each needing its own design decisions. A firewall doesn&rsquo;t save you from a leaked API key; MFA doesn&rsquo;t save you from an unpatched container. This is the blueprint: what each pillar defends, the design points that make it real, and &mdash; connecting to the rest of this series &mdash; the framework capability and tool category each one maps to.</p>
+            <p class="lede">&ldquo;Are we secure?&rdquo; is the wrong question because security isn&rsquo;t a single thing to be. It&rsquo;s a structure &mdash; twelve pillars, each protecting a different failure surface, each needing its own design decisions. <a href="/data-center-traffic-flow#zones">A firewall</a> doesn&rsquo;t save you from a leaked API key; MFA doesn&rsquo;t save you from an unpatched container. This is the blueprint: what each pillar defends, the design points that make it real, and &mdash; connecting to the rest of this series &mdash; the framework capability and tool category each one maps to.</p>
           </section>
 
           <section id="pillars">
@@ -536,7 +541,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td class="num-cell">8</td><td><strong>Emergency Response</strong></td><td class="reading">DDoS attacks, data-breach response</td><td class="reading">Incident-response plan; SOC; regular drills</td></tr>
                   <tr><td class="num-cell">9</td><td><strong>Disaster Recovery</strong></td><td class="reading">Attacks, data-center outages</td><td class="reading">DR plan; data backup; system redundancy</td></tr>
                   <tr><td class="num-cell">10</td><td><strong>Container Security</strong></td><td class="reading">Microservice &amp; Kubernetes deployments</td><td class="reading">Scan images; trusted base images; runtime security</td></tr>
-                  <tr><td class="num-cell">11</td><td><strong>API Security</strong></td><td class="reading">Public APIs, internal API communication</td><td class="reading">OAuth; rate limiting; input validation; API-key management</td></tr>
+                  <tr><td class="num-cell">11</td><td><strong>API Security</strong></td><td class="reading">Public APIs, internal API communication</td><td class="reading"><a href="/saml-oauth-ssh">OAuth</a>; rate limiting; input validation; API-key management</td></tr>
                   <tr><td class="num-cell">12</td><td><strong>Third-Party Management</strong></td><td class="reading">Vendor risk, secure integrations</td><td class="reading">Vendor assessment; secure data sharing; monitor third-party access</td></tr>
                 </tbody>
               </table>
@@ -563,7 +568,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="crosswalk">
             <div class="section-head"><h2>3 &middot; From Pillar to Capability to Tool</h2></div>
-            <p>The pillars aren&rsquo;t a competing model &mdash; they&rsquo;re the same substance the frameworks demand and the tools deliver, in blueprint form. This crosswalk ties each pillar to the universal control capability behind it (from the <a href="/">58-framework analysis</a>) and the tool category that implements it (from the <a href="/cybersecurity-tooling-landscape">tooling landscape</a>).</p>
+            <p>The pillars aren&rsquo;t a competing model &mdash; they&rsquo;re the same substance the frameworks demand and the tools deliver, in blueprint form. This crosswalk ties each pillar to the universal control capability behind it (from the <a href="/">58-framework analysis</a>) and the tool category that implements it (from the <a href="/cybersecurity-tooling-landscape#six-jobs">tooling landscape</a>).</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Pillar</th><th>Universal capability</th><th>Tool category</th></tr></thead>

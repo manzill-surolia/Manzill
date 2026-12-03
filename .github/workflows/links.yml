@@ -1,0 +1,45 @@
+name: Internal links
+
+# Checks the links between the cyber-security articles (scripts/check_internal_links.py):
+# every internal link and #section resolves, no link points at a redirect stub, and every
+# article has at least 3 links out to other articles in its text and 2 in. Section ids are
+# link targets, so renaming one fails here instead of silently breaking links.
+
+on:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "scripts/check_internal_links.py"
+      - "scripts/build_article_links.py"
+      - "scripts/build_sitemap.py"
+      - ".github/workflows/links.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "scripts/check_internal_links.py"
+      - "scripts/build_article_links.py"
+      - "scripts/build_sitemap.py"
+      - ".github/workflows/links.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Check internal links
+        run: python scripts/check_internal_links.py --strict

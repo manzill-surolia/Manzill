@@ -259,6 +259,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -531,7 +536,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">XML / JWT</span><span class="lbl">SAML speaks XML, OIDC speaks JWT</span></div>
               <div class="stat"><span class="num">:22</span><span class="lbl">SSH &mdash; a different layer entirely</span></div>
             </div>
-            <p class="lede">Half the confusion in identity comes from comparing things that aren&rsquo;t comparable. <strong>SAML</strong> and <strong>OpenID Connect</strong> answer &ldquo;who is this user?&rdquo; and hand you single sign-on. <strong>OAuth 2.0</strong> answers a different question &mdash; &ldquo;may this app act on the user&rsquo;s behalf?&rdquo; &mdash; and was never meant to log anyone in. <strong>SSH</strong> isn&rsquo;t web identity at all; it&rsquo;s a secure channel for reaching a machine. Sort them by the question they answer and the whole space clicks into place.</p>
+            <p class="lede">Half the confusion in identity comes from comparing things that aren&rsquo;t comparable. <strong>SAML</strong> and <strong>OpenID Connect</strong> answer &ldquo;who is this user?&rdquo; and hand you single sign-on. <strong>OAuth 2.0</strong> answers a different question &mdash; &ldquo;may this app act on the user&rsquo;s behalf?&rdquo; &mdash; and was never meant to log anyone in. <strong>SSH</strong> isn&rsquo;t web identity at all; it&rsquo;s <a href="/osi-model-attacks#protocols">a secure channel for reaching a machine</a>. Sort them by the question they answer and the whole space clicks into place.</p>
           </section>
 
           <section id="authn-authz">
@@ -630,6 +635,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>SSH is a different layer</strong> &mdash; machine/human remote access and an encrypted channel, not web SSO.</li>
               <li><strong>Same principle underneath</strong> &mdash; a trusted third party vouches so the resource never handles your password.</li>
             </ul>
+            <p class="note">OAuth grants are also where unapproved AI apps reach company data (see <a href="/shadow-ai#detect">Shadow AI</a>), and AI agents need the same scoped access (see <a href="/ai-security#surface">AI Security</a>).</p>
             <p class="method"><strong>Sources &amp; method.</strong> Descriptions follow the protocol specifications &mdash; SAML 2.0 (OASIS), OAuth 2.0 (RFC 6749), OpenID Connect (OpenID Foundation) and the SSH protocol (RFC 4251&ndash;4254). Flows are simplified to the common case (SP-initiated SSO; authorization-code grant; public-key SSH). Original synthesis; no third-party graphics or text reproduced.</p>
           </section>
 

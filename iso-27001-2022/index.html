@@ -494,6 +494,11 @@ table.heatmap tr.hm-total th, table.heatmap tr.hm-total td { border-top: 2px sol
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -770,7 +775,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">28/30</span><span class="lbl">clauses with a close match in ISO&nbsp;42001</span></div>
             </div>
             <p class="lede"><strong>ISO/IEC 27001</strong> is the international standard for an information security management system (ISMS): the policies, processes and controls an organization uses to find its information-security risks, treat them, and keep doing so as the business changes. ISO and IEC publish it jointly, and it is the one standard in the ISO/IEC 27000 family that an organization can be certified against. The others, such as ISO/IEC 27002, give guidance.</p>
-            <p>It comes in two parts. <strong>Clauses 4&ndash;10</strong> are the management system: understand the context, get leadership to own it, plan through risk assessment, give it resources, run it, measure it and improve it. They follow the same structure as ISO&rsquo;s other management-system standards, such as ISO 9001 and ISO/IEC 42001. <strong>Annex&nbsp;A</strong> is a catalogue of 93 controls in four themes. The risk assessment decides which of them are needed, and the Statement of Applicability records each choice and its reason.</p>
+            <p>It comes in two parts. <strong>Clauses 4&ndash;10</strong> are the management system: understand the context, get leadership to own it, plan through risk assessment, give it resources, run it, measure it and improve it. They follow the same structure as ISO&rsquo;s other management-system standards, such as ISO 9001 and <a href="/ai-security#governance">ISO/IEC 42001</a>. <strong>Annex&nbsp;A</strong> is a catalogue of 93 controls in four themes. The risk assessment decides which of them are needed, and the Statement of Applicability records each choice and its reason.</p>
 
           </section>
 
@@ -1135,7 +1140,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="thr-row"><span class="thr-lab">New in 2022<span class="thr-sub">added controls</span></span><span class="meter"><span class="track"><span class="fill" style="width:10%"></span></span><b>11</b></span></div>
               <p class="note">57 merged + 56 carried + 1 split = the 114 old controls; 24 + 56 + 2 + 11 = the 93 new ones.</p>
             </figure>
-            <h3 class="sub-h">14 domains became 4 themes</h3>
+            <h3 class="sub-h" id="domains-to-themes">14 domains became 4 themes</h3>
             <p>The 2013 Annex A grouped controls into fourteen numbered domains (A.5&ndash;A.18). The 2022 edition flattens them into four themes, each a single clause. Every old domain still lives inside one of the four &mdash; the syllabus did not change, its filing system did.</p>
             <div class="table-wrap animate">
               <table class="data-table">
@@ -1150,7 +1155,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             </div>
             <p class="note">37 + 8 + 14 + 34 = 93. Organizational and Technological carry three-quarters of the catalogue between them.</p>
             <div class="callout"><p>&#9656; Re-theming is why a control&rsquo;s number changed even when its meaning did not. A.9.2.3 &ldquo;Privileged access rights&rdquo; (2013) is now A.8.2 &mdash; same requirement, new address. Your Statement of Applicability needs re-numbering, not re-thinking.</p></div>
-            <h3 class="sub-h">The 11 new controls</h3>
+            <h3 class="sub-h" id="new-controls">The 11 new controls</h3>
             <p>These are the only controls with no ancestor in 2013. Read as a list, they are a decade of threat evolution written into the standard: the cloud became default, data started leaving in bulk, and development moved left.</p>
             <div class="table-wrap animate">
               <table class="data-table">
@@ -1172,7 +1177,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             </div>
             <div class="callout"><p>&#9656; Eight of the eleven are Technological, and four of those (deletion, masking, DLP, monitoring) are data-centric. If you built an ISMS in the 2010s, this table is your gap list.</p></div>
             <p class="note">The other structural change, five attributes on every control, is counted in <a href="#concentrate">section 3</a>.</p>
-            <h3 class="sub-h">What changed outside Annex&nbsp;A</h3>
+            <h3 class="sub-h" id="outside-annex-a">What changed outside Annex&nbsp;A</h3>
             <p>The management-system clauses (4&ndash;10) are largely stable, but the revision is not <em>only</em> about controls. A handful of requirement-level edits are easy to miss and are exactly what auditors check first on a transition.</p>
             <div class="table-wrap animate">
               <table class="data-table">
@@ -1189,13 +1194,13 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <h3 class="sub-h">The transition is over</h3>
+            <h3 class="sub-h" id="transition">The transition is over</h3>
             <p>ISO/IEC 27001:2022 was published on <strong>25 October 2022</strong>. The accreditation bodies set a <strong>three-year transition</strong>, so certificates issued against the 2013 edition ceased to be valid after <strong>31 October 2025</strong>. As of this writing that window is closed: a &ldquo;current&rdquo; ISO 27001 certificate now means the 2022 edition, full stop. If any part of your programme still references the 2013 Annex A, it is not a future task &mdash; it is a live nonconformity.</p>
             <ul class="takeaways">
               <li><strong>Re-baseline the Statement of Applicability</strong> &mdash; restate it against the 93 controls, preserving justification and mapping old numbers forward.</li>
               <li><strong>Gap-assess the 11 new controls</strong> &mdash; threat intelligence, cloud, ICT continuity, config mgmt, deletion, masking, DLP, monitoring, web filtering, physical monitoring, secure coding.</li>
               <li><strong>Close the clause edits</strong> &mdash; add &ldquo;planning of changes&rdquo; (6.3), monitor objectives (6.2), and fold climate into context (Amd&nbsp;1:2024).</li>
-              <li><strong>Re-run the risk treatment</strong> so each residual risk points at a 2022 control reference.</li>
+              <li><strong>Re-run the risk treatment</strong> so each <a href="/inherent-vs-residual-risk">residual risk</a> points at a 2022 control reference.</li>
               <li><strong>Update audit &amp; review evidence</strong> &mdash; internal audit programme, management review inputs, and training material all cite the new structure.</li>
             </ul>
           </section>
@@ -1206,10 +1211,10 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Count clauses and Annex&nbsp;A together</strong> &mdash; 123 controls, not 93. The 30 clauses carry 14 of the 21 mandatory documents.</li>
               <li><strong>Mandatory means the wording says so.</strong> 14 clause documents always; 7 Annex&nbsp;A ones once the control is in your Statement of Applicability. No physical control asks for one.</li>
               <li><strong>Prevention dominates.</strong> 83 of 93 Annex&nbsp;A controls are preventive and only 6 support Recover, so test detection and recovery on purpose.</li>
-              <li><strong>Reuse the system for ISO&nbsp;42001 and ISO&nbsp;27701</strong> &mdash; they share ISO 27001&rsquo;s clause structure and most of its language.</li>
+              <li><strong>Reuse the system for ISO&nbsp;42001 and <a href="/dpdp-gdpr-iso-27701">ISO&nbsp;27701</a></strong> &mdash; they share ISO 27001&rsquo;s clause structure and most of its language.</li>
               <li><strong>The 11 new controls are the real change since 2013</strong> &mdash; threat intelligence, cloud, data deletion, masking, leakage prevention and secure coding among them. Since 31&nbsp;October 2025 only the 2022 edition counts.</li>
             </ul>
-            <p class="method"><strong>Sources &amp; method.</strong> Control numbers and titles are from ISO/IEC 27001:2022 with Amendment&nbsp;1:2024 (titles only are reproduced here, not the standard&rsquo;s text). Mandatory documents: for clauses 4&ndash;10, the documented information the clauses require, as listed in <a href="/isms-document-set">ISMS Document Set</a>; for Annex&nbsp;A, the controls whose own statement requires documentation, paraphrased. Attributes are ISO/IEC 27002:2022&rsquo;s, checked control by control against the standard. The crosswalk uses BGE-small sentence embeddings of each control&rsquo;s title and text across 22 frameworks: the heatmap counts controls whose best match in a framework scores at least 0.80, and the index shows each control&rsquo;s single closest match. The 2013 &rarr; 2022 figures come from ISO/IEC 27001:2022, ISO/IEC 27002:2022&rsquo;s mapping to the 2013 controls, Amendment&nbsp;1:2024 and the accreditation bodies&rsquo; transition timeline. All counts are reproduced by <code>scripts/regulation_stats.py</code> in this site&rsquo;s repository. Similarity is not equivalence; read both controls before relying on a mapping.</p>
+            <p class="method"><strong>Sources &amp; method.</strong> Control numbers and titles are from ISO/IEC 27001:2022 with Amendment&nbsp;1:2024 (titles only are reproduced here, not the standard&rsquo;s text). Mandatory documents: for clauses 4&ndash;10, the documented information the clauses require, as listed in <a href="/isms-document-set#mandatory">ISMS Document Set</a>; for Annex&nbsp;A, the controls whose own statement requires documentation, paraphrased. Attributes are ISO/IEC 27002:2022&rsquo;s, checked control by control against the standard. The crosswalk uses BGE-small sentence embeddings of each control&rsquo;s title and text across 22 frameworks: the heatmap counts controls whose best match in a framework scores at least 0.80, and the index shows each control&rsquo;s single closest match. The 2013 &rarr; 2022 figures come from ISO/IEC 27001:2022, ISO/IEC 27002:2022&rsquo;s mapping to the 2013 controls, Amendment&nbsp;1:2024 and the accreditation bodies&rsquo; transition timeline. All counts are reproduced by <code>scripts/regulation_stats.py</code> in this site&rsquo;s repository. Similarity is not equivalence; read both controls before relying on a mapping.</p>
           </section>
 
 

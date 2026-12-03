@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -562,7 +567,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><span class="tag">Platform engineer</span></td><td class="reading">Kubernetes, container platform, internal developer tooling</td><td class="reading">Kubernetes, Docker, OpenShift, Helm, Argo CD, Flux</td><td class="reading">Cluster hardening, admission policies, signed images only</td></tr>
                   <tr><td><span class="tag">Cloud / infrastructure engineer</span></td><td class="reading">Accounts, networks, infrastructure-as-code</td><td class="reading">AWS, Azure, GCP, Terraform, AWS CDK, Bicep, Linux and Windows administration</td><td class="reading">Least-privilege IAM, IaC scanning, cloud posture</td></tr>
                   <tr><td><span class="tag">CI/CD engineer</span></td><td class="reading">Build and release pipelines</td><td class="reading">Jenkins, GitHub Actions, Azure DevOps</td><td class="reading">Pipeline secrets, runner isolation, branch protection, artefact signing</td></tr>
-                  <tr><td><span class="tag">SRE / observability</span></td><td class="reading">Reliability, monitoring, incident response</td><td class="reading">Prometheus, Grafana, ELK, Datadog, Splunk</td><td class="reading">Security logging, alert routing to the SOC, runbooks</td></tr>
+                  <tr><td><span class="tag">SRE / observability</span></td><td class="reading">Reliability, monitoring, incident response</td><td class="reading">Prometheus, Grafana, ELK, Datadog, Splunk</td><td class="reading">Security logging, alert routing to the <a href="/soc-siem-soar">SOC</a>, runbooks</td></tr>
                   <tr><td><span class="tag">Automation developer</span></td><td class="reading">Tooling and glue code</td><td class="reading">Go, Python, Bash, PowerShell</td><td class="reading">Secure coding in the tooling itself; no secrets in scripts</td></tr>
                   <tr><td><span class="tag">DevSecOps / product security</span></td><td class="reading">Security checks across the pipeline</td><td class="reading">SonarQube, Trivy and the &ldquo;twenty other DevSecOps tools&rdquo;</td><td class="reading">Choose, tune and own the checks; triage findings with developers</td></tr>
                 </tbody>
@@ -588,7 +593,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">The free tools in this pipeline are covered in <a href="/open-source-security-stack">Open-Source Security Stack</a>. Fail builds only on high-confidence, fixable findings; everything else becomes a ticket, or developers learn to ignore the pipeline.</p>
+            <p class="note">The free tools in this pipeline are covered in <a href="/open-source-security-stack#pipeline">Open-Source Security Stack</a>. Fail builds only on high-confidence, fixable findings; everything else becomes a ticket, or developers learn to ignore the pipeline.</p>
           </section>
 
           <section id="path">
@@ -617,7 +622,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">The offensive and defensive security careers that sit next to these roles are in <a href="/red-blue-purple-teams">Red, Blue &amp; Purple Teams</a>.</p>
+            <p class="note">The offensive and defensive security careers that sit next to these roles are in <a href="/red-blue-purple-teams#careers">Red, Blue &amp; Purple Teams</a>.</p>
           </section>
 
           <section id="bottom-line">

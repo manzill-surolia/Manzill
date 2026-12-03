@@ -250,6 +250,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -580,7 +585,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; See <a href="/soc-siem-soar">SOC &middot; SIEM &middot; SOAR</a> for the machinery that moves these two clocks &mdash; the SIEM shortens MTTD, the SOAR shortens MTTR.</p></div>
+            <div class="callout"><p>&#9656; See <a href="/soc-siem-soar#layers">SOC &middot; SIEM &middot; SOAR</a> for the machinery that moves these two clocks &mdash; the SIEM shortens MTTD, the SOAR shortens MTTR.</p></div>
           </section>
 
           <section id="leading">
@@ -595,7 +600,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; For the board, roll 24 down to ~5: <strong>MTTD, MTTR, patch compliance, phishing click rate, and business-continuity readiness.</strong> One detection clock, one response clock, one hygiene leading-indicator, one human leading-indicator, one resilience outcome.</p></div>
+            <div class="callout"><p>&#9656; <a href="/ciso-cybersecurity-strategy#board">For the board</a>, roll 24 down to ~5: <strong>MTTD, MTTR, patch compliance, phishing click rate, and business-continuity readiness.</strong> One detection clock, one response clock, one hygiene leading-indicator, one human leading-indicator, one resilience outcome.</p></div>
           </section>
 
           <section id="bottom-line">
@@ -607,7 +612,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Lead, don&rsquo;t just lag</strong> &mdash; move patch compliance and click rate to move the breach count.</li>
               <li><strong>Five, not twenty-four, for the board</strong> &mdash; detection, response, hygiene, humans, resilience.</li>
             </ul>
-            <p class="method"><strong>Sources &amp; method.</strong> The eight domains and their KPIs reflect common security-operations and GRC scorecards; definitions describe standard usage. &ldquo;Good when&rdquo; directions and the leading/lagging split are the author&rsquo;s analysis. No fixed benchmark values are asserted &mdash; targets depend on sector and maturity. Original analysis; no third-party graphics or text reproduced.</p>
+            <p class="method"><strong>Sources &amp; method.</strong> The eight domains and their KPIs reflect common security-operations and <a href="/grc-decoded">GRC</a> scorecards; definitions describe standard usage. &ldquo;Good when&rdquo; directions and the leading/lagging split are the author&rsquo;s analysis. No fixed benchmark values are asserted &mdash; targets depend on sector and maturity. Original analysis; no third-party graphics or text reproduced.</p>
           </section>
 
           <!--RELATED-->

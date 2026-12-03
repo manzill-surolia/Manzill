@@ -688,6 +688,11 @@ ul.more-list .m-desc { display: block; font-size: .82rem; color: var(--muted); f
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -1112,7 +1117,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <li><strong>~2 in 3 controls are restatements</strong> &mdash; of a control already written in another regulation.</li>
           <li><strong>Logging first</strong> &mdash; present in 97% of frameworks &mdash; the highest-leverage first investment.</li>
           <li><strong>Collapse the duplicates</strong> &mdash; CMMC L2 and NIST 800-171 are 94% the same; map one to the other, don&rsquo;t run two programmes.</li>
-          <li><strong>Weight by impact</strong> &mdash; GDPR is small by control-count but carries the largest penalties &mdash; count is not consequence.</li>
+          <li><strong>Weight by impact</strong> &mdash; <a href="/dpdp-gdpr-iso-27701">GDPR</a> is small by control-count but carries the largest penalties &mdash; count is not consequence.</li>
           <li><strong>Build once, report many</strong> &mdash; the redundancy is at the control level, so a single capability answers dozens of identifiers.</li>
             </ul>
             <p class="method"><strong>Method.</strong> Each control&rsquo;s title + requirement text was vectorised with TF-IDF (1&ndash;2-word terms); twins, framework similarity and themes are derived from cosine similarity, nearest-neighbour search and k-means clustering over those vectors.</p>

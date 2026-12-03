@@ -299,6 +299,11 @@ a.inline-link:hover { text-decoration: underline; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -596,7 +601,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <tbody>
                   <tr><td><strong>Qualitative</strong> &mdash; this page</td><td class="reading">Words: Very Low &hellip; Very High</td><td class="reading">Communicating risk to decision makers</td></tr>
                   <tr><td><strong>Semi-quantitative</strong></td><td class="reading">Bins, scales or representative numbers that mean nothing outside the assessment (1&ndash;5, 0&ndash;100)</td><td class="reading">Ranking many risks against each other &mdash; see <a href="/semi-quantitative-risk-scoring" class="inline-link">Semi-Quantitative Risk Scoring</a></td></tr>
-                  <tr><td><strong>Quantitative</strong></td><td class="reading">Numbers that keep their meaning outside the assessment (dollars, events per year)</td><td class="reading">Cost-benefit decisions on controls &mdash; see <a href="/inherent-vs-residual-risk" class="inline-link">Inherent vs Residual Risk</a></td></tr>
+                  <tr><td><strong>Quantitative</strong></td><td class="reading">Numbers that keep their meaning outside the assessment (dollars, events per year)</td><td class="reading">Cost-benefit decisions on controls &mdash; see <a href="/inherent-vs-residual-risk#methods" class="inline-link">Inherent vs Residual Risk</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -622,7 +627,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">Each of these NIST tables also carries a semi-quantitative column (e.g. Very High = 96&ndash;100 or 10). A purely qualitative assessment ignores it; the <a href="/semi-quantitative-risk-scoring" class="inline-link">semi-quantitative page</a> uses it.</p>
+            <p class="note">Each of these NIST tables also carries a semi-quantitative column (e.g. Very High = 96&ndash;100 or 10). A purely qualitative assessment ignores it; the <a href="/semi-quantitative-risk-scoring#scales" class="inline-link">semi-quantitative page</a> uses it.</p>
           </section>
 
           <section id="matrix">
@@ -689,7 +694,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>Use it when</th><th>Move on when</th></tr></thead>
                 <tbody>
-                  <tr><td class="reading">You are building a first risk register and need coverage fast</td><td class="reading">You need to rank 40 risks that all came out &ldquo;Moderate&rdquo; &mdash; go <a href="/semi-quantitative-risk-scoring" class="inline-link">semi-quantitative</a></td></tr>
+                  <tr><td class="reading">You are building a first <a href="/project-management-templates">risk register</a> and need coverage fast</td><td class="reading">You need to rank 40 risks that all came out &ldquo;Moderate&rdquo; &mdash; go <a href="/semi-quantitative-risk-scoring" class="inline-link">semi-quantitative</a></td></tr>
                   <tr><td class="reading">Data is thin and an honest answer is a range of opinion</td><td class="reading">A control costs real money and you must show it pays for itself &mdash; go quantitative</td></tr>
                   <tr><td class="reading">The audience is a board or a regulator who wants a level, not a model</td><td class="reading">You are rating individual application flaws &mdash; use <a href="/owasp-risk-rating" class="inline-link">OWASP Risk Rating</a> or <a href="/vulnerability-scoring" class="inline-link">CVSS and SSVC</a></td></tr>
                 </tbody>

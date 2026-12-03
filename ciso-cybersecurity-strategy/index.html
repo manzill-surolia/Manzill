@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -552,7 +557,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">5</span><span class="lbl">verbs of resilience</span></div>
               <div class="stat"><span class="num">6 h</span><span class="lbl">CERT-In incident-reporting window in India</span></div>
             </div>
-            <p class="lede">Most security strategies fail in one of two ways. Either they start with tools &mdash; a SIEM, an EDR, a zero-trust product &mdash; and work backwards to a justification, or they are a list of good intentions with no order and no owner. A strategy a board can fund starts from <strong>what the business must not lose</strong>, ranks risks against that, fixes the most dangerous first, and reports progress in the board&rsquo;s language.</p>
+            <p class="lede">Most security strategies fail in one of two ways. Either they start with tools &mdash; a <a href="/soc-siem-soar">SIEM</a>, an EDR, a <a href="/evolution-of-cybersecurity">zero-trust</a> product &mdash; and work backwards to a justification, or they are a list of good intentions with no order and no owner. A strategy a board can fund starts from <strong>what the business must not lose</strong>, ranks risks against that, fixes the most dangerous first, and reports progress in the board&rsquo;s language.</p>
           </section>
 
           <section id="steps">
@@ -563,7 +568,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <tbody>
                   <tr><td class="ref">1</td><td><strong>Understand business objectives</strong></td><td class="reading">Align security goals with business goals; identify the crown-jewel services, data and assets</td><td class="reading">Critical-asset list, business impact analysis</td></tr>
                   <tr><td class="ref">2</td><td><strong>Conduct a risk assessment</strong></td><td class="reading">Threats and vulnerabilities against those assets; likelihood and impact; rank by business impact</td><td class="reading">Risk register, top-10 risks</td></tr>
-                  <tr><td class="ref">3</td><td><strong>Establish security policies</strong></td><td class="reading">Acceptable use, data handling, access, sharing; aligned to laws (DPDP Act, GDPR); reviewed as threats change</td><td class="reading">Policy set, communicated and acknowledged</td></tr>
+                  <tr><td class="ref">3</td><td><strong>Establish security policies</strong></td><td class="reading">Acceptable use, data handling, access, sharing; aligned to laws (<a href="/dpdp-gdpr-iso-27701">DPDP</a> Act, GDPR); reviewed as threats change</td><td class="reading">Policy set, communicated and acknowledged</td></tr>
                   <tr><td class="ref">4</td><td><strong>Implement access management</strong></td><td class="reading">Role-based access, MFA (phishing-resistant for admins), least privilege, regular access reviews</td><td class="reading">IAM baseline, privileged-access controls</td></tr>
                   <tr><td class="ref">5</td><td><strong>Deploy security tools</strong></td><td class="reading">Firewalls, IDS/IPS, endpoint protection, SIEM; then EDR/XDR and zero-trust access &mdash; configured and monitored, not just bought</td><td class="reading">Tool stack mapped to risks</td></tr>
                   <tr><td class="ref">6</td><td><strong>Manage vendors</strong></td><td class="reading">Assess third-party security; contract clauses; review vendor access regularly</td><td class="reading">Vendor tiering, third-party risk register</td></tr>
@@ -586,11 +591,11 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><span class="tag">Days 0&ndash;30</span></td><td><strong>Listen &amp; stop the bleeding</strong></td><td class="reading">Meet business owners (step 1); asset and access inventory; MFA on email, VPN and admin accounts; confirm backups restore; an IR contact list and CERT-In reporting path</td></tr>
                   <tr><td><span class="tag">Days 31&ndash;90</span></td><td><strong>Assess &amp; decide</strong></td><td class="reading">Risk assessment and top-10 risks (2); risk appetite agreed with leadership; policy gaps (3); vendor tiering (6); first tabletop exercise (7)</td></tr>
                   <tr><td><span class="tag">Months 4&ndash;6</span></td><td><strong>Fix the top risks</strong></td><td class="reading">Privileged access and access reviews (4); EDR coverage and logging into a SIEM (5); phishing programme live (8)</td></tr>
-                  <tr><td><span class="tag">Months 7&ndash;12</span></td><td><strong>Prove &amp; mature</strong></td><td class="reading">KPIs and KRIs reported monthly (9); internal audit against ISO 27001 or NIST CSF; second exercise; next year&rsquo;s budget built from the risk register</td></tr>
+                  <tr><td><span class="tag">Months 7&ndash;12</span></td><td><strong>Prove &amp; mature</strong></td><td class="reading">KPIs and <a href="/cybersecurity-kris">KRIs</a> reported monthly (9); internal audit against <a href="/iso-27001-2022">ISO 27001</a> or NIST CSF; second exercise; next year&rsquo;s budget built from the risk register</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; In India, two obligations belong in the first 30 days, not the first year: <strong>report specified cyber incidents to CERT-In within 6 hours</strong> of noticing them, and <strong>keep ICT system logs for 180 days</strong> (CERT-In directions of April 2022).</p></div>
+            <div class="callout"><p>&#9656; In India, two obligations belong in the first 30 days, not the first year: <strong>report specified cyber incidents to <a href="/cyber-crime-and-law-in-india#changing">CERT-In</a> within 6 hours</strong> of noticing them, and <strong>keep ICT system logs for 180 days</strong> (CERT-In directions of April 2022).</p></div>
           </section>
 
           <section id="layers">
@@ -610,7 +615,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">For the full twelve-domain view, see <a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a>; for the network layers in detail, <a href="/osi-model-attacks">OSI Model, Attacked Layer by Layer</a>.</p>
+            <p class="note">For the full twelve-domain view, see <a href="/12-pillars-of-cyber-defense#pillars">12 Pillars of Cyber Defense</a>; for the network layers in detail, <a href="/osi-model-attacks#layers">OSI Model, Attacked Layer by Layer</a>.</p>
           </section>
 
           <section id="resilience">
@@ -624,7 +629,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><strong>Know the estate</strong></td><td class="reading">Assets, services, suppliers and dependencies &mdash; including what faces the internet</td><td class="reading">Asset inventory, external attack-surface monitoring, critical-service dependency maps</td></tr>
                   <tr><td><strong>Control access</strong></td><td class="reading">Users, devices, workloads and AI agents get only what they need</td><td class="reading">Phishing-resistant MFA and passkeys, just-in-time privileged access, human and machine identity lifecycle</td></tr>
                   <tr><td><strong>Build securely</strong></td><td class="reading">Remove weaknesses before release, not after</td><td class="reading">Secure-by-default products, SBOM and dependency checks, secret scanning, cloud posture control</td></tr>
-                  <tr><td><strong>Contain fast</strong></td><td class="reading">Detect, isolate and coordinate</td><td class="reading">Telemetry from endpoint, identity, SaaS and cloud; containment playbooks; remediation prioritised by the CISA KEV list and business criticality</td></tr>
+                  <tr><td><strong>Contain fast</strong></td><td class="reading">Detect, isolate and coordinate</td><td class="reading">Telemetry from endpoint, identity, SaaS and cloud; containment playbooks; remediation prioritised by the CISA <a href="/vulnerability-scoring#kev">KEV</a> list and business criticality</td></tr>
                   <tr><td><strong>Recover cleanly</strong></td><td class="reading">Restore trusted services and learn</td><td class="reading">Isolated, immutable backups; tested restores, including after a destructive attack; post-incident reviews</td></tr>
                 </tbody>
               </table>
@@ -640,7 +645,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <thead><tr><th>Board question</th><th>Evidence to show</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Are we within our risk appetite?</strong></td><td class="reading">Top risks vs appetite, trend since last quarter</td></tr>
-                  <tr><td><strong>How fast do we spot and stop attacks?</strong></td><td class="reading">MTTD and MTTR &mdash; see <a href="/cybersecurity-kpis">Cybersecurity KPIs</a></td></tr>
+                  <tr><td><strong>How fast do we spot and stop attacks?</strong></td><td class="reading">MTTD and MTTR &mdash; see <a href="/cybersecurity-kpis#clocks">Cybersecurity KPIs</a></td></tr>
                   <tr><td><strong>Are the basics done?</strong></td><td class="reading">MFA coverage, patching of known-exploited vulnerabilities, EDR coverage</td></tr>
                   <tr><td><strong>Could we recover?</strong></td><td class="reading">Last restore test, RTO met or missed, last IR exercise</td></tr>
                   <tr><td><strong>Are we compliant?</strong></td><td class="reading">Open audit findings, regulatory deadlines, third-party issues</td></tr>

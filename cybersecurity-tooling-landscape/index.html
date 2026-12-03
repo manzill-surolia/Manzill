@@ -305,6 +305,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -577,7 +582,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">9</span><span class="lbl">categories the top platform spans</span></div>
               <div class="stat"><span class="num">10+</span><span class="lbl">open-source substitutes</span></div>
             </div>
-            <p class="lede">The security market <em>looks</em> like an unmanageable wall of acronyms &mdash; SIEM, SOAR, EDR, XDR, NDR, CSPM, CNAPP, ZTNA, PAM, DLP, ASM, TIP. Catalogue the roughly 150 named products and the sprawl collapses. The 17 categories answer only <strong>six underlying jobs</strong>; the same seven or eight vendors reappear category after category; and almost every category has a mature <strong>open-source substitute</strong>. What reads as 17 buying decisions is closer to six &mdash; and increasingly one platform decision.</p>
+            <p class="lede">The security market <em>looks</em> like an unmanageable wall of acronyms &mdash; <a href="/soc-siem-soar">SIEM</a>, SOAR, EDR, XDR, NDR, CSPM, CNAPP, ZTNA, PAM, DLP, ASM, TIP. Catalogue the roughly 150 named products and the sprawl collapses. The 17 categories answer only <strong>six underlying jobs</strong>; the same seven or eight vendors reappear category after category; and almost every category has a mature <strong>open-source substitute</strong>. What reads as 17 buying decisions is closer to six &mdash; and increasingly one platform decision.</p>
 
             <figure class="chart-card animate">
               <figcaption>Where the 17 categories sit &mdash; share by job</figcaption>
@@ -599,9 +604,9 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <tbody>
                   <tr><td><strong>Detect &amp; Respond</strong></td><td class="reading">SIEM, SOAR, EDR, NDR, XDR, Threat Intelligence, Deception</td><td class="reading">&ldquo;Is something happening, and can we stop it fast?&rdquo;</td></tr>
                   <tr><td><strong>Manage Exposure</strong></td><td class="reading">Attack Surface Mgmt, Vulnerability/Patch Mgmt, CSPM/CNAPP</td><td class="reading">&ldquo;What can an attacker even reach?&rdquo;</td></tr>
-                  <tr><td><strong>Control Identity</strong></td><td class="reading">IAM, Privileged Access Mgmt, Zero-Trust Network Access</td><td class="reading">&ldquo;Who is this, and what should they touch?&rdquo;</td></tr>
+                  <tr><td><strong>Control Identity</strong></td><td class="reading">IAM, Privileged Access Mgmt, <a href="/evolution-of-cybersecurity">Zero-Trust</a> Network Access</td><td class="reading">&ldquo;Who is this, and what should they touch?&rdquo;</td></tr>
                   <tr><td><strong>Protect Data</strong></td><td class="reading">Data Loss Prevention, Email Security / Anti-Phishing</td><td class="reading">&ldquo;Is sensitive data staying where it belongs?&rdquo;</td></tr>
-                  <tr><td><strong>Govern Risk</strong></td><td class="reading">GRC platforms</td><td class="reading">&ldquo;Can we prove we&rsquo;re managing all of the above?&rdquo;</td></tr>
+                  <tr><td><strong>Govern Risk</strong></td><td class="reading"><a href="/grc-platforms#families">GRC platforms</a></td><td class="reading">&ldquo;Can we prove we&rsquo;re managing all of the above?&rdquo;</td></tr>
                   <tr><td><strong>Test Defences</strong></td><td class="reading">Penetration testing / red-team / adversary simulation</td><td class="reading">&ldquo;Does any of this actually work?&rdquo;</td></tr>
                 </tbody>
               </table>
@@ -653,7 +658,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>Commercial category</th><th>Open-source substitute</th><th>Does the job of</th></tr></thead>
                 <tbody>
-                  <tr><td>SIEM / log analytics</td><td><span class="tag">Wazuh</span> &middot; <span class="tag">Elastic</span></td><td class="reading">Collection, correlation, alerting</td></tr>
+                  <tr><td>SIEM / log analytics</td><td><span class="tag"><a href="/open-source-security-stack">Wazuh</a></span> &middot; <span class="tag">Elastic</span></td><td class="reading">Collection, correlation, alerting</td></tr>
                   <tr><td>NDR / IDS</td><td><span class="tag">Zeek</span> &middot; <span class="tag">Suricata</span> &middot; <span class="tag">Snort</span></td><td class="reading">Network detection &amp; traffic analysis</td></tr>
                   <tr><td>SOAR / case mgmt</td><td><span class="tag">TheHive</span></td><td class="reading">Incident response orchestration</td></tr>
                   <tr><td>Threat Intelligence</td><td><span class="tag">MISP</span> &middot; <span class="tag">OTX</span></td><td class="reading">Indicator sharing &amp; enrichment</td></tr>

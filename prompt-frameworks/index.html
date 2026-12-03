@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -628,9 +633,9 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section id="safe">
             <div class="section-head"><h2>5 &middot; Five Rules for Prompting Safely at Work</h2></div>
             <ol class="steps">
-              <li><strong>Use the approved tool.</strong> Confidential or personal data goes only into an enterprise AI service with no-training terms &mdash; never a personal account. See <a href="/shadow-ai">Shadow AI</a>.</li>
+              <li><strong>Use the approved tool.</strong> Confidential or <a href="/dpdp-gdpr-iso-27701">personal data</a> goes only into an enterprise AI service with no-training terms &mdash; never a personal account. See <a href="/shadow-ai">Shadow AI</a>.</li>
               <li><strong>Never paste secrets.</strong> Keys, passwords, tokens and connection strings do not belong in any prompt, even an approved one.</li>
-              <li><strong>Treat pasted content as untrusted.</strong> Emails, web pages and documents can carry hidden instructions (indirect prompt injection). Ask the model to summarise them, not to act on them.</li>
+              <li><strong>Treat pasted content as untrusted.</strong> Emails, web pages and documents can carry hidden instructions (indirect <a href="/ai-security#surface">prompt injection</a>). Ask the model to summarise them, not to act on them.</li>
               <li><strong>Ask for uncertainty.</strong> Tell the model to flag what it is unsure of and to cite its sources, then check the citations exist.</li>
               <li><strong>A human signs it.</strong> AI output is a draft. Anything sent, published or acted on needs a person who has read it and is accountable for it.</li>
             </ol>

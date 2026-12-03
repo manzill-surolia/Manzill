@@ -254,6 +254,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -526,7 +531,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">3</span><span class="lbl">levels: entry &rarr; pro &rarr; expert</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">HR filters on it: CISSP</span></div>
             </div>
-            <p class="lede">The certification landscape looks like an alphabet soup because it <em>is</em> one &mdash; forty-plus acronyms from a dozen competing bodies. But you never need more than a few. The trick is to read the map along two axes: <strong>which domain</strong> (SOC, offensive, cloud, GRC, privacy&hellip;) and <strong>which level</strong> (a foundational ticket, a professional credential, or an expert capstone). Pick a lane, walk it entry&rarr;expert, and let one or two certs from a neighbouring lane round you out. Badge-collecting is not a strategy.</p>
+            <p class="lede">The certification landscape looks like an alphabet soup because it <em>is</em> one &mdash; forty-plus acronyms from a dozen competing bodies. But you never need more than a few. The trick is to read the map along two axes: <strong>which domain</strong> (<a href="/soc-siem-soar">SOC</a>, offensive, cloud, <a href="/grc-decoded">GRC</a>, privacy&hellip;) and <strong>which level</strong> (a foundational ticket, a professional credential, or an expert capstone). Pick a lane, walk it entry&rarr;expert, and let one or two certs from a neighbouring lane round you out. Badge-collecting is not a strategy.</p>
           </section>
 
           <section id="domains">
@@ -542,7 +547,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><strong>SOC / Incident Response</strong></td><td class="reading">CyberOps Assoc., CFR</td><td class="reading">CySA+, GCIH, CDSA</td><td class="reading">GCIA, GMON, ECSA</td></tr>
                   <tr><td><strong>Digital Forensics</strong></td><td class="reading">&mdash;</td><td class="reading">GCFE, CHFI</td><td class="reading">GCFA</td></tr>
                   <tr><td><strong>Cloud Security</strong></td><td class="reading">CCSK</td><td class="reading">AWS/Azure/GCP security</td><td class="reading"><span class="tag star">CCSP</span>, GCSA</td></tr>
-                  <tr><td><strong>AppSec / DevSecOps</strong></td><td class="reading">&mdash;</td><td class="reading">CASE, GWEB</td><td class="reading">CSSLP, GSSP-Java</td></tr>
+                  <tr><td><strong>AppSec / <a href="/devops-devsecops-skills">DevSecOps</a></strong></td><td class="reading">&mdash;</td><td class="reading">CASE, GWEB</td><td class="reading">CSSLP, GSSP-Java</td></tr>
                   <tr><td><strong>Data Privacy</strong></td><td class="reading">CIPP</td><td class="reading">CIPM, CDPSE</td><td class="reading">&mdash;</td></tr>
                 </tbody>
               </table>

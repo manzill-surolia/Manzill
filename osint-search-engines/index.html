@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -580,7 +585,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Code leaks:</strong> search GitHub and grep.app for your domains, internal hostnames and key prefixes. Rotate anything found, then remove it.</li>
               <li><strong>Search-engine exposure:</strong> use Google operators (<code>site:</code>, <code>filetype:</code>, <code>intitle:</code>) on your own domains for documents and login pages that should not be indexed.</li>
               <li><strong>Reputation:</strong> look up your mail servers and public IPs in VirusTotal and OTX. A flagged address hurts email delivery and can signal a compromise.</li>
-              <li><strong>Record it:</strong> new findings feed the &ldquo;unknown internet-facing assets&rdquo; and &ldquo;critical services exposed&rdquo; risk indicators in <a href="/cybersecurity-kris">Cybersecurity KRIs</a>.</li>
+              <li><strong>Record it:</strong> new findings feed the &ldquo;unknown internet-facing assets&rdquo; and &ldquo;critical services exposed&rdquo; risk indicators in <a href="/cybersecurity-kris#pairs">Cybersecurity KRIs</a>.</li>
             </ol>
           </section>
 
@@ -594,11 +599,11 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td class="reading">Checking your own organisation&rsquo;s exposure</td><td><strong>Expected good practice</strong></td></tr>
                   <tr><td class="reading">Logging in to an exposed panel, database or device you found</td><td><strong>Unauthorised access</strong> &mdash; sections 43 and 66 of India&rsquo;s IT Act, 2000, whatever the default password was</td></tr>
                   <tr><td class="reading">Scanning or exploiting systems you do not own</td><td><strong>Only with written authorisation</strong>, such as a signed engagement or a bug-bounty scope</td></tr>
-                  <tr><td class="reading">Collecting staff names and emails</td><td><strong>Personal data</strong> &mdash; processing it can bring obligations under the DPDP Act; keep it to authorised work</td></tr>
+                  <tr><td class="reading">Collecting staff names and emails</td><td><strong>Personal data</strong> &mdash; processing it can bring obligations under the <a href="/dpdp-gdpr-iso-27701">DPDP</a> Act; keep it to authorised work</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">This is general information, not legal advice. See <a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a>.</p>
+            <p class="note">This is general information, not legal advice. See <a href="/cyber-crime-and-law-in-india#offences">Cyber Crime &amp; Law in India</a>.</p>
           </section>
 
           <section id="bottom-line">

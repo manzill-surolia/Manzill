@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -551,7 +556,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">3</span><span class="lbl">threshold bands: green, amber, red</span></div>
               <div class="stat"><span class="num">2 wks</span><span class="lbl">CISA deadline for newer known-exploited CVEs</span></div>
             </div>
-            <p class="lede">A security dashboard full of green KPIs can sit on top of a growing pile of risk. &ldquo;98% of critical vulnerabilities closed within SLA&rdquo; is a good KPI; it says nothing about the one internet-facing server with a vulnerability attackers are exploiting today. That second fact is a <strong>key risk indicator (KRI)</strong>. KPIs measure the performance of controls. KRIs measure the exposure the controls are supposed to reduce, and they are tied to risk appetite: each one has a threshold above which someone must act.</p>
+            <p class="lede">A security dashboard full of green KPIs can sit on top of a growing pile of risk. &ldquo;98% of critical vulnerabilities closed within SLA&rdquo; is a good KPI; it says nothing about the one <a href="/osint-search-engines#routine">internet-facing server</a> with a vulnerability attackers are exploiting today. That second fact is a <strong>key risk indicator (KRI)</strong>. KPIs measure the performance of controls. KRIs measure the exposure the controls are supposed to reduce, and they are tied to <a href="/inherent-vs-residual-risk#appetite">risk appetite</a>: each one has a threshold above which someone must act.</p>
             <p class="note">This page extends <a href="/cybersecurity-kpis">Cybersecurity KPIs</a>, which covers performance metrics and the MTTD/MTTR clocks.</p>
           </section>
 
@@ -629,7 +634,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">CISA can set a shorter deadline for an individual entry. EPSS (Exploit Prediction Scoring System, from FIRST) estimates the probability a vulnerability will be exploited in the next 30 days &mdash; a useful second sort after KEV. How CVSS, EPSS, KEV and SSVC fit together is worked through in <a href="/vulnerability-scoring" style="color:var(--link);font-weight:700">CVSS, EPSS, KEV &amp; SSVC, Compared</a>.</p>
+            <p class="note">CISA can set a shorter deadline for an individual entry. EPSS (Exploit Prediction Scoring System, from FIRST) estimates the probability a vulnerability will be exploited in the next 30 days &mdash; a useful second sort after KEV. How CVSS, EPSS, KEV and SSVC fit together is worked through in <a href="/vulnerability-scoring#pipeline" style="color:var(--link);font-weight:700">CVSS, EPSS, KEV &amp; SSVC, Compared</a>.</p>
           </section>
 
           <section id="board">

@@ -303,6 +303,11 @@ a.inline-link:hover { text-decoration: underline; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -594,7 +599,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">33&times;</span><span class="lbl">the expected loss a lower-scoring risk can carry (worked below)</span></div>
             </div>
             <p class="lede">NIST SP 800-30 Rev. 1 defines a <strong>semi-quantitative</strong> assessment as one that uses &ldquo;bins, scales, or representative numbers whose values and meanings are not maintained in other contexts.&rdquo; That last clause is the whole story. A risk scored 20 is worse than one scored 10 on <em>your</em> register, but it is not twice as bad, and a 20 on someone else&rsquo;s register may mean something else entirely. Used with that in mind, the method is the best tool there is for ranking a long list of risks quickly. Used as arithmetic, it misleads.</p>
-            <p>It sits between the two other approaches NIST describes: <a href="/qualitative-risk-matrix" class="inline-link">qualitative</a> (words combined by table) and quantitative (numbers that keep their meaning, like dollars per year &mdash; see <a href="/inherent-vs-residual-risk" class="inline-link">Inherent vs Residual Risk</a>).</p>
+            <p>It sits between the two other approaches NIST describes: <a href="/qualitative-risk-matrix" class="inline-link">qualitative</a> (words combined by table) and quantitative (numbers that keep their meaning, like dollars per year &mdash; see <a href="/inherent-vs-residual-risk#methods" class="inline-link">Inherent vs Residual Risk</a>).</p>
           </section>
 
           <section id="scales">
@@ -648,7 +653,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p>This is what semi-quantitative scoring does well: each control is visible as a move on one axis, and the register can be sorted. What it cannot say is whether going from 20 to 6 was worth what MFA and backups cost &mdash; for that, the same risk is worked in money in <a href="/inherent-vs-residual-risk" class="inline-link">Inherent vs Residual Risk</a>.</p>
+            <p>This is what semi-quantitative scoring does well: each control is visible as a move on one axis, and the register can be sorted. What it cannot say is whether going from 20 to 6 was worth what MFA and backups cost &mdash; for that, the same risk is worked in money in <a href="/inherent-vs-residual-risk#methods" class="inline-link">Inherent vs Residual Risk</a>.</p>
 
             <div class="calc" id="calc" aria-labelledby="calc-title">
               <h3 id="calc-title">Try it: 5&times;5 risk score</h3>
@@ -697,10 +702,10 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section id="fix">
             <div class="section-head"><h2>5 &middot; Making a 5&times;5 Honest</h2></div>
             <ol class="steps">
-              <li><strong>Give every level a numeric range</strong> &mdash; a frequency per year and a loss per event, like the table above. Words alone (&ldquo;likely&rdquo;, &ldquo;major&rdquo;) drift between assessors; see <a href="/qualitative-risk-matrix" class="inline-link">Qualitative Risk Matrix</a>.</li>
+              <li><strong>Give every level a numeric range</strong> &mdash; a frequency per year and a loss per event, like the table above. Words alone (&ldquo;likely&rdquo;, &ldquo;major&rdquo;) drift between assessors; see <a href="/qualitative-risk-matrix#definitions" class="inline-link">Qualitative Risk Matrix</a>.</li>
               <li><strong>Space the ranges by a constant factor</strong>, ideally &times;10 on both axes (frequency: under once a century, once per 10&ndash;100 years, once per 1&ndash;10 years, 1&ndash;10 a year, over 10 a year; loss: under $10k up to over $10M). Then each point of likelihood <em>plus</em> impact is roughly ten times the expected loss, and the sum ranks risks in the right order of magnitude.</li>
               <li><strong>Keep both numbers visible</strong> next to the score, so a 5 &times; 1 and a 1 &times; 5 are never read as the same risk.</li>
-              <li><strong>Add a severity override</strong> &mdash; any impact rated 5 is reviewed by an executive whatever its score, the same idea as FMEA&rsquo;s severity-first rule (see <a href="/fmea-risk-priority-number" class="inline-link">FMEA Risk Priority Number</a>).</li>
+              <li><strong>Add a severity override</strong> &mdash; any impact rated 5 is reviewed by an executive whatever its score, the same idea as FMEA&rsquo;s severity-first rule (see <a href="/fmea-risk-priority-number#beyond" class="inline-link">FMEA Risk Priority Number</a>).</li>
               <li><strong>Graduate the top of the list</strong> &mdash; for the five or ten risks where money for controls is real, estimate loss in dollars instead of scoring it.</li>
             </ol>
           </section>

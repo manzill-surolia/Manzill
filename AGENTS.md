@@ -24,8 +24,8 @@ back into the repo, which Pages then serves) — everything else is hand-authore
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
 | `breaking/` | `/breaking` | **Live Hindi Jaipur accountability news**, regenerated hourly by `scripts/breaking/`. Holds the generated `index.html`, `archive/index.html`, `rss.xml`, `news-sitemap.xml`, `og.png`, `favicon.svg`, `icon-512.png`, and the dated snapshots under `breaking/2026/`. Groq API keys live in Settings → Secrets. |
-| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_article_links.py` (the shared top bar, "All pages" sidebar and "Related pages" cards on the cyber-security pages), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `regulation_stats.py` (the numbers for a Regulations-series article, read from a checkout of the Compliance data repo), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`, `related.py`, `topics.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
-| `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`. |
+| `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_article_links.py` (the shared top bar, "All pages" sidebar and "Related pages" cards on the cyber-security pages), `check_internal_links.py` (the links between articles: checks every internal link and `#section`, the per-article floors, and lists topic mentions not yet linked), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `regulation_stats.py` (the numbers for a Regulations-series article, read from a checkout of the Compliance data repo), `build_breaking.py` / `build_breaking_archive.py` / `check_breaking_page.py` / `check_breaking_health.py` (the breaking-news generator's CLIs), the `breaking/` package (the harness: `pipeline.py`, the agents in `agents.py`, the tools in `tools.py`, `trendingnewscheck.py`, `newsrepetitioncheck.py`, `health.py`, `related.py`, `topics.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
+| `.github/workflows/` | — | `sitemap.yml`, `breaking.yml`, `breaking-archive.yml`, `breaking-checks.yml`, `links.yml`. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
 ## How it builds & deploys
@@ -101,7 +101,38 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   script with its title, one-line description and three related slugs, add its slug to one group in
   `NAV_GROUPS` (the script refuses to run otherwise), point a few existing pages at it, then run
   `python scripts/build_article_links.py`. Edit the script, not the
-  blocks. `/breaking` and the Jaipur pages are not part of it.
+  blocks. `/breaking` and the Jaipur pages are not part of it. Then link it into the text of
+  other articles, as the next bullet says.
+- **Links between articles (in the text, not just the sidebar and cards):** when an article
+  mentions a topic that has its own article, the **first mention in running text** (paragraphs,
+  lists, callouts) links to it. The owner's example: in `/grc-decoded`, "Every layer already has a
+  standard — ISO 37000/COBIT, ISO 31000/COSO, ISO 37301, ISO 27001/NIST CSF, ISO 27701", the
+  words "ISO 27001" link to `/iso-27001-2022`. This is how readers move between articles, and the
+  link text tells Google what the target page is about.
+  - **Section, not just page:** link to the section that covers the topic when one does
+    (`/vulnerability-scoring#epss`, `/shadow-ai#places`); link to the page when the mention is
+    general (a bare "ISO 27001").
+  - **Text stays as written:** the existing words become the link, 2–6 descriptive words, never
+    "here". A table cell or the sources note only when the topic is nowhere else in the text.
+    Add a short "See …" sentence only when an article has no natural mention.
+  - **Plain `<a href="…">`, no class or inline style:** the shared CSS (`build_article_links.py`)
+    gives every unclassed link in the article the link colour and bold, the same look as the
+    older `a.inline-link`. The pages' base CSS sets `a { color: inherit }`, so without that rule a
+    link looks like plain text.
+  - **One link per target article per page**, and none in headings, the tab bar, stat cards,
+    table headers, existing links or the generated blocks. Never to the page itself, a redirect
+    stub, `/breaking`, the Jaipur pages or compliance.manzill.com.
+  - **Floors:** every article has **≥ 3 links out** to other articles in its text and **≥ 2 links
+    in** from other articles' text (`/manzill-surolia` is exempt; the homepage needs links in only).
+  - **Section ids are link targets.** Never rename a `<section id>` or a linked `<h3 id>` without
+    updating every link to it.
+  - **The check:** `python scripts/check_internal_links.py --strict` must pass, and CI runs it
+    (`links.yml`). `--report [<slug> …]` prints each page's counts and the first unlinked mention
+    of every topic in `TOPICS` (the topic → article map in that script). Those are suggestions,
+    not failures: "SOC 2" is an audit report, not a SOC.
+  - **Adding an article:** add its terms to `TOPICS`, link its own first mentions (`--report
+    <slug>` lists them), and link it from at least two existing articles that mention its topic
+    (`--report` on the whole site lists those mentions).
 - **One author entity:** `/manzill-surolia` is the profile page (`ProfilePage` JSON-LD, in
   `PAGES` under the "About" nav group). Every page's Person node and every Article
   `author`/`publisher` carries `"@id": "https://www.manzill.com/#person"` and points `url` at
@@ -145,17 +176,21 @@ back into the repo, which Pages then serves) — everything else is hand-authore
   4. Add the page to `PAGES` and at the top of the "Regulations" group in `NAV_GROUPS`, run
      `build_article_links.py` (twice: the second run must say "no changes"), then
      `build_og_images.py <slug>`. Bump the "All N analyses" count on `/manzill-surolia`
-     (`PAGES` minus the profile page).
+     (`PAGES` minus the profile page). Add the regulation's names to `TOPICS` in
+     `check_internal_links.py`, link its first mentions of other topics, and link it from the
+     articles that mention it ("Links between articles" above).
   5. Check: `grep -rn compliance.manzill --include=*.html .` finds nothing; for one control per
      family, the script's crosswalk picks match the "Related controls" on that control's
-     compliance.manzill.com page (a check only, never a link); every internal link resolves; and
-     the Playwright zoom and phone checks pass.
+     compliance.manzill.com page (a check only, never a link);
+     `python scripts/check_internal_links.py --strict` passes (every internal link resolves, and
+     the page has ≥ 3 links out and ≥ 2 in); and the Playwright zoom and phone checks pass.
 - **Renaming a slug:** `git mv <old> <new>`, update every reference (canonical, `og:url`, JSON-LD
   `url`/`mainEntityOfPage`, sibling cross-links, the homepage list, this file), then **leave a
   redirect stub** at `<old>/index.html` (canonical + `<meta http-equiv="refresh">` + `noindex` +
   `location.replace(...)`) and add `<old>` to `REDIRECT_SLUGS` in `build_sitemap.py` so the stub
   stays out of the sitemap. GitHub Pages can't server-redirect, so the stub is what preserves
-  already-shared links.
+  already-shared links. Then run `python scripts/check_internal_links.py`: it names every link
+  still pointing at the old slug.
 - **Never hand-edit `breaking/index.html`** — the hourly workflow overwrites it. Change
   `scripts/breaking/templates/page.html` instead, and bump `RENDER_VERSION` in
   `scripts/breaking/config.py` so the next run re-renders even on a quiet news hour.
@@ -370,6 +405,8 @@ Compliance). Follow them on any new page or site, and don't undo them.
 - Breaking-news offline build (no network, no API key — uses fixture feeds and fixture Groq
   responses): `python scripts/build_breaking.py --offline --out /tmp/preview`
 - Page contract: `python scripts/check_breaking_page.py --all`
+- Links between articles: `python scripts/check_internal_links.py --strict` (add `--report` for
+  per-page counts and topic mentions not yet linked)
 - Is the page stuck, and why: `python scripts/check_breaking_health.py` (exit 1 when stuck)
 
 Note that most dev sandboxes cannot reach `news.google.com` or `api.groq.com` at all, which is

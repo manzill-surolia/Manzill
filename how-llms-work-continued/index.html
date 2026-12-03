@@ -261,6 +261,11 @@ article.content h3.step { font-size: 1.02rem; font-weight: 800; color: var(--lin
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -660,7 +665,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="at-work">
             <div class="section-head"><h2>What the Settings Mean at Work</h2></div>
-            <p>Most AI tools expose some of the Step 11 settings, and many set them for you. They are worth understanding for one reason: <strong>they change how an answer is worded, never what the model knows.</strong> If the right answer is not among the model&rsquo;s likely tokens, no setting will find it.</p>
+            <p>Most <a href="/ai-tools-landscape#map">AI tools</a> expose some of the Step 11 settings, and many set them for you. They are worth understanding for one reason: <strong>they change how an answer is worded, never what the model knows.</strong> If the right answer is not among the model&rsquo;s likely tokens, no setting will find it.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Setting</th><th>Use it for</th><th>Watch for</th></tr></thead>

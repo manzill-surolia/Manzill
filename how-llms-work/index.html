@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -562,7 +567,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>Step</th><th>What happens</th><th>Example</th></tr></thead>
                 <tbody>
-                  <tr><td class="ref">1 &middot; Input</td><td class="reading">The prompt, plus any system instructions, chat history and retrieved documents, joined into one sequence</td><td class="reading">&ldquo;Explain quantum computing simply&rdquo;</td></tr>
+                  <tr><td class="ref">1 &middot; Input</td><td class="reading"><a href="/prompt-frameworks">The prompt</a>, plus any system instructions, chat history and retrieved documents, joined into one sequence</td><td class="reading">&ldquo;Explain quantum computing simply&rdquo;</td></tr>
                   <tr><td class="ref">2 &middot; Tokenise</td><td class="reading">Text is split into tokens &mdash; whole words, word pieces or characters &mdash; each mapped to an ID</td><td class="reading">Explain &middot; quantum &middot; computing &middot; simply &rarr; four IDs. English averages roughly four characters per token; Hindi and other Indic scripts usually need more tokens for the same meaning</td></tr>
                   <tr><td class="ref">3 &middot; Embed</td><td class="reading">Each token ID becomes a vector of numbers; position information is added so word order counts</td><td class="reading">&ldquo;quantum&rdquo; &rarr; a list of thousands of numbers that places it near &ldquo;physics&rdquo; and &ldquo;qubit&rdquo;</td></tr>
                   <tr><td class="ref">4 &middot; Transformer</td><td class="reading">Dozens of layers, each with attention (tokens look at each other) and a feed-forward network, with residual connections and normalisation</td><td class="reading">Each layer refines what each token means in this context</td></tr>
@@ -570,7 +575,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; <strong>Temperature, top-k and top-p</strong> only touch step 5. Low temperature picks the most likely token almost every time (repeatable, plain); high temperature samples more widely (varied, more error-prone). None of them makes the model know more. One sentence followed through all of these settings, with real GPT-2 numbers, is in <a href="/how-llms-work-continued">How LLMs Work, Continued</a>.</p></div>
+            <div class="callout"><p>&#9656; <strong>Temperature, top-k and top-p</strong> only touch step 5. Low temperature picks the most likely token almost every time (repeatable, plain); high temperature samples more widely (varied, more error-prone). None of them makes the model know more. One sentence followed through all of these settings, with real GPT-2 numbers, is in <a href="/how-llms-work-continued#text">How LLMs Work, Continued</a>.</p></div>
           </section>
 
           <section id="attention">
@@ -659,7 +664,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; Prompt injection is not a bug that will be patched in the next release. It follows from step 1: <strong>an LLM reads everything in its context as one stream of text.</strong> Design as if any document, email or web page the model reads may contain instructions. More in <a href="/ai-security">AI Security: New Attack Surface</a> and <a href="/shadow-ai">Shadow AI</a>.</p></div>
+            <div class="callout"><p>&#9656; Prompt injection is not a bug that will be patched in the next release. It follows from step 1: <strong>an LLM reads everything in its context as one stream of text.</strong> Design as if any document, email or web page the model reads may contain instructions. More in <a href="/ai-security#surface">AI Security: New Attack Surface</a> and <a href="/shadow-ai">Shadow AI</a>.</p></div>
           </section>
 
           <section id="bottom-line">

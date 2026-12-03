@@ -258,6 +258,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -530,7 +535,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">24&times;7</span><span class="lbl">the SOC never closes</span></div>
               <div class="stat"><span class="num">XDR</span><span class="lbl">where the three are merging</span></div>
             </div>
-            <p class="lede">People say &ldquo;SOC/SIEM/SOAR&rdquo; as if it were one thing. It&rsquo;s three, and they answer different questions. The <strong>SIEM</strong> is the sensor grid &mdash; it ingests logs and raises alerts. The <strong>SOAR</strong> is the reflex arc &mdash; it executes the repetitive response automatically. The <strong>SOC</strong> is the team and the judgement &mdash; the humans who triage, hunt and decide. Get the division of labour wrong and you drown analysts in alerts; get it right and you shrink the only two numbers that matter, <strong>MTTD</strong> and <strong>MTTR</strong>.</p>
+            <p class="lede">People say &ldquo;SOC/SIEM/SOAR&rdquo; as if it were one thing. It&rsquo;s three, and they answer different questions. The <strong>SIEM</strong> is the sensor grid &mdash; it ingests logs and raises alerts. The <strong>SOAR</strong> is the reflex arc &mdash; it executes the repetitive response automatically. The <strong>SOC</strong> is the team and the judgement &mdash; the humans who triage, hunt and decide. Get the division of labour wrong and you drown analysts in alerts; get it right and you shrink the only two numbers that matter, <strong><a href="/cybersecurity-kpis#clocks">MTTD</a></strong> and <strong>MTTR</strong>.</p>
 
             <div class="flow animate">
               <div class="step"><div class="k">Sources</div><div class="v">Firewalls, endpoints, cloud, apps, identity</div></div>
@@ -561,7 +566,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
           <section id="roles">
             <div class="section-head"><h2>2 &middot; Inside the SOC: Roles &amp; the Escalation Pipeline</h2></div>
-            <p>The SOC is a tiered assembly line. An alert flows up only as far as it needs to &mdash; most die at Tier&nbsp;1; the interesting ones climb toward hunting and incident response, with the manager owning the numbers.</p>
+            <p>The SOC is a tiered assembly line. An alert flows up only as far as it needs to &mdash; most die at Tier&nbsp;1; the interesting ones climb toward <a href="/red-blue-purple-teams#activities">hunting and incident response</a>, with the manager owning the numbers.</p>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Role</th><th>Owns</th><th>Typical work</th></tr></thead>
@@ -598,7 +603,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
           <section id="convergence">
             <div class="section-head"><h2>4 &middot; The Convergence: It&rsquo;s Becoming XDR</h2></div>
             <p>The classic SIEM + SOAR + EDR + NDR stack is fusing into a single detection-and-response plane branded <strong>XDR</strong>. The driver is the same pain this article describes: separate consoles mean analysts swivel between tools, correlation is manual, and MTTR suffers. XDR pre-correlates across endpoint, network and cloud and ships response actions in the box &mdash; folding much of what a bolt-on SIEM+SOAR did into one product.</p>
-            <div class="callout"><p>&#9656; See <a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape</a> for how XDR (and CNAPP, and the identity fabric) are absorbing the point tools around them.</p></div>
+            <div class="callout"><p>&#9656; See <a href="/cybersecurity-tooling-landscape#convergence">Cybersecurity Tooling Landscape</a> for how XDR (and CNAPP, and the identity fabric) are absorbing the point tools around them.</p></div>
           </section>
 
           <section id="bottom-line">

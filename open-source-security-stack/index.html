@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -550,7 +555,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">1</span><span class="lbl">loop that matters: attack, detect, tune</span></div>
               <div class="stat"><span class="num">&#8377;0</span><span class="lbl">licence cost &mdash; the price is your time</span></div>
             </div>
-            <p class="lede">Lists of &ldquo;must-bookmark GitHub repos&rdquo; are everywhere; what they rarely say is how the projects fit together. These ten cover two jobs. Six of them form a <strong>detection lab</strong>: watch the network and endpoints, write portable detection rules, and attack yourself to prove the rules fire. Four of them form an <strong>application-security pipeline</strong>: stop secrets, vulnerable dependencies and known weaknesses before code ships. For where each category sits in the commercial market, see <a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape, Mapped</a>.</p>
+            <p class="lede">Lists of &ldquo;must-bookmark GitHub repos&rdquo; are everywhere; what they rarely say is how the projects fit together. These ten cover two jobs. Six of them form a <strong>detection lab</strong>: watch the network and endpoints, write portable detection rules, and attack yourself to prove the rules fire. Four of them form an <strong>application-security pipeline</strong>: stop secrets, vulnerable dependencies and known weaknesses before code ships. For where each category sits in the commercial market, see <a href="/cybersecurity-tooling-landscape#six-jobs">Cybersecurity Tooling Landscape, Mapped</a>.</p>
           </section>
 
           <section id="ten">
@@ -559,7 +564,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>Project</th><th>What it does</th><th>Build</th><th>Licence</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Wazuh</strong></td><td class="reading">Endpoint agents plus a central server: log collection, file-integrity monitoring, vulnerability detection, alerting &mdash; a SIEM/XDR core</td><td><span class="tag">Lab</span></td><td class="reading">GPL-2.0</td></tr>
+                  <tr><td><strong>Wazuh</strong></td><td class="reading">Endpoint agents plus a central server: log collection, file-integrity monitoring, vulnerability detection, alerting &mdash; a <a href="/soc-siem-soar">SIEM</a>/XDR core</td><td><span class="tag">Lab</span></td><td class="reading">GPL-2.0</td></tr>
                   <tr><td><strong>Zeek</strong></td><td class="reading">Network security monitor that turns traffic into rich logs (connections, DNS, HTTP, TLS, files)</td><td><span class="tag">Lab</span></td><td class="reading">BSD-3-Clause</td></tr>
                   <tr><td><strong>Suricata</strong></td><td class="reading">Signature-based intrusion detection and prevention engine</td><td><span class="tag">Lab</span></td><td class="reading">GPL-2.0</td></tr>
                   <tr><td><strong>Sigma</strong></td><td class="reading">A generic rule format for log detections, convertible to many SIEM query languages; a large community rule set</td><td><span class="tag">Lab</span></td><td class="reading">Rules: Detection Rule License</td></tr>
@@ -622,7 +627,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Fix the gap</strong> &mdash; missing log source, a Sigma rule to add, or a noisy rule to tune.</li>
               <li><strong>Record the result</strong> in a coverage sheet: technique, test, detected yes/no, date. Re-run after every change.</li>
             </ol>
-            <p class="note">The coverage sheet becomes a metric worth reporting: share of priority ATT&amp;CK techniques with a tested detection. See <a href="/cybersecurity-kris">Cybersecurity KRIs</a>.</p>
+            <p class="note">The coverage sheet becomes a metric worth reporting: share of priority ATT&amp;CK techniques with a tested detection. See <a href="/cybersecurity-kris#pairs">Cybersecurity KRIs</a>.</p>
           </section>
 
           <section id="rules">
@@ -631,7 +636,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>Rule</th><th>Why</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Scan and attack only what you own or have written permission to test</strong></td><td class="reading">In India, unauthorised access and damage to computer systems fall under sections 43 and 66 of the IT Act, 2000. Nuclei against someone else&rsquo;s site is not research. See <a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a>.</td></tr>
+                  <tr><td><strong>Scan and attack only what you own or have written permission to test</strong></td><td class="reading">In India, unauthorised access and damage to computer systems fall under sections 43 and 66 of the IT Act, 2000. Nuclei against someone else&rsquo;s site is not research. See <a href="/cyber-crime-and-law-in-india#offences">Cyber Crime &amp; Law in India</a>.</td></tr>
                   <tr><td><strong>Keep the lab isolated</strong></td><td class="reading">Atomic tests and malware samples must not reach production networks or real credentials.</td></tr>
                   <tr><td><strong>Patch the tools</strong></td><td class="reading">Security tools run with high privilege and parse hostile input; they are targets themselves.</td></tr>
                   <tr><td><strong>Budget the people, not the licences</strong></td><td class="reading">Open source moves cost from licences to engineering time: upgrades, tuning and on-call.</td></tr>
@@ -646,7 +651,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Ten projects, two builds</strong> &mdash; a detection lab and an AppSec pipeline.</li>
               <li><strong>Wazuh is the hub</strong>; Zeek and Suricata see the network; Sigma and YARA are the portable rules.</li>
               <li><strong>Atomic Red Team closes the loop</strong> &mdash; a detection you never tested is a guess.</li>
-              <li><strong>Shift left cheaply</strong> &mdash; Gitleaks at commit, Trivy at build, Nuclei in staging.</li>
+              <li><strong><a href="/devops-devsecops-skills">Shift left</a> cheaply</strong> &mdash; Gitleaks at commit, Trivy at build, Nuclei in staging.</li>
               <li><strong>Only test what you own</strong>, keep the lab isolated, and rotate any leaked secret first.</li>
             </ul>
             <p class="method"><strong>Sources &amp; method.</strong> Capabilities and licences from each project&rsquo;s official repository and documentation (Wazuh, Zeek, OISF Suricata, SigmaHQ, VirusTotal YARA, Red Canary Atomic Red Team, Gitleaks, Aqua Security Trivy, ProjectDiscovery Nuclei, OWASP). Repository popularity figures are deliberately omitted because they change daily. Architecture and pipeline placement are the author&rsquo;s recommendations. Original analysis; no third-party graphics or text reproduced.</p>

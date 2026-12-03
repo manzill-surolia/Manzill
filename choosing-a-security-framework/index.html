@@ -275,6 +275,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -567,7 +572,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; Most organisations end up carrying two or three at once &mdash; one credential customers want (ISO 27001 / SOC 2) plus whatever mandates their industry imposes (PCI, HIPAA, FedRAMP).</p></div>
+            <div class="callout"><p>&#9656; Most organisations end up carrying two or three at once &mdash; one credential customers want (<a href="/iso-27001-2022">ISO 27001</a> / SOC 2) plus whatever mandates their industry or market imposes (PCI, HIPAA, FedRAMP, <a href="/saudi-nca-controls">Saudi Arabia&rsquo;s NCA controls</a>).</p></div>
           </section>
 
           <section id="compared">
@@ -583,7 +588,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><strong>NIST 800-53</strong></td><td><span class="tag self">Control catalogue</span></td><td class="reading">US federal systems &amp; FedRAMP supply chains</td><td class="reading">Control baseline for an ATO</td></tr>
                   <tr><td><strong>SOC 2</strong></td><td><span class="tag attest">Attestation</span></td><td class="reading">SaaS &amp; service providers proving controls to customers</td><td class="reading">Independent auditor&rsquo;s report (Type I/II)</td></tr>
                   <tr><td><strong>PCI DSS 4.0</strong></td><td><span class="tag attest">Mandate</span></td><td class="reading">Anyone touching cardholder data</td><td class="reading">AOC / ROC / SAQ</td></tr>
-                  <tr><td><strong>ISO/IEC 27001</strong></td><td><span class="tag cert">Certifiable</span></td><td class="reading">Global orgs needing a recognised ISMS certificate</td><td class="reading">Accredited certificate</td></tr>
+                  <tr><td><strong>ISO/IEC 27001</strong></td><td><span class="tag cert">Certifiable</span></td><td class="reading">Global orgs needing a recognised <a href="/isms-document-set">ISMS</a> certificate</td><td class="reading">Accredited certificate</td></tr>
                   <tr><td><strong>ISO/IEC 27701</strong></td><td><span class="tag cert">Certifiable ext.</span></td><td class="reading">Orgs adding a privacy (PIMS) layer to ISO 27001</td><td class="reading">Certificate (as a 27001 extension)</td></tr>
                   <tr><td><strong>HITRUST CSF</strong></td><td><span class="tag cert">Certifiable</span></td><td class="reading">Healthcare vendors wanting one cert mapping many standards</td><td class="reading">HITRUST certification (e1/i1/r2)</td></tr>
                   <tr><td><strong>HIPAA Security Rule</strong></td><td><span class="tag law">US law</span></td><td class="reading">Covered entities &amp; business associates handling PHI</td><td class="reading">Legal compliance (no certificate)</td></tr>
@@ -600,7 +605,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <figcaption>Strength of external assurance</figcaption>
               <div class="thr-row"><span class="thr-lab">Self-assessed<span class="thr-sub">NIST CSF, CIS, CSA CCM, 800-53 baseline</span></span><span class="meter"><span class="track"><span class="fill" style="width:40%"></span></span><b>1&times;</b></span></div>
               <div class="thr-row"><span class="thr-lab">Third-party attested<span class="thr-sub">SOC 2, PCI DSS (QSA)</span></span><span class="meter"><span class="track"><span class="fill" style="width:70%"></span></span><b>2&times;</b></span></div>
-              <div class="thr-row"><span class="thr-lab">Accredited certification<span class="thr-sub">ISO 27001, ISO 27701, HITRUST</span></span><span class="meter"><span class="track"><span class="fill" style="width:100%"></span></span><b>3&times;</b></span></div>
+              <div class="thr-row"><span class="thr-lab">Accredited certification<span class="thr-sub">ISO 27001, <a href="/dpdp-gdpr-iso-27701">ISO 27701</a>, HITRUST</span></span><span class="meter"><span class="track"><span class="fill" style="width:100%"></span></span><b>3&times;</b></span></div>
             </figure>
             <div class="callout"><p>&#9656; Climb the ladder only as far as your buyers require. Paying for a certification when customers would accept a SOC 2 report &mdash; or a SOC 2 when they&rsquo;d accept a questionnaire &mdash; is spend without a sale attached.</p></div>
           </section>

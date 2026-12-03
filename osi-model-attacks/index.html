@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -549,7 +554,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">4</span><span class="lbl">layers the internet actually runs on (TCP/IP)</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">VPN protocol to retire today: PPTP</span></div>
             </div>
-            <p class="lede">The OSI model is a teaching model: the internet itself runs on the four-layer TCP/IP stack, and protocols such as TLS and ARP sit awkwardly between OSI layers. It survives because it is the best map we have for one question: <strong>at which layer does this attack work, and therefore at which layer must the defence sit?</strong> A web application firewall cannot stop ARP poisoning, and port security cannot stop SQL injection. Defence in depth means having a control at every layer, because attackers will look for the one you skipped.</p>
+            <p class="lede">The OSI model is a teaching model: the internet itself runs on the four-layer TCP/IP stack, and protocols such as TLS and ARP sit awkwardly between OSI layers. It survives because it is the best map we have for one question: <strong>at which layer does this attack work, and therefore at which layer must the defence sit?</strong> A web application firewall cannot stop ARP poisoning, and port security cannot stop SQL injection. <a href="/12-pillars-of-cyber-defense">Defence in depth</a> means having a control at every layer, because attackers will look for the one you skipped.</p>
           </section>
 
           <section id="layers">
@@ -563,7 +568,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><span class="tag">6 &middot; Presentation</span></td><td class="reading">SSL stripping, weak or downgraded encryption, man-in-the-middle where encryption is optional</td><td class="reading">TLS 1.2/1.3 only, strong cipher suites, HSTS, proper key and certificate management</td></tr>
                   <tr><td><span class="tag">5 &middot; Session</span></td><td class="reading">Session hijacking, session fixation, cookie theft, replay</td><td class="reading">Session timeouts, new session ID at login, cookies with <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code>, signed short-lived tokens</td></tr>
                   <tr><td><span class="tag">4 &middot; Transport</span></td><td class="reading">SYN flood, port scanning, TCP reset injection, UDP amplification</td><td class="reading">Firewalls, IDS/IPS, SYN cookies, rate limiting, closing unused ports</td></tr>
-                  <tr><td><span class="tag">3 &middot; Network</span></td><td class="reading">IP spoofing, volumetric DDoS, routing (BGP) hijacks, network-level man-in-the-middle</td><td class="reading">Network segmentation, ACLs, anti-spoofing filters, RPKI route validation, IPsec, zero-trust network policies</td></tr>
+                  <tr><td><span class="tag">3 &middot; Network</span></td><td class="reading">IP spoofing, volumetric DDoS, routing (BGP) hijacks, network-level man-in-the-middle</td><td class="reading"><a href="/data-center-traffic-flow#zones">Network segmentation</a>, ACLs, anti-spoofing filters, RPKI route validation, IPsec, zero-trust network policies</td></tr>
                   <tr><td><span class="tag">2 &middot; Data link</span></td><td class="reading">MAC spoofing, ARP poisoning, VLAN hopping, MAC (switch) flooding</td><td class="reading">Port security, dynamic ARP inspection, DHCP snooping, 802.1X port authentication, disabling auto-trunking</td></tr>
                   <tr><td><span class="tag">1 &middot; Physical</span></td><td class="reading">Wiretapping, hardware keyloggers, signal jamming, physical tampering</td><td class="reading">Locked server rooms, access control, CCTV, shielded or fibre cabling, tamper-evident seals</td></tr>
                 </tbody>
@@ -582,7 +587,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><strong>HTTP/3</strong></td><td class="ref">7</td><td class="reading">Web traffic over QUIC</td><td class="reading">Encryption is mandatory &mdash; there is no plaintext HTTP/3</td></tr>
                   <tr><td><strong>DNS / DoH</strong></td><td class="ref">7</td><td class="reading">Names to addresses; DoH carries DNS inside HTTPS</td><td class="reading">Plain DNS is spoofable and visible; DoH hides lookups from attackers &mdash; and from your own monitoring</td></tr>
                   <tr><td><strong>SMTP</strong></td><td class="ref">7</td><td class="reading">Moves email between servers</td><td class="reading">Sender spoofing is stopped by SPF, DKIM and DMARC, not by SMTP itself</td></tr>
-                  <tr><td><strong>SSH</strong></td><td class="ref">7</td><td class="reading">Secure remote access and tunnelling</td><td class="reading">Key-based login only; tunnels can bypass firewalls &mdash; see <a href="/saml-oauth-ssh">Authentication Protocols</a></td></tr>
+                  <tr><td><strong>SSH</strong></td><td class="ref">7</td><td class="reading">Secure remote access and tunnelling</td><td class="reading">Key-based login only; tunnels can bypass firewalls &mdash; see <a href="/saml-oauth-ssh#protocols">Authentication Protocols</a></td></tr>
                   <tr><td><strong>gRPC / WebSocket / MQTT</strong></td><td class="ref">7</td><td class="reading">Service calls, two-way app messaging, IoT publish/subscribe</td><td class="reading">Long-lived connections need authentication on connect and authorisation per message</td></tr>
                   <tr><td><strong>DHCP</strong></td><td class="ref">7</td><td class="reading">Hands out network configuration</td><td class="reading">A rogue DHCP server redirects traffic &mdash; DHCP snooping blocks it</td></tr>
                   <tr><td><strong>TLS</strong></td><td class="ref">5&ndash;6</td><td class="reading">Encrypts and authenticates a connection</td><td class="reading">Use 1.3 where possible; it removed the legacy ciphers attackers relied on</td></tr>
@@ -612,7 +617,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; A VPN puts a user <em>on the network</em>, which is exactly what zero trust tries to avoid. For remote access to applications, <strong>zero-trust network access (ZTNA)</strong> grants one app at a time, after checking identity and device. Keep VPNs for site-to-site links and the cases ZTNA cannot cover.</p></div>
+            <div class="callout"><p>&#9656; A VPN puts a user <em>on the network</em>, which is exactly what <a href="/evolution-of-cybersecurity">zero trust</a> tries to avoid. For remote access to applications, <strong>zero-trust network access (ZTNA)</strong> grants one app at a time, after checking identity and device. Keep VPNs for site-to-site links and the cases ZTNA cannot cover.</p></div>
           </section>
 
           <section id="bottom-line">

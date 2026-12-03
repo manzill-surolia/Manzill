@@ -252,6 +252,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -524,7 +529,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">2023</span><span class="lbl">BNS + DPDP reshape the map</span></div>
             </div>
             <p class="lede">India prosecutes cyber crime mainly under the <strong>Information Technology Act, 2000</strong>, heavily expanded by the <strong>IT (Amendment) Act, 2008</strong>. Most &ldquo;cyber crimes and penalties&rdquo; graphics floating around social media copy each other &mdash; and copy the same errors: they still cite a section the Supreme Court <em>killed</em> in 2015, and they predate the 2023 laws that now carry data-protection and general-crime pieces the IT Act never did. This is the corrected map.</p>
-            <div class="callout warn"><p>&#9888; This is general information for security &amp; GRC context, <strong>not legal advice</strong>. Charges depend on facts and current law &mdash; consult a qualified lawyer.</p></div>
+            <div class="callout warn"><p>&#9888; This is general information for security &amp; <a href="/grc-decoded">GRC</a> context, <strong>not legal advice</strong>. Charges depend on facts and current law &mdash; consult a qualified lawyer.</p></div>
           </section>
 
           <section id="offences">
@@ -537,7 +542,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td>Damage to a computer / data (unauthorised access, extraction, contaminant)</td><td class="ref">43</td><td class="reading"><span class="tag">Civil</span> Compensation to the affected person (adjudication)</td></tr>
                   <tr><td>Body corporate&rsquo;s failure to protect sensitive personal data</td><td class="ref">43A</td><td class="reading"><span class="tag">Civil</span> Compensation for negligence</td></tr>
                   <tr><td>Tampering with computer source documents</td><td class="ref">65</td><td class="reading">Up to 3 yrs and/or &#8377;2 lakh</td></tr>
-                  <tr><td>Computer-related offences / hacking (dishonest or fraudulent)</td><td class="ref">66</td><td class="reading">Up to 3 yrs and/or &#8377;5 lakh</td></tr>
+                  <tr><td>Computer-related offences / <a href="/hacking-gadgets-india#law">hacking</a> (dishonest or fraudulent)</td><td class="ref">66</td><td class="reading">Up to 3 yrs and/or &#8377;5 lakh</td></tr>
                   <tr><td>Dishonestly receiving a stolen computer resource or device</td><td class="ref">66B</td><td class="reading">Up to 3 yrs and/or &#8377;1 lakh</td></tr>
                   <tr><td>Identity theft (fraudulent use of e-signature, password, unique ID)</td><td class="ref">66C</td><td class="reading">Up to 3 yrs + &#8377;1 lakh</td></tr>
                   <tr><td>Cheating by personation using a computer resource (phishing, scams)</td><td class="ref">66D</td><td class="reading">Up to 3 yrs + &#8377;1 lakh</td></tr>
@@ -584,7 +589,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; For a security team, the practical takeaway: the <strong>criminal</strong> exposure lives in the IT Act + BNS, while the <strong>regulatory</strong> exposure (breach fines, reporting) now lives in DPDP + CERT-In.</p></div>
+            <div class="callout"><p>&#9656; For a security team, the practical takeaway: the <strong>criminal</strong> exposure lives in the IT Act + BNS, while the <strong>regulatory</strong> exposure (breach fines, reporting) now lives in <a href="/dpdp-gdpr-iso-27701">DPDP</a> + CERT-In.</p></div>
           </section>
 
           <section id="bottom-line">

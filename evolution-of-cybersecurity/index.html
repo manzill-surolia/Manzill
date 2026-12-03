@@ -248,6 +248,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -549,7 +554,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 <tbody>
                   <tr><td><strong>AI transforms security</strong></td><td class="reading">Agents automate SOC work; attackers weaponise AI for phishing &amp; malware; defensive AI improves detection</td><td class="reading">AI security, prompt security, secure AI dev, AI risk governance</td></tr>
                   <tr><td><strong>Identity is the perimeter</strong></td><td class="reading">Passwords decline; continuous, behavioural authentication rises</td><td class="reading">Passkeys, continuous auth, behavioural biometrics, ITDR</td></tr>
-                  <tr><td><strong>Cloud-native by default</strong></td><td class="reading">Kubernetes, serverless, multi-cloud &amp; edge become the norm</td><td class="reading">IaC security, CNAPP, Kubernetes &amp; serverless security</td></tr>
+                  <tr><td><strong>Cloud-native by default</strong></td><td class="reading">Kubernetes, serverless, multi-cloud &amp; edge become the norm</td><td class="reading">IaC security, <a href="/cybersecurity-tooling-landscape">CNAPP</a>, Kubernetes &amp; serverless security</td></tr>
                   <tr><td><strong>Quantum hits crypto</strong></td><td class="reading">Quantum threatens today&rsquo;s encryption; migration begins</td><td class="reading">Post-quantum cryptography, crypto agility, quantum-resistant keys</td></tr>
                   <tr><td><strong>Supply chain expands</strong></td><td class="reading">More attacks on software dependencies &amp; build pipelines</td><td class="reading">SBOM, code signing, dependency management, continuous verification</td></tr>
                   <tr><td><strong>OT &amp; IoT grow</strong></td><td class="reading">Critical infrastructure, ICS/SCADA and health devices come online</td><td class="reading">OT security; safety + reliability + security aligned</td></tr>
@@ -578,7 +583,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; Core skills for the decade: cloud security, IAM &amp; <a href="/soc-siem-soar">zero trust</a>, AI/ML security, threat hunting &amp; IR, DevSecOps, Kubernetes security, automation (Python/APIs), <a href="/cybersecurity-certification-map">GRC</a>, and post-quantum crypto fundamentals.</p></div>
+            <div class="callout"><p>&#9656; Core skills for the decade: cloud security, IAM &amp; zero trust, AI/ML security, <a href="/soc-siem-soar#roles">threat hunting &amp; IR</a>, <a href="/devops-devsecops-skills">DevSecOps</a>, Kubernetes security, automation (Python/APIs), <a href="/cybersecurity-certification-map">GRC</a>, and post-quantum crypto fundamentals.</p></div>
           </section>
 
           <section id="bottom-line">

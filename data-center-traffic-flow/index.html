@@ -315,6 +315,11 @@ footer.site-foot .sep { opacity: .5; }
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -642,7 +647,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>Design choice</th><th>What it buys</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Two checks, not one</strong></td><td class="reading">Defence in depth: the screening firewall and the core firewall each check the traffic, so one wrong rule doesn&rsquo;t expose the servers.</td></tr>
+                  <tr><td><strong>Two checks, not one</strong></td><td class="reading"><a href="/12-pillars-of-cyber-defense">Defence in depth</a>: the screening firewall and the core firewall each check the traffic, so one wrong rule doesn&rsquo;t expose the servers.</td></tr>
                   <tr><td><strong>A DMZ for public servers</strong></td><td class="reading">The servers the public must reach sit in their own zone, like a reception lobby. A hacked web server can reach only what the core firewall allows.</td></tr>
                   <tr><td><strong>One hub firewall</strong></td><td class="reading">One place to write, review and log every rule between zones. The cost: it must be sized for all the traffic and installed as a pair.</td></tr>
                   <tr><td><strong>VRFs</strong></td><td class="reading">Separate routing tables, so partners and business units can&rsquo;t even see each other&rsquo;s routes, let alone reach them.</td></tr>
@@ -663,6 +668,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Segmentation does the containment</strong>: the DMZ, VRFs and EPG contracts limit what one breach can reach.</li>
               <li><strong>Pairs everywhere</strong>: firewalls come in pairs so one can fail without an outage.</li>
             </ul>
+            <p class="note">For the attacks each hop has to stop, see <a href="/osi-model-attacks#layers">OSI Model, Attacked Layer by Layer</a>; for how users and machines prove who they are along these routes, see <a href="/saml-oauth-ssh#protocols">Authentication Protocols, Decoded</a>.</p>
             <p class="method"><strong>Sources &amp; method.</strong> The walkthrough is a simplified teaching model of a common enterprise design, not any one company&rsquo;s network. Terms and behaviour follow Cisco&rsquo;s Application Centric Infrastructure (ACI) documentation (fabric, L3Out, EPGs and contracts), RFC 7348 (VXLAN), RFC 4271 (BGP-4) and NIST SP 800-41 Rev. 1 (guidelines on firewalls and firewall policy). Real data centers vary in vendors, the number of firewall tiers and where NAT happens.</p>
           </section>
 

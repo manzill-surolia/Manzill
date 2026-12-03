@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -560,7 +565,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>#</th><th>Where it hides</th><th>Typical use</th><th>Main risk</th></tr></thead>
                 <tbody>
-                  <tr><td class="ref">01</td><td><strong>Employee browsers</strong> &mdash; public chatbots, AI browser extensions</td><td class="reading">Drafting emails, summarising documents, analysing pasted data</td><td class="reading">Sensitive text leaves approved systems; extensions can read every page</td></tr>
+                  <tr><td class="ref">01</td><td><strong>Employee browsers</strong> &mdash; <a href="/ai-tools-landscape#map">public chatbots</a>, AI browser extensions</td><td class="reading">Drafting emails, summarising documents, analysing pasted data</td><td class="reading">Sensitive text leaves approved systems; extensions can read every page</td></tr>
                   <tr><td class="ref">02</td><td><strong>Personal accounts</strong> &mdash; privately registered AI accounts used for work</td><td class="reading">Content, research, code, analysis</td><td class="reading">No enterprise contract, no retention terms, no offboarding</td></tr>
                   <tr><td class="ref">03</td><td><strong>SaaS applications</strong> &mdash; AI features switched on inside approved tools</td><td class="reading">Meeting notes, recommendations, document generation</td><td class="reading">A new data processor arrives through an update and skips vendor review</td></tr>
                   <tr><td class="ref">04</td><td><strong>Department tools</strong> &mdash; AI platforms bought directly by a team</td><td class="reading">Marketing, sales intelligence, customer analytics</td><td class="reading">Duplicate spend, unreviewed contracts, compliance gaps</td></tr>
@@ -615,12 +620,12 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <tr><td><strong>Guardrails &amp; DLP</strong></td><td class="reading">Detect prompt injection and jailbreaks; find and mask personal data and secrets; filter unsafe output</td><td class="reading">Data leakage; manipulated output</td></tr>
                   <tr><td><strong>Authorisation</strong></td><td class="reading">RBAC/ABAC per user and per agent; token validation; least privilege on every tool call</td><td class="reading">Over-privileged integrations and agents</td></tr>
                   <tr><td><strong>RAG &amp; vector store</strong></td><td class="reading">Retrieval respects the caller&rsquo;s permissions; embeddings encrypted at rest</td><td class="reading">AI that reveals documents the user could not open</td></tr>
-                  <tr><td><strong>Observability</strong></td><td class="reading">Central logs and audit trails of prompts, tool calls and decisions, sent to the SIEM</td><td class="reading">Actions nobody can reconstruct</td></tr>
+                  <tr><td><strong>Observability</strong></td><td class="reading">Central logs and audit trails of prompts, tool calls and decisions, sent to the <a href="/soc-siem-soar">SIEM</a></td><td class="reading">Actions nobody can reconstruct</td></tr>
                   <tr><td><strong>Human in the loop</strong></td><td class="reading">Approval step before high-risk actions (payments, deletions, external messages)</td><td class="reading">Autonomous agents acting without approval</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; The zero-trust rules apply unchanged: <strong>verify every request, give every identity least privilege, assume breach.</strong> An AI agent is just another identity &mdash; one that works faster and never gets tired.</p></div>
+            <div class="callout"><p>&#9656; The <a href="/evolution-of-cybersecurity">zero-trust</a> rules apply unchanged: <strong>verify every request, give every identity least privilege, assume breach.</strong> An AI agent is just another identity &mdash; one that works faster and never gets tired.</p></div>
           </section>
 
           <section id="frameworks">
@@ -629,7 +634,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <table class="data-table">
                 <thead><tr><th>Framework</th><th>What it gives you</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>ISO/IEC 42001:2023</strong></td><td class="reading">A certifiable AI management system &mdash; the AI equivalent of an ISO 27001 ISMS, including an AI inventory and impact assessments</td></tr>
+                  <tr><td><strong>ISO/IEC 42001:2023</strong></td><td class="reading">A certifiable AI management system &mdash; the AI equivalent of an <a href="/iso-27001-2022">ISO 27001</a> ISMS, including an AI inventory and impact assessments</td></tr>
                   <tr><td><strong>NIST AI RMF 1.0</strong> (2023)</td><td class="reading">Four functions &mdash; Govern, Map, Measure, Manage &mdash; for AI risk, free to use</td></tr>
                   <tr><td><strong>OWASP Top 10 for LLM Applications</strong></td><td class="reading">The technical risk list: prompt injection, sensitive-information disclosure, excessive agency and more</td></tr>
                   <tr><td><strong>India&rsquo;s DPDP Act 2023</strong></td><td class="reading">Pasting customers&rsquo; personal data into an external AI is processing; the organisation stays answerable as data fiduciary</td></tr>
@@ -637,14 +642,14 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">For the attacks themselves, see <a href="/ai-security">AI Security: New Attack Surface</a>; for how the models work underneath, <a href="/how-llms-work">How LLMs Work, Explained</a>.</p>
+            <p class="note">For the attacks themselves, see <a href="/ai-security#surface">AI Security: New Attack Surface</a>; for how the models work underneath, <a href="/how-llms-work">How LLMs Work, Explained</a>.</p>
           </section>
 
           <section id="bottom-line">
             <div class="section-head"><h2>Bottom line</h2></div>
             <ul class="takeaways">
               <li><strong>Banning drives it underground</strong> &mdash; the only durable fix is an approved path that is easier than the shadow one.</li>
-              <li><strong>Eight places, eight traces</strong> &mdash; gateway, DLP, OAuth, procurement and repository logs already hold the evidence.</li>
+              <li><strong>Eight places, eight traces</strong> &mdash; gateway, DLP, <a href="/saml-oauth-ssh">OAuth</a>, procurement and repository logs already hold the evidence.</li>
               <li><strong>Agents turn a leak into an access problem</strong> &mdash; give every agent an identity, an owner and scoped tools.</li>
               <li><strong>One front door</strong> &mdash; an AI gateway with guardrails makes every model call visible, governed and billable.</li>
               <li><strong>Inventory first</strong> &mdash; ISO 42001 and the NIST AI RMF both start with knowing what AI you run.</li>

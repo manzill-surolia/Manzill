@@ -258,6 +258,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
 }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
 .section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
@@ -549,7 +554,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <div class="stat"><span class="num">3</span><span class="lbl">IT Act sections that matter most: 43, 66, 66C</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">thing that makes it legal: written authorisation</span></div>
             </div>
-            <p class="lede">None of these devices is magic. Each one automates an attack that has been possible for years &mdash; typing commands into an unlocked computer, plugging into a live network port, impersonating a Wi-Fi network, replaying a radio signal. That is why they matter to defenders: they show how cheap the physical and wireless layers are to attack, and they point straight at the controls that are missing. For a penetration tester they are ordinary tools. Used without permission, the same actions are offences.</p>
+            <p class="lede">None of these devices is magic. Each one automates an attack that has been possible for years &mdash; typing commands into an unlocked computer, plugging into a live network port, impersonating a Wi-Fi network, replaying a radio signal. That is why they matter to defenders: they show how cheap the physical and wireless layers are to attack, and they point straight at the controls that are missing. For a <a href="/red-blue-purple-teams">penetration test</a>er they are ordinary tools. Used without permission, the same actions are offences.</p>
           </section>
 
           <section id="seven">
@@ -603,7 +608,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </tbody>
               </table>
             </div>
-            <p class="note">General information, not legal advice. Sections and penalties as in the Information Technology Act, 2000 (as amended in 2008). See <a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a> for the wider map.</p>
+            <p class="note">General information, not legal advice. Sections and penalties as in the Information Technology Act, 2000 (as amended in 2008). See <a href="/cyber-crime-and-law-in-india#offences">Cyber Crime &amp; Law in India</a> for the wider map.</p>
           </section>
 
           <section id="safe">
@@ -612,7 +617,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <li><strong>Get written authorisation</strong> from the system owner before any test: scope, dates, locations, devices and an emergency contact.</li>
               <li><strong>Stay inside scope</strong> &mdash; no neighbouring offices, shared Wi-Fi, other tenants&rsquo; networks or employees&rsquo; personal devices unless named.</li>
               <li><strong>Carry the letter</strong> during physical tests, so security staff or police can verify you on the spot.</li>
-              <li><strong>Handle captured data carefully</strong> &mdash; passwords and personal data collected during a test are covered by your contract and by the DPDP Act; delete them at the end.</li>
+              <li><strong>Handle captured data carefully</strong> &mdash; passwords and personal data collected during a test are covered by your contract and by the <a href="/dpdp-gdpr-iso-27701">DPDP</a> Act; delete them at the end.</li>
               <li><strong>Buy through proper channels</strong> so radio devices clear customs with the right approvals, and keep them updated.</li>
               <li><strong>Practise on your own kit</strong> &mdash; a home lab, your own access cards, your own Wi-Fi.</li>
             </ol>

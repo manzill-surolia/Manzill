@@ -17,7 +17,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-_SCRIPT = Path(__file__).resolve().parents[2] / "build_sitemap.py"
+_SCRIPT = Path(__file__).resolve().parents[1] / "build_sitemap.py"
 
 
 def load_module(root: Path):

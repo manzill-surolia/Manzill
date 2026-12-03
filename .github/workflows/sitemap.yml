@@ -3,10 +3,11 @@ name: Sitemap Update
 # Regenerates the root sitemap.xml by auto-discovering the site's pages (any
 # folder with an index.html). Runs on any push to main that adds or changes a
 # page, so a newly added page is indexed without hand-editing the XML. The daily
-# schedule is a safety net that also refreshes lastmod dates — handy because the
-# breaking-news bot pushes with GITHUB_TOKEN, which does not trigger this
-# workflow. Scheduled/push runs only fire from the default branch once merged;
-# use "Run workflow" (workflow_dispatch) to test on demand.
+# schedule is a safety net that also refreshes lastmod dates (a bot push with
+# GITHUB_TOKEN does not trigger this workflow). Scheduled/push runs only fire from
+# the default branch once merged; use "Run workflow" (workflow_dispatch) to test
+# on demand. On a pull request it only checks: the sitemap tests pass and the
+# committed sitemap.xml is what build_sitemap.py produces (no commit).
 
 on:
   push:
@@ -14,6 +15,13 @@ on:
     paths:
       - "**/index.html"
       - "scripts/build_sitemap.py"
+      - ".github/workflows/sitemap.yml"
+  pull_request:
+    paths:
+      - "**/index.html"
+      - "sitemap.xml"
+      - "scripts/build_sitemap.py"
+      - "scripts/tests/**"
       - ".github/workflows/sitemap.yml"
   schedule:
     - cron: "17 3 * * *"
@@ -44,10 +52,21 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
+      - name: Sitemap tests
+        working-directory: scripts
+        run: python -m unittest discover -s tests -t . -v
+
       - name: Generate sitemap
         run: python scripts/build_sitemap.py
 
+      - name: Sitemap is deterministic
+        # On a pull request the committed sitemap.xml must already be what the
+        # generator produces; a dirty tree means they disagree.
+        if: ${{ github.event_name == 'pull_request' }}
+        run: git diff --exit-code sitemap.xml
+
       - name: Commit and push if changed
+        if: ${{ github.event_name != 'pull_request' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -56,7 +75,7 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Update sitemap"
-            # Rebase in case the breaking-news bot pushed while we ran.
+            # Rebase in case another push landed while we ran.
             git pull --rebase origin main
             git push
           fi

@@ -152,7 +152,7 @@ def broken_links(slug: str, html: str, cache: dict) -> list[str]:
             continue
         path = path.split("?")[0]
         target = path.strip("/")
-        if "." in target.rsplit("/", 1)[-1]:  # an asset: /favicon.svg, /breaking/rss.xml
+        if "." in target.rsplit("/", 1)[-1]:  # an asset: /favicon.svg, /icon.png
             if not (ROOT / target).exists():
                 problems.append(f"{url}: no such file")
             continue

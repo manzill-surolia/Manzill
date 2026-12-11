@@ -68,8 +68,11 @@ jobs:
         # they disagree.
         if: ${{ github.event_name == 'pull_request' }}
         run: |
-          git status --porcelain -- sitemap.xml sitemap/
-          test -z "$(git status --porcelain -- sitemap.xml sitemap/)"
+          if [ -n "$(git status --porcelain -- sitemap.xml sitemap/)" ]; then
+            git status --porcelain -- sitemap.xml sitemap/
+            git --no-pager diff -- sitemap.xml sitemap/ | head -150
+            exit 1
+          fi
 
       - name: Commit and push if changed
         if: ${{ github.event_name != 'pull_request' }}

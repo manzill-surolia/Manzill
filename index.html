@@ -630,8 +630,6 @@ ul.takeaways li::before {
 .topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .topbar .top-socials [aria-current] { color: var(--text); }
-.topbar .top-ai { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 14px; border-left: 1px solid var(--border); font-size: .86rem; font-weight: 700; }
-.topbar .top-ai .ta-label { color: var(--muted); font-weight: 600; }
 .top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
 .top-nav summary::-webkit-details-marker { display: none; }
 .top-nav summary::before { content: "\2630"; font-weight: 400; }
@@ -644,7 +642,6 @@ ul.takeaways li::before {
   .top-nav summary { padding: 3px 9px; }
   .topbar .top-socials svg { width: 18px; height: 18px; }
   .topbar .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .topbar .top-ai { padding-left: 0; border-left: 0; gap: 4px 10px; }
 }
 .page-nav { display: none; min-width: 0; font-size: .88rem; }
 .page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -664,18 +661,25 @@ ul.takeaways li::before {
 .pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
 .layout { grid-template-columns: minmax(0, 1fr); }
 .hero .sub { max-width: none; }
+.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
 @media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  main { max-width: 1440px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main { display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 28px; align-items: start; max-width: 1400px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main > * { grid-column: 1 / -1; min-width: 0; }
+  main > .tabs { grid-column: 1; flex-direction: column; gap: 1px; margin: 14px 0 0; padding: 0 8px 10px; top: 16px; max-height: calc(100vh - 32px); overflow: hidden auto; border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: .88rem; }
+  main > .tabs::before { content: "On this page"; padding: 10px 6px 6px; font-weight: 800; color: var(--link); }
+  main > .tabs .tab { display: block; flex: none; white-space: normal; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; font-size: inherit; color: var(--link); }
+  main > .tabs .tab:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+  main > .tabs .tab[aria-current="location"] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+  main > .tabs ~ .layout { grid-column: 2; margin-top: 14px; }
   .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
   .top-nav { display: none; }
-  .page-nav { display: block; position: sticky; top: 72px; }
-  .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
+  .page-nav { display: block; position: sticky; top: 16px; }
+  .page-nav details { max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   body { zoom: var(--page-zoom, .8); }
-  .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
+  main > .tabs, .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 40px); }
 }
-.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
 article.content h3:where([id]) { scroll-margin-top: 64px; }
 /* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
    lowest priority so a page's own link styles still win. */
@@ -868,12 +872,6 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="tb-label">GitHub</span></a>
               <a href="/manzill-surolia">About<span class="tb-label"> Manzill Surolia</span></a>
               <a href="/sitemap">Sitemap</a>
-            </span>
-            <span class="top-ai">
-              <span class="ta-label">AI sites:</span>
-              <a href="https://ai.manzill.com/" title="AI site for Cyber Security: ai.manzill.com">Cyber Security</a>
-              <a href="https://advocate.manzill.com/" title="AI site for Advocates: advocate.manzill.com">Advocates</a>
-              <a href="https://news.manzill.com/" title="AI site for local news: news.manzill.com">Local News</a>
             </span>
           </div>
         </div>
@@ -1130,7 +1128,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             </div>
           </div>
           </details>
-          <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+          <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=mq.matches?120:bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),top:Math.max(0,act.offsetTop-(bar.clientHeight-act.offsetHeight)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
         </nav>
         <!--/ALLPAGES-->
       </div>

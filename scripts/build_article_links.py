@@ -7,17 +7,22 @@ file. This script owns five anchored blocks on every page in ``PAGES``:
 
 * ``<!--TOPBAR-->``   one row above the ``<h1>``: the "All pages" menu (phones and
                       tablets only), "Cyber security analysis" (links to the homepage),
-                      LinkedIn, GitHub, "About Manzill Surolia", "Sitemap" (the HTML
-                      sitemap that build_sitemap.py writes) and "AI sites" (``AI_SITES``).
+                      LinkedIn, GitHub, "About Manzill Surolia" and "Sitemap" (the HTML
+                      sitemap that build_sitemap.py writes).
 * ``<!--ALLPAGES-->`` the "All pages" navigation, right after ``</article>`` inside
                       ``.layout``: every page in ``PAGES`` grouped by ``NAV_GROUPS``, the
                       current one highlighted and unlinked. A sticky right-hand column on
-                      wide screens (the article starts at the left edge, under the first
-                      tab); hidden on narrower ones, where the top bar's menu stands in.
+                      wide screens; hidden on narrower ones, where the top bar's menu
+                      stands in.
 * ``<!--RELATED-->``  "Related pages" at the bottom of the article: three cards
                       (title + the page's meta description), picked by hand in ``PAGES``,
                       then the copyright line.
-* ``/* ARTICLE-LINKS */`` the CSS for the three blocks, at the end of ``<style>``.
+* ``/* ARTICLE-LINKS */`` the CSS for the three blocks, at the end of ``<style>``. On wide
+                      screens it also turns each page's own section tabs (``nav.tabs``,
+                      between the hero and ``.layout``) into a sticky left-hand "On this
+                      page" column, so the page reads tabs | article | All pages. The
+                      markup does not move: ``main`` becomes a grid. On narrower screens
+                      the tabs stay the horizontal bar that sticks to the top.
 * ``<!--PAGESCALE-->`` in ``<head>``, just before ``<style>``: the script that sets
                       ``--page-zoom`` before first paint (see ``PAGE_SCALE_JS``).
 
@@ -173,14 +178,14 @@ PAGES: list[tuple[str, str, str, tuple[str, str, str]]] = [
 LINKEDIN_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>')
 GITHUB_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>')
 
-# The owner's other sites, linked from every page's top bar and listed on /sitemap:
-# (url, top-bar label, full name, domain, one-line description).
-AI_SITES: list[tuple[str, str, str, str, str]] = [
-    ("https://ai.manzill.com/", "Cyber Security", "AI site for Cyber Security", "ai.manzill.com",
+# The owner's other sites, listed on /sitemap only (the owner took them out of the top bar):
+# (url, name, domain, one-line description).
+AI_SITES: list[tuple[str, str, str, str]] = [
+    ("https://ai.manzill.com/", "AI site for Cyber Security", "ai.manzill.com",
      "Always-on AI security checks for teams without a SOC: pentest, phishing, vendor risk, forensics"),
-    ("https://advocate.manzill.com/", "Advocates", "AI site for Advocates", "advocate.manzill.com",
+    ("https://advocate.manzill.com/", "AI site for Advocates", "advocate.manzill.com",
      "Indian bare acts in Hindi, section by section: BNS, BNSS, IPC, CrPC, CPC and more"),
-    ("https://news.manzill.com/", "Local News", "AI site for local news", "news.manzill.com",
+    ("https://news.manzill.com/", "AI site for local news", "news.manzill.com",
      "Jaipur and Rajasthan news in Hindi, updated every 20 minutes"),
 ]
 PROFILE_SLUG, SITEMAP_SLUG = "manzill-surolia", "sitemap"
@@ -191,7 +196,7 @@ PROFILE_SLUG, SITEMAP_SLUG = "manzill-surolia", "sitemap"
 # That is how the page looked at 90% when the zoom was a fixed .8, which is still the fallback
 # without JavaScript. Below 1280px the zoom stays at .72, so zooming in still enlarges the text;
 # from 1778px (1920px screens at 100% scaling) the page is full size. Media queries see the real
-# viewport, so the two-column layout starts at 1024px when zoomed, 1280px otherwise. Viewport
+# viewport, so the three-column layout starts at 1024px when zoomed, 1280px otherwise. Viewport
 # units are scaled by the zoom like any length, so they are divided by --page-zoom where they size
 # something. Same approach as compliance.manzill.com (its PAGE_SCALE_SCRIPT).
 ZOOM_MQ = "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
@@ -215,8 +220,6 @@ CSS = """/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
 .topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .topbar .top-socials [aria-current] { color: var(--text); }
-.topbar .top-ai { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 14px; border-left: 1px solid var(--border); font-size: .86rem; font-weight: 700; }
-.topbar .top-ai .ta-label { color: var(--muted); font-weight: 600; }
 .top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
 .top-nav summary::-webkit-details-marker { display: none; }
 .top-nav summary::before { content: "\\2630"; font-weight: 400; }
@@ -229,7 +232,6 @@ CSS = """/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
   .top-nav summary { padding: 3px 9px; }
   .topbar .top-socials svg { width: 18px; height: 18px; }
   .topbar .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .topbar .top-ai { padding-left: 0; border-left: 0; gap: 4px 10px; }
 }
 .page-nav { display: none; min-width: 0; font-size: .88rem; }
 .page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -249,18 +251,25 @@ CSS = """/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
 .pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
 .layout { grid-template-columns: minmax(0, 1fr); }
 .hero .sub { max-width: none; }
+.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
 @media """ + WIDE_MQ + """ {
-  main { max-width: 1440px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main { display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 28px; align-items: start; max-width: 1400px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main > * { grid-column: 1 / -1; min-width: 0; }
+  main > .tabs { grid-column: 1; flex-direction: column; gap: 1px; margin: 14px 0 0; padding: 0 8px 10px; top: 16px; max-height: calc(100vh - 32px); overflow: hidden auto; border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: .88rem; }
+  main > .tabs::before { content: "On this page"; padding: 10px 6px 6px; font-weight: 800; color: var(--link); }
+  main > .tabs .tab { display: block; flex: none; white-space: normal; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; font-size: inherit; color: var(--link); }
+  main > .tabs .tab:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+  main > .tabs .tab[aria-current="location"] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+  main > .tabs ~ .layout { grid-column: 2; margin-top: 14px; }
   .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
   .top-nav { display: none; }
-  .page-nav { display: block; position: sticky; top: 72px; }
-  .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
+  .page-nav { display: block; position: sticky; top: 16px; }
+  .page-nav details { max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
 }
 @media """ + ZOOM_MQ + """ {
   body { zoom: var(--page-zoom, .8); }
-  .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
+  main > .tabs, .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 40px); }
 }
-.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
 article.content h3:where([id]) { scroll-margin-top: 64px; }
 /* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
    lowest priority so a page's own link styles still win. */
@@ -344,8 +353,6 @@ ABOUT_LABEL = 'About<span class="tb-label"> Manzill Surolia</span>'
 
 
 def topbar(current: str) -> str:
-    ai = "\n".join(f'              <a href="{url}" title="{name}: {domain}">{label}</a>'
-                   for url, label, name, domain, _ in AI_SITES)
     return (
         "<!--TOPBAR-->\n"
         '        <div class="topbar">\n'
@@ -363,10 +370,6 @@ def topbar(current: str) -> str:
         f"              {own_link(PROFILE_SLUG, current, ABOUT_LABEL)}\n"
         f"              {own_link(SITEMAP_SLUG, current, 'Sitemap')}\n"
         "            </span>\n"
-        '            <span class="top-ai">\n'
-        '              <span class="ta-label">AI sites:</span>\n'
-        + ai + "\n"
-        "            </span>\n"
         "          </div>\n"
         "        </div>\n"
         "        <!--/TOPBAR-->"
@@ -377,7 +380,9 @@ def topbar(current: str) -> str:
 # * the desktop nav is open exactly while it is shown as the right-hand column (WIDE_MQ);
 # * the mobile "All pages" menu closes on an outside tap or Esc;
 # * scroll-spy: the section tab for the sub-header being read gets aria-current, and the
-#   tab row slides sideways to keep it visible;
+#   tab row slides sideways (the left-hand column: up or down) to keep it visible. "Being
+#   read" is measured from the bottom of the sticky tab bar; where the tabs are the
+#   left-hand column (WIDE_MQ) nothing sticks to the top, so from 120px down the window;
 # * sub-headers fade and slide in as they scroll into view (skipped with reduced motion).
 NAV_JS = ("<script>(function(){function go(){"
           "var mq=window.matchMedia('" + WIDE_MQ + "'),d=document.querySelector('.page-nav details');"
@@ -388,11 +393,12 @@ NAV_JS = ("<script>(function(){function go(){"
           "var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;"
           "if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^=\"#\"]'),function(a){"
           "var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});"
-          "function spy(){tick=false;var off=bar.getBoundingClientRect().bottom+24,act=secs[0][1];"
+          "function spy(){tick=false;var off=mq.matches?120:bar.getBoundingClientRect().bottom+24,act=secs[0][1];"
           "secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});"
           "if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];"
           "if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;"
-          "bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),behavior:'smooth'});}}"
+          "bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),"
+          "top:Math.max(0,act.offsetTop-(bar.clientHeight-act.offsetHeight)/2),behavior:'smooth'});}}"
           "if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}"
           "if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){"
           "var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},"

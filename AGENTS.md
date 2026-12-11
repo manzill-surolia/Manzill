@@ -65,15 +65,21 @@ redirect stubs; work on /breaking happens in the News repo.
   `scripts/build_article_links.py`, between anchors: `<!--TOPBAR-->` (one row above the `<h1>`:
   on phones and tablets a "☰ All pages" drop-down menu, then "Cyber security analysis" linking to the
   homepage, then LinkedIn and GitHub — icons only under 600px — then "About Manzill Surolia" ("About"
-  under 600px), "Sitemap" (`/sitemap`), and "AI sites:" with the links in `AI_SITES`
-  (ai.manzill.com, advocate.manzill.com, news.manzill.com); no date), `<!--ALLPAGES-->` (the
-  "All pages" **navigation**, grouped by topic per `NAV_GROUPS`, always placed right after
-  `</article>` inside `.layout`, shown only in the two-column layout as a sticky 300px **right-hand
-  column** — the article starts at the left edge, under the first section tab, and the shared CSS
-  widens `main` to 1440px there; it also carries the shared script: scroll-spy that highlights the
-  section tab being read, and a fade-in for `.section-head` sub-headers, skipped under reduced
-  motion). There is no "About the Author" sidebar any more (removed Dec 2026; the profile page is
-  one click away in the top bar). The `.hero .sub` line under the `<h1>` runs full width.
+  under 600px) and "Sitemap" (`/sitemap`); no date, and **no links to the owner's AI sites**: the
+  owner had them removed from the top bar, so `AI_SITES` is listed on `/sitemap` only),
+  `<!--ALLPAGES-->` (the "All pages" **navigation**, grouped by topic per `NAV_GROUPS`, always
+  placed right after `</article>` inside `.layout`, shown only on wide screens as a sticky 300px
+  **right-hand column**; it also carries the shared script: scroll-spy that highlights the section
+  tab being read, and a fade-in for `.section-head` sub-headers, skipped under reduced motion).
+  **Desktop is three columns: "On this page" | article | "All pages".** The left column is each
+  page's own section tabs (`nav.tabs`, hand-written between the hero and `.layout`): on wide
+  screens the shared CSS makes `main` a grid (230px + the rest, `max-width: 1400px`) and restyles
+  the tabs as a sticky vertical card, so the markup never moves and the article stays a compact
+  718px. The owner tried the article at full width (tabs as a bar on top, Dec 2026) and did not
+  like it: keep the middle column compact. On phones and tablets the tabs stay the horizontal bar
+  that sticks to the top. There is no "About the Author" sidebar any more (removed Dec 2026; the
+  profile page is one click away in the top bar). The `.hero .sub` line under the `<h1>` runs full
+  width.
   On desktop (≥ 1024px with a mouse, `ZOOM_MQ`) the shared CSS renders pages at
   `zoom: var(--page-zoom)`: the window's width ÷ 1778, between .72 and 1, set before first paint by
   the `<!--PAGESCALE-->` script in `<head>` (`PAGE_SCALE_JS`, the same approach as
@@ -81,7 +87,7 @@ redirect stubs; work on /breaking happens in the News repo.
   150% scaling looks the same at 100%, 90% and 80% browser zoom (zoom .72, .8 and .9). Below 1280px
   it stays at .72, so zooming in still enlarges the text, and from 1778px it is full size. Without
   JavaScript it falls back to `.8`. Viewport units that size something are divided by
-  `--page-zoom`. The two-column layout (`WIDE_MQ`) starts at 1024px with a mouse and at 1280px on
+  `--page-zoom`. The three-column layout (`WIDE_MQ`) starts at 1024px with a mouse and at 1280px on
   touch screens; phones and tablets are not zoomed. `<!--RELATED-->` (three "Related pages" cards at the bottom: title + the page's meta description, read from
   the page at build time, then the copyright line), and their
   CSS between `/* ARTICLE-LINKS */` markers. **Adding an article:** add it to `PAGES` in that

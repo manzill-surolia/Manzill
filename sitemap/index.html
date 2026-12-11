@@ -105,8 +105,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
 .topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .topbar .top-socials [aria-current] { color: var(--text); }
-.topbar .top-ai { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 14px; border-left: 1px solid var(--border); font-size: .86rem; font-weight: 700; }
-.topbar .top-ai .ta-label { color: var(--muted); font-weight: 600; }
 .top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
 .top-nav summary::-webkit-details-marker { display: none; }
 .top-nav summary::before { content: "\2630"; font-weight: 400; }
@@ -119,7 +117,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
   .top-nav summary { padding: 3px 9px; }
   .topbar .top-socials svg { width: 18px; height: 18px; }
   .topbar .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .topbar .top-ai { padding-left: 0; border-left: 0; gap: 4px 10px; }
 }
 .page-nav { display: none; min-width: 0; font-size: .88rem; }
 .page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -139,18 +136,25 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
 .pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
 .layout { grid-template-columns: minmax(0, 1fr); }
 .hero .sub { max-width: none; }
+.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
 @media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  main { max-width: 1440px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main { display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 28px; align-items: start; max-width: 1400px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main > * { grid-column: 1 / -1; min-width: 0; }
+  main > .tabs { grid-column: 1; flex-direction: column; gap: 1px; margin: 14px 0 0; padding: 0 8px 10px; top: 16px; max-height: calc(100vh - 32px); overflow: hidden auto; border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: .88rem; }
+  main > .tabs::before { content: "On this page"; padding: 10px 6px 6px; font-weight: 800; color: var(--link); }
+  main > .tabs .tab { display: block; flex: none; white-space: normal; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; font-size: inherit; color: var(--link); }
+  main > .tabs .tab:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+  main > .tabs .tab[aria-current="location"] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+  main > .tabs ~ .layout { grid-column: 2; margin-top: 14px; }
   .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
   .top-nav { display: none; }
-  .page-nav { display: block; position: sticky; top: 72px; }
-  .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
+  .page-nav { display: block; position: sticky; top: 16px; }
+  .page-nav details { max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   body { zoom: var(--page-zoom, .8); }
-  .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 110px); }
+  main > .tabs, .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 40px); }
 }
-.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
 article.content h3:where([id]) { scroll-margin-top: 64px; }
 /* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
    lowest priority so a page's own link styles still win. */
@@ -276,12 +280,6 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <a href="/manzill-surolia">About<span class="tb-label"> Manzill Surolia</span></a>
               <span aria-current="page">Sitemap</span>
             </span>
-            <span class="top-ai">
-              <span class="ta-label">AI sites:</span>
-              <a href="https://ai.manzill.com/" title="AI site for Cyber Security: ai.manzill.com">Cyber Security</a>
-              <a href="https://advocate.manzill.com/" title="AI site for Advocates: advocate.manzill.com">Advocates</a>
-              <a href="https://news.manzill.com/" title="AI site for local news: news.manzill.com">Local News</a>
-            </span>
           </div>
         </div>
         <!--/TOPBAR-->
@@ -293,87 +291,87 @@ a.related-card:hover .rc-title { text-decoration: underline; }
       <section class="sm-group" aria-labelledby="g-frameworks-grc">
         <h2 id="g-frameworks-grc">Frameworks &amp; GRC</h2>
         <ul>
-          <li><a href="/">Regulatory Controls, Decoded</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">58 security &amp; privacy frameworks, vectorised</span></li>
-          <li><a href="/choosing-a-security-framework">Choosing a Security Framework</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">10 frameworks, one decision</span></li>
-          <li><a href="/grc-decoded">GRC, Decoded</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Governance, risk &amp; compliance as one system</span></li>
-          <li><a href="/ciso-cybersecurity-strategy">CISO Playbook</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Building a cybersecurity strategy in 9 steps</span></li>
-          <li><a href="/cybersecurity-kris">Cybersecurity KRIs</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Measuring risk, not activity: 24 KPI&ndash;KRI pairs</span></li>
-          <li><a href="/isms-document-set">ISMS Document Set</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">What ISO 27001 actually requires on paper</span></li>
-          <li><a href="/grc-platforms">GRC Platforms Compared</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">15 tools grouped by what each does best</span></li>
+          <li><a href="/">Regulatory Controls, Decoded</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">58 security &amp; privacy frameworks, vectorised</span></li>
+          <li><a href="/choosing-a-security-framework">Choosing a Security Framework</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">10 frameworks, one decision</span></li>
+          <li><a href="/grc-decoded">GRC, Decoded</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Governance, risk &amp; compliance as one system</span></li>
+          <li><a href="/ciso-cybersecurity-strategy">CISO Playbook</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Building a cybersecurity strategy in 9 steps</span></li>
+          <li><a href="/cybersecurity-kris">Cybersecurity KRIs</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Measuring risk, not activity: 24 KPI&ndash;KRI pairs</span></li>
+          <li><a href="/isms-document-set">ISMS Document Set</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">What ISO 27001 actually requires on paper</span></li>
+          <li><a href="/grc-platforms">GRC Platforms Compared</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">15 tools grouped by what each does best</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-regulations">
         <h2 id="g-regulations">Regulations</h2>
         <ul>
-          <li><a href="/iso-27001-2022">ISO 27001:2022 Controls, Audited</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">What it is, its 123 controls, and what changed since 2013</span></li>
-          <li><a href="/saudi-nca-controls">Saudi NCA Controls Decoded</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">ECC baseline plus CCC, DCC, CSCC and OTCC</span></li>
-          <li><a href="/dpdp-gdpr-iso-27701">DPDP vs GDPR vs ISO 27701</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">India&rsquo;s privacy law, the GDPR and the standard, side by side</span></li>
+          <li><a href="/iso-27001-2022">ISO 27001:2022 Controls, Audited</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">What it is, its 123 controls, and what changed since 2013</span></li>
+          <li><a href="/saudi-nca-controls">Saudi NCA Controls Decoded</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">ECC baseline plus CCC, DCC, CSCC and OTCC</span></li>
+          <li><a href="/dpdp-gdpr-iso-27701">DPDP vs GDPR vs ISO 27701</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">India&rsquo;s privacy law, the GDPR and the standard, side by side</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-risk-assessment">
         <h2 id="g-risk-assessment">Risk assessment</h2>
         <ul>
-          <li><a href="/qualitative-risk-matrix">Qualitative Risk Matrix, Decoded</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Likelihood and impact in words, combined by NIST&rsquo;s tables</span></li>
-          <li><a href="/semi-quantitative-risk-scoring">Semi-Quantitative Risk Scoring, Decoded</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Likelihood &times; impact = 1&ndash;25, and where it breaks</span></li>
-          <li><a href="/owasp-risk-rating">OWASP Risk Rating, Worked Through</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">16 factors, 0&ndash;9 each, Note to Critical</span></li>
-          <li><a href="/fmea-risk-priority-number">FMEA Risk Priority Number, Decoded</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Severity &times; occurrence &times; detection = 1&ndash;1,000</span></li>
-          <li><a href="/vulnerability-scoring">CVSS, EPSS, KEV &amp; SSVC, Compared</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Severity, odds, exploited now, and what to do</span></li>
-          <li><a href="/inherent-vs-residual-risk">Inherent vs Residual Risk, Quantified</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Residual = inherent &times; (1 &minus; control effectiveness)</span></li>
+          <li><a href="/qualitative-risk-matrix">Qualitative Risk Matrix, Decoded</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Likelihood and impact in words, combined by NIST&rsquo;s tables</span></li>
+          <li><a href="/semi-quantitative-risk-scoring">Semi-Quantitative Risk Scoring, Decoded</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Likelihood &times; impact = 1&ndash;25, and where it breaks</span></li>
+          <li><a href="/owasp-risk-rating">OWASP Risk Rating, Worked Through</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">16 factors, 0&ndash;9 each, Note to Critical</span></li>
+          <li><a href="/fmea-risk-priority-number">FMEA Risk Priority Number, Decoded</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Severity &times; occurrence &times; detection = 1&ndash;1,000</span></li>
+          <li><a href="/vulnerability-scoring">CVSS, EPSS, KEV &amp; SSVC, Compared</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Severity, odds, exploited now, and what to do</span></li>
+          <li><a href="/inherent-vs-residual-risk">Inherent vs Residual Risk, Quantified</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Residual = inherent &times; (1 &minus; control effectiveness)</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-security-operations">
         <h2 id="g-security-operations">Security operations</h2>
         <ul>
-          <li><a href="/soc-siem-soar">SOC &middot; SIEM &middot; SOAR</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">What each layer of the detection pipeline does</span></li>
-          <li><a href="/cybersecurity-kpis">Cybersecurity KPIs</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">24 metrics, 8 domains, the two clocks that matter</span></li>
-          <li><a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape, Mapped</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">~150 tools across 17 categories, mapped to 6 jobs</span></li>
-          <li><a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">The defense-in-depth blueprint, mapped</span></li>
-          <li><a href="/evolution-of-cybersecurity">Evolution of Cybersecurity</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">2000 &rarr; 2035: five eras, one moving perimeter</span></li>
-          <li><a href="/open-source-security-stack">Open-Source Security Stack</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">10 projects wired into a lab and a pipeline</span></li>
-          <li><a href="/osint-search-engines">OSINT &amp; Attack-Surface Search Engines</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">24 engines, 7 questions, a monthly self-check</span></li>
+          <li><a href="/soc-siem-soar">SOC &middot; SIEM &middot; SOAR</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">What each layer of the detection pipeline does</span></li>
+          <li><a href="/cybersecurity-kpis">Cybersecurity KPIs</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">24 metrics, 8 domains, the two clocks that matter</span></li>
+          <li><a href="/cybersecurity-tooling-landscape">Cybersecurity Tooling Landscape, Mapped</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">~150 tools across 17 categories, mapped to 6 jobs</span></li>
+          <li><a href="/12-pillars-of-cyber-defense">12 Pillars of Cyber Defense</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">The defense-in-depth blueprint, mapped</span></li>
+          <li><a href="/evolution-of-cybersecurity">Evolution of Cybersecurity</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">2000 &rarr; 2035: five eras, one moving perimeter</span></li>
+          <li><a href="/open-source-security-stack">Open-Source Security Stack</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">10 projects wired into a lab and a pipeline</span></li>
+          <li><a href="/osint-search-engines">OSINT &amp; Attack-Surface Search Engines</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">24 engines, 7 questions, a monthly self-check</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-networks-identity">
         <h2 id="g-networks-identity">Networks &amp; identity</h2>
         <ul>
-          <li><a href="/osi-model-attacks">OSI Model, Attacked Layer by Layer</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">7 layers, their attacks and their defences</span></li>
-          <li><a href="/data-center-traffic-flow">Data Center Traffic Flow, Illustrated</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Three journeys, hop by hop, from the edge to the server</span></li>
-          <li><a href="/saml-oauth-ssh">Authentication Protocols, Decoded</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">SAML vs OAuth vs OIDC vs SSH</span></li>
+          <li><a href="/osi-model-attacks">OSI Model, Attacked Layer by Layer</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">7 layers, their attacks and their defences</span></li>
+          <li><a href="/data-center-traffic-flow">Data Center Traffic Flow, Illustrated</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Three journeys, hop by hop, from the edge to the server</span></li>
+          <li><a href="/saml-oauth-ssh">Authentication Protocols, Decoded</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">SAML vs OAuth vs OIDC vs SSH</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-ai">
         <h2 id="g-ai">AI</h2>
         <ul>
-          <li><a href="/ai-security">AI Security: New Attack Surface</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Prompt injection, OWASP LLM Top 10, AI governance</span></li>
-          <li><a href="/shadow-ai">Shadow AI: 8 Places It Hides</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Unapproved AI, found and governed</span></li>
-          <li><a href="/how-llms-work">How LLMs Work, Explained</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Tokens, attention, training &mdash; and where risk enters</span></li>
-          <li><a href="/how-llms-work-continued">How LLMs Work, Continued</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">13 steps with the maths, from one weight to ChatGPT</span></li>
-          <li><a href="/ai-glossary">AI Glossary</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">AI terms in plain English, with the risk angle</span></li>
-          <li><a href="/prompt-frameworks">Prompt Frameworks, Compared</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">8 acronyms, 7 elements, safe prompting at work</span></li>
-          <li><a href="/ai-tools-landscape">AI Tools Landscape, Mapped</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">22 AI tools by job, with the governance question</span></li>
-          <li><a href="/llm-trading-agents">LLM Trading Agents: Risks &amp; Guardrails</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">8 failure modes, guardrails and SEBI&rsquo;s algo rules</span></li>
+          <li><a href="/ai-security">AI Security: New Attack Surface</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Prompt injection, OWASP LLM Top 10, AI governance</span></li>
+          <li><a href="/shadow-ai">Shadow AI: 8 Places It Hides</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Unapproved AI, found and governed</span></li>
+          <li><a href="/how-llms-work">How LLMs Work, Explained</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Tokens, attention, training &mdash; and where risk enters</span></li>
+          <li><a href="/how-llms-work-continued">How LLMs Work, Continued</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">13 steps with the maths, from one weight to ChatGPT</span></li>
+          <li><a href="/ai-glossary">AI Glossary</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">AI terms in plain English, with the risk angle</span></li>
+          <li><a href="/prompt-frameworks">Prompt Frameworks, Compared</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">8 acronyms, 7 elements, safe prompting at work</span></li>
+          <li><a href="/ai-tools-landscape">AI Tools Landscape, Mapped</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">22 AI tools by job, with the governance question</span></li>
+          <li><a href="/llm-trading-agents">LLM Trading Agents: Risks &amp; Guardrails</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">8 failure modes, guardrails and SEBI&rsquo;s algo rules</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-law-india">
         <h2 id="g-law-india">Law &amp; India</h2>
         <ul>
-          <li><a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">IT Act sections &amp; penalties, corrected</span></li>
-          <li><a href="/hacking-gadgets-india">Hacking Gadgets &amp; Indian Law</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">7 pocket tools, their defences, and the legal line</span></li>
+          <li><a href="/cyber-crime-and-law-in-india">Cyber Crime &amp; Law in India</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">IT Act sections &amp; penalties, corrected</span></li>
+          <li><a href="/hacking-gadgets-india">Hacking Gadgets &amp; Indian Law</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">7 pocket tools, their defences, and the legal line</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-careers-skills">
         <h2 id="g-careers-skills">Careers &amp; skills</h2>
         <ul>
-          <li><a href="/cybersecurity-certification-map">Cybersecurity Certification Map</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">40+ certs across 8 domains &mdash; pick a lane</span></li>
-          <li><a href="/red-blue-purple-teams">Red, Blue &amp; Purple Teams</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Who attacks, who defends, and careers in each</span></li>
-          <li><a href="/devops-devsecops-skills">DevOps vs DevSecOps Skills</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">One wish-list, six roles, security in the pipeline</span></li>
-          <li><a href="/project-management-templates">Project Documents for Security Projects</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">The dozen documents a security project needs</span></li>
+          <li><a href="/cybersecurity-certification-map">Cybersecurity Certification Map</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">40+ certs across 8 domains &mdash; pick a lane</span></li>
+          <li><a href="/red-blue-purple-teams">Red, Blue &amp; Purple Teams</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Who attacks, who defends, and careers in each</span></li>
+          <li><a href="/devops-devsecops-skills">DevOps vs DevSecOps Skills</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">One wish-list, six roles, security in the pipeline</span></li>
+          <li><a href="/project-management-templates">Project Documents for Security Projects</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">The dozen documents a security project needs</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-about">
         <h2 id="g-about">About</h2>
         <ul>
-          <li><a href="/manzill-surolia">Manzill Surolia</a> <time datetime="2026-12-11">Updated 11 Dec 2026</time><span class="sm-desc">Cyber security &amp; GRC &mdash; profile and all writing</span></li>
+          <li><a href="/manzill-surolia">Manzill Surolia</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time><span class="sm-desc">Cyber security &amp; GRC &mdash; profile and all writing</span></li>
         </ul>
       </section>
       <section class="sm-group" aria-labelledby="g-more">
@@ -395,6 +393,6 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 
       <p class="sm-foot">For search engines: <a href="/sitemap.xml">sitemap.xml</a>. This page is rebuilt automatically whenever a page changes. &copy; 2026 Manzill Surolia.</p>
     </main>
-    <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+    <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=mq.matches?120:bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),top:Math.max(0,act.offsetTop-(bar.clientHeight-act.offsetHeight)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 </body>
 </html>

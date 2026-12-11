@@ -272,7 +272,7 @@ def render_sitemap_html(root: Path, now: datetime) -> str:
         groups.append(_group("g-more", "More pages", [
             _entry(bal.href(slug), *page_title_desc(root, slug), lastmod(slug)) for slug in more]))
     groups.append(_group("g-ai-sites", "AI sites", [
-        _entry(url, f"{name} &mdash; {domain}", desc) for url, _, name, domain, desc in bal.AI_SITES]))
+        _entry(url, f"{name} &mdash; {domain}", desc) for url, name, domain, desc in bal.AI_SITES]))
 
     count = len(found)
     desc = (f"Every page on www.manzill.com ({count}), grouped by topic with the date each was "

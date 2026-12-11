@@ -38,7 +38,7 @@ from build_sitemap import REDIRECT_SLUGS  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.manzill.com"
 MIN_OUT, MIN_IN = 3, 2
-# Not articles: the profile page is linked from every page's author box instead.
+# Not articles: the profile page is linked from every page's top bar ("About Manzill Surolia") instead.
 FLOOR_EXEMPT = {"manzill-surolia"}
 
 # Topic → where it is covered. In a pattern a space matches any run of spaces or

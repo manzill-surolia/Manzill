@@ -117,8 +117,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
 .hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
 .hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
 
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 30px; align-items: start; }
-article.content, aside.sidebar { min-width: 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; }
+article.content { min-width: 0; }
 article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
 article.content > section:first-child { margin-top: 6px; }
 article.content p { margin: 0 0 14px; }
@@ -160,22 +160,6 @@ ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolu
 .method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
 .method strong { color: var(--text); }
 
-aside.sidebar { position: sticky; top: 64px; }
-.author-card p.name { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
-.author-card .socials { font-size: .9rem; line-height: 1.9; }
-.author-card .socials a { color: var(--link); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
-.author-card .socials a:hover { text-decoration: underline; }
-.author-card .socials a svg { width: 15px; height: 15px; flex: none; }
-.author-card .tag-hash { color: var(--muted); }
-
-.more-card h2 { color: var(--link); }
-ul.more-list { margin: 4px 0 0; padding: 0; list-style: none; }
-ul.more-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
-ul.more-list li:last-child { border-bottom: 0; }
-ul.more-list a { font-weight: 700; color: var(--link); }
-ul.more-list a:hover { text-decoration: underline; }
-ul.more-list .m-desc { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
-
 footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
 footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 footer.site-foot a { color: var(--link); font-weight: 700; }
@@ -185,7 +169,7 @@ footer.site-foot .sep { opacity: .5; }
 .back-home a { color: var(--link); font-weight: 600; }
 .back-home a:hover { text-decoration: underline; }
 
-@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } aside.sidebar { position: static; margin-top: 8px; } }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 
 .js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
 .js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
@@ -217,6 +201,9 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
 .topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
 .topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.topbar .top-socials [aria-current] { color: var(--text); }
+.topbar .top-ai { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 14px; border-left: 1px solid var(--border); font-size: .86rem; font-weight: 700; }
+.topbar .top-ai .ta-label { color: var(--muted); font-weight: 600; }
 .top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
 .top-nav summary::-webkit-details-marker { display: none; }
 .top-nav summary::before { content: "\2630"; font-weight: 400; }
@@ -229,6 +216,7 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
   .top-nav summary { padding: 3px 9px; }
   .topbar .top-socials svg { width: 18px; height: 18px; }
   .topbar .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar .top-ai { padding-left: 0; border-left: 0; gap: 4px 10px; }
 }
 .page-nav { display: none; min-width: 0; font-size: .88rem; }
 .page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -246,9 +234,11 @@ ol.steps li::before { content: counter(step); position: absolute; left: 2px; top
 .pn-sec li > a { color: var(--link); font-weight: 600; }
 .pn-sec li > a:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
 .pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+.layout { grid-template-columns: minmax(0, 1fr); }
+.hero .sub { max-width: none; }
 @media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   main { max-width: 1440px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
-  .layout { grid-template-columns: 270px minmax(0, 1fr) 300px; gap: 28px; }
+  .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
   .top-nav { display: none; }
   .page-nav { display: block; position: sticky; top: 72px; }
   .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
@@ -275,6 +265,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 .rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
 .rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 @media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+.copyright { margin: 22px 0 0; font-size: .82rem; color: var(--muted); }
 /* /ARTICLE-LINKS */
     </style>
 
@@ -432,6 +423,14 @@ a.related-card:hover .rc-title { text-decoration: underline; }
             <span class="top-socials">
               <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="tb-label">LinkedIn</span></a>
               <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="tb-label">GitHub</span></a>
+              <a href="/manzill-surolia">About<span class="tb-label"> Manzill Surolia</span></a>
+              <a href="/sitemap">Sitemap</a>
+            </span>
+            <span class="top-ai">
+              <span class="ta-label">AI sites:</span>
+              <a href="https://ai.manzill.com/" title="AI site for Cyber Security: ai.manzill.com">Cyber Security</a>
+              <a href="https://advocate.manzill.com/" title="AI site for Advocates: advocate.manzill.com">Advocates</a>
+              <a href="https://news.manzill.com/" title="AI site for local news: news.manzill.com">Local News</a>
             </span>
           </div>
         </div>
@@ -450,102 +449,6 @@ a.related-card:hover .rc-title { text-decoration: underline; }
       </nav>
 
       <div class="layout">
-        <!--ALLPAGES-->
-        <nav class="page-nav" aria-label="All pages">
-          <details>
-          <summary>All pages <span class="pn-count">(41)</span></summary>
-          <div class="pn-body">
-            <div class="pn-sec">
-              <p class="pn-group">Frameworks &amp; GRC</p>
-              <ul>
-                <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
-                <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
-                <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
-                <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
-                <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
-                <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
-                <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">Regulations</p>
-              <ul>
-                <li><a href="/iso-27001-2022" title="What it is, its 123 controls, and what changed since 2013">ISO 27001:2022 Controls, Audited</a></li>
-                <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
-                <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">Risk assessment</p>
-              <ul>
-                <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
-                <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
-                <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
-                <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
-                <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
-                <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">Security operations</p>
-              <ul>
-                <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
-                <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
-                <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
-                <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
-                <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
-                <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
-                <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">Networks &amp; identity</p>
-              <ul>
-                <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
-                <li><a href="/data-center-traffic-flow" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</a></li>
-                <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">AI</p>
-              <ul>
-                <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
-                <li aria-current="page" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</li>
-                <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
-                <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
-                <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
-                <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
-                <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
-                <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">Law &amp; India</p>
-              <ul>
-                <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
-                <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">Careers &amp; skills</p>
-              <ul>
-                <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
-                <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
-                <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
-                <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
-              </ul>
-            </div>
-            <div class="pn-sec">
-              <p class="pn-group">About</p>
-              <ul>
-                <li><a href="/manzill-surolia" title="Cyber security &amp; GRC &mdash; profile and all writing">Manzill Surolia</a></li>
-              </ul>
-            </div>
-          </div>
-          </details>
-          <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
-        </nav>
-        <!--/ALLPAGES-->
         <article class="content">
 
           <section id="overview">
@@ -666,25 +569,107 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <a class="related-card" href="/grc-decoded"><span class="rc-title">GRC, Decoded</span><span class="rc-desc">Governance sets direction, risk management handles uncertainty, compliance proves obligations are met. A facts-first map of the standards behind each layer (ISO 37000, COBIT, ISO 31000, COSO ERM, ISO 37301, ISO 27001, NIST CSF 2.0), a 10-step build, the core formulas, risk areas and a 30-term glossary.</span></a>
             </div>
           </section>
+          <p class="copyright">&copy; 2026 Manzill Surolia. All rights reserved.</p>
           <!--/RELATED-->
 
           <p class="back-home">&larr; Back to <a href="/">Cyber security</a></p>
         </article>
-
-        <aside class="sidebar">
-          <div class="editorial-card author-card">
-            <h2>About the Author</h2>
-            <p class="name"><a href="/manzill-surolia" rel="author">Manzill Surolia</a></p>
-            <p><strong>Education:</strong> LL.B, MCA</p>
-            <p><strong>Experience:</strong> Cyber security professional with over 15 years of experience in cyber security, governance, risk management, and compliance. Strong background in governance, risk, and compliance (GRC), with hands-on experience in security auditing, regulatory compliance (HITRUST, PCI-DSS, FedRAMP, ISO 27001, NIST), and overseeing data protection measures. Adept in designing incident response plans, business continuity plans (BCP), and driving initiatives in security posture management.</p>
-            <p class="socials">
-              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a> &middot;
-              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
-              <span class="tag-hash">&nbsp;&middot; #Manzill</span>
-            </p>
-            <div class="byline">&copy; 2026 <strong>Manzill Surolia</strong>. All rights reserved.</div>
+        <!--ALLPAGES-->
+        <nav class="page-nav" aria-label="All pages">
+          <details>
+          <summary>All pages <span class="pn-count">(41)</span></summary>
+          <div class="pn-body">
+            <div class="pn-sec">
+              <p class="pn-group">Frameworks &amp; GRC</p>
+              <ul>
+                <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Regulations</p>
+              <ul>
+                <li><a href="/iso-27001-2022" title="What it is, its 123 controls, and what changed since 2013">ISO 27001:2022 Controls, Audited</a></li>
+                <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+                <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Risk assessment</p>
+              <ul>
+                <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
+                <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
+                <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Security operations</p>
+              <ul>
+                <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Networks &amp; identity</p>
+              <ul>
+                <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                <li><a href="/data-center-traffic-flow" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</a></li>
+                <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">AI</p>
+              <ul>
+                <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                <li aria-current="page" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</li>
+                <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
+                <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Law &amp; India</p>
+              <ul>
+                <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Careers &amp; skills</p>
+              <ul>
+                <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">About</p>
+              <ul>
+                <li><a href="/manzill-surolia" title="Cyber security &amp; GRC &mdash; profile and all writing">Manzill Surolia</a></li>
+              </ul>
+            </div>
           </div>
-        </aside>
+          </details>
+          <script>(function(){function go(){var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+        </nav>
+        <!--/ALLPAGES-->
       </div>
     </main>
 

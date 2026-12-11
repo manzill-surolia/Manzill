@@ -1,4 +1,4 @@
-"""Sitemap <lastmod> resolution.
+"""Sitemap <lastmod> resolution, and the HTML sitemap page (/sitemap).
 
 The sitemap is generated in the same workflow step sequence that commits the
 pages it describes, so "when was this page last changed" has two answers: what
@@ -35,7 +35,9 @@ def git(root: Path, *args: str) -> None:
                    capture_output=True, text=True)
 
 
-class GitLastmodTest(unittest.TestCase):
+class RepoTestCase(unittest.TestCase):
+    """A throwaway git repo with build_sitemap pointed at it."""
+
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory(prefix="sitemap-test-")
         self.root = Path(self._tmp.name)
@@ -62,6 +64,9 @@ class GitLastmodTest(unittest.TestCase):
             cwd=self.root, check=True, capture_output=True, text=True,
             env={**dict(__import__("os").environ), "GIT_COMMITTER_DATE": env},
         )
+
+
+class GitLastmodTest(RepoTestCase):
 
     def test_a_committed_page_keeps_its_commit_date(self):
         path = self.page("alpha")
@@ -101,6 +106,61 @@ class GitLastmodTest(unittest.TestCase):
         self.commit("2026-08-15")
         self.assertEqual(self.module.git_lastmod(first, self.today), "2026-08-14")
         self.assertEqual(self.module.git_lastmod(second, self.today), "2026-08-15")
+
+
+class HtmlSitemapTest(RepoTestCase):
+    """/sitemap (sitemap/index.html): what it lists, and that it is stable."""
+
+    def setUp(self):
+        super().setUp()
+        self.page("", "<title>Home</title>")
+        self.page("grc-decoded", "<title>GRC</title>")
+        self.page("jaipur-news",
+                  '<title>Jaipur News &mdash; Updates | Manzill</title>'
+                  '<meta name="description" content="Local news.">')
+        self.page("cybersecurity-certifications", "<title>Redirect stub</title>")
+        self.page("hidden", '<meta name="robots" content="noindex, follow">')
+        self.page("sitemap", "<title>old copy</title>")
+        self.commit("2026-08-14")
+        self.now = datetime(2026, 8, 20, tzinfo=timezone.utc)
+        self.page_html = self.module.render_sitemap_html(self.root, self.now)
+        self.grid = self.page_html[self.page_html.index('<div class="sm-grid">'):]
+
+    def test_every_live_page_is_listed_once_with_its_title_linked(self):
+        for href in ('href="/"', 'href="/grc-decoded"', 'href="/jaipur-news"'):
+            self.assertEqual(self.grid.count(href), 1, href)
+        self.assertIn('<a href="/grc-decoded">GRC, Decoded</a>', self.grid)
+        self.assertIn('<time datetime="2026-08-14">Updated 14 Aug 2026</time>', self.grid)
+
+    def test_pages_are_grouped_like_the_navigation(self):
+        group = self.grid.index(">Frameworks &amp; GRC</h2>")
+        self.assertLess(group, self.grid.index('href="/grc-decoded"'))
+        self.assertNotIn(">Regulations</h2>", self.grid)  # no page of it exists here
+
+    def test_a_page_outside_the_navigation_goes_under_more_pages(self):
+        more = self.grid.index(">More pages</h2>")
+        entry = self.grid.index('<a href="/jaipur-news">Jaipur News &mdash; Updates</a>')
+        self.assertLess(more, entry)
+        self.assertIn('<span class="sm-desc">Local news.</span>', self.grid)
+
+    def test_stubs_noindex_pages_and_the_sitemap_itself_are_left_out(self):
+        for href in ('href="/cybersecurity-certifications"', 'href="/hidden"', 'href="/sitemap"'):
+            self.assertNotIn(href, self.page_html)
+
+    def test_the_ai_sites_are_listed(self):
+        for url in ("https://ai.manzill.com/", "https://advocate.manzill.com/",
+                    "https://news.manzill.com/"):
+            self.assertEqual(self.grid.count(f'href="{url}"'), 1, url)
+
+    def test_it_is_deterministic(self):
+        self.assertEqual(self.page_html, self.module.render_sitemap_html(self.root, self.now))
+
+    def test_main_writes_the_page_and_lists_it_in_the_xml(self):
+        self.module.main()
+        written = (self.root / "sitemap" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<link rel="canonical" href="https://www.manzill.com/sitemap">', written)
+        xml = (self.root / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("<loc>https://www.manzill.com/sitemap</loc>", xml)
 
 
 if __name__ == "__main__":

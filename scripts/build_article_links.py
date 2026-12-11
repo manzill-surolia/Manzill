@@ -7,22 +7,24 @@ file. This script owns five anchored blocks on every page in ``PAGES``:
 
 * ``<!--TOPBAR-->``   one row above the ``<h1>``: the "All pages" menu (phones and
                       tablets only), "Cyber security analysis" (links to the homepage),
-                      LinkedIn and GitHub.
-* ``<!--ALLPAGES-->`` the left "All pages" navigation, first inside ``.layout``:
-                      every page in ``PAGES`` grouped by ``NAV_GROUPS``, the current
-                      one highlighted and unlinked. Open in a sticky left column on
-                      wide screens, a collapsed "All pages" bar above the article on
-                      narrower ones.
+                      LinkedIn, GitHub, "About Manzill Surolia", "Sitemap" (the HTML
+                      sitemap that build_sitemap.py writes) and "AI sites" (``AI_SITES``).
+* ``<!--ALLPAGES-->`` the "All pages" navigation, right after ``</article>`` inside
+                      ``.layout``: every page in ``PAGES`` grouped by ``NAV_GROUPS``, the
+                      current one highlighted and unlinked. A sticky right-hand column on
+                      wide screens (the article starts at the left edge, under the first
+                      tab); hidden on narrower ones, where the top bar's menu stands in.
 * ``<!--RELATED-->``  "Related pages" at the bottom of the article: three cards
-                      (title + the page's meta description), picked by hand in ``PAGES``.
+                      (title + the page's meta description), picked by hand in ``PAGES``,
+                      then the copyright line.
 * ``/* ARTICLE-LINKS */`` the CSS for the three blocks, at the end of ``<style>``.
 * ``<!--PAGESCALE-->`` in ``<head>``, just before ``<style>``: the script that sets
                       ``--page-zoom`` before first paint (see ``PAGE_SCALE_JS``).
 
 On a page that has no anchors yet, the first run puts them in place (the TOPBAR
-replaces the old dated ``eyebrow`` line). Later runs only rewrite what sits between
-the anchors (the ALLPAGES block is always moved to the top of ``.layout``), so a
-second run changes nothing.
+replaces the old dated ``eyebrow`` line, and the old "About the Author" sidebar is
+dropped). Later runs only rewrite what sits between the anchors (the ALLPAGES block is
+always moved to just after ``</article>``), so a second run changes nothing.
 
 To add an article: add it to ``PAGES`` (slug, title, one-line description, three
 related slugs), add its slug to a group in ``NAV_GROUPS``, point a few existing
@@ -171,13 +173,25 @@ PAGES: list[tuple[str, str, str, tuple[str, str, str]]] = [
 LINKEDIN_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>')
 GITHUB_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>')
 
+# The owner's other sites, linked from every page's top bar and listed on /sitemap:
+# (url, top-bar label, full name, domain, one-line description).
+AI_SITES: list[tuple[str, str, str, str, str]] = [
+    ("https://ai.manzill.com/", "Cyber Security", "AI site for Cyber Security", "ai.manzill.com",
+     "Always-on AI security checks for teams without a SOC: pentest, phishing, vendor risk, forensics"),
+    ("https://advocate.manzill.com/", "Advocates", "AI site for Advocates", "advocate.manzill.com",
+     "Indian bare acts in Hindi, section by section: BNS, BNSS, IPC, CrPC, CPC and more"),
+    ("https://news.manzill.com/", "Local News", "AI site for local news", "news.manzill.com",
+     "Jaipur and Rajasthan news in Hindi, updated every 20 minutes"),
+]
+PROFILE_SLUG, SITEMAP_SLUG = "manzill-surolia", "sitemap"
+
 # Desktop (a mouse, >= 1024px): the page renders at zoom --page-zoom, the window's width / 1778
 # between .72 and 1, so it always lays out 1778px wide. A 1920px screen at 150% scaling is then
 # the same at 100%, 90% and 80% browser zoom (1280, 1422 and 1600px wide: zoom .72, .8 and .9).
 # That is how the page looked at 90% when the zoom was a fixed .8, which is still the fallback
 # without JavaScript. Below 1280px the zoom stays at .72, so zooming in still enlarges the text;
 # from 1778px (1920px screens at 100% scaling) the page is full size. Media queries see the real
-# viewport, so the three-column layout starts at 1024px when zoomed, 1280px otherwise. Viewport
+# viewport, so the two-column layout starts at 1024px when zoomed, 1280px otherwise. Viewport
 # units are scaled by the zoom like any length, so they are divided by --page-zoom where they size
 # something. Same approach as compliance.manzill.com (its PAGE_SCALE_SCRIPT).
 ZOOM_MQ = "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
@@ -200,6 +214,9 @@ CSS = """/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
 .topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
 .topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.topbar .top-socials [aria-current] { color: var(--text); }
+.topbar .top-ai { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 14px; border-left: 1px solid var(--border); font-size: .86rem; font-weight: 700; }
+.topbar .top-ai .ta-label { color: var(--muted); font-weight: 600; }
 .top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
 .top-nav summary::-webkit-details-marker { display: none; }
 .top-nav summary::before { content: "\\2630"; font-weight: 400; }
@@ -212,6 +229,7 @@ CSS = """/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
   .top-nav summary { padding: 3px 9px; }
   .topbar .top-socials svg { width: 18px; height: 18px; }
   .topbar .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar .top-ai { padding-left: 0; border-left: 0; gap: 4px 10px; }
 }
 .page-nav { display: none; min-width: 0; font-size: .88rem; }
 .page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -229,9 +247,11 @@ CSS = """/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
 .pn-sec li > a { color: var(--link); font-weight: 600; }
 .pn-sec li > a:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
 .pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+.layout { grid-template-columns: minmax(0, 1fr); }
+.hero .sub { max-width: none; }
 @media """ + WIDE_MQ + """ {
   main { max-width: 1440px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
-  .layout { grid-template-columns: 270px minmax(0, 1fr) 300px; gap: 28px; }
+  .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
   .top-nav { display: none; }
   .page-nav { display: block; position: sticky; top: 72px; }
   .page-nav details { max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
@@ -258,9 +278,10 @@ a.related-card:hover .rc-title { text-decoration: underline; }
 .rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
 .rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 @media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+.copyright { margin: 22px 0 0; font-size: .82rem; color: var(--muted); }
 /* /ARTICLE-LINKS */"""
 
-# The left navigation's topic groups, in display order. Every slug in PAGES must
+# The "All pages" navigation's topic groups, in display order. Every slug in PAGES must
 # appear in exactly one group (check() enforces it).
 NAV_GROUPS: list[tuple[str, list[str]]] = [
     ("Frameworks &amp; GRC", ["", "choosing-a-security-framework",
@@ -291,7 +312,7 @@ def href(slug: str) -> str:
 
 
 def nav_groups_html(current: str, indent: str) -> str:
-    """The grouped page list shared by the left nav and the mobile menu."""
+    """The grouped page list shared by the right-hand nav and the mobile menu."""
     groups = []
     for name, slugs in NAV_GROUPS:
         items = []
@@ -311,7 +332,20 @@ def nav_groups_html(current: str, indent: str) -> str:
     return "\n".join(groups)
 
 
+def own_link(slug: str, current: str, label: str) -> str:
+    """A top-bar link to one of the site's own pages; plain text on that page itself."""
+    if slug == current:
+        return f'<span aria-current="page">{label}</span>'
+    return f'<a href="{href(slug)}">{label}</a>'
+
+
+# "About" on phones: the name is hidden like the LinkedIn/GitHub labels.
+ABOUT_LABEL = 'About<span class="tb-label"> Manzill Surolia</span>'
+
+
 def topbar(current: str) -> str:
+    ai = "\n".join(f'              <a href="{url}" title="{name}: {domain}">{label}</a>'
+                   for url, label, name, domain, _ in AI_SITES)
     return (
         "<!--TOPBAR-->\n"
         '        <div class="topbar">\n'
@@ -326,6 +360,12 @@ def topbar(current: str) -> str:
         '            <span class="top-socials">\n'
         f'              <a href="https://in.linkedin.com/in/manzill" rel="me">{LINKEDIN_SVG}<span class="tb-label">LinkedIn</span></a>\n'
         f'              <a href="https://github.com/manzill-surolia" rel="me">{GITHUB_SVG}<span class="tb-label">GitHub</span></a>\n'
+        f"              {own_link(PROFILE_SLUG, current, ABOUT_LABEL)}\n"
+        f"              {own_link(SITEMAP_SLUG, current, 'Sitemap')}\n"
+        "            </span>\n"
+        '            <span class="top-ai">\n'
+        '              <span class="ta-label">AI sites:</span>\n'
+        + ai + "\n"
         "            </span>\n"
         "          </div>\n"
         "        </div>\n"
@@ -334,7 +374,7 @@ def topbar(current: str) -> str:
 
 
 # Shared behaviour, run once the page has parsed:
-# * the desktop left nav is open exactly while it is shown as a column (WIDE_MQ);
+# * the desktop nav is open exactly while it is shown as the right-hand column (WIDE_MQ);
 # * the mobile "All pages" menu closes on an outside tap or Esc;
 # * scroll-spy: the section tab for the sub-header being read gets aria-current, and the
 #   tab row slides sideways to keep it visible;
@@ -407,6 +447,9 @@ PROFILE_LINKS: dict[str, list[tuple[str, str, str]]] = {
 }
 
 
+COPYRIGHT = '<p class="copyright">&copy; 2026 Manzill Surolia. All rights reserved.</p>'
+
+
 def related(current: str, picks: tuple[str, str, str]) -> str:
     cards = [
         f'              <a class="related-card" href="{url}" rel="me">'
@@ -429,6 +472,7 @@ def related(current: str, picks: tuple[str, str, str]) -> str:
         + "\n".join(cards) + "\n"
         "            </div>\n"
         "          </section>\n"
+        f"          {COPYRIGHT}\n"
         "          <!--/RELATED-->"
     )
 
@@ -447,7 +491,8 @@ def replace_block(html: str, name: str, block: str, first_run: re.Pattern, first
 EYEBROW_RE = re.compile(r'<p class="eyebrow">[^<]*</p>')
 ALLPAGES_ANY_RE = re.compile(r"\n\s*<!--ALLPAGES-->.*?<!--/ALLPAGES-->", re.DOTALL)
 MORE_CARD_RE = re.compile(r'\n\s*<div class="editorial-card more-card">.*?</ul>\s*</div>', re.DOTALL)
-LAYOUT_OPEN = '<div class="layout">'
+SIDEBAR_RE = re.compile(r'\n\s*<aside class="sidebar">.*?</aside>', re.DOTALL)
+ARTICLE_CLOSE = "</article>"
 BACK_HOME_RE = re.compile(r'(?P<indent>[ \t]*)<p class="back-home">')
 ARTICLE_END_RE = re.compile(r'(?P<indent>[ \t]*)</article>')
 CSS_RE = re.compile(r"/\* ARTICLE-LINKS.*?/\* /ARTICLE-LINKS \*/", re.DOTALL)
@@ -465,13 +510,15 @@ def build(slug: str, picks: tuple[str, str, str]) -> bool:
     html = replace_block(html, "PAGESCALE", PAGE_SCALE, STYLE_OPEN_RE, "{indent}{block}\n\n{indent}<style>",
                          path)
     html = replace_block(html, "TOPBAR", topbar(slug), EYEBROW_RE, "{block}", path)
-    # The nav is the first child of .layout: drop it (or the pre-anchor "More analysis"
-    # card) wherever it sits, then put it back at the top of the layout.
+    # The nav follows the article inside .layout (the right-hand column): drop it (and the
+    # retired "More analysis" card and "About the Author" sidebar) wherever it sits, then
+    # put it back right after </article>.
     html = ALLPAGES_ANY_RE.sub("", html)
     html = MORE_CARD_RE.sub("", html)
-    if html.count(LAYOUT_OPEN) != 1:
-        sys.exit(f'{path}: expected exactly one {LAYOUT_OPEN}')
-    html = html.replace(LAYOUT_OPEN, LAYOUT_OPEN + "\n        " + all_pages(slug), 1)
+    html = SIDEBAR_RE.sub("", html)
+    if html.count(ARTICLE_CLOSE) != 1:
+        sys.exit(f"{path}: expected exactly one {ARTICLE_CLOSE}")
+    html = html.replace(ARTICLE_CLOSE, ARTICLE_CLOSE + "\n        " + all_pages(slug), 1)
     target = BACK_HOME_RE if BACK_HOME_RE.search(html) else ARTICLE_END_RE
     tail = '<p class="back-home">' if target is BACK_HOME_RE else "</article>"
     html = replace_block(html, "RELATED", related(slug, picks), target,

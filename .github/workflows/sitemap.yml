@@ -1,15 +1,16 @@
 name: Sitemap Update
 
-# Regenerates the root sitemap.xml by auto-discovering the site's pages (any
-# folder with an index.html). Runs on any push to main that adds or changes a
-# page, so a newly added page is indexed without hand-editing the XML. The daily
-# schedule is a safety net that also refreshes lastmod dates (a bot push with
-# GITHUB_TOKEN does not trigger this workflow). Scheduled/push runs only fire from
-# the default branch once merged; use "Run workflow" (workflow_dispatch) to test
-# on demand. On a pull request that changes the generator, its tests or this
-# workflow it only checks: the sitemap tests pass and the committed sitemap.xml is
-# what build_sitemap.py produces (no commit). Page-only PRs are not checked: their
-# sitemap entry is added by the push run after merge.
+# Regenerates the root sitemap.xml and the HTML sitemap page sitemap/index.html
+# (/sitemap) by auto-discovering the site's pages (any folder with an index.html).
+# Runs on any push to main that adds or changes a page, so a newly added page is
+# indexed without hand-editing the XML. The daily schedule is a safety net that
+# also refreshes lastmod dates (a bot push with GITHUB_TOKEN does not trigger this
+# workflow). Scheduled/push runs only fire from the default branch once merged; use
+# "Run workflow" (workflow_dispatch) to test on demand. On a pull request that
+# changes the generator, its tests or this workflow it only checks: the sitemap
+# tests pass and the committed sitemap.xml and sitemap/index.html are what
+# build_sitemap.py produces (no commit). Page-only PRs are not checked: their
+# sitemap entries are added by the push run after merge.
 
 on:
   push:
@@ -17,6 +18,8 @@ on:
     paths:
       - "**/index.html"
       - "scripts/build_sitemap.py"
+      # /sitemap carries the shared top bar and the page titles from this script.
+      - "scripts/build_article_links.py"
       - ".github/workflows/sitemap.yml"
   pull_request:
     paths:
@@ -60,17 +63,24 @@ jobs:
         run: python scripts/build_sitemap.py
 
       - name: Sitemap is deterministic
-        # On a pull request the committed sitemap.xml must already be what the
-        # generator produces; a dirty tree means they disagree.
+        # On a pull request the committed sitemap.xml and sitemap/index.html must
+        # already be what the generator produces; a dirty (or untracked) file means
+        # they disagree.
         if: ${{ github.event_name == 'pull_request' }}
-        run: git diff --exit-code sitemap.xml
+        run: |
+          git status --porcelain -- sitemap.xml sitemap/
+          test -z "$(git status --porcelain -- sitemap.xml sitemap/)"
 
       - name: Commit and push if changed
         if: ${{ github.event_name != 'pull_request' }}
+        env:
+          # The generator dates a just-changed /sitemap by today's IST date; committing
+          # in IST too keeps the next run from re-dating it.
+          TZ: Asia/Kolkata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
+          git add sitemap.xml sitemap/index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

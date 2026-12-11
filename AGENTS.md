@@ -29,7 +29,7 @@ redirect stubs; work on /breaking happens in the News repo.
 | `breaking/` | `/breaking` | **Redirect stubs only** (Dec 2026): /breaking moved to `news.manzill.com/breaking` (News repo). The live page, `archive/` and every dated `2026/MM/DD/` page are ~1 KB stubs (noindex + canonical + meta refresh + `location.replace`, keeping `?query#hash`) to the same path there; `rss.xml` is a one-item feed pointing at the new feed. Don't add pages here. |
 | `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_article_links.py` (the shared top bar, "All pages" sidebar and "Related pages" cards on the cyber-security pages), `check_internal_links.py` (the links between articles: checks every internal link and `#section`, the per-article floors, and lists topic mentions not yet linked), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `regulation_stats.py` (the numbers for a Regulations-series article, read from a checkout of the Compliance data repo), `tests/` (unit tests for `build_sitemap.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
 | `.github/workflows/` | — | `sitemap.yml` (also checks pull requests: sitemap tests + determinism), `links.yml`. |
-| `sitemap/` | `/sitemap` | The HTML sitemap: every page's title, linked, with its one-line description and last-updated date, grouped like the nav, then the AI sites. **Generated** by `build_sitemap.py` (CI keeps it current); never edit by hand. Linked from every page's top bar. |
+| `sitemap/` | `/sitemap` | The HTML sitemap: every page's title, linked, with its one-line description and last-updated date, grouped like the nav, then the AI sites. **Generated** by `build_sitemap.py` (CI keeps it current); never edit by hand. Linked from every page's top bar; it has **no top bar of its own** (the owner had it removed, Dec 2026: the page is itself the list of pages). |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
 ## How it builds & deploys
@@ -47,7 +47,7 @@ redirect stubs; work on /breaking happens in the News repo.
     from each page's last git commit date. The same run writes the HTML sitemap
     `sitemap/index.html` (`/sitemap`, `render_sitemap_html`): pages in `PAGES` grouped by
     `NAV_GROUPS`, any other live page under "More pages" (its `<title>` and meta description), then
-    `AI_SITES`; it reuses the shared top bar and CSS from `build_article_links.py`. **Run it from a
+    `AI_SITES`; it reuses the shared CSS and page zoom from `build_article_links.py`, but not the top bar. **Run it from a
     full clone** — a shallow checkout makes every `lastmod` collapse to the clone date, which is why
     the workflow uses `fetch-depth: 0`. In a PR that changes it, commit the pages first, then run it
     and commit again until a rerun on a clean tree changes nothing.
@@ -70,13 +70,16 @@ redirect stubs; work on /breaking happens in the News repo.
   the owner had them removed from the top bar, so `AI_SITES` is listed on `/sitemap` only),
   `<!--ALLPAGES-->` (the "All pages" **navigation**, grouped by topic per `NAV_GROUPS`, always
   placed right after `</article>` inside `.layout`, shown only on wide screens as a sticky 300px
-  **right-hand column**; it also carries the shared script: scroll-spy that highlights the section
+  **left-hand column** (CSS `order: -1`); it also carries the shared script: scroll-spy that highlights the section
   tab being read, and a fade-in for `.section-head` sub-headers, skipped under reduced motion).
-  **Desktop is three columns: "On this page" | article | "All pages".** The left column is each
+  **Desktop is three columns: "All pages" | article | "On this page".** The right column is each
   page's own section tabs (`nav.tabs`, hand-written between the hero and `.layout`): on wide
-  screens the shared CSS makes `main` a grid (230px + the rest, `max-width: 1400px`) and restyles
-  the tabs as a sticky vertical card, so the markup never moves and the article stays a compact
-  718px. The owner tried the article at full width (tabs as a bar on top, Dec 2026) and did not
+  screens the shared CSS makes `main` a grid (the rest + 230px, `max-width: 1400px`), puts the tabs
+  and `.layout` side by side in its second row and restyles the tabs as a sticky vertical card, so
+  the markup never moves and the article stays a compact 718px. The owner first had the tabs on
+  the left and swapped the two panels (Dec 2026): the short tab list left that column mostly
+  blank, so the long "All pages" list goes on the left. The owner also tried the article at full
+  width (tabs as a bar on top, Dec 2026) and did not
   like it: keep the middle column compact. On phones and tablets the tabs stay the horizontal bar
   that sticks to the top. There is no "About the Author" sidebar any more (removed Dec 2026; the
   profile page is one click away in the top bar). The `.hero .sub` line under the `<h1>` runs full

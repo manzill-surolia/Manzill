@@ -281,7 +281,7 @@ def render_sitemap_html(root: Path, now: datetime) -> str:
     url = url_for(HTML_SLUG)
     return SITEMAP_HTML.format(
         desc=desc, url=url, site=SITE, count=count, page_scale=bal.PAGE_SCALE, css=bal.CSS,
-        topbar=bal.topbar(HTML_SLUG), groups="\n".join(groups), nav_js=bal.NAV_JS,
+        groups="\n".join(groups),
     )
 
 
@@ -385,7 +385,6 @@ main {{ max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }}
 <body>
     <main>
       <section class="hero">
-        {topbar}
         <h1>Sitemap</h1>
         <p class="sub">All {count} pages on this site, grouped by topic, with the date each was last updated. By <a href="/manzill-surolia" rel="author">Manzill Surolia</a>.</p>
       </section>
@@ -396,7 +395,6 @@ main {{ max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }}
 
       <p class="sm-foot">For search engines: <a href="/sitemap.xml">sitemap.xml</a>. This page is rebuilt automatically whenever a page changes. &copy; 2026 Manzill Surolia.</p>
     </main>
-    {nav_js}
 </body>
 </html>
 """

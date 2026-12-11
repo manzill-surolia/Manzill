@@ -152,6 +152,11 @@ class HtmlSitemapTest(RepoTestCase):
                     "https://news.manzill.com/"):
             self.assertEqual(self.grid.count(f'href="{url}"'), 1, url)
 
+    def test_it_has_no_top_bar(self):
+        # The owner had the header row taken off this page: it is itself the list of pages.
+        for part in ('class="topbar"', "linkedin.com", "github.com", "Cyber security analysis</a>"):
+            self.assertNotIn(part, self.page_html)
+
     def test_it_is_deterministic(self):
         self.assertEqual(self.page_html, self.module.render_sitemap_html(self.root, self.now))
 

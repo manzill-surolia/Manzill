@@ -46,8 +46,9 @@ redirect stubs; work on /breaking happens in the News repo.
     the root `sitemap.xml`; per-route `changefreq`/`priority` come from the `META` dict, `lastmod`
     from each page's last git commit date. The same run writes the HTML sitemap
     `sitemap/index.html` (`/sitemap`, `render_sitemap_html`): pages in `PAGES` grouped by
-    `NAV_GROUPS`, any other live page under "More pages" (its `<title>` and meta description), then
-    `AI_SITES`; it reuses the shared CSS and page zoom from `build_article_links.py`, but not the top bar. **Run it from a
+    `NAV_GROUPS`, any other live page under "More pages" (its `<title>` and meta description;
+    the Jaipur landing pages in `EXTERNAL_HREFS` link to news.manzill.com / property.manzill.com
+    instead, with no date), then `AI_SITES` (ai. and advocate.manzill.com); it reuses the shared CSS and page zoom from `build_article_links.py`, but not the top bar. **Run it from a
     full clone** — a shallow checkout makes every `lastmod` collapse to the clone date, which is why
     the workflow uses `fetch-depth: 0`. In a PR that changes it, commit the pages first, then run it
     and commit again until a rerun on a clean tree changes nothing.

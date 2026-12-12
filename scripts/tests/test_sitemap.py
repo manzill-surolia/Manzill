@@ -118,6 +118,9 @@ class HtmlSitemapTest(RepoTestCase):
         self.page("jaipur-news",
                   '<title>Jaipur News &mdash; Updates | Manzill</title>'
                   '<meta name="description" content="Local news.">')
+        self.page("landing",
+                  '<title>Landing &mdash; Page | Manzill</title>'
+                  '<meta name="description" content="A landing page.">')
         self.page("cybersecurity-certifications", "<title>Redirect stub</title>")
         self.page("hidden", '<meta name="robots" content="noindex, follow">')
         self.page("sitemap", "<title>old copy</title>")
@@ -127,7 +130,7 @@ class HtmlSitemapTest(RepoTestCase):
         self.grid = self.page_html[self.page_html.index('<div class="sm-grid">'):]
 
     def test_every_live_page_is_listed_once_with_its_title_linked(self):
-        for href in ('href="/"', 'href="/grc-decoded"', 'href="/jaipur-news"'):
+        for href in ('href="/"', 'href="/grc-decoded"', 'href="/landing"'):
             self.assertEqual(self.grid.count(href), 1, href)
         self.assertIn('<a href="/grc-decoded">GRC, Decoded</a>', self.grid)
         self.assertIn('<time datetime="2026-08-14">Updated 14 Aug 2026</time>', self.grid)
@@ -139,18 +142,27 @@ class HtmlSitemapTest(RepoTestCase):
 
     def test_a_page_outside_the_navigation_goes_under_more_pages(self):
         more = self.grid.index(">More pages</h2>")
-        entry = self.grid.index('<a href="/jaipur-news">Jaipur News &mdash; Updates</a>')
+        entry = self.grid.index('<a href="/landing">Landing &mdash; Page</a>')
         self.assertLess(more, entry)
-        self.assertIn('<span class="sm-desc">Local news.</span>', self.grid)
+        self.assertIn('<span class="sm-desc">A landing page.</span>', self.grid)
+
+    def test_a_landing_page_links_to_its_live_site_without_a_date(self):
+        more = self.grid.index(">More pages</h2>")
+        entry = ('<li><a href="https://news.manzill.com/">Jaipur News &mdash; Updates</a>'
+                 '<span class="sm-desc">Local news.</span></li>')
+        self.assertLess(more, self.grid.index(entry))
+        self.assertEqual(self.grid.count('href="https://news.manzill.com/"'), 1)
+        self.assertNotIn('href="/jaipur-news"', self.grid)
 
     def test_stubs_noindex_pages_and_the_sitemap_itself_are_left_out(self):
         for href in ('href="/cybersecurity-certifications"', 'href="/hidden"', 'href="/sitemap"'):
             self.assertNotIn(href, self.page_html)
 
     def test_the_ai_sites_are_listed(self):
-        for url in ("https://ai.manzill.com/", "https://advocate.manzill.com/",
-                    "https://news.manzill.com/"):
-            self.assertEqual(self.grid.count(f'href="{url}"'), 1, url)
+        ai = self.grid[self.grid.index(">AI sites</h2>"):]
+        for url in ("https://ai.manzill.com/", "https://advocate.manzill.com/"):
+            self.assertEqual(ai.count(f'href="{url}"'), 1, url)
+        self.assertNotIn("news.manzill.com", ai)  # already linked from Jaipur News
 
     def test_it_has_no_top_bar(self):
         # The owner had the header row taken off this page: it is itself the list of pages.

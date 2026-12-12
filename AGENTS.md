@@ -72,7 +72,11 @@ redirect stubs; work on /breaking happens in the News repo.
   `<!--ALLPAGES-->` (the "All pages" **navigation**, grouped by topic per `NAV_GROUPS`, always
   placed right after `</article>` inside `.layout`, shown only on wide screens as a sticky 300px
   **left-hand column** (CSS `order: -1`); it also carries the shared script: scroll-spy that highlights the section
-  tab being read, and a fade-in for `.section-head` sub-headers, skipped under reduced motion).
+  tab being read, a fade-in for `.section-head` sub-headers, skipped under reduced motion, and
+  **auto-centring of the list**: on load the column (and the phone ☰ menu when opened) scrolls
+  itself so the current page's highlighted entry sits in its middle, with the "All pages" header
+  pinned on top; only the list scrolls, never the window. Owner request, Dec 2026: a page low in
+  the list used to load with its entry out of view).
   **Desktop is three columns: "All pages" | article | "On this page".** The right column is each
   page's own section tabs (`nav.tabs`, hand-written between the hero and `.layout`): on wide
   screens the shared CSS makes `main` a grid (the rest + 230px, `max-width: 1400px`), puts the tabs
@@ -122,6 +126,12 @@ redirect stubs; work on /breaking happens in the News repo.
     stub (`breaking/` included), the Jaipur pages or compliance.manzill.com.
   - **Floors:** every article has **≥ 3 links out** to other articles in its text and **≥ 2 links
     in** from other articles' text (`/manzill-surolia` is exempt; the homepage needs links in only).
+  - **No outbound links** (owner's rule, Dec 2026: no ranking value leaves the site). An
+    `<a href>` may point only at `manzill.com` / `*.manzill.com` (news., property., ai.,
+    advocate. …) or at the owner's own LinkedIn/GitHub profiles (`OWN_PROFILES` in
+    `check_internal_links.py`: the top bar and `/manzill-surolia`). Cite every outside source —
+    videos, papers, articles, vendors — **by title as plain text** (`<strong>“Title”</strong> by
+    Author`), never linked. The check fails on any other external link in any `.html` file.
   - **Section ids are link targets.** Never rename a `<section id>` or a linked `<h3 id>` without
     updating every link to it.
   - **The check:** `python scripts/check_internal_links.py --strict` must pass, and CI runs it
@@ -221,6 +231,17 @@ Compliance). Follow them on any new page or site, and don't undo them.
     - viewport units that size something are divided by the zoom.
   - **Verify** with Playwright emulating that screen: viewport 1280/z, DPR 1.5·z for
     z = 1, .9, .8. Text size and positions in device px must match the chosen look within 1%.
+
+- **Decisions log** — owner requests that later work must keep (newest last; add a line for
+  each new one):
+  - Dec 2026: desktop is three columns, "All pages" | article | "On this page"; the article
+    column stays compact (full width was tried and rejected).
+  - Dec 2026: the "All pages" list auto-centres the current page's entry; its header stays pinned.
+  - Dec 2026: `/sitemap` has no top bar; its "More pages" Jaipur entries link to
+    news.manzill.com and property.manzill.com (no date), and "AI sites" lists only ai. and
+    advocate.manzill.com (the news entry duplicated Jaipur News).
+  - Dec 2026: no outbound links; outside sources are cited by title, unlinked (YouTube links on
+    `/how-llms-work-continued` were unlinked). Own LinkedIn/GitHub links stay.
 
 ## Conventions & other gotchas
 

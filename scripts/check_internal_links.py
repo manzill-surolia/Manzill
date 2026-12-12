@@ -22,6 +22,11 @@ person ("SOC 2" is an audit report, not a security operations centre). Running t
 (paragraphs, lists, callouts) is preferred; a table cell or the sources note is offered
 only when the topic appears nowhere else.
 
+Every HTML file on the site is also checked for **outbound links** (AGENTS.md: "No
+outbound links"): an ``<a href="http…">`` may only point at ``manzill.com`` or one of its
+subdomains, or at the owner's own profiles (``OWN_PROFILES``). Outside sources are cited
+by title as plain text, so no ranking value leaves the site.
+
 Stdlib only; run by hand and in CI (.github/workflows/links.yml).
 """
 from __future__ import annotations
@@ -167,6 +172,32 @@ def broken_links(slug: str, html: str, cache: dict) -> list[str]:
     return problems
 
 
+# The only links allowed to leave *.manzill.com: the owner's own profiles (owner's choice,
+# Dec 2026). Matched as URL prefixes.
+OWN_PROFILES = ("https://in.linkedin.com/in/manzill", "https://www.linkedin.com/in/manzill",
+                "https://github.com/manzill-surolia")
+EXTERNAL_RE = re.compile(r'<a\b[^>]*\bhref="((?:https?:)?//([^/"?#]+)[^"]*)"', re.IGNORECASE)
+
+
+def external_links(html: str) -> list[str]:
+    """Outbound links: neither *.manzill.com nor one of OWN_PROFILES."""
+    bad = []
+    for url, host in EXTERNAL_RE.findall(html):
+        host = host.lower().split(":")[0]
+        if host == "manzill.com" or host.endswith(".manzill.com"):
+            continue
+        if url.startswith(OWN_PROFILES):
+            continue
+        bad.append(url)
+    return bad
+
+
+def site_html_files() -> list[Path]:
+    return sorted(p for p in ROOT.rglob("*.html")
+                  if not any(part.startswith(".") or part == "node_modules"
+                             for part in p.relative_to(ROOT).parts))
+
+
 def links_out(text: str) -> set[str]:
     return set(BODY_LINK_RE.findall(text))
 
@@ -218,6 +249,10 @@ def main() -> int:
         first_line[slug] = html.count("\n", 0, start.end()) + 1 if start else 1
         outs[slug] = {t for t in links_out(texts[slug]) if t != slug and t in slugs} - FLOOR_EXEMPT
     ins = {s: sorted(src for src in slugs if s in outs[src]) for s in slugs}
+    for path in site_html_files():
+        for url in external_links(path.read_text(encoding="utf-8", errors="replace")):
+            print(f"OUTBOUND {path.relative_to(ROOT)}: {url} (cite it by title, unlinked)")
+            errors += 1
 
     under = []
     for slug in slugs:
@@ -238,7 +273,7 @@ def main() -> int:
         print(("FAIL" if args.strict else "note") + f": {len(under)} page(s) under a floor")
         for u in under:
             print("  " + u)
-    print(f"{errors} broken link(s) across {len(slugs)} pages")
+    print(f"{errors} broken or outbound link(s) across {len(slugs)} pages")
     return 1 if errors or (args.strict and under) else 0
 
 

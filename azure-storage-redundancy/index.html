@@ -202,7 +202,7 @@ td.ref code, .data-table td.ref { font-size: .86rem; }
 .tag.ok { background: rgba(26,140,80,.14); color: #17663d; }
 .tag.warn { background: rgba(214,140,0,.16); color: #7a4d00; }
 .tag.bad { background: rgba(200,40,40,.13); color: #9b1c1c; }
-.data-table .tag { white-space: normal; border-radius: 8px; }
+.data-table .tag { white-space: normal; }
 @media (prefers-color-scheme: dark) {
   code { background: rgba(255,255,255,.08); }
   pre.code { background: #0b1016; }
@@ -244,6 +244,98 @@ h3.sub-h { font-size: 1.05rem; font-weight: 800; margin: 26px 0 8px; padding-lef
   .cm-sec .cm-zones { grid-template-columns: minmax(0, 1fr); }
 }
 /* /AZ-STORAGE */
+/* FAILOVER-DRILL: the animated drill under #failover, scoped under .fod. Without JavaScript it is
+   hidden and the step table below it carries the same content. */
+.fod { display: none; margin: 16px 0 6px; }
+.js .fod { display: block; }
+.fod button { font: 700 13.5px/1.2 Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; min-height: 40px; padding: 8px 14px; cursor: pointer; box-shadow: var(--shadow); }
+.fod button:hover { border-color: var(--accent); }
+.fod button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fod-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.fod-steps button { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+.fod-steps button .n { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); font-size: 11px; }
+.fod-steps button.done .n { background: rgba(18,165,184,.18); border-color: var(--accent); }
+.fod-steps button[aria-current="step"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.fod-steps button[aria-current="step"] .n { background: var(--accent); border-color: var(--accent); color: #04202b; }
+.fod-bar { height: 4px; margin: 10px 0 12px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.fod-bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+.fod-stage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+.fod-app { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); margin: 0 0 12px; }
+.fod-app-ic { font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--brand); border-radius: 6px; padding: 3px 8px; }
+.fod-app b { color: var(--text); display: inline-block; }
+.fod-app b.flash { animation: fod-flash .8s ease; }
+.fod-map { display: grid; grid-template-columns: minmax(0, 1.6fr) 90px minmax(0, 1fr); align-items: stretch; }
+.fod-reg { position: relative; border: 2px solid var(--border); border-radius: var(--radius); padding: 10px 12px 12px; background: var(--bg); transition: border-color .5s, box-shadow .5s, background-color .5s; }
+.fod-reg.pri { border-color: var(--accent); background: rgba(18,165,184,.07); box-shadow: 0 0 0 4px rgba(18,165,184,.12); }
+.fod-reg.swap { animation: fod-swap .9s ease; }
+.fod-rh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin: 0 0 8px; }
+.fod-rn { font-size: .82rem; font-weight: 800; color: var(--link); }
+.fod-role { font-size: .7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--border); color: var(--muted); white-space: nowrap; }
+.fod-reg.pri .fod-role { background: var(--accent); color: #04202b; }
+.fod-zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.fod-zones.one { grid-template-columns: minmax(0, 1fr); }
+.fod-z { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 40px; padding: 6px; border: 1px dashed var(--border); border-radius: 8px; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.fod-z i { width: 11px; height: 11px; border-radius: 3px; background: var(--accent); opacity: .85; }
+.fod-reg[data-r="chennai"] .fod-z i { background: var(--brand); }
+@media (prefers-color-scheme: dark) { .fod-reg[data-r="chennai"] .fod-z i { background: #5cb3e0; } }
+.fod-z i:first-of-type { margin-left: auto; }
+.fod-files { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; margin-top: 8px; }
+.fod-file { display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 5px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); }
+.fod-file::before { content: ""; width: 9px; height: 11px; border-radius: 2px; background: var(--muted); opacity: .6; }
+.fod-file.new { animation: fod-pop .6s ease both; border-color: var(--accent); }
+.fod-conn, .fod-rd { display: none; margin-top: 8px; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; width: fit-content; }
+.fod-conn { background: var(--brand); color: #fff; }
+.fod-rd { background: rgba(214,140,0,.16); color: #7a4d00; }
+@media (prefers-color-scheme: dark) { .fod-rd { color: #f3c66b; } }
+.fod-reg.app .fod-conn, .fod-reg.rd .fod-rd { display: block; animation: fod-pop .5s ease both; }
+.fod-link { position: relative; display: grid; place-items: center; }
+.fod-link::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 2px dashed var(--border); }
+.fod-lt { position: relative; margin-top: -30px; font-size: .66rem; font-weight: 700; color: var(--muted); }
+.fod-pkt { position: absolute; top: calc(50% - 6px); left: 6px; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 0 4px rgba(18,165,184,.2); opacity: 0; }
+.fod-link.p2c .fod-pkt { animation: fod-p2c 1.5s ease-in-out infinite; }
+.fod-link.c2p .fod-pkt { animation: fod-c2p 1.5s ease-in-out infinite; }
+.fod-link.p2c::before, .fod-link.c2p::before { border-top-color: var(--accent); }
+@keyframes fod-p2c { 0% { left: 6px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 18px); opacity: 0; } }
+@keyframes fod-c2p { 0% { left: calc(100% - 18px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 6px; opacity: 0; } }
+@keyframes fod-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fod-flash { 0% { background: rgba(18,165,184,.35); } 100% { background: transparent; } }
+@keyframes fod-swap { 0% { transform: none; } 30% { transform: scale(.97); } 100% { transform: none; } }
+.fod-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.fod-out div { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.fod-out span { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.fod-out b { display: block; margin-top: 2px; font-size: .9rem; border-radius: 4px; }
+.fod-out b.flash { animation: fod-flash .8s ease; }
+.fod-score { display: none; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fod-score.on { display: flex; }
+.fod-score span { font-size: .84rem; padding: 6px 10px; border-radius: 8px; background: rgba(26,140,80,.12); color: #17663d; animation: fod-pop .5s ease both; }
+.fod-score span:nth-child(2) { animation-delay: .15s; }
+.fod-score span:nth-child(3) { animation-delay: .3s; }
+@media (prefers-color-scheme: dark) { .fod-score span { background: rgba(60,200,120,.14); color: #7fe0a8; } }
+.fod-cap { margin: 12px 0 0; min-height: 96px; }
+.fod-cap p { margin: 0 0 4px !important; }
+.fod-t { font-weight: 800; font-size: 1rem; }
+.fod-d { font-size: .95rem; line-height: 1.6; }
+.fod-pass { font-size: .88rem; color: var(--muted); }
+.fod-pass b { color: var(--text); }
+.fod-ctl { display: flex; gap: 8px; margin: 8px 0 0; }
+.fod-ctl .fod-main { background: var(--brand); color: #fff; border-color: var(--brand); min-width: 90px; }
+@media (max-width: 620px) {
+  .fod-map { grid-template-columns: minmax(0, 1fr); }
+  .fod-link { height: 56px; }
+  .fod-link::before { left: 50%; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 2px dashed var(--border); }
+  .fod-link.p2c::before, .fod-link.c2p::before { border-left-color: var(--accent); }
+  .fod-lt { margin: 0 0 0 110px; }
+  .fod-pkt { left: calc(50% - 5px); top: 6px; }
+  .fod-link.p2c .fod-pkt { animation-name: fod-p2c-v; }
+  .fod-link.c2p .fod-pkt { animation-name: fod-c2p-v; }
+  .fod-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fod-steps button .t { display: none; }
+  .fod-steps button .n { margin-right: 0; }
+  .fod-steps button { padding: 6px 9px; }
+}
+@keyframes fod-p2c-v { 0% { top: 6px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 18px); opacity: 0; } }
+@keyframes fod-c2p-v { 0% { top: calc(100% - 18px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 6px; opacity: 0; } }
+/* /FAILOVER-DRILL */
 /* ARTICLE-LINKS: generated by scripts/build_article_links.py */
 .topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
 .topbar a { color: var(--link); }
@@ -470,58 +562,49 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         </div>
         <!--/TOPBAR-->
         <h1>Azure Storage Redundancy, Drilled</h1>
-        <p class="sub">LRS, ZRS, GRS and GZRS on one map: a fictional Indian startup in Azure&rsquo;s Pune region, where each copy of its data lives, what survives which disaster, and a failover drill to Chennai and back.</p>
+        <p class="sub">One geography, end to end: PuneKart on Azure Central India</p>
       </section>
 
       <nav class="tabs" aria-label="Sections">
-        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#overview">Why Pune</a>
         <a class="tab" href="#setup">The setup</a>
         <a class="tab" href="#copies">Where the copies live</a>
         <a class="tab" href="#behaviour">How each option behaves</a>
         <a class="tab" href="#disasters">Disaster drill</a>
-        <a class="tab" href="#choices">Which data gets which</a>
+        <a class="tab" href="#choices">Which data gets which SKU</a>
         <a class="tab" href="#hands-on">Hands-on: create all four</a>
         <a class="tab" href="#failover">Failover drill workflow</a>
-        <a class="tab" href="#bottom-line">Bottom line</a>
+        <a class="tab" href="#bottom-line">Sources</a>
       </nav>
 
       <div class="layout">
         <article class="content">
 
           <section id="overview">
-            <div class="stat-grid animate">
-              <div class="stat"><span class="num">4</span><span class="lbl">redundancy options: LRS, ZRS, GRS, GZRS</span></div>
-              <div class="stat"><span class="num">3</span><span class="lbl">availability zones in Pune, each with its own power and cooling</span></div>
-              <div class="stat"><span class="num">6</span><span class="lbl">copies of every file with GRS or GZRS: 3 in Pune, 3 in Chennai</span></div>
-              <div class="stat"><span class="num">~15 min</span><span class="lbl">typical lag of the Chennai copy (no SLA)</span></div>
-              <div class="stat"><span class="num">16 nines</span><span class="lbl">yearly durability with a geo copy, against 11 for LRS</span></div>
-            </div>
-            <p class="lede">When you create a storage account in Azure, one setting decides how many copies of your data exist and where they physically sit: the <strong>redundancy option</strong>, shown as the account&rsquo;s SKU. It is the difference between losing a website&rsquo;s images when one building floods and not noticing at all. This page follows one fictional company, <strong>PuneKart</strong>, an e-commerce startup, through all four options in a single Indian geography: where its copies live, what each option survives, which data gets which option, how to create all four from the command line, and how to rehearse a failover before a real disaster forces one.</p>
-            <p><strong>Why Pune:</strong> Central India is the only established Azure region in India that supports all four options. It has three availability zones, which ZRS and GZRS need, and a paired region in Chennai (South India), which GRS and GZRS need. Every copy stays inside India under all four options, which matters for payment records: the Reserve Bank of India requires payment system data to be stored only in India, on top of what the <a href="/dpdp-gdpr-iso-27701">DPDP Act</a> asks of personal data.</p>
+            <p class="lede"><strong>Why Pune:</strong> It&rsquo;s the only established India region that supports all four options. It has 3 zones for ZRS and GZRS, and a geo-pair in Chennai for GRS and GZRS.</p>
           </section>
 
           <section id="setup">
-            <div class="section-head"><h2>1 &middot; The Setup</h2></div>
+            <div class="section-head"><h2>1. The setup</h2></div>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Item</th><th>Value</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Company (fictional)</strong></td><td class="reading">PuneKart, an e-commerce startup</td></tr>
-                  <tr><td><strong>Geography</strong></td><td class="reading">India</td></tr>
-                  <tr><td><strong>Primary region</strong></td><td class="reading">Central India (<code>centralindia</code>), Pune</td></tr>
-                  <tr><td><strong>Zones in primary</strong></td><td class="reading">Zone 1, Zone 2, Zone 3 (separate buildings, power, cooling)</td></tr>
-                  <tr><td><strong>Secondary (paired) region</strong></td><td class="reading">South India (<code>southindia</code>), Chennai</td></tr>
-                  <tr><td><strong>Data stays in India?</strong></td><td class="reading"><span class="tag ok">Yes</span> for all four options</td></tr>
+                  <tr><td>Company (fictional)</td><td class="reading">PuneKart, an e-commerce startup</td></tr>
+                  <tr><td>Geography</td><td class="reading">India</td></tr>
+                  <tr><td>Primary region</td><td class="reading">Central India (<code>centralindia</code>), Pune</td></tr>
+                  <tr><td>Zones in primary</td><td class="reading">Zone 1, Zone 2, Zone 3 (separate buildings, power, cooling)</td></tr>
+                  <tr><td>Secondary (paired) region</td><td class="reading">South India (<code>southindia</code>), Chennai</td></tr>
+                  <tr><td>Data stays in India?</td><td class="reading">&#9989; Yes, for all four options</td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
           <section id="copies">
-            <div class="section-head"><h2>2 &middot; Where the Copies Physically Live</h2></div>
-            <p>Every option keeps three copies in the primary region. What changes is whether those three share one <a href="/data-center-traffic-flow">data center</a> building or are spread across three zones, and whether three more go to Chennai.</p>
+            <div class="section-head"><h2>2. Where the copies physically live</h2></div>
             <div class="copymap" id="copymap">
-              <div class="cm-tabs" role="group" aria-label="Choose a redundancy option">
+              <div class="cm-tabs" role="group" aria-label="Choose a SKU">
                 <button type="button" data-sku="LRS" aria-pressed="true">LRS</button>
                 <button type="button" data-sku="ZRS" aria-pressed="false">ZRS</button>
                 <button type="button" data-sku="GRS" aria-pressed="false">GRS</button>
@@ -529,7 +612,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               </div>
               <div class="cm-map">
                 <div class="cm-region">
-                  <p class="cm-rname">Pune &middot; <code>centralindia</code> (primary)</p>
+                  <p class="cm-rname">Pune &middot; <code>centralindia</code></p>
                   <div class="cm-zones">
                     <div class="cm-site" data-site="0"><span class="cm-label">Zone 1</span><span class="cm-dots"></span></div>
                     <div class="cm-site" data-site="1"><span class="cm-label">Zone 2</span><span class="cm-dots"></span></div>
@@ -538,92 +621,88 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                 </div>
                 <div class="cm-link" aria-hidden="true"><span>async</span></div>
                 <div class="cm-region cm-sec">
-                  <p class="cm-rname">Chennai &middot; <code>southindia</code> (paired)</p>
-                  <div class="cm-zones"><div class="cm-site" data-site="3"><span class="cm-label">One building</span><span class="cm-dots"></span></div></div>
+                  <p class="cm-rname">Chennai &middot; <code>southindia</code></p>
+                  <div class="cm-zones"><div class="cm-site" data-site="3"><span class="cm-label">Chennai</span><span class="cm-dots"></span></div></div>
                 </div>
               </div>
               <p class="cm-cap" id="cm-cap" aria-live="polite"></p>
             </div>
             <div class="table-wrap animate">
               <table class="data-table">
-                <thead><tr><th>Option</th><th>Pune Zone 1</th><th>Pune Zone 2</th><th>Pune Zone 3</th><th>Chennai</th><th>Total copies</th></tr></thead>
+                <thead><tr><th>SKU</th><th>Pune Zone 1</th><th>Pune Zone 2</th><th>Pune Zone 3</th><th>Chennai</th><th>Total copies</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>LRS</strong></td><td class="reading">3 copies (one building)</td><td class="reading">none</td><td class="reading">none</td><td class="reading">none</td><td><strong>3</strong></td></tr>
-                  <tr><td><strong>ZRS</strong></td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">none</td><td><strong>3</strong></td></tr>
-                  <tr><td><strong>GRS</strong></td><td class="reading">3 copies (one building)</td><td class="reading">none</td><td class="reading">none</td><td class="reading">3 copies</td><td><strong>6</strong></td></tr>
-                  <tr><td><strong>GZRS</strong></td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">3 copies</td><td><strong>6</strong></td></tr>
+                  <tr><td><strong>LRS</strong></td><td class="reading">3 copies (one building)</td><td class="reading">none</td><td class="reading">none</td><td class="reading">none</td><td>3</td></tr>
+                  <tr><td><strong>ZRS</strong></td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">none</td><td>3</td></tr>
+                  <tr><td><strong>GRS</strong></td><td class="reading">3 copies (one building)</td><td class="reading">none</td><td class="reading">none</td><td class="reading">3 copies</td><td>6</td></tr>
+                  <tr><td><strong>GZRS</strong></td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">3 copies</td><td>6</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">LRS = locally redundant, ZRS = zone-redundant, GRS = geo-redundant, GZRS = geo-zone-redundant. The Chennai copies always sit in one building (locally redundant), whichever geo option you pick. Zone numbers are logical, so your &ldquo;Zone 1&rdquo; may be a different physical building than another subscription&rsquo;s &ldquo;Zone 1&rdquo;. Zone 1 is used for LRS and GRS above only to draw the single building.</p>
+            <p class="note"><em>Zone numbers are logical, so your &ldquo;Zone 1&rdquo; may be a different physical building than another subscription&rsquo;s &ldquo;Zone 1&rdquo;.</em></p>
           </section>
 
           <section id="behaviour">
-            <div class="section-head"><h2>3 &middot; How Each Option Behaves</h2></div>
-            <p>Copies inside Pune are written synchronously: a write is confirmed only once all three copies have it. The copy to Chennai is asynchronous: Pune confirms the write first and ships it later, so Chennai always lags a little behind.</p>
+            <div class="section-head"><h2>3. How each option behaves</h2></div>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Property</th><th>LRS</th><th>ZRS</th><th>GRS</th><th>GZRS</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Durability (per year)</strong></td><td class="reading">11 nines</td><td class="reading">12 nines</td><td class="reading">16 nines</td><td class="reading">16 nines</td></tr>
-                  <tr><td><strong>Copying within Pune</strong></td><td class="reading">Synchronous</td><td class="reading">Synchronous across zones</td><td class="reading">Synchronous</td><td class="reading">Synchronous across zones</td></tr>
-                  <tr><td><strong>Copying to Chennai</strong></td><td class="reading">n/a</td><td class="reading">n/a</td><td class="reading">Async (lags behind)</td><td class="reading">Async (lags behind)</td></tr>
-                  <tr><td><strong>Data lost if Pune is wiped out</strong></td><td class="reading">All</td><td class="reading">All</td><td class="reading">Last ~15 min of writes</td><td class="reading">Last ~15 min of writes</td></tr>
-                  <tr><td><strong>Can read the Chennai copy?</strong></td><td class="reading">n/a</td><td class="reading">n/a</td><td class="reading">Only with RA-GRS</td><td class="reading">Only with RA-GZRS</td></tr>
-                  <tr><td><strong>Manual failover needed?</strong></td><td class="reading">n/a</td><td class="reading">No (zone loss handled automatically)</td><td class="reading">Yes, for any Pune outage</td><td class="reading">Only if all of Pune is down</td></tr>
-                  <tr><td><strong>Cost (relative)</strong></td><td class="reading">&#8377;</td><td class="reading">&#8377;&#8377;</td><td class="reading">&#8377;&#8377;&#8377;</td><td class="reading">&#8377;&#8377;&#8377;&#8377;</td></tr>
+                  <tr><td>Durability</td><td class="reading">11 nines</td><td class="reading">12 nines</td><td class="reading">16 nines</td><td class="reading">16 nines</td></tr>
+                  <tr><td>Copying within Pune</td><td class="reading">Synchronous</td><td class="reading">Synchronous across zones</td><td class="reading">Synchronous</td><td class="reading">Synchronous across zones</td></tr>
+                  <tr><td>Copying to Chennai</td><td class="reading">n/a</td><td class="reading">n/a</td><td class="reading">Async (lags behind)</td><td class="reading">Async (lags behind)</td></tr>
+                  <tr><td>Data lost if Pune is wiped out</td><td class="reading">All</td><td class="reading">All</td><td class="reading">Last ~15 min of writes</td><td class="reading">Last ~15 min of writes</td></tr>
+                  <tr><td>Can read the Chennai copy?</td><td class="reading">n/a</td><td class="reading">n/a</td><td class="reading">Only with RA-GRS</td><td class="reading">Only with RA-GZRS</td></tr>
+                  <tr><td>Manual failover needed?</td><td class="reading">n/a</td><td class="reading">No (zone loss handled automatically)</td><td class="reading">Yes, for any Pune outage</td><td class="reading">Only if all of Pune is down</td></tr>
+                  <tr><td>Cost (relative)</td><td class="reading">&#8377;</td><td class="reading">&#8377;&#8377;</td><td class="reading">&#8377;&#8377;&#8377;</td><td class="reading">&#8377;&#8377;&#8377;&#8377;</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">&ldquo;~15 minutes&rdquo; is Microsoft&rsquo;s typical figure for the geo lag, not a promise: there is no SLA on how far behind Chennai can be. The live answer for an account is its <strong>Last Sync Time</strong> (section 7). RA = read access: the same option plus a read-only endpoint in Chennai.</p>
           </section>
 
           <section id="disasters">
-            <div class="section-head"><h2>4 &middot; Disaster Drill: What Happens to PuneKart&rsquo;s Data?</h2></div>
+            <div class="section-head"><h2>4. Disaster drill: what happens to PuneKart&rsquo;s data?</h2></div>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Event</th><th>LRS</th><th>ZRS</th><th>GRS</th><th>GZRS</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>A disk fails in Zone 1</strong></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td></tr>
-                  <tr><td><strong>A server rack catches fire</strong></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td></tr>
-                  <tr><td><strong>Zone 1 building floods</strong> (monsoon)</td><td><span class="tag bad">Offline or lost</span></td><td><span class="tag ok">Runs on Zones 2 and 3</span></td><td><span class="tag warn">Down until you fail over to Chennai</span></td><td><span class="tag ok">Runs on Zones 2 and 3</span></td></tr>
-                  <tr><td><strong>All of Pune is down</strong> (earthquake, regional outage)</td><td><span class="tag bad">Lost</span></td><td><span class="tag bad">Offline</span></td><td><span class="tag ok">Fail over to Chennai</span></td><td><span class="tag ok">Fail over to Chennai</span></td></tr>
-                  <tr><td><strong>Chennai has an outage</strong></td><td><span class="tag ok">Not affected</span></td><td><span class="tag ok">Not affected</span></td><td><span class="tag ok">Pune keeps working</span></td><td><span class="tag ok">Pune keeps working</span></td></tr>
-                  <tr><td><strong>An employee deletes files by mistake</strong></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td></tr>
-                  <tr><td><strong>Ransomware encrypts files</strong></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td></tr>
+                  <tr><td>A disk fails in Zone 1</td><td>&#9989; Fine</td><td>&#9989; Fine</td><td>&#9989; Fine</td><td>&#9989; Fine</td></tr>
+                  <tr><td>A server rack catches fire</td><td>&#9989; Fine</td><td>&#9989; Fine</td><td>&#9989; Fine</td><td>&#9989; Fine</td></tr>
+                  <tr><td><strong>Zone 1 building floods</strong> (monsoon)</td><td>&#10060; Offline or lost</td><td>&#9989; Runs on Zones 2 and 3</td><td>&#9888;&#65039; Down until you fail over to Chennai</td><td>&#9989; Runs on Zones 2 and 3</td></tr>
+                  <tr><td><strong>All of Pune is down</strong> (earthquake, regional outage)</td><td>&#10060; Lost</td><td>&#10060; Offline</td><td>&#9989; Fail over to Chennai</td><td>&#9989; Fail over to Chennai</td></tr>
+                  <tr><td>Chennai has an outage</td><td>&#9989; Not affected</td><td>&#9989; Not affected</td><td>&#9989; Pune keeps working</td><td>&#9989; Pune keeps working</td></tr>
+                  <tr><td><strong>An employee deletes files by mistake</strong></td><td>&#10060;</td><td>&#10060;</td><td>&#10060;</td><td>&#10060;</td></tr>
+                  <tr><td><strong>Ransomware encrypts files</strong></td><td>&#10060;</td><td>&#10060;</td><td>&#10060;</td><td>&#10060;</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout"><p>&#9656; Key lesson from the last two rows: redundancy copies <em>everything</em>, including deletes and encrypted files, to every copy within seconds or minutes. To protect against those, turn on <strong>soft delete, blob versioning and Azure Backup</strong>, and test that you can restore from them. Redundancy is not a backup.</p></div>
+            <div class="callout"><p><strong>Key lesson from the last two rows:</strong> Redundancy copies <em>everything</em>, including deletes and encrypted files. To protect against those, turn on <strong>soft delete, blob versioning, and Azure Backup</strong>. Redundancy is not a backup.</p></div>
           </section>
 
           <section id="choices">
-            <div class="section-head"><h2>5 &middot; PuneKart&rsquo;s Real Choices: Which Data Gets Which Option</h2></div>
-            <p>One company rarely needs one option for everything. PuneKart matches each kind of data to what losing it, or waiting for it, would cost.</p>
+            <div class="section-head"><h2>5. PuneKart&rsquo;s real choices: which data gets which SKU</h2></div>
             <div class="table-wrap animate">
               <table class="data-table">
-                <thead><tr><th>PuneKart data</th><th>Why it matters</th><th>Chosen option</th><th>Reason</th></tr></thead>
+                <thead><tr><th>PuneKart data</th><th>Why it matters</th><th>Chosen SKU</th><th>Reason</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Developer test files and build logs</strong></td><td class="reading">Can be recreated</td><td><span class="tag">LRS</span></td><td class="reading">Cheapest, and losing it is fine</td></tr>
-                  <tr><td><strong>Product images on the website</strong></td><td class="reading">Site breaks without them</td><td><span class="tag">ZRS</span></td><td class="reading">Survives a Pune building failure with no downtime</td></tr>
-                  <tr><td><strong>Nightly database backups</strong></td><td class="reading">Needed after a disaster</td><td><span class="tag">GRS</span></td><td class="reading">A copy sits safely in Chennai, and slight lag is fine</td></tr>
-                  <tr><td><strong>Customer orders, invoices, payment records</strong></td><td class="reading">Business-critical, RBI localisation rules</td><td><span class="tag">RA-GZRS</span></td><td class="reading">No downtime for zone loss, a Chennai copy, and readable in Chennai for reports</td></tr>
+                  <tr><td>Developer test files and build logs</td><td class="reading">Can be recreated</td><td><strong>LRS</strong></td><td class="reading">Cheapest, and losing it is fine</td></tr>
+                  <tr><td>Product images on the website</td><td class="reading">Site breaks without them</td><td><strong>ZRS</strong></td><td class="reading">Survives a Pune building failure with no downtime</td></tr>
+                  <tr><td>Nightly database backups</td><td class="reading">Needed after a disaster</td><td><strong>GRS</strong></td><td class="reading">A copy sits safely in Chennai, and slight lag is fine</td></tr>
+                  <tr><td>Customer orders, invoices, payment records</td><td class="reading">Business-critical, RBI localisation rules</td><td><strong>RA-GZRS</strong></td><td class="reading">No downtime for zone loss, Chennai backup, and readable in Chennai for reports</td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
           <section id="hands-on">
-            <div class="section-head"><h2>6 &middot; Hands-on: Create All Four in Pune</h2></div>
-            <p>With the Azure CLI (PowerShell shown; the same commands run in Bash with <code>\</code> in place of the backtick), create one storage account per option in one resource group. Storage account names must be globally unique, 3&ndash;24 lowercase letters and digits, so add your own suffix if these are taken.</p>
+            <div class="section-head"><h2>6. Hands-on: create all four in Pune</h2></div>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Step</th><th>Storage account name</th><th><code>--sku</code> value</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1</strong></td><td class="ref">stpunekartlrs01</td><td class="ref">Standard_LRS</td></tr>
-                  <tr><td><strong>2</strong></td><td class="ref">stpunekartzrs01</td><td class="ref">Standard_ZRS</td></tr>
-                  <tr><td><strong>3</strong></td><td class="ref">stpunekartgrs01</td><td class="ref">Standard_GRS</td></tr>
-                  <tr><td><strong>4</strong></td><td class="ref">stpunekartgzrs01</td><td class="ref">Standard_RAGZRS</td></tr>
+                  <tr><td>1</td><td><code>stpunekartlrs01</code></td><td><code>Standard_LRS</code></td></tr>
+                  <tr><td>2</td><td><code>stpunekartzrs01</code></td><td><code>Standard_ZRS</code></td></tr>
+                  <tr><td>3</td><td><code>stpunekartgrs01</code></td><td><code>Standard_GRS</code></td></tr>
+                  <tr><td>4</td><td><code>stpunekartgzrs01</code></td><td><code>Standard_RAGZRS</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -643,59 +722,59 @@ az storage account list -g rg-punekart `
               <table class="data-table">
                 <thead><tr><th>Name</th><th>SKU</th><th>Primary</th><th>Secondary</th></tr></thead>
                 <tbody>
-                  <tr><td class="ref">stpunekartlrs01</td><td class="ref">Standard_LRS</td><td class="reading">centralindia</td><td class="reading">(blank)</td></tr>
-                  <tr><td class="ref">stpunekartzrs01</td><td class="ref">Standard_ZRS</td><td class="reading">centralindia</td><td class="reading">(blank)</td></tr>
-                  <tr><td class="ref">stpunekartgrs01</td><td class="ref">Standard_GRS</td><td class="reading">centralindia</td><td class="reading">southindia</td></tr>
-                  <tr><td class="ref">stpunekartgzrs01</td><td class="ref">Standard_RAGZRS</td><td class="reading">centralindia</td><td class="reading">southindia</td></tr>
+                  <tr><td>stpunekartlrs01</td><td>Standard_LRS</td><td>centralindia</td><td>(blank)</td></tr>
+                  <tr><td>stpunekartzrs01</td><td>Standard_ZRS</td><td>centralindia</td><td>(blank)</td></tr>
+                  <tr><td>stpunekartgrs01</td><td>Standard_GRS</td><td>centralindia</td><td>southindia</td></tr>
+                  <tr><td>stpunekartgzrs01</td><td>Standard_RAGZRS</td><td>centralindia</td><td>southindia</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>Keep the resource group for the failover drill in the next section. When you are done:</p>
 <pre class="code" tabindex="0"><code># Clean up so you don't get billed
 az group delete -n rg-punekart --yes --no-wait</code></pre>
           </section>
 
           <section id="failover">
-            <div class="section-head"><h2>7 &middot; Failover Drill Workflow</h2></div>
+            <div class="section-head"><h2>7. Failover drill workflow</h2></div>
             <p>A geo copy in Chennai is only useful if someone at PuneKart knows how to switch to it, how long it takes and how much data it costs. The drill below rehearses that on the RA-GZRS test account from section 6, using a <strong>planned failover</strong>: Azure swaps Pune and Chennai while both are healthy, so nothing is lost and you can swap back. The app never changes its URL: <code>stpunekartgzrs01.blob.core.windows.net</code> simply starts pointing at Chennai.</p>
-            <div class="flow animate">
-              <div class="step"><b>1 Prepare</b><br>Test account, a container, one timestamped file</div><span class="arrow">&rarr;</span>
-              <div class="step"><b>2 Check sync</b><br>Status and Last Sync Time</div><span class="arrow">&rarr;</span>
-              <div class="step"><b>3 Read Chennai</b><br>The file on the secondary endpoint</div><span class="arrow">&rarr;</span>
-              <div class="step"><b>4 Fail over</b><br>Planned: Chennai becomes primary</div><span class="arrow">&rarr;</span>
-              <div class="step"><b>5 Verify</b><br>Read the old file, write a new one</div><span class="arrow">&rarr;</span>
-              <div class="step"><b>6 Fail back</b><br>Planned again: Pune is primary</div><span class="arrow">&rarr;</span>
-              <div class="step"><b>7 Debrief</b><br>Time and data loss against targets</div>
+            <div class="fod" id="fod">
+              <div class="fod-steps" id="fod-steps" role="group" aria-label="Drill steps"></div>
+              <div class="fod-bar" aria-hidden="true"><span id="fod-prog"></span></div>
+              <div class="fod-stage">
+                <div class="fod-app"><span class="fod-app-ic" aria-hidden="true">App</span><span>PuneKart website &rarr; <code>stpunekartgzrs01.blob.core.windows.net</code> &rarr; <b id="fod-app-to">Pune</b></span></div>
+                <div class="fod-map">
+                  <div class="fod-reg" data-r="pune">
+                    <div class="fod-rh"><span class="fod-rn">Pune &middot; <code>centralindia</code></span><span class="fod-role"></span></div>
+                    <div class="fod-zones"><span class="fod-z">Zone 1<i></i></span><span class="fod-z">Zone 2<i></i></span><span class="fod-z">Zone 3<i></i></span></div>
+                    <div class="fod-files"></div>
+                    <span class="fod-conn">App connected</span>
+                  </div>
+                  <div class="fod-link" id="fod-link" aria-hidden="true"><span class="fod-lt">async copy</span><span class="fod-pkt"></span></div>
+                  <div class="fod-reg" data-r="chennai">
+                    <div class="fod-rh"><span class="fod-rn">Chennai &middot; <code>southindia</code></span><span class="fod-role"></span></div>
+                    <div class="fod-zones one"><span class="fod-z">One data center<i></i><i></i><i></i></span></div>
+                    <div class="fod-files"></div>
+                    <span class="fod-conn">App connected</span>
+                    <span class="fod-rd">Reports read here (read-only)</span>
+                  </div>
+                </div>
+                <div class="fod-out">
+                  <div><span>Primary</span><b id="fod-o-p"></b></div>
+                  <div><span>Secondary</span><b id="fod-o-s"></b></div>
+                  <div><span>Last Sync Time</span><b id="fod-o-l"></b></div>
+                  <div><span>Data lost</span><b id="fod-o-d"></b></div>
+                </div>
+                <div class="fod-score" id="fod-score"><span>RTO: <b>38 min</b> against a 60 min target &#10003;</span><span>RPO: <b>2 min</b> sync gap against a 15 min target &#10003;</span><span>Data lost: <b>none</b> &#10003;</span></div>
+              </div>
+              <div class="fod-cap" aria-live="polite"><p class="fod-t" id="fod-t"></p><p class="fod-d" id="fod-d"></p><p class="fod-pass" id="fod-pass"></p></div>
+              <div class="fod-ctl">
+                <button type="button" id="fod-prev">&lsaquo; Back</button>
+                <button type="button" id="fod-play" class="fod-main">Play</button>
+                <button type="button" id="fod-next">Next &rsaquo;</button>
+              </div>
+              <p class="note">Times are illustrative. The drill runs on the RA-GZRS test account <code>stpunekartgzrs01</code> from section 6, never on production data.</p>
             </div>
 
-            <h3 class="sub-h" id="drill-steps">The drill, step by step</h3>
-<pre class="code" tabindex="0"><code># 1 Prepare: a key for the lab account, a container and one timestamped file
-$key = az storage account keys list -n stpunekartgzrs01 -g rg-punekart --query "[0].value" -o tsv
-az storage container create -n drill --account-name stpunekartgzrs01 --account-key $key
-"PuneKart drill $(Get-Date -Format o)" | Out-File drill.txt
-az storage blob upload -f drill.txt -c drill -n before-failover.txt `
-  --account-name stpunekartgzrs01 --account-key $key
-
-# 2 Check replication: status should be Live, canFailover true
-az storage account show -n stpunekartgzrs01 -g rg-punekart --expand geoReplicationStats `
-  --query "{status:geoReplicationStats.status, lastSync:geoReplicationStats.lastSyncTime, canFailover:geoReplicationStats.canFailover}" -o table
-
-# 3 Read the Chennai copy (RA-GZRS only): the read-only "-secondary" endpoint
-az storage blob list -c drill --account-key $key `
-  --blob-endpoint https://stpunekartgzrs01-secondary.blob.core.windows.net -o table
-
-# 4 Planned failover: Chennai becomes primary, nothing is lost
-az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type Planned --yes
-az storage account show -n stpunekartgzrs01 -g rg-punekart `
-  --query "{Primary:primaryLocation, Secondary:secondaryLocation, Status:statusOfPrimary}" -o table
-
-# 5 Verify: the old file is there, a new write works
-az storage blob list -c drill --account-name stpunekartgzrs01 --account-key $key -o table
-az storage blob upload -f drill.txt -c drill -n after-failover.txt `
-  --account-name stpunekartgzrs01 --account-key $key
-
-# 6 Fail back: the same command again, Pune is primary
-az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type Planned --yes</code></pre>
+            <h3 class="sub-h" id="drill-steps">What to check at each step</h3>
             <div class="table-wrap animate">
               <table class="data-table">
                 <thead><tr><th>Step</th><th>What you should see</th><th>Pass if</th></tr></thead>
@@ -710,7 +789,7 @@ az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type P
                 </tbody>
               </table>
             </div>
-            <p class="note">The account key keeps the lab short. In production, use Microsoft Entra sign-in (<code>--auth-mode login</code>) with a data role such as Storage Blob Data Contributor. To press the failover button itself, a person needs the <code>failover/action</code> permission, which the Storage Account Contributor role includes: decide in advance who holds it.</p>
+            <p class="note">Who may press the failover button: anyone with the <code>failover/action</code> permission, which the Storage Account Contributor role includes. Decide in advance who holds it, and let that person run the drill.</p>
 
             <h3 class="sub-h" id="planned-vs-unplanned">Planned vs unplanned failover</h3>
             <p>The drill uses a planned failover. A real loss of Pune needs the other kind, and it behaves very differently afterwards.</p>
@@ -719,7 +798,6 @@ az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type P
                 <thead><tr><th></th><th>Planned failover (the drill)</th><th>Unplanned failover (the real thing)</th></tr></thead>
                 <tbody>
                   <tr><td><strong>When</strong></td><td class="reading">Both regions healthy: drills, or moving away from Pune ahead of a known risk</td><td class="reading">Pune is down and Microsoft has not restored it</td></tr>
-                  <tr><td><strong>Command</strong></td><td class="ref">--failover-type Planned</td><td class="ref">az storage account failover -n &hellip; -g &hellip; --yes</td></tr>
                   <tr><td><strong>Data lost</strong></td><td><span class="tag ok">None</span></td><td><span class="tag warn">Writes after the Last Sync Time</span></td></tr>
                   <tr><td><strong>Afterwards</strong></td><td class="reading">Regions swapped; geo-redundancy stays on</td><td class="reading">The account becomes <strong>LRS in Chennai</strong>: one building, no geo copy. South India has no zones, so it cannot be zone-redundant there</td></tr>
                   <tr><td><strong>Getting back to Pune</strong></td><td class="reading">Run the planned failover again</td><td class="reading">Change the account back to (RA-)GRS, wait for the full copy to Pune to finish, fail over to Pune, then convert to (RA-)GZRS again</td></tr>
@@ -732,16 +810,8 @@ az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type P
           </section>
 
           <section id="bottom-line">
-            <div class="section-head"><h2>Bottom line</h2></div>
-            <ul class="takeaways">
-              <li><strong>Three copies always, six with geo</strong>: LRS keeps them in one building, ZRS across three zones, GRS and GZRS add three more in Chennai.</li>
-              <li><strong>Zones beat buildings, regions beat zones</strong>: ZRS survives a flooded building without anyone noticing; only GRS or GZRS survive losing all of Pune.</li>
-              <li><strong>Geo copies lag</strong>: the Chennai copy is minutes behind, so a real regional failover loses the writes after the Last Sync Time.</li>
-              <li><strong>Mix options by data</strong>: LRS for what can be rebuilt, ZRS for what must stay up, GRS for backups, RA-GZRS for orders and payments.</li>
-              <li><strong>Redundancy is not a backup</strong>: deletes and ransomware reach every copy. This is <a href="/12-pillars-of-cyber-defense">defence in depth</a> for data: soft delete, versioning and Azure Backup sit on top.</li>
-              <li><strong>Drill before you need it</strong>: a planned failover to Chennai and back costs nothing in data and shows the real RTO and RPO.</li>
-            </ul>
-            <p class="method"><strong>Sources &amp; method.</strong> PuneKart is fictional. Durability figures, the synchronous and asynchronous copying, the typical geo lag, the secondary endpoint, Last Sync Time and the behaviour of planned and unplanned failover follow Microsoft Learn: <strong>&ldquo;Azure Storage redundancy&rdquo;</strong>, <strong>&ldquo;Azure storage disaster recovery planning and failover&rdquo;</strong>, <strong>&ldquo;How customer-managed (planned) failover works&rdquo;</strong> and <strong>&ldquo;Azure region pairs and nonpaired regions&rdquo;</strong> (Central India paired with South India). The localisation rule is the Reserve Bank of India&rsquo;s <strong>&ldquo;Storage of Payment System Data&rdquo;</strong> directive (April 2018). Relative costs are indicative; check the Azure pricing page for your region, tier and volume. CLI flags as in current Azure CLI 2.x; check <code>az storage account failover --help</code> on your version.</p>
+            <div class="section-head"><h2>Sources</h2></div>
+            <p class="method"><strong>Sources &amp; method.</strong> PuneKart is fictional. Durability figures, synchronous and asynchronous copying, the typical geo lag, the secondary endpoint, Last Sync Time and planned and unplanned failover follow Microsoft Learn: <strong>&ldquo;Azure Storage redundancy&rdquo;</strong>, <strong>&ldquo;Azure storage disaster recovery planning and failover&rdquo;</strong>, <strong>&ldquo;How customer-managed (planned) failover works&rdquo;</strong> and <strong>&ldquo;Azure region pairs and nonpaired regions&rdquo;</strong>. The localisation rule is the Reserve Bank of India&rsquo;s <strong>&ldquo;Storage of Payment System Data&rdquo;</strong> directive (April 2018). Relative costs are indicative.</p>
           </section>
 
           <!--RELATED-->
@@ -884,10 +954,10 @@ az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type P
       var m = document.getElementById('copymap');
       if (!m) return;
       var D = {
-        LRS: [[3, 0, 0, 0], 'All <b>3 copies in one Pune building</b>. Lose that building and the data is offline or gone.'],
-        ZRS: [[1, 1, 1, 0], '<b>One copy in each of the 3 Pune zones</b>. A flooded building is shrugged off; a Pune-wide outage is not.'],
-        GRS: [[3, 0, 0, 3], '<b>3 copies in one Pune building, 3 more in Chennai</b>. Survives losing Pune, after a manual failover.'],
-        GZRS: [[1, 1, 1, 3], '<b>One copy per Pune zone, 3 more in Chennai</b>. Zone loss is automatic; losing all of Pune needs a failover.']
+        LRS: [[3, 0, 0, 0], '3 copies (one building) in Pune Zone 1.'],
+        ZRS: [[1, 1, 1, 0], '1 copy in each Pune zone.'],
+        GRS: [[3, 0, 0, 3], '3 copies (one building) in Pune Zone 1, 3 copies in Chennai.'],
+        GZRS: [[1, 1, 1, 3], '1 copy in each Pune zone, 3 copies in Chennai.']
       };
       var btns = m.querySelectorAll('[data-sku]'), sites = m.querySelectorAll('.cm-site'), map = m.querySelector('.cm-map'), cap = document.getElementById('cm-cap');
       function show(k) {
@@ -905,6 +975,102 @@ az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type P
       }
       [].forEach.call(btns, function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-sku')); }); });
       show('LRS');
+    })();
+    </script>
+    <script>
+    (function () {
+      var w = document.getElementById('fod');
+      if (!w) return;
+      var B = 'before-failover.txt', A = 'after-failover.txt', DUR = 5200;
+      var S = [
+        { k: 'Prepare', pri: 'pune', f: { pune: [B], chennai: [] }, link: '', o: ['Pune', 'Chennai', '10:35', '&mdash;'],
+          d: 'Write one timestamped file, <code>' + B + '</code>, to the test account at 10:40. Pune is the primary: it takes every read and write, and keeps a copy in each of its three zones.',
+          p: 'The upload succeeds and you note the time.' },
+        { k: 'Check sync', pri: 'pune', f: { pune: [B], chennai: [B] }, link: 'p2c', o: ['Pune', 'Chennai', '10:42', '&mdash;'],
+          d: 'Pune copies the file to Chennai in the background. The account&rsquo;s <b>Last Sync Time</b> moves from 10:35 to 10:42: everything written before 10:42 is now safe in Chennai.',
+          p: 'Replication status is Live and the Last Sync Time is later than the 10:40 upload.' },
+        { k: 'Read Chennai', pri: 'pune', f: { pune: [B], chennai: [B] }, link: '', rd: true, o: ['Pune', 'Chennai', '10:43', '&mdash;'],
+          d: 'With RA-GZRS, Chennai has its own read-only address (the <code>-secondary</code> endpoint). Read the file from there while Pune is still in charge.',
+          p: 'The file is readable in Chennai. Writes there are refused, as they should be.' },
+        { k: 'Fail over', pri: 'chennai', f: { pune: [B], chennai: [B] }, link: '', swap: true, o: ['Chennai', 'Pune', '11:28', 'None'],
+          d: 'Start a <b>planned failover</b> at 10:50. Azure finishes the last sync, pauses writes for a moment and swaps the roles. At 11:28 Chennai is the primary, and the app&rsquo;s address now leads there without any change to the app.',
+          p: 'It finishes within the recovery time target (RTO), and you write the time down.' },
+        { k: 'Verify', pri: 'chennai', f: { pune: [B, A], chennai: [B, A] }, link: 'c2p', o: ['Chennai', 'Pune', '11:33', 'None'],
+          d: 'Read the old file and write a new one, <code>' + A + '</code>, through the normal address. Chennai saves it and copies it back to Pune, which is now the secondary.',
+          p: 'Nothing is lost, new writes work, and the app needed no configuration change.' },
+        { k: 'Fail back', pri: 'pune', f: { pune: [B, A], chennai: [B, A] }, link: '', swap: true, o: ['Pune', 'Chennai', '12:17', 'None'],
+          d: 'Run the planned failover again. Pune becomes the primary, with its three zones, and Chennai goes back to being the standby.',
+          p: 'Both files are present and the account is back where it started.' },
+        { k: 'Debrief', pri: 'pune', f: { pune: [B, A], chennai: [B, A] }, link: '', score: true, o: ['Pune', 'Chennai', '12:17', 'None'],
+          d: 'Write down who ran the drill, the start and end times, the Last Sync Time gap and anything that broke. Compare the numbers with the targets.',
+          p: 'Each gap gets an owner and a date, and the next drill is booked.' }
+      ];
+      var stepsEl = document.getElementById('fod-steps'), prog = document.getElementById('fod-prog'), link = document.getElementById('fod-link');
+      var regs = { pune: w.querySelector('[data-r="pune"]'), chennai: w.querySelector('[data-r="chennai"]') };
+      var out = ['p', 's', 'l', 'd'].map(function (x) { return document.getElementById('fod-o-' + x); });
+      var play = document.getElementById('fod-play'), appTo = document.getElementById('fod-app-to');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var cur = -1, timer = null, playing = false, btns = [];
+      S.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + s.k + '</span>';
+        b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s.k);
+        b.addEventListener('click', function () { stop(); go(i); });
+        stepsEl.appendChild(b); btns.push(b);
+      });
+      function setText(el, html) { if (el.innerHTML !== html) { el.innerHTML = html; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
+      function go(i) {
+        var s = S[i], prev = cur >= 0 ? S[cur] : null;
+        cur = i;
+        btns.forEach(function (b, j) { b.classList.toggle('done', j < i); if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+        ['pune', 'chennai'].forEach(function (r) {
+          var el = regs[r], pri = s.pri === r;
+          el.classList.toggle('pri', pri);
+          el.classList.toggle('app', pri);
+          el.classList.toggle('rd', !!s.rd && r === 'chennai');
+          el.querySelector('.fod-role').textContent = pri ? 'Primary · read/write' : 'Secondary · read-only';
+          if (s.swap && prev && prev.pri !== s.pri) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+          var had = prev ? prev.f[r] : [];
+          el.querySelector('.fod-files').innerHTML = s.f[r].map(function (n) { return '<span class="fod-file' + (had.indexOf(n) < 0 ? ' new' : '') + '">' + n + '</span>'; }).join('');
+        });
+        link.className = 'fod-link' + (s.link ? ' ' + s.link : '');
+        setText(appTo, s.pri === 'pune' ? 'Pune' : 'Chennai');
+        s.o.forEach(function (v, j) { setText(out[j], v); });
+        document.getElementById('fod-score').classList.toggle('on', !!s.score);
+        document.getElementById('fod-t').textContent = (i + 1) + ' · ' + s.k;
+        document.getElementById('fod-d').innerHTML = s.d;
+        document.getElementById('fod-pass').innerHTML = '<b>Pass if:</b> ' + s.p;
+        document.getElementById('fod-prev').disabled = i === 0;
+        document.getElementById('fod-next').disabled = i === S.length - 1;
+        bar();
+      }
+      function bar() {
+        prog.style.transition = 'none';
+        prog.style.width = (cur / S.length * 100) + '%';
+        if (playing) { void prog.offsetWidth; prog.style.transition = 'width ' + DUR + 'ms linear'; prog.style.width = ((cur + 1) / S.length * 100) + '%'; }
+      }
+      function tick() {
+        timer = setTimeout(function () {
+          if (cur < S.length - 1) { go(cur + 1); tick(); }
+          else { stop(); play.textContent = 'Replay'; prog.style.width = '100%'; }
+        }, DUR);
+      }
+      function start() { if (cur === S.length - 1) cur = -1, go(0); playing = true; play.textContent = 'Pause'; bar(); clearTimeout(timer); tick(); }
+      function stop() { playing = false; clearTimeout(timer); play.textContent = 'Play'; bar(); }
+      play.addEventListener('click', function () { if (playing) stop(); else start(); });
+      document.getElementById('fod-prev').addEventListener('click', function () { stop(); if (cur > 0) go(cur - 1); });
+      document.getElementById('fod-next').addEventListener('click', function () { stop(); if (cur < S.length - 1) go(cur + 1); });
+      go(0);
+      if (!reduce && 'IntersectionObserver' in window) {
+        var started = false;
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting && !started) { started = true; start(); }
+            else if (!e.isIntersecting && playing) stop();
+          });
+        }, { threshold: .45 }).observe(w);
+      }
     })();
     </script>
 </body>

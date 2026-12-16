@@ -23,7 +23,7 @@ redirect stubs; work on /breaking happens in the News repo.
 | `choosing-a-security-framework/` | `/choosing-a-security-framework` | Article: "Choosing a Security Framework: 10 Frameworks, One Decision". |
 | `iso-27001-2022/` | `/iso-27001-2022` | Article: "ISO 27001:2022 Controls, Audited" — the first of the **Regulations series** (below): what ISO 27001 is, its 123 controls counted, and (section `#from-2013`) what changed from the 2013 edition. The separate "ISO 27001:2013 → 2022, Quantified" article was folded into that section on 25 Nov 2026 and deleted; `/iso-27001-2013-2022` is a 404 by the owner's choice. `iso-27001-2022-controls/` is a redirect stub to `/iso-27001-2022`. |
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
-| `<slug>/` (36 more folders, e.g. `grc-decoded/`, `ai-glossary/`, `dpdp-gdpr-iso-27701/`) | `/<slug>` | The other cyber-security and AI articles. The authoritative list, with titles, descriptions and nav groups, is `PAGES` / `NAV_GROUPS` in `scripts/build_article_links.py`. |
+| `<slug>/` (37 more folders, e.g. `grc-decoded/`, `ai-glossary/`, `dpdp-gdpr-iso-27701/`) | `/<slug>` | The other cyber-security and AI articles. The authoritative list, with titles, descriptions and nav groups, is `PAGES` / `NAV_GROUPS` in `scripts/build_article_links.py`. |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
 | `breaking/` | `/breaking` | **Redirect stubs only** (Dec 2026): /breaking moved to `news.manzill.com/breaking` (News repo). The live page, `archive/` and every dated `2026/MM/DD/` page are ~1 KB stubs (noindex + canonical + meta refresh + `location.replace`, keeping `?query#hash`) to the same path there; `rss.xml` is a one-item feed pointing at the new feed. Don't add pages here. |
@@ -242,6 +242,8 @@ Compliance). Follow them on any new page or site, and don't undo them.
     advocate.manzill.com (the news entry duplicated Jaipur News).
   - Dec 2026: no outbound links; outside sources are cited by title, unlinked (YouTube links on
     `/how-llms-work-continued` were unlinked). Own LinkedIn/GitHub links stay.
+  - Dec 2026: a "Cloud" nav group (after "Networks &amp; identity") holds cloud articles, starting
+    with `/azure-storage-redundancy` (LRS/ZRS/GRS/GZRS on Azure Central India, plus a failover drill).
 
 ## Conventions & other gotchas
 

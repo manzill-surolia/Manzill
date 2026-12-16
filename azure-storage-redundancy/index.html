@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0e3a5f">
+
+    <title>Azure Storage Redundancy, Drilled | Manzill Surolia</title>
+    <meta name="description" content="LRS, ZRS, GRS and GZRS explained on one Indian example: a startup in Azure Central India (Pune) with its pair in South India (Chennai). Where each copy lives, what survives which disaster, which data gets which option, CLI commands, and a failover drill.">
+    <meta name="keywords" content="Azure storage redundancy, LRS, ZRS, GRS, GZRS, RA-GRS, RA-GZRS, Azure Central India, South India, storage account failover, planned failover, last sync time, RPO, RTO, data localisation">
+    <meta name="author" content="Manzill Surolia">
+
+    <link rel="canonical" href="https://www.manzill.com/azure-storage-redundancy">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Manzill Surolia">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Azure Storage Redundancy, Drilled">
+    <meta property="og:description" content="Where Azure keeps each copy of your data under LRS, ZRS, GRS and GZRS, what survives a flood or a regional outage, and a failover drill from Pune to Chennai and back.">
+    <meta property="og:url" content="https://www.manzill.com/azure-storage-redundancy">
+    <meta property="og:image" content="https://www.manzill.com/azure-storage-redundancy/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Azure Storage Redundancy, Drilled">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Azure Storage Redundancy, Drilled">
+    <meta name="twitter:description" content="LRS vs ZRS vs GRS vs GZRS in Azure Central India, a disaster table, CLI commands and a failover drill to Chennai. By Manzill Surolia.">
+    <meta name="twitter:image" content="https://www.manzill.com/azure-storage-redundancy/og.png">
+    <meta name="twitter:image:alt" content="Azure Storage Redundancy, Drilled">
+
+    <!-- Fonts: Inter (modern UI) with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!--PAGESCALE-->
+    <!-- draws the page at --page-zoom on desktop; see scripts/build_article_links.py -->
+    <script>(function(){var r=document.documentElement;function f(){r.style.setProperty('--page-zoom',String(Math.min(1,Math.max(0.72,innerWidth/1778))))}f();addEventListener('resize',f)})();</script>
+    <!--/PAGESCALE-->
+
+    <style>
+:root {
+  --brand: #0e3a5f;
+  --brand-dark: #082438;
+  --link: #0d5d92;
+  --accent: #12a5b8;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #0f1a24;
+  --muted: #55636e;
+  --border: #dde4ea;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 12px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #5cb3e0;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --border: #26303b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); box-shadow: var(--shadow); }
+.bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; font-family: system-ui, sans-serif; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+.section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.tab:hover { background: rgba(14,58,95,.08); }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { .tab:hover { background: rgba(255,255,255,.06); } }
+
+.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--link); }
+.editorial-card p { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
+.editorial-card .byline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.editorial-card .byline strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero { margin: 26px 0 6px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
+.hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; }
+article.content { min-width: 0; }
+article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
+article.content > section:first-child { margin-top: 6px; }
+article.content p { margin: 0 0 14px; }
+.lede { font-size: 1.06rem; line-height: 1.72; }
+.note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.reading { color: var(--muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.stat { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; border-top: 3px solid var(--accent); }
+.stat .num { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.stat .lbl { font-size: .82rem; opacity: .95; line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+table.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+table.data-table th, table.data-table td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+table.data-table thead th { background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .01em; white-space: nowrap; }
+table.data-table tbody tr:nth-child(even) { background: rgba(14,58,95,.035); }
+table.data-table tbody tr:last-child td { border-bottom: 0; }
+table.data-table tbody tr:hover { background: rgba(14,58,95,.07); }
+td.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--link); white-space: nowrap; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: rgba(18,165,184,.14); color: var(--link); }
+.tag.authn { background: rgba(18,165,184,.16); color: var(--link); }
+.tag.authz { background: rgba(14,58,95,.12); color: var(--link); }
+@media (prefers-color-scheme: dark) {
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+  table.data-table tbody tr:hover { background: rgba(14,58,95,.16); }
+}
+
+.callout { background: rgba(18,165,184,.10); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 0; }
+.callout p { margin: 0; font-weight: 600; color: var(--text); }
+
+/* flow chips */
+.flow-title { font-weight: 800; font-size: .95rem; margin: 20px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 6px 0 4px; }
+.flow .step { flex: 1 1 130px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow); font-size: .86rem; }
+.flow .step b { color: var(--link); }
+.flow .arrow { align-self: center; color: var(--muted); font-weight: 900; }
+@media (max-width: 620px) { .flow .arrow { display: none; } }
+
+ul.takeaways { margin: 6px 0 0; padding-left: 0; list-style: none; }
+ul.takeaways li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+ul.takeaways li:last-child { border-bottom: 0; }
+ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolute; left: 6px; top: 10px; font-weight: 900; }
+.method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.method strong { color: var(--text); }
+
+footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
+footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+footer.site-foot a { color: var(--link); font-weight: 700; }
+footer.site-foot a:hover { text-decoration: underline; }
+footer.site-foot .sep { opacity: .5; }
+.back-home { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.back-home a { color: var(--link); font-weight: 600; }
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+.js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
+.js .animate.stat-grid.in-view .stat:nth-child(2){ transition-delay: .07s; }
+.js .animate.stat-grid.in-view .stat:nth-child(3){ transition-delay: .14s; }
+.js .animate.stat-grid.in-view .stat:nth-child(4){ transition-delay: .21s; }
+.js .animate.stat-grid.in-view .stat:nth-child(5){ transition-delay: .28s; }
+.js .animate table.data-table tbody tr { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.js .animate.in-view table.data-table tbody tr { opacity: 1; transform: none; }
+.js .animate.in-view table.data-table tbody tr:nth-child(2){ transition-delay: .04s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(3){ transition-delay: .08s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(4){ transition-delay: .12s; }
+.js .animate.flow .step { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.flow.in-view .step { opacity: 1; transform: none; }
+.js .animate.flow.in-view .step:nth-child(3){ transition-delay: .07s; }
+.js .animate.flow.in-view .step:nth-child(5){ transition-delay: .14s; }
+.js .animate.flow.in-view .step:nth-child(7){ transition-delay: .21s; }
+.js .animate.flow.in-view .step:nth-child(9){ transition-delay: .28s; }
+/* AZ-STORAGE: code blocks, status pills, sub-headings and the copy-map picker */
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: rgba(14,58,95,.07); padding: 1px 5px; border-radius: 5px; }
+pre.code { margin: 14px 0 18px; padding: 14px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: #0f1a24; color: #dbe7f1; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); font-size: .84rem; line-height: 1.6; }
+pre.code code { background: none; padding: 0; font-size: inherit; color: inherit; white-space: pre; }
+pre.code:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+td.ref code, .data-table td.ref { font-size: .86rem; }
+.tag.ok { background: rgba(26,140,80,.14); color: #17663d; }
+.tag.warn { background: rgba(214,140,0,.16); color: #7a4d00; }
+.tag.bad { background: rgba(200,40,40,.13); color: #9b1c1c; }
+.data-table .tag { white-space: normal; border-radius: 8px; }
+@media (prefers-color-scheme: dark) {
+  code { background: rgba(255,255,255,.08); }
+  pre.code { background: #0b1016; }
+  .tag.ok { background: rgba(60,200,120,.16); color: #7fe0a8; }
+  .tag.warn { background: rgba(240,170,40,.16); color: #f3c66b; }
+  .tag.bad { background: rgba(240,80,80,.16); color: #ff9c9c; }
+}
+h3.sub-h { font-size: 1.05rem; font-weight: 800; margin: 26px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+.copymap { display: none; margin: 10px 0 18px; }
+.js .copymap { display: block; }
+.cm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.cm-tabs button { font: 700 14px/1.2 Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; min-height: 40px; padding: 8px 16px; cursor: pointer; box-shadow: var(--shadow); }
+.cm-tabs button:hover { border-color: var(--accent); }
+.cm-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cm-tabs button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.cm-map { display: grid; grid-template-columns: minmax(0, 3fr) 56px minmax(0, 1.15fr); align-items: stretch; gap: 0; }
+.cm-region { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 12px 12px; }
+.cm-rname { margin: 0 0 8px !important; font-size: .8rem; font-weight: 800; color: var(--link); }
+.cm-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
+.cm-site { border: 1px dashed var(--border); border-radius: 10px; padding: 8px; min-height: 74px; display: flex; flex-direction: column; gap: 6px; transition: border-color .3s, background-color .3s; }
+.cm-site.has { border-style: solid; border-color: var(--accent); background: rgba(18,165,184,.08); }
+.cm-label { font-size: .76rem; font-weight: 700; color: var(--muted); }
+.cm-dots { display: flex; flex-wrap: wrap; gap: 5px; min-height: 16px; }
+.cm-dot { width: 16px; height: 16px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 0 3px rgba(18,165,184,.18); animation: cm-in .35s ease both; }
+.cm-sec .cm-dot { background: var(--brand); box-shadow: 0 0 0 3px rgba(14,58,95,.15); }
+@media (prefers-color-scheme: dark) { .cm-sec .cm-dot { background: #5cb3e0; } }
+@keyframes cm-in { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.cm-link { position: relative; display: grid; place-items: center; }
+.cm-link::before { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; border-top: 2px dashed var(--border); }
+.cm-link span { position: relative; font-size: .68rem; font-weight: 700; color: var(--muted); background: var(--bg); padding: 0 3px; }
+.cm-map.nogeo .cm-link, .cm-map.nogeo .cm-sec { opacity: .45; }
+.cm-cap { margin: 10px 0 0 !important; font-size: .9rem; color: var(--muted); }
+.cm-cap b { color: var(--text); }
+@media (max-width: 620px) {
+  .cm-map { grid-template-columns: minmax(0, 1fr); }
+  .cm-link { height: 34px; }
+  .cm-link::before { left: 50%; right: auto; top: 4px; bottom: 4px; border-top: 0; border-left: 2px dashed var(--border); }
+  .cm-zones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cm-sec .cm-zones { grid-template-columns: minmax(0, 1fr); }
+}
+/* /AZ-STORAGE */
+/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
+.topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
+.topbar a { color: var(--link); }
+.topbar a:hover { text-decoration: underline; }
+.topbar .top-socials { display: inline-flex; align-items: center; gap: 12px; font-size: .86rem; font-weight: 700; }
+.topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
+.topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
+.topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.topbar .top-socials [aria-current] { color: var(--text); }
+.top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
+.top-nav summary::-webkit-details-marker { display: none; }
+.top-nav summary::before { content: "\2630"; font-weight: 400; }
+.top-nav[open] summary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.top-nav .tn-panel { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; padding: 2px 8px 10px; font-size: .95rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0,0,0,.22); }
+@media (min-width: 640px) { .top-nav .tn-panel { columns: 2 240px; column-gap: 18px; } }
+@media (max-width: 767px) { .topbar .top-socials { display: none; } }
+@media (max-width: 599px) {
+  .topbar .top-row { gap: 8px 10px; }
+  .topbar .top-home { font-size: .72rem; letter-spacing: .03em; }
+  .top-nav summary { padding: 3px 9px; }
+}
+.page-nav { display: none; min-width: 0; font-size: .88rem; }
+.page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+.page-nav summary { cursor: pointer; list-style: none; padding: 10px 14px; font-weight: 800; color: var(--link); display: flex; align-items: center; gap: 8px; }
+.page-nav summary::-webkit-details-marker { display: none; }
+.page-nav summary::before { content: "\2630"; font-weight: 400; }
+.page-nav summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); transition: transform .15s ease; }
+.page-nav details[open] summary::after { transform: rotate(180deg); }
+.page-nav .pn-count { color: var(--muted); font-weight: 600; }
+.page-nav .pn-body { padding: 0 8px 10px; }
+.pn-sec { break-inside: avoid; padding-bottom: 4px; }
+.pn-group { margin: 10px 6px 4px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pn-sec ul { list-style: none; margin: 0; padding: 0; }
+.pn-sec li > a, .pn-sec li[aria-current] { display: block; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; }
+.pn-sec li > a { color: var(--link); font-weight: 600; }
+.pn-sec li > a:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+.pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+.layout { grid-template-columns: minmax(0, 1fr); }
+.hero .sub { max-width: none; }
+.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+@media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 230px; column-gap: 28px; align-items: start; max-width: 1400px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main > * { grid-column: 1 / -1; min-width: 0; }
+  main > .tabs { grid-column: 2; grid-row: 2; flex-direction: column; gap: 1px; margin: 14px 0 0; padding: 0 8px 10px; top: 16px; max-height: calc(100vh - 32px); overflow: hidden auto; border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: .88rem; }
+  main > .tabs::before { content: "On this page"; padding: 10px 6px 6px; font-weight: 800; color: var(--link); }
+  main > .tabs .tab { display: block; flex: none; white-space: normal; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; font-size: inherit; color: var(--link); }
+  main > .tabs .tab:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+  main > .tabs .tab[aria-current="location"] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+  main > .tabs ~ .layout { grid-column: 1; grid-row: 2; margin-top: 14px; }
+  .layout { grid-template-columns: 300px minmax(0, 1fr); gap: 28px; }
+  .top-nav { display: none; }
+  .page-nav { display: block; order: -1; position: sticky; top: 16px; }
+  .page-nav details { max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+  .page-nav summary { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body { zoom: var(--page-zoom, .8); }
+  main > .tabs, .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 40px); }
+}
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
+.section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
+.related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+.related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+a.related-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+a.related-card:hover { border-color: var(--accent); }
+a.related-card:hover .rc-title { text-decoration: underline; }
+.rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
+.rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+.copyright { margin: 22px 0 0; font-size: .82rem; color: var(--muted); }
+/* /ARTICLE-LINKS */
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://www.manzill.com/#person",
+      "name": "Manzill Surolia",
+      "url": "https://www.manzill.com/manzill-surolia",
+      "image": "https://www.manzill.com/manzill-og.png",
+      "jobTitle": "Cyber Security & GRC Professional",
+      "knowsAbout": ["Cyber Security", "Cloud Security", "Business Continuity", "Disaster Recovery", "Microsoft Azure", "Data Resilience"],
+      "sameAs": ["https://in.linkedin.com/in/manzill", "https://github.com/manzill-surolia", "https://x.com/Manzill", "https://news.manzill.com/", "https://advocate.manzill.com/"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Article", "TechArticle"],
+      "headline": "Azure Storage Redundancy, Drilled",
+      "description": "LRS, ZRS, GRS and GZRS explained on one Indian example: a startup in Azure Central India (Pune) with its pair in South India (Chennai). Where each copy lives, what survives which disaster, which data gets which option, CLI commands, and a failover drill.",
+      "author": { "@type": "Person", "@id": "https://www.manzill.com/#person", "name": "Manzill Surolia", "url": "https://www.manzill.com/manzill-surolia" },
+      "publisher": { "@type": "Person", "@id": "https://www.manzill.com/#person", "name": "Manzill Surolia", "url": "https://www.manzill.com/manzill-surolia" },
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "articleSection": "Cyber Security",
+      "keywords": "Azure storage redundancy, LRS, ZRS, GRS, GZRS, RA-GRS, RA-GZRS, Azure Central India, South India, storage account failover, planned failover, last sync time, RPO, RTO, data localisation",
+      "image": "https://www.manzill.com/azure-storage-redundancy/og.png",
+      "mainEntityOfPage": "https://www.manzill.com/azure-storage-redundancy",
+      "about": ["Azure Storage", "Data redundancy", "Disaster recovery", "Business continuity", "Failover", "Data localisation"]
+    }
+    </script>
+</head>
+<body>
+
+    <main>
+      <section class="hero">
+        <!--TOPBAR-->
+        <div class="topbar">
+          <div class="top-row">
+            <details class="top-nav">
+              <summary>All pages</summary>
+              <nav class="tn-panel" aria-label="All pages">
+                <div class="pn-sec">
+                  <p class="pn-group">Frameworks &amp; GRC</p>
+                  <ul>
+                    <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                    <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                    <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                    <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                    <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                    <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                    <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Regulations</p>
+                  <ul>
+                    <li><a href="/iso-27001-2022" title="What it is, its 123 controls, and what changed since 2013">ISO 27001:2022 Controls, Audited</a></li>
+                    <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+                    <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Risk assessment</p>
+                  <ul>
+                    <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                    <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                    <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
+                    <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                    <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
+                    <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Security operations</p>
+                  <ul>
+                    <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                    <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                    <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                    <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                    <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                    <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                    <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Networks &amp; identity</p>
+                  <ul>
+                    <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                    <li><a href="/data-center-traffic-flow" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</a></li>
+                    <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Cloud</p>
+                  <ul>
+                    <li aria-current="page" title="LRS, ZRS, GRS, GZRS in Pune, and a failover drill">Azure Storage Redundancy, Drilled</li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">AI</p>
+                  <ul>
+                    <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                    <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                    <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                    <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
+                    <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                    <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                    <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                    <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Law &amp; India</p>
+                  <ul>
+                    <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                    <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Careers &amp; skills</p>
+                  <ul>
+                    <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                    <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                    <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                    <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">About</p>
+                  <ul>
+                    <li><a href="/manzill-surolia" title="Cyber security &amp; GRC &mdash; profile and all writing">Manzill Surolia</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </details>
+            <a class="top-home" href="https://www.manzill.com/">Cyber security analysis</a>
+            <span class="top-socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+              <a href="/manzill-surolia">About Manzill Surolia</a>
+              <a href="/sitemap">Sitemap</a>
+            </span>
+          </div>
+        </div>
+        <!--/TOPBAR-->
+        <h1>Azure Storage Redundancy, Drilled</h1>
+        <p class="sub">LRS, ZRS, GRS and GZRS on one map: a fictional Indian startup in Azure&rsquo;s Pune region, where each copy of its data lives, what survives which disaster, and a failover drill to Chennai and back.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#setup">The setup</a>
+        <a class="tab" href="#copies">Where the copies live</a>
+        <a class="tab" href="#behaviour">How each option behaves</a>
+        <a class="tab" href="#disasters">Disaster drill</a>
+        <a class="tab" href="#choices">Which data gets which</a>
+        <a class="tab" href="#hands-on">Hands-on: create all four</a>
+        <a class="tab" href="#failover">Failover drill workflow</a>
+        <a class="tab" href="#bottom-line">Bottom line</a>
+      </nav>
+
+      <div class="layout">
+        <article class="content">
+
+          <section id="overview">
+            <div class="stat-grid animate">
+              <div class="stat"><span class="num">4</span><span class="lbl">redundancy options: LRS, ZRS, GRS, GZRS</span></div>
+              <div class="stat"><span class="num">3</span><span class="lbl">availability zones in Pune, each with its own power and cooling</span></div>
+              <div class="stat"><span class="num">6</span><span class="lbl">copies of every file with GRS or GZRS: 3 in Pune, 3 in Chennai</span></div>
+              <div class="stat"><span class="num">~15 min</span><span class="lbl">typical lag of the Chennai copy (no SLA)</span></div>
+              <div class="stat"><span class="num">16 nines</span><span class="lbl">yearly durability with a geo copy, against 11 for LRS</span></div>
+            </div>
+            <p class="lede">When you create a storage account in Azure, one setting decides how many copies of your data exist and where they physically sit: the <strong>redundancy option</strong>, shown as the account&rsquo;s SKU. It is the difference between losing a website&rsquo;s images when one building floods and not noticing at all. This page follows one fictional company, <strong>PuneKart</strong>, an e-commerce startup, through all four options in a single Indian geography: where its copies live, what each option survives, which data gets which option, how to create all four from the command line, and how to rehearse a failover before a real disaster forces one.</p>
+            <p><strong>Why Pune:</strong> Central India is the only established Azure region in India that supports all four options. It has three availability zones, which ZRS and GZRS need, and a paired region in Chennai (South India), which GRS and GZRS need. Every copy stays inside India under all four options, which matters for payment records: the Reserve Bank of India requires payment system data to be stored only in India, on top of what the <a href="/dpdp-gdpr-iso-27701">DPDP Act</a> asks of personal data.</p>
+          </section>
+
+          <section id="setup">
+            <div class="section-head"><h2>1 &middot; The Setup</h2></div>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Item</th><th>Value</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Company (fictional)</strong></td><td class="reading">PuneKart, an e-commerce startup</td></tr>
+                  <tr><td><strong>Geography</strong></td><td class="reading">India</td></tr>
+                  <tr><td><strong>Primary region</strong></td><td class="reading">Central India (<code>centralindia</code>), Pune</td></tr>
+                  <tr><td><strong>Zones in primary</strong></td><td class="reading">Zone 1, Zone 2, Zone 3 (separate buildings, power, cooling)</td></tr>
+                  <tr><td><strong>Secondary (paired) region</strong></td><td class="reading">South India (<code>southindia</code>), Chennai</td></tr>
+                  <tr><td><strong>Data stays in India?</strong></td><td class="reading"><span class="tag ok">Yes</span> for all four options</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="copies">
+            <div class="section-head"><h2>2 &middot; Where the Copies Physically Live</h2></div>
+            <p>Every option keeps three copies in the primary region. What changes is whether those three share one <a href="/data-center-traffic-flow">data center</a> building or are spread across three zones, and whether three more go to Chennai.</p>
+            <div class="copymap" id="copymap">
+              <div class="cm-tabs" role="group" aria-label="Choose a redundancy option">
+                <button type="button" data-sku="LRS" aria-pressed="true">LRS</button>
+                <button type="button" data-sku="ZRS" aria-pressed="false">ZRS</button>
+                <button type="button" data-sku="GRS" aria-pressed="false">GRS</button>
+                <button type="button" data-sku="GZRS" aria-pressed="false">GZRS</button>
+              </div>
+              <div class="cm-map">
+                <div class="cm-region">
+                  <p class="cm-rname">Pune &middot; <code>centralindia</code> (primary)</p>
+                  <div class="cm-zones">
+                    <div class="cm-site" data-site="0"><span class="cm-label">Zone 1</span><span class="cm-dots"></span></div>
+                    <div class="cm-site" data-site="1"><span class="cm-label">Zone 2</span><span class="cm-dots"></span></div>
+                    <div class="cm-site" data-site="2"><span class="cm-label">Zone 3</span><span class="cm-dots"></span></div>
+                  </div>
+                </div>
+                <div class="cm-link" aria-hidden="true"><span>async</span></div>
+                <div class="cm-region cm-sec">
+                  <p class="cm-rname">Chennai &middot; <code>southindia</code> (paired)</p>
+                  <div class="cm-zones"><div class="cm-site" data-site="3"><span class="cm-label">One building</span><span class="cm-dots"></span></div></div>
+                </div>
+              </div>
+              <p class="cm-cap" id="cm-cap" aria-live="polite"></p>
+            </div>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Option</th><th>Pune Zone 1</th><th>Pune Zone 2</th><th>Pune Zone 3</th><th>Chennai</th><th>Total copies</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>LRS</strong></td><td class="reading">3 copies (one building)</td><td class="reading">none</td><td class="reading">none</td><td class="reading">none</td><td><strong>3</strong></td></tr>
+                  <tr><td><strong>ZRS</strong></td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">none</td><td><strong>3</strong></td></tr>
+                  <tr><td><strong>GRS</strong></td><td class="reading">3 copies (one building)</td><td class="reading">none</td><td class="reading">none</td><td class="reading">3 copies</td><td><strong>6</strong></td></tr>
+                  <tr><td><strong>GZRS</strong></td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">1 copy</td><td class="reading">3 copies</td><td><strong>6</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">LRS = locally redundant, ZRS = zone-redundant, GRS = geo-redundant, GZRS = geo-zone-redundant. The Chennai copies always sit in one building (locally redundant), whichever geo option you pick. Zone numbers are logical, so your &ldquo;Zone 1&rdquo; may be a different physical building than another subscription&rsquo;s &ldquo;Zone 1&rdquo;. Zone 1 is used for LRS and GRS above only to draw the single building.</p>
+          </section>
+
+          <section id="behaviour">
+            <div class="section-head"><h2>3 &middot; How Each Option Behaves</h2></div>
+            <p>Copies inside Pune are written synchronously: a write is confirmed only once all three copies have it. The copy to Chennai is asynchronous: Pune confirms the write first and ships it later, so Chennai always lags a little behind.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Property</th><th>LRS</th><th>ZRS</th><th>GRS</th><th>GZRS</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Durability (per year)</strong></td><td class="reading">11 nines</td><td class="reading">12 nines</td><td class="reading">16 nines</td><td class="reading">16 nines</td></tr>
+                  <tr><td><strong>Copying within Pune</strong></td><td class="reading">Synchronous</td><td class="reading">Synchronous across zones</td><td class="reading">Synchronous</td><td class="reading">Synchronous across zones</td></tr>
+                  <tr><td><strong>Copying to Chennai</strong></td><td class="reading">n/a</td><td class="reading">n/a</td><td class="reading">Async (lags behind)</td><td class="reading">Async (lags behind)</td></tr>
+                  <tr><td><strong>Data lost if Pune is wiped out</strong></td><td class="reading">All</td><td class="reading">All</td><td class="reading">Last ~15 min of writes</td><td class="reading">Last ~15 min of writes</td></tr>
+                  <tr><td><strong>Can read the Chennai copy?</strong></td><td class="reading">n/a</td><td class="reading">n/a</td><td class="reading">Only with RA-GRS</td><td class="reading">Only with RA-GZRS</td></tr>
+                  <tr><td><strong>Manual failover needed?</strong></td><td class="reading">n/a</td><td class="reading">No (zone loss handled automatically)</td><td class="reading">Yes, for any Pune outage</td><td class="reading">Only if all of Pune is down</td></tr>
+                  <tr><td><strong>Cost (relative)</strong></td><td class="reading">&#8377;</td><td class="reading">&#8377;&#8377;</td><td class="reading">&#8377;&#8377;&#8377;</td><td class="reading">&#8377;&#8377;&#8377;&#8377;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">&ldquo;~15 minutes&rdquo; is Microsoft&rsquo;s typical figure for the geo lag, not a promise: there is no SLA on how far behind Chennai can be. The live answer for an account is its <strong>Last Sync Time</strong> (section 7). RA = read access: the same option plus a read-only endpoint in Chennai.</p>
+          </section>
+
+          <section id="disasters">
+            <div class="section-head"><h2>4 &middot; Disaster Drill: What Happens to PuneKart&rsquo;s Data?</h2></div>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Event</th><th>LRS</th><th>ZRS</th><th>GRS</th><th>GZRS</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A disk fails in Zone 1</strong></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td></tr>
+                  <tr><td><strong>A server rack catches fire</strong></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td><td><span class="tag ok">Fine</span></td></tr>
+                  <tr><td><strong>Zone 1 building floods</strong> (monsoon)</td><td><span class="tag bad">Offline or lost</span></td><td><span class="tag ok">Runs on Zones 2 and 3</span></td><td><span class="tag warn">Down until you fail over to Chennai</span></td><td><span class="tag ok">Runs on Zones 2 and 3</span></td></tr>
+                  <tr><td><strong>All of Pune is down</strong> (earthquake, regional outage)</td><td><span class="tag bad">Lost</span></td><td><span class="tag bad">Offline</span></td><td><span class="tag ok">Fail over to Chennai</span></td><td><span class="tag ok">Fail over to Chennai</span></td></tr>
+                  <tr><td><strong>Chennai has an outage</strong></td><td><span class="tag ok">Not affected</span></td><td><span class="tag ok">Not affected</span></td><td><span class="tag ok">Pune keeps working</span></td><td><span class="tag ok">Pune keeps working</span></td></tr>
+                  <tr><td><strong>An employee deletes files by mistake</strong></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td></tr>
+                  <tr><td><strong>Ransomware encrypts files</strong></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td><td><span class="tag bad">Gone</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; Key lesson from the last two rows: redundancy copies <em>everything</em>, including deletes and encrypted files, to every copy within seconds or minutes. To protect against those, turn on <strong>soft delete, blob versioning and Azure Backup</strong>, and test that you can restore from them. Redundancy is not a backup.</p></div>
+          </section>
+
+          <section id="choices">
+            <div class="section-head"><h2>5 &middot; PuneKart&rsquo;s Real Choices: Which Data Gets Which Option</h2></div>
+            <p>One company rarely needs one option for everything. PuneKart matches each kind of data to what losing it, or waiting for it, would cost.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>PuneKart data</th><th>Why it matters</th><th>Chosen option</th><th>Reason</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Developer test files and build logs</strong></td><td class="reading">Can be recreated</td><td><span class="tag">LRS</span></td><td class="reading">Cheapest, and losing it is fine</td></tr>
+                  <tr><td><strong>Product images on the website</strong></td><td class="reading">Site breaks without them</td><td><span class="tag">ZRS</span></td><td class="reading">Survives a Pune building failure with no downtime</td></tr>
+                  <tr><td><strong>Nightly database backups</strong></td><td class="reading">Needed after a disaster</td><td><span class="tag">GRS</span></td><td class="reading">A copy sits safely in Chennai, and slight lag is fine</td></tr>
+                  <tr><td><strong>Customer orders, invoices, payment records</strong></td><td class="reading">Business-critical, RBI localisation rules</td><td><span class="tag">RA-GZRS</span></td><td class="reading">No downtime for zone loss, a Chennai copy, and readable in Chennai for reports</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="hands-on">
+            <div class="section-head"><h2>6 &middot; Hands-on: Create All Four in Pune</h2></div>
+            <p>With the Azure CLI (PowerShell shown; the same commands run in Bash with <code>\</code> in place of the backtick), create one storage account per option in one resource group. Storage account names must be globally unique, 3&ndash;24 lowercase letters and digits, so add your own suffix if these are taken.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Step</th><th>Storage account name</th><th><code>--sku</code> value</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1</strong></td><td class="ref">stpunekartlrs01</td><td class="ref">Standard_LRS</td></tr>
+                  <tr><td><strong>2</strong></td><td class="ref">stpunekartzrs01</td><td class="ref">Standard_ZRS</td></tr>
+                  <tr><td><strong>3</strong></td><td class="ref">stpunekartgrs01</td><td class="ref">Standard_GRS</td></tr>
+                  <tr><td><strong>4</strong></td><td class="ref">stpunekartgzrs01</td><td class="ref">Standard_RAGZRS</td></tr>
+                </tbody>
+              </table>
+            </div>
+<pre class="code" tabindex="0"><code>az login
+az group create -n rg-punekart -l centralindia
+
+az storage account create -n stpunekartlrs01  -g rg-punekart -l centralindia --sku Standard_LRS
+az storage account create -n stpunekartzrs01  -g rg-punekart -l centralindia --sku Standard_ZRS
+az storage account create -n stpunekartgrs01  -g rg-punekart -l centralindia --sku Standard_GRS
+az storage account create -n stpunekartgzrs01 -g rg-punekart -l centralindia --sku Standard_RAGZRS
+
+# Compare all four side by side
+az storage account list -g rg-punekart `
+  --query "[].{Name:name, SKU:sku.name, Primary:primaryLocation, Secondary:secondaryLocation}" -o table</code></pre>
+            <p><strong>Expected output:</strong></p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>SKU</th><th>Primary</th><th>Secondary</th></tr></thead>
+                <tbody>
+                  <tr><td class="ref">stpunekartlrs01</td><td class="ref">Standard_LRS</td><td class="reading">centralindia</td><td class="reading">(blank)</td></tr>
+                  <tr><td class="ref">stpunekartzrs01</td><td class="ref">Standard_ZRS</td><td class="reading">centralindia</td><td class="reading">(blank)</td></tr>
+                  <tr><td class="ref">stpunekartgrs01</td><td class="ref">Standard_GRS</td><td class="reading">centralindia</td><td class="reading">southindia</td></tr>
+                  <tr><td class="ref">stpunekartgzrs01</td><td class="ref">Standard_RAGZRS</td><td class="reading">centralindia</td><td class="reading">southindia</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Keep the resource group for the failover drill in the next section. When you are done:</p>
+<pre class="code" tabindex="0"><code># Clean up so you don't get billed
+az group delete -n rg-punekart --yes --no-wait</code></pre>
+          </section>
+
+          <section id="failover">
+            <div class="section-head"><h2>7 &middot; Failover Drill Workflow</h2></div>
+            <p>A geo copy in Chennai is only useful if someone at PuneKart knows how to switch to it, how long it takes and how much data it costs. The drill below rehearses that on the RA-GZRS test account from section 6, using a <strong>planned failover</strong>: Azure swaps Pune and Chennai while both are healthy, so nothing is lost and you can swap back. The app never changes its URL: <code>stpunekartgzrs01.blob.core.windows.net</code> simply starts pointing at Chennai.</p>
+            <div class="flow animate">
+              <div class="step"><b>1 Prepare</b><br>Test account, a container, one timestamped file</div><span class="arrow">&rarr;</span>
+              <div class="step"><b>2 Check sync</b><br>Status and Last Sync Time</div><span class="arrow">&rarr;</span>
+              <div class="step"><b>3 Read Chennai</b><br>The file on the secondary endpoint</div><span class="arrow">&rarr;</span>
+              <div class="step"><b>4 Fail over</b><br>Planned: Chennai becomes primary</div><span class="arrow">&rarr;</span>
+              <div class="step"><b>5 Verify</b><br>Read the old file, write a new one</div><span class="arrow">&rarr;</span>
+              <div class="step"><b>6 Fail back</b><br>Planned again: Pune is primary</div><span class="arrow">&rarr;</span>
+              <div class="step"><b>7 Debrief</b><br>Time and data loss against targets</div>
+            </div>
+
+            <h3 class="sub-h" id="drill-steps">The drill, step by step</h3>
+<pre class="code" tabindex="0"><code># 1 Prepare: a key for the lab account, a container and one timestamped file
+$key = az storage account keys list -n stpunekartgzrs01 -g rg-punekart --query "[0].value" -o tsv
+az storage container create -n drill --account-name stpunekartgzrs01 --account-key $key
+"PuneKart drill $(Get-Date -Format o)" | Out-File drill.txt
+az storage blob upload -f drill.txt -c drill -n before-failover.txt `
+  --account-name stpunekartgzrs01 --account-key $key
+
+# 2 Check replication: status should be Live, canFailover true
+az storage account show -n stpunekartgzrs01 -g rg-punekart --expand geoReplicationStats `
+  --query "{status:geoReplicationStats.status, lastSync:geoReplicationStats.lastSyncTime, canFailover:geoReplicationStats.canFailover}" -o table
+
+# 3 Read the Chennai copy (RA-GZRS only): the read-only "-secondary" endpoint
+az storage blob list -c drill --account-key $key `
+  --blob-endpoint https://stpunekartgzrs01-secondary.blob.core.windows.net -o table
+
+# 4 Planned failover: Chennai becomes primary, nothing is lost
+az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type Planned --yes
+az storage account show -n stpunekartgzrs01 -g rg-punekart `
+  --query "{Primary:primaryLocation, Secondary:secondaryLocation, Status:statusOfPrimary}" -o table
+
+# 5 Verify: the old file is there, a new write works
+az storage blob list -c drill --account-name stpunekartgzrs01 --account-key $key -o table
+az storage blob upload -f drill.txt -c drill -n after-failover.txt `
+  --account-name stpunekartgzrs01 --account-key $key
+
+# 6 Fail back: the same command again, Pune is primary
+az storage account failover -n stpunekartgzrs01 -g rg-punekart --failover-type Planned --yes</code></pre>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Step</th><th>What you should see</th><th>Pass if</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 Prepare</strong></td><td class="reading">Container <code>drill</code> and blob <code>before-failover.txt</code> in Pune; note the upload time</td><td class="reading">The upload succeeds</td></tr>
+                  <tr><td><strong>2 Check sync</strong></td><td class="reading">Status <code>Live</code>, <code>canFailover</code> true, and a Last Sync Time a few minutes old</td><td class="reading">Last Sync Time is later than the upload time, so the file has reached Chennai</td></tr>
+                  <tr><td><strong>3 Read Chennai</strong></td><td class="reading"><code>before-failover.txt</code> listed from the secondary endpoint</td><td class="reading">The file is readable in Chennai while Pune is still primary</td></tr>
+                  <tr><td><strong>4 Fail over</strong></td><td class="reading">The command runs for a while; writes pause briefly while the roles swap. Then Primary <code>southindia</code>, Secondary <code>centralindia</code></td><td class="reading">Done within PuneKart&rsquo;s recovery time target (RTO); the time is written down</td></tr>
+                  <tr><td><strong>5 Verify</strong></td><td class="reading">Both files listed through the normal endpoint, now served from Chennai</td><td class="reading">No data lost; new writes work; the test app needed no config change</td></tr>
+                  <tr><td><strong>6 Fail back</strong></td><td class="reading">Primary <code>centralindia</code>, Secondary <code>southindia</code> again</td><td class="reading">Both files present; the account is back where it started</td></tr>
+                  <tr><td><strong>7 Debrief</strong></td><td class="reading">A short record: who ran it, start and end times, the Last Sync Time gap, what broke</td><td class="reading">Gaps get an owner and a date, and the next drill is booked</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">The account key keeps the lab short. In production, use Microsoft Entra sign-in (<code>--auth-mode login</code>) with a data role such as Storage Blob Data Contributor. To press the failover button itself, a person needs the <code>failover/action</code> permission, which the Storage Account Contributor role includes: decide in advance who holds it.</p>
+
+            <h3 class="sub-h" id="planned-vs-unplanned">Planned vs unplanned failover</h3>
+            <p>The drill uses a planned failover. A real loss of Pune needs the other kind, and it behaves very differently afterwards.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th></th><th>Planned failover (the drill)</th><th>Unplanned failover (the real thing)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>When</strong></td><td class="reading">Both regions healthy: drills, or moving away from Pune ahead of a known risk</td><td class="reading">Pune is down and Microsoft has not restored it</td></tr>
+                  <tr><td><strong>Command</strong></td><td class="ref">--failover-type Planned</td><td class="ref">az storage account failover -n &hellip; -g &hellip; --yes</td></tr>
+                  <tr><td><strong>Data lost</strong></td><td><span class="tag ok">None</span></td><td><span class="tag warn">Writes after the Last Sync Time</span></td></tr>
+                  <tr><td><strong>Afterwards</strong></td><td class="reading">Regions swapped; geo-redundancy stays on</td><td class="reading">The account becomes <strong>LRS in Chennai</strong>: one building, no geo copy. South India has no zones, so it cannot be zone-redundant there</td></tr>
+                  <tr><td><strong>Getting back to Pune</strong></td><td class="reading">Run the planned failover again</td><td class="reading">Change the account back to (RA-)GRS, wait for the full copy to Pune to finish, fail over to Pune, then convert to (RA-)GZRS again</td></tr>
+                  <tr><td><strong>Time</strong></td><td class="reading">Typically about an hour</td><td class="reading">Typically about an hour to fail over; the full copy back to Pune can take far longer</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><p>&#9656; Never drill an <strong>unplanned</strong> failover on production data: it throws away whatever Chennai has not received and leaves the account without a geo copy until you rebuild it. Rehearse it only on a throwaway account. Microsoft can also fail over a whole region itself, but only in a major disaster and on its own timing, so PuneKart&rsquo;s plan assumes it will press the button itself.</p></div>
+            <p>A drill turns two numbers from guesses into facts: how long PuneKart is down (its RTO, from step 4) and how much it would lose (its RPO, the Last Sync Time gap from step 2). Recorded each quarter, they are the evidence an <a href="/iso-27001-2022">ISO 27001</a> auditor asks for under ICT readiness for business continuity (A.5.30) and redundancy of information processing facilities (A.8.14), and they belong in the resilience <a href="/cybersecurity-kris#pairs">key risk indicators</a> a board sees. The backup half, A.8.13, needs its own drill: <a href="/ciso-cybersecurity-strategy#resilience">a restore, tested end to end</a>, because no failover brings back a deleted file.</p>
+          </section>
+
+          <section id="bottom-line">
+            <div class="section-head"><h2>Bottom line</h2></div>
+            <ul class="takeaways">
+              <li><strong>Three copies always, six with geo</strong>: LRS keeps them in one building, ZRS across three zones, GRS and GZRS add three more in Chennai.</li>
+              <li><strong>Zones beat buildings, regions beat zones</strong>: ZRS survives a flooded building without anyone noticing; only GRS or GZRS survive losing all of Pune.</li>
+              <li><strong>Geo copies lag</strong>: the Chennai copy is minutes behind, so a real regional failover loses the writes after the Last Sync Time.</li>
+              <li><strong>Mix options by data</strong>: LRS for what can be rebuilt, ZRS for what must stay up, GRS for backups, RA-GZRS for orders and payments.</li>
+              <li><strong>Redundancy is not a backup</strong>: deletes and ransomware reach every copy. This is <a href="/12-pillars-of-cyber-defense">defence in depth</a> for data: soft delete, versioning and Azure Backup sit on top.</li>
+              <li><strong>Drill before you need it</strong>: a planned failover to Chennai and back costs nothing in data and shows the real RTO and RPO.</li>
+            </ul>
+            <p class="method"><strong>Sources &amp; method.</strong> PuneKart is fictional. Durability figures, the synchronous and asynchronous copying, the typical geo lag, the secondary endpoint, Last Sync Time and the behaviour of planned and unplanned failover follow Microsoft Learn: <strong>&ldquo;Azure Storage redundancy&rdquo;</strong>, <strong>&ldquo;Azure storage disaster recovery planning and failover&rdquo;</strong>, <strong>&ldquo;How customer-managed (planned) failover works&rdquo;</strong> and <strong>&ldquo;Azure region pairs and nonpaired regions&rdquo;</strong> (Central India paired with South India). The localisation rule is the Reserve Bank of India&rsquo;s <strong>&ldquo;Storage of Payment System Data&rdquo;</strong> directive (April 2018). Relative costs are indicative; check the Azure pricing page for your region, tier and volume. CLI flags as in current Azure CLI 2.x; check <code>az storage account failover --help</code> on your version.</p>
+          </section>
+
+          <!--RELATED-->
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related pages</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/12-pillars-of-cyber-defense"><span class="rc-title">12 Pillars of Cyber Defense</span><span class="rc-desc">Cybersecurity isn't one control — it's 12 interlocking pillars, from authentication and encryption to container, API and third-party security. Each mapped to what it protects, how to build it, and the framework capability and tool category behind it.</span></a>
+              <a class="related-card" href="/ciso-cybersecurity-strategy"><span class="rc-title">CISO Playbook</span><span class="rc-desc">How a CISO builds a cybersecurity strategy: 9 steps from business objectives to continuous audit, sequenced into a 30-day, 90-day and 12-month roadmap, the 7 layers it must cover, a five-verb resilience spine (know, control, build, contain, recover) and the India-specific obligations (CERT-In 6-hour reporting, 180-day logs).</span></a>
+              <a class="related-card" href="/data-center-traffic-flow"><span class="rc-title">Data Center Traffic Flow, Illustrated</span><span class="rc-desc">Follow a request through an enterprise data center: edge routers, firewalls, the core firewall, a Cisco ACI spine-and-leaf fabric and segmented server zones. An animated, step-by-step walkthrough of three journeys.</span></a>
+            </div>
+          </section>
+          <p class="copyright">&copy; 2026 Manzill Surolia. All rights reserved.</p>
+          <!--/RELATED-->
+
+          <p class="back-home">&larr; Back to <a href="/">Cyber security</a></p>
+        </article>
+        <!--ALLPAGES-->
+        <nav class="page-nav" aria-label="All pages">
+          <details>
+          <summary>All pages <span class="pn-count">(42)</span></summary>
+          <div class="pn-body">
+            <div class="pn-sec">
+              <p class="pn-group">Frameworks &amp; GRC</p>
+              <ul>
+                <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Regulations</p>
+              <ul>
+                <li><a href="/iso-27001-2022" title="What it is, its 123 controls, and what changed since 2013">ISO 27001:2022 Controls, Audited</a></li>
+                <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+                <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Risk assessment</p>
+              <ul>
+                <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
+                <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
+                <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Security operations</p>
+              <ul>
+                <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Networks &amp; identity</p>
+              <ul>
+                <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                <li><a href="/data-center-traffic-flow" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</a></li>
+                <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Cloud</p>
+              <ul>
+                <li aria-current="page" title="LRS, ZRS, GRS, GZRS in Pune, and a failover drill">Azure Storage Redundancy, Drilled</li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">AI</p>
+              <ul>
+                <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
+                <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Law &amp; India</p>
+              <ul>
+                <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Careers &amp; skills</p>
+              <ul>
+                <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">About</p>
+              <ul>
+                <li><a href="/manzill-surolia" title="Cyber security &amp; GRC &mdash; profile and all writing">Manzill Surolia</a></li>
+              </ul>
+            </div>
+          </div>
+          </details>
+          <script>(function(){function go(){function ctr(b){var c=b&&b.querySelector('li[aria-current="page"]');if(c)b.scrollTop=Math.max(0,c.offsetTop-(c.offsetParent===b?0:b.offsetTop)-(b.clientHeight-c.offsetHeight)/2);}var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;if(d.open)ctr(d);};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){t.addEventListener('toggle',function(){if(t.open)ctr(t.querySelector('.tn-panel'));});document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=mq.matches?120:bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),top:Math.max(0,act.offsetTop-(bar.clientHeight-act.offsetHeight)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+        </nav>
+        <!--/ALLPAGES-->
+      </div>
+    </main>
+
+    <script>
+    (function () {
+      var els = document.querySelectorAll('.animate');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+    </script>
+    <script>
+    (function () {
+      var m = document.getElementById('copymap');
+      if (!m) return;
+      var D = {
+        LRS: [[3, 0, 0, 0], 'All <b>3 copies in one Pune building</b>. Lose that building and the data is offline or gone.'],
+        ZRS: [[1, 1, 1, 0], '<b>One copy in each of the 3 Pune zones</b>. A flooded building is shrugged off; a Pune-wide outage is not.'],
+        GRS: [[3, 0, 0, 3], '<b>3 copies in one Pune building, 3 more in Chennai</b>. Survives losing Pune, after a manual failover.'],
+        GZRS: [[1, 1, 1, 3], '<b>One copy per Pune zone, 3 more in Chennai</b>. Zone loss is automatic; losing all of Pune needs a failover.']
+      };
+      var btns = m.querySelectorAll('[data-sku]'), sites = m.querySelectorAll('.cm-site'), map = m.querySelector('.cm-map'), cap = document.getElementById('cm-cap');
+      function show(k) {
+        var n = D[k][0];
+        [].forEach.call(btns, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sku') === k)); });
+        [].forEach.call(sites, function (s, i) {
+          var dots = s.querySelector('.cm-dots'), h = '';
+          for (var j = 0; j < n[i]; j++) h += '<span class="cm-dot" style="animation-delay:' + (j * 0.08) + 's"></span>';
+          dots.innerHTML = h;
+          s.classList.toggle('has', n[i] > 0);
+          s.setAttribute('aria-label', s.querySelector('.cm-label').textContent + ': ' + n[i] + (n[i] === 1 ? ' copy' : ' copies'));
+        });
+        map.classList.toggle('nogeo', n[3] === 0);
+        cap.innerHTML = '<b>' + k + ':</b> ' + D[k][1];
+      }
+      [].forEach.call(btns, function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-sku')); }); });
+      show('LRS');
+    })();
+    </script>
+</body>
+</html>

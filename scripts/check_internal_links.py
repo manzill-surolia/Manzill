@@ -86,6 +86,9 @@ TOPICS: list[tuple[str, str]] = [
     (r"\bOSI\b", "osi-model-attacks"),
     (r"\bVPNs?\b", "osi-model-attacks#vpn"),
     (r"(?i:\bdata cent(?:er|re)s?\b)|\bDMZ\b", "data-center-traffic-flow"),
+    # Cloud
+    (r"\bLRS\b|\bZRS\b|\bGZRS\b|\bRA-GZRS\b|\bRA-GRS\b|(?i:\bstorage redundancy\b)|\bAzure Storage\b",
+     "azure-storage-redundancy"),
     (r"\bSAML\b|\bOAuth\b|\bOIDC\b|OpenID Connect|\bSSO\b|(?i:single sign-on)", "saml-oauth-ssh"),
     # AI
     (r"(?i:\bshadow AI\b)", "shadow-ai#places"),

@@ -175,10 +175,11 @@ def broken_links(slug: str, html: str, cache: dict) -> list[str]:
     return problems
 
 
-# The only links allowed to leave *.manzill.com: the owner's own profiles (owner's choice,
-# Dec 2026). Matched as URL prefixes.
+# The only links allowed to leave *.manzill.com: the owner's own profiles and own GitHub
+# Pages sites, e.g. the Matching Controls link in the top bar (owner's choice, Dec 2026).
+# Matched as URL prefixes.
 OWN_PROFILES = ("https://in.linkedin.com/in/manzill", "https://www.linkedin.com/in/manzill",
-                "https://github.com/manzill-surolia")
+                "https://github.com/manzill-surolia", "https://manzill-surolia.github.io/")
 EXTERNAL_RE = re.compile(r'<a\b[^>]*\bhref="((?:https?:)?//([^/"?#]+)[^"]*)"', re.IGNORECASE)
 
 

@@ -66,6 +66,9 @@ redirect stubs; work on /breaking happens in the News repo.
   `scripts/build_article_links.py`, between anchors: `<!--TOPBAR-->` (one row above the `<h1>`:
   on phones and tablets a "☰ All pages" drop-down menu, then "Cyber security analysis" linking to the
   homepage, then LinkedIn, GitHub, "About Manzill Surolia" and "Sitemap" (`/sitemap`); no date.
+  On desktop (`WIDE_MQ`) the row ends, at the far right above the "On this page" column, with an
+  animated pill linking to the owner's **Matching Controls** tool (`SHOWCASE_URL`,
+  manzill-surolia.github.io/Matching-Controls, new tab); it is hidden below that.
   **Under 768px only the menu and "Cyber security analysis" show** — the owner wants the phone
   header one thin row, and the full row needs about 740px. **No links to the owner's AI sites**:
   the owner had them removed from the top bar, so `AI_SITES` is listed on `/sitemap` only),
@@ -128,8 +131,8 @@ redirect stubs; work on /breaking happens in the News repo.
     in** from other articles' text (`/manzill-surolia` is exempt; the homepage needs links in only).
   - **No outbound links** (owner's rule, Dec 2026: no ranking value leaves the site). An
     `<a href>` may point only at `manzill.com` / `*.manzill.com` (news., property., ai.,
-    advocate. …) or at the owner's own LinkedIn/GitHub profiles (`OWN_PROFILES` in
-    `check_internal_links.py`: the top bar and `/manzill-surolia`). Cite every outside source —
+    advocate. …) or at the owner's own LinkedIn/GitHub profiles and own `manzill-surolia.github.io` sites
+    (`OWN_PROFILES` in `check_internal_links.py`: the top bar and `/manzill-surolia`). Cite every outside source —
     videos, papers, articles, vendors — **by title as plain text** (`<strong>“Title”</strong> by
     Author`), never linked. The check fails on any other external link in any `.html` file.
   - **Section ids are link targets.** Never rename a `<section id>` or a linked `<h3 id>` without
@@ -244,6 +247,8 @@ Compliance). Follow them on any new page or site, and don't undo them.
     `/how-llms-work-continued` were unlinked). Own LinkedIn/GitHub links stay.
   - Dec 2026: a "Cloud" nav group (after "Networks &amp; identity") holds cloud articles, starting
     with `/azure-storage-redundancy` (LRS/ZRS/GRS/GZRS on Azure Central India, plus a failover drill).
+  - Dec 2026: desktop top bar showcases Matching Controls (manzill-surolia.github.io/Matching-Controls)
+    as an animated pill at the top right, above "On this page"; desktop only.
 
 ## Conventions & other gotchas
 

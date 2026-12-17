@@ -73,7 +73,7 @@ redirect stubs; work on /breaking happens in the News repo.
   header one thin row, and the full row needs about 740px. **No links to the owner's AI sites**:
   the owner had them removed from the top bar, so `AI_SITES` is listed on `/sitemap` only),
   `<!--ALLPAGES-->` (the "All pages" **navigation**, grouped by topic per `NAV_GROUPS`, always
-  placed right after `</article>` inside `.layout`, shown only on wide screens as a sticky 300px
+  placed right after `</article>` inside `.layout`, shown only on wide screens as a sticky 330px
   **left-hand column** (CSS `order: -1`); it also carries the shared script: scroll-spy that highlights the section
   tab being read, a fade-in for `.section-head` sub-headers, skipped under reduced motion, and
   **auto-centring of the list**: on load the column (and the phone ☰ menu when opened) scrolls
@@ -82,9 +82,9 @@ redirect stubs; work on /breaking happens in the News repo.
   the list used to load with its entry out of view).
   **Desktop is three columns: "All pages" | article | "On this page".** The right column is each
   page's own section tabs (`nav.tabs`, hand-written between the hero and `.layout`): on wide
-  screens the shared CSS makes `main` a grid (the rest + 230px, `max-width: 1400px`), puts the tabs
+  screens the shared CSS makes `main` a grid (the rest + 253px, `max-width: 1525px`), puts the tabs
   and `.layout` side by side in its second row and restyles the tabs as a sticky vertical card, so
-  the markup never moves and the article stays a compact 718px. The owner first had the tabs on
+  the markup never moves and the article stays a compact 790px. The owner first had the tabs on
   the left and swapped the two panels (Dec 2026): the short tab list left that column mostly
   blank, so the long "All pages" list goes on the left. The owner also tried the article at full
   width (tabs as a bar on top, Dec 2026) and did not
@@ -250,6 +250,8 @@ Compliance). Follow them on any new page or site, and don't undo them.
   - Dec 2026: desktop top bar showcases Matching Controls (manzill-surolia.github.io/Matching-Controls)
     as an animated, borderless link ending where the article column ends (owner moved it there from
     above "On this page"); desktop only; same tab, always. compliance.manzill.com carries the same link.
+  - Dec 2026: the three desktop columns were widened 10% ("All pages" 330px | article 790px |
+    "On this page" 253px, `main` max-width 1525px); the article column stays compact.
 
 ## Conventions & other gotchas
 

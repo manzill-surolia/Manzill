@@ -248,15 +248,15 @@ a.inline-link:hover { text-decoration: underline; }
 .topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .topbar .top-socials [aria-current] { color: var(--text); }
-.topbar .top-showcase { display: none; align-items: center; gap: 8px; padding: 5px 14px 5px 11px; border: 2px solid transparent; border-radius: 999px; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--brand), var(--accent), #8b5cf6, var(--brand)) border-box; background-size: 100% 100%, 300% 100%; animation: sc-flow 4s linear infinite; font-size: .84rem; font-weight: 600; color: var(--muted); white-space: nowrap; box-shadow: 0 2px 10px rgba(18,165,184,.18); transition: transform .2s ease, box-shadow .2s ease; }
-.topbar .top-showcase:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(18,165,184,.32); }
-.topbar .top-showcase:hover .sc-name { text-decoration: underline; }
-.topbar .top-showcase .sc-name { color: var(--link); font-weight: 800; }
+.topbar .top-showcase { display: none; align-items: center; gap: 8px; font-size: .84rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: transform .2s ease; }
+.topbar .top-showcase:hover { text-decoration: none; transform: translateY(-1px); }
+.topbar .top-showcase:hover .sc-name { text-decoration: underline; text-decoration-color: var(--link); }
+.topbar .top-showcase .sc-name { font-weight: 800; color: var(--link); background: linear-gradient(90deg, var(--brand), var(--accent), #8b5cf6, var(--brand)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sc-flow 4s linear infinite; }
 .topbar .top-showcase .sc-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--accent); animation: sc-pulse 1.8s ease-out infinite; }
 .topbar .top-showcase .sc-arrow { color: var(--link); font-weight: 800; }
-@keyframes sc-flow { to { background-position: 0 0, 300% 0; } }
+@keyframes sc-flow { to { background-position: 300% 0; } }
 @keyframes sc-pulse { 0% { box-shadow: 0 0 0 0 rgba(18,165,184,.55); } 80%, 100% { box-shadow: 0 0 0 7px rgba(18,165,184,0); } }
-@media (prefers-reduced-motion: reduce) { .topbar .top-showcase, .topbar .top-showcase .sc-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .topbar .top-showcase .sc-name, .topbar .top-showcase .sc-dot { animation: none; } }
 .top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
 .top-nav summary::-webkit-details-marker { display: none; }
 .top-nav summary::before { content: "\2630"; font-weight: 400; }
@@ -490,7 +490,7 @@ a.related-card:hover .rc-title { text-decoration: underline; }
               <a href="/manzill-surolia">About Manzill Surolia</a>
               <a href="/sitemap">Sitemap</a>
             </span>
-            <a class="top-showcase" href="https://manzill-surolia.github.io/Matching-Controls" target="_blank" rel="noopener" title="Map controls across 69 GRC frameworks by meaning, in your browser"><span class="sc-dot" aria-hidden="true"></span><span class="sc-name">Matching Controls</span> compare 69 frameworks <span class="sc-arrow" aria-hidden="true">↗</span></a>
+            <a class="top-showcase" href="https://manzill-surolia.github.io/Matching-Controls" title="Map controls across 69 GRC frameworks by meaning, in your browser"><span class="sc-dot" aria-hidden="true"></span><span class="sc-name">Matching Controls</span> compare 69 frameworks <span class="sc-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
         <!--/TOPBAR-->

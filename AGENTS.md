@@ -67,8 +67,8 @@ redirect stubs; work on /breaking happens in the News repo.
   on phones and tablets a "☰ All pages" drop-down menu, then "Cyber security analysis" linking to the
   homepage, then LinkedIn, GitHub, "About Manzill Surolia" and "Sitemap" (`/sitemap`); no date.
   On desktop (`WIDE_MQ`) the row ends, at the far right above the "On this page" column, with an
-  animated pill linking to the owner's **Matching Controls** tool (`SHOWCASE_URL`,
-  manzill-surolia.github.io/Matching-Controls, new tab); it is hidden below that.
+  animated, borderless link to the owner's **Matching Controls** tool (`SHOWCASE_URL`,
+  manzill-surolia.github.io/Matching-Controls, same tab, always); it is hidden below that.
   **Under 768px only the menu and "Cyber security analysis" show** — the owner wants the phone
   header one thin row, and the full row needs about 740px. **No links to the owner's AI sites**:
   the owner had them removed from the top bar, so `AI_SITES` is listed on `/sitemap` only),
@@ -248,7 +248,8 @@ Compliance). Follow them on any new page or site, and don't undo them.
   - Dec 2026: a "Cloud" nav group (after "Networks &amp; identity") holds cloud articles, starting
     with `/azure-storage-redundancy` (LRS/ZRS/GRS/GZRS on Azure Central India, plus a failover drill).
   - Dec 2026: desktop top bar showcases Matching Controls (manzill-surolia.github.io/Matching-Controls)
-    as an animated pill at the top right, above "On this page"; desktop only.
+    as an animated, borderless link at the top right, above "On this page"; desktop only; same tab,
+    always. compliance.manzill.com carries the same link.
 
 ## Conventions & other gotchas
 

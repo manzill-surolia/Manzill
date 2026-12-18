@@ -29,7 +29,7 @@ redirect stubs; work on /breaking happens in the News repo.
 | `breaking/` | `/breaking` | **Redirect stubs only** (Dec 2026): /breaking moved to `news.manzill.com/breaking` (News repo). The live page, `archive/` and every dated `2026/MM/DD/` page are ~1 KB stubs (noindex + canonical + meta refresh + `location.replace`, keeping `?query#hash`) to the same path there; `rss.xml` is a one-item feed pointing at the new feed. Don't add pages here. |
 | `scripts/` | — | `build_sitemap.py` (the sitemap generator), `build_article_links.py` (the shared top bar, "All pages" sidebar and "Related pages" cards on the cyber-security pages), `check_internal_links.py` (the links between articles: checks every internal link and `#section`, the per-article floors, and lists topic mentions not yet linked), `build_og_images.py` + `og/card.html` (the per-article link-preview card generator), `regulation_stats.py` (the numbers for a Regulations-series article, read from a checkout of the Compliance data repo), `tests/` (unit tests for `build_sitemap.py`), and `requirements.txt` (stdlib only; just `tzdata`). |
 | `.github/workflows/` | — | `sitemap.yml` (also checks pull requests: sitemap tests + determinism), `links.yml`. |
-| `sitemap/` | `/sitemap` | The HTML sitemap: every page's title, linked, with its one-line description and last-updated date, grouped like the nav, then the AI sites. **Generated** by `build_sitemap.py` (CI keeps it current); never edit by hand. Linked from every page's top bar; it has **no top bar of its own** (the owner had it removed, Dec 2026: the page is itself the list of pages). |
+| `sitemap/` | `/sitemap` | The HTML sitemap: every page's title, linked, with its one-line description and last-updated date, grouped like the nav (nothing else: no Jaipur pages, no AI sites). **Generated** by `build_sitemap.py` (CI keeps it current); never edit by hand. Linked from every page's top bar; it has **no top bar of its own** (the owner had it removed, Dec 2026: the page is itself the list of pages). |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `icon.png`, `manzill-og.png` | — | Domain, crawler rules, sitemap (auto-generated), assets. |
 
 ## How it builds & deploys
@@ -46,9 +46,9 @@ redirect stubs; work on /breaking happens in the News repo.
     the root `sitemap.xml`; per-route `changefreq`/`priority` come from the `META` dict, `lastmod`
     from each page's last git commit date. The same run writes the HTML sitemap
     `sitemap/index.html` (`/sitemap`, `render_sitemap_html`): pages in `PAGES` grouped by
-    `NAV_GROUPS`, any other live page under "More pages" (its `<title>` and meta description;
-    the Jaipur landing pages in `EXTERNAL_HREFS` link to news.manzill.com / property.manzill.com
-    instead, with no date), then `AI_SITES` (ai. and advocate.manzill.com); it reuses the shared CSS and page zoom from `build_article_links.py`, but not the top bar. **Run it from a
+    `NAV_GROUPS` and nothing else (live pages outside the nav, e.g. the Jaipur landing pages,
+    stay in `sitemap.xml` only; the owner had the "More pages" and "AI sites" cards removed,
+    Dec 2026); it reuses the shared CSS and page zoom from `build_article_links.py`, but not the top bar. **Run it from a
     full clone** — a shallow checkout makes every `lastmod` collapse to the clone date, which is why
     the workflow uses `fetch-depth: 0`. In a PR that changes it, commit the pages first, then run it
     and commit again until a rerun on a clean tree changes nothing.
@@ -71,7 +71,7 @@ redirect stubs; work on /breaking happens in the News repo.
   manzill-surolia.github.io/Matching-Controls, same tab, always); it is hidden below that.
   **Under 768px only the menu and "Cyber security analysis" show** — the owner wants the phone
   header one thin row, and the full row needs about 740px. **No links to the owner's AI sites**:
-  the owner had them removed from the top bar, so `AI_SITES` is listed on `/sitemap` only),
+  the owner had them removed from the top bar, and from `/sitemap` too),
   `<!--ALLPAGES-->` (the "All pages" **navigation**, grouped by topic per `NAV_GROUPS`, always
   placed right after `</article>` inside `.layout`, shown only on wide screens as a sticky 330px
   **left-hand column** (CSS `order: -1`); it also carries the shared script: scroll-spy that highlights the section
@@ -243,6 +243,8 @@ Compliance). Follow them on any new page or site, and don't undo them.
   - Dec 2026: `/sitemap` has no top bar; its "More pages" Jaipur entries link to
     news.manzill.com and property.manzill.com (no date), and "AI sites" lists only ai. and
     advocate.manzill.com (the news entry duplicated Jaipur News).
+  - Dec 2026 (later): `/sitemap` lists only the nav groups; its "More pages" (Jaipur News,
+    Jaipur Properties) and "AI sites" cards were removed. `sitemap.xml` is unchanged.
   - Dec 2026: no outbound links; outside sources are cited by title, unlinked (YouTube links on
     `/how-llms-work-continued` were unlinked). Own LinkedIn/GitHub links stay.
   - Dec 2026: a "Cloud" nav group (after "Networks &amp; identity") holds cloud articles, starting

@@ -13,8 +13,9 @@ deterministic, so re-running with no page changes leaves sitemap.xml untouched.
 The same run writes sitemap/index.html, the sitemap for readers (and a crawl path for
 search engines): every discovered page's title, linked, with its one-line description
 and the date it was last updated, grouped like the "All pages" navigation (NAV_GROUPS in
-build_article_links.py); pages outside PAGES under "More pages"; then the owner's AI
-sites (AI_SITES). It is written first, so its own <lastmod> is today when it changed.
+build_article_links.py). Pages outside the navigation (the Jaipur landing pages) and the
+owner's other sites are not listed on it (owner's request, Dec 2026); they stay in
+sitemap.xml. It is written first, so its own <lastmod> is today when it changed.
 
 Runs from GitHub Actions (.github/workflows/sitemap.yml) on any push that adds or
 changes a page; also runnable locally:
@@ -66,11 +67,6 @@ REDIRECT_SLUGS = {"cybersecurity-certifications", "security-tooling-landscape", 
 # better off saying so itself (see NOINDEX_RE below), which keeps the page and
 # the sitemap from ever disagreeing.
 UNLISTED_SLUGS: set[str] = set()
-
-# On /sitemap (the HTML page only, not sitemap.xml), these landing pages are listed under
-# their own title and description but link to the live site they introduce, with no date.
-EXTERNAL_HREFS = {"jaipur-news": "https://news.manzill.com/",
-                  "jaipur-properties": "https://property.manzill.com/"}
 
 # A page that declares `robots: noindex` is skipped automatically. Advertising a
 # noindex page in the sitemap tells crawlers two contradictory things, and
@@ -218,23 +214,6 @@ def render_sitemap(root: Path, now: datetime) -> str:
 # --------------------------------------------------------------------------- #
 # The HTML sitemap (/sitemap)
 # --------------------------------------------------------------------------- #
-TITLE_RE = re.compile(r"<title>\s*(.*?)\s*</title>", re.IGNORECASE | re.DOTALL)
-# "Jaipur News — Latest … | Manzill" -> "Jaipur News — Latest …"
-TITLE_SUFFIX_RE = re.compile(r"\s*\|\s*Manzill[^|]*$")
-
-
-DESC_RE = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"', re.IGNORECASE)
-
-
-def page_title_desc(root: Path, slug: str) -> tuple[str, str]:
-    """A page outside PAGES is listed under its <title> (minus the site-name suffix)
-    and its meta description."""
-    text = (root / slug / "index.html").read_text(encoding="utf-8", errors="replace")
-    m, d = TITLE_RE.search(text), DESC_RE.search(text)
-    title = re.sub(r"\s+", " ", TITLE_SUFFIX_RE.sub("", m.group(1)) if m else "").strip()
-    return title or "/" + slug, d.group(1).strip() if d else ""
-
-
 def nice_date(iso: str) -> str:
     d = date.fromisoformat(iso)
     return f"{d.day} {d.strftime('%b %Y')}"
@@ -254,7 +233,7 @@ def _group(gid: str, name: str, entries: list[str]) -> str:
 
 
 def render_sitemap_html(root: Path, now: datetime) -> str:
-    """sitemap/index.html: every discovered page (but itself) and the AI sites."""
+    """sitemap/index.html: every discovered page in the navigation (NAV_GROUPS)."""
     today = now.astimezone(IST).strftime("%Y-%m-%d")
     found = set(discover_slugs(root)) - {HTML_SLUG}
 
@@ -272,18 +251,9 @@ def render_sitemap_html(root: Path, now: datetime) -> str:
         if entries:
             gid = "g-" + re.sub(r"[^a-z0-9]+", "-", html.unescape(name).lower()).strip("-")
             groups.append(_group(gid, name, entries))
-    more = sorted(found - listed)
-    if more:
-        groups.append(_group("g-more", "More pages", [
-            _entry(EXTERNAL_HREFS[slug], *page_title_desc(root, slug)) if slug in EXTERNAL_HREFS
-            else _entry(bal.href(slug), *page_title_desc(root, slug), lastmod(slug)) for slug in more]))
-    groups.append(_group("g-ai-sites", "AI sites", [
-        _entry(url, f"{name} &mdash; {domain}", desc) for url, name, domain, desc in bal.AI_SITES]))
-
-    count = len(found)
+    count = len(listed)
     desc = (f"Every page on www.manzill.com ({count}), grouped by topic with the date each was "
-            "last updated: cyber security, GRC and AI analyses by Manzill Surolia, plus the AI "
-            "sites for cyber security and advocates.")
+            "last updated: cyber security, GRC and AI analyses by Manzill Surolia.")
     url = url_for(HTML_SLUG)
     return SITEMAP_HTML.format(
         desc=desc, url=url, site=SITE, count=count, page_scale=bal.PAGE_SCALE, css=bal.CSS,

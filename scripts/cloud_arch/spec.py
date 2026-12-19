@@ -138,6 +138,9 @@ SPEC = {
 "gcp": dict(
   pe={"db.0", "db.5", "storage.0", "sec.2"},
   pe_word="private access",
+  short={   # phone-only box headers (the zone tags under Instance groups still show the zones)
+    "GKE &amp; VM subnet &middot; zones a, b, c": "GKE &amp; VM subnet",
+  },
   rows=[
     [ACTORS],
     [G("On site &middot; depots", ["iot.5"], kind="outside", w=1),

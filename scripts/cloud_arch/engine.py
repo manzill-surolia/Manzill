@@ -14,6 +14,17 @@ CELL = 4                          # routing grid cell
 HDR = {"endpoints": 20, "outside": 22, "global": 22, "band": 22, "dr": 22, "subnet": 20, "plain": 18, "vnet": 24, "hub": 24, "region": 26}
 PAD = {"endpoints": 8, "outside": 10, "global": 10, "band": 10, "dr": 10, "subnet": 8, "plain": 6, "vnet": 10, "hub": 10, "region": 12}
 ROWGAP = 16
+HCW, HLH = 6.3, 13                # phone box headers: ~width of a bold 11px character, extra line height
+
+# desktop (wide) and phone (narrow) node metrics: NW, IC, LH, GAPX, GAPY, ROWGAP
+METRICS = {False: (104, 36, 12, 12, 26, 16), True: (80, 28, 11, 6, 20, 12)}
+
+
+def set_metrics(narrow):
+    """Switch the module's node metrics to the desktop or the (more compact) phone set."""
+    global NW, IC, LH, NH, GAPX, GAPY, ROWGAP
+    NW, IC, LH, GAPX, GAPY, ROWGAP = METRICS[narrow]
+    NH = IC + 6 + 2 * LH + 2
 
 
 def esc(s):
@@ -62,7 +73,7 @@ class Layout:
         return cy - y - ROWGAP
 
     def row(self, row, x, y, w, depth):
-        stack = self.narrow and len(row) > 1
+        stack = False                    # side by side when the blocks fit, else stacked
         if not stack:
             ws = [b.get("w") or max(1, len(b.get("nodes", [])) or 4) for b in row]
             tot = sum(ws)
@@ -89,7 +100,16 @@ class Layout:
 
     def block(self, b, x, y, w, depth):
         k, p, hd = b["kind"], PAD[b["kind"]], HDR[b["kind"]]
-        rec = {"kind": k, "label": self.short.get(b["label"], b["label"]), "x": x, "y": y, "w": w, "h": 0, "depth": depth}
+        label = self.short.get(b["label"], b["label"])
+        lines = [label]
+        if self.narrow:                  # phones: a header too long for its box wraps onto a second line
+            avail = w - (24 if k in ("vnet", "hub") else 9) - (24 if k in ("subnet", "endpoints") else 8)
+            words = plain(label).split(" ")
+            if len(plain(label)) * HCW > avail and len(words) > 1:
+                best = min([i for i in range(1, len(words)) if words[i] != "\u00b7"] or [1], key=lambda i: max(len(" ".join(words[:i])), len(" ".join(words[i:]))))
+                lines = [esc(" ".join(words[:best])), esc(" ".join(words[best:]))]
+                hd += HLH
+        rec = {"kind": k, "label": label, "lines": lines, "hd": hd, "x": x, "y": y, "w": w, "h": 0, "depth": depth}
         self.boxes.append(rec)
         if b["t"] == "group":
             n = len(b["nodes"])
@@ -156,7 +176,7 @@ class Router:
                     if 0 <= gy < self.gh:
                         self.near[gy * self.gw + gx] = 1
         for b in L.boxes:                     # headers are text: keep lines off them
-            hdr = (b["x"] + 4, b["y"] + 2, min(b["w"] - 8, len(plain(b["label"])) * 6.4 + 30), HDR[b["kind"]] - 6)
+            hdr = (b["x"] + 4, b["y"] + 2, min(b["w"] - 8, max(len(plain(t)) for t in b["lines"]) * 6.4 + 30), b["hd"] - 6)
             b["hdr"] = hdr
             self.fill(hdr, 1)
             self.rects.append(hdr)
@@ -352,7 +372,8 @@ def render(slug, L, labels, info, icons, routes, cls, nsg_word="Network security
         if k == "subnet" and icons.get("_nsg"):
             o.append(f'<image href="{icons["_nsg"]}" x="{b["x"]+b["w"]-20:.1f}" y="{b["y"]+3:.1f}" width="14" height="14"><title>{esc(nsg_word)}</title></image>')
         if k != "plain":
-            o.append(f'<text class="zh" x="{tx:.1f}" y="{b["y"]+ (15 if k=="subnet" else 16):.1f}">{esc(plain(b["label"]))}</text>')
+            for i, t in enumerate(b["lines"]):
+                o.append(f'<text class="zh" x="{tx:.1f}" y="{b["y"] + (15 if k == "subnet" else 16) + i * HLH:.1f}">{esc(plain(t))}</text>')
         o.append("</g>")
     o.append("</g>")
     # every connection, drawn once with an arrowhead (both ends when it runs both ways)
@@ -376,7 +397,7 @@ def render(slug, L, labels, info, icons, routes, cls, nsg_word="Network security
         o.append(f'<title>{esc(I["full"])}{" &#8212; " + esc(plain(I["desc"])) if I["desc"] else ""}</title>')
         o.append(f'<rect class="nb" x="{cx-IC/2-4:.1f}" y="{n["y"]-4:.1f}" width="{IC+8}" height="{IC+8}" rx="8"/>')
         if nid in ACTOR_GLYPH:
-            o.append(f'<path class="ag" d="{ACTOR_GLYPH[nid]}" transform="translate({cx-18:.1f} {n["y"]:.1f})"/>')
+            o.append(f'<path class="ag" d="{ACTOR_GLYPH[nid]}" transform="translate({cx-IC/2:.1f} {n["y"]:.1f}) scale({IC/36:.3f})"/>')
         else:
             o.append(f'<image href="{icons[nid]}" x="{cx-IC/2:.1f}" y="{n["y"]:.1f}" width="{IC}" height="{IC}"/>')
         for i, line in enumerate(labels[nid]):
@@ -392,7 +413,8 @@ def render(slug, L, labels, info, icons, routes, cls, nsg_word="Network security
     return "".join(o)
 
 
-def wrap(text, width_px=NW - 4, px=6.6):
+def wrap(text, width_px=None, px=6.6):
+    width_px = width_px or NW - 4
     words, lines = text.split(" "), [""]
     for w in words:
         t = (lines[-1] + " " + w).strip()

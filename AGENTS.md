@@ -23,7 +23,7 @@ redirect stubs; work on /breaking happens in the News repo.
 | `choosing-a-security-framework/` | `/choosing-a-security-framework` | Article: "Choosing a Security Framework: 10 Frameworks, One Decision". |
 | `iso-27001-2022/` | `/iso-27001-2022` | Article: "ISO 27001:2022 Controls, Audited" — the first of the **Regulations series** (below): what ISO 27001 is, its 123 controls counted, and (section `#from-2013`) what changed from the 2013 edition. The separate "ISO 27001:2013 → 2022, Quantified" article was folded into that section on 25 Nov 2026 and deleted; `/iso-27001-2013-2022` is a 404 by the owner's choice. `iso-27001-2022-controls/` is a redirect stub to `/iso-27001-2022`. |
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
-| `azure/`, `aws/`, `gcp/` | `/azure`, `/aws`, `/gcp` | Cloud articles "Azure Architecture", "AWS Architecture", "Google Cloud Architecture" (Dec 2026): an animated service map (10 families, built in JS from the page's own `.al-cat` lists), an animated request flow (built from the page's `#flow-data` JSON, with a Diwali autoscale toggle), a who-runs-what grid and a three-cloud equivalents table. The three pages share the same CSS and script (`/* CLOUD-ARCH */`); change all three together. Without JavaScript the plain lists show. |
+| `azure/`, `aws/`, `gcp/` | `/azure`, `/aws`, `/gcp` | Cloud articles "Azure Architecture", "AWS Architecture", "Google Cloud Architecture" (Dec 2026): **one diagram with every service** (10 families as bands, Security and DevOps as side rails on desktop) and **nine flows moving through it at once** (four start from a customer action: website, app, assistant chat, phone call; five behind the scenes), built on load with no delay from the page's `#arch-data` JSON; then every service's one-liner, a who-runs-what grid and a three-cloud equivalents table. Every service must sit on at least one flow. The three pages share the same CSS and script (`/* CLOUD-ARCH */`, plus `/* CLOUD-ARCH-WIDE */` after the ARTICLE-LINKS block); change all three together. Without JavaScript the flow and service lists show. |
 | `<slug>/` (37 more folders, e.g. `grc-decoded/`, `ai-glossary/`, `dpdp-gdpr-iso-27701/`) | `/<slug>` | The other cyber-security and AI articles. The authoritative list, with titles, descriptions and nav groups, is `PAGES` / `NAV_GROUPS` in `scripts/build_article_links.py`. |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
@@ -258,6 +258,11 @@ Compliance). Follow them on any new page or site, and don't undo them.
   - Dec 2026: `/azure`, `/aws` and `/gcp` ("Azure / AWS / Google Cloud Architecture") join the "Cloud" nav
     group: animated service map, animated request flow on a fictional Jaipur store (RangKart) in Indian
     regions, who-runs-what grid, and a table of the same job's name on all three clouds.
+  - Dec 2026 (later): on `/azure`, `/aws`, `/gcp` the map and the single order flow were replaced by one
+    diagram showing every service at once with nine flows moving through it (flows start from what the
+    customer does; the diagram appears with no wait). These three pages only drop the "On this page"
+    column on desktop (`body.wide-article`) so figures get ~1,070px; paragraphs stay 790px wide. An
+    owner-requested exception to the compact-column rule; other pages keep three columns.
 
 ## Conventions & other gotchas
 

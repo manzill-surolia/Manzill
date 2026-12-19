@@ -89,6 +89,9 @@ TOPICS: list[tuple[str, str]] = [
     # Cloud
     (r"\bLRS\b|\bZRS\b|\bGZRS\b|\bRA-GZRS\b|\bRA-GRS\b|(?i:\bstorage redundancy\b)|\bAzure Storage\b",
      "azure-storage-redundancy"),
+    (r"\bMicrosoft Azure\b|\bAzure\b(?! Storage)", "azure"),
+    (r"\bAWS\b|Amazon Web Services", "aws"),
+    (r"\bGoogle Cloud\b|\bGCP\b", "gcp"),
     (r"\bSAML\b|\bOAuth\b|\bOIDC\b|OpenID Connect|\bSSO\b|(?i:single sign-on)", "saml-oauth-ssh"),
     # AI
     (r"(?i:\bshadow AI\b)", "shadow-ai#places"),

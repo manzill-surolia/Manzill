@@ -523,6 +523,9 @@ a.related-card:hover .rc-title { text-decoration: underline; }
                   <p class="pn-group">Cloud</p>
                   <ul>
                     <li aria-current="page" title="LRS, ZRS, GRS, GZRS in Pune, and a failover drill">Azure Storage Redundancy, Drilled</li>
+                    <li><a href="/azure" title="60 services in 10 families, one order traced">Azure Architecture</a></li>
+                    <li><a href="/aws" title="60 services in 10 families, one order traced">AWS Architecture</a></li>
+                    <li><a href="/gcp" title="55 services in 10 families, one order traced">Google Cloud Architecture</a></li>
                   </ul>
                 </div>
                 <div class="pn-sec">
@@ -747,7 +750,7 @@ az group delete -n rg-punekart --yes --no-wait</code></pre>
 
           <section id="failover">
             <div class="section-head"><h2>7. Failover drill workflow</h2></div>
-            <p>A geo copy in Chennai is only useful if someone at PuneKart knows how to switch to it, how long it takes and how much data it costs. The drill below rehearses that on the RA-GZRS test account from section 6, using a <strong>planned failover</strong>: Azure swaps Pune and Chennai while both are healthy, so nothing is lost and you can swap back. The app never changes its URL: <code>stpunekartgzrs01.blob.core.windows.net</code> simply starts pointing at Chennai.</p>
+            <p>A geo copy in Chennai is only useful if someone at PuneKart knows how to switch to it, how long it takes and how much data it costs. The drill below rehearses that on the RA-GZRS test account from section 6, using a <strong>planned failover</strong>: <a href="/azure">Azure</a> swaps Pune and Chennai while both are healthy, so nothing is lost and you can swap back. The app never changes its URL: <code>stpunekartgzrs01.blob.core.windows.net</code> simply starts pointing at Chennai.</p>
             <div class="fod" id="fod">
               <div class="fod-steps" id="fod-steps" role="group" aria-label="Drill steps"></div>
               <div class="fod-bar" aria-hidden="true"><span id="fod-prog"></span></div>
@@ -830,8 +833,8 @@ az group delete -n rg-punekart --yes --no-wait</code></pre>
           <section class="related" aria-labelledby="related-heading">
             <h2 id="related-heading">Related pages</h2>
             <div class="related-grid">
+              <a class="related-card" href="/azure"><span class="rc-title">Azure Architecture</span><span class="rc-desc">Microsoft Azure mapped in an animated diagram: 60 services in 10 families, one shopping order traced through Azure DNS, Front Door, Application Gateway, VM Scale Sets, Azure SQL and Blob Storage in Central India (Pune), and the AWS and Google Cloud name for each service.</span></a>
               <a class="related-card" href="/12-pillars-of-cyber-defense"><span class="rc-title">12 Pillars of Cyber Defense</span><span class="rc-desc">Cybersecurity isn't one control — it's 12 interlocking pillars, from authentication and encryption to container, API and third-party security. Each mapped to what it protects, how to build it, and the framework capability and tool category behind it.</span></a>
-              <a class="related-card" href="/ciso-cybersecurity-strategy"><span class="rc-title">CISO Playbook</span><span class="rc-desc">How a CISO builds a cybersecurity strategy: 9 steps from business objectives to continuous audit, sequenced into a 30-day, 90-day and 12-month roadmap, the 7 layers it must cover, a five-verb resilience spine (know, control, build, contain, recover) and the India-specific obligations (CERT-In 6-hour reporting, 180-day logs).</span></a>
               <a class="related-card" href="/data-center-traffic-flow"><span class="rc-title">Data Center Traffic Flow, Illustrated</span><span class="rc-desc">Follow a request through an enterprise data center: edge routers, firewalls, the core firewall, a Cisco ACI spine-and-leaf fabric and segmented server zones. An animated, step-by-step walkthrough of three journeys.</span></a>
             </div>
           </section>
@@ -843,7 +846,7 @@ az group delete -n rg-punekart --yes --no-wait</code></pre>
         <!--ALLPAGES-->
         <nav class="page-nav" aria-label="All pages">
           <details>
-          <summary>All pages <span class="pn-count">(42)</span></summary>
+          <summary>All pages <span class="pn-count">(45)</span></summary>
           <div class="pn-body">
             <div class="pn-sec">
               <p class="pn-group">Frameworks &amp; GRC</p>
@@ -900,6 +903,9 @@ az group delete -n rg-punekart --yes --no-wait</code></pre>
               <p class="pn-group">Cloud</p>
               <ul>
                 <li aria-current="page" title="LRS, ZRS, GRS, GZRS in Pune, and a failover drill">Azure Storage Redundancy, Drilled</li>
+                <li><a href="/azure" title="60 services in 10 families, one order traced">Azure Architecture</a></li>
+                <li><a href="/aws" title="60 services in 10 families, one order traced">AWS Architecture</a></li>
+                <li><a href="/gcp" title="55 services in 10 families, one order traced">Google Cloud Architecture</a></li>
               </ul>
             </div>
             <div class="pn-sec">

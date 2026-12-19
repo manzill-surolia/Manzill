@@ -5,6 +5,7 @@ from pathlib import Path
 
 from data import ATLAS, CATS
 import re
+import engine
 from engine import Layout, Router, render, wrap, plain
 from spec import SPEC
 from topo import TOPO
@@ -110,7 +111,7 @@ def build(slug):
             if n.startswith("pe."):
                 short = re.sub(r"^(Azure|Microsoft|Amazon|AWS|Google|Cloud) ", "", chip(slug, n[3:])[0])
                 w = wrap(short, px=px)
-                out[n] = [w[0] if len(w) == 1 else short[:int(100 / px) - 1] + "\u2026", PE_KIND(slug, n)[0]]
+                out[n] = [w[0] if len(w) == 1 else short[:int((engine.NW - 4) / px) - 1] + "\u2026", PE_KIND(slug, n)[0]]
             elif info[n].get("scaled"):
                 out[n] = [info[n]["label"]]            # one line: the zone tags sit under it
             else:
@@ -144,7 +145,8 @@ def build(slug):
     svgs = {}
     scaled = {k for k, v in info.items() if v.get("scaled")}
     for cls, W, narrow in (("wide", 790, False), ("narrow", 360, True)):
-        px = 7.0 if narrow else 6.6
+        engine.set_metrics(narrow)
+        px = 6.5 if narrow else 6.6
         labels = make_labels(px)
         L = Layout(sp["rows"], W, narrow, sp.get("short"))
         nsg_rects = [(bx["x"] + bx["w"] - 22, bx["y"] + 1, 18, 18) for bx in L.boxes if bx["kind"] == "subnet"]

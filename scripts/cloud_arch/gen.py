@@ -55,9 +55,11 @@ def prose(slug, P):
     P["desc"] = f"{T['company']}: a top-to-bottom network diagram of {n} {c} services, from customers and the global edge through the hub and spoke networks, private endpoints, data, IoT, AI and analytics to security, monitoring and a second Indian region, with every connection drawn."
     P["ogdesc"] = f"{n} {c} services in one network diagram of {exl}, every connection drawn, in an Indian region."
     P["twdesc"] = f"{T['company']}: {n} services in one network diagram, every connection drawn. By Manzill Surolia."
-    P["lede"] = (f"{T['fact']} The diagram below imagines how a {T['short']} like it could use {n} {c} services in {P['where']}, "
-                 f"drawn top to bottom like a Microsoft Learn reference architecture: {P['hub']}. "
-                 "Every arrow is a connection between two services; on a computer, hover over a service to see what it does. "
+    # desktop: two lines above the diagram; the rest of the explanation sits in the note under it
+    P["lede"] = f"{T['fact']} The diagram below imagines how a {T['short']} like it could use {n} {c} services in {P['where']}."
+    P["note"] = (f"Illustrative only: how an app like this could use these services, not the company&rsquo;s actual architecture. "
+                 f"Drawn top to bottom like a Microsoft Learn reference architecture: {P['hub']}. "
+                 "{n_links} connections, each drawn once, with " + c + "&rsquo;s official architecture icons; on a computer, hover over a service to see what it does. "
                  "The same kind of diagram, for a different app, is on the pages for " + " and ".join(f'<a href="/{o}">{CLOUDN[o]}</a>' for o in CLOUDN if o != slug) + ".")
     links = json.load(open(Path(__file__).parent / "learn_links.json"))[slug]
     P["sources"] += " Checked against Microsoft Learn: " + ", ".join(f'<a href="{u}">{t}</a>' for t, u in links) + "."
@@ -163,10 +165,9 @@ def page(slug):
           </section>
 
           <section id="architecture">
-            <div class="section-head"><h2>Network Diagram, Every Service</h2></div>
             <figure class="ar-svg">{svgs['wide']}{svgs['narrow']}</figure>
-            <p class="ar-note">Illustrative only: how an app like this could use these services, not the company&rsquo;s actual architecture. {n_links} connections, each drawn once, with {CLOUDN[slug]}&rsquo;s official architecture icons.</p>
-            <p>{P['why_region']}</p>
+            <p class="ar-note">{P['note'].replace('{n_links}', str(n_links))}</p>
+            <p class="ar-region">{P['why_region']}</p>
           </section>
 
           <section id="sources">

@@ -7,7 +7,7 @@ from data import ATLAS, CATS
 import re
 from engine import Layout, Router, render, wrap, plain
 from spec import SPEC
-from topo import TOPO, COLORS
+from topo import TOPO
 
 HERE = Path(__file__).parent
 SITE = HERE.parent.parent
@@ -66,7 +66,7 @@ def build(slug):
                 out += [(a, "pe." + b, lab), ("pe." + b, b, "private link")]
             else:
                 out.append((a, b, lab))
-        flows.append((t, COLORS[i], out, d))
+        flows.append((t, None, out, d))
     allids = set(placed)
     for t, c, E, d in flows:
         for a, b, lab in E:
@@ -146,7 +146,7 @@ def build(slug):
     for cls, W, narrow in (("wide", 790, False), ("narrow", 360, True)):
         px = 7.0 if narrow else 6.6
         labels = make_labels(px)
-        L = Layout(sp["rows"], W, narrow)
+        L = Layout(sp["rows"], W, narrow, sp.get("short"))
         nsg_rects = [(bx["x"] + bx["w"] - 22, bx["y"] + 1, 18, 18) for bx in L.boxes if bx["kind"] == "subnet"]
         R = Router(L, labels, px=px, scaled=scaled, extra=nsg_rects)
         pairs = []
@@ -159,19 +159,11 @@ def build(slug):
         for a, b in pairs:
             P = R.route(a, b)
             assert P, (slug, cls, "no route", a, b)
+            assert all(4 <= x <= W - 4 for x, y in P), (slug, cls, "line leaves the drawing", a, b)
             routes[(a, b)] = P
-        svg, drops = render(slug, L, labels, rinfo, href, [(t, c, E) for t, c, E, d in flows], routes, cls,
-                            nsg_word=NSG_WORD[slug], extra=nsg_rects)
-        assert not drops, (slug, cls, "labels that found no room", drops)
-        svgs[cls] = (svg, L, routes)
+        svgs[cls] = render(slug, L, labels, rinfo, href, routes, cls, nsg_word=NSG_WORD[slug])
 
-    js = {
-        "flows": [{"t": plain(t), "c": c, "d": d, "o": order(E)} for t, c, E, d in flows],
-        "info": {k: {"label": v["label"], "full": v["full"], "desc": v["desc"]} for k, v in info.items()},
-        "allText": f"Every service and every link between them ({sum(1 for _ in pairs)} connections), each drawn once; pick a flow to follow one.",
-    }
-    flowlist = "\n".join(f"                <li><strong>{t}.</strong> {d}</li>" for t, c, E, d in flows)
-    return svgs, json.dumps(js, ensure_ascii=False).replace("</", "<\\/"), flowlist
+    return svgs, len({frozenset(p) for p in pairs})   # a pair linked both ways is one line with two arrowheads
 
 
 def order(E):

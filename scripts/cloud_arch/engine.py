@@ -26,11 +26,12 @@ def plain(s):
 
 # ---------------------------------------------------------------- layout
 class Layout:
-    def __init__(self, spec_rows, W, narrow):
+    def __init__(self, spec_rows, W, narrow, short=None):
         self.W, self.narrow = W, narrow
+        self.short = (short or {}) if narrow else {}   # phone-only shorter box headers
         self.nodes = {}      # id -> dict(x, y) top-left of node footprint
         self.boxes = []      # containers: dict(kind, label, x, y, w, h)
-        y = 60 if narrow else 40
+        y = 30
         self.top = y
         h = self.rows(spec_rows, 4, y, W - 8, depth=0)
         self.H = y + h + 8
@@ -88,7 +89,7 @@ class Layout:
 
     def block(self, b, x, y, w, depth):
         k, p, hd = b["kind"], PAD[b["kind"]], HDR[b["kind"]]
-        rec = {"kind": k, "label": b["label"], "x": x, "y": y, "w": w, "h": 0, "depth": depth}
+        rec = {"kind": k, "label": self.short.get(b["label"], b["label"]), "x": x, "y": y, "w": w, "h": 0, "depth": depth}
         self.boxes.append(rec)
         if b["t"] == "group":
             n = len(b["nodes"])
@@ -112,8 +113,12 @@ class Router:
     def __init__(self, L, labels, px=6.6, scaled=(), extra=()):
         self.L = L
         self.portuse = {}
-        self.gw, self.gh = int(L.W // CELL) + 2, int(L.H // CELL) + 2
+        self.gw, self.gh = int(L.W // CELL), int(L.H // CELL) + 2
         self.block = bytearray(self.gw * self.gh)
+        for gx in range(self.gw):             # keep every line inside the drawing and its outer boxes (x 4..W-4)
+            if not 4 <= (gx + .5) * CELL <= L.W - 4:
+                for gy in range(self.gh):
+                    self.block[gy * self.gw + gx] = 1
         self.used = {}
         self.rects = []
         for nid, n in L.nodes.items():
@@ -121,9 +126,9 @@ class Router:
             lw = max(len(l) for l in lines) * px + 6
             cx = n["x"] + NW / 2
             icon = (cx - IC / 2 - 3, n["y"] - 3, IC + 6, IC + 6)
-            lab = (cx - lw / 2, n["y"] + IC + 2, lw, len(lines) * LH + 4)
+            lab = (cx - lw / 2 - CELL, n["y"] + IC + 2, lw + 2 * CELL, len(lines) * LH + 4)   # a cell of air either side
             if nid in scaled:   # room for the Z1 Z2 Z3 tags under the label
-                lab = (min(cx - lw / 2, cx - 38), n["y"] + IC + 2, max(lw, 76), len(lines) * LH + 4 + 15)
+                lab = (min(cx - lw / 2, cx - 43) - CELL, n["y"] + IC + 2, max(lw, 86) + 2 * CELL, len(lines) * LH + 4 + 16)
             n["icon"], n["lab"], n["cx"] = icon, lab, cx
             self.rects += [icon, lab]
             self.fill(icon, 1)
@@ -139,6 +144,17 @@ class Router:
             for gy in range(max(0, y0), min(self.gh, y1 + 1)):
                 for gx in range(max(0, x0), min(self.gw, x1 + 1)):
                     self.near[gy * self.gw + gx] = 1
+        for b in L.boxes:                     # box borders: crossing is fine, running along one costs more
+            gx0, gx1 = int(b["x"] // CELL), int((b["x"] + b["w"]) // CELL)
+            gy0, gy1 = int(b["y"] // CELL), int((b["y"] + b["h"]) // CELL)
+            for gy in range(max(0, gy0), min(self.gh, gy1 + 1)):
+                for gx in (gx0, gx1):
+                    if 0 <= gx < self.gw:
+                        self.near[gy * self.gw + gx] = 1
+            for gx in range(max(0, gx0), min(self.gw, gx1 + 1)):
+                for gy in (gy0, gy1):
+                    if 0 <= gy < self.gh:
+                        self.near[gy * self.gw + gx] = 1
         for b in L.boxes:                     # headers are text: keep lines off them
             hdr = (b["x"] + 4, b["y"] + 2, min(b["w"] - 8, len(plain(b["label"])) * 6.4 + 30), HDR[b["kind"]] - 6)
             b["hdr"] = hdr
@@ -304,67 +320,6 @@ def path_d(P, r=6):
     return d + " L%.1f %.1f" % P[-1]
 
 
-def overlap(a, b):
-    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
-
-
-def seg_hits(r, segs, pad=2):
-    x, y, w, h = r[0] - pad, r[1] - pad, r[2] + 2 * pad, r[3] + 2 * pad
-    for (p, q) in segs:
-        if abs(p[1] - q[1]) < .01:
-            if y <= p[1] <= y + h and min(p[0], q[0]) <= x + w and max(p[0], q[0]) >= x:
-                return True
-        elif x <= p[0] <= x + w and min(p[1], q[1]) <= y + h and max(p[1], q[1]) >= y:
-            return True
-    return False
-
-
-def place_label(P, text, obstacles, placed, W, H, others=(), cw=5.6, lh=13):
-    w, h = len(text) * cw + 8, lh
-    segs = list(zip(P[:-1], P[1:]))
-
-    def cands(minlen, fracs, offs):
-        out = []
-        for p, q in reversed(segs):                    # start next to the target
-            L = abs(q[0] - p[0]) + abs(q[1] - p[1])
-            if L < minlen:
-                continue
-            horiz = abs(q[1] - p[1]) < .01
-            for frac in fracs:
-                mx, my = p[0] + (q[0] - p[0]) * frac, p[1] + (q[1] - p[1]) * frac
-                for k in offs:
-                    if horiz:
-                        out += [(mx - w / 2, my - h - 2 - k), (mx - w / 2, my + 2 + k)]
-                    else:
-                        out += [(mx + 4 + k, my - h / 2), (mx - w - 4 - k, my - h / 2)]
-        for p in P[1:-1]:                              # beside each bend
-            out += [(p[0] + 4, p[1] + 3), (p[0] - w - 4, p[1] + 3), (p[0] + 4, p[1] - h - 3), (p[0] - w - 4, p[1] - h - 3)]
-        return out
-    tiers = [cands(10, (.72, .5, .28, .88, .12), (0,)), cands(4, (.95, .72, .5, .28, .05), (8, 16))]
-    ring = []                                         # last resort: nearest free spot around each hop
-    for p, q in reversed(segs):
-        mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
-        for dd in range(6, 96, 6):
-            for k in range(-dd, dd + 1, 6):
-                for (ox, oy) in ((k, -dd), (k, dd), (-dd, k), (dd, k)):
-                    ring.append((mx + ox - w / 2, my + oy - h / 2))
-    tiers.append(ring)
-    for strict in (True, False):
-        for tier in tiers:
-            for (x, y) in tier:
-                r = (x, y, w, h)
-                if x < 2 or x + w > W - 2 or y < 40 or y + h > H - 2:
-                    continue
-                if any(overlap(r, o) for o in obstacles) or any(overlap(r, o) for o in placed):
-                    continue
-                if strict and seg_hits(r, others):
-                    continue
-                placed.append(r)
-                return r
-    return None
-
-
-# ---------------------------------------------------------------- SVG
 ACTOR_GLYPH = {
     "web": "M5 7h26v17H5zM2 27h32",
     "app": "M12 4h12v28H12zM17 28h2",
@@ -375,22 +330,16 @@ ACTOR_GLYPH = {
 }
 
 
-def render(slug, L, labels, info, icons, flows, routes, cls, nsg_word="Network security group", extra=()):
+# ---------------------------------------------------------------- SVG
+def render(slug, L, labels, info, icons, routes, cls, nsg_word="Network security group"):
     """labels: id -> [lines]; info: id -> dict(full, desc, fam_col, scaled, gone); icons: id -> href;
-    flows: [(title, color, [(a,b,label), ...])]; routes: (a,b) -> points."""
+    routes: (a,b) -> points. Static: every connection drawn, no flow overlays."""
     W, H = L.W, L.H
     o = [f'<svg class="ar-d {cls}" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="{esc(info["_aria"])}" xmlns="http://www.w3.org/2000/svg">']
     o.append("<defs>")
-    o.append('<marker id="m-%s-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#7b8794"/></marker>' % cls)
-    for i, (t, c, E) in enumerate(flows):
-        o.append(f'<marker id="m-{cls}-{i}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="{c}"/></marker>')
+    o.append('<marker id="m-%s-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L8 4L0 8z"/></marker>' % cls)
     o.append("</defs>")
     o.append(f'<text class="ar-title" x="{W/2:.0f}" y="18" text-anchor="middle">{esc(info["_title"])}</text>')
-    if L.narrow:
-        o.append(f'<text class="ar-sub" x="{W/2:.0f}" y="34" text-anchor="middle">Illustrative network diagram of every service on this page.</text>')
-        o.append(f'<text class="ar-sub" x="{W/2:.0f}" y="48" text-anchor="middle">Not the company&#8217;s actual architecture.</text>')
-    else:
-        o.append(f'<text class="ar-sub" x="{W/2:.0f}" y="33" text-anchor="middle">Illustrative network diagram: every service on this page. Not the company&#8217;s actual architecture.</text>')
     # containers
     o.append('<g class="zc">')
     for b in sorted(L.boxes, key=lambda b: b["depth"]):
@@ -406,20 +355,24 @@ def render(slug, L, labels, info, icons, flows, routes, cls, nsg_word="Network s
             o.append(f'<text class="zh" x="{tx:.1f}" y="{b["y"]+ (15 if k=="subnet" else 16):.1f}">{esc(plain(b["label"]))}</text>')
         o.append("</g>")
     o.append("</g>")
-    # base mesh: every connection once, faint, no arrowheads
+    # every connection, drawn once with an arrowhead (both ends when it runs both ways)
     o.append('<g class="ze">')
     for (a, b), P in routes.items():
-        if P:
-            o.append(f'<path class="e" d="{path_d(P)}"/>')
+        if not P:
+            continue
+        both = (b, a) in routes
+        if both and (a, b) > (b, a):
+            continue
+        ms = f' marker-start="url(#m-{cls}-g)"' if both else ""
+        o.append(f'<path class="e" d="{path_d(P)}"{ms} marker-end="url(#m-{cls}-g)"/>')
     o.append("</g>")
     # nodes
     o.append('<g class="zn">')
     for nid, n in L.nodes.items():
         I = info[nid]
         cx = n["cx"]
-        extra = " gone" if I.get("gone") else ""
-        extra += " pe" if nid.startswith("pe.") else ""
-        o.append(f'<g class="n{extra}" data-id="{nid}" tabindex="0" role="button" aria-label="{esc(I["full"])}">')
+        extra = " pe" if nid.startswith("pe.") else ""
+        o.append(f'<g class="n{extra}">')
         o.append(f'<title>{esc(I["full"])}{" &#8212; " + esc(plain(I["desc"])) if I["desc"] else ""}</title>')
         o.append(f'<rect class="nb" x="{cx-IC/2-4:.1f}" y="{n["y"]-4:.1f}" width="{IC+8}" height="{IC+8}" rx="8"/>')
         if nid in ACTOR_GLYPH:
@@ -431,60 +384,12 @@ def render(slug, L, labels, info, icons, flows, routes, cls, nsg_word="Network s
         if I.get("scaled"):
             zy = n["lab"][1] + n["lab"][3] - 14
             for z in range(3):
-                zx = cx - 35 + z * 24
-                o.append(f'<rect class="zt" x="{zx:.1f}" y="{zy:.1f}" width="22" height="12" rx="2"/><text class="ztl" x="{zx+11:.1f}" y="{zy+9:.1f}" text-anchor="middle">Z{z+1}</text>')
-        o.append("</g>")
-    o.append("</g>")
-    # flows: hidden overlays, one group per flow
-    obstacles = list(extra)
-    for nid, n in L.nodes.items():
-        obstacles += [n["icon"], n["lab"]]
-    for b in L.boxes:
-        obstacles.append(b["hdr"])
-    cw, lh = (6.0, 14) if L.narrow else (5.9, 14)
-    drops = []
-    o.append('<g class="zf">')
-    for i, (t, c, E) in enumerate(flows):
-        o.append(f'<g class="f" data-f="{i}">')
-        placed = []
-        order = []
-        for (a, b, lab) in E:
-            for x in (a, b):
-                if x not in order:
-                    order.append(x)
-        for j, (a, b, lab) in enumerate(E):
-            P = routes.get((a, b))
-            if not P:
-                continue
-            o.append(f'<path class="fe" data-h="{j}" d="{path_d(P)}" stroke="{c}" marker-end="url(#m-{cls}-{i})"/>')
-        bads = [(L.nodes[n]["cx"] + IC / 2 + 2 - 10, L.nodes[n]["y"] - 2 - 10, 20, 20) for n in order if n in L.nodes]
-        allsegs = {j: list(zip(routes[(a, b)][:-1], routes[(a, b)][1:])) for j, (a, b, lab) in enumerate(E) if routes.get((a, b))}
-        texts = []
-        for j, (a, b, lab) in enumerate(E):
-            P = routes.get((a, b))
-            if not P or not lab:
-                continue
-            t = plain(lab)
-            others = [s for k, ss in allsegs.items() if k != j for s in ss]
-            r = place_label(P, t, obstacles + bads, placed, W, H, others, cw, lh)
-            if r is None:
-                drops.append((t, a, b))
-                continue
-            if any(t == u and abs(r[0] - v[0]) + abs(r[1] - v[1]) < 60 for u, v in texts):
-                placed.remove(r)          # same word right next to itself: one is enough
-                continue
-            texts.append((t, r))
-            o.append(f'<rect class="lb" x="{r[0]:.1f}" y="{r[1]:.1f}" width="{r[2]:.1f}" height="{r[3]:.1f}" rx="3"/><text class="fl" x="{r[0]+r[2]/2:.1f}" y="{r[1]+r[3]-3.6:.1f}" text-anchor="middle" fill="{c}">{esc(t)}</text>')
-        for k, nid in enumerate(order):
-            n = L.nodes.get(nid)
-            if not n:
-                continue
-            bx, by = n["cx"] + IC / 2 + 2, n["y"] - 2
-            o.append(f'<g class="bd"><circle cx="{bx:.1f}" cy="{by:.1f}" r="9" fill="{c}"/><text x="{bx:.1f}" y="{by+3.5:.1f}" text-anchor="middle">{k+1}</text></g>')
+                zx = cx - 41 + z * 28
+                o.append(f'<rect class="zt" x="{zx:.1f}" y="{zy:.1f}" width="26" height="13" rx="2"/><text class="ztl" x="{zx+13:.1f}" y="{zy+9.8:.1f}" text-anchor="middle">Z{z+1}</text>')
         o.append("</g>")
     o.append("</g>")
     o.append("</svg>")
-    return "".join(o), drops
+    return "".join(o)
 
 
 def wrap(text, width_px=NW - 4, px=6.6):

@@ -1,5 +1,6 @@
 """Network diagram specs (Microsoft Learn style: virtual networks with subnets, private
-endpoints to PaaS, captioned service groups) and the nine flows per page.
+endpoints to PaaS, captioned service groups) and the flows per page: every hop of a flow is one
+connection drawn in the diagram (the flows themselves are not shown).
 
 Blocks: G(...) a captioned group of nodes, V(...) a virtual network / VPC box holding rows of
 S(...) subnets (NSG badge) or P(...) plain groups, R(...) the region. A row is a list of blocks
@@ -87,6 +88,10 @@ SPEC = {
 "aws": dict(
   pe={"storage.0", "db.2", "sec.1"},
   pe_word="endpoint",
+  short={   # phone-only box headers (the full ones do not fit 360px)
+    "Region: Asia Pacific (Mumbai) ap-south-1 &middot; 3 availability zones": "Region: Mumbai (ap-south-1) &middot; 3 zones",
+    "VPC &middot; streaming platform (Transit Gateway attachment)": "VPC &middot; streaming platform (TGW attachment)",
+  },
   rows=[
     [ACTORS],
     [G("On site &middot; studio &amp; devices", ["iot.1", "iot.5"], kind="outside", w=2),

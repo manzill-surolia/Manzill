@@ -23,6 +23,7 @@ redirect stubs; work on /breaking happens in the News repo.
 | `choosing-a-security-framework/` | `/choosing-a-security-framework` | Article: "Choosing a Security Framework: 10 Frameworks, One Decision". |
 | `iso-27001-2022/` | `/iso-27001-2022` | Article: "ISO 27001:2022 Controls, Audited" — the first of the **Regulations series** (below): what ISO 27001 is, its 123 controls counted, and (section `#from-2013`) what changed from the 2013 edition. The separate "ISO 27001:2013 → 2022, Quantified" article was folded into that section on 25 Nov 2026 and deleted; `/iso-27001-2013-2022` is a 404 by the owner's choice. `iso-27001-2022-controls/` is a redirect stub to `/iso-27001-2022`. |
 | `cybersecurity-tooling-landscape/` | `/cybersecurity-tooling-landscape` | Article: "Cybersecurity Tooling Landscape, Mapped". |
+| `azure/`, `aws/`, `gcp/` | `/azure`, `/aws`, `/gcp` | Cloud articles "Azure Architecture", "AWS Architecture", "Google Cloud Architecture" (Dec 2026): an animated service map (10 families, built in JS from the page's own `.al-cat` lists), an animated request flow (built from the page's `#flow-data` JSON, with a Diwali autoscale toggle), a who-runs-what grid and a three-cloud equivalents table. The three pages share the same CSS and script (`/* CLOUD-ARCH */`); change all three together. Without JavaScript the plain lists show. |
 | `<slug>/` (37 more folders, e.g. `grc-decoded/`, `ai-glossary/`, `dpdp-gdpr-iso-27701/`) | `/<slug>` | The other cyber-security and AI articles. The authoritative list, with titles, descriptions and nav groups, is `PAGES` / `NAV_GROUPS` in `scripts/build_article_links.py`. |
 | `jaipur-news/` | `/jaipur-news` | Static Jaipur/Rajasthan news landing page (SEO). |
 | `jaipur-properties/` | `/jaipur-properties` | Static Jaipur real-estate landing page (SEO). |
@@ -254,6 +255,9 @@ Compliance). Follow them on any new page or site, and don't undo them.
     above "On this page"); desktop only; same tab, always. compliance.manzill.com carries the same link.
   - Dec 2026: the three desktop columns were widened 10% ("All pages" 330px | article 790px |
     "On this page" 253px, `main` max-width 1525px); the article column stays compact.
+  - Dec 2026: `/azure`, `/aws` and `/gcp` ("Azure / AWS / Google Cloud Architecture") join the "Cloud" nav
+    group: animated service map, animated request flow on a fictional Jaipur store (RangKart) in Indian
+    regions, who-runs-what grid, and a table of the same job's name on all three clouds.
 
 ## Conventions & other gotchas
 

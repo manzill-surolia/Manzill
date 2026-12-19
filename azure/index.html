@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0e3a5f">
+
+    <title>Azure Architecture | Manzill Surolia</title>
+    <meta name="description" content="Microsoft Azure mapped in an animated diagram: 60 services in 10 families, one shopping order traced through Azure DNS, Front Door, Application Gateway, VM Scale Sets, Azure SQL and Blob Storage in Central India (Pune), and the AWS and Google Cloud name for each service.">
+    <meta name="keywords" content="Azure architecture, Azure services, Azure service categories, Azure compute, Azure networking, Azure Front Door, Application Gateway, VM Scale Sets, Azure SQL Database, Blob Storage, Microsoft Entra ID, Key Vault, Azure Central India, Pune, Azure vs AWS vs Google Cloud">
+    <meta name="author" content="Manzill Surolia">
+
+    <link rel="canonical" href="https://www.manzill.com/azure">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Manzill Surolia">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Azure Architecture">
+    <meta property="og:description" content="An animated map of 60 Azure services in 10 families, one order traced from a phone in Jaipur to Pune and back, and the AWS and Google Cloud equivalent of each service.">
+    <meta property="og:url" content="https://www.manzill.com/azure">
+    <meta property="og:image" content="https://www.manzill.com/azure/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Azure Architecture">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Azure Architecture">
+    <meta name="twitter:description" content="60 Azure services in 10 families, an animated request flow in Central India, who manages what, and AWS / Google Cloud equivalents. By Manzill Surolia.">
+    <meta name="twitter:image" content="https://www.manzill.com/azure/og.png">
+    <meta name="twitter:image:alt" content="Azure Architecture">
+
+    <!-- Fonts: Inter (modern UI) with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!--PAGESCALE-->
+    <!-- draws the page at --page-zoom on desktop; see scripts/build_article_links.py -->
+    <script>(function(){var r=document.documentElement;function f(){r.style.setProperty('--page-zoom',String(Math.min(1,Math.max(0.72,innerWidth/1778))))}f();addEventListener('resize',f)})();</script>
+    <!--/PAGESCALE-->
+
+    <style>
+:root {
+  --brand: #0e3a5f;
+  --brand-dark: #082438;
+  --link: #0d5d92;
+  --accent: #12a5b8;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #0f1a24;
+  --muted: #55636e;
+  --border: #dde4ea;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 12px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #5cb3e0;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --border: #26303b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); box-shadow: var(--shadow); }
+.bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; font-family: system-ui, sans-serif; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+.section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.tab:hover { background: rgba(14,58,95,.08); }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { .tab:hover { background: rgba(255,255,255,.06); } }
+
+.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--link); }
+.editorial-card p { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
+.editorial-card .byline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.editorial-card .byline strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero { margin: 26px 0 6px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; font-weight: 800; }
+.hero .sub { margin: .5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 62ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; }
+article.content { min-width: 0; }
+article.content > section { margin-bottom: 40px; scroll-margin-top: 64px; }
+article.content > section:first-child { margin-top: 6px; }
+article.content p { margin: 0 0 14px; }
+.lede { font-size: 1.06rem; line-height: 1.72; }
+.note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.reading { color: var(--muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+.stat { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; border-top: 3px solid var(--accent); }
+.stat .num { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.stat .lbl { font-size: .82rem; opacity: .95; line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+table.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+table.data-table th, table.data-table td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+table.data-table thead th { background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .01em; white-space: nowrap; }
+table.data-table tbody tr:nth-child(even) { background: rgba(14,58,95,.035); }
+table.data-table tbody tr:last-child td { border-bottom: 0; }
+table.data-table tbody tr:hover { background: rgba(14,58,95,.07); }
+td.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--link); white-space: nowrap; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: rgba(18,165,184,.14); color: var(--link); }
+.tag.authn { background: rgba(18,165,184,.16); color: var(--link); }
+.tag.authz { background: rgba(14,58,95,.12); color: var(--link); }
+@media (prefers-color-scheme: dark) {
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+  table.data-table tbody tr:hover { background: rgba(14,58,95,.16); }
+}
+
+.callout { background: rgba(18,165,184,.10); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 0; }
+.callout p { margin: 0; font-weight: 600; color: var(--text); }
+
+/* flow chips */
+.flow-title { font-weight: 800; font-size: .95rem; margin: 20px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 6px 0 4px; }
+.flow .step { flex: 1 1 130px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow); font-size: .86rem; }
+.flow .step b { color: var(--link); }
+.flow .arrow { align-self: center; color: var(--muted); font-weight: 900; }
+@media (max-width: 620px) { .flow .arrow { display: none; } }
+
+ul.takeaways { margin: 6px 0 0; padding-left: 0; list-style: none; }
+ul.takeaways li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+ul.takeaways li:last-child { border-bottom: 0; }
+ul.takeaways li::before { content: "\25B8"; color: var(--link); position: absolute; left: 6px; top: 10px; font-weight: 900; }
+.method { margin-top: 22px; font-size: .86rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.method strong { color: var(--text); }
+
+footer.site-foot { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .86rem; }
+footer.site-foot .foot-in { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+footer.site-foot a { color: var(--link); font-weight: 700; }
+footer.site-foot a:hover { text-decoration: underline; }
+footer.site-foot .sep { opacity: .5; }
+.back-home { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.back-home a { color: var(--link); font-weight: 600; }
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+.js .animate.stat-grid .stat { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.stat-grid.in-view .stat { opacity: 1; transform: none; }
+.js .animate.stat-grid.in-view .stat:nth-child(2){ transition-delay: .07s; }
+.js .animate.stat-grid.in-view .stat:nth-child(3){ transition-delay: .14s; }
+.js .animate.stat-grid.in-view .stat:nth-child(4){ transition-delay: .21s; }
+.js .animate.stat-grid.in-view .stat:nth-child(5){ transition-delay: .28s; }
+.js .animate table.data-table tbody tr { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.js .animate.in-view table.data-table tbody tr { opacity: 1; transform: none; }
+.js .animate.in-view table.data-table tbody tr:nth-child(2){ transition-delay: .04s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(3){ transition-delay: .08s; }
+.js .animate.in-view table.data-table tbody tr:nth-child(4){ transition-delay: .12s; }
+.js .animate.flow .step { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+.js .animate.flow.in-view .step { opacity: 1; transform: none; }
+.js .animate.flow.in-view .step:nth-child(3){ transition-delay: .07s; }
+.js .animate.flow.in-view .step:nth-child(5){ transition-delay: .14s; }
+.js .animate.flow.in-view .step:nth-child(7){ transition-delay: .21s; }
+.js .animate.flow.in-view .step:nth-child(9){ transition-delay: .28s; }
+/* CLOUD-ARCH: service map, request flow, responsibility grid */
+h3.sub-h { font-size: 1.05rem; font-weight: 800; margin: 26px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: rgba(14,58,95,.07); padding: 1px 5px; border-radius: 5px; }
+@media (prefers-color-scheme: dark) { code { background: rgba(255,255,255,.08); } }
+
+.atlas { margin: 14px 0 6px; }
+.at-svg { display: none; }
+.js .at-svg { display: block; }
+.at-svg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.at-hint { display: none; font-size: .86rem; color: var(--muted); margin: 10px 0 10px !important; }
+.js .at-hint { display: block; }
+.at-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.js .at-list { display: block; }
+.al-cat { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow); }
+.js .al-cat { display: none; }
+.js .al-cat.on { display: block; animation: al-in .35s ease both; }
+@keyframes al-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.al-cat h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.al-cat h3::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: 0 0 auto; }
+.al-cat ul { margin: 0; padding: 0; list-style: none; }
+.js .al-cat ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; }
+@media (max-width: 620px) { .js .al-cat ul { grid-template-columns: minmax(0, 1fr); } }
+.al-cat li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: .9rem; line-height: 1.45; }
+.al-cat .al-note { margin: 10px 0 0; font-size: .86rem; color: var(--muted); }
+
+.at-tile { cursor: pointer; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
+.at-svg.pre .at-tile { opacity: 0; transform: translateY(14px); }
+.at-tile.dim { opacity: .55; }
+.at-tile .bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; transition: stroke .25s, stroke-width .25s; }
+.at-tile.sel .bg { stroke: var(--c); stroke-width: 2.6; }
+.at-tile:focus { outline: none; }
+.at-tile:focus-visible .bg { stroke: var(--accent); stroke-width: 3; }
+.at-tile .nm { fill: #fff; font: 700 12.5px Inter, system-ui, sans-serif; }
+.at-tile .sv { fill: var(--text); font: 500 11.5px Inter, system-ui, sans-serif; }
+.at-tile .ic { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.at-tile:hover .bg { stroke: var(--c); }
+.at-link { fill: none; stroke: var(--border); stroke-width: 2; transition: stroke-dashoffset 1.1s ease, stroke .3s, stroke-width .3s; }
+.at-link.sel { stroke-width: 3; }
+.at-hub rect { fill: var(--brand); stroke: var(--accent); stroke-width: 2; }
+.at-hub text { fill: #fff; font: 800 14px Inter, system-ui, sans-serif; }
+.at-hub .sm { font: 600 10px Inter, system-ui, sans-serif; fill: #bfe6ee; }
+.at-pulse { fill: var(--accent); }
+@media (prefers-color-scheme: dark) { .at-hub rect { fill: #123f63; } }
+
+.cflow { margin: 14px 0 6px; }
+.cf-ui { display: none; }
+.js .cf-ui { display: block; }
+.js .cf-list { display: none; }
+.cf-list { margin: 0; padding-left: 22px; }
+.cf-list li { margin: 0 0 10px; }
+.cf-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.cf-bar button { font: 700 13px/1.2 Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; min-height: 36px; padding: 6px 13px; cursor: pointer; }
+.cf-bar button:hover { border-color: var(--accent); }
+.cf-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cf-bar button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.cf-steps { display: flex; flex-wrap: wrap; gap: 4px; }
+.cf-steps button { min-width: 36px; padding: 6px 0; }
+.cf-bar .cf-spike { margin-left: auto; border-color: var(--accent); }
+@media (max-width: 520px) { .cf-steps { gap: 3px; } .cf-steps button { min-width: 30px; min-height: 32px; font-size: 12px; } .cf-bar .cf-spike { margin-left: 0; } }
+.cf-bar .cf-spike[aria-pressed="true"] { background: #b45309; border-color: #b45309; }
+.cf-svg svg { display: block; width: 100%; height: auto; }
+.cf-cap { min-height: 6.4em; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 10px 0 0; font-size: .95rem; line-height: 1.6; box-shadow: var(--shadow); }
+.cf-cap b { color: var(--link); }
+.cf-node .bx { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: stroke .3s, stroke-width .3s; }
+.cf-node .acc { fill: var(--c); }
+.cf-node .r { font: 700 8.6px Inter, system-ui, sans-serif; letter-spacing: .07em; fill: var(--muted); }
+.cf-node .s { font: 700 11.2px Inter, system-ui, sans-serif; fill: var(--text); }
+.cf-node { transition: opacity .3s; }
+.cf-svg.focus .cf-node { opacity: .55; }
+.cf-svg.focus .cf-node.on { opacity: 1; }
+.cf-node.on .bx { stroke: var(--c); stroke-width: 2.8; }
+.cf-edge { fill: none; stroke: var(--border); stroke-width: 2; transition: stroke .3s, stroke-width .3s; }
+.cf-edge.async { stroke-dasharray: 6 5; }
+.cf-edge.rep { stroke-dasharray: 2 5; }
+.cf-edge.on { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 9 6; animation: cf-dash .7s linear infinite; }
+@keyframes cf-dash { to { stroke-dashoffset: -15; } }
+.cf-pkt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.cf-region { fill: rgba(18,165,184,.05); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 7 5; }
+.cf-pair { fill: rgba(14,58,95,.06); stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 7 5; }
+@media (prefers-color-scheme: dark) { .cf-pair { fill: rgba(92,179,224,.07); stroke: #5cb3e0; } }
+.cf-pair.on { stroke-width: 2.8; stroke: var(--accent); }
+.cf-rlabel { font: 800 11px Inter, system-ui, sans-serif; fill: var(--link); }
+.cf-plabel { font: 700 11px Inter, system-ui, sans-serif; fill: var(--text); }
+.cf-glabel { font: 800 10px Inter, system-ui, sans-serif; letter-spacing: .08em; fill: var(--muted); }
+.cf-vm .slot { fill: none; stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.cf-vm .inst { fill: var(--c); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.8,.3,1.3); transform-box: fill-box; transform-origin: center; }
+.cf-vm .inst.off { opacity: 0; transform: scale(.2); }
+.cf-vm .il { font: 700 8.5px Inter, system-ui, sans-serif; fill: #fff; pointer-events: none; transition: opacity .45s; }
+.cf-vm .il.off { opacity: 0; }
+.cf-vm .cpu { font: 700 10px Inter, system-ui, sans-serif; fill: var(--muted); }
+.cf-vm .cpu.hot { fill: #c2410c; }
+.cf-legend text { font: 600 10.5px Inter, system-ui, sans-serif; fill: var(--muted); }
+.cf-legend line { stroke: var(--muted); stroke-width: 2; }
+
+.rg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 8px; }
+.rgrid { display: grid; grid-template-columns: 170px repeat(5, minmax(96px, 1fr)); gap: 4px; min-width: 660px; font-size: .82rem; }
+.rgrid .h { font-weight: 800; text-align: center; padding: 8px 4px 6px; line-height: 1.25; }
+.rgrid .h small { display: block; font-weight: 600; color: var(--muted); font-size: .74rem; margin-top: 2px; }
+.rgrid .rl { font-weight: 700; padding: 8px 8px 8px 0; display: flex; align-items: center; line-height: 1.25; }
+.rgrid .c { border-radius: 7px; padding: 8px 4px; text-align: center; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.rgrid .c.y { background: var(--brand); color: #fff; }
+.rgrid .c.p { background: rgba(18,165,184,.16); color: var(--link); }
+.rgrid .c.s { background: repeating-linear-gradient(135deg, rgba(18,165,184,.16) 0 8px, rgba(14,58,95,.16) 8px 16px); color: var(--text); }
+@media (prefers-color-scheme: dark) { .rgrid .c.y { background: #1d5a8a; } }
+.js .animate.rgrid .c { opacity: 0; transform: scale(.85); transition: opacity .4s ease, transform .4s ease; transition-delay: var(--d, 0s); }
+.js .animate.rgrid.in-view .c { opacity: 1; transform: none; }
+.rg-key { display: flex; flex-wrap: wrap; gap: 14px; font-size: .84rem; color: var(--muted); margin: 6px 0 0; }
+.rg-key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.rg-key .y::before { background: var(--brand); }
+.rg-key .p::before { background: rgba(18,165,184,.35); }
+.rg-key .s::before { background: repeating-linear-gradient(135deg, rgba(18,165,184,.4) 0 4px, rgba(14,58,95,.4) 4px 8px); }
+
+table.data-table tr.grp td { background: var(--surface); font-weight: 800; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-top: 14px; border-left: 4px solid var(--c); }
+table.data-table td.own { font-weight: 700; }
+table.data-table th.own { background: var(--brand-dark); }
+table.data-table td .gone { color: var(--muted); font-style: italic; }
+/* ARTICLE-LINKS: generated by scripts/build_article_links.py */
+.topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 8px; }
+.topbar a { color: var(--link); }
+.topbar a:hover { text-decoration: underline; }
+.topbar .top-socials { display: inline-flex; align-items: center; gap: 12px; font-size: .86rem; font-weight: 700; }
+.topbar .top-socials a { display: inline-flex; align-items: center; gap: 5px; }
+.topbar .top-socials svg { width: 15px; height: 15px; flex: none; }
+.topbar .top-home { font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.topbar .top-row { align-self: stretch; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.topbar .top-socials [aria-current] { color: var(--text); }
+.topbar .top-showcase { display: none; align-items: center; gap: 8px; font-size: .84rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: transform .2s ease; }
+.topbar .top-showcase:hover { text-decoration: none; transform: translateY(-1px); }
+.topbar .top-showcase:hover .sc-name { text-decoration: underline; text-decoration-color: var(--link); }
+.topbar .top-showcase .sc-name { font-weight: 800; color: var(--link); background: linear-gradient(90deg, var(--brand), var(--accent), #8b5cf6, var(--brand)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sc-flow 4s linear infinite; }
+.topbar .top-showcase .sc-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--accent); animation: sc-pulse 1.8s ease-out infinite; }
+.topbar .top-showcase .sc-arrow { color: var(--link); font-weight: 800; }
+@keyframes sc-flow { to { background-position: 300% 0; } }
+@keyframes sc-pulse { 0% { box-shadow: 0 0 0 0 rgba(18,165,184,.55); } 80%, 100% { box-shadow: 0 0 0 7px rgba(18,165,184,0); } }
+@media (prefers-reduced-motion: reduce) { .topbar .top-showcase .sc-name, .topbar .top-showcase .sc-dot { animation: none; } }
+.top-nav summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link); font-size: .86rem; font-weight: 800; }
+.top-nav summary::-webkit-details-marker { display: none; }
+.top-nav summary::before { content: "\2630"; font-weight: 400; }
+.top-nav[open] summary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.top-nav .tn-panel { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; padding: 2px 8px 10px; font-size: .95rem; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0,0,0,.22); }
+@media (min-width: 640px) { .top-nav .tn-panel { columns: 2 240px; column-gap: 18px; } }
+@media (max-width: 767px) { .topbar .top-socials { display: none; } }
+@media (max-width: 599px) {
+  .topbar .top-row { gap: 8px 10px; }
+  .topbar .top-home { font-size: .72rem; letter-spacing: .03em; }
+  .top-nav summary { padding: 3px 9px; }
+}
+.page-nav { display: none; min-width: 0; font-size: .88rem; }
+.page-nav details { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+.page-nav summary { cursor: pointer; list-style: none; padding: 10px 14px; font-weight: 800; color: var(--link); display: flex; align-items: center; gap: 8px; }
+.page-nav summary::-webkit-details-marker { display: none; }
+.page-nav summary::before { content: "\2630"; font-weight: 400; }
+.page-nav summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); transition: transform .15s ease; }
+.page-nav details[open] summary::after { transform: rotate(180deg); }
+.page-nav .pn-count { color: var(--muted); font-weight: 600; }
+.page-nav .pn-body { padding: 0 8px 10px; }
+.pn-sec { break-inside: avoid; padding-bottom: 4px; }
+.pn-group { margin: 10px 6px 4px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pn-sec ul { list-style: none; margin: 0; padding: 0; }
+.pn-sec li > a, .pn-sec li[aria-current] { display: block; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; }
+.pn-sec li > a { color: var(--link); font-weight: 600; }
+.pn-sec li > a:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+.pn-sec li[aria-current] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+.layout { grid-template-columns: minmax(0, 1fr); }
+.hero .sub { max-width: none; }
+.tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+@media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 253px; column-gap: 28px; align-items: start; max-width: 1525px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+  main > * { grid-column: 1 / -1; min-width: 0; }
+  main > .tabs { grid-column: 2; grid-row: 2; flex-direction: column; gap: 1px; margin: 14px 0 0; padding: 0 8px 10px; top: 16px; max-height: calc(100vh - 32px); overflow: hidden auto; border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: .88rem; }
+  main > .tabs::before { content: "On this page"; padding: 10px 6px 6px; font-weight: 800; color: var(--link); }
+  main > .tabs .tab { display: block; flex: none; white-space: normal; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; font-size: inherit; color: var(--link); }
+  main > .tabs .tab:hover { background: rgba(18,165,184,.10); text-decoration: underline; }
+  main > .tabs .tab[aria-current="location"] { color: var(--text); font-weight: 800; border-left-color: var(--accent); background: rgba(18,165,184,.12); }
+  main > .tabs ~ .layout { grid-column: 1; grid-row: 2; margin-top: 14px; }
+  .layout { grid-template-columns: 330px minmax(0, 1fr); gap: 28px; }
+  .top-nav { display: none; }
+  /* Ends where the article column ends: skip the "On this page" column (253px) and the gap (28px). */
+  .topbar .top-showcase { display: inline-flex; margin-left: auto; margin-right: 281px; }
+  .page-nav { display: block; order: -1; position: sticky; top: 16px; }
+  .page-nav details { max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+  .page-nav summary { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body { zoom: var(--page-zoom, .8); }
+  main > .tabs, .page-nav details { max-height: calc(100vh / var(--page-zoom, .8) - 40px); }
+}
+article.content h3:where([id]) { scroll-margin-top: 64px; }
+/* Links in the article text (see check_internal_links.py): the look of a.inline-link, at the
+   lowest priority so a page's own link styles still win. */
+:where(article.content) a:where(:not([class])) { color: var(--link); font-weight: 700; }
+:where(article.content) a:where(:not([class])):hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.section-head.sh-anim h2 { opacity: 0; transform: translateX(-10px); border-left-color: transparent; transition: opacity .5s ease, transform .5s ease, border-left-color .6s ease .2s; }
+.section-head.sh-anim.in h2 { opacity: 1; transform: none; border-left-color: var(--brand); }
+.related { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+.related h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--link); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+a.related-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+a.related-card:hover { border-color: var(--accent); }
+a.related-card:hover .rc-title { text-decoration: underline; }
+.rc-title { font-size: .93rem; font-weight: 800; line-height: 1.25; color: var(--link); }
+.rc-desc { font-size: .8rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 600px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
+.copyright { margin: 22px 0 0; font-size: .82rem; color: var(--muted); }
+/* /ARTICLE-LINKS */
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://www.manzill.com/#person",
+      "name": "Manzill Surolia",
+      "url": "https://www.manzill.com/manzill-surolia",
+      "image": "https://www.manzill.com/manzill-og.png",
+      "jobTitle": "Cyber Security & GRC Professional",
+      "knowsAbout": [
+        "Cyber Security",
+        "Cloud Security",
+        "Cloud Architecture",
+        "Microsoft Azure",
+        "Governance, Risk & Compliance"
+      ],
+      "sameAs": [
+        "https://in.linkedin.com/in/manzill",
+        "https://github.com/manzill-surolia",
+        "https://x.com/Manzill",
+        "https://news.manzill.com/",
+        "https://advocate.manzill.com/"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "headline": "Azure Architecture",
+      "description": "Microsoft Azure mapped in an animated diagram: 60 services in 10 families, one shopping order traced through Azure DNS, Front Door, Application Gateway, VM Scale Sets, Azure SQL and Blob Storage in Central India (Pune), and the AWS and Google Cloud name for each service.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.manzill.com/#person",
+        "name": "Manzill Surolia",
+        "url": "https://www.manzill.com/manzill-surolia"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.manzill.com/#person",
+        "name": "Manzill Surolia",
+        "url": "https://www.manzill.com/manzill-surolia"
+      },
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "articleSection": "Cloud",
+      "keywords": "Azure architecture, Azure services, Azure service categories, Azure compute, Azure networking, Azure Front Door, Application Gateway, VM Scale Sets, Azure SQL Database, Blob Storage, Microsoft Entra ID, Key Vault, Azure Central India, Pune, Azure vs AWS vs Google Cloud",
+      "image": "https://www.manzill.com/azure/og.png",
+      "mainEntityOfPage": "https://www.manzill.com/azure",
+      "about": [
+        "Microsoft Azure",
+        "Cloud architecture",
+        "Cloud services",
+        "Shared responsibility model",
+        "Autoscaling",
+        "Disaster recovery"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <main>
+      <section class="hero">
+        <!--TOPBAR-->
+        <div class="topbar">
+          <div class="top-row">
+            <details class="top-nav">
+              <summary>All pages</summary>
+              <nav class="tn-panel" aria-label="All pages">
+                <div class="pn-sec">
+                  <p class="pn-group">Frameworks &amp; GRC</p>
+                  <ul>
+                    <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                    <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                    <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                    <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                    <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                    <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                    <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Regulations</p>
+                  <ul>
+                    <li><a href="/iso-27001-2022" title="What it is, its 123 controls, and what changed since 2013">ISO 27001:2022 Controls, Audited</a></li>
+                    <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+                    <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Risk assessment</p>
+                  <ul>
+                    <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                    <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                    <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
+                    <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                    <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
+                    <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Security operations</p>
+                  <ul>
+                    <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                    <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                    <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                    <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                    <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                    <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                    <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Networks &amp; identity</p>
+                  <ul>
+                    <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                    <li><a href="/data-center-traffic-flow" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</a></li>
+                    <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Cloud</p>
+                  <ul>
+                    <li><a href="/azure-storage-redundancy" title="LRS, ZRS, GRS, GZRS in Pune, and a failover drill">Azure Storage Redundancy, Drilled</a></li>
+                    <li aria-current="page" title="60 services in 10 families, one order traced">Azure Architecture</li>
+                    <li><a href="/aws" title="60 services in 10 families, one order traced">AWS Architecture</a></li>
+                    <li><a href="/gcp" title="55 services in 10 families, one order traced">Google Cloud Architecture</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">AI</p>
+                  <ul>
+                    <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                    <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                    <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                    <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
+                    <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                    <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                    <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                    <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Law &amp; India</p>
+                  <ul>
+                    <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                    <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">Careers &amp; skills</p>
+                  <ul>
+                    <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                    <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                    <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                    <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+                  </ul>
+                </div>
+                <div class="pn-sec">
+                  <p class="pn-group">About</p>
+                  <ul>
+                    <li><a href="/manzill-surolia" title="Cyber security &amp; GRC &mdash; profile and all writing">Manzill Surolia</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </details>
+            <a class="top-home" href="https://www.manzill.com/">Cyber security analysis</a>
+            <span class="top-socials">
+              <a href="https://in.linkedin.com/in/manzill" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+              <a href="https://github.com/manzill-surolia" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+              <a href="/manzill-surolia">About Manzill Surolia</a>
+              <a href="/sitemap">Sitemap</a>
+            </span>
+            <a class="top-showcase" href="https://manzill-surolia.github.io/Matching-Controls" title="Map controls across 69 GRC frameworks by meaning, in your browser"><span class="sc-dot" aria-hidden="true"></span><span class="sc-name">Matching Controls</span> compare 69 frameworks <span class="sc-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <!--/TOPBAR-->
+        <h1>Azure Architecture</h1>
+        <p class="sub">Sixty Azure services in ten families, one order traced through them, and their AWS and Google Cloud names</p>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#atlas">Service map</a>
+        <a class="tab" href="#flow">Follow an order</a>
+        <a class="tab" href="#models">Who runs what</a>
+        <a class="tab" href="#equivalents">AWS &amp; Google Cloud names</a>
+        <a class="tab" href="#security">Security services</a>
+        <a class="tab" href="#bottom-line">Bottom line</a>
+      </nav>
+
+      <div class="layout">
+        <article class="content">
+
+          <section id="overview">
+            <div class="stat-grid animate">
+              <div class="stat"><span class="num">10</span><span class="lbl">service families, from compute to integration</span></div>
+              <div class="stat"><span class="num">60</span><span class="lbl">services placed on the map</span></div>
+              <div class="stat"><span class="num">10</span><span class="lbl">steps from the tap on &ldquo;Buy&rdquo; to the SMS</span></div>
+              <div class="stat"><span class="num">2&rarr;6</span><span class="lbl">servers at the Diwali peak, then back to 2</span></div>
+              <div class="stat"><span class="num">2</span><span class="lbl">regions: Pune + Chennai, both in India</span></div>
+            </div>
+            <p class="lede">Azure lists more than 200 products, but most designs are built from the same few dozen. This page puts 60 of them on one animated map in ten families, then follows a single order from a phone in Jaipur through the services that answer it, in Azure&rsquo;s Central India region in Pune.</p>
+          </section>
+
+          <section id="atlas">
+            <div class="section-head"><h2>1 &middot; Service Map</h2></div>
+            <p>Ten families cover almost every design. Each tile names six services; pick a family to read what each one does.</p>
+            <div class="atlas" id="atlas-map" data-cloud="Microsoft Azure" data-hub="10 families · 60 services">
+              <div class="at-svg"></div>
+              <p class="at-hint">&#9656; Click or tap a family (or Tab to it and press Enter) to list what each service does.</p>
+              <div class="at-list" aria-live="polite">
+              <div class="al-cat on" id="fam-compute" data-name="Compute" data-col="#2b59c3" data-icon="compute" style="--c:#2b59c3">
+                <h3>Compute</h3>
+                <ul>
+                  <li data-s="Virtual Machines"><b>Azure Virtual Machines</b> &mdash; Windows or Linux servers you rent by the second and run yourself (IaaS).</li>
+                  <li data-s="VM Scale Sets"><b>Virtual Machine Scale Sets</b> &mdash; A group of identical VMs that grows and shrinks with demand.</li>
+                  <li data-s="App Service"><b>Azure App Service</b> &mdash; Managed hosting for web apps and APIs: you ship code, Azure runs the servers.</li>
+                  <li data-s="Azure Functions"><b>Azure Functions</b> &mdash; Event-driven code that runs only when triggered, billed per execution.</li>
+                  <li data-s="Container Apps"><b>Azure Container Apps</b> &mdash; Serverless containers that scale to zero when idle.</li>
+                  <li data-s="AKS"><b>Azure Kubernetes Service (AKS)</b> &mdash; Managed Kubernetes: Azure runs the control plane, you run the workloads.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-network" data-name="Networking" data-col="#13805b" data-icon="network" style="--c:#13805b">
+                <h3>Networking</h3>
+                <ul>
+                  <li data-s="Virtual Network"><b>Azure Virtual Network (VNet)</b> &mdash; Your private network in Azure: address space, subnets and network security groups.</li>
+                  <li data-s="App Gateway"><b>Azure Application Gateway</b> &mdash; Regional layer-7 load balancer with an optional web application firewall.</li>
+                  <li data-s="Front Door"><b>Azure Front Door</b> &mdash; Global entry point: CDN caching, TLS at the edge and WAF in one service.</li>
+                  <li data-s="Azure DNS"><b>Azure DNS</b> &mdash; Hosts your domain's DNS records on Microsoft's global name servers.</li>
+                  <li data-s="VPN Gateway"><b>Azure VPN Gateway</b> &mdash; Encrypted site-to-site and point-to-site <a href="/osi-model-attacks#vpn">VPN tunnels</a> into a VNet.</li>
+                  <li data-s="ExpressRoute"><b>Azure ExpressRoute</b> &mdash; A private circuit from your office or <a href="/data-center-traffic-flow">data center</a> to Azure, off the internet.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-storage" data-name="Storage" data-col="#0b7f90" data-icon="storage" style="--c:#0b7f90">
+                <h3>Storage</h3>
+                <ul>
+                  <li data-s="Blob Storage"><b>Azure Blob Storage</b> &mdash; Object storage for files, images, backups and data lakes.</li>
+                  <li data-s="Azure Files"><b>Azure Files</b> &mdash; Managed SMB and NFS file shares.</li>
+                  <li data-s="Managed Disks"><b>Azure Managed Disks</b> &mdash; Block storage volumes attached to VMs.</li>
+                  <li data-s="Queue Storage"><b>Azure Queue Storage</b> &mdash; Simple, cheap message queue inside a storage account.</li>
+                  <li data-s="Table Storage"><b>Azure Table Storage</b> &mdash; Key-attribute NoSQL store for large volumes of simple records.</li>
+                  <li data-s="Data Lake Gen2"><b>Azure Data Lake Storage Gen2</b> &mdash; Blob Storage with a folder hierarchy, built for analytics.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-db" data-name="Databases" data-col="#7444c4" data-icon="db" style="--c:#7444c4">
+                <h3>Databases</h3>
+                <ul>
+                  <li data-s="Azure SQL Database"><b>Azure SQL Database</b> &mdash; Managed SQL Server engine: patching, backups and HA handled for you.</li>
+                  <li data-s="SQL Managed Inst."><b>Azure SQL Managed Instance</b> &mdash; Near-complete SQL Server compatibility for lift-and-shift moves.</li>
+                  <li data-s="Cosmos DB"><b>Azure Cosmos DB</b> &mdash; Globally distributed NoSQL (and PostgreSQL) database with multi-region writes.</li>
+                  <li data-s="PostgreSQL Flex"><b>Azure Database for PostgreSQL flexible server</b> &mdash; Managed open-source PostgreSQL.</li>
+                  <li data-s="MySQL Flex"><b>Azure Database for MySQL flexible server</b> &mdash; Managed open-source MySQL.</li>
+                  <li data-s="Managed Redis"><b>Azure Managed Redis</b> &mdash; In-memory cache, the successor to Azure Cache for Redis.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-ai" data-name="AI + ML" data-col="#c25410" data-icon="ai" style="--c:#c25410">
+                <h3>AI + ML</h3>
+                <ul>
+                  <li data-s="Azure OpenAI"><b>Azure OpenAI</b> &mdash; OpenAI's GPT models served from Azure regions, under Azure's access controls.</li>
+                  <li data-s="Microsoft Foundry"><b>Microsoft Foundry</b> &mdash; Platform to build, evaluate and run AI apps and agents (formerly Azure AI Foundry).</li>
+                  <li data-s="Machine Learning"><b>Azure Machine Learning</b> &mdash; Train, track and deploy your own models (MLOps).</li>
+                  <li data-s="AI Search"><b>Azure AI Search</b> &mdash; Keyword plus vector search, the retrieval half of a <a href="/ai-glossary#agents">RAG app</a>.</li>
+                  <li data-s="Doc Intelligence"><b>Azure AI Document Intelligence</b> &mdash; Reads invoices, forms and IDs into structured fields.</li>
+                  <li data-s="AI Speech"><b>Azure AI Speech</b> &mdash; Speech-to-text, text-to-speech and translation.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-sec" data-name="Identity + Security" data-col="#b4233c" data-icon="sec" style="--c:#b4233c">
+                <h3>Identity + Security</h3>
+                <ul>
+                  <li data-s="Entra ID"><b>Microsoft Entra ID</b> &mdash; Identity for people and workloads: single sign-on, MFA, conditional access.</li>
+                  <li data-s="Key Vault"><b>Azure Key Vault</b> &mdash; Stores secrets, encryption keys and certificates.</li>
+                  <li data-s="Defender for Cloud"><b>Microsoft Defender for Cloud</b> &mdash; Posture scoring and workload protection across subscriptions (a CNAPP).</li>
+                  <li data-s="Sentinel"><b>Microsoft Sentinel</b> &mdash; Cloud-native SIEM and SOAR.</li>
+                  <li data-s="Azure Firewall"><b>Azure Firewall</b> &mdash; Managed, stateful network firewall for VNets.</li>
+                  <li data-s="DDoS Protection"><b>Azure DDoS Protection</b> &mdash; Absorbs volumetric attacks on public IPs.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-ops" data-name="DevOps + Management" data-col="#4b5a6b" data-icon="ops" style="--c:#4b5a6b">
+                <h3>DevOps + Management</h3>
+                <ul>
+                  <li data-s="Azure Monitor"><b>Azure Monitor</b> &mdash; Metrics, logs (Log Analytics) and alerts; Application Insights for apps.</li>
+                  <li data-s="Azure Policy"><b>Azure Policy</b> &mdash; Rules every resource must follow, such as allowed regions or required tags.</li>
+                  <li data-s="ARM / Bicep"><b>ARM templates and Bicep</b> &mdash; Infrastructure as code, native to Azure.</li>
+                  <li data-s="Azure DevOps"><b>Azure DevOps</b> &mdash; Repos, pipelines, boards and test plans.</li>
+                  <li data-s="Cost Management"><b>Microsoft Cost Management</b> &mdash; Budgets, cost analysis and alerts.</li>
+                  <li data-s="Azure Advisor"><b>Azure Advisor</b> &mdash; Recommendations on cost, reliability, security and performance.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-iot" data-name="IoT" data-col="#5b7d10" data-icon="iot" style="--c:#5b7d10">
+                <h3>IoT</h3>
+                <ul>
+                  <li data-s="IoT Hub"><b>Azure IoT Hub</b> &mdash; Two-way messaging with millions of devices, each with its own identity.</li>
+                  <li data-s="Device Provisioning"><b>IoT Hub Device Provisioning Service</b> &mdash; Zero-touch enrolment of devices into the right hub.</li>
+                  <li data-s="IoT Edge"><b>Azure IoT Edge</b> &mdash; Runs cloud workloads as containers on devices and gateways.</li>
+                  <li data-s="IoT Operations"><b>Azure IoT Operations</b> &mdash; Arc-enabled data plane for factories and edge sites.</li>
+                  <li data-s="Digital Twins"><b>Azure Digital Twins</b> &mdash; A live graph model of buildings, plants or networks.</li>
+                  <li data-s="Stream Analytics"><b>Azure Stream Analytics</b> &mdash; SQL-like queries over live device streams.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-analytics" data-name="Analytics" data-col="#9b3377" data-icon="analytics" style="--c:#9b3377">
+                <h3>Analytics</h3>
+                <ul>
+                  <li data-s="Microsoft Fabric"><b>Microsoft Fabric</b> &mdash; One SaaS analytics platform: lakehouse, warehouse, pipelines and Power BI.</li>
+                  <li data-s="Synapse Analytics"><b>Azure Synapse Analytics</b> &mdash; Data warehouse and Spark analytics (Fabric is its successor for new work).</li>
+                  <li data-s="Data Factory"><b>Azure Data Factory</b> &mdash; Pipelines that move and transform data (ETL).</li>
+                  <li data-s="Databricks"><b>Azure Databricks</b> &mdash; Apache Spark lakehouse, run as a first-party Azure service.</li>
+                  <li data-s="Data Explorer"><b>Azure Data Explorer</b> &mdash; Fast queries over logs and time series, in KQL.</li>
+                  <li data-s="Event Hubs"><b>Azure Event Hubs</b> &mdash; Big-data event ingestion, Kafka-compatible.</li>
+                </ul>
+              </div>
+              <div class="al-cat" id="fam-integration" data-name="Integration" data-col="#8a5a00" data-icon="integration" style="--c:#8a5a00">
+                <h3>Integration</h3>
+                <ul>
+                  <li data-s="Logic Apps"><b>Azure Logic Apps</b> &mdash; Low-code workflows with hundreds of ready connectors.</li>
+                  <li data-s="API Management"><b>Azure API Management</b> &mdash; Publish, secure, throttle and document APIs.</li>
+                  <li data-s="Service Bus"><b>Azure Service Bus</b> &mdash; Enterprise message queues and publish-subscribe topics.</li>
+                  <li data-s="Event Grid"><b>Azure Event Grid</b> &mdash; Routes events from Azure services and apps to handlers.</li>
+                  <li data-s="Notification Hubs"><b>Azure Notification Hubs</b> &mdash; Push notifications to iOS and Android at scale.</li>
+                  <li data-s="Web PubSub"><b>Azure Web PubSub</b> &mdash; Real-time WebSocket messaging to browsers and apps.</li>
+                </ul>
+              </div>
+              </div>
+            </div>
+            <p>Two things stand out on Azure&rsquo;s map. Identity is a single product, Microsoft Entra ID, shared with Microsoft 365, so the accounts people use for email are the same ones that sign in to the cloud. And many services come in a newer, zone-aware edition (&ldquo;flexible server&rdquo;, &ldquo;Managed Redis&rdquo;): that is the one to choose for new work.</p>
+          </section>
+
+          <section id="flow">
+            <div class="section-head"><h2>2 &middot; Follow an Order</h2></div>
+            <p><strong>RangKart</strong>, a fictional block-print store from Jaipur, sells online on Azure. Most days two servers are enough; in the week before Diwali it needs six. Below is one order, from the tap on &ldquo;Buy&rdquo; to the confirmation SMS, through eleven services. Press play, or pick a step.</p>
+            <div class="cflow" id="cflow">
+              <div class="cf-ui">
+                <div class="cf-bar">
+                  <button type="button" class="cf-play" aria-pressed="false">&#9654; Play</button>
+                  <div class="cf-steps" role="group" aria-label="Steps"></div>
+                  <button type="button" class="cf-spike" aria-pressed="false">Simulate the Diwali sale</button>
+                </div>
+                <div class="cf-svg"></div>
+                <div class="cf-cap" aria-live="polite"></div>
+              </div>
+              <ol class="cf-list">
+                <li><strong>Name lookup.</strong> The phone asks Azure DNS where <code>rangkart.in</code> lives. The answer is Front Door&rsquo;s address at the edge, not any server in Pune.</li>
+                <li><strong>Edge and WAF.</strong> The request reaches the nearest Front Door point of presence. TLS ends there, the WAF policy checks it against managed rules (SQL injection, bad bots), and product images come straight from the edge cache.</li>
+                <li><strong>Load balancer.</strong> Dynamic requests cross Microsoft&rsquo;s network to Pune. Application Gateway, spread over the three zones, sends <code>/api</code> calls to a VM that passed its last health probe.</li>
+                <li><strong>Compute.</strong> A VM in the Scale Set runs the shop&rsquo;s code. Every VM is built from the same image, so any of them can answer, and the set keeps at least one per zone.</li>
+                <li><strong>Identity and secrets.</strong> The VM has a managed identity: it gets a token from Microsoft Entra ID and reads the database connection string from Key Vault. No password sits in code or in a config file.</li>
+                <li><strong>Database.</strong> The order is written to Azure SQL Database in its zone-redundant configuration, so a copy sits in each Pune zone and losing a zone loses nothing committed.</li>
+                <li><strong>Object storage.</strong> The invoice PDF goes to Blob Storage. The customer downloads it later through a short-lived SAS link, straight from storage, never through the VMs.</li>
+                <li><strong>Background work.</strong> The app does not make the customer wait for the SMS: it drops an &ldquo;order placed&rdquo; message on a Service Bus queue and replies at once. An Azure Function picks the message up and sends the SMS and email.</li>
+                <li><strong>Monitor and scale.</strong> Every VM sends metrics and logs to Azure Monitor. An autoscale rule adds VMs when average CPU stays above 70% and removes them when it falls below 30%. Press the Diwali button to watch it.</li>
+                <li><strong>Paired region.</strong> Pune&rsquo;s pair is Chennai. A geo-replica of the database (a failover group) and geo-redundant storage keep a copy there, a few seconds to minutes behind, so even a regional outage costs minutes of data, not the business.</li>
+              </ol>
+              <script type="application/json" id="flow-data">{"aria": "Microsoft Azure request flow: a customer order traced through DNS, edge, load balancer, compute, identity, secrets, database, storage, queue, function, monitoring and a second region.", "region": "CENTRAL INDIA (PUNE) · 3 AVAILABILITY ZONES", "pair": ["PAIRED REGION: SOUTH INDIA (CHENNAI)", "SQL geo-replica + geo-redundant storage"], "global": "GLOBAL", "inst": "VM", "cpu": "{n} VMs · CPU {c}%", "nodes": {"user": ["Customer", "Phone in Jaipur", "#4b5a6b"], "dns": ["DNS", "Azure DNS", "#13805b"], "id": ["Identity", "Microsoft Entra ID", "#b4233c"], "edge": ["Edge + WAF", "Azure Front Door", "#13805b"], "lb": ["Load balancer", "Application Gateway", "#13805b"], "kv": ["Secrets", "Key Vault", "#b4233c"], "vm": ["Compute", "Virtual Machine Scale Set", "#2b59c3"], "db": ["Database", "Azure SQL Database", "#7444c4"], "st": ["Objects", "Blob Storage", "#0b7f90"], "mon": ["Monitoring", "Azure Monitor", "#4b5a6b"], "q": ["Queue", "Service Bus", "#8a5a00"], "fn": ["Function", "Azure Functions", "#2b59c3"], "dr": ["Second region", "PAIRED REGION: SOUTH INDIA (CHENNAI)", "#0e3a5f"]}, "steps": [{"t": "Name lookup", "e": ["user-dns"], "n": ["user", "dns"]}, {"t": "Edge and WAF", "e": ["user-edge"], "n": ["user", "edge"]}, {"t": "Load balancer", "e": ["edge-lb"], "n": ["edge", "lb"]}, {"t": "Compute", "e": ["lb-vm"], "n": ["lb", "vm"]}, {"t": "Identity and secrets", "e": ["vm-id", "vm-kv"], "n": ["vm", "id", "kv"]}, {"t": "Database", "e": ["vm-db"], "n": ["vm", "db"]}, {"t": "Object storage", "e": ["vm-st"], "n": ["vm", "st"]}, {"t": "Background work", "e": ["vm-q", "q-fn"], "n": ["vm", "q", "fn"]}, {"t": "Monitor and scale", "e": ["vm-mon"], "n": ["vm", "mon"]}, {"t": "Paired region", "e": ["db-dr", "st-dr"], "n": ["db", "st", "dr"]}], "spikeOn": "Simulate the Diwali sale", "spikeOff": "End the sale", "spikeCapOn": "<b>Diwali sale.<\/b> Traffic triples, average CPU passes 70% and Azure Monitor&rsquo;s autoscale rule adds VMs one at a time until there are six. Application Gateway starts sending traffic to each new VM as soon as it passes its health probe.", "spikeCapOff": "<b>Sale over.<\/b> CPU drops below 30%, so autoscale removes VMs one by one, back to the two-VM floor. RangKart pays for six VMs only for the days it needed them."}</script>
+            </div>
+            <p><strong>Why Pune:</strong> Central India has three availability zones, so each tier can be spread over separate buildings, and Azure pairs it with South India in Chennai for disaster recovery. Keeping both copies in India also keeps customers&rsquo; personal data in the country, the simplest position under India&rsquo;s <a href="/dpdp-gdpr-iso-27701">DPDP Act</a>.</p>
+          </section>
+
+          <section id="models">
+            <div class="section-head"><h2>3 &middot; Who Runs What</h2></div>
+            <p>Every service on the map sits somewhere between renting a bare server and renting finished software. The further right, the more Microsoft runs and the less RangKart has to patch. One row never moves: the data you put in, and who you let at it, are always yours.</p>
+            <div class="rg-wrap">
+              <div class="rgrid animate" role="table" aria-label="Who manages each layer, from on-premises to SaaS">
+                <div class="h"></div>
+                <div class="h">On-premises<small>your own server room</small></div>
+                <div class="h">IaaS<small>Virtual Machines</small></div>
+                <div class="h">PaaS<small>App Service</small></div>
+                <div class="h">Serverless<small>Azure Functions</small></div>
+                <div class="h">SaaS<small>Microsoft 365</small></div>
+                <div class="rl">Data &amp; who can access it</div>
+                <div class="c y" style="--d:0.00s">You</div>
+                <div class="c y" style="--d:0.09s">You</div>
+                <div class="c y" style="--d:0.18s">You</div>
+                <div class="c y" style="--d:0.27s">You</div>
+                <div class="c y" style="--d:0.36s">You</div>
+                <div class="rl">Application code</div>
+                <div class="c y" style="--d:0.04s">You</div>
+                <div class="c y" style="--d:0.13s">You</div>
+                <div class="c y" style="--d:0.22s">You</div>
+                <div class="c y" style="--d:0.31s">You</div>
+                <div class="c p" style="--d:0.40s">Provider</div>
+                <div class="rl">Scaling &amp; capacity</div>
+                <div class="c y" style="--d:0.08s">You</div>
+                <div class="c s" style="--d:0.17s">Shared</div>
+                <div class="c s" style="--d:0.26s">Shared</div>
+                <div class="c p" style="--d:0.35s">Provider</div>
+                <div class="c p" style="--d:0.44s">Provider</div>
+                <div class="rl">Runtime &amp; middleware</div>
+                <div class="c y" style="--d:0.12s">You</div>
+                <div class="c y" style="--d:0.21s">You</div>
+                <div class="c p" style="--d:0.30s">Provider</div>
+                <div class="c p" style="--d:0.39s">Provider</div>
+                <div class="c p" style="--d:0.48s">Provider</div>
+                <div class="rl">Operating system &amp; patches</div>
+                <div class="c y" style="--d:0.16s">You</div>
+                <div class="c y" style="--d:0.25s">You</div>
+                <div class="c p" style="--d:0.34s">Provider</div>
+                <div class="c p" style="--d:0.43s">Provider</div>
+                <div class="c p" style="--d:0.52s">Provider</div>
+                <div class="rl">Virtualisation &amp; host network</div>
+                <div class="c y" style="--d:0.20s">You</div>
+                <div class="c p" style="--d:0.29s">Provider</div>
+                <div class="c p" style="--d:0.38s">Provider</div>
+                <div class="c p" style="--d:0.47s">Provider</div>
+                <div class="c p" style="--d:0.56s">Provider</div>
+                <div class="rl">Physical servers &amp; building</div>
+                <div class="c y" style="--d:0.24s">You</div>
+                <div class="c p" style="--d:0.33s">Provider</div>
+                <div class="c p" style="--d:0.42s">Provider</div>
+                <div class="c p" style="--d:0.51s">Provider</div>
+                <div class="c p" style="--d:0.60s">Provider</div>
+              </div>
+            </div>
+            <div class="rg-key"><span class="y">You run it</span><span class="s">Shared: you set the rules, the provider supplies it</span><span class="p">The provider runs it</span></div>
+          </section>
+
+          <section id="equivalents">
+            <div class="section-head"><h2>4 &middot; The Same Jobs on AWS and Google Cloud</h2></div>
+            <p>The same jobs exist on every cloud under other names. If you know Azure, this table maps it across; the same map is drawn for <a href="/aws">AWS</a> and for <a href="/gcp">Google Cloud</a>. &ldquo;Equivalent&rdquo; means it does the same job, not that it is identical: limits, features and prices differ.</p>
+            <div class="table-wrap animate">
+              <table class="data-table">
+                <thead><tr><th>Job</th><th class="own">Azure</th><th>AWS</th><th>Google Cloud</th></tr></thead>
+                <tbody>
+                  <tr class="grp" style="--c:#2b59c3"><td colspan="4">Compute</td></tr>
+                  <tr><td>Virtual machines</td><td class="own">Virtual Machines</td><td>Amazon EC2</td><td>Compute Engine</td></tr>
+                  <tr><td>Autoscaling group of VMs</td><td class="own">Virtual Machine Scale Sets</td><td>EC2 Auto Scaling</td><td>Managed instance groups</td></tr>
+                  <tr><td>Managed app platform</td><td class="own">App Service</td><td>Elastic Beanstalk</td><td>App Engine</td></tr>
+                  <tr><td>Serverless functions</td><td class="own">Azure Functions</td><td>AWS Lambda</td><td>Cloud Run functions</td></tr>
+                  <tr><td>Serverless containers</td><td class="own">Container Apps</td><td>AWS Fargate (with ECS or EKS)</td><td>Cloud Run</td></tr>
+                  <tr><td>Managed Kubernetes</td><td class="own">AKS</td><td>Amazon EKS</td><td>GKE</td></tr>
+                  <tr class="grp" style="--c:#13805b"><td colspan="4">Networking</td></tr>
+                  <tr><td>Private network</td><td class="own">Virtual Network (regional)</td><td>Amazon VPC (regional)</td><td>VPC (global)</td></tr>
+                  <tr><td>Layer-7 load balancer</td><td class="own">Application Gateway</td><td>Application Load Balancer</td><td>Application Load Balancer</td></tr>
+                  <tr><td>Global edge, CDN and WAF</td><td class="own">Front Door</td><td>CloudFront + AWS WAF</td><td>Cloud CDN + Cloud Armor</td></tr>
+                  <tr><td>DNS</td><td class="own">Azure DNS</td><td>Route 53</td><td>Cloud DNS</td></tr>
+                  <tr><td>Private line to the cloud</td><td class="own">ExpressRoute</td><td>Direct Connect</td><td>Cloud Interconnect</td></tr>
+                  <tr class="grp" style="--c:#0b7f90"><td colspan="4">Storage</td></tr>
+                  <tr><td>Object storage</td><td class="own">Blob Storage</td><td>Amazon S3</td><td>Cloud Storage</td></tr>
+                  <tr><td>Block storage for VMs</td><td class="own">Managed Disks</td><td>Amazon EBS</td><td>Persistent Disk / Hyperdisk</td></tr>
+                  <tr><td>File shares</td><td class="own">Azure Files</td><td>Amazon EFS / FSx</td><td>Filestore</td></tr>
+                  <tr class="grp" style="--c:#7444c4"><td colspan="4">Databases</td></tr>
+                  <tr><td>Managed relational database</td><td class="own">Azure SQL Database, PostgreSQL / MySQL flexible server</td><td>Amazon RDS, Aurora</td><td>Cloud SQL, AlloyDB</td></tr>
+                  <tr><td>Globally distributed database</td><td class="own">Cosmos DB</td><td>DynamoDB global tables</td><td>Spanner</td></tr>
+                  <tr><td>In-memory cache</td><td class="own">Azure Managed Redis</td><td>ElastiCache</td><td>Memorystore</td></tr>
+                  <tr class="grp" style="--c:#c25410"><td colspan="4">AI + ML</td></tr>
+                  <tr><td>Hosted foundation models</td><td class="own">Azure OpenAI in Microsoft Foundry</td><td>Amazon Bedrock</td><td>Gemini on Vertex AI</td></tr>
+                  <tr><td>ML platform</td><td class="own">Azure Machine Learning</td><td>SageMaker AI</td><td>Vertex AI</td></tr>
+                  <tr><td>Search for RAG</td><td class="own">Azure AI Search</td><td>Amazon Kendra / OpenSearch</td><td>Vertex AI Search</td></tr>
+                  <tr class="grp" style="--c:#b4233c"><td colspan="4">Identity + Security</td></tr>
+                  <tr><td>Workforce identity and SSO</td><td class="own">Microsoft Entra ID</td><td>IAM Identity Center</td><td>Cloud Identity</td></tr>
+                  <tr><td>Permissions on resources</td><td class="own">Azure RBAC</td><td>AWS IAM</td><td>Cloud IAM</td></tr>
+                  <tr><td>Secrets</td><td class="own">Key Vault</td><td>Secrets Manager</td><td>Secret Manager</td></tr>
+                  <tr><td>Encryption keys</td><td class="own">Key Vault / Managed HSM</td><td>AWS KMS</td><td>Cloud KMS</td></tr>
+                  <tr><td>Posture and threat detection</td><td class="own">Defender for Cloud</td><td>Security Hub + GuardDuty</td><td>Security Command Center</td></tr>
+                  <tr><td>SIEM</td><td class="own">Microsoft Sentinel</td><td>Security Lake + a partner SIEM <span class="gone">(no first-party SIEM)</span></td><td>Google Security Operations</td></tr>
+                  <tr><td>WAF and DDoS</td><td class="own">Azure WAF + DDoS Protection</td><td>AWS WAF + Shield</td><td>Cloud Armor</td></tr>
+                  <tr class="grp" style="--c:#4b5a6b"><td colspan="4">DevOps + Management</td></tr>
+                  <tr><td>Metrics, logs, alerts</td><td class="own">Azure Monitor</td><td>CloudWatch</td><td>Cloud Monitoring + Logging</td></tr>
+                  <tr><td>Audit log of admin actions</td><td class="own">Activity log</td><td>CloudTrail</td><td>Cloud Audit Logs</td></tr>
+                  <tr><td>Guardrails on resources</td><td class="own">Azure Policy</td><td>AWS Config + Organizations SCPs</td><td>Organization Policy</td></tr>
+                  <tr><td>Native infrastructure as code</td><td class="own">ARM / Bicep</td><td>CloudFormation</td><td>Infrastructure Manager (Terraform)</td></tr>
+                  <tr><td>CI/CD</td><td class="own">Azure DevOps Pipelines</td><td>CodePipeline</td><td>Cloud Build + Cloud Deploy</td></tr>
+                  <tr><td>Cost tracking</td><td class="own">Cost Management</td><td>Cost Explorer + Budgets</td><td>Cloud Billing reports + budgets</td></tr>
+                  <tr class="grp" style="--c:#5b7d10"><td colspan="4">IoT</td></tr>
+                  <tr><td>Device hub</td><td class="own">IoT Hub</td><td>IoT Core</td><td><span class="gone">none since 2023: partner MQTT broker + Pub/Sub</span></td></tr>
+                  <tr><td>Edge runtime</td><td class="own">IoT Edge / IoT Operations</td><td>IoT Greengrass</td><td>Google Distributed Cloud</td></tr>
+                  <tr class="grp" style="--c:#9b3377"><td colspan="4">Analytics</td></tr>
+                  <tr><td>Data warehouse</td><td class="own">Fabric / Synapse</td><td>Redshift</td><td>BigQuery</td></tr>
+                  <tr><td>ETL pipelines</td><td class="own">Data Factory</td><td>AWS Glue</td><td>Dataflow / Data Fusion</td></tr>
+                  <tr><td>Managed Spark</td><td class="own">Azure Databricks</td><td>Amazon EMR</td><td>Dataproc</td></tr>
+                  <tr><td>Event streaming</td><td class="own">Event Hubs</td><td>Kinesis Data Streams</td><td>Pub/Sub</td></tr>
+                  <tr class="grp" style="--c:#8a5a00"><td colspan="4">Integration</td></tr>
+                  <tr><td>Message queue</td><td class="own">Service Bus</td><td>Amazon SQS</td><td>Pub/Sub / Cloud Tasks</td></tr>
+                  <tr><td>Event routing</td><td class="own">Event Grid</td><td>EventBridge</td><td>Eventarc</td></tr>
+                  <tr><td>Workflow orchestration</td><td class="own">Logic Apps</td><td>Step Functions</td><td>Workflows</td></tr>
+                  <tr><td>API management</td><td class="own">API Management</td><td>API Gateway</td><td>Apigee</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="security">
+            <div class="section-head"><h2>5 &middot; Security Services</h2></div>
+            <p>Security on Azure is a family of its own, but it touches every tile. <strong>Microsoft Entra ID</strong> is the front door for people and for workloads: with <a href="/saml-oauth-ssh">single sign-on</a>, MFA and conditional access it is where a <a href="/evolution-of-cybersecurity">zero trust</a> design starts. Managed identities, used in step 5 above, give workloads the same treatment without a password.</p>
+            <p><strong>Microsoft Defender for Cloud</strong> is Azure&rsquo;s <a href="/cybersecurity-tooling-landscape">CNAPP</a>: it scores the posture of every subscription against benchmarks and protects VMs, containers, databases and storage. <strong>Microsoft Sentinel</strong> is the <a href="/soc-siem-soar">SIEM and SOAR</a> on top, fed by Entra sign-ins, Defender alerts and the activity log.</p>
+            <p>Around them sit the WAF on Front Door, DDoS Protection, Azure Firewall and Key Vault: layers that fail independently, which is what <a href="/12-pillars-of-cyber-defense">defense in depth</a> means in practice. For the data itself, Azure&rsquo;s <a href="/azure-storage-redundancy">storage redundancy</a> options decide what survives a zone or region outage. An <a href="/iso-27001-2022">ISO 27001</a> auditor reviews all of it under control 5.23, information security for use of cloud services.</p>
+          </section>
+
+          <section id="bottom-line">
+            <div class="section-head"><h2>Bottom line</h2></div>
+            <ul class="takeaways">
+              <li>Ten families cover almost any Azure design; a real one usually draws on 10 to 20 services, not 200.</li>
+              <li>Put Front Door, Application Gateway and a Scale Set across three zones and a building fire is a non-event.</li>
+              <li>Managed identities plus Key Vault remove passwords from code: the quickest security win on the map.</li>
+              <li>Know the AWS and Google Cloud names too: the jobs are the same, so the skills carry across.</li>
+            </ul>
+            <p class="method"><strong>Sources &amp; method.</strong> RangKart is fictional. Service names, families and descriptions follow Microsoft Learn: <strong>&ldquo;Describe the core architectural components of Azure&rdquo;</strong> (AZ-900), the <strong>Azure products</strong> directory, <strong>&ldquo;Azure regions list&rdquo;</strong>, <strong>&ldquo;Azure region pairs and nonpaired regions&rdquo;</strong>, <strong>&ldquo;Shared responsibility in the cloud&rdquo;</strong> and <strong>&ldquo;Azure for AWS professionals&rdquo;</strong>. The ten families mirror Microsoft&rsquo;s own grouping; the diagram, the choice of six services per family and the order flow are this page&rsquo;s. Azure renames products often (Azure AD became Microsoft Entra ID, Azure AI Foundry became Microsoft Foundry): names are as of December 2026.</p>
+          </section>
+
+          <!--RELATED-->
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related pages</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/aws"><span class="rc-title">AWS Architecture</span><span class="rc-desc">Amazon Web Services mapped in an animated diagram: 60 services in 10 families, one shopping order traced through Route 53, CloudFront, an Application Load Balancer, EC2 Auto Scaling, RDS and S3 in the Mumbai region, and the Azure and Google Cloud name for each service.</span></a>
+              <a class="related-card" href="/gcp"><span class="rc-title">Google Cloud Architecture</span><span class="rc-desc">Google Cloud mapped in an animated diagram: 55 services in 10 families, one shopping order traced through Cloud DNS, Cloud Armor, the global Application Load Balancer, a managed instance group, Cloud SQL and Cloud Storage in Mumbai, and the Azure and AWS name for each service.</span></a>
+              <a class="related-card" href="/azure-storage-redundancy"><span class="rc-title">Azure Storage Redundancy, Drilled</span><span class="rc-desc">LRS, ZRS, GRS and GZRS explained on one Indian example: a startup in Azure Central India (Pune) with its pair in South India (Chennai). Where each copy lives, what survives which disaster, which data gets which option, CLI commands, and a failover drill.</span></a>
+            </div>
+          </section>
+          <p class="copyright">&copy; 2026 Manzill Surolia. All rights reserved.</p>
+          <!--/RELATED-->
+        </article>
+        <!--ALLPAGES-->
+        <nav class="page-nav" aria-label="All pages">
+          <details>
+          <summary>All pages <span class="pn-count">(45)</span></summary>
+          <div class="pn-body">
+            <div class="pn-sec">
+              <p class="pn-group">Frameworks &amp; GRC</p>
+              <ul>
+                <li><a href="/" title="58 security &amp; privacy frameworks, vectorised">Regulatory Controls, Decoded</a></li>
+                <li><a href="/choosing-a-security-framework" title="10 frameworks, one decision">Choosing a Security Framework</a></li>
+                <li><a href="/grc-decoded" title="Governance, risk &amp; compliance as one system">GRC, Decoded</a></li>
+                <li><a href="/ciso-cybersecurity-strategy" title="Building a cybersecurity strategy in 9 steps">CISO Playbook</a></li>
+                <li><a href="/cybersecurity-kris" title="Measuring risk, not activity: 24 KPI&ndash;KRI pairs">Cybersecurity KRIs</a></li>
+                <li><a href="/isms-document-set" title="What ISO 27001 actually requires on paper">ISMS Document Set</a></li>
+                <li><a href="/grc-platforms" title="15 tools grouped by what each does best">GRC Platforms Compared</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Regulations</p>
+              <ul>
+                <li><a href="/iso-27001-2022" title="What it is, its 123 controls, and what changed since 2013">ISO 27001:2022 Controls, Audited</a></li>
+                <li><a href="/saudi-nca-controls" title="ECC baseline plus CCC, DCC, CSCC and OTCC">Saudi NCA Controls Decoded</a></li>
+                <li><a href="/dpdp-gdpr-iso-27701" title="India&rsquo;s privacy law, the GDPR and the standard, side by side">DPDP vs GDPR vs ISO 27701</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Risk assessment</p>
+              <ul>
+                <li><a href="/qualitative-risk-matrix" title="Likelihood and impact in words, combined by NIST&rsquo;s tables">Qualitative Risk Matrix, Decoded</a></li>
+                <li><a href="/semi-quantitative-risk-scoring" title="Likelihood &times; impact = 1&ndash;25, and where it breaks">Semi-Quantitative Risk Scoring, Decoded</a></li>
+                <li><a href="/owasp-risk-rating" title="16 factors, 0&ndash;9 each, Note to Critical">OWASP Risk Rating, Worked Through</a></li>
+                <li><a href="/fmea-risk-priority-number" title="Severity &times; occurrence &times; detection = 1&ndash;1,000">FMEA Risk Priority Number, Decoded</a></li>
+                <li><a href="/vulnerability-scoring" title="Severity, odds, exploited now, and what to do">CVSS, EPSS, KEV &amp; SSVC, Compared</a></li>
+                <li><a href="/inherent-vs-residual-risk" title="Residual = inherent &times; (1 &minus; control effectiveness)">Inherent vs Residual Risk, Quantified</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Security operations</p>
+              <ul>
+                <li><a href="/soc-siem-soar" title="What each layer of the detection pipeline does">SOC &middot; SIEM &middot; SOAR</a></li>
+                <li><a href="/cybersecurity-kpis" title="24 metrics, 8 domains, the two clocks that matter">Cybersecurity KPIs</a></li>
+                <li><a href="/cybersecurity-tooling-landscape" title="~150 tools across 17 categories, mapped to 6 jobs">Cybersecurity Tooling Landscape, Mapped</a></li>
+                <li><a href="/12-pillars-of-cyber-defense" title="The defense-in-depth blueprint, mapped">12 Pillars of Cyber Defense</a></li>
+                <li><a href="/evolution-of-cybersecurity" title="2000 &rarr; 2035: five eras, one moving perimeter">Evolution of Cybersecurity</a></li>
+                <li><a href="/open-source-security-stack" title="10 projects wired into a lab and a pipeline">Open-Source Security Stack</a></li>
+                <li><a href="/osint-search-engines" title="24 engines, 7 questions, a monthly self-check">OSINT &amp; Attack-Surface Search Engines</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Networks &amp; identity</p>
+              <ul>
+                <li><a href="/osi-model-attacks" title="7 layers, their attacks and their defences">OSI Model, Attacked Layer by Layer</a></li>
+                <li><a href="/data-center-traffic-flow" title="Three journeys, hop by hop, from the edge to the server">Data Center Traffic Flow, Illustrated</a></li>
+                <li><a href="/saml-oauth-ssh" title="SAML vs OAuth vs OIDC vs SSH">Authentication Protocols, Decoded</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Cloud</p>
+              <ul>
+                <li><a href="/azure-storage-redundancy" title="LRS, ZRS, GRS, GZRS in Pune, and a failover drill">Azure Storage Redundancy, Drilled</a></li>
+                <li aria-current="page" title="60 services in 10 families, one order traced">Azure Architecture</li>
+                <li><a href="/aws" title="60 services in 10 families, one order traced">AWS Architecture</a></li>
+                <li><a href="/gcp" title="55 services in 10 families, one order traced">Google Cloud Architecture</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">AI</p>
+              <ul>
+                <li><a href="/ai-security" title="Prompt injection, OWASP LLM Top 10, AI governance">AI Security: New Attack Surface</a></li>
+                <li><a href="/shadow-ai" title="Unapproved AI, found and governed">Shadow AI: 8 Places It Hides</a></li>
+                <li><a href="/how-llms-work" title="Tokens, attention, training &mdash; and where risk enters">How LLMs Work, Explained</a></li>
+                <li><a href="/how-llms-work-continued" title="13 steps with the maths, from one weight to ChatGPT">How LLMs Work, Continued</a></li>
+                <li><a href="/ai-glossary" title="AI terms in plain English, with the risk angle">AI Glossary</a></li>
+                <li><a href="/prompt-frameworks" title="8 acronyms, 7 elements, safe prompting at work">Prompt Frameworks, Compared</a></li>
+                <li><a href="/ai-tools-landscape" title="22 AI tools by job, with the governance question">AI Tools Landscape, Mapped</a></li>
+                <li><a href="/llm-trading-agents" title="8 failure modes, guardrails and SEBI&rsquo;s algo rules">LLM Trading Agents: Risks &amp; Guardrails</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Law &amp; India</p>
+              <ul>
+                <li><a href="/cyber-crime-and-law-in-india" title="IT Act sections &amp; penalties, corrected">Cyber Crime &amp; Law in India</a></li>
+                <li><a href="/hacking-gadgets-india" title="7 pocket tools, their defences, and the legal line">Hacking Gadgets &amp; Indian Law</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">Careers &amp; skills</p>
+              <ul>
+                <li><a href="/cybersecurity-certification-map" title="40+ certs across 8 domains &mdash; pick a lane">Cybersecurity Certification Map</a></li>
+                <li><a href="/red-blue-purple-teams" title="Who attacks, who defends, and careers in each">Red, Blue &amp; Purple Teams</a></li>
+                <li><a href="/devops-devsecops-skills" title="One wish-list, six roles, security in the pipeline">DevOps vs DevSecOps Skills</a></li>
+                <li><a href="/project-management-templates" title="The dozen documents a security project needs">Project Documents for Security Projects</a></li>
+              </ul>
+            </div>
+            <div class="pn-sec">
+              <p class="pn-group">About</p>
+              <ul>
+                <li><a href="/manzill-surolia" title="Cyber security &amp; GRC &mdash; profile and all writing">Manzill Surolia</a></li>
+              </ul>
+            </div>
+          </div>
+          </details>
+          <script>(function(){function go(){function ctr(b){var c=b&&b.querySelector('li[aria-current="page"]');if(c)b.scrollTop=Math.max(0,c.offsetTop-(c.offsetParent===b?0:b.offsetTop)-(b.clientHeight-c.offsetHeight)/2);}var mq=window.matchMedia('(min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine)'),d=document.querySelector('.page-nav details');if(d){var o=function(){d.open=mq.matches;if(d.open)ctr(d);};o();if(mq.addEventListener)mq.addEventListener('change',o);else mq.addListener(o);}var t=document.querySelector('.top-nav');if(t){t.addEventListener('toggle',function(){if(t.open)ctr(t.querySelector('.tn-panel'));});document.addEventListener('click',function(e){if(t.open&&!t.contains(e.target))t.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.open){t.open=false;t.querySelector('summary').focus();}});}var bar=document.querySelector('.tabs'),secs=[],cur=null,tick=false;if(bar)[].forEach.call(bar.querySelectorAll('a.tab[href^="#"]'),function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push([el,a]);});function spy(){tick=false;var off=mq.matches?120:bar.getBoundingClientRect().bottom+24,act=secs[0][1];secs.forEach(function(p){if(p[0].getBoundingClientRect().top<=off)act=p[1];});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)act=secs[secs.length-1][1];if(act!==cur){if(cur)cur.removeAttribute('aria-current');act.setAttribute('aria-current','location');cur=act;bar.scrollTo({left:Math.max(0,act.offsetLeft-(bar.clientWidth-act.offsetWidth)/2),top:Math.max(0,act.offsetTop-(bar.clientHeight-act.offsetHeight)/2),behavior:'smooth'});}}if(secs.length){window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.section-head'),function(h){h.classList.add('sh-anim');io.observe(h);});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+        </nav>
+        <!--/ALLPAGES-->
+      </div>
+    </main>
+
+    <script>
+    (function () {
+      var els = document.querySelectorAll('.animate');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+    </script>
+
+    <script>
+    (function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+      function txt(n, a, s, p) { var e = el(n, a, p); e.textContent = s; return e; }
+      function fit(t, max) { try { if (t.getComputedTextLength() > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch (e) {} }
+      function onView(node, fn) {
+        if (!('IntersectionObserver' in window)) { fn(); return; }
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } }); }, { threshold: 0.2 });
+        io.observe(node);
+      }
+      var ICON = {
+        compute: 'M4.5 4.5h7v7h-7zM6.5 1.5v3M9.5 1.5v3M6.5 11.5v3M9.5 11.5v3M1.5 6.5h3M1.5 9.5h3M11.5 6.5h3M11.5 9.5h3',
+        network: 'M8 2.2a1.6 1.6 0 1 0 .01 0M3 11.4a1.6 1.6 0 1 0 .01 0M13 11.4a1.6 1.6 0 1 0 .01 0M8 5.4v3.2M8 8.6l-3.8 3.2M8 8.6l3.8 3.2',
+        storage: 'M2 2.5h12v3H2zM2 6.5h12v3H2zM2 10.5h12v3H2zM4 4h1M4 8h1M4 12h1',
+        db: 'M3 4c0-2 10-2 10 0v8c0 2-10 2-10 0zM3 4c0 2 10 2 10 0M3 8c0 2 10 2 10 0',
+        ai: 'M8 1.5l1.5 4.2 4.2 1.5-4.2 1.5L8 13l-1.5-4.3-4.2-1.5 4.2-1.5zM13 11.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z',
+        sec: 'M8 1.5l5.5 2.2v4c0 3.3-2.4 5.7-5.5 6.8-3.1-1.1-5.5-3.5-5.5-6.8v-4zM5.7 8l1.6 1.6 3-3.2',
+        ops: 'M13.2 8a5.2 5.2 0 1 1-1.6-3.8M13.4 1.8v3.1h-3.1',
+        iot: 'M5.5 9.5h5v5h-5zM4.2 6.6a5 5 0 0 1 7.6 0M2 4.2a8.2 8.2 0 0 1 12 0',
+        analytics: 'M2 14h12M4 12V8.5M8 12V3.5M12 12V6.5',
+        integration: 'M2 5h11l-3-3M14 11H3l3 3'
+      };
+
+      /* ---------- service map ---------- */
+      var atlas = document.getElementById('atlas-map');
+      if (atlas) {
+        var wrap = atlas.querySelector('.at-svg');
+        var cats = [].map.call(atlas.querySelectorAll('.al-cat'), function (c) {
+          return { el: c, id: c.id, name: c.getAttribute('data-name'), col: c.getAttribute('data-col'), icon: c.getAttribute('data-icon'),
+                   items: [].map.call(c.querySelectorAll('li'), function (li) { return li.getAttribute('data-s'); }) };
+        });
+        var sel = cats[0].id, key = null, shown = false, tiles = {}, links = {};
+        var select = function (id, focus) {
+          sel = id;
+          cats.forEach(function (c) {
+            var on = c.id === id;
+            c.el.classList.toggle('on', on);
+            if (tiles[c.id]) { tiles[c.id].classList.toggle('sel', on); tiles[c.id].classList.toggle('dim', !on); tiles[c.id].setAttribute('aria-pressed', String(on)); }
+            if (links[c.id]) { links[c.id].classList.toggle('sel', on); links[c.id].style.stroke = on ? c.col : ''; }
+          });
+        };
+        var build = function () {
+          var narrow = wrap.clientWidth < 600, k = narrow ? 'n' : 'w';
+          if (k === key) return;
+          key = k; wrap.innerHTML = ''; tiles = {}; links = {};
+          var W, H, pos = [], cols = narrow ? 2 : 5, tw = narrow ? 172 : 148, th = narrow ? 172 : 176, gx = narrow ? 8 : 12, hub;
+          if (narrow) {
+            W = 360; var top = 64; H = top + 5 * th + 4 * 12 + 6;
+            cats.forEach(function (c, i) { pos.push([4 + (i % 2) * (tw + gx), top + Math.floor(i / 2) * (th + 12)]); });
+            hub = [W / 2, 26];
+          } else {
+            W = 790; var gy = 74; H = 2 * th + gy + 8;
+            cats.forEach(function (c, i) { pos.push([3 + (i % 5) * (tw + gx), 4 + Math.floor(i / 5) * (th + gy)]); });
+            hub = [W / 2, 4 + th + gy / 2];
+          }
+          var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': atlas.getAttribute('data-cloud') + ' service map: ten families' }, wrap);
+          var gl = el('g', {}, svg), gt = el('g', {}, svg);
+          cats.forEach(function (c, i) {
+            var x = pos[i][0], y = pos[i][1], d;
+            if (narrow) {
+              var ex = (i % 2 === 0) ? x + tw : x, my = y + 15;
+              d = 'M' + hub[0] + ' ' + (hub[1] + 20) + ' L' + hub[0] + ' ' + (my - 10) + ' Q' + hub[0] + ' ' + my + ' ' + (hub[0] + (ex - hub[0]) * 0.5) + ' ' + my + ' L' + ex + ' ' + my;
+            } else {
+              var row = i < 5 ? 0 : 1, cx = x + tw / 2, hx = hub[0] + (cx - hub[0]) * 0.22, ty = row ? y : y + th, hy = row ? hub[1] + 18 : hub[1] - 18;
+              d = 'M' + hx + ' ' + hy + ' C' + hx + ' ' + (row ? hy + 26 : hy - 26) + ' ' + cx + ' ' + (row ? ty - 26 : ty + 26) + ' ' + cx + ' ' + ty;
+            }
+            var p = el('path', { d: d, 'class': 'at-link' }, gl);
+            links[c.id] = p;
+            var g = el('g', { 'class': 'at-tile', tabindex: '0', role: 'button', 'aria-label': c.name + ': ' + c.items.length + ' services', style: '--c:' + c.col + ';transition-delay:' + (i * 0.07) + 's' }, gt);
+            el('rect', { 'class': 'bg', x: x, y: y, width: tw, height: th, rx: 10 }, g);
+            el('path', { d: 'M' + x + ' ' + (y + 10) + 'a10 10 0 0 1 10 -10h' + (tw - 20) + 'a10 10 0 0 1 10 10v20h-' + tw + 'z', fill: c.col }, g);
+            el('path', { 'class': 'ic', d: ICON[c.icon] || '', transform: 'translate(' + (x + 9) + ' ' + (y + 7) + ')' }, g);
+            var nm = txt('text', { 'class': 'nm', x: x + 30, y: y + 19.5 }, c.name, g);
+            c.items.forEach(function (s, j) {
+              var yy = y + 50 + j * 21.5;
+              el('circle', { cx: x + 13, cy: yy - 4, r: 3, fill: c.col }, g);
+              var t = txt('text', { 'class': 'sv', x: x + 22, y: yy }, s, g);
+              fit(t, tw - 30);
+            });
+            fit(nm, tw - 38);
+            var go = function () { select(c.id); };
+            g.addEventListener('click', go);
+            g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+            tiles[c.id] = g;
+          });
+          var hg = el('g', { 'class': 'at-hub' }, svg), hw = narrow ? 200 : 210;
+          el('rect', { x: hub[0] - hw / 2, y: hub[1] - 20, width: hw, height: 40, rx: 20 }, hg);
+          txt('text', { x: hub[0], y: hub[1] + 1, 'text-anchor': 'middle' }, atlas.getAttribute('data-cloud'), hg);
+          txt('text', { 'class': 'sm', x: hub[0], y: hub[1] + 14, 'text-anchor': 'middle' }, atlas.getAttribute('data-hub'), hg);
+          var start = function () {
+            wrap.classList.remove('pre');
+            Object.keys(links).forEach(function (id) { links[id].style.strokeDashoffset = '0'; });
+            if (reduce) return;
+            Object.keys(links).forEach(function (id, i) {
+              var c = el('circle', { r: 3.6, 'class': 'at-pulse', opacity: 0 }, gl);
+              var m = el('animateMotion', { dur: (narrow ? 3.2 : 2.4) + 's', begin: (1.4 + i * 0.37) + 's', repeatCount: 'indefinite', path: links[id].getAttribute('d') }, c);
+              el('animate', { attributeName: 'opacity', values: '0;1;1;0', keyTimes: '0;.1;.85;1', dur: (narrow ? 3.2 : 2.4) + 's', begin: (1.4 + i * 0.37) + 's', repeatCount: 'indefinite' }, c);
+            });
+          };
+          Object.keys(links).forEach(function (id, i) {
+            var L = links[id].getTotalLength();
+            links[id].style.strokeDasharray = L + ' ' + L;
+            links[id].style.strokeDashoffset = shown || reduce ? '0' : String(L);
+            links[id].style.transitionDelay = (0.3 + i * 0.07) + 's';
+          });
+          select(sel);
+          if (shown || reduce) { start(); } else { wrap.classList.add('pre'); onView(wrap, function () { shown = true; requestAnimationFrame(function () { requestAnimationFrame(start); }); }); }
+        };
+        build();
+        var rt;
+        window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+      }
+
+      /* ---------- request flow ---------- */
+      var flow = document.getElementById('cflow');
+      var data = document.getElementById('flow-data');
+      if (flow && data) {
+        var F = JSON.parse(data.textContent);
+        var box = flow.querySelector('.cf-svg'), cap = flow.querySelector('.cf-cap'), stepsBar = flow.querySelector('.cf-steps');
+        var playBtn = flow.querySelector('.cf-play'), spikeBtn = flow.querySelector('.cf-spike');
+        var items = [].map.call(flow.querySelectorAll('.cf-list li'), function (li) { return li.innerHTML.replace(/^\s*<strong>[^<]*<\/strong>\s*/, ''); });
+        // [cx, cy] per node, per layout; the vm group is larger.
+        var LAY = {
+          w: { W: 790, H: 540, nw: 116, nh: 54, vm: [520, 235, 172, 168],
+               n: { dns: [62, 82], user: [62, 235], id: [200, 82], edge: [200, 235], lb: [355, 235], kv: [520, 82], db: [714, 170], st: [714, 300], mon: [355, 400], q: [545, 400], fn: [714, 400] },
+               region: [280, 30, 506, 428], pair: [280, 478, 506, 54], glabel: [131, 30], legend: [8, 392] },
+          n: { W: 360, H: 880, nw: 124, nh: 54, vm: [180, 360, 214, 156],
+               n: { user: [96, 40], dns: [264, 40], edge: [96, 132], id: [264, 132], lb: [96, 236], kv: [264, 236], db: [96, 498], st: [264, 498], q: [96, 598], fn: [264, 598], mon: [180, 700] },
+               region: [4, 182, 352, 588], pair: [4, 800, 352, 70], glabel: null, legend: null }
+        };
+        function anchor(L, id, side, f) {
+          var b = rectOf(L, id), x = b[0], y = b[1], w = b[2], h = b[3]; f = f == null ? 0.5 : f;
+          if (side === 't') return [x + w * f, y];
+          if (side === 'b') return [x + w * f, y + h];
+          if (side === 'l') return [x, y + h * f];
+          return [x + w, y + h * f];
+        }
+        function rectOf(L, id) {
+          if (id === 'vm') return [L.vm[0] - L.vm[2] / 2, L.vm[1] - L.vm[3] / 2, L.vm[2], L.vm[3]];
+          if (id === 'dr') return L.pair;
+          var c = L.n[id]; return [c[0] - L.nw / 2, c[1] - L.nh / 2, L.nw, L.nh];
+        }
+        function curve(a, sa, b, sb) {
+          var k = 0.45, dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]);
+          function ctl(p, s, q) { var dist = (s === 'l' || s === 'r') ? Math.max(18, dx * k) : Math.max(18, dy * k);
+            return s === 't' ? [p[0], p[1] - dist] : s === 'b' ? [p[0], p[1] + dist] : s === 'l' ? [p[0] - dist, p[1]] : [p[0] + dist, p[1]]; }
+          var c1 = ctl(a, sa), c2 = ctl(b, sb);
+          return 'M' + a[0] + ' ' + a[1] + ' C' + c1[0] + ' ' + c1[1] + ' ' + c2[0] + ' ' + c2[1] + ' ' + b[0] + ' ' + b[1];
+        }
+        // edge id -> per layout: [fromSide, fromFrac, toSide, toFrac] or a literal path
+        var EDGES = {
+          'user-dns': { w: ['t', .5, 'b', .5], n: ['r', .5, 'l', .5] },
+          'user-edge': { w: ['r', .5, 'l', .5], n: ['b', .5, 't', .5] },
+          'edge-lb': { w: ['r', .5, 'l', .5], n: ['b', .5, 't', .5] },
+          'lb-vm': { w: ['r', .5, 'l', .5], n: ['b', .5, 't', .14] },
+          'vm-id': { w: ['t', .22, 'r', .5], n: 'M287 340 C346 340 346 132 326 132' },
+          'vm-kv': { w: ['t', .5, 'b', .5], n: ['t', .9, 'b', .5] },
+          'vm-db': { w: ['r', .3, 'l', .5], n: ['b', .12, 't', .5] },
+          'vm-st': { w: ['r', .7, 'l', .5], n: ['b', .88, 't', .5] },
+          'vm-q': { w: ['b', .65, 't', .5], n: 'M73 372 C20 372 20 598 34 598' },
+          'q-fn': { w: ['r', .5, 'l', .5], n: ['r', .5, 'l', .5] },
+          'vm-mon': { w: ['b', .14, 'r', .5], n: ['b', .5, 't', .5] },
+          'db-dr': { w: 'M772 170 Q780 170 780 182 L780 478', n: 'M34 498 Q12 498 12 520 L12 800' },
+          'st-dr': { w: 'M772 300 Q774 300 774 312 L774 478', n: 'M326 498 Q348 498 348 520 L348 800' }
+        };
+        var KIND = { 'vm-q': 'async', 'q-fn': 'async', 'vm-mon': 'async', 'db-dr': 'rep', 'st-dr': 'rep' };
+        var lkey = null, cur = 0, playing = false, timer = null, spike = false, nodes = {}, edges = {}, insts = [], ils = [], cpuT = null, vmT = null, pkts = [], raf = null, seen = false;
+        stepsBar.innerHTML = '';
+        F.steps.forEach(function (s, i) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = String(i + 1);
+          b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s.t);
+          b.addEventListener('click', function () { stop(); show(i); });
+          stepsBar.appendChild(b);
+        });
+        function drawFlow() {
+          var narrow = box.clientWidth < 600, k = narrow ? 'n' : 'w';
+          if (k === lkey) return;
+          lkey = k; box.innerHTML = ''; nodes = {}; edges = {}; insts = []; ils = [];
+          var L = LAY[k];
+          var svg = el('svg', { viewBox: '0 0 ' + L.W + ' ' + L.H, role: 'img', 'aria-label': F.aria }, box);
+          var R = L.region; el('rect', { 'class': 'cf-region', x: R[0], y: R[1], width: R[2], height: R[3], rx: 14 }, svg);
+          txt('text', { 'class': 'cf-rlabel', x: R[0] + 12, y: R[1] + 17 }, F.region, svg);
+          var P = L.pair, pg = el('g', {}, svg);
+          nodes.dr = el('rect', { 'class': 'cf-pair', x: P[0], y: P[1], width: P[2], height: P[3], rx: 12 }, pg);
+          txt('text', { 'class': 'cf-rlabel', x: P[0] + 12, y: P[1] + 20 }, F.pair[0], pg);
+          var pl = txt('text', { 'class': 'cf-plabel', x: P[0] + 12, y: P[1] + 38 }, F.pair[1], pg); fit(pl, P[2] - 24);
+          if (L.glabel) txt('text', { 'class': 'cf-glabel', x: L.glabel[0], y: L.glabel[1] + 12, 'text-anchor': 'middle' }, F.global, svg);
+          if (L.legend) {
+            var lg = el('g', { 'class': 'cf-legend' }, svg), lx = L.legend[0], ly = L.legend[1];
+            [['', 'request path'], ['6 5', 'background work'], ['2 5', 'replication']].forEach(function (r, i) {
+              el('line', { x1: lx, y1: ly + i * 20, x2: lx + 34, y2: ly + i * 20, 'stroke-dasharray': r[0] }, lg);
+              txt('text', { x: lx + 42, y: ly + i * 20 + 4 }, r[1], lg);
+            });
+          }
+          var ge = el('g', {}, svg);
+          Object.keys(EDGES).forEach(function (id) {
+            var spec = EDGES[id][k], d;
+            if (typeof spec === 'string') d = spec;
+            else { var ab = id.split('-'); d = curve(anchor(L, ab[0], spec[0], spec[1]), spec[0], anchor(L, ab[1], spec[2], spec[3]), spec[2]); }
+            edges[id] = el('path', { d: d, 'class': 'cf-edge ' + (KIND[id] || '') }, ge);
+          });
+          Object.keys(L.n).concat(['vm']).forEach(function (id) {
+            var nd = F.nodes[id], b = rectOf(L, id);
+            var g = el('g', { 'class': 'cf-node' + (id === 'vm' ? ' cf-vm' : ''), style: '--c:' + nd[2] }, svg);
+            el('rect', { 'class': 'bx', x: b[0], y: b[1], width: b[2], height: b[3], rx: 9 }, g);
+            el('rect', { 'class': 'acc', x: b[0], y: b[1] + 8, width: 4, height: b[3] - 16, rx: 2 }, g);
+            txt('text', { 'class': 'r', x: b[0] + 12, y: b[1] + 17 }, nd[0].toUpperCase(), g);
+            var words = nd[1].split(' '), lines = [''], max = id === 'vm' ? 30 : 17;
+            words.forEach(function (w) { var l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > max && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); });
+            lines.slice(0, 2).forEach(function (l, i) { var t = txt('text', { 'class': 's', x: b[0] + 12, y: b[1] + 33 + i * 13.5 }, l, g); fit(t, b[2] - 18); });
+            if (id === 'vm') {
+              var cols = 3, sw = 44, sh = 26, gx = 10, x0 = b[0] + (b[2] - (cols * sw + (cols - 1) * gx)) / 2, y0 = b[1] + 64;
+              for (var i = 0; i < 6; i++) {
+                var sx = x0 + (i % cols) * (sw + gx), sy = y0 + Math.floor(i / cols) * (sh + 10);
+                el('rect', { 'class': 'slot', x: sx, y: sy, width: sw, height: sh, rx: 5 }, g);
+                insts.push(el('rect', { 'class': 'inst' + (i < 2 ? '' : ' off'), x: sx, y: sy, width: sw, height: sh, rx: 5 }, g));
+                ils.push(txt('text', { 'class': 'il' + (i < 2 ? '' : ' off'), x: sx + sw / 2, y: sy + 17, 'text-anchor': 'middle' }, F.inst + ' ' + (i + 1), g));
+              }
+              cpuT = txt('text', { 'class': 'cpu', x: b[0] + 12, y: b[1] + b[3] - 10 }, '', g);
+            }
+            nodes[id] = g;
+          });
+          setCount(spike ? 6 : 2, true);
+          show(cur, true);
+        }
+        function setCount(n, now) {
+          insts.forEach(function (r, i) { r.classList.toggle('off', i >= n); ils[i].classList.toggle('off', i >= n); });
+          if (cpuT) { cpuT.textContent = F.cpu.replace('{n}', n).replace('{c}', spike ? (n < 6 ? '84' : '58') : '36'); cpuT.classList.toggle('hot', spike && n < 6); }
+        }
+        function anim() {
+          cancelAnimationFrame(raf);
+          if (reduce || !pkts.length) return;
+          var t0 = performance.now();
+          (function tick(t) {
+            var p = ((t - t0) % 1700) / 1700;
+            pkts.forEach(function (o) { var L = o.p.getTotalLength(), pt = o.p.getPointAtLength(L * p); o.c.setAttribute('cx', pt.x); o.c.setAttribute('cy', pt.y); });
+            raf = requestAnimationFrame(tick);
+          })(t0);
+        }
+        function show(i, quiet) {
+          cur = i;
+          var s = F.steps[i];
+          [].forEach.call(stepsBar.children, function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+          Object.keys(edges).forEach(function (id) { edges[id].classList.toggle('on', s.e.indexOf(id) >= 0); });
+          Object.keys(nodes).forEach(function (id) { nodes[id].classList.toggle('on', s.n.indexOf(id) >= 0); });
+          box.classList.add('focus');
+          pkts.forEach(function (o) { o.c.remove(); }); pkts = [];
+          var svg = box.querySelector('svg');
+          if (svg && !reduce) s.e.forEach(function (id) { pkts.push({ p: edges[id], c: el('circle', { r: 5, 'class': 'cf-pkt', cx: -20, cy: -20 }, svg) }); });
+          anim();
+          cap.innerHTML = '<b>' + (i + 1) + ' &middot; ' + s.t + '.</b> ' + items[i];
+        }
+        function stop() { playing = false; clearInterval(timer); playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = '\u25B6 Play'; }
+        function play() { playing = true; playBtn.setAttribute('aria-pressed', 'true'); playBtn.textContent = '\u275A\u275A Pause';
+          clearInterval(timer); timer = setInterval(function () { show((cur + 1) % F.steps.length); }, 4200); }
+        playBtn.addEventListener('click', function () { if (playing) stop(); else { show((cur + 1) % F.steps.length); play(); } });
+        spikeBtn.addEventListener('click', function () {
+          spike = !spike; stop();
+          spikeBtn.setAttribute('aria-pressed', String(spike));
+          spikeBtn.textContent = spike ? F.spikeOff : F.spikeOn;
+          show(F.steps.length - 2);
+          clearTimeout(vmT);
+          var seq = spike ? [2, 3, 4, 5, 6] : [6, 5, 4, 3, 2], j = 0;
+          setCount(seq[0]);
+          cap.innerHTML = spike ? F.spikeCapOn : F.spikeCapOff;
+          (function next() { j++; if (j >= seq.length) { setCount(seq[seq.length - 1]); return; } vmT = setTimeout(function () { setCount(seq[j]); next(); }, reduce ? 0 : 650); })();
+        });
+        drawFlow();
+        stop();
+        var rf; window.addEventListener('resize', function () { clearTimeout(rf); rf = setTimeout(drawFlow, 150); });
+        if (!reduce) onView(box, function () { if (!seen) { seen = true; play(); } });
+      }
+    })();
+    </script>
+</body>
+</html>

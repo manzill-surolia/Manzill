@@ -1,0 +1,80 @@
+{
+ "azure": [
+  [
+   "Hub-spoke network topology in Azure",
+   "https://learn.microsoft.com/azure/architecture/networking/architecture/hub-spoke"
+  ],
+  [
+   "Design a secure hub-spoke network for regional web applications in Azure",
+   "https://learn.microsoft.com/azure/networking/cross-service-scenarios/design-secure-hub-spoke-network"
+  ],
+  [
+   "Application (layer 7) DDoS protection",
+   "https://learn.microsoft.com/azure/web-application-firewall/application-ddos-protection"
+  ],
+  [
+   "Baseline Microsoft Foundry chat reference architecture",
+   "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat"
+  ],
+  [
+   "What is an Azure landing zone?",
+   "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/"
+  ],
+  [
+   "Retirement and breaking changes guide for Azure Communication Services",
+   "https://learn.microsoft.com/azure/communication-services/acs-retirement-and-breaking-changes-guide"
+  ],
+  [
+   "Azure icons",
+   "https://learn.microsoft.com/azure/architecture/icons/"
+  ]
+ ],
+ "aws": [
+  [
+   "Azure for AWS professionals",
+   "https://learn.microsoft.com/azure/architecture/aws-professional/"
+  ],
+  [
+   "Compare AWS and Azure networking options",
+   "https://learn.microsoft.com/azure/architecture/aws-professional/networking"
+  ],
+  [
+   "Compute services on Azure and AWS",
+   "https://learn.microsoft.com/azure/architecture/aws-professional/compute"
+  ],
+  [
+   "Compare storage on Azure and AWS",
+   "https://learn.microsoft.com/azure/architecture/aws-professional/storage"
+  ],
+  [
+   "Cross-cloud networking design path",
+   "https://learn.microsoft.com/azure/networking/design-guide/cross-cloud"
+  ],
+  [
+   "Security Control: Logging and threat detection",
+   "https://learn.microsoft.com/security/benchmark/azure/mcsb-logging-threat-detection"
+  ]
+ ],
+ "gcp": [
+  [
+   "Google Cloud to Azure services comparison",
+   "https://learn.microsoft.com/azure/architecture/gcp-professional/services"
+  ],
+  [
+   "Azure for Google Cloud professionals",
+   "https://learn.microsoft.com/azure/architecture/gcp-professional/"
+  ],
+  [
+   "Cross-cloud networking design path",
+   "https://learn.microsoft.com/azure/networking/design-guide/cross-cloud"
+  ],
+  [
+   "Security Control: Network security",
+   "https://learn.microsoft.com/security/benchmark/azure/mcsb-network-security"
+  ],
+  [
+   "Hub-spoke network topology in Azure",
+   "https://learn.microsoft.com/azure/architecture/networking/architecture/hub-spoke"
+  ]
+ ]
+}

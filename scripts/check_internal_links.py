@@ -24,8 +24,9 @@ only when the topic appears nowhere else.
 
 Every HTML file on the site is also checked for **outbound links** (AGENTS.md: "No
 outbound links"): an ``<a href="http…">`` may only point at ``manzill.com`` or one of its
-subdomains, or at the owner's own profiles (``OWN_PROFILES``). Outside sources are cited
-by title as plain text, so no ranking value leaves the site.
+subdomains, at the owner's own profiles (``OWN_PROFILES``), or at Microsoft Learn
+(``ALLOWED_SOURCES``, the owner's one exception). Other outside sources are cited by title as
+plain text, so no ranking value leaves the site.
 
 Stdlib only; run by hand and in CI (.github/workflows/links.yml).
 """
@@ -183,6 +184,9 @@ def broken_links(slug: str, html: str, cache: dict) -> list[str]:
 # Matched as URL prefixes.
 OWN_PROFILES = ("https://in.linkedin.com/in/manzill", "https://www.linkedin.com/in/manzill",
                 "https://github.com/manzill-surolia", "https://manzill-surolia.github.io/")
+# The one outside site the owner allows links to (Dec 2026): Microsoft Learn, for the reference
+# architectures the cloud pages are checked against.
+ALLOWED_SOURCES = ("https://learn.microsoft.com/",)
 EXTERNAL_RE = re.compile(r'<a\b[^>]*\bhref="((?:https?:)?//([^/"?#]+)[^"]*)"', re.IGNORECASE)
 
 
@@ -194,6 +198,8 @@ def external_links(html: str) -> list[str]:
         if host == "manzill.com" or host.endswith(".manzill.com"):
             continue
         if url.startswith(OWN_PROFILES):
+            continue
+        if url.startswith(ALLOWED_SOURCES):
             continue
         bad.append(url)
     return bad

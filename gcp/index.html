@@ -286,6 +286,14 @@ footer.site-foot .sep { opacity: .5; }
 .layout { grid-template-columns: minmax(0, 1fr); }
 .hero .sub { max-width: none; }
 .tabs .tab[aria-current="location"] { background: var(--brand); color: #fff; }
+.tabs-oss { display: none; }
+.tabs-oss .oss-head { margin: 0; padding: 0 6px 6px; font-weight: 800; color: var(--link); }
+.tabs-oss .oss-item { display: block; padding: 5px 8px 5px 10px; border-left: 3px solid transparent; border-radius: 6px; line-height: 1.3; }
+.tabs-oss a.oss-item { color: var(--link); font-weight: 700; }
+.tabs-oss a.oss-item:hover { background: rgba(18,165,184,.10); }
+.tabs-oss a.oss-item:hover .oss-name { text-decoration: underline; }
+.tabs-oss .oss-desc { display: block; margin-top: 1px; font-size: .78rem; font-weight: 500; color: var(--muted); }
+.tabs-oss .oss-soon { color: var(--muted); font-weight: 700; }
 @media (min-width: 1280px), (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   main { display: grid; grid-template-columns: minmax(0, 1fr) 253px; column-gap: 28px; align-items: start; max-width: 1525px; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
   main > * { grid-column: 1 / -1; min-width: 0; }
@@ -300,6 +308,7 @@ footer.site-foot .sep { opacity: .5; }
   /* Ends where the article column ends: skip the "On this page" column (253px) and the gap (28px). */
   .topbar .top-showcase { display: inline-flex; margin-left: auto; margin-right: 281px; }
   .page-nav { display: block; order: -1; position: sticky; top: 16px; }
+  main > .tabs .tabs-oss { display: block; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--border); }
   .page-nav details { max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
   .page-nav summary { position: sticky; top: 0; z-index: 1; background: var(--surface); }
 }
@@ -516,6 +525,14 @@ a.related-card:hover .rc-title { text-decoration: underline; }
         <a class="tab" href="#overview">Overview</a>
         <a class="tab" href="#architecture">Network diagram</a>
         <a class="tab" href="#sources">Sources</a>
+        <!--OSS-->
+        <div class="tabs-oss" role="group" aria-labelledby="oss-heading">
+          <p class="oss-head" id="oss-heading">Open source projects</p>
+          <a class="oss-item" href="https://manzill-surolia.github.io/Matching-Controls" title="Map controls across 69 GRC frameworks"><span class="oss-name">Matching Controls</span> <span aria-hidden="true">↗</span><span class="oss-desc">Map controls across 69 GRC frameworks</span></a>
+          <a class="oss-item" href="https://manzill-surolia.github.io/Threat-Intelligence/" title="Daily map of who attacks what, from CISA KEV"><span class="oss-name">Threat Intelligence</span> <span aria-hidden="true">↗</span><span class="oss-desc">Daily map of who attacks what, from CISA KEV</span></a>
+          <span class="oss-item oss-soon">jev<span class="oss-desc">Coming soon</span></span>
+        </div>
+        <!--/OSS-->
       </nav>
 
       <div class="layout">

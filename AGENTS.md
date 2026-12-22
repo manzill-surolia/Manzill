@@ -73,6 +73,8 @@ redirect stubs; work on /breaking happens in the News repo.
   **Under 768px only the menu and "Cyber security analysis" show** — the owner wants the phone
   header one thin row, and the full row needs about 740px. **No links to the owner's AI sites**:
   the owner had them removed from the top bar, and from `/sitemap` too),
+  `<!--OSS-->` ("Open source projects" at the foot of the desktop "On this page" card, from
+  `OSS_PROJECTS`; hidden in the phone/tablet tab bar),
   `<!--ALLPAGES-->` (the "All pages" **navigation**, grouped by topic per `NAV_GROUPS`, always
   placed right after `</article>` inside `.layout`, shown only on wide screens as a sticky 330px
   **left-hand column** (CSS `order: -1`); it also carries the shared script: scroll-spy that highlights the section
@@ -277,6 +279,10 @@ Compliance). Follow them on any new page or site, and don't undo them.
     border or scroll). This replaces "one flow at a time" and "white panel in dark mode" above.
   - Dec 2026 (latest+1): phones show **just the diagram** (no intro, tabs, notes or sources) and a **shorter
     phone diagram** (compact metrics, ~35% shorter); desktop keeps **two lines of text** above the diagram.
+  - Dec 2026: the desktop "On this page" card ends with **"Open source projects"** (`<!--OSS-->`, generated
+    inside each page's `nav.tabs` from `OSS_PROJECTS` in `build_article_links.py`): Matching Controls and
+    Threat Intelligence (their public github.io sites; the repos are private) and a "jev, coming soon"
+    placeholder (`url=None`; put the URL there when it is public). Desktop only; phones unchanged.
 
 ## Conventions & other gotchas
 
